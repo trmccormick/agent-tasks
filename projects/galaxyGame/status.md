@@ -4,13 +4,14 @@
 > **NOTE**: Session narrative belongs in handoff docs, not here. This file is a fast
 > snapshot only. Do not add verbose session summaries above Active Tasks.
 
-### Current Snapshot (2026-11-21)
+### Current Snapshot (2026-11-28)
 - **agent-tasks**: clean; `main` == `origin/main`; StarSim output contract specs monolith superseded by SPEC series
 - **galaxyGame**: clean; `main` at `5a348d68` (rake task for batch star system generation); no divergence
 - **Active tasks**: 1 file (`active/asset-ui/2026-09-06-HIGH-FEATURE-ASSET-GENERATION-STANDALONE-EXECUTION.md`)
-- **Backlog/current**: 1 file
+- **Backlog/current**: 2 files
   - `2026-10-26-MEDIUM-DOCUMENTATION-PORTAL-WIKI-CONSOLIDATION.md` (status: backlog, ready for dispatch)
-- **Drafts**: 14 files under `tasks/drafts/` (includes 4 catalog_image containment drafts: parent + A/B/C; all backlog, resume false)
+  - `2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-01-HELPER-AND-PROCEDURAL.md` (status: backlog, dispatch readiness checklist pending)
+- **Drafts**: 28 files under `tasks/drafts/`
 - **Untracked**: 5 items from paused sessions (left untouched per PLANNING_AGENT_CLOSEOUT.md Rule 6)
 
 ---
