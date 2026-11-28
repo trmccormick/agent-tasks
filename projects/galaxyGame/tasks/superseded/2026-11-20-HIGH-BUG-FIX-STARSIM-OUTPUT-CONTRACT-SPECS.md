@@ -1,5 +1,5 @@
 ---
-status: active
+status: superseded
 resume: false
 priority: HIGH
 type: bug-fix
