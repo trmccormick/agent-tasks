@@ -8,9 +8,8 @@
 - **agent-tasks**: clean; `main` == `origin/main`; StarSim output contract specs monolith superseded by SPEC series
 - **galaxyGame**: clean; `main` at `5a348d68` (rake task for batch star system generation); no divergence
 - **Active tasks**: 1 file (`active/asset-ui/2026-09-06-HIGH-FEATURE-ASSET-GENERATION-STANDALONE-EXECUTION.md`)
-- **Backlog/current**: 2 files
+- **Backlog/current**: 1 file
   - `2026-10-26-MEDIUM-DOCUMENTATION-PORTAL-WIKI-CONSOLIDATION.md` (status: backlog, ready for dispatch)
-  - `2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-01-HELPER-AND-PROCEDURAL.md` (status: backlog, dispatch readiness checklist pending)
 - **Drafts**: 28 files under `tasks/drafts/`
 - **Untracked**: 5 items from paused sessions (left untouched per PLANNING_AGENT_CLOSEOUT.md Rule 6)
 
@@ -695,7 +694,7 @@ This section preserves session records, known issues, and completed work from pr
 |------|----------|-------|
 | ~~**Epoxy Resin Blueprint**~~ | `completed/2026-08/2026-08-20-HIGH-DATA-CREATE-EPOXY-RESIN-BLUEPRINT.md` | ✅ COMPLETED (blueprint created) — sourcing structure insufficient; see rework task below |
 | ~~**StarSim Output Contract Specs**~~ | `superseded/2026-11-20-HIGH-BUG-FIX-STARSIM-OUTPUT-CONTRACT-SPECS.md` | ⚪ SUPERSEDED by SPEC-01..04 series (commit 87dbeab) |
-| **StarSim SPEC-01: Helper and Procedural Path** | `backlog/current/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-01-HELPER-AND-PROCEDURAL.md` | ✅ REVIEW APPROVED (Gemini GO on Rev 3 + repo verification) — backlog, dispatch readiness checklist still pending |
+| **StarSim SPEC-01: Helper and Procedural Path** | `completed/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-01-HELPER-AND-PROCEDURAL.md` | ✅ COMPLETED 2026-11-28 — 3 examples pass on 3 runs (galaxyGame fcace04a); Gemini GO on Rev 3 + repo verification |
 | **StarSim SPEC-02: Template Path** | `drafts/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-02-TEMPLATE-PATH.md` | 🆕 DRAFT (not yet reviewed) |
 | **StarSim SPEC-03: Hybrid Identifiers** | `drafts/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-03-HYBRID-IDENTIFIERS.md` | 🆕 DRAFT (not yet reviewed) |
 | **StarSim SPEC-04: Hybrid Preservation** | `drafts/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md` | 🆕 DRAFT (not yet reviewed) |
@@ -1102,3 +1101,9 @@ This section preserves session records, known issues, and completed work from pr
 - **Committed:** galaxyGame `5ec5d4df` (pushed). This entry, the report and the task move are committed together in agent-tasks.
 - **Not committed:** none from this task. `generate_systems.sh` is untracked in the galaxyGame root, left as-is.
 - **Stop condition:** none; the task is finished. Next: review the SIMBAD and NASA Exoplanet Archive client tasks in `backlog/current/` and dispatch one at a time. Owner: Tracy.
+---
+## 📝 Session Log — 2026-11-28 (StarSim Spec Part 1: Helper and Procedural Path)
+- **Changed:** galaxyGame `galaxy_game/spec/services/star_sim/procedural_generator_output_contract_spec.rb` (new spec file, 3 examples: key_collisions helper + procedural-path regression guard, all PASS). agent-tasks: task YAML status edit (backlog → active → completed), task move to completed/, synthesis report (`summaries/2026-11-28-INVESTIGATION-STARSIM-SPEC-01-HELPER-BASELINE.md`), handoff file (`handoffs/copilot-haiku/2026-11-28-IMPLEMENTATION-STARSIM-SPEC-01-CLOSEOUT.md`). All shown by `git show --stat <hash>` below.
+- **Committed:** galaxyGame `fcace04a` (new spec file, verified by `git diff --cached --stat` showing 1 file changed / 56 insertions); agent-tasks task move + YAML edit, report, handoff, and status.md entry in a single commit.
+- **Not committed:** none; all changes committed and pushed.
+- **Stop condition:** none; the task is finished (all 3 examples PASS on 3 consistent runs). Next: Part 2 of 4 (`...STARSIM-SPEC-02-TEMPLATE-PATH`) which blocks on this task's completion — dispatch when ready. Owner: Tracy.
