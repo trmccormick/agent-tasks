@@ -357,3 +357,20 @@ this file should stay small. Historical detail stays in dated handoffs and the a
 **Scope / guardrails**: This is a Claude planning/design review note, not authorization to implement or alter blueprints, mission JSON, application code, or runtime behavior. Claude has been investigating the craft data separately; use the mounted JSON and source files for verification. Treat the points above as owner design intent / proposed use cases, not proof that current blueprints already support them. Record conflicts and recommendations before changing source data. No blueprint or mission data was changed by this review-queue entry.
 
 **Status**: OPEN — owner direction recorded; awaiting Claude's review of craft capability, fit flexibility, prototype representation, and depot-transfer feasibility.
+
+
+### 2026-11-28 — Atlas Prototype blueprint reconstruction (missing source blueprint)
+**What happened**: The surviving Atlas operational-data file is dated 2026-04-09. The user checked older Time Machine backups and found no earlier Atlas operational-data revision, no Atlas blueprint, and no other Atlas-specific design files. The older Asteroid Relocation Tug files do survive, but the original tug mission intent already included moving Phobos/Deimos-scale moons; the current tug blueprint/data appear not to substantiate that capability. The Atlas operational data therefore remains the only located Atlas design source.
+
+**What is proposed**: Reconstruct a provisional Atlas Prototype craft blueprint from the surviving operational data, using the current `craft_blueprint_v1.7.json` template and existing craft blueprints as structural references. Keep this as an optional larger moon-relocation craft concept; it does not change the current logistics plan or commit the project to building/deploying Atlas. The generated blueprint is a local review artifact for the user to download and retain, not a file to add to the GalaxyGame repository at this stage.
+
+**What needs a second opinion (Claude)**:
+1. Check that the proposed blueprint structure follows the current craft blueprint template and existing craft conventions.
+2. Review whether the 8 slag propulsion engines, 12 POC-Micro units, 4 attachment clamps, 2 hollowing lasers, reactor/power fit, cryogenic slag storage, and other listed equipment can be accommodated by a credible Atlas Prototype chassis.
+3. Identify the physical design information absent from the operational data (dimensions, dry mass, structural layout, mounting points, port allocation, crew capacity, material requirements, cost, and assembly time). Do not treat placeholder values as validated specifications.
+4. Assess whether the surviving fit and its 750,000 kg chassis bus capacity, 500 m³ cargo capacity, 4,500 m/s maximum delta-v, and 25,000 kW thermal headroom are internally consistent for the intended Phobos/Deimos relocation mission. Clarify the meaning and units of thermal headroom.
+5. Preserve the distinction between the Asteroid Relocation Tug and Atlas if the engineering evidence supports separate platforms; reuse compatible catalogue hardware rather than duplicating components unnecessarily.
+
+**Scope / guardrails**: Reconstruction and planning only. Do not modify the existing Asteroid Relocation Tug files, alter the Atlas operational data, commit the generated blueprint to the game repository, or change mission/logistics plans. Distinguish values copied from operational data from inferred or unresolved chassis specifications. This note does not assert that the current operational fit is physically validated.
+
+**Status**: OPEN — provisional local blueprint prepared for review; no GalaxyGame repository blueprint or runtime changes authorized.
