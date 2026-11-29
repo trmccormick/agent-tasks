@@ -207,6 +207,9 @@ None.
 ⚠️ **GOTCHA 3**: Report what you did not do
 - If you could not run or verify something, say so. Do not report results you did not get.
 
+⚠️ **GOTCHA 4**: rand stub side effects
+- The rand stub forces every no-argument rand to 0.0, not only the template check. Every planet therefore gets moons, every moon gets an atmosphere and a magnetosphere attempt, and orbits always take the habitable-zone branch. Calls with arguments stay random. The failure message for "has no key collisions on template planets" may list moon paths (for example $.moons[0].atmosphere) in addition to $.atmosphere. Report every path verbatim; extra paths are expected, not a stop condition.
+
 ---
 
 ## 🔴 REQUIRED: Status Synthesis Report (Before Investigation or Implementation)
