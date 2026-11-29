@@ -381,3 +381,24 @@ this file should stay small. Historical detail stays in dated handoffs and the a
 
 **Review focus revised**: Determine how the Atlas chassis should deliver anchoring, excavation, local manufacturing, engine installation, power, reaction-mass processing, thermal management, and commissioning capability. Then design the moon-integrated propulsion system and calculate its engine count, thrust, power, propellant/reaction-mass throughput, burn duration, and orbital objective. Claude's rough scale estimate is a warning about magnitude, not an accepted specification. No craft blueprint, operational JSON, mission JSON, application code, or runtime behavior is authorized to change in this review step.
 
+
+
+### 2026-11-29 — NPC economy funding limits, Virtual Ledger gaps, and GCC/USD transition
+
+**What happened**: The current NPC economy design has several connected open questions that should remain visible without generating a separate task file for each one. The owner clarified that DCs can be supported by Earth-facing customers and commercial activity as well as GCC trade, but Earth funding is finite and the space economy may eventually grow beyond the Earth-side channel. LDC is the founding DC and GCC central bank/Virtual Ledger overseer, while also conducting Earth-facing business in USD. The initial 1:1 peg is a bootstrap arrangement; any eventual removal is future research, not current implementation work.
+
+**What I already checked**: The active GalaxyGame wiki now records the current design and the known gaps in:
+- [AI Manager Economic Loops — Virtual Ledger, LDC role, funding limits, and current setup review](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/logistics/ai_manager_economic_loops.md)
+- [Markets, EAP, and GCC/USD Peg — initial peg and deferred GCC decoupling research](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/markets/markets_eap_and_peg.md)
+
+The wiki distinguishes owner-confirmed direction from open implementation details. The current documented code gaps include the absence of an explicit NPC overdraft/credit limit in the inspected path, VirtualLedgerService audit recording without a complete payment policy, skeletal NPC debt reconciliation, and an empty USD settlement stub. It also records unresolved USD transaction routing, GCC reserve/credit policy, cross-currency settlement after any future unpeg, and how the AI Manager accounts for LDC's committed development support. The older LDC mint/sponsor summary was reconciled with the newer central-bank and development-network role. These are wiki-recorded findings; this entry does not claim a fresh source-code audit in this session.
+
+**What needs a second opinion**:
+1. Review the current financial code against the wiki's documented gaps and confirm which remain current: NPC overdraft/credit limits, VirtualLedgerService responsibilities, debt reconciliation, and USD settlement.
+2. Decide the minimum reserve and credit rules needed for the NPC running-account model without building a detailed bilateral banking system.
+3. Define the accounting boundary for USD-denominated NPC transactions while keeping LDC's Earth-facing USD business distinct from its GCC central-bank mandate.
+4. Determine how LDC's available funding, operating reserves, and committed support to other DCs should be represented to the AI Manager so Earth-side revenue is not treated as an unlimited subsidy.
+5. Defer research into GCC independence and peg removal until the space economy's productive capacity, trade composition, liquidity, reserves, and economic scale can be assessed. Do not create an unpeg implementation task or invent a volume threshold now.
+
+**Status**: OPEN. The active wiki pages above are the canonical working record for the issue and its evolving analysis. Update those pages as findings and decisions develop, then keep this entry as the concise review index. Do not create a separate task file unless a specific implementation or bounded research assignment is later approved.
+
