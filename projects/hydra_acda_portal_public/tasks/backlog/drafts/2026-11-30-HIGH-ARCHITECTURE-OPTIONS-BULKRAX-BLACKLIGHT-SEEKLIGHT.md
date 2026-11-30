@@ -15,7 +15,7 @@ local_worker_safe: false
 
 ## Objective
 
-Determine whether ACDA should continue as a custom Rails application using Bulkrax's non-Hyrax integration and Blacklight, or whether a different ingestion approach and/or a Blacklight+Spotlight discovery layer would be more sustainable. Evaluate Spotlight as an extension to Blacklight, not a replacement. Confirm with LaRita whether Spotlight was the product she had in mind; JSTOR Seeklight is a separate, conditional possibility only if she confirms that name.
+Evaluate whether Spotlight would add value to ACDA's existing Blacklight discovery experience and assess the long-term maintainability of ACDA's non-Hyrax Bulkrax integration. **The Bulkrax upgrade is required regardless of this strategic research** and is tracked separately; this task must not delay it or treat replacing Bulkrax as a prerequisite. Evaluate Spotlight as an extension to Blacklight, not a replacement. Confirm with LaRita whether Spotlight was the product she had in mind; JSTOR Seeklight is a separate, conditional possibility only if she confirms that name.
 
 ## Background
 
@@ -95,14 +95,14 @@ References:
 - Do not assume JSTOR participation or product access is available to ACDA; investigate only if Seeklight is confirmed.
 - Do not remove Bulkrax, Blacklight, Solr, or the custom Rails application as part of this research task.
 - Do not add Hyrax solely to preserve Bulkrax compatibility.
-- Do not treat the Bulkrax upgrade draft as an approved strategic decision. Its technical findings remain useful, but its implementation priority depends on this assessment.
+- The Bulkrax upgrade is a required, separate workstream and must not be delayed by this Spotlight/architecture exploration. This task may inform longer-term maintenance planning but does not cancel or replace the upgrade.
 - No production data migration, platform procurement, contract, or irreversible cutover without explicit approval.
 
 ## Acceptance Criteria
 
 - [ ] LaRita's concern about ACDA's unusual non-Hyrax Bulkrax use is documented accurately.
 - [ ] LaRita confirms whether she meant Spotlight or JSTOR Seeklight.
-- [ ] Bulkrax continuation and credible alternatives are compared against ACDA's real requirements.
+- [ ] Long-term Bulkrax maintenance considerations are documented separately from the required immediate upgrade.
 - [ ] Blacklight alone is compared with Blacklight+Spotlight against ACDA's actual discovery needs.
 - [ ] The multiple source systems and mixed local/external hosting pattern are mapped, including WVU Libraries pages, ACDA-hosted data/pages, and underlying digital-object locations.
 - [ ] Data portability and migration implications are assessed.
