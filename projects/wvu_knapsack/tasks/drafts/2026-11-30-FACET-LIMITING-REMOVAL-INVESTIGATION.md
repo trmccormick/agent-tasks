@@ -2,57 +2,72 @@
 status: draft
 resume: false
 priority: MEDIUM
-type: investigation
+type: architecture
 system_domain: OTHER
 mvp_alignment: SPEC_HEALTH
 local_worker_safe: true
 ---
 
-## 🟡 DRAFT STATUS NOTE (for tasks in tasks/drafts/)
+## 🔴 Agent Dispatch Interface (Required — copy this EXACTLY to send to agent)
 
-**This task is in draft status and awaiting review approval. It has NOT yet been approved for backlog.**
+```
+You are **Implementation Agent**.
 
-**Current State**: In `tasks/drafts/` committed to git  
-**Next Step**: Review agent assessment → Human approval → Move to `tasks/backlog/` by human  
-**Do NOT dispatch to implementation agents** until this task is in `tasks/backlog/` with `status: backlog`
+Project: WVU Knapsack
+Task: <agent-tasks>/projects/wvu_knapsack/tasks/backlog/2026-11-30-FACET-LIMITING-REMOVAL-INVESTIGATION.md
 
-See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
+STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
+  Run from the agent-tasks repository root.
 
-## 🟡 DRAFT REVIEW CHECKLIST (Human — before approving move from drafts/ to backlog/)
+  1. Inspect the source Git state:
+       git status --short -- projects/wvu_knapsack/tasks/backlog/2026-11-30-FACET-LIMITING-REMOVAL-INVESTIGATION.md
+       git ls-files --error-unmatch projects/wvu_knapsack/tasks/backlog/2026-11-30-FACET-LIMITING-REMOVAL-INVESTIGATION.md
+     If the source is not tracked, stage the source first:
+       git add projects/wvu_knapsack/tasks/backlog/2026-11-30-FACET-LIMITING-REMOVAL-INVESTIGATION.md
+     Preserve all pre-existing changes; do not discard or overwrite them.
 
-After review agent has returned assessment:
+  2. Move the task:
+       git mv projects/wvu_knapsack/tasks/backlog/2026-11-30-FACET-LIMITING-REMOVAL-INVESTIGATION.md \
+              projects/wvu_knapsack/tasks/active/2026-11-30-FACET-LIMITING-REMOVAL-INVESTIGATION.md
 
-- [ ] Acceptance Criteria are clear and measurable (no ambiguity)
-- [ ] Task scope is well-bounded (not too broad, not overlapping with active tasks)
-- [ ] Dependencies listed and verified against status.md (all prerequisites exist)
-- [ ] No contradictions in the task specification
-- [ ] Architecture aligns with current codebase patterns (review agent verified)
-- [ ] Review agent disposition is GO (not REVISE or STOP)
+  3. Verify the move and unique task path:
+       git status --short
+       git ls-files --error-unmatch projects/wvu_knapsack/tasks/active/2026-11-30-FACET-LIMITING-REMOVAL-INVESTIGATION.md
+       find projects/wvu_knapsack/tasks -name '2026-11-30-FACET-LIMITING-REMOVAL-INVESTIGATION.md'
+     Exactly one result must exist at active/.
 
-**Once ALL boxes checked:** Approve by moving task from `tasks/drafts/` to `tasks/backlog/[SUBFOLDER]/` and changing `status: draft → status: backlog`.
+  4. Change YAML status from backlog to active and verify it.
+  5. Record all Step 0 outputs in the synthesis report before proceeding.
 
----
+If resume: true, read Progress / Resume first, continue at Next step, and set resume: false.
 
-## 🔴 CRITICAL: Task Readiness Checklist (Human — before dispatching to implementation)
+READ FIRST:
+  1. <agent-tasks>/rules/GUARDRAILS.md
+  2. <agent-tasks>/projects/wvu_knapsack/README.md
+  3. <agent-tasks>/projects/wvu_knapsack/SESSION_GUIDANCE.md
+  4. This task file.
 
-- [ ] Agent Dispatch Interface section above is complete and accurate (no placeholders)
-- [ ] All Step 0-N instructions are clear and actionable (not vague)
-- [ ] Synthesis report template is provided (copy/paste ready, not as example)
-- [ ] No placeholder text remains in Implementation Steps
-- [ ] All file paths are verified to exist
-- [ ] Architecture Gotchas are specific (not generic)
-- [ ] Acceptance Criteria are measurable
-- [ ] Dependencies and Blocked/Blocks relationships are clear
+CRITICAL: Save the initial synthesis report in projects/wvu_knapsack/summaries/ before investigation. Update after Step 0, after investigation, and after verification.
+Closeout: follow SESSION_CLOSEOUT.md only.
+```
 
-**Task is NOT READY until all checkboxes are completed.**
+## 🟡 DRAFT STATUS NOTE
 
----
+This file remains a draft in tasks/drafts/. It is not approved for backlog or dispatch. Human review and approval are required before moving it to the flat tasks/backlog/ directory and changing status: draft to status: backlog.
+
+## 🟡 DRAFT REVIEW CHECKLIST
+
+- [ ] Acceptance criteria and evidence requirements are clear.
+- [ ] Dependencies and task boundaries are verified.
+- [ ] Architecture agrees with SESSION_GUIDANCE.md.
+- [ ] Reviewer disposition is GO.
+- [ ] Human approves promotion to backlog.
 
 # TASK: Investigate facet limiting removal impact — git history diff and local A/B comparison
 
 **Status**: DRAFT  
 **Priority**: MEDIUM  
-**Type**: investigation  
+**Type**: architecture  
 **Created**: 2026-11-30  
 **Last Updated**: 2026-11-30  
 
@@ -71,64 +86,11 @@ During the 7.2.0 upgrade work, facet limiting workaround code was removed from t
 
 ---
 
-## DRAFT REVIEW CHECKLIST — PLANNER SELF-CHECK
 
-- [x] YAML fields complete: `system_domain: OTHER`, `mvp_alignment: SPEC_HEALTH` (single values, not menus)
-- [x] DRAFT STATUS NOTE present with clear next steps
-- [x] Agent Dispatch Interface block complete (Step 0–N, lifecycle, READ FIRST, synthesis template)
-- [x] Task Readiness Checklist present for human review
-- [x] Scope is bounded: git history diff + local A/B comparison only (no implementation)
-- [x] Dependencies correctly list relationship to active search-results task
-- [x] Acceptance Criteria are measurable with named files and commands
 
----
+## Dispatch note
 
-## 🔴 Agent Dispatch Interface (Required — copy this EXACTLY to send to agent)
-
-```
-You are **Investigation Agent**.
-
-Project: WVU Knapsack
-Task: <agent-tasks>/projects/wvu_knapsack/tasks/backlog/[SUBFOLDER]/2026-11-30-FACET-LIMITING-REMOVAL-INVESTIGATION.md
-
-STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
-  Run from the agent-tasks repository root.
-
-  1. Inspect the source Git state:
-       git status --short -- projects/wvu_knapsack/tasks/backlog/[SUBFOLDER]/2026-11-30-FACET-LIMITING-REMOVAL-INVESTIGATION.md
-       git ls-files --error-unmatch projects/wvu_knapsack/tasks/backlog/[SUBFOLDER]/2026-11-30-FACET-LIMITING-REMOVAL-INVESTIGATION.md
-     If the source is not tracked, stage the source first:
-       git add projects/wvu_knapsack/tasks/backlog/[SUBFOLDER]/2026-11-30-FACET-LIMITING-REMOVAL-INVESTIGATION.md
-
-  2. Move the task:
-       git mv projects/wvu_knapsack/tasks/backlog/[SUBFOLDER]/2026-11-30-FACET-LIMITING-REMOVAL-INVESTIGATION.md \
-              projects/wvu_knapsack/tasks/active/2026-11-30-FACET-LIMITING-REMOVAL-INVESTIGATION.md
-
-  3. Verify the move:
-       git status --short
-       git ls-files --error-unmatch projects/wvu_knapsack/tasks/active/2026-11-30-FACET-LIMITING-REMOVAL-INVESTIGATION.md
-       test ! -e projects/wvu_knapsack/tasks/backlog/[SUBFOLDER]/2026-11-30-FACET-LIMITING-REMOVAL-INVESTIGATION.md && test -f projects/wvu_knapsack/tasks/active/2026-11-30-FACET-LIMITING-REMOVAL-INVESTIGATION.md
-     Confirm the source is absent, destination exists, and Git tracks the destination.
-
-  4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
-
-  5. Record all Step 0 outputs in your synthesis report before proceeding.
-
-READ FIRST (after Step 0), in this order:
-  1. <agent-tasks>/rules/GUARDRAILS.md
-  2. <agent-tasks>/projects/wvu_knapsack/README.md
-  3. <agent-tasks>/projects/wvu_knapsack/SESSION_GUIDANCE.md
-  4. The task file (this file)
-
-CRITICAL: Save synthesis report as MD file to summaries folder BEFORE starting investigation.
-  Summaries path: <agent-tasks>/projects/wvu_knapsack/summaries/
-  Filename pattern: 2026-11-30-FACET-LIMITING-INVESTIGATION.md
-  Update the report: after Step 0, after git history diff, after local A/B comparison.
-
-Closeout: follow projects/wvu_knapsack/SESSION_CLOSEOUT.md only.
-```
-
----
+The canonical startup and lifecycle contract is provided immediately after the YAML frontmatter above. Task-specific work instructions begin below.
 
 ## Investigation Steps
 
@@ -143,9 +105,10 @@ cd /Users/tam0013/Documents/git/wvu_knapsack
 git log --oneline --all | grep -i 'facet.*limit\|FACET.*LIMIT\|wvu_facet' | head -20
 
 # Show what was added in the Oct 30 commits
-git show f49e39b --stat
-git show 399d4d8 --stat
-git show fb6b56a --stat
+git show --format=fuller --find-renames f49e39b
+git show --format=fuller --find-renames 399d4d8
+git show --format=fuller --find-renames fb6b56a
+# Inspect the actual patch, not only file statistics.
 
 # Find the commit(s) that removed facet limiting code
 # Search for removals of wvu_facet_defaults or facet limit logic
@@ -161,14 +124,13 @@ Compare facet configuration in catalog_controller.rb between 7.1.3 and 7.2.4:
 
 ```bash
 # On main (7.1.3) - check what facets are configured
-git show main:hyrax-webapp/app/controllers/catalog_controller.rb | grep -A5 'add_facet_field'
+git -C hyrax-webapp show <7.1.3-submodule-SHA>:app/controllers/catalog_controller.rb | grep -A5 'add_facet_field'
 
 # On origin/main (which has newer infrastructure)
-git show origin/main:hyrax-webapp/app/controllers/catalog_controller.rb | grep -A5 'add_facet_field'
+git -C hyrax-webapp show <7.2.4-submodule-SHA>:app/controllers/catalog_controller.rb | grep -A5 'add_facet_field'
 
 # Check Blacklight version in Gemfile.lock for both
-git show main:hyrax-webapp/Gemfile.lock | grep blacklight
-git show origin/main:hyrax-webapp/Gemfile.lock | grep blacklight
+Do not assume Gemfile.lock is tracked: SESSION_GUIDANCE identifies it as a generated runtime artifact. Determine Blacklight versions from the actual resolved bundle/runtime or tracked dependency declarations for each exact submodule SHA.
 ```
 
 ### Step 3 — Local A/B Comparison (If Stack Car Is Running)
@@ -185,9 +147,7 @@ docker exec web bash -c "unset DATABASE_URL && RAILS_ENV=production rails runner
 
 # If the investigation determines facet limiting code should be restored:
 # Create a temporary branch to test restoration (DO NOT commit)
-git checkout -b temp-facet-test main
-# [Apply facet limiting code changes here for testing]
-# Test again and compare results
+Do not switch the shared checkout or edit tracked files. If an A/B test is justified, use a disposable Git worktree or isolated clone at the exact submodule/repository SHAs. The test must be reproducible and must not commit or push changes. If safely isolating the experiment is not possible, document A/B as not run.
 ```
 
 ### Step 4 — Document Findings
@@ -245,6 +205,10 @@ Save synthesis report with:
   - Task `2026-11-30-HYKU-724-UPGRADE-BRANCH.md` (upgrade branch — this task can run in parallel)
 
 ---
+
+## Synthesis Report Template
+
+Save `summaries/2026-11-30-FACET-LIMITING-INVESTIGATION.md` before work. Record Step 0 outputs; exact add/remove commit hashes and full patches; affected paths; exact parent and submodule SHAs for 7.1.3 and 7.2.4; current M3 facet registration path; Solr request parameters including the `limit+1` behavior; the test fixture/data preconditions; A/B procedure and results or why not run; and a conclusion classified YES / NO / INCONCLUSIVE with evidence. No code changes or commits are permitted.
 
 ## Suggested Review Agent
 
