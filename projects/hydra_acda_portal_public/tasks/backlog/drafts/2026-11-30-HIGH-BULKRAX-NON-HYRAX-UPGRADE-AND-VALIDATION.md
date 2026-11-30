@@ -24,7 +24,7 @@ LaRita's Slack message explained that ACDA was using an older unreleased Bulkrax
 - PR: https://github.com/samvera/bulkrax/pull/1293
 - Guide: https://github.com/samvera/bulkrax/wiki/Using-Bulkrax-without-Hyrax
 - PR #1293 is now represented in Bulkrax `main` (merged upstream).
-- The message anticipated Bulkrax 10.1, but do not assume that release exists or is the correct target. Verify RubyGems and upstream tags at implementation time. As of this task's creation, the public release history showed 10.0.1 as the latest published release.
+- The message anticipated Bulkrax 10.1, but do not assume that release exists or is the correct target. Verify RubyGems and upstream tags at implementation time. RubyGems shows 10.0.1 was published November 9, 2026, while PR #1293 reached upstream main on November 19, 2026. Therefore 10.0.1 predates the PR merge and must not be presumed to contain those fixes; compare its source/tag with the PR commits. As of this task's creation, 10.0.1 is the latest published release.
 - ACDA's reviewed migration branch pinned commit `1960bacc48fbb48c5d6f697a9849ddb1a823f867` from `hydra-rails-7-support`. Confirm the current target branch's actual Gemfile and lockfile before changing anything.
 
 ## Scope
