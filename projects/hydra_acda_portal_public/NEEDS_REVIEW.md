@@ -16,6 +16,26 @@ Short-list of items flagged for planning review or human decision.
 
 ## Current entries
 
+### 2026-11-30 — ASAP production Ruby security update (no task)
+
+**What happened**: Tracy flagged an urgent production security reminder: update ACDA's production Docker base image to `FROM ruby:3.4.13` as soon as possible to remediate the Ruby vulnerability (CVE-2026-132825 / Ruby2shell). This is a priority reminder for the project status and review list, **not a request to create a separate task**.
+
+**What I already checked**:
+- The production root `Dockerfile` on the reviewed `main` branch uses `ruby:3.3.5`.
+- `hydra/Gemfile` also declares `ruby '3.3.5'`; leaving it unchanged would make the declared runtime inconsistent with the production image and can cause Bundler to reject the new Ruby.
+- `.circleci/config.yml` uses `cimg/ruby:3.3.5-browsers`; CI should be aligned with the patched runtime.
+- Review the development Dockerfile for consistency, but do not let non-production cleanup delay the production fix.
+
+**What needs follow-up**:
+1. Prioritize the production Dockerfile and Gemfile update to Ruby 3.4.13.
+2. Align CircleCI to Ruby 3.4.13 and check any other production build/runtime references.
+3. Build and validate the image; verify both web and worker containers run Ruby 3.4.13 and pass application smoke checks.
+4. Coordinate production rollout through the normal approval/deployment process.
+
+**Status**: OPEN — ASAP security priority. No task file requested or created. This should be addressed before the existing modernization and documentation drafts.
+
+
+
 ### 2026-11-19 — Bulkrax PR #1293: non-Hyrax path docs and fixes
 
 **What happened (contemporaneous Slack notice, 2026-11-19)**: The message was a direct follow-up to the ACDA/Bulkrax issue discussed during Notch8 office hours over Slack on November 18, the previous day. At 1:03 PM on November 19, LaRita Robinson told Tracy that she had added specs for Bulkrax's non-Hyrax path, documentation for that path, and commits that had existed only on the older branch to make moving to Bulkrax 10 more feasible. She explicitly said the PR was **not merged yet** and described the work as coming soon. At 1:09 PM she supplied PR [#1293](https://github.com/samvera/bulkrax/pull/1293) and the guide [Using Bulkrax without Hyrax](https://github.com/samvera/bulkrax/wiki/Using-Bulkrax-without-Hyrax). This is the historical state of the announcement, not the PR's current state.
