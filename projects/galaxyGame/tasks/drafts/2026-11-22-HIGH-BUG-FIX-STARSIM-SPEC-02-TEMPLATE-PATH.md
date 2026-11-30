@@ -342,7 +342,7 @@ Follow Step 0 of the Agent Dispatch Interface exactly. Record the outputs in the
 
 ### Step 1 — Check the starting point
 
-Confirm `galaxy_game/spec/services/star_sim/procedural_generator_output_contract_spec.rb` exists and contains the `key_collisions` helper and the shared setup from Part 1. Run it once and confirm the three Part 1 examples pass. If not, stop and report. Also record `git status --short` from the galaxyGame repo now, before editing anything; those entries are the baseline for the final comparison.
+Confirm `galaxy_game/spec/services/star_sim/procedural_generator_output_contract_spec.rb` exists and contains the `key_collisions` helper and the shared setup from Part 1. Run it once and confirm the three Part 1 examples pass. If not, stop and report. Also record `git status --short` from the galaxyGame repo now, before editing anything; those entries are the baseline for the final comparison. Also confirm that the shared setup in that file stubs `load_terraformable_templates` to return the `templates` let (look for `allow_any_instance_of(described_class).to receive(:load_terraformable_templates).and_return(templates)` in the top-level `before` block) and that `generator` is a lazy `let`, so Step 2's `templates` override takes effect. If the stub does not use `templates`, stop and report; do not rewire it.
 
 ### Step 2 — Add the template-path examples
 
@@ -419,6 +419,7 @@ Stop there. Committing the new examples and closing out this task wait for Tracy
 - The sketch cannot be adapted without changing application code
 - Any architectural decision is required
 - (Not a stop condition: a reproducible, expected failure of the new examples.)
+- Part 1's shared setup does not return the `templates` let from its `load_terraformable_templates` stub (report it; do not change Part 1 examples or rewire the setup)
 
 ---
 
