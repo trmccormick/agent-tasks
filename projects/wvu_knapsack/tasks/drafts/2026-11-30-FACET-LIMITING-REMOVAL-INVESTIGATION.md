@@ -93,7 +93,7 @@ The investigation must establish the actual history and integration of facet lim
 - The separate Samvera facet-limiting pull request may not have been present in the particular 7.2.1 revision tested. Its presence/absence must be established from the exact source revisions, not inferred from the release number.
 - The 7.1.3 and 7.2.0 observations are separate environment/version evidence. Do not attribute the empty 7.2.0 result area to facet limiting without a controlled comparison.
 
-The investigation must trace: (a) WVU parent-repository history and gitlink changes, (b) the exact `hyrax-webapp` Hyku commits used for each tested version, and (c) the relevant Samvera pull request/merge history. Determine when the facet-limiting implementation was introduced, which source repository/commit supplied it, and whether it was present in each tested revision. Separately assess whether any facet behavior is causally related to missing search-result documents.
+The investigation must trace: (a) WVU parent-repository history and gitlink changes, (b) the exact `hyrax-webapp` Hyku commits used for each tested version, and (c) the relevant Samvera pull request/merge history. The current WVU parent repository's `.gitmodules` points to `samvera/hyku.git` and declares `branch = 7.1-stable`; verify the historical `.gitmodules` and gitlink separately for each tested parent commit. Determine when the facet-limiting implementation was introduced, which source repository/commit supplied it, and whether it was present in each tested revision. Separately assess whether any facet behavior is causally related to missing search-result documents.
 
 **Important**: This task is READ-ONLY investigation. It does NOT implement any fixes, edit tracked application files, commit, or push. A disposable worktree/clone may be used only for an isolated, uncommitted experiment. If the investigation determines that facet limiting code needs to be restored or changed, that would be a separate implementation task.
 
@@ -224,7 +224,7 @@ Save synthesis report with:
 - **Blocks**: Decision on whether facet limiting code needs to be restored (separate implementation task if needed)
 - **Related**: 
   - Active task `2026-11-19-HIGH-BUG-HYKU-7.2.0-SEARCH-RESULTS-NOT-DISPLAYING.md` (search results issue — complementary investigation)
-  - Task `2026-11-30-HYKU-724-UPGRADE-BRANCH.md` (upgrade branch — this task can run in parallel)
+  - Task `2026-11-30-HYKU-724-UPGRADE-BRANCH.md` (upgrade branch — history tracing can proceed independently; any A/B experiment that needs the 7.2.4 candidate must wait until Task 1 creates and verifies that branch and its submodule gitlink. Do not switch the shared checkout or run concurrent branch-dependent tests.)
 
 ---
 
