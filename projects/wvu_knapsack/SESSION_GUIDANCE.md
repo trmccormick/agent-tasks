@@ -179,11 +179,12 @@ Please commit your changes or stash them before you switch branches.
 - `rm -rf` on directories you don't fully understand — May remove symlink targets or mount points
 - Any Docker volume cleanup (`docker volume rm`, `docker volume prune`) without checking what's mounted
 
-**Before running ANY git/filesystem cleanup on hykudev**:
-1. **Contact DevOps** to verify what directories are safe to remove
-2. Check if there's a snapshot/backup available
-3. Understand the mount structure: `mount | grep -E 'nfs|cifs|fuse'` to see what's mounted
-4. When in doubt, ask — recovery from accidental deletions can be time-consuming
+**Before running ANY git/filesystem cleanup or branch switch on hykudev**:
+1. **Coordinate with DevOps** and verify what directories are safe to remove or replace.
+2. Understand the mount structure: `mount | grep -E 'nfs|cifs|fuse'` to see what's mounted.
+3. A snapshot is not required merely to preserve the current development dataset: hykudev data can be reimported. Do not treat the existing dataset as irreplaceable.
+4. If the test needs hykudev returned to the 7.1.3 VM snapshot/baseline, request that restoration from the infrastructure group. Do not claim or attempt to perform an infrastructure snapshot restore independently.
+5. When in doubt about mounts, deployment state, or recovery, stop and ask.
 
 **Safe operations on hykudev**:
 - `git pull origin [branch]` — Safe, only updates tracked files
