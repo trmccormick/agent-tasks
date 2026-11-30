@@ -82,7 +82,7 @@ During the 7.2.0 upgrade work, facet limiting workaround code was removed from t
 - The code was later removed as part of a refactor to remove facet limiting workarounds
 - Need to verify if this removal is causing search/display issues on hykudev
 
-**Important**: This task is READ-ONLY investigation. It does NOT implement any fixes. If the investigation determines that facet limiting code needs to be restored, that would be a separate implementation task.
+**Important**: This task is READ-ONLY investigation. It does NOT implement any fixes, edit tracked application files, commit, or push. A disposable worktree/clone may be used only for an isolated, uncommitted experiment. If the investigation determines that facet limiting code needs to be restored, that would be a separate implementation task.
 
 ---
 
@@ -124,10 +124,12 @@ Compare facet configuration in catalog_controller.rb between 7.1.3 and 7.2.4:
 
 ```bash
 # On main (7.1.3) - check what facets are configured
-git -C hyrax-webapp show <7.1.3-submodule-SHA>:app/controllers/catalog_controller.rb | grep -A5 'add_facet_field'
+OLD_SHA=$(git ls-tree main hyrax-webapp | awk '{print $3}')
+git -C hyrax-webapp show ${OLD_SHA}:app/controllers/catalog_controller.rb | grep -A5 'add_facet_field'
 
 # On origin/main (which has newer infrastructure)
-git -C hyrax-webapp show <7.2.4-submodule-SHA>:app/controllers/catalog_controller.rb | grep -A5 'add_facet_field'
+UPGRADE_SHA=$(git ls-tree hyku-7.2.4-upgrade hyrax-webapp | awk '{print $3}')
+git -C hyrax-webapp show ${UPGRADE_SHA}:app/controllers/catalog_controller.rb | grep -A5 'add_facet_field'
 
 # Check Blacklight version in Gemfile.lock for both
 Do not assume Gemfile.lock is tracked: SESSION_GUIDANCE identifies it as a generated runtime artifact. Determine Blacklight versions from the actual resolved bundle/runtime or tracked dependency declarations for each exact submodule SHA.
@@ -161,6 +163,13 @@ Save synthesis report with:
 - Recommendation: Restore workaround code, or is upstream handling this differently now?
 
 ---
+
+## Investigation constraints
+
+- The currently documented architecture in SESSION_GUIDANCE.md says M3 dynamically adds/removes facets, static `to_prepare` hooks may execute too early, and Solr `facet.limit` alone does not create a More link: Solr must receive `limit+1`. The current solution intercepts the Solr request at request time. Treat this as a verified project constraint to investigate against, not a reason to assume the old workaround should return.
+- Compare exact parent-repository commits and their recorded submodule gitlink SHAs. Do not assume `origin/main` is the v7.2.4 upgrade branch; use `hyku-7.2.4-upgrade` only after Task 1 creates and verifies it.
+- For any A/B experiment, define the indexed-data precondition, exact facet names, configured limit, expected visible count, whether a More link appears, and boolean-facet behavior. Verify the Solr request itself to establish whether `limit+1` was sent. If the test collection is empty or mismatched, mark the result INCONCLUSIVE.
+- Keep the experiment read-only with respect to the shared checkout. No checkout of a temporary branch and no manual patching in the shared worktree.
 
 ## Acceptance Criteria
 
