@@ -172,7 +172,11 @@ docker exec web bash -c 'rails version'
 docker exec web bash -c 'bundle list | grep hyku'
 ```
 
-### Step 4 — Smoke Test Search and Facets
+### Step 4 — Import/Verify Representative Data, Then Smoke Test Search and Facets
+
+Allow sufficient time for the collection import and Solr indexing; this is not an instantaneous setup step. Use the representative large collection needed to exercise facet limiting. Do not use a small sample as proof that limiting works: it may not contain enough distinct values to reach the configured limit.
+
+Before testing, record the collection identity, imported record count, indexed record count, and evidence that indexing has completed. If the import/index is incomplete, the test is NOT READY and facet results are INCONCLUSIVE.
 
 ```bash
 # Run a named query with expected result count
@@ -199,9 +203,10 @@ After local Stack Car validation:
 1. Coordinate with Tracy/DevOps to take down the current hykudev deployment.
 2. Switch the VM deployment to the newly prepared branch using the documented VM procedure. Record the deployed WVU parent commit and `hyrax-webapp` gitlink SHA.
 3. Rebuild and bring up the VM using the established deployment procedure.
-4. Verify application startup, search returning records, and facet limiting on the VM. Record evidence and compare with the Stack Car results.
-5. If the test requires returning hykudev to its 7.1.3 VM snapshot/baseline, stop and request the infrastructure group to perform that restoration. The development data can be reimported; preserving the current dataset is not a prerequisite for branch testing.
-6. Record whether the VM result matches local behavior. A successful Stack Car run alone does not satisfy VM validation.
+4. Allow the required time to import the representative large collection and complete Solr indexing on the VM. Data can be reimported, but the import/indexing duration must be included in the test schedule. Record imported and indexed counts and confirm indexing is complete.
+5. Verify application startup, search returning records, and facet limiting on the VM using that large collection. Record evidence and compare with the Stack Car results. Do not treat a small dataset as a valid facet-limit test.
+6. If the test requires returning hykudev to its 7.1.3 VM snapshot/baseline, stop and request the infrastructure group to perform that restoration. The development data can be reimported; preserving the current dataset is not a prerequisite for branch testing.
+7. Record whether the VM result matches local behavior. A successful Stack Car run alone does not satisfy VM validation.
 
 ---
 
@@ -211,6 +216,7 @@ After local Stack Car validation:
 - [ ] hyrax-webapp points to the reviewed v7.2.4 commit SHA, using the existing `.gitmodules` pinning mode; record the full SHA and verify the parent repo diff contains only the intended gitlink update.
 - [ ] Local Stack Car starts without errors (`sh up.sc.local.sh` completes, containers running)
 - [ ] Before interpreting search, verify the queried Solr collection is the expected collection and contains indexed records. If empty or mismatched, mark the test inconclusive. With a populated correct collection, record query and actual result count.
+- [ ] Import and indexing of the representative large collection are complete before facet-limit validation; record imported/indexed record counts and indexing completion evidence. A small fixture is insufficient to verify facet limiting or More-link behavior.
 - [ ] No NameError or uninitialized constant errors in application logs
 - [ ] Human/DevOps VM validation on hykudev is completed and documented after local validation; startup, search records, and facet limiting are checked there. If not yet performed, task remains incomplete for production-readiness purposes.
 - [ ] Synthesis report saved to `summaries/2026-11-30-HYKU-724-UPGRADE-BRANCH.md` with pasted command output as evidence
@@ -256,7 +262,7 @@ After local Stack Car validation:
 
 ## Synthesis Report Template
 
-Save `summaries/2026-11-30-HYKU-724-UPGRADE-BRANCH.md` before work and update it after preflight, branch/submodule update, and Stack Car validation. Include Step 0 outputs; local/origin divergence; `.gitmodules` pinning mode; full tag and submodule SHAs; parent-repo diff; Stack Car build/log result; Solr collection identity and indexed-record precondition; query/result count or reason inconclusive; and each acceptance criterion disposition.
+Save `summaries/2026-11-30-HYKU-724-UPGRADE-BRANCH.md` before work and update it after preflight, branch/submodule update, and Stack Car validation. Include Step 0 outputs; local/origin divergence; `.gitmodules` pinning mode; full tag and submodule SHAs; parent-repo diff; Stack Car build/log result; Solr collection identity, imported/indexed record counts and indexing completion evidence; query/result count or reason inconclusive; facet limit and More-link observations on the representative large dataset; and each acceptance criterion disposition.
 
 ## Suggested Review Agent
 
