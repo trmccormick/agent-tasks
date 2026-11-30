@@ -21,7 +21,7 @@ Determine whether ACDA should continue as a custom Rails application using Bulkr
 
 The ACDA/Bulkrax non-Hyrax issue was discussed during Notch8 office hours over Slack on November 18, 2026. LaRita's November 19 message was a direct follow-up. Along with explaining her work on Bulkrax PR #1293 (non-Hyrax specs, documentation, and commits brought forward from the older branch), she said she believes ACDA may be the only application using Bulkrax in this particular way and recommended considering alternatives. A possible alternative name was initially recalled as Seeklight; Tracy now believes the product meant was Project Blacklight's Spotlight. Confirm this with LaRita rather than treating the identification as certain.
 
-**ACDA's actual role (clarified by Tracy, 2026-11-30):** ACDA is primarily a search/discovery portal. It indexes/describes records and links users to content hosted elsewhere; it is not intended to be its own preservation system. Evaluate discovery, metadata management, outbound linking, and ingestion of descriptive metadata. Do not assume ACDA must store or preserve source masters. Identify the purpose of any locally stored attachments or derivatives before making architectural assumptions.
+**ACDA's actual role (clarified by Tracy, 2026-11-30):** ACDA is primarily a search/discovery portal that aggregates descriptive data from multiple sources. One important source is WVU Libraries pages: ACDA pulls data from those pages, which WVU Libraries hosts. That is not the only source; ACDA also hosts some of the data/pages involved. The source of metadata, location of ACDA's public-facing page, and location of the underlying digital object may differ from record to record. ACDA is not intended to be its own comprehensive preservation system, but it is inaccurate to assume all content is externally hosted. Evaluate discovery, metadata aggregation/normalization, local data management, and links to source content. Map actual file/object responsibilities before assuming ACDA must preserve source masters.
 
 References:
 - Bulkrax PR #1293: https://github.com/samvera/bulkrax/pull/1293
@@ -51,14 +51,16 @@ References:
 
 - Document what ACDA currently relies on Blacklight for: Solr-backed search, facets, advanced search, result presentation, item pages, exports, and custom WVU interface components.
 - Compare retaining the existing Blacklight application with adding Spotlight as an engine. Spotlight is additive: assess its exhibit authoring, curated pages, collection landing pages, and storytelling features against actual ACDA needs.
-- Establish whether ACDA needs curated exhibits and editorial collection presentation, or primarily a searchable catalog with reliable links to externally hosted content. Do not assume Spotlight is necessary for core search/facets/outbound links.
+- Establish whether ACDA needs curated exhibits and editorial collection presentation, or primarily a searchable catalog aggregating multiple metadata sources with a mix of locally hosted pages/data and links to source content. Do not assume Spotlight is necessary for core search/facets.
 - Check Spotlight releases for compatibility with ACDA's Rails, Ruby, Blacklight, and Solr versions. Assess upgrade constraints and customization burden.
 - Identify whether ACDA needs a standalone public discovery portal even if metadata processing or source content hosting changes.
 
-### 3. Ownership and data boundaries
+### 3. Ownership, source, and hosting boundaries
 
-- Map the boundary between ACDA's own metadata/index/access data and content hosted/preserved by partner institutions or external systems.
-- Identify what ACDA actually stores locally (for example metadata, thumbnails/derivatives, access-control records, interface assets, or temporary import files) and the purpose/retention expectations for each.
+- Map all significant data sources, including the WVU Libraries pages from which ACDA pulls data, and identify other sources rather than treating WVU as the only source.
+- For each source, distinguish: where source metadata originates; what ACDA harvests or receives; what ACDA normalizes and stores; what ACDA indexes in Solr; which public-facing pages ACDA hosts; and where the underlying digital object is hosted and preserved.
+- Account for the mixed model: some data/pages are hosted by ACDA, some source pages/content are hosted by WVU Libraries, and other records may point to other external systems. Do not classify every record as an outbound link or every item as externally hosted.
+- Identify what ACDA actually stores locally (for example descriptive metadata, access-control records, page content, thumbnails/derivatives, interface assets, or temporary import files) and the purpose/retention expectations for each.
 - Do not treat ActiveStorage adoption as evidence that ACDA is becoming a preservation repository. Do not assume preservation-master storage, fixity, format migration, or archival storage workflows are ACDA requirements unless stakeholders confirm them.
 - Verify outbound URL stability, link validation/repair expectations, source attribution, and behavior when partner content moves or becomes unavailable.
 
@@ -77,7 +79,7 @@ References:
 
 1. A comparison matrix covering Bulkrax, a focused custom ingestion pipeline, and credible alternative platforms/tools.
 2. A Blacklight versus Blacklight+Spotlight discovery fit assessment.
-3. A data-ownership map distinguishing ACDA metadata/indexes and local derivatives from externally hosted source content.
+3. A source-and-hosting map distinguishing harvested metadata, ACDA-managed metadata/indexes/pages, WVU Libraries-hosted pages, other source systems, and the location of underlying digital objects.
 4. A conditional Seeklight/JSTOR assessment only if LaRita confirms that product was intended.
 5. A capability map showing which ACDA requirements each option covers, partially covers, or does not cover.
 6. An effort/risk/operational-cost assessment, including institutional and vendor dependencies.
@@ -89,7 +91,7 @@ References:
 - ACDA is a standalone Rails application, not Knapsack.
 - Do not conflate Bulkrax, Blacklight, Spotlight, JSTOR Seeklight, and JSTOR Digital Stewardship; they serve different roles.
 - Spotlight extends Blacklight; it does not replace it.
-- Do not assume ACDA needs to become a preservation repository; verify the actual data and file responsibilities.
+- Do not assume ACDA needs to become a preservation repository; verify the actual data and file responsibilities. Equally, do not assume ACDA is only a directory of externally hosted content: it aggregates multiple sources and hosts some of its own data/pages.
 - Do not assume JSTOR participation or product access is available to ACDA; investigate only if Seeklight is confirmed.
 - Do not remove Bulkrax, Blacklight, Solr, or the custom Rails application as part of this research task.
 - Do not add Hyrax solely to preserve Bulkrax compatibility.
@@ -102,7 +104,7 @@ References:
 - [ ] LaRita confirms whether she meant Spotlight or JSTOR Seeklight.
 - [ ] Bulkrax continuation and credible alternatives are compared against ACDA's real requirements.
 - [ ] Blacklight alone is compared with Blacklight+Spotlight against ACDA's actual discovery needs.
-- [ ] ACDA's metadata/indexing responsibilities are distinguished from externally hosted source content and preservation.
+- [ ] The multiple source systems and mixed local/external hosting pattern are mapped, including WVU Libraries pages, ACDA-hosted data/pages, and underlying digital-object locations.
 - [ ] Data portability and migration implications are assessed.
 - [ ] Recommendation distinguishes confirmed capabilities from assumptions and requires stakeholder approval before implementation.
 
