@@ -1,6 +1,6 @@
 # Needs Review
 
-Short-list of items flagged for Claude (planning review) or human decision.
+Short-list of items flagged for planning review or human decision.
 
 ---
 
@@ -35,7 +35,6 @@ Short-list of items flagged for Claude (planning review) or human decision.
 
 **Status**: RESOLVED as an upstream-waiting item (2026-11-30): PR #1293 was subsequently merged into upstream main; this does not change the historical fact that it was still open when LaRita messaged at 1:03 PM. OPEN as an ACDA implementation/upgrade task; see `tasks/backlog/drafts/2026-11-30-HIGH-BULKRAX-NON-HYRAX-UPGRADE-AND-VALIDATION.md`.
 
-
 ### 2026-11-30 — Strategic alternatives: Bulkrax, Blacklight, and Spotlight
 
 **What happened**: In the November 18 Notch8 office-hours discussion over Slack, the ACDA/Bulkrax non-Hyrax issue was raised. LaRita Robinson's November 19 message was a direct follow-up. In addition to describing her non-Hyrax specs/documentation and PR #1293 work, she said she believes ACDA may be the only application using Bulkrax this way and advised considering alternatives. The possible alternative name was initially recalled as “Seeklight,” but Tracy now believes the product meant was **Spotlight**, the Project Blacklight Rails engine. This identification is plausible but should be confirmed with LaRita before treating it as her exact recommendation.
@@ -44,19 +43,38 @@ Short-list of items flagged for Claude (planning review) or human decision.
 
 **What I already checked**:
 - Project Blacklight Spotlight is a Rails engine that extends Blacklight. It adds exhibit/curation and collection-presentation capabilities; it is not a replacement for Blacklight and is not a preservation repository.
-- Because ACDA aggregates descriptive data from multiple sources—including WVU Libraries pages—and has a mix of locally hosted data/pages and externally hosted content, compare the current Blacklight discovery layer with Blacklight plus Spotlight. Spotlight may be useful for curated exhibits, thematic collection pages, and partner-facing presentation, but it should not be assumed necessary for ordinary search, facets, or links to source content.
+- Compare current Blacklight with Blacklight plus Spotlight for curated exhibits, thematic collection pages, and partner-facing presentation. Do not assume Spotlight is necessary for ordinary search or facets.
 - JSTOR Seeklight is a separate product: an AI-assisted archival processing/description tool within JSTOR Digital Stewardship Services. Do not conflate it with Spotlight. Reopen Seeklight research only if LaRita confirms that was the product she meant.
 - Bulkrax's upstream non-Hyrax test coverage is limited and does not by itself establish that ACDA's full workflow is supported.
 
 **What needs a second opinion / decision**:
 1. Confirm the extent to which ACDA is an exceptional non-Hyrax Bulkrax use case and what upstream support/maintenance can realistically be expected.
-2. Compare staying with Bulkrax against a focused ACDA-owned CSV/import/export pipeline and other ingestion approaches, without assuming ACDA needs a preservation repository.
+2. The ACDA Bulkrax upgrade is required regardless of this strategic exploration. Assess long-term maintenance options only as a separate future decision; do not make replacing Bulkrax a prerequisite for or substitute for the required upgrade.
 3. Confirm with LaRita whether she meant Project Blacklight Spotlight or JSTOR Seeklight.
 4. Compare current Blacklight with Blacklight+Spotlight against ACDA's actual discovery needs: search, facets, result/item pages, external content links, partner/collection landing pages, and curated exhibits.
-5. Establish whether ACDA needs curated exhibit authoring and collection storytelling, or primarily a searchable catalog with outbound links. Do not assume Spotlight is needed simply because it is available.
-6. Map the multiple data sources and hosting boundaries: which metadata is harvested from WVU Libraries pages and other sources, which records/pages/data ACDA hosts itself, and where each underlying digital object is hosted and preserved. Distinguish source metadata, ACDA's normalized/indexed representation, ACDA public pages, local files/derivatives, and linked objects. Do not assume a single hosting pattern or design a preservation workflow for ACDA unless requirements say one is needed.
+5. Establish whether ACDA needs curated exhibit authoring and collection storytelling, or primarily a searchable catalog with mixed local and external content. Do not assume Spotlight is needed.
+6. Map the multiple data sources and hosting boundaries: metadata from WVU Libraries and other sources, records/pages/data ACDA hosts itself, and locations of underlying digital objects.
 7. Assess Spotlight version compatibility with ACDA's Rails/Ruby versions, Solr/Blacklight configuration, upgrade burden, and customization effort.
 8. Keep JSTOR Seeklight as a distinct, conditional alternative only if confirmed; it is not the same product as Spotlight.
-9. Keep PostgreSQL/ActiveRecord migration findings separate from the platform decision; the migration may improve data portability even if the final discovery direction changes.
+9. Keep PostgreSQL/ActiveRecord migration findings separate from the platform/presentation exploration.
 
-**Status**: OPEN — strategic research and stakeholder clarification required. No platform replacement, Seeklight adoption, or Bulkrax removal is authorized by this entry. See `tasks/backlog/drafts/2026-11-30-HIGH-ARCHITECTURE-OPTIONS-BULKRAX-BLACKLIGHT-SEEKLIGHT.md` (filename retained; scope now centers on Spotlight).
+**Status**: OPEN — strategic research and stakeholder clarification required. No Spotlight adoption, Seeklight adoption, or platform replacement is authorized. The required Bulkrax upgrade remains a separate workstream. See `tasks/backlog/drafts/2026-11-30-HIGH-ARCHITECTURE-OPTIONS-BULKRAX-BLACKLIGHT-SEEKLIGHT.md`.
+
+### 2026-11-30 — ACDA project wiki, history, and educational audience
+
+**What happened**: Tracy clarified that ACDA needs a durable project wiki, with the wiki serving as the source of project intent and task files kept lightweight. The project history and what the portal actually does need to be documented, not left scattered across task drafts and an outdated README.
+
+**What I already checked**:
+- The public application README describes ACDA's purpose and early history but also contains outdated implementation details (ActiveFedora, Fedora, the old Acda model, Sidekiq/Redis and old service assumptions). It should not be treated as current architecture.
+- The current public educational resources page has scavenger hunts and teacher guides for grades 6–8 and 9–12, plus a middle-school Civil Rights lesson and a high-school post-WWII lesson. Middle- and high-school students are therefore confirmed audiences, but not the only audiences.
+- Public project sources document the 2021 NEH planning grant, April 2022 prototype debut, 2023 NEH expansion grant, and 2025 Congressional Archives for Education initiative.
+- The initial 2022 prototype announcement names three partners; the current Partners page lists a broader group.
+- A first set of wiki pages has been created under `wiki/` in this project folder: overview, history, educational mission/audience, what the portal does, and data sources/content responsibilities. See [wiki/README.md](wiki/README.md).
+
+**What needs a second opinion / decision**:
+1. Confirm the canonical publication location for the wiki. The current pages are in the agent-tasks project workspace; GitHub denied creation of a documentation branch in the application repository, so they have not been published there.
+2. Reconcile Praneeth Byna's requested final-day handoff notes with repository commits, branches, and open work when received.
+3. Review the historical project white paper and current grant/project materials in more depth before expanding the timeline.
+4. Map each partner/source system's CSV schema, URL patterns, supplied thumbnails, downloadable files, and object-hosting responsibilities.
+
+**Status**: OPEN — initial wiki foundation created in the project workspace; publication location and deeper partner/system documentation remain to be resolved.
