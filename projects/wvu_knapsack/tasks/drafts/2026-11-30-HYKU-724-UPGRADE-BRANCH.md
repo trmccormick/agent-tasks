@@ -73,6 +73,10 @@ This file remains a draft in tasks/drafts/. It is not approved for backlog or di
 
 ---
 
+## Security mitigation while upgrade is pending
+
+The upstream advisory identifies Hyku releases 5.1.0 through 7.2.3 as affected. If the dev or production instance remains on an affected version while upgrade work is pending, coordinate with Tracy/DevOps to block `POST /admin/users/*/activate` at the reverse proxy as an interim mitigation. Do not change proxy configuration as part of this branch task; record whether the mitigation is already in place and escalate if not. This task does not authorize deployment or production changes.
+
 ## Problem
 
 Hyku 7.2.4 was released with a **Critical (9.1/10)** security fix: tenant admins can reset passwords of users in other tenants through the Activate button on Manage Users (GHSA-cgm5-xvgr-jq5g). All releases from 5.1.0 to 7.2.3 are affected. Multi-tenant sites should upgrade.
@@ -133,12 +137,18 @@ git checkout -b hyku-7.2.4-upgrade origin/main
 # Remove Gemfile.lock in submodule before updating (per SESSION_GUIDANCE.md)
 rm -f hyrax-webapp/Gemfile.lock
 
-# Update submodule to v7.2.4 tag
-git submodule update --init --recursive hyrax-webapp
-cd hyrax-webapp && git checkout v7.2.4 && cd ..
+# Resolve and record the upstream release tag before changing the gitlink
+git -C hyrax-webapp fetch --tags
+git -C hyrax-webapp rev-parse 'v7.2.4^{commit}'
 
-# Record the new submodule commit
+# SHA-pinned mode: after approval, update the submodule to the reviewed full SHA.
+# Branch-following mode: preserve the configured stable branch; do not checkout
+# a detached tag or rewrite .gitmodules without explicit approval.
+# If the v7.2.4 target conflicts with the configured mode, STOP and ask Tracy.
+
+# Record resulting pointer and verify the submodule working tree
 git submodule status hyrax-webapp
+git -C hyrax-webapp status --short
 ```
 
 ### Step 3 — Verify Local Stack Car Start
@@ -175,8 +185,8 @@ Save synthesis report with:
 
 ## Acceptance Criteria
 
-- [ ] Branch `hyku-7.2.4-upgrade` exists, branched from `origin/main` (verified via `git merge-base --is-ancestor origin/main hyku-7.2.4-upgrade (must exit 0); also record `git rev-list --count hyku-7.2.4-upgrade..origin/main` (must be 0)` showing 0 commits behind)
-- [ ] hyrax-webapp submodule points to Hyku v7.2.4 tag (verified via `git submodule status hyrax-webapp` showing `v7.2.4`)
+- [ ] Branch `hyku-7.2.4-upgrade` exists, branched from `origin/main` (verified by `git merge-base --is-ancestor origin/main hyku-7.2.4-upgrade` exiting 0 and `git rev-list --count hyku-7.2.4-upgrade..origin/main` returning 0)
+- [ ] hyrax-webapp points to the reviewed v7.2.4 commit SHA, using the existing `.gitmodules` pinning mode; record the full SHA and verify the parent repo diff contains only the intended gitlink update.
 - [ ] Local Stack Car starts without errors (`sh up.sc.local.sh` completes, containers running)
 - [ ] Before interpreting search, verify the queried Solr collection is the expected collection and contains indexed records. If empty or mismatched, mark the test inconclusive. With a populated correct collection, record query and actual result count.
 - [ ] No NameError or uninitialized constant errors in application logs
