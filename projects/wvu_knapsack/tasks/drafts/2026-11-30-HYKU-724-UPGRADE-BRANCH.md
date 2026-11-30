@@ -182,14 +182,26 @@ docker exec web bash -c "unset DATABASE_URL && RAILS_ENV=production rails runner
 # Expected: no NameError, no uninitialized constant errors
 ```
 
-### Step 5 — Document Findings
+### Step 5 — Document Local Findings
 
 Save synthesis report with:
 - Branch creation commit hash
 - New hyrax-webapp submodule commit
-- Stack Car start result (success/failure with error output)
+- Stack Car build/start result (success/failure with error output)
 - Search smoke test result (query used, expected vs actual count)
-- Any errors or warnings encountered
+- Facet-limit behavior and any errors or warnings encountered
+
+### Step 6 — Controlled hykudev VM Validation (Human / DevOps Only)
+
+This step is required before treating the upgrade as ready for production, but it is not agent-executable. Agents must not access or operate the VM; provide the exact branch, revisions, build instructions, test checklist, and expected observations for Tracy/DevOps.
+
+After local Stack Car validation:
+1. Coordinate with Tracy/DevOps to take down the current hykudev deployment.
+2. Switch the VM deployment to the newly prepared branch using the documented VM procedure. Record the deployed WVU parent commit and `hyrax-webapp` gitlink SHA.
+3. Rebuild and bring up the VM using the established deployment procedure.
+4. Verify application startup, search returning records, and facet limiting on the VM. Record evidence and compare with the Stack Car results.
+5. If the test requires returning hykudev to its 7.1.3 VM snapshot/baseline, stop and request the infrastructure group to perform that restoration. The development data can be reimported; preserving the current dataset is not a prerequisite for branch testing.
+6. Record whether the VM result matches local behavior. A successful Stack Car run alone does not satisfy VM validation.
 
 ---
 
@@ -200,6 +212,7 @@ Save synthesis report with:
 - [ ] Local Stack Car starts without errors (`sh up.sc.local.sh` completes, containers running)
 - [ ] Before interpreting search, verify the queried Solr collection is the expected collection and contains indexed records. If empty or mismatched, mark the test inconclusive. With a populated correct collection, record query and actual result count.
 - [ ] No NameError or uninitialized constant errors in application logs
+- [ ] Human/DevOps VM validation on hykudev is completed and documented after local validation; startup, search records, and facet limiting are checked there. If not yet performed, task remains incomplete for production-readiness purposes.
 - [ ] Synthesis report saved to `summaries/2026-11-30-HYKU-724-UPGRADE-BRANCH.md` with pasted command output as evidence
 
 ---
@@ -234,7 +247,7 @@ Save synthesis report with:
   - Resolution of dirty hyrax-webapp submodule state (must be explained or stashed)
   - Fetch from origin/main to get latest infrastructure changes
   - Human authorization for commit and push after reviewer GO
-- **Blocks**: Production upgrade to 7.2.4 on hykudev VM
+- **Blocks**: Production upgrade to 7.2.4. Controlled hykudev VM validation is required after Stack Car testing and must be performed by Tracy/DevOps, not an agent.
 - **Related**: 
   - Active task `2026-11-19-HIGH-BUG-HYKU-7.2.0-SEARCH-RESULTS-NOT-DISPLAYING.md` (search results issue — this task does NOT investigate facet limiting, only verifies search works after upgrade)
   - Task `2026-11-30-FACET-LIMITING-REMOVAL-INVESTIGATION.md` (separate investigation task for facet limiting impact)
