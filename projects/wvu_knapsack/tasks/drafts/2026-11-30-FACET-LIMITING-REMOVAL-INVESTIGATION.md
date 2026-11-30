@@ -187,7 +187,7 @@ Save synthesis report with:
 
 - The currently documented architecture in SESSION_GUIDANCE.md says M3 dynamically adds/removes facets, static `to_prepare` hooks may execute too early, and Solr `facet.limit` alone does not create a More link: Solr must receive `limit+1`. The current solution intercepts the Solr request at request time. Treat this as a verified project constraint to investigate against, not a reason to assume the old workaround should return.
 - Compare exact parent-repository commits and their recorded submodule gitlink SHAs. Do not assume `origin/main` is the v7.2.4 upgrade branch; use `hyku-7.2.4-upgrade` only after Task 1 creates and verifies it.
-- For any A/B experiment, define the indexed-data precondition, exact facet names, configured limit, expected visible count, whether a More link appears, and boolean-facet behavior. Verify the Solr request itself to establish whether `limit+1` was sent. If the test collection is empty or mismatched, mark the result INCONCLUSIVE.
+- For any A/B experiment, use a representative large collection. Importing records and completing Solr indexing can take substantial time, so schedule that time explicitly and do not start facet conclusions until indexing is complete. A small sample may not contain enough distinct values to exercise the limit and More link; it is insufficient evidence. Record imported and indexed record counts, indexing completion, exact facet names, configured limit, expected visible count, whether a More link appears, and boolean-facet behavior. Verify the Solr request itself to establish whether `limit+1` was sent. If the collection is empty, small, still indexing, or mismatched, mark facet-limit results INCONCLUSIVE.
 - Keep the experiment read-only with respect to the shared checkout. No checkout of a temporary branch and no manual patching in the shared worktree.
 
 ## Acceptance Criteria
@@ -196,6 +196,7 @@ Save synthesis report with:
 - [ ] List of all files affected by the facet limiting removal is documented
 - [ ] Facet-limiting implementation comparison uses exact WVU parent commits and Hyku gitlink SHAs for 7.1.3, tested 7.2.0, tested 7.2.1 (if available), and the 7.2.4 candidate (with pasted evidence)
 - [ ] Local A/B comparison results are documented (if Stack Car test was possible)
+- [ ] A/B facet behavior is tested against a representative large collection after import and Solr indexing complete; imported/indexed counts and completion evidence are recorded. Small or incomplete datasets are explicitly INCONCLUSIVE for limit/More-link behavior.
 - [ ] Clear determination: Did upstream facet limiting replace the WVU-specific customization in the exact tested versions, and is there evidence of a facet-specific regression? (YES/NO/INCONCLUSIVE with evidence)
 - [ ] Recommendation provided: Confirm upstream replacement or identify a narrowly scoped missing behavior; restoration is not presumed.
 - [ ] Synthesis report saved to `summaries/2026-11-30-FACET-LIMITING-INVESTIGATION.md` with pasted command output as evidence
