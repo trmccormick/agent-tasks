@@ -21,6 +21,19 @@ The reviewed `feature/postgres-migration` branch:
 
 At review time this branch was 45 commits ahead of `main` and 3 commits behind. Recheck current SHAs and divergence before reconciliation. No actual environment data migration or production cutover has been verified by this review.
 
+## Architecture decision now required
+
+LaRita's November 19 follow-up also raised a strategic concern: she believes ACDA may be the only application using Bulkrax in this particular non-Hyrax way and advised considering alternatives. The November 18 Notch8 office-hours discussion is the origin of this concern; the November 19 Slack note and PR #1293 were a direct follow-up, not a generic upstream announcement.
+
+Do not treat upgrading Bulkrax as an automatic decision. Before committing to it, compare the long-term cost and supportability of:
+- Continuing with Bulkrax's non-Hyrax path and ACDA's custom ActiveRecord object factory.
+- Replacing Bulkrax with a narrower ACDA-owned CSV/import-export pipeline or another supported ingestion approach.
+- Adopting or integrating another repository/collection-management or stewardship platform where that better fits ACDA's requirements.
+
+Also assess LaRita's suggestion of exploring Seeklight. Be precise about product fit: JSTOR Seeklight is an AI-assisted archival processing/description tool within JSTOR Digital Stewardship Services, not a drop-in replacement for Blacklight. Assess whether ACDA could become or participate in a Seeklight-centered project/workflow, what JSTOR Stewardship capabilities would be involved, and whether that changes the need for a custom public discovery application. Do not assume that Seeklight replaces Blacklight's search interface or that ACDA has access/eligibility; verify directly.
+
+The Bulkrax upgrade draft remains useful as a technical compatibility work package, but its implementation should be informed by this architecture review. No platform migration or replacement is authorized by this research task.
+
 ## Review findings requiring work
 
 1. **Bulkrax non-Hyrax integration:** This work follows the ACDA/Bulkrax issue raised during Notch8 office hours over Slack on November 18, 2026; LaRita's November 19 message was a direct follow-up to that discussion. ACDA pins an older commit from `hydra-rails-7-support`. LaRita's November 19, 1:03 PM Slack message said PR #1293 was not merged yet; it was subsequently merged into Bulkrax `main` later on November 19 (merge commit `6041819e0ef2c34f04c7a831f1b291343503a012`). Review the non-Hyrax guide and select a real released version only after checking release contents. Do not assume the anticipated 10.1 release exists.
@@ -51,6 +64,7 @@ These are review findings and work items, not proof that all are confirmed produ
 5. Identifier assignment and uniqueness.
 6. PostgreSQL/ActiveStorage migration integrity and cutover readiness.
 7. Reconcile the PostgreSQL migration branch with current main.
+8. Evaluate Bulkrax alternatives and the longer-term Blacklight / Seeklight / JSTOR Stewardship direction before treating the Bulkrax upgrade as the default path.
 
 ## Required project guardrails
 
