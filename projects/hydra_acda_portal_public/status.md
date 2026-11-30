@@ -70,6 +70,17 @@ The current branch review and draft work packages preserve some of the implement
 - Keep task files lightweight; project history, rationale, and architectural intent belong in the wiki.
 - Retired legacy tasks and reasons are recorded in `tasks/retired/2026-11-30-RETIRED-STALE-LEGACY-TASKS.md`.
 
+## Wiki documentation continuation — draft work packages
+
+The initial wiki pages are a starting point, not yet a fully verified project reference. The following documentation-only drafts are staged for Qwen review/execution after human approval. They target the wiki under this `agent-tasks` project folder; they do not authorize writes to the WVU Libraries application repository.
+
+1. `tasks/backlog/drafts/2026-11-30-MEDIUM-DOCUMENTATION-VERIFY-PROJECT-HISTORY-AND-EDUCATIONAL-MISSION.md` — verify project origin, timeline, audiences, and grades 6–8 / 9–12 educational resources.
+2. `tasks/backlog/drafts/2026-11-30-MEDIUM-DOCUMENTATION-MAP-PUBLIC-PORTAL-USER-EXPERIENCE.md` — document verified public search, browse, record, educational, and media journeys.
+3. `tasks/backlog/drafts/2026-11-30-HIGH-DOCUMENTATION-PARTNER-CSV-INGESTION-AND-ASSET-PROCESSING.md` — document partner-provided CSVs, Sarah's upload, Bulkrax import, custom downstream processing, and partner-specific assets.
+4. `tasks/backlog/drafts/2026-11-30-HIGH-DOCUMENTATION-ARCHITECTURE-AND-MODERNIZATION-HISTORY.md` — distinguish legacy, default-branch, migration-branch, and intended architecture.
+
+Run these sequentially, not as a parallel wiki rewrite. Each task requires evidence, updates to wiki navigation, and unresolved questions in `NEEDS_REVIEW.md`. Keep all tasks in draft status until Tracy reviews and approves them through the normal task lifecycle. Qwen should receive one approved task at a time.
+
 ## Current draft work packages
 
 1. Bulkrax non-Hyrax upgrade and validation.
