@@ -193,7 +193,7 @@ Save synthesis report with:
 - New hyrax-webapp submodule commit
 - Stack Car build/start result (success/failure with error output)
 - Search smoke test result (query used, expected vs actual count)
-- Facet-limit behavior and any errors or warnings encountered. Current 7.2.0 demo screenshots show five values plus `more »` for Location, People Represented, and Subject. Follow-up observation: clicking a facet value also fails to display records. Treat facet rendering as working, and test initial and facet-filtered result retrieval separately.
+- Facet-limit behavior and any errors or warnings encountered. Current 7.2.0 demo screenshots show five values plus `more »` for Location, People Represented, and Subject. Clicking a facet value also fails to display records. A separate 2026-11-30 collection-page test shows the `Christine Weiss Daugherty Papers` collection's Works (3) and all three work cards successfully. Treat collection-scoped display as a working control case; compare its request path with initial and facet-filtered global search.
 
 ### Step 6 — Controlled hykudev VM Validation (Human / DevOps Only)
 
@@ -215,7 +215,8 @@ After local Stack Car validation:
 - [ ] Branch `hyku-7.2.4-upgrade` exists, branched from `origin/main` (verified by `git merge-base --is-ancestor origin/main hyku-7.2.4-upgrade` exiting 0 and `git rev-list --count hyku-7.2.4-upgrade..origin/main` returning 0)
 - [ ] hyrax-webapp points to the reviewed v7.2.4 commit SHA, using the existing `.gitmodules` pinning mode; record the full SHA and verify the parent repo diff contains only the intended gitlink update.
 - [ ] Local Stack Car starts without errors (`sh up.sc.local.sh` completes, containers running)
-- [ ] Before interpreting search, verify the queried Solr collection is the expected collection and contains indexed records. If empty or mismatched, mark the test inconclusive. With a populated correct collection, record query and actual result count. Also click at least one populated facet value and record the resulting URL/request, selected filter, Solr document count, and whether result documents render; this path is reported to fail too.
+- [ ] Compare the working collection-scoped Works listing (3 visible records in the 2026-11-30 screenshots) against the failing initial global search and facet-filtered global search. Capture each request/endpoint, selected Solr collection/core where applicable, query and filters, document count/returned documents, and rendering outcome. Do not assume the collection view uses the same retrieval path as global search.
+- [ ] Before interpreting global search, verify the queried Solr collection is the expected collection and contains indexed records. If empty or mismatched, mark the search test inconclusive. Record initial query and actual result count; click at least one populated facet and record its URL/request, selected filter, Solr document count, and whether result documents render.
 - [ ] Import and indexing of the representative large collection are complete before any additional facet-limit validation; record imported/indexed counts. Existing 7.2.0 screenshots already demonstrate populated, five-value limited facets with `more »` for Location, People Represented, and Subject. Do not reopen facet limiting as the presumed cause of the empty main results pane.
 - [ ] No NameError or uninitialized constant errors in application logs
 - [ ] Human/DevOps VM validation on hykudev is completed and documented after local validation; startup, search records, and facet limiting are checked there. If not yet performed, task remains incomplete for production-readiness purposes.
