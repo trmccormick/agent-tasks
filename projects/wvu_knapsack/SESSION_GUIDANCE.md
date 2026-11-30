@@ -350,9 +350,10 @@ The current local production smoke test (`docker-compose.local.yml`) runs contai
 - Once the PR merges, update the submodule reference and remove the remaining workaround in its own commit (per status.md that is the BlacklightAdvancedSearch shim, REPORTED: `e313f91`)
 
 ### Facet Limiting / Search
+- **Version history (reported by Tracy):** WVU's 7.1.3 production implementation used WVU-specific facet-limiting code. For the 7.2.0 upgrade, that local customization was removed because equivalent facet-limiting functionality had been incorporated upstream in the Samvera Hyku/Hyrax stack. The tested 7.2.0 demo still displayed populated, limited facets. Do not describe the 7.2.0 change as simply removing facet limiting; it was a replacement of the WVU customization with upstream behavior. Verify exact PR/merge commits and submodule gitlink SHAs before making claims about a specific 7.2.x revision.
 - M3 (Marc Metadata Profiles) dynamically adds/removes facets at runtime. Static `to_prepare` hooks may run before M3 loads.
-- Solr `facet.limit` alone does NOT cause "more" links — Solr must receive `limit+1` to trigger the link.
-- Current solution intercepts at Solr request time to inject limit globally (works with any M3 profile).
+- Solr `facet.limit` alone does NOT cause "more" links — Solr must receive `limit+1` to trigger the link. When analyzing a version, identify whether this behavior comes from WVU custom code or upstream Hyku/Hyrax/Blacklight code.
+- Do not assume that populated facets imply result documents were returned. Diagnose the Solr collection/index, query response documents, and facet parameters separately.
 
 ### Storage Architecture
 - Uploaded files are stored on disk, not Fedora. Data mounts in `./data/` are critical for persistence.
