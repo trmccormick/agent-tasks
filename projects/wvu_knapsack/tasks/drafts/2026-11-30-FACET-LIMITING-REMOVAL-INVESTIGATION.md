@@ -85,15 +85,15 @@ Local development runs the WVU Knapsack on Stack Car. Use `up.sc.local.sh` / `do
 
 ## Problem
 
-The investigation must establish the actual history and integration of facet limiting across the WVU Knapsack and its Hyku submodule. Do not assume from version numbers alone that the feature was absent or removed.
+The investigation must establish the replacement history and integration of facet limiting across the WVU Knapsack and its Hyku submodule. The known sequence is: WVU-specific facet-limiting code was used on 7.1.3, then removed from the WVU customization layer for 7.2.0 because equivalent functionality had been incorporated upstream. Verify this sequence against exact commits and the upstream PR; do not describe 7.2.0 as having lost facet limiting.
 
 **Known behavior reported by Tracy:**
-- **7.1.3 production baseline** at `digitalhistory.lib.wvu.edu`: catalog homepage loads; search results show records; facet navigation is populated. Location and People Represented facets show five initial values with a `More »` link and result counts.
-- **7.2.0 demo environment** at `demo-hykudev.lib.wvu.edu`: runtime footer identifies Hyku v7.2.0 with Hyrax v5.3.0. The application boots; the search-results view loads; facets are populated and have facet-limiting behavior; however, the result-document area is empty. Tracy reports that facet limiting was present in the 7.2.0 test.
-- The separate Samvera facet-limiting pull request may not have been present in the particular 7.2.1 revision tested. Its presence/absence must be established from the exact source revisions, not inferred from the release number.
-- The 7.1.3 and 7.2.0 observations are separate environment/version evidence. Do not attribute the empty 7.2.0 result area to facet limiting without a controlled comparison.
+- **7.1.3 production baseline** at `digitalhistory.lib.wvu.edu`: catalog homepage loads; search results show records; facet navigation is populated. Location and People Represented facets show five initial values with a `More »` link and result counts. This version uses WVU's own/custom facet-limiting implementation.
+- **7.2.0 demo environment** at `demo-hykudev.lib.wvu.edu`: runtime footer identifies Hyku v7.2.0 with Hyrax v5.3.0. The application boots; the search-results view loads; facets are populated and facet limiting is present; however, the result-document area is empty. Tracy clarifies that the WVU-specific facet-limiting code used on 7.1.3 was removed for 7.2.0 because equivalent functionality had been incorporated upstream. The observed 7.2.0 facet behavior is therefore expected to come from the upstream implementation, not the removed WVU customization.
+- **7.2.1 tested revision**: the separate Samvera facet-limiting pull request may not have been included in the exact revision tested. Verify the PR merge commit and the precise `hyrax-webapp` gitlink used in that test; do not infer inclusion or absence from the version label alone.
+- The 7.1.3 and 7.2.0 observations are separate environment/version evidence. Do not attribute the empty 7.2.0 result area to facet limiting without evidence. The existence of populated/limited facets does not establish that the result-document query returned documents.
 
-The investigation must trace: (a) WVU parent-repository history and gitlink changes, (b) the exact `hyrax-webapp` Hyku commits used for each tested version, and (c) the relevant Samvera pull request/merge history. The current WVU parent repository's `.gitmodules` points to `samvera/hyku.git` and declares `branch = 7.1-stable`; verify the historical `.gitmodules` and gitlink separately for each tested parent commit. Determine when the facet-limiting implementation was introduced, which source repository/commit supplied it, and whether it was present in each tested revision. Separately assess whether any facet behavior is causally related to missing search-result documents.
+The investigation must trace: (a) WVU parent-repository history and gitlink changes, (b) the exact `hyrax-webapp` Hyku commits used for each tested version, and (c) the relevant Samvera pull request/merge history. The current WVU parent repository's `.gitmodules` points to `samvera/hyku.git` and declares `branch = 7.1-stable`; verify the historical `.gitmodules` and gitlink separately for each tested parent commit. Determine when the upstream replacement was introduced and merged, which source repository/commit supplied it, whether the upstream implementation was present in the exact 7.2.0 and tested 7.2.1 revisions, and whether any local WVU facet code remained or was fully removed. Separately assess whether any facet behavior is causally related to missing search-result documents.
 
 **Important**: This task is READ-ONLY investigation. It does NOT implement any fixes, edit tracked application files, commit, or push. A disposable worktree/clone may be used only for an isolated, uncommitted experiment. If the investigation determines that facet limiting code needs to be restored or changed, that would be a separate implementation task.
 
@@ -109,7 +109,7 @@ The canonical startup and lifecycle contract is provided immediately after the Y
 
 ### Step 1 — Git History Diff (Read-Only)
 
-Identify exactly what facet limiting code was added and removed:
+Identify exactly what WVU-specific facet-limiting code was added and removed, and identify the upstream implementation that replaced it:
 
 ```bash
 cd /Users/tam0013/Documents/git/wvu_knapsack
@@ -123,8 +123,12 @@ git show --format=fuller --find-renames 399d4d8
 git show --format=fuller --find-renames fb6b56a
 # Inspect the actual patch, not only file statistics.
 
-# Find the commit(s) that removed facet limiting code
+# Find the commit(s) that removed the WVU-specific customization for the 7.2.0 upgrade
 # Search for removals of wvu_facet_defaults or facet limit logic
+
+# Separately identify the Samvera Hyku/Hyrax PR and merge commit that supplied
+# equivalent upstream behavior. Verify whether the exact 7.2.0 and tested 7.2.1
+# submodule gitlink SHAs contain that merge commit.
 git log --all -p -- '**/wvu_facet*' | head -100
 git log --all -p -- '**/*facet*limit*' | head -100
 
@@ -168,12 +172,14 @@ Do not switch the shared checkout or edit tracked files. If an A/B test is justi
 ### Step 4 — Document Findings
 
 Save synthesis report with:
-- Exact commits that added/removed facet limiting code
-- List of files affected by the removal
+- Exact commits that added/removed the WVU-specific facet-limiting code
+- Exact upstream Samvera PR, merge commit, and source repository that supplied the replacement
+- Evidence that the upstream replacement is present in the exact 7.2.0 gitlink and whether it is present in the tested 7.2.1 gitlink
+- List of files affected by the WVU customization removal
 - Comparison of facet-limiting implementation across the exact 7.1.3, tested 7.2.0, tested 7.2.1 (if available), and 7.2.4 candidate source revisions
 - Local A/B comparison results (if Stack Car test was possible)
 - Determination: Is facet limiting removal causing issues? If yes, which specific facets are affected?
-- Recommendation: Restore workaround code, or is upstream handling this differently now?
+- Recommendation: Confirm whether the upstream implementation fully replaces the WVU customization in each tested revision; do not recommend restoring the old workaround unless evidence demonstrates a specific regression or missing upstream behavior.
 
 ---
 
@@ -190,8 +196,8 @@ Save synthesis report with:
 - [ ] List of all files affected by the facet limiting removal is documented
 - [ ] Facet-limiting implementation comparison uses exact WVU parent commits and Hyku gitlink SHAs for 7.1.3, tested 7.2.0, tested 7.2.1 (if available), and the 7.2.4 candidate (with pasted evidence)
 - [ ] Local A/B comparison results are documented (if Stack Car test was possible)
-- [ ] Clear determination: Is facet limiting removal causing issues? (YES/NO with evidence)
-- [ ] Recommendation provided: Restore workaround code, or upstream handles it differently now?
+- [ ] Clear determination: Did upstream facet limiting replace the WVU-specific customization in the exact tested versions, and is there evidence of a facet-specific regression? (YES/NO/INCONCLUSIVE with evidence)
+- [ ] Recommendation provided: Confirm upstream replacement or identify a narrowly scoped missing behavior; restoration is not presumed.
 - [ ] Synthesis report saved to `summaries/2026-11-30-FACET-LIMITING-INVESTIGATION.md` with pasted command output as evidence
 
 ---
@@ -200,9 +206,9 @@ Save synthesis report with:
 
 1. **This is READ-ONLY investigation**: Do NOT implement any fixes or restore code permanently. If restoration is recommended, that's a separate implementation task.
 
-2. **Facet history spans multiple repositories**: Oct 30 WVU Knapsack commits (f49e39b, 399d4d8, fb6b56a) are reported as adding local facet-related code, but the user also identifies a separate Samvera pull request. Trace both histories and identify the exact PR, merge commit, and submodule gitlink at each tested version. Do not assume the feature was removed from 7.2.0; Tracy reports it was present in the tested 7.2.0 environment.
+2. **Facet history spans multiple repositories**: Oct 30 WVU Knapsack commits (f49e39b, 399d4d8, fb6b56a) are reported as adding local facet-related code, but the user also identifies a separate Samvera pull request. Trace both histories and identify the exact PR, merge commit, and submodule gitlink at each tested version. The known sequence is that the WVU-specific implementation was removed for 7.2.0 because the equivalent feature was incorporated upstream. Verify the exact upstream PR/merge commit and confirm that it is contained in the tested 7.2.0 gitlink. The 7.2.1 test may have used a revision predating that separate PR; verify rather than infer.
 
-3. **Known-good and observed-regression evidence**: 7.1.3 production has records and limited facets with More links. The tested 7.2.0 demo has populated, limited facets but no result documents. These are user-reported observations from screenshots, not a controlled same-data A/B test. Preserve that evidence and do not claim causation.
+3. **Known-good and observed-regression evidence**: 7.1.3 production has records and limited facets with More links using WVU's custom implementation. For 7.2.0, that WVU customization was removed because equivalent facet limiting was incorporated upstream; the tested 7.2.0 demo shows populated, limited facets but no result documents. These are user-reported observations from screenshots, not a controlled same-data A/B test. Preserve the distinction between the local implementation and upstream replacement; do not claim causation for the empty result area.
 
 4. **Do not conflate facets with result documents**: populated facet values/counts and the More link do not establish that the normal search request returns result documents. Inspect the Solr request, selected collection, indexed records, response documents, and facet parameters separately.
 
