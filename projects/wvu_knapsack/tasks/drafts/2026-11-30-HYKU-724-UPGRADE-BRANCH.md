@@ -2,57 +2,72 @@
 status: draft
 resume: false
 priority: HIGH
-type: implementation
-system_domain: DEPLOYMENT
+type: bug-fix
+system_domain: OTHER
 mvp_alignment: SPEC_HEALTH
 local_worker_safe: true
 ---
 
-## 🟡 DRAFT STATUS NOTE (for tasks in tasks/drafts/)
+## 🔴 Agent Dispatch Interface (Required — copy this EXACTLY to send to agent)
 
-**This task is in draft status and awaiting review approval. It has NOT yet been approved for backlog.**
+```
+You are **Implementation Agent**.
 
-**Current State**: In `tasks/drafts/` committed to git  
-**Next Step**: Review agent assessment → Human approval → Move to `tasks/backlog/` by human  
-**Do NOT dispatch to implementation agents** until this task is in `tasks/backlog/` with `status: backlog`
+Project: WVU Knapsack
+Task: <agent-tasks>/projects/wvu_knapsack/tasks/backlog/2026-11-30-HYKU-724-UPGRADE-BRANCH.md
 
-See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
+STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
+  Run from the agent-tasks repository root.
 
-## 🟡 DRAFT REVIEW CHECKLIST (Human — before approving move from drafts/ to backlog/)
+  1. Inspect the source Git state:
+       git status --short -- projects/wvu_knapsack/tasks/backlog/2026-11-30-HYKU-724-UPGRADE-BRANCH.md
+       git ls-files --error-unmatch projects/wvu_knapsack/tasks/backlog/2026-11-30-HYKU-724-UPGRADE-BRANCH.md
+     If the source is not tracked, stage the source first:
+       git add projects/wvu_knapsack/tasks/backlog/2026-11-30-HYKU-724-UPGRADE-BRANCH.md
+     Preserve all pre-existing changes; do not discard or overwrite them.
 
-After review agent has returned assessment:
+  2. Move the task:
+       git mv projects/wvu_knapsack/tasks/backlog/2026-11-30-HYKU-724-UPGRADE-BRANCH.md \
+              projects/wvu_knapsack/tasks/active/2026-11-30-HYKU-724-UPGRADE-BRANCH.md
 
-- [ ] Acceptance Criteria are clear and measurable (no ambiguity)
-- [ ] Task scope is well-bounded (not too broad, not overlapping with active tasks)
-- [ ] Dependencies listed and verified against status.md (all prerequisites exist)
-- [ ] No contradictions in the task specification
-- [ ] Architecture aligns with current codebase patterns (review agent verified)
-- [ ] Review agent disposition is GO (not REVISE or STOP)
+  3. Verify the move and unique task path:
+       git status --short
+       git ls-files --error-unmatch projects/wvu_knapsack/tasks/active/2026-11-30-HYKU-724-UPGRADE-BRANCH.md
+       find projects/wvu_knapsack/tasks -name '2026-11-30-HYKU-724-UPGRADE-BRANCH.md'
+     Exactly one result must exist at active/.
 
-**Once ALL boxes checked:** Approve by moving task from `tasks/drafts/` to `tasks/backlog/[SUBFOLDER]/` and changing `status: draft → status: backlog`.
+  4. Change YAML status from backlog to active and verify it.
+  5. Record all Step 0 outputs in the synthesis report before proceeding.
 
----
+If resume: true, read Progress / Resume first, continue at Next step, and set resume: false.
 
-## 🔴 CRITICAL: Task Readiness Checklist (Human — before dispatching to implementation)
+READ FIRST:
+  1. <agent-tasks>/rules/GUARDRAILS.md
+  2. <agent-tasks>/projects/wvu_knapsack/README.md
+  3. <agent-tasks>/projects/wvu_knapsack/SESSION_GUIDANCE.md
+  4. This task file.
 
-- [ ] Agent Dispatch Interface section above is complete and accurate (no placeholders)
-- [ ] All Step 0-N instructions are clear and actionable (not vague)
-- [ ] Synthesis report template is provided (copy/paste ready, not as example)
-- [ ] No placeholder text remains in Implementation Steps
-- [ ] All file paths are verified to exist
-- [ ] Architecture Gotchas are specific (not generic)
-- [ ] Acceptance Criteria are measurable
-- [ ] Dependencies and Blocked/Blocks relationships are clear
+CRITICAL: Save the initial synthesis report in projects/wvu_knapsack/summaries/ before investigation. Update after Step 0, after investigation, and after verification.
+Closeout: follow SESSION_CLOSEOUT.md only.
+```
 
-**Task is NOT READY until all checkboxes are completed.**
+## 🟡 DRAFT STATUS NOTE
 
----
+This file remains a draft in tasks/drafts/. It is not approved for backlog or dispatch. Human review and approval are required before moving it to the flat tasks/backlog/ directory and changing status: draft to status: backlog.
+
+## 🟡 DRAFT REVIEW CHECKLIST
+
+- [ ] Acceptance criteria and evidence requirements are clear.
+- [ ] Dependencies and task boundaries are verified.
+- [ ] Architecture agrees with SESSION_GUIDANCE.md.
+- [ ] Reviewer disposition is GO.
+- [ ] Human approves promotion to backlog.
 
 # TASK: Create hyku-7.2.4-upgrade branch from origin/main and update submodule to v7.2.4
 
 **Status**: DRAFT  
 **Priority**: HIGH  
-**Type**: implementation  
+**Type**: bug-fix  
 **Created**: 2026-11-30  
 **Last Updated**: 2026-11-30  
 
@@ -74,64 +89,11 @@ Create a new branch from `origin/main` (not stale local main) and update the hyr
 
 ---
 
-## DRAFT REVIEW CHECKLIST — PLANNER SELF-CHECK
 
-- [x] YAML fields complete: `system_domain: DEPLOYMENT`, `mvp_alignment: SPEC_HEALTH` (single values, not menus)
-- [x] DRAFT STATUS NOTE present with clear next steps
-- [x] Agent Dispatch Interface block complete (Step 0–N, lifecycle, READ FIRST, synthesis template)
-- [x] Task Readiness Checklist present for human review
-- [x] Scope is bounded: branch creation + submodule bump only (no facet investigation)
-- [x] Dependencies correctly list the 299-commit divergence and dirty submodule
-- [x] Acceptance Criteria are measurable with named commands
 
----
+## Dispatch note
 
-## 🔴 Agent Dispatch Interface (Required — copy this EXACTLY to send to agent)
-
-```
-You are **Implementation Agent**.
-
-Project: WVU Knapsack
-Task: <agent-tasks>/projects/wvu_knapsack/tasks/backlog/[SUBFOLDER]/2026-11-30-HYKU-724-UPGRADE-BRANCH.md
-
-STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
-  Run from the agent-tasks repository root.
-
-  1. Inspect the source Git state:
-       git status --short -- projects/wvu_knapsack/tasks/backlog/[SUBFOLDER]/2026-11-30-HYKU-724-UPGRADE-BRANCH.md
-       git ls-files --error-unmatch projects/wvu_knapsack/tasks/backlog/[SUBFOLDER]/2026-11-30-HYKU-724-UPGRADE-BRANCH.md
-     If the source is not tracked, stage the source first:
-       git add projects/wvu_knapsack/tasks/backlog/[SUBFOLDER]/2026-11-30-HYKU-724-UPGRADE-BRANCH.md
-
-  2. Move the task:
-       git mv projects/wvu_knapsack/tasks/backlog/[SUBFOLDER]/2026-11-30-HYKU-724-UPGRADE-BRANCH.md \
-              projects/wvu_knapsack/tasks/active/2026-11-30-HYKU-724-UPGRADE-BRANCH.md
-
-  3. Verify the move:
-       git status --short
-       git ls-files --error-unmatch projects/wvu_knapsack/tasks/active/2026-11-30-HYKU-724-UPGRADE-BRANCH.md
-       test ! -e projects/wvu_knapsack/tasks/backlog/[SUBFOLDER]/2026-11-30-HYKU-724-UPGRADE-BRANCH.md && test -f projects/wvu_knapsack/tasks/active/2026-11-30-HYKU-724-UPGRADE-BRANCH.md
-     Confirm the source is absent, destination exists, and Git tracks the destination.
-
-  4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
-
-  5. Record all Step 0 outputs in your synthesis report before proceeding.
-
-READ FIRST (after Step 0), in this order:
-  1. <agent-tasks>/rules/GUARDRAILS.md
-  2. <agent-tasks>/projects/wvu_knapsack/README.md
-  3. <agent-tasks>/projects/wvu_knapsack/SESSION_GUIDANCE.md
-  4. The task file (this file)
-
-CRITICAL: Save synthesis report as MD file to summaries folder BEFORE starting work.
-  Summaries path: <agent-tasks>/projects/wvu_knapsack/summaries/
-  Filename pattern: 2026-11-30-HYKU-724-UPGRADE-BRANCH.md
-  Update the report: after Step 0, after branch creation, before testing.
-
-Closeout: follow projects/wvu_knapsack/SESSION_CLOSEOUT.md only.
-```
-
----
+The canonical startup and lifecycle contract is provided immediately after the YAML frontmatter above. Task-specific work instructions begin below.
 
 ## Investigation Steps
 
@@ -160,7 +122,9 @@ git submodule status hyrax-webapp
 # STOP CONDITION: If the dirty submodule cannot be explained (uncommitted changes with no clear source), stop and ask Tracy before proceeding.
 ```
 
-### Step 2 — Create Upgrade Branch from origin/main
+### Step 2 — Verify pinning mode, then create the upgrade branch
+
+Inspect `.gitmodules`, `git submodule status`, and SESSION_GUIDANCE.md before changing the pointer. Record whether this branch is SHA-pinned or branch-following. Do not change pinning mode. Resolve `v7.2.4^{commit}` to a full SHA and record it. If the target tag cannot be applied without changing the configured mode, stop and ask Tracy; do not silently checkout a tag that contradicts `.gitmodules`.
 
 ```bash
 # IMPORTANT: Branch from origin/main, NOT stale local main
@@ -211,10 +175,10 @@ Save synthesis report with:
 
 ## Acceptance Criteria
 
-- [ ] Branch `hyku-7.2.4-upgrade` exists, branched from `origin/main` (verified via `git log --oneline origin/main..hyku-7.2.4-upgrade | wc -l` showing 0 commits behind)
+- [ ] Branch `hyku-7.2.4-upgrade` exists, branched from `origin/main` (verified via `git merge-base --is-ancestor origin/main hyku-7.2.4-upgrade (must exit 0); also record `git rev-list --count hyku-7.2.4-upgrade..origin/main` (must be 0)` showing 0 commits behind)
 - [ ] hyrax-webapp submodule points to Hyku v7.2.4 tag (verified via `git submodule status hyrax-webapp` showing `v7.2.4`)
 - [ ] Local Stack Car starts without errors (`sh up.sc.local.sh` completes, containers running)
-- [ ] Search returns non-zero result count on a named query (`q: '*:*'`)
+- [ ] Before interpreting search, verify the queried Solr collection is the expected collection and contains indexed records. If empty or mismatched, mark the test inconclusive. With a populated correct collection, record query and actual result count.
 - [ ] No NameError or uninitialized constant errors in application logs
 - [ ] Synthesis report saved to `summaries/2026-11-30-HYKU-724-UPGRADE-BRANCH.md` with pasted command output as evidence
 
@@ -256,6 +220,10 @@ Save synthesis report with:
   - Task `2026-11-30-FACET-LIMITING-REMOVAL-INVESTIGATION.md` (separate investigation task for facet limiting impact)
 
 ---
+
+## Synthesis Report Template
+
+Save `summaries/2026-11-30-HYKU-724-UPGRADE-BRANCH.md` before work and update it after preflight, branch/submodule update, and Stack Car validation. Include Step 0 outputs; local/origin divergence; `.gitmodules` pinning mode; full tag and submodule SHAs; parent-repo diff; Stack Car build/log result; Solr collection identity and indexed-record precondition; query/result count or reason inconclusive; and each acceptance criterion disposition.
 
 ## Suggested Review Agent
 
