@@ -7,7 +7,7 @@ mvp_alignment: LONG_TERM_PLATFORM_SUSTAINABILITY
 local_worker_safe: false
 ---
 
-# Draft Task: Evaluate ACDA Architecture Alternatives for Bulkrax, Blacklight, and JSTOR Seeklight
+# Draft Task: Evaluate ACDA Architecture Alternatives for Bulkrax, Blacklight, and Spotlight
 
 **Project:** ACDA Portal — `hydra_acda_portal_public`  
 **Created:** 2026-11-30  
@@ -15,11 +15,13 @@ local_worker_safe: false
 
 ## Objective
 
-Determine whether ACDA should continue as a custom Rails application using Bulkrax's non-Hyrax integration and Blacklight, or whether a different ingestion and/or stewardship/discovery direction would be more sustainable. Explicitly evaluate the Seeklight possibility raised by LaRita Robinson, without assuming Seeklight is a drop-in Blacklight replacement.
+Determine whether ACDA should continue as a custom Rails application using Bulkrax's non-Hyrax integration and Blacklight, or whether a different ingestion approach and/or a Blacklight+Spotlight discovery layer would be more sustainable. Evaluate Spotlight as an extension to Blacklight, not a replacement. Confirm with LaRita whether Spotlight was the product she had in mind; JSTOR Seeklight is a separate, conditional possibility only if she confirms that name.
 
 ## Background
 
-The ACDA/Bulkrax non-Hyrax issue was discussed during Notch8 office hours over Slack on November 18, 2026. LaRita's November 19 message was a direct follow-up. Along with explaining her work on Bulkrax PR #1293 (non-Hyrax specs, documentation, and commits brought forward from the older branch), she said she believes ACDA may be the only application using Bulkrax in this particular way and recommended considering alternatives. She also raised the possibility of turning ACDA into a Seeklight project rather than continuing with Blacklight.
+The ACDA/Bulkrax non-Hyrax issue was discussed during Notch8 office hours over Slack on November 18, 2026. LaRita's November 19 message was a direct follow-up. Along with explaining her work on Bulkrax PR #1293 (non-Hyrax specs, documentation, and commits brought forward from the older branch), she said she believes ACDA may be the only application using Bulkrax in this particular way and recommended considering alternatives. A possible alternative name was initially recalled as Seeklight; Tracy now believes the product meant was Project Blacklight's Spotlight. Confirm this with LaRita rather than treating the identification as certain.
+
+**ACDA's actual role (clarified by Tracy, 2026-11-30):** ACDA is primarily a search/discovery portal. It indexes/describes records and links users to content hosted elsewhere; it is not intended to be its own preservation system. Evaluate discovery, metadata management, outbound linking, and ingestion of descriptive metadata. Do not assume ACDA must store or preserve source masters. Identify the purpose of any locally stored attachments or derivatives before making architectural assumptions.
 
 References:
 - Bulkrax PR #1293: https://github.com/samvera/bulkrax/pull/1293
@@ -27,7 +29,9 @@ References:
 - JSTOR Seeklight / Digital Stewardship overview: https://about.jstor.org/news/stony-brook-joins-jstor-digital-stewardship-services-charter-program/
 - JSTOR Seeklight program context: https://about.jstor.org/news/brandeis-becomes-50th-jstor-stewardship-charter-institution/
 
-Important product distinction: JSTOR Seeklight is an AI-assisted archival processing and description tool within JSTOR Digital Stewardship Services. The broader service includes digital asset management, long-term preservation through Portico, and discovery/access through JSTOR. Seeklight itself is not a direct replacement for Blacklight. The phrase “make ACDA a Seeklight project” must be clarified with LaRita and relevant JSTOR/WVU stakeholders before assigning a concrete target architecture.
+**Spotlight distinction:** Project Blacklight's Spotlight is a Ruby on Rails engine that extends Blacklight. It adds curated exhibits, exhibit pages, and collection-presentation tools; it is not a replacement for Blacklight and is not a preservation repository. Official project: https://github.com/projectblacklight/spotlight. Compare plain Blacklight with Blacklight+Spotlight for ACDA's discovery use case.
+
+**Seeklight distinction:** JSTOR Seeklight is a separate AI-assisted archival processing/description product within JSTOR Digital Stewardship Services. It is not Spotlight and is not a Blacklight replacement. Keep it out of the primary evaluation unless LaRita confirms she meant Seeklight.
 
 ## Questions to answer
 
@@ -43,43 +47,50 @@ Important product distinction: JSTOR Seeklight is an AI-assisted archival proces
 - Compare parser/mapping support, validation, job orchestration, retries, error reporting, re-import/idempotency, parent/child relationships, attachments, permissions, export, staff UI, testability, and maintenance ownership.
 - Identify whether Bulkrax is providing substantial functionality ACDA needs or whether ACDA only uses a small subset that could be implemented more simply.
 
-### 2. Seeklight / JSTOR Digital Stewardship fit
-
-- Clarify what a “Seeklight project” would mean in practice: a pilot, a partnership/charter project, integration with ACDA, migration into JSTOR Digital Stewardship, or replacement of some/all ACDA functions.
-- Verify current program eligibility, participation requirements, costs/funding, service terms, data ownership, APIs, export/portability, and roadmap directly with JSTOR and WVU stakeholders.
-- Determine whether Seeklight supports ACDA's actual archival description and processing workflows, including human review and metadata export.
-- Evaluate the broader JSTOR Digital Stewardship platform separately from Seeklight: digital asset management, preservation, public discovery/access, and interoperability.
-- Identify which current ACDA capabilities would remain custom responsibilities: partner submissions, CSV validation, metadata normalization, identifiers, access restrictions, OAI-PMH, public item pages, media viewers, and institutional branding.
-
-### 3. Blacklight and public discovery direction
+### 2. Blacklight and Spotlight discovery fit
 
 - Document what ACDA currently relies on Blacklight for: Solr-backed search, facets, advanced search, result presentation, item pages, exports, and custom WVU interface components.
-- Compare retaining Blacklight with using JSTOR discovery/access or another discovery interface as part of a wider platform strategy.
-- Do not describe Seeklight itself as a search/discovery framework or a drop-in Blacklight replacement.
-- Identify whether ACDA needs a standalone public discovery portal even if processing or stewardship moves elsewhere.
+- Compare retaining the existing Blacklight application with adding Spotlight as an engine. Spotlight is additive: assess its exhibit authoring, curated pages, collection landing pages, and storytelling features against actual ACDA needs.
+- Establish whether ACDA needs curated exhibits and editorial collection presentation, or primarily a searchable catalog with reliable links to externally hosted content. Do not assume Spotlight is necessary for core search/facets/outbound links.
+- Check Spotlight releases for compatibility with ACDA's Rails, Ruby, Blacklight, and Solr versions. Assess upgrade constraints and customization burden.
+- Identify whether ACDA needs a standalone public discovery portal even if metadata processing or source content hosting changes.
 
-### 4. Data and migration implications
+### 3. Ownership and data boundaries
 
-- Assess how the PostgreSQL/ActiveRecord model, ActiveStorage files, identifiers, access-control data, Solr index, OAI-PMH output, and existing URLs could be retained or migrated under each option.
+- Map the boundary between ACDA's own metadata/index/access data and content hosted/preserved by partner institutions or external systems.
+- Identify what ACDA actually stores locally (for example metadata, thumbnails/derivatives, access-control records, interface assets, or temporary import files) and the purpose/retention expectations for each.
+- Do not treat ActiveStorage adoption as evidence that ACDA is becoming a preservation repository. Do not assume preservation-master storage, fixity, format migration, or archival storage workflows are ACDA requirements unless stakeholders confirm them.
+- Verify outbound URL stability, link validation/repair expectations, source attribution, and behavior when partner content moves or becomes unavailable.
+
+### 4. Conditional Seeklight clarification
+
+- Ask LaRita whether she meant Project Blacklight Spotlight or JSTOR Seeklight.
+- Only if she confirms JSTOR Seeklight, evaluate whether an AI-assisted archival processing tool or broader JSTOR Digital Stewardship relationship addresses an ACDA requirement. Keep it distinct from public discovery and from Spotlight.
+
+### 5. Data and migration implications
+
+- Assess how ACDA-owned PostgreSQL/ActiveRecord metadata, identifiers, access-control data, Solr index, OAI-PMH output, and existing outbound URLs could be retained or migrated under each option. Distinguish these from source content and preservation masters hosted elsewhere. Determine what ActiveStorage files actually represent.
 - Treat the current PostgreSQL migration work as potentially useful decoupling and data-portability work, not as proof that the custom Rails application must remain the final platform.
 - Identify reversible decisions and avoid irreversible migration work until the preferred direction is approved.
 
 ## Deliverables
 
 1. A comparison matrix covering Bulkrax, a focused custom ingestion pipeline, and credible alternative platforms/tools.
-2. A separate Seeklight/JSTOR Digital Stewardship fit assessment.
-3. A Blacklight/public discovery options assessment.
-4. A capability map showing which ACDA requirements each option covers, partially covers, or does not cover.
-5. An effort/risk/operational-cost assessment, including institutional and vendor dependencies.
-6. A list of questions for LaRita, JSTOR, ACDA stakeholders, and WVU Libraries leadership.
-7. A recommendation with assumptions, evidence, unresolved questions, and a staged/reversible path.
+2. A Blacklight versus Blacklight+Spotlight discovery fit assessment.
+3. A data-ownership map distinguishing ACDA metadata/indexes and local derivatives from externally hosted source content.
+4. A conditional Seeklight/JSTOR assessment only if LaRita confirms that product was intended.
+5. A capability map showing which ACDA requirements each option covers, partially covers, or does not cover.
+6. An effort/risk/operational-cost assessment, including institutional and vendor dependencies.
+7. A list of questions for LaRita, ACDA stakeholders, and WVU Libraries leadership (and JSTOR only if Seeklight is confirmed).
+8. A recommendation with assumptions, evidence, unresolved questions, and a staged/reversible path.
 
 ## Guardrails
 
 - ACDA is a standalone Rails application, not Knapsack.
-- Do not conflate Bulkrax, Blacklight, Seeklight, and JSTOR Digital Stewardship; they serve different roles.
-- Do not assume Seeklight replaces Blacklight.
-- Do not assume JSTOR participation or product access is available to ACDA; verify it.
+- Do not conflate Bulkrax, Blacklight, Spotlight, JSTOR Seeklight, and JSTOR Digital Stewardship; they serve different roles.
+- Spotlight extends Blacklight; it does not replace it.
+- Do not assume ACDA needs to become a preservation repository; verify the actual data and file responsibilities.
+- Do not assume JSTOR participation or product access is available to ACDA; investigate only if Seeklight is confirmed.
 - Do not remove Bulkrax, Blacklight, Solr, or the custom Rails application as part of this research task.
 - Do not add Hyrax solely to preserve Bulkrax compatibility.
 - Do not treat the Bulkrax upgrade draft as an approved strategic decision. Its technical findings remain useful, but its implementation priority depends on this assessment.
@@ -88,10 +99,10 @@ Important product distinction: JSTOR Seeklight is an AI-assisted archival proces
 ## Acceptance Criteria
 
 - [ ] LaRita's concern about ACDA's unusual non-Hyrax Bulkrax use is documented accurately.
-- [ ] Stakeholders clarify what a Seeklight project would entail.
+- [ ] LaRita confirms whether she meant Spotlight or JSTOR Seeklight.
 - [ ] Bulkrax continuation and credible alternatives are compared against ACDA's real requirements.
-- [ ] Seeklight and the broader JSTOR Digital Stewardship platform are evaluated as distinct but related offerings.
-- [ ] Blacklight's role is compared with actual discovery/access alternatives.
+- [ ] Blacklight alone is compared with Blacklight+Spotlight against ACDA's actual discovery needs.
+- [ ] ACDA's metadata/indexing responsibilities are distinguished from externally hosted source content and preservation.
 - [ ] Data portability and migration implications are assessed.
 - [ ] Recommendation distinguishes confirmed capabilities from assumptions and requires stakeholder approval before implementation.
 
