@@ -342,7 +342,7 @@ Follow Step 0 of the Agent Dispatch Interface exactly. Record the outputs in the
 
 ### Step 1 — Check the starting point
 
-Confirm `galaxy_game/spec/services/star_sim/procedural_generator_output_contract_spec.rb` exists and contains the `key_collisions` helper and the shared setup from Part 1. Run it once and confirm the three Part 1 examples pass. If not, stop and report.
+Confirm `galaxy_game/spec/services/star_sim/procedural_generator_output_contract_spec.rb` exists and contains the `key_collisions` helper and the shared setup from Part 1. Run it once and confirm the three Part 1 examples pass. If not, stop and report. Also record `git status --short` from the galaxyGame repo now, before editing anything; those entries are the baseline for the final comparison.
 
 ### Step 2 — Add the template-path examples
 
@@ -360,7 +360,7 @@ Add this `describe` block inside the existing top-level `RSpec.describe`, after 
       # `rand < TERRAFORMABLE_CHANCE` is the no-argument call: returning 0.0 takes the template
       # branch. Calls WITH arguments (ranges, integers) keep using real random numbers. Do not
       # replace this with a constant return: other code relies on real random values.
-      allow(generator).to receive(:rand) { |*args| args.empty? ? 0.0 : Random.rand(*args) }
+      allow(generator).to receive(:rand) { |*args| args.empty? ? 0.0 : Kernel.rand(*args) }
     end
 
     it 'produces at least one template planet' do
@@ -382,33 +382,39 @@ Do not edit the Part 1 examples.
 
 ```bash
 mkdir -p ~/scratch
-docker exec -it web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec spec/services/star_sim/procedural_generator_output_contract_spec.rb --format documentation 2>&1' > ~/scratch/starsim-spec-02-run.txt; echo "rspec exit status: $?"
-tail -40 ~/scratch/starsim-spec-02-run.txt
+docker exec -it web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec spec/services/star_sim/procedural_generator_output_contract_spec.rb --format documentation 2>&1' > ~/scratch/starsim-spec-02-run-1.txt; echo "rspec exit status: $?"
+tail -40 ~/scratch/starsim-spec-02-run-1.txt
 ```
 If Docker reports the input device is not a TTY, rerun the identical command without `-it` and say so in the report.
 
-Run it twice more. Record pass or fail for each example with the exact failure message. The expected result is a failure of "has no key collisions on template planets". If it passes, report that and do not change the example. If the first example fails (no template planet), the stubbing did not reach the template branch: report that, do not guess.
+Run it twice more with the same command, writing to ~/scratch/starsim-spec-02-run-2.txt and ~/scratch/starsim-spec-02-run-3.txt (one file per run; never overwrite an earlier run's file). Record pass or fail for each example with the exact failure message. The expected result is a failure of "has no key collisions on template planets". If it passes, report that and do not change the example. If the first example fails (no template planet), the stubbing did not reach the template branch: report that, do not guess.
+
+After the third run, record in the report: the output of `hostname`; `git status --short` from the galaxyGame repo and from the agent-tasks repo; and whether the three Part 1 examples passed in each run.
 
 ### Final Step — Synthesis Report
 
 Save the final stage of the synthesis report with the results above and request reviewer assessment. Do not commit.
+
+Stop there. Committing the new examples and closing out this task wait for Tracy's decision on how to land specs that fail by design (see Human Decisions). Do not commit failing examples and do not move this task out of active/ until that decision is recorded.
 
 ---
 
 ## Acceptance Criteria
 - [ ] The `template path` describe block exists with two examples; Part 1 examples are unchanged
 - [ ] "produces at least one template planet" passes (the template branch was reached)
-- [ ] "has no key collisions on template planets" is run three times with the same result; the report states pass or fail and the exact failure message (the expected result is a failure naming `$.atmosphere`)
+- [ ] "has no key collisions on template planets" is run three times with the same pass/fail status each time; the report states pass or fail and, for each failing run, the full failure path list verbatim (the expected result is a failure naming `$.atmosphere`). The extra moon paths and their count may differ between runs because moon counts are random; that is not a difference in result.
 - [ ] The template planets are built from an inline template, not local data files
 - [ ] No application, seed, or data file was modified
-- [ ] The report states which machine ran the specs
+- [ ] The report states which machine ran the specs (output of `hostname`)
+- [ ] The three Part 1 examples pass in each of the three runs
+- [ ] `git status --short` from the galaxyGame repo, saved in the report, shows the spec file as the only change this task introduced (entries already present at Step 1 are listed separately)
 
 ---
 
 ## Stop Conditions — escalate to user immediately if:
 - Adding SIMBAD, NASA Exoplanet Archive, or any shared astronomy enrichment calls to the generator or these specs
 - A load or syntax error, or a missing constant, that you cannot fix by editing the spec file
-- Results differ across the three runs
+- The pass/fail status of an example differs across the three runs (a different list of extra moon paths in the failure message is expected and is not a stop condition)
 - Other specs start failing
 - The sketch cannot be adapted without changing application code
 - Any architectural decision is required
@@ -462,9 +468,9 @@ git commit -m "chore: move 2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-02-TEMPLATE-PATH
 ---
 
 ## Dependencies
-**Blocked by**: Part 1 (`...STARSIM-SPEC-01-HELPER-AND-PROCEDURAL`)
-**Blocks**: Part 3 of 4 (`...STARSIM-SPEC-03-HYBRID-IDENTIFIERS`)
-**Related tasks**: `2026-11-20-HIGH-BUG-FIX-STARSIM-OUTPUT-CONTRACT-SPECS.md` (still `active/`; these four parts supersede it — human should close or supersede that monolith when this series is approved).
+**Blocked by**: Part 1 (`2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-01-HELPER-AND-PROCEDURAL.md`, completed 2026-11-28, now in `tasks/completed/`)
+**Blocks**: Part 3 of 4 (`2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-03-HYBRID-IDENTIFIERS.md`)
+**Related tasks**: `2026-11-20-HIGH-BUG-FIX-STARSIM-OUTPUT-CONTRACT-SPECS.md` (now in `tasks/superseded/`, moved 2026-11-28 in commit 87dbeab; these four parts replace it).
 
 **Related (completed astronomy stack — do not expand this task into enrichment):**
 - Completed: shared TAP base client, SIMBAD client, NASA Exoplanet Archive client, integration boundaries doc
