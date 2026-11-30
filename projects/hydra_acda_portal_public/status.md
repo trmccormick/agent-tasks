@@ -23,7 +23,7 @@ At review time this branch was 45 commits ahead of `main` and 3 commits behind. 
 
 ## Review findings requiring work
 
-1. **Bulkrax non-Hyrax integration:** ACDA pins an older commit from `hydra-rails-7-support`. LaRita's PR #1293 is now in upstream Bulkrax `main`; review the non-Hyrax guide and select a real released version only after checking release contents. Do not assume the anticipated 10.1 release exists.
+1. **Bulkrax non-Hyrax integration:** ACDA pins an older commit from `hydra-rails-7-support`. LaRita's November 19, 1:03 PM Slack message said PR #1293 was not merged yet; it was subsequently merged into Bulkrax `main` later on November 19 (merge commit `6041819e0ef2c34f04c7a831f1b291343503a012`). Review the non-Hyrax guide and select a real released version only after checking release contents. Do not assume the anticipated 10.1 release exists.
 2. **Model/factory tests:** No direct replacement `CongressionalRecord` model spec or dedicated Bulkrax factory spec was found in the reviewed branch.
 3. **Legacy behavior parity:** Old `Acda` URL formatting, preview derivation, and automatic thumbnail generation behavior are not clearly restored in the ActiveRecord model/jobs.
 4. **Solr permissions:** Verify that changes to AccessControl rows reindex the parent record; parent callbacks alone may not cover permission-only changes.
