@@ -7,7 +7,7 @@
 
 ACDA Portal is a standalone Rails application and the non-Hyrax Bulkrax consumer discussed in LaRita Robinson's Slack message. It is **not** Knapsack and must not inherit Knapsack-specific paths, dependency overrides, deployment instructions, or application configuration.
 
-The modernization goal is to remove ActiveFedora as an ACDA application dependency and move ACDA's own record/indexing metadata to PostgreSQL/ActiveRecord, while retaining the existing Solr/Blacklight discovery experience. ACDA is primarily a discovery portal/search engine: it describes and indexes records so users can find content hosted by external institutions or systems. It is not intended to be the preservation repository or authoritative long-term storage for those source objects. Any locally stored files or ActiveStorage attachments must be classified by purpose (for example, derivatives or interface assets) and must not be mistaken for preservation masters. Bulkrax's non-Hyrax support is a related upstream ingestion dependency, but it is distinct from the ActiveFedora removal.
+The modernization goal is to remove ActiveFedora as an ACDA application dependency and move ACDA's own record/indexing metadata to PostgreSQL/ActiveRecord, while retaining the existing Solr/Blacklight discovery experience. ACDA is primarily a discovery portal/search engine that aggregates and indexes descriptive data from multiple sources. One important source is WVU Libraries pages, whose data ACDA pulls in; those pages/content are hosted by WVU Libraries. That is not the only source, and ACDA also hosts some of the data/pages involved. The location and ownership of the descriptive record, ACDA's public page, and the underlying digital object may differ by source. ACDA is not intended to be a comprehensive preservation repository, but do not assume that every object or page is external. Classify local records, pages, files, and ActiveStorage attachments by their actual role before making storage or preservation assumptions. Bulkrax's non-Hyrax support is a related upstream ingestion dependency, but it is distinct from the ActiveFedora removal.
 
 ## Current implementation reviewed
 
@@ -28,9 +28,9 @@ LaRita's November 19 follow-up also raised a strategic concern: she believes ACD
 Do not treat upgrading Bulkrax as an automatic decision. Before committing to it, compare the long-term cost and supportability of:
 - Continuing with Bulkrax's non-Hyrax path and ACDA's custom ActiveRecord object factory.
 - Replacing Bulkrax with a narrower ACDA-owned CSV/import-export pipeline or another supported ingestion approach.
-- Adopting or integrating another repository/collection-management or stewardship platform where that better fits ACDA's requirements.
+- Adopting or integrating another metadata aggregation, discovery, or collection-presentation approach where that better fits ACDA's requirements.
 
-Also assess the likely suggestion of exploring Project Blacklight's Spotlight. Spotlight is a Rails engine built on Blacklight, not a replacement for Blacklight or a preservation repository. Determine whether its curated exhibits, collection landing pages, and presentation tools add value to ACDA's existing Solr/Blacklight discovery portal, especially given that ACDA links users to content hosted elsewhere. Compare retaining plain Blacklight with adding Spotlight; do not assume a migration is needed. The user initially recalled the name as Seeklight but now believes Spotlight was intended. Keep JSTOR Seeklight separate and only investigate it if stakeholders confirm that was the product meant.
+Also assess the likely suggestion of exploring Project Blacklight's Spotlight. Spotlight is a Rails engine built on Blacklight, not a replacement for Blacklight or a preservation repository. Determine whether its curated exhibits, collection landing pages, and presentation tools add value to ACDA's existing Solr/Blacklight discovery portal, given that ACDA aggregates data from multiple sources, including WVU Libraries pages, and has a mix of locally hosted data/pages and links to content hosted elsewhere. Compare retaining plain Blacklight with adding Spotlight; do not assume a migration is needed. The user initially recalled the name as Seeklight but now believes Spotlight was intended. Keep JSTOR Seeklight separate and only investigate it if stakeholders confirm that was the product meant.
 
 The Bulkrax upgrade draft remains useful as a technical compatibility work package, but its implementation should be informed by this architecture review. No platform migration or replacement is authorized by this research task.
 
@@ -64,7 +64,7 @@ These are review findings and work items, not proof that all are confirmed produ
 5. Identifier assignment and uniqueness.
 6. PostgreSQL/ActiveStorage migration integrity and cutover readiness.
 7. Reconcile the PostgreSQL migration branch with current main.
-8. Evaluate Bulkrax alternatives and the longer-term Blacklight versus Blacklight+Spotlight direction before treating the Bulkrax upgrade as the default path.
+8. Evaluate Bulkrax alternatives and the longer-term Blacklight versus Blacklight+Spotlight direction before treating the Bulkrax upgrade as the default path. Model ACDA as a multi-source metadata aggregation and discovery portal with mixed local and external hosting, not as an exclusively outbound-link directory.
 
 ## Required project guardrails
 
