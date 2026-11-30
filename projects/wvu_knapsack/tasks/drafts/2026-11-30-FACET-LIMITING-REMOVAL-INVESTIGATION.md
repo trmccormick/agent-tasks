@@ -73,16 +73,29 @@ This file remains a draft in tasks/drafts/. It is not approved for backlog or di
 
 ---
 
+## Repository and Local Runtime Context
+
+This task operates on the WVU parent repository `wvulibraries/wvu_knapsack`. Its `hyrax-webapp/` directory is a Git submodule sourced from `https://github.com/samvera/hyku.git`; it supplies the Hyku application. The WVU parent repository contains WVU Knapsack customizations, configuration, deployment scripts, and the submodule gitlink.
+
+The WVU `.gitmodules` entry currently declares `branch = 7.1-stable`, but that is not the checked-out version. The exact Hyku revision for a given WVU commit is the gitlink SHA recorded by that parent commit. Record the parent commit, `.gitmodules` URL/branch, gitlink SHA, and runtime footer separately.
+
+`notch8/hyku_knapsack` is a separate Knapsack implementation maintained by Notch8; it is not the Hyku application and is not the `hyrax-webapp` submodule.
+
+Local development runs the WVU Knapsack on Stack Car. Use `up.sc.local.sh` / `down.sc.local.sh` and the `sc` commands in SESSION_GUIDANCE.md. Do not use the VM deployment scripts for local development.
+
 ## Problem
 
-During the 7.2.0 upgrade work, facet limiting workaround code was removed from the knapsack. This removal may be causing issues on hykudev that need investigation:
+The investigation must establish the actual history and integration of facet limiting across the WVU Knapsack and its Hyku submodule. Do not assume from version numbers alone that the feature was absent or removed.
 
-- The facet limiting workaround code was added in Oct 30 commits (f49e39b, 399d4d8, fb6b56a)
-- It included: `config/wvu_facet_defaults.yml` (15 lines), facet limit application logic, and a `.zero?` → `== 0` fix for boolean facet fields
-- The code was later removed as part of a refactor to remove facet limiting workarounds
-- Need to verify if this removal is causing search/display issues on hykudev
+**Known behavior reported by Tracy:**
+- **7.1.3 production baseline** at `digitalhistory.lib.wvu.edu`: catalog homepage loads; search results show records; facet navigation is populated. Location and People Represented facets show five initial values with a `More »` link and result counts.
+- **7.2.0 demo environment** at `demo-hykudev.lib.wvu.edu`: runtime footer identifies Hyku v7.2.0 with Hyrax v5.3.0. The application boots; the search-results view loads; facets are populated and have facet-limiting behavior; however, the result-document area is empty. Tracy reports that facet limiting was present in the 7.2.0 test.
+- The separate Samvera facet-limiting pull request may not have been present in the particular 7.2.1 revision tested. Its presence/absence must be established from the exact source revisions, not inferred from the release number.
+- The 7.1.3 and 7.2.0 observations are separate environment/version evidence. Do not attribute the empty 7.2.0 result area to facet limiting without a controlled comparison.
 
-**Important**: This task is READ-ONLY investigation. It does NOT implement any fixes, edit tracked application files, commit, or push. A disposable worktree/clone may be used only for an isolated, uncommitted experiment. If the investigation determines that facet limiting code needs to be restored, that would be a separate implementation task.
+The investigation must trace: (a) WVU parent-repository history and gitlink changes, (b) the exact `hyrax-webapp` Hyku commits used for each tested version, and (c) the relevant Samvera pull request/merge history. Determine when the facet-limiting implementation was introduced, which source repository/commit supplied it, and whether it was present in each tested revision. Separately assess whether any facet behavior is causally related to missing search-result documents.
+
+**Important**: This task is READ-ONLY investigation. It does NOT implement any fixes, edit tracked application files, commit, or push. A disposable worktree/clone may be used only for an isolated, uncommitted experiment. If the investigation determines that facet limiting code needs to be restored or changed, that would be a separate implementation task.
 
 ---
 
@@ -120,14 +133,14 @@ git log --all -p -- '**/*facet*limit*' | head -100
 
 ### Step 2 — Compare Facet Configuration Between Versions
 
-Compare facet configuration in catalog_controller.rb between 7.1.3 and 7.2.4:
+Compare facet configuration and facet-limiting implementation across the exact source revisions used for 7.1.3, the tested 7.2.0 environment, the tested 7.2.1 revision (if available), and the Task 1 7.2.4 candidate. Start by recording each WVU parent commit and its `hyrax-webapp` gitlink SHA. Do not equate `origin/main` with a 7.2.4 Hyku source revision:
 
 ```bash
-# On main (7.1.3) - check what facets are configured
-OLD_SHA=$(git ls-tree main hyrax-webapp | awk '{print $3}')
+# On the verified WVU 7.1.3 baseline parent commit (replace BASELINE_PARENT with verified SHA)
+OLD_SHA=$(git ls-tree BASELINE_PARENT hyrax-webapp | awk '{print $3}')
 git -C hyrax-webapp show ${OLD_SHA}:app/controllers/catalog_controller.rb | grep -A5 'add_facet_field'
 
-# On origin/main (which has newer infrastructure)
+# On Task 1's verified upgrade branch after it exists
 UPGRADE_SHA=$(git ls-tree hyku-7.2.4-upgrade hyrax-webapp | awk '{print $3}')
 git -C hyrax-webapp show ${UPGRADE_SHA}:app/controllers/catalog_controller.rb | grep -A5 'add_facet_field'
 
@@ -157,7 +170,7 @@ Do not switch the shared checkout or edit tracked files. If an A/B test is justi
 Save synthesis report with:
 - Exact commits that added/removed facet limiting code
 - List of files affected by the removal
-- Comparison of facet configuration between 7.1.3 and current origin/main
+- Comparison of facet-limiting implementation across the exact 7.1.3, tested 7.2.0, tested 7.2.1 (if available), and 7.2.4 candidate source revisions
 - Local A/B comparison results (if Stack Car test was possible)
 - Determination: Is facet limiting removal causing issues? If yes, which specific facets are affected?
 - Recommendation: Restore workaround code, or is upstream handling this differently now?
@@ -175,7 +188,7 @@ Save synthesis report with:
 
 - [ ] Git history diff identifies exact commits that added and removed facet limiting code (with commit hashes)
 - [ ] List of all files affected by the facet limiting removal is documented
-- [ ] Facet configuration comparison between 7.1.3 and origin/main is included (with pasted grep output)
+- [ ] Facet-limiting implementation comparison uses exact WVU parent commits and Hyku gitlink SHAs for 7.1.3, tested 7.2.0, tested 7.2.1 (if available), and the 7.2.4 candidate (with pasted evidence)
 - [ ] Local A/B comparison results are documented (if Stack Car test was possible)
 - [ ] Clear determination: Is facet limiting removal causing issues? (YES/NO with evidence)
 - [ ] Recommendation provided: Restore workaround code, or upstream handles it differently now?
@@ -187,11 +200,11 @@ Save synthesis report with:
 
 1. **This is READ-ONLY investigation**: Do NOT implement any fixes or restore code permanently. If restoration is recommended, that's a separate implementation task.
 
-2. **Facet history may be incomplete in git log**: The facet limiting code was added in Oct 30 commits (f49e39b, 399d4d8, fb6b56a) per status.md. The removal commit is not clearly named in the divergence between local main and origin/main. Search all branches for the removal.
+2. **Facet history spans multiple repositories**: Oct 30 WVU Knapsack commits (f49e39b, 399d4d8, fb6b56a) are reported as adding local facet-related code, but the user also identifies a separate Samvera pull request. Trace both histories and identify the exact PR, merge commit, and submodule gitlink at each tested version. Do not assume the feature was removed from 7.2.0; Tracy reports it was present in the tested 7.2.0 environment.
 
-3. **Hypothesis (not verified)**: The earlier facet limiting workaround was needed because upstream Blacklight/Hyrax mishandled limits in certain versions. This is a hypothesis from previous sessions, not verified fact. The `.zero?` → `== 0` boolean-facet fix is also an unverified detail.
+3. **Known-good and observed-regression evidence**: 7.1.3 production has records and limited facets with More links. The tested 7.2.0 demo has populated, limited facets but no result documents. These are user-reported observations from screenshots, not a controlled same-data A/B test. Preserve that evidence and do not claim causation.
 
-4. **Upstream may now handle facet limiting differently**: Hyku 7.2.x may have changed how Blacklight handles facet limits. Compare the upstream catalog_controller.rb between versions to see if defaults changed.
+4. **Do not conflate facets with result documents**: populated facet values/counts and the More link do not establish that the normal search request returns result documents. Inspect the Solr request, selected collection, indexed records, response documents, and facet parameters separately.
 
 5. **Decorator pattern for any restored code**: If restoration is recommended, use the decorator/override pattern — prepend modules or copy views with override comments. Never monkey-patch upstream classes inline.
 
@@ -199,7 +212,7 @@ Save synthesis report with:
 
 7. **Solr collection mismatch as precondition for search testing**: Previous sessions found UUID collection mismatch on hykudev — records indexed to one collection but queries hit another. On local Stack Car, verify Solr has data before concluding "search works." If Solr is empty, the test is inconclusive.
 
-8. **Relationship to active task**: This investigation does NOT overlap with `2026-11-19-HIGH-BUG-HYKU-7.2.0-SEARCH-RESULTS-NOT-DISPLAYING.md`. That task investigates why search results don't display on hykudev (Solr collection mismatch, gem drift). This task investigates whether facet limiting removal is a contributing factor. They are complementary, not overlapping.
+8. **Relationship to active task**: Coordinate with `2026-11-19-HIGH-BUG-HYKU-7.2.0-SEARCH-RESULTS-NOT-DISPLAYING.md`. That task owns the primary diagnosis of missing result documents on hykudev (including Solr collection/index and dependency drift). This task traces facet-limiting history and tests whether facet request behavior is a contributing factor; do not duplicate the active task's general search-results diagnosis.
 
 ---
 
