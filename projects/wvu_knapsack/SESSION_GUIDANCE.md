@@ -6,6 +6,27 @@
 
 ---
 
+## Repository and Runtime Architecture
+
+Keep these repositories and layers distinct:
+
+| Component | Role |
+|---|---|
+| `wvulibraries/wvu_knapsack` | WVU's application/deployment repository (the parent repository). WVU-specific configuration, overrides, Docker/Stack Car scripts, deployment scripts, and documentation live here. |
+| `hyrax-webapp/` | Git submodule inside `wvu_knapsack`; its URL is `https://github.com/samvera/hyku.git`. It supplies the Hyku application. Do not treat this directory as a second WVU repository or edit it for WVU customizations. |
+| `samvera/hyku` | Public upstream Hyku application repository, which is the source of the `hyrax-webapp` submodule. |
+| `notch8/hyku_knapsack` | Separately maintained Knapsack implementation maintained by Notch8. It is not the Hyku application and is not the `hyrax-webapp` submodule. |
+| Stack Car | The local development environment used to run the WVU Knapsack. Use the Stack Car scripts and `sc` commands described below for local work. |
+
+The WVU repository's current `.gitmodules` entry for `hyrax-webapp` declares the Samvera Hyku URL and `branch = 7.1-stable`. This branch setting is submodule configuration; it does **not** by itself identify the version currently checked out. The exact Hyku revision used by a WVU parent-repository commit is the gitlink SHA recorded in that parent commit.
+
+When documenting or comparing an environment, record all three separately:
+1. WVU parent repository commit/branch.
+2. `.gitmodules` URL and configured branch.
+3. Exact checked-out `hyrax-webapp` commit SHA (from `git submodule status hyrax-webapp` or `git ls-tree HEAD hyrax-webapp`).
+
+Do not infer the deployed or tested Hyku version from the `.gitmodules` branch name alone, or from a release label without verifying the gitlink and runtime footer.
+
 ## Paths (Relative to agent-tasks Repo Root)
 
 | Item | Path |
@@ -55,26 +76,28 @@ ls projects/wvulibraries_knapsack/handoffs/ 2>/dev/null || echo "No handoffs fol
 
 ## Critical Rules for This Project
 
-### ⚠️ ABSOLUTE: NEVER Modify hyrax-webapp/ Directory
-**DO NOT EDIT ANY FILES IN THE `hyrax-webapp/` FOLDER.** This is a git submodule pointing to upstream Hyku. Any changes you make there will:
-- Be lost when the submodule is updated
-- Pollute the upstream repo with knapsack-specific changes
-- Break the clean separation between knapsack customizations and Hyku code
+### ⚠️ hyrax-webapp/ Is an Upstream Hyku Git Submodule — Pointer Updates Only
 
-**Correct workflow:**
-1. If a fix is needed in Hyku code, file an issue + PR in https://github.com/samvera/hyku
-2. Once merged upstream, update the submodule reference in `wvu_knapsack/.gitmodules` and commit in the parent repo
-3. If a workaround is temporarily needed, implement it in knapsack via decorators or initializers ONLY
+`hyrax-webapp/` is the Git submodule sourced from `https://github.com/samvera/hyku.git`. WVU-specific changes belong in the parent `wvulibraries/wvu_knapsack` repository, not inside the submodule.
 
-**Submodule contents are always safe to discard.** `hyrax-webapp/` is a git submodule — anything modified there (including `Gemfile.lock` which gets regenerated when the app runs) can be cleaned with:
+- Do not edit or commit WVU customizations inside `hyrax-webapp/`.
+- If a change belongs in Hyku core, work through an upstream issue/PR in `samvera/hyku`; update the parent repository's gitlink only after the intended upstream commit is available and approved.
+- If a temporary workaround is needed, implement it in the Knapsack using the established decorator/override or initializer patterns.
+- A submodule update changes the parent repository's gitlink. It does not mean editing `.gitmodules` or changing its configured branch.
+- Inspect and preserve unexplained dirty submodule changes. Do not run `git checkout -- .`, `git clean -fd`, `git reset --hard`, or `git submodule update --force` to make the tree clean without first identifying and preserving the changes and obtaining Tracy's approval.
+- `hyrax-webapp/Gemfile.lock` is a generated runtime/build artifact in the current workflow and may be removed when the build guide or a task specifically calls for it. That exception does not make other submodule changes disposable.
 
+Before any branch switch or gitlink update, record:
 ```bash
-cd hyrax-webapp && git checkout -- . && git clean -fd
-cd ..
-git submodule update --force --init --recursive hyrax-webapp
+git status --short
+git -C hyrax-webapp status --short
+git submodule status hyrax-webapp
+git ls-tree HEAD hyrax-webapp
+git config -f .gitmodules --get submodule.hyrax-webapp.url
+git config -f .gitmodules --get submodule.hyrax-webapp.branch
 ```
 
-No special handling needed for Gemfile.lock, storage/, or any other file — just checkout/clean and update. The entire submodule directory is pulled from upstream and can be discarded at will.
+Treat the parent repository's recorded gitlink SHA as the exact version selector. The `branch = 7.1-stable` line in the current WVU `.gitmodules` file is not proof that a particular commit or release tag is checked out.
 
 ### ⚠️ Branch Switching Procedure (MUST REMOVE GEMFILE.LOCK)
 
