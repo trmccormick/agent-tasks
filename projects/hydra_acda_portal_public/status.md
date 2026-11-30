@@ -3,6 +3,15 @@
 **Repository:** https://github.com/wvulibraries/hydra_acda_portal_public  
 **Current review branch:** `feature/postgres-migration`
 
+
+## Immediate security priority — Ruby runtime update
+
+**ASAP / do this before the other ACDA continuation work:** update the production Docker image from `ruby:3.3.5` to `ruby:3.4.13` to remediate the Ruby security vulnerability (CVE-2026-132825 / Ruby2shell). This is a reminder and priority marker, **not a separate task**; do not create or dispatch a task for it.
+
+The initial repository check found the production root `Dockerfile` uses Ruby 3.3.5. The application Gemfile at `hydra/Gemfile` also declares Ruby 3.3.5, and CircleCI uses `cimg/ruby:3.3.5-browsers`; these must be reconciled with the target runtime so Bundler and CI do not remain on the vulnerable version. Check the development Dockerfile as part of consistency review, but prioritize production remediation. After the change, rebuild and verify the production image and both web/worker runtime containers report Ruby 3.4.13, then run appropriate smoke checks.
+
+This security update takes precedence over the Bulkrax/ActiveRecord modernization drafts and the non-urgent wiki documentation drafts. It does not authorize a production deployment without the normal operational approval and validation.
+
 ## Source of project intent
 
 The canonical ACDA project wiki is now being established under `wiki/` in this project folder. Start with [wiki/README.md](wiki/README.md), then consult the project overview, history, educational mission, portal behavior, and data/content responsibility pages.
