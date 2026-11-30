@@ -1,3 +1,17 @@
+# CURRENT ARCHITECTURE NOTICE — 2026-11-30
+
+> **Read this notice before using the historical guide below.** This README has not yet been fully rewritten and contains stale descriptions of the pre-migration ACDA stack (ActiveFedora, Fedora, Sidekiq, Redis, and the old `Acda` model). Do not treat those details as current without checking the live repository.
+>
+> ACDA is a **standalone Rails application**, not Knapsack. The current modernization branch under review is `feature/postgres-migration`. Its intended architecture is PostgreSQL/ActiveRecord for record metadata, ActiveStorage for files, Solr/Blacklight for discovery, and Bulkrax configured for non-Hyrax use. The project goal is to remove ActiveFedora as an ACDA application dependency.
+>
+> **Authoritative current tracking:** read `status.md`, then approved tasks under `tasks/backlog/drafts/`. There are no active tasks as of 2026-11-30. See `tasks/retired/2026-11-30-RETIRED-STALE-LEGACY-TASKS.md` for legacy tasks removed from dispatch.
+>
+> **Bulkrax references:** [PR #1293](https://github.com/samvera/bulkrax/pull/1293) and [Using Bulkrax without Hyrax](https://github.com/samvera/bulkrax/wiki/Using-Bulkrax-without-Hyrax). PR #1293 is now in upstream `main`; ACDA's upgrade still requires version verification and application-specific testing.
+>
+> Keep ACDA and `wvu_knapsack` separate. Do not copy Knapsack dependency overrides, deployment instructions, paths, or configuration into this project.
+
+---
+
 # WVU Libraries ACDA Portal — Domain Context Guide
 **Last Updated**: May 18, 2026
 **Populated By**: GitHub Copilot
