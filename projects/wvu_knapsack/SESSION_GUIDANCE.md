@@ -355,6 +355,7 @@ The current local production smoke test (`docker-compose.local.yml`) runs contai
 - M3 (Marc Metadata Profiles) dynamically adds/removes facets at runtime. Static `to_prepare` hooks may run before M3 loads.
 - Solr `facet.limit` alone does NOT cause "more" links — Solr must receive `limit+1` to trigger the link. When analyzing a version, identify whether this behavior comes from WVU custom code or upstream Hyku/Hyrax/Blacklight code.
 - Do not assume that populated facets imply result documents were returned. Diagnose the Solr collection/index, query response documents, and facet parameters separately.
+- **Large-collection test data is required for facet-limit validation.** Importing records and completing Solr indexing can take substantial time. A small or empty collection may not produce enough distinct facet values to exercise the configured limit or More link. Do not call facet limiting verified from a small fixture; wait for the representative large collection import and indexing to finish, then record indexed record count, facet fields/counts, visible value count, and More-link behavior.
 
 ### Storage Architecture
 - Uploaded files are stored on disk, not Fedora. Data mounts in `./data/` are critical for persistence.
