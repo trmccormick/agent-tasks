@@ -1,154 +1,62 @@
-# WVU Libraries ACDA Portal — Project Status & Task Tracking
-**Last Updated:** 2026-07-15
+# ACDA Portal — Project Status & Task Tracking
+**Last Updated:** 2026-11-30  
+**Repository:** https://github.com/wvulibraries/hydra_acda_portal_public  
+**Current review branch:** `feature/postgres-migration`
 
----
+## Project identity and boundaries
 
-## Project Overview
-ACDA Portal — WVU Libraries institutional repository and content management system. Modernizing from Fedora 6 + ActiveFedora/RDF to PostgreSQL + ActiveRecord. Rails 7.0.8.6 on Ruby 3.3.5.
+ACDA Portal is a standalone Rails application and the non-Hyrax Bulkrax consumer discussed in LaRita Robinson's Slack message. It is **not** Knapsack and must not inherit Knapsack-specific paths, dependency overrides, deployment instructions, or application configuration.
 
----
+The modernization goal is to remove ActiveFedora as an ACDA application dependency and move record metadata to PostgreSQL/ActiveRecord with ActiveStorage for files, while retaining the existing Solr/Blacklight discovery experience. Bulkrax's non-Hyrax support is a related upstream dependency, but it is a distinct workstream from the ActiveFedora removal.
 
-## Current Status
-- **Status:** ⏳ Waiting for DevOps Approval — Dev VM Maintenance Window
-- **Last Session:** 2026-07-17 (branch cleanup complete, good_job planning)
-- **Blocker:** Waiting on DevOps to approve dev VM downtime for updates
-- **Next Phase:** Once approved, sync dev VM to main, then sidekiq → good_job testing
+## Current implementation reviewed
 
----
+The reviewed `feature/postgres-migration` branch:
+- Replaces the old `Acda < ActiveFedora::Base` model with `CongressionalRecord < ApplicationRecord`.
+- Adds PostgreSQL-backed record metadata, AccessControl rows, and ActiveStorage attachments.
+- Adds a custom Bulkrax factory for the ActiveRecord model.
+- Removes Fedora service/dependency configuration from the final application branch.
+- Retains Solr/Blacklight indexing and discovery.
+- Includes a staged migration checkpoint where Fedora and PostgreSQL coexist to transfer metadata and files before the final Fedora-free application state.
 
-## Immediate Work (This Week/Next)
+At review time this branch was 45 commits ahead of `main` and 3 commits behind. Recheck current SHAs and divergence before reconciliation. No actual environment data migration or production cutover has been verified by this review.
 
-### Phase 1a: Sidekiq → good_job Migration
-**Goal:** Align with Samvera community standards (good_job is faster, simpler)
+## Review findings requiring work
 
-**Tasks:**
-1. Update Gemfile:
-   - Remove: `sidekiq`, `sidekiq-cron`, `sidekiq-failures`, `sidekiq-unique-jobs`, `redis`
-   - Add: `good_job ~> 3.0`
+1. **Bulkrax non-Hyrax integration:** ACDA pins an older commit from `hydra-rails-7-support`. LaRita's PR #1293 is now in upstream Bulkrax `main`; review the non-Hyrax guide and select a real released version only after checking release contents. Do not assume the anticipated 10.1 release exists.
+2. **Model/factory tests:** No direct replacement `CongressionalRecord` model spec or dedicated Bulkrax factory spec was found in the reviewed branch.
+3. **Legacy behavior parity:** Old `Acda` URL formatting, preview derivation, and automatic thumbnail generation behavior are not clearly restored in the ActiveRecord model/jobs.
+4. **Solr permissions:** Verify that changes to AccessControl rows reindex the parent record; parent callbacks alone may not cover permission-only changes.
+5. **Identifier integrity:** Verify blank/invalid identifiers and collisions before relying on normalized identifiers as PostgreSQL primary keys.
+6. **Migration integrity:** Decide whether timestamps must be preserved; use batching/streaming for large records and files; validate ActiveStorage persistence and backups.
+7. **Operational configuration:** Verify Docker PostgreSQL healthcheck database name and the actual Solr reindex procedure for the new model.
+8. **Branch reconciliation:** Audit current `main` and `feature/postgres-migration` tips before integrating the three missing main commits.
 
-2. Configure good_job:
-   - Create `config/good_job.yml`
-   - Update `config/application.rb` (`config.active_job.queue_adapter = :good_job`)
-   - Update `config/sidekiq.yml` → remove or replace with good_job config
+These are review findings and work items, not proof that all are confirmed production defects. Each draft task requires implementation-time verification.
 
-3. Update docker-compose:
-   - Remove `redis` service (good_job doesn't need it)
-   - Remove `workers` service (good_job runs in-process or separate pod, not separate container)
-   - Simplify job configuration
+## Task tracking
 
-4. Test:
-   - Verify jobs execute
-   - Check scheduler still works (cron tasks)
-   - Monitor performance
+- There are **no active implementation tasks** after retiring the stale task files on 2026-11-30.
+- New work is staged as drafts under `tasks/backlog/drafts/`.
+- Do not dispatch a draft until the current branch and file paths have been rechecked and the task is approved.
+- Retired legacy tasks and the reasons they were retired are recorded in `tasks/retired/2026-11-30-RETIRED-STALE-LEGACY-TASKS.md`.
+- Existing historic task files in backlog should not be treated as current merely because they remain in Git history or folders.
 
-5. Documentation:
-   - Update README with good_job setup instructions
-   - Document any behavior changes from sidekiq
+## Draft work packages
 
-**Timeline:** 2-3 days (straightforward gem swap)
+1. Bulkrax non-Hyrax upgrade and validation.
+2. ActiveRecord model and Bulkrax factory test coverage.
+3. Restore legacy URL, preview, and thumbnail behavior.
+4. Solr access-control index synchronization.
+5. Identifier assignment and uniqueness.
+6. PostgreSQL/ActiveStorage migration integrity and cutover readiness.
+7. Reconcile the PostgreSQL migration branch with current main.
 
-### Phase 1b: PostgreSQL Migration (Deferred)
-Will proceed after good_job is stable in production/staging.
+## Required project guardrails
 
----
-
-## Today's Work (2026-07-15)
-
-### ✅ Completed
-1. **Fixed gem version constraints** (blocking application startup):
-   - `blacklight_advanced_search` changed from `~> 7.4` (broken) to `~> 7.0` 
-     - Root cause: `~> 7.4` means ">= 7.4 and < 8.0" but only 7.0.0 exists in 7.x series
-     - Fix: Changed to `~> 7.0` to match 7.0.x releases
-   
-   - `blacklight_range_limit` pinned to `~> 8.0`
-     - Root cause: Version 9.x renamed helper module from `RangeLimitHelper` to `BlacklightRangeLimit::RangeLimitHelper`
-     - Fix: Pinned to `~> 8.0` to avoid breaking changes in 9.x
-
-2. **Fixed docker-compose race condition**:
-   - Removed base `app` service from auto-startup (set `profiles: ['build-only']`)
-   - Moved `bundle install` to `web` service only (runs once at startup)
-   - `workers` service now waits for `web` to start, skips duplicate `bundle install`
-   - Eliminates gem install race condition when both containers run `bundle install` simultaneously
-
-3. **Cleaned up temporary artifacts**:
-   - Added `rm -rf ./hydra/tmp` to cleanup-dev.sh to handle corrupted Rails asset cache
-
-4. **Fedora 6 → 7 Upgrade** ✅ **COMPLETE**:
-   - ✅ Drop-in replacement done (docker-compose using `fcrepo/fcrepo:7-tomcat10`)
-   - ✅ Tested locally, verified working
-   - 🔄 **Pending:** Staging environment validation before production deployment
-   - Note: Fedora 7 resolves Tomcat 9 security vulnerability
-
-5. **Application Status**:
-   - ✅ Application running locally at localhost:3000
-   - ✅ Landing page rendering correctly
-   - ✅ Gem dependencies resolved and installed
-   - ✅ Containers orchestrated correctly (no stray sleeper containers)
-   - ✅ Using Fedora 7 (Tomcat 10)
-
----
-
-## Critical Issue: Branch Misalignment
-
-### ✅ RESOLVED (2026-07-17)
-- **Branch `fix/bundler-git-gem-caching` deleted** — was stale, had regressions
-- Contained outdated code:
-  - Removed blacklight gem version pins (undoing our recent fixes)
-  - Added back deprecated `speedy-af` gem
-  - Downgraded Fedora from 7 back to 6
-  - Had no production value
-- **Resolution**: Deleted both locally and from GitHub
-- **Result**: `main` is now the unified, clean branch for all development
-
----
-
-## Active Tasks
-
-### Immediate (This Week)
-1. **Verify dev VM works on main** — Pull latest, test application startup
-2. **good_job Migration (Phase 1a)** — Replace sidekiq with good_job
-   - Update Gemfile (remove sidekiq, redis; add good_job)
-   - Configure good_job in Rails
-   - Update docker-compose (remove redis, simplify workers)
-   - Test and verify jobs work
-3. **Clean up Sidekiq references** — Remove from config, docs, environment files
-
-### Phase 1b: PostgreSQL Migration (Deferred)
-- [ ] Create PostgreSQL schema (congressional_records table)
-- [ ] Set up data export/import Rake tasks
-- [ ] Prepare migration from Fedora
-- Starts after good_job is proven stable
-
----
-
-## Backlog
-- See MODERNIZATION.md for full 8-12 week detailed plan
-- Phases 4-6: Job migration, comprehensive testing, production cutover
-- Rails 8 upgrade: Deferred to Phase B (separate project, after PG migration stable)
-
----
-
-## Task Order & Priority Notes
-- All task management lives in `/Documents/git/agent-tasks/projects/wvulibraries_acda_portal/tasks/`
-- Follow agent workflow rules as documented in agent-tasks repo
-- **BLOCKING ISSUE:** Branch alignment must be resolved before Phase 1 begins
-
----
-
-## Special Warnings & Conventions
-- Follow all agent workflow and commit protocols as documented in projects/wvulibraries_acda_portal/README.md
-- **Branch Alignment Needed:** Dev VM on different branch; must reconcile before proceeding
-- Keep Gemfile.lock and Gemfile changes synced across all branches
-
----
-
-## Session Notes (2026-07-15)
-1. Application successfully running locally after gem fixes
-2. docker-compose orchestration cleaned up and optimized
-3. Branch misalignment identified as critical blocker
-4. Next session should focus on:
-   - Resolving branch misalignment
-   - Validating Fedora 6 → 7 upgrade on staging
-   - Beginning Phase 1 setup once branches aligned
-5. See MODERNIZATION.md for complete modernization plan (8-12 weeks)
-6. See this document for immediate action items (this week)
+- ACDA is standalone; do not conflate it with `wvu_knapsack`.
+- No reintroduction of ActiveFedora as an application dependency.
+- No Hyrax dependency added to make Bulkrax work.
+- Code wins over stale docs; record discrepancies rather than silently rewriting history.
+- Separate code implementation from actual data migration and production cutover.
+- No destructive data operation, force-push, or production migration without explicit approval.
