@@ -193,7 +193,7 @@ Save synthesis report with:
 - New hyrax-webapp submodule commit
 - Stack Car build/start result (success/failure with error output)
 - Search smoke test result (query used, expected vs actual count)
-- Facet-limit behavior and any errors or warnings encountered
+- Facet-limit behavior and any errors or warnings encountered. Current 7.2.0 demo screenshots already show five values plus `more »` for Location, People Represented, and Subject; treat this as the observed baseline, not an assumed failure.
 
 ### Step 6 — Controlled hykudev VM Validation (Human / DevOps Only)
 
@@ -216,7 +216,7 @@ After local Stack Car validation:
 - [ ] hyrax-webapp points to the reviewed v7.2.4 commit SHA, using the existing `.gitmodules` pinning mode; record the full SHA and verify the parent repo diff contains only the intended gitlink update.
 - [ ] Local Stack Car starts without errors (`sh up.sc.local.sh` completes, containers running)
 - [ ] Before interpreting search, verify the queried Solr collection is the expected collection and contains indexed records. If empty or mismatched, mark the test inconclusive. With a populated correct collection, record query and actual result count.
-- [ ] Import and indexing of the representative large collection are complete before facet-limit validation; record imported/indexed record counts and indexing completion evidence. A small fixture is insufficient to verify facet limiting or More-link behavior.
+- [ ] Import and indexing of the representative large collection are complete before any additional facet-limit validation; record imported/indexed counts. Existing 7.2.0 screenshots already demonstrate populated, five-value limited facets with `more »` for Location, People Represented, and Subject. Do not reopen facet limiting as the presumed cause of the empty main results pane.
 - [ ] No NameError or uninitialized constant errors in application logs
 - [ ] Human/DevOps VM validation on hykudev is completed and documented after local validation; startup, search records, and facet limiting are checked there. If not yet performed, task remains incomplete for production-readiness purposes.
 - [ ] Synthesis report saved to `summaries/2026-11-30-HYKU-724-UPGRADE-BRANCH.md` with pasted command output as evidence
