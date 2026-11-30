@@ -19,7 +19,7 @@ Move ACDA from its legacy Bulkrax pin to a supported upstream Bulkrax release co
 
 ## Background and exact upstream references
 
-LaRita's Slack message to Tracy on November 19, 2026 is the source for this work's timeline. At 1:03 PM she said she had added non-Hyrax specs, non-Hyrax documentation, and commits that had existed only on the older branch to make moving to Bulkrax 10 more feasible. She explicitly said PR #1293 was **not merged yet** and that the work was coming. At 1:09 PM she sent the PR and guide links. PR #1293 was subsequently merged later on November 19 (merge commit `6041819e0ef2c34f04c7a831f1b291343503a012`).
+The work originated in the ACDA/Bulkrax issue discussed during Notch8 office hours over Slack on November 18, 2026. LaRita's Slack message to Tracy on November 19, 2026 was a direct follow-up and is the source for the subsequent work timeline. At 1:03 PM she said she had added non-Hyrax specs, non-Hyrax documentation, and commits that had existed only on the older branch to make moving to Bulkrax 10 more feasible. She explicitly said PR #1293 was **not merged yet** and that the work was coming. At 1:09 PM she sent the PR and guide links. PR #1293 was subsequently merged later on November 19 (merge commit `6041819e0ef2c34f04c7a831f1b291343503a012`).
 
 - PR: https://github.com/samvera/bulkrax/pull/1293
 - Guide: https://github.com/samvera/bulkrax/wiki/Using-Bulkrax-without-Hyrax
