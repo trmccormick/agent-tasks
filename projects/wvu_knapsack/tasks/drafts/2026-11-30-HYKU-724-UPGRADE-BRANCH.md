@@ -77,6 +77,16 @@ This file remains a draft in tasks/drafts/. It is not approved for backlog or di
 
 The upstream advisory identifies Hyku releases 5.1.0 through 7.2.3 as affected. If the dev or production instance remains on an affected version while upgrade work is pending, coordinate with Tracy/DevOps to block `POST /admin/users/*/activate` at the reverse proxy as an interim mitigation. Do not change proxy configuration as part of this branch task; record whether the mitigation is already in place and escalate if not. This task does not authorize deployment or production changes.
 
+## Repository and Local Runtime Context
+
+This task operates on the WVU parent repository `wvulibraries/wvu_knapsack`. Its `hyrax-webapp/` directory is a Git submodule sourced from `https://github.com/samvera/hyku.git`; it supplies the Hyku application. The WVU parent repository contains WVU Knapsack customizations, configuration, deployment scripts, and the submodule gitlink.
+
+The WVU `.gitmodules` entry currently declares `branch = 7.1-stable`, but that is not the checked-out version. The exact Hyku revision for a given WVU commit is the gitlink SHA recorded by that parent commit. Record the parent commit, `.gitmodules` URL/branch, gitlink SHA, and runtime footer separately.
+
+`notch8/hyku_knapsack` is a separate Knapsack implementation maintained by Notch8; it is not the Hyku application and is not the `hyrax-webapp` submodule.
+
+Local development runs the WVU Knapsack on Stack Car. Use `up.sc.local.sh` / `down.sc.local.sh` and the `sc` commands in SESSION_GUIDANCE.md. Do not use the VM deployment scripts for local development.
+
 ## Problem
 
 Hyku 7.2.4 was released with a **Critical (9.1/10)** security fix: tenant admins can reset passwords of users in other tenants through the Activate button on Manage Users (GHSA-cgm5-xvgr-jq5g). All releases from 5.1.0 to 7.2.3 are affected. Multi-tenant sites should upgrade.
