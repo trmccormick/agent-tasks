@@ -98,3 +98,24 @@ Short-list of items flagged for planning review or human decision.
 4. Map each partner/source system's CSV schema, URL patterns, supplied thumbnails, downloadable files, and object-hosting responsibilities.
 
 **Status**: OPEN — initial wiki foundation created in the project workspace; publication location and deeper partner/system documentation remain to be resolved.
+
+
+### 2026-12-01 — ACDA discovery role and preferred Blacklight direction
+
+**What happened**: Tracy clarified that ACDA is a discovery application for data and archival materials held across other sites, including WVU Libraries repositories such as the WVU Knapsack Hyku instance. ACDA aggregates descriptive data and provides discovery across sources; it is not itself being migrated into Knapsack. Some ACDA data/pages and presentation assets may be hosted locally, so its role is not merely an outbound-link directory.
+
+**What is now the preferred direction**:
+- Retain ACDA as a standalone Blacklight discovery application.
+- Use ACDA to aggregate/index metadata from multiple source sites and link through to authoritative source records/objects as appropriate.
+- Existing reviewed Blacklight work is a useful foundation and should be reused.
+- Spotlight is not the default choice. Revisit only if a demonstrated requirement for curated exhibit authoring or collection storytelling justifies it.
+- Keep the required Bulkrax non-Hyrax update separate; this decision does not remove or defer that work.
+- Keep ACDA separate from WVU Knapsack's data migration. Knapsack is one potential/source repository in ACDA's discovery landscape, not ACDA's destination.
+
+**What remains to verify later**:
+1. Map the specific source sites and protocols/feeds ACDA uses, including which metadata is harvested, indexed, or locally maintained.
+2. Distinguish source metadata, ACDA's normalized record, ACDA-hosted public page, local derivatives, and authoritative object location for each source.
+3. Verify how each source's identifiers, URLs, update cadence, and access restrictions are handled.
+4. Inventory the other WVU applications still using the shared Hydra Head template and build separate wikis for them when repository access and owner evidence are available. This is a future cross-site documentation task, not an ACDA implementation dependency.
+
+**Status**: RESOLVED for the platform-direction question (2026-12-01): standalone Blacklight is the preferred direction; Spotlight is conditional, not an active competing option. OPEN for source-by-source integration mapping and the separate WVU legacy-site wiki inventory. See the ACDA discovery architecture wiki and the future WVU site inventory/wiki task under `projects/wvu_knapsack/tasks/drafts/`.
