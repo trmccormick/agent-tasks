@@ -1107,3 +1107,9 @@ This section preserves session records, known issues, and completed work from pr
 - **Committed:** galaxyGame `fcace04a` (new spec file, verified by `git diff --cached --stat` showing 1 file changed / 56 insertions); agent-tasks task move + YAML edit, report, handoff, and status.md entry in a single commit.
 - **Not committed:** none; all changes committed and pushed.
 - **Stop condition:** none; the task is finished (all 3 examples PASS on 3 consistent runs). Next: Part 2 of 4 (`...STARSIM-SPEC-02-TEMPLATE-PATH`) which blocks on this task's completion — dispatch when ready. Owner: Tracy.
+---
+## 📝 Session Log — 2026-12-01 (StarSim Spec Part 2: Template Path Key-Collision Examples)
+- **Changed:** galaxyGame `galaxy_game/spec/services/star_sim/procedural_generator_output_contract_spec.rb` (added `describe 'template path'` block with 2 examples: template branch reach + key-collision detection). agent-tasks: synthesis report (`summaries/2026-12-01-SYNTHESIS-STARSIM-SPEC-02-TEMPLATE-PATH.md`), handoff file (`handoffs/qwen-planning/2026-12-01-IMPLEMENTATION-STARSIM-SPEC-02-CLOSEOUT.md`).
+- **Committed:** galaxyGame `d178a6eb` (verified by `git show --stat d178a6eb`: 1 file changed, 23 insertions). agent-tasks task move + YAML edit in prior session.
+- **Not committed:** none; all changes committed and pushed.
+- **Stop condition:** none; the task is finished (expected failure of "has no key collisions on template planets" confirmed across 3 runs: `got: ["$.atmosphere", "$.atmosphere", "$.atmosphere"]`). Next: Part 3 (`...STARSIM-SPEC-03-HYBRID-IDENTIFIERS.md`). Owner: Tracy.
