@@ -111,3 +111,8 @@ References:
 ## Dependencies
 
 Coordinate with the Bulkrax non-Hyrax upgrade/validation draft and the PostgreSQL migration reconciliation work. This task informs their strategic priority; it does not replace their code-level findings.
+
+
+## Decision update — 2026-12-01
+
+Tracy has now confirmed the preferred direction: ACDA remains a standalone Blacklight discovery application. The existing Blacklight work reviewed is the best fit for ACDA's role aggregating metadata about materials held across multiple sites, including WVU Knapsack and other partner repositories. ACDA is not being migrated into Knapsack. Spotlight is not an active competing platform option; revisit only if a specific need for curated exhibits/collection storytelling is demonstrated. Do not spend further effort producing a generic Blacklight-versus-Spotlight recommendation. The remaining useful research in this draft is the source/hosting map and longer-term Bulkrax sustainability, both separate from the required Bulkrax upgrade task. This decision supersedes the earlier open-ended platform comparison in this draft; retain the original text as historical context.
