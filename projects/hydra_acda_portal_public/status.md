@@ -111,3 +111,16 @@ Run these sequentially, not as a parallel wiki rewrite. Each task requires evide
 - Separate code implementation from actual data migration and production cutover.
 - No destructive data operation, force-push, or production migration without explicit approval.
 - Do not treat Bulkrax import success as proof of end-to-end media processing and discovery success.
+
+
+## Architecture direction clarified — 2026-12-01
+
+ACDA is a **multi-source discovery application**, not a repository migration target for WVU Knapsack. Its role is to discover and aggregate descriptive data about materials held across other sites, including WVU Libraries repositories such as the WVU Knapsack Hyku instance. ACDA may also host some of its own data/pages and locally managed presentation assets; do not reduce it to an outbound-link directory.
+
+The preferred modernization direction is to retain ACDA as a **standalone Blacklight application**. This fits the existing discovery work already reviewed and allows ACDA to search/index metadata from multiple source sites while linking users to the authoritative source records and objects where appropriate. Spotlight is not the default direction: reconsider it only if a concrete requirement for curated exhibit authoring or collection storytelling emerges. No platform replacement or Spotlight adoption is authorized.
+
+Keep ACDA distinct from the WVU Knapsack data migration. Knapsack may be one of ACDA's sources; ACDA is not being folded into Knapsack.
+
+The immediate ACDA sequence remains: Ruby 3.4.13 security update first, then the required Bulkrax non-Hyrax upgrade/validation and focused continuation of the reviewed PostgreSQL/ActiveRecord modernization. Existing draft documentation work should record the discovery architecture and source boundaries without reopening the settled Blacklight preference.
+
+The remaining WVU sites built from or related to the shared Hydra Head template are a separate documentation/inventory effort. Direct access to those application repositories may not be available during this planning pass. A later, approved task will inventory them and build per-site wikis from repository access, owner-provided evidence, and handoff material. Do not infer that ACDA is one of the sites to be migrated to Knapsack.
