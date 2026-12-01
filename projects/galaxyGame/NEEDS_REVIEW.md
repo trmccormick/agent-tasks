@@ -402,3 +402,12 @@ The wiki distinguishes owner-confirmed direction from open implementation detail
 
 **Status**: OPEN. The active wiki pages above are the canonical working record for the issue and its evolving analysis. Update those pages as findings and decisions develop, then keep this entry as the concise review index. Do not create a separate task file unless a specific implementation or bounded research assignment is later approved.
 
+### 2026-11-30 — GalaxyGame StarSim task snapshot is stale
+
+**What happened**: The GalaxyGame project status snapshot is dated 2026-11-28 and reports one file in `tasks/backlog/current/`, listing only the portal wiki-consolidation task. The StarSim SPEC-02 task now also exists in `tasks/backlog/current/` with YAML `status: backlog`. The 2026-12-01 commit `4c25be2` records its reviewer GO / human landing policy and says the status row was fixed, but the top-level Current Snapshot still has the older date and count.
+
+**What I already checked**: Fetched `projects/galaxyGame/status.md`, `projects/galaxyGame/tasks/backlog/current/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-02-TEMPLATE-PATH.md`, and the latest agent-tasks commit history. SPEC-02 remains in backlog, not active. Its dispatch readiness checklist is still unchecked; the documented decision authorizes committing the intentional failing-by-design contract examples after reviewer GO and explicit commit authorization, not dispatching the task or fixing the generator. SPEC-03 remains a draft blocked by SPEC-02.
+
+**What needs a second opinion**: Reconcile the complete current GalaxyGame task tree (active, backlog/current, drafts, completed, superseded, and untracked/paused items) against the top-level status snapshot. Update the snapshot counts and list only after verifying the actual tree; do not infer counts from commit messages or move tasks as part of this review.
+
+**Status**: OPEN — tracking-only discrepancy. No StarSim application code or wiki design intent changed.
