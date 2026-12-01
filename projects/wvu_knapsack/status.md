@@ -1152,3 +1152,17 @@ f49e39b fix: Restore complete configure_blacklight block in catalog controller d
 | Wiki: HYKU 7.2.0 upgrade status | ✅ Exists | `docs/wiki/HYKU_7.2.0_UPGRADE_STATUS.md` |
 
 ---
+
+
+## Current recovery and upgrade plan — 2026-12-01
+
+The earlier hykudev reindex/testing attempt made the environment worse. **Snapshot restoration is complete.** DevOps has been asked to clear the affected data from the persistent VAST share; the data is not baked into the image. We are waiting for DevOps to confirm that the VAST data has been cleared. Do not resume imports, reindexing, or further testing before that confirmation.
+
+After clearance:
+1. Create a new demo tenant.
+2. Run fresh imports into that tenant.
+3. Validate the existing 7.2 branch using the clean tenant/import baseline. The successful local upgrade from 7.1.3 to 7.2 with data is evidence supporting this route; hykudev's failure should not be treated as proof that the general upgrade path is broken.
+4. Only after the 7.2 baseline is proven, try the latest 7.2.4 update and repeat the relevant checks.
+5. Leave the validated 7.2.4 environment available for continued testing. Do not update production until production approval is given.
+
+The next gate is DevOps confirmation of VAST-share cleanup. Snapshot restoration is not still pending. The new cross-site documentation draft is `tasks/drafts/2026-12-01-MEDIUM-DOCUMENTATION-INVENTORY-LEGACY-WVU-HYDRA-HEAD-SITES.md`; it is future documentation work and does not block Knapsack recovery/testing.
