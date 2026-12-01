@@ -42,3 +42,5 @@ This wiki is the source of intent for ACDA. It records what the project is for, 
 ## Open documentation work
 
 The initial pages establish the domain context and confirmed educational focus. Further pages should be added when supported by repository inspection or stakeholder confirmation: partner onboarding and CSV contracts, detailed import/job lifecycle, metadata field definitions, search and facet behavior, media/viewer behavior, operational architecture, and modernization decisions.
+
+6. [Discovery architecture and source integration](discovery-architecture-and-source-integration.md)
