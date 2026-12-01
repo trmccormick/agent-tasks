@@ -100,12 +100,12 @@ See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedu
 
 After review agent has returned assessment:
 
-- [ ] Acceptance Criteria are clear and measurable (no ambiguity)
-- [ ] Task scope is well-bounded (not too broad, not overlapping with active tasks)
-- [ ] Dependencies listed and verified against status.md (all prerequisites exist)
-- [ ] No contradictions in the task specification
-- [ ] Architecture aligns with current codebase patterns (review agent verified)
-- [ ] Review agent disposition is GO (not REVISE or STOP)
+- [x] Acceptance Criteria are clear and measurable (no ambiguity)
+- [x] Task scope is well-bounded (not too broad, not overlapping with active tasks)
+- [x] Dependencies listed and verified against status.md (all prerequisites exist)
+- [x] No contradictions in the task specification
+- [x] Architecture aligns with current codebase patterns (review agent verified)
+- [x] Review agent disposition is GO (not REVISE or STOP)
 
 **Once ALL boxes checked:** Approve by moving task from `tasks/drafts/` to `tasks/backlog/current/` and changing `status: draft → status: backlog`.
 
@@ -395,7 +395,7 @@ After the third run, record in the report: the output of `hostname`; `git status
 
 Save the final stage of the synthesis report with the results above and request reviewer assessment. Do not commit.
 
-Stop there. Committing the new examples and closing out this task wait for Tracy's decision on how to land specs that fail by design (see Human Decisions). Do not commit failing examples and do not move this task out of active/ until that decision is recorded.
+Stop there and request reviewer assessment. After reviewer GO and Tracy's explicit commit authorization, commit the spec file including the failing-by-design examples (landing policy decided 2026-11-30; see Human Decisions). Do not mark examples pending or skipped, and do not fix the generator in this task.
 
 ---
 
@@ -463,7 +463,7 @@ git commit -m "chore: move 2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-02-TEMPLATE-PATH
 
 ## Human Decisions (do not decide)
 
-- **DECISION PENDING (Tracy)**: how to land specs that fail by design (known-bug tag, or hold the commit until the generator fix task is ready). Until decided, no commit of failing examples.
+- **DECIDED (Tracy, 2026-11-30)**: commit failing-by-design contract examples to galaxyGame after reviewer GO and Tracy's explicit commit authorization. Reasons: work happens from multiple laptops so the specs must be on main; failures are expected and are recorded in the synthesis report for NEEDS_REVIEW and a later generator-fix task; the app is not live and not functional in this development state. Do not fix the generator in this task. Do not mark examples pending or skipped.
 - **DECIDED (Tracy, 2026-11-27)**: backlog subfolder is `tasks/backlog/current/` (not act-specific).
 
 ---

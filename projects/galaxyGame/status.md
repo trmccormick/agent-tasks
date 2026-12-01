@@ -695,7 +695,7 @@ This section preserves session records, known issues, and completed work from pr
 | ~~**Epoxy Resin Blueprint**~~ | `completed/2026-08/2026-08-20-HIGH-DATA-CREATE-EPOXY-RESIN-BLUEPRINT.md` | ✅ COMPLETED (blueprint created) — sourcing structure insufficient; see rework task below |
 | ~~**StarSim Output Contract Specs**~~ | `superseded/2026-11-20-HIGH-BUG-FIX-STARSIM-OUTPUT-CONTRACT-SPECS.md` | ⚪ SUPERSEDED by SPEC-01..04 series (commit 87dbeab) |
 | **StarSim SPEC-01: Helper and Procedural Path** | `completed/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-01-HELPER-AND-PROCEDURAL.md` | ✅ COMPLETED 2026-11-28 — 3 examples pass on 3 runs (galaxyGame fcace04a); Gemini GO on Rev 3 + repo verification |
-| **StarSim SPEC-02: Template Path** | `drafts/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-02-TEMPLATE-PATH.md` | 🆕 DRAFT (not yet reviewed) |
+| **StarSim SPEC-02: Template Path** | `backlog/current/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-02-TEMPLATE-PATH.md` | ✅ REVIEW APPROVED (Gemini GO on re-review, as reported by Tracy 2026-11-30) — backlog, dispatch readiness checklist pending; failing-by-design examples will be committed (landing policy decided 2026-11-30) |
 | **StarSim SPEC-03: Hybrid Identifiers** | `drafts/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-03-HYBRID-IDENTIFIERS.md` | 🆕 DRAFT (not yet reviewed) |
 | **StarSim SPEC-04: Hybrid Preservation** | `drafts/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md` | 🆕 DRAFT (not yet reviewed) |
 | **Epoxy Resin Sourcing Rework** | `backlog/current/2026-09-02-HIGH-DATA-REWORK-EPOXY-RESIN-SOURCING-STRUCTURE.md` | 🆕 HELD for review — rework flat-string sourcing to per-location structure + add production path placeholder; follows existing `regolith_composite.json` pattern |
