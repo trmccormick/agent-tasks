@@ -57,7 +57,7 @@ The current staff-described partner workflow includes source-provided CSVs, Sara
 
 The exact source inventory and technical integrations still need to be verified. A later task should map each participating source system and document its feed/API, identifiers, field mappings, refresh behavior, public URL, object hosting, and error handling.
 
-A separate cross-site documentation effort should inventory the other WVU applications still using the shared Hydra Head template and build a wiki for each application. Repository access may not be available during initial planning; use approved access, owner-provided handoffs, deployment/configuration evidence, and existing task history. Mark unknowns rather than inventing architecture.
+The currently running WVU applications that share the Hydra Head setup create a limited operational overlap with ACDA's Ruby 3.4.13 security update. Coordinate to identify which running sites are affected by the same vulnerability and whether the tested runtime-update approach applies to them. These applications are being retired and their transition arrangements are already in place; this does not call for individual site wikis or a new cross-site documentation project.
 
 ## Open questions
 
