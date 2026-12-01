@@ -100,7 +100,7 @@ Run these sequentially, not as a parallel wiki rewrite. Each task requires evide
 6. Identifier assignment and uniqueness.
 7. PostgreSQL/ActiveStorage migration integrity and cutover readiness.
 8. Reconcile the PostgreSQL migration branch with current `main`.
-9. Evaluate longer-term Blacklight versus Blacklight+Spotlight options, without delaying or replacing the required Bulkrax update.
+9. Document and validate the preferred standalone Blacklight discovery architecture and source integrations; Spotlight is conditional only if a concrete curated-exhibit requirement emerges.
 
 ## Required guardrails
 
