@@ -15,7 +15,7 @@ local_worker_safe: true
 **Resume:** Local implementation agent with repo access  
 **System Domain:** library_directory dev environment  
 **MVP Alignment:** Critical vulnerability remediation — update gems with CVE fixes without changing Gemfile constraints
-**Target Branch:** Confirm the intended application branch before implementation; do not assume `develop`.
+**Target Branch:** `develop` (deployed on `directorydev.lib.wvu.edu`). Verify the checked-out branch before implementation.
 
 ---
 
