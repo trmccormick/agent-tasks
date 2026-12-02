@@ -13,40 +13,109 @@ local_worker_safe: true
 **Filename:** `2026-12-02-LOW-DOCUMENTATION-library-directory-wiki.md`  
 **Created:** 2026-12-02  
 
-## Agent Dispatch Interface
+## 🔴 Agent Dispatch Interface (Required — copy this EXACTLY to send to agent)
 
-```bash
-cd /Users/tam0013/Documents/git/agent-tasks
-git mv projects/library_directory/tasks/drafts/2026-12-02-project-wiki-setup.md projects/library_directory/tasks/backlog/[SUBFOLDER]/2026-12-02-project-wiki-setup.md
+**This section is MANDATORY and NON-NEGOTIABLE. Do not edit, abbreviate, paraphrase, or summarize.**
+Agents receive this exact text as the startup contract. Every word matters.
+
+**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `[project_name]`, `[project]`, `[SUBFOLDER]` and `[FILENAME]` in the file when the task is drafted, so the block carries no other placeholders at dispatch; the only substitution made at dispatch is `<agent-tasks>`. If the project's backlog is flat (no subfolders), omit the `[SUBFOLDER]/` segment from the paths. Change nothing else.
+
+```
+You are **Implementation Agent**.
+
+Project: WVU Libraries Directory
+Task: <agent-tasks>/projects/library_directory/tasks/backlog/[SUBFOLDER]/2026-12-02-LOW-DOCUMENTATION-library-directory-wiki.md
+
+STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
+  Run from the agent-tasks repository root.
+
+  1. Inspect the source Git state:
+       git status --short -- projects/library_directory/tasks/backlog/[SUBFOLDER]/2026-12-02-LOW-DOCUMENTATION-library-directory-wiki.md
+       git ls-files --error-unmatch projects/library_directory/tasks/backlog/[SUBFOLDER]/2026-12-02-LOW-DOCUMENTATION-library-directory-wiki.md
+     If the source is not tracked, stage the source first:
+       git add projects/library_directory/tasks/backlog/[SUBFOLDER]/2026-12-02-LOW-DOCUMENTATION-library-directory-wiki.md
+     Preserve all pre-existing changes; do not discard or overwrite them.
+
+  2. Move the task:
+       git mv projects/library_directory/tasks/backlog/[SUBFOLDER]/2026-12-02-LOW-DOCUMENTATION-library-directory-wiki.md \
+              projects/library_directory/tasks/active/2026-12-02-LOW-DOCUMENTATION-library-directory-wiki.md
+
+  3. Verify the move:
+       git status --short
+       git ls-files --error-unmatch projects/library_directory/tasks/active/2026-12-02-LOW-DOCUMENTATION-library-directory-wiki.md
+       test ! -e projects/library_directory/tasks/backlog/[SUBFOLDER]/2026-12-02-LOW-DOCUMENTATION-library-directory-wiki.md && test -f projects/library_directory/tasks/active/2026-12-02-LOW-DOCUMENTATION-library-directory-wiki.md
+     Confirm the source is absent, destination exists, and Git tracks the destination.
+
+  4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
+
+  5. Record Git-state inspection, any staging command, git mv, verification outputs, and YAML status change in the synthesis report. Do not begin investigation or implementation until Step 0 and the initial synthesis report are complete.
+
+If the task YAML has `resume: true`, read the Progress / Resume block first, continue from "Next step", and set `resume: false` when moving the file to `active/`. Do not restart the task.
+
+LIFECYCLE: backlog → active → completed
+  - Tracked file: git mv.
+  - New/untracked file: git add the source first, then git mv the source to the destination.
+  - Never use plain mv or cp for task lifecycle moves.
+  - Never leave stale copies in the source folder.
+  - Verify with: find agent-tasks/projects/library_directory/tasks -name "2026-12-02-LOW-DOCUMENTATION-library-directory-wiki.md"
+    Exactly ONE result should exist. Record this output in the synthesis/evidence report.
+
+READ FIRST (after Step 0), in this order:
+  1. <agent-tasks>/rules/GUARDRAILS.md
+  2. <agent-tasks>/projects/library_directory/README.md
+  3. <agent-tasks>/projects/library_directory/SESSION_GUIDANCE.md (if the project has one)
+  4. The task file. It holds what is specific to this task; the files above hold standing rules.
+
+CRITICAL: Save synthesis report as MD file to summaries folder BEFORE starting investigation.
+  Summaries path: <agent-tasks>/projects/library_directory/summaries/
+  Filename pattern: YYYY-MM-DD-[TYPE]-[SHORT-DESCRIPTION].md
+  Update the report after Step 0/before investigation, after investigation/before implementation, and after implementation/verification.
+  In chat, provide only the report path and concise status; do not paste the report or raw command output.
+
+Closeout: follow SESSION_CLOSEOUT.md only.
 ```
 
-**Lifecycle Rules:**
-- This task moves from `drafts/` → `backlog/` (human only) → `active/` (implementation)
-- Do NOT move to backlog yourself — human decides
-- Do NOT dispatch to implementation until in active/ AND both reviewer GO + human approval received
+**IMPORTANT: Do not modify or abbreviate the text above.**
+Copy it exactly as-is when dispatching this task to an agent.
+This is the startup contract — every element is required.
 
-**READ FIRST:**
-1. `/Users/tam0013/Documents/git/agent-tasks/projects/library_directory/tasks/drafts/TASK_TEMPLATE.md` (if available)
-2. `/Users/tam0013/Documents/git/agent-tasks/projects/library_directory/tasks/drafts/REVIEW_AGENT_GUIDE.md` (if available)
-3. This task file
+Everything else (details, gotchas, acceptance criteria, implementation steps) is in the sections below.
+The dispatch interface above is ONLY the bootstrap instructions.
 
-**Summaries Path:** `/Users/tam0013/Documents/git/agent-tasks/projects/library_directory/summaries/`
-
-**Synthesis Contract:** Record all investigation findings before writing any docs. Document versions from source files, not stated facts. If versions differ, record actual values and flag in completion report.
 
 ---
 
-## Agent Assignment
+## 🟡 DRAFT STATUS NOTE
 
-- **Role:** Local implementation agent
-- **Access:** Full repo read/write on `library_directory`
-- **Safety:** `local_worker_safe: true` — no production impact, documentation only
+**This section applies ONLY if status: draft above.**
 
-## Prerequisites
+This task is in draft status and awaiting review approval. It has NOT yet been approved for backlog.
 
-- Access to `/Users/tam0013/Documents/git/library_directory` (or the repo cloned locally)
-- Agent-tasks repo at `/Users/tam0013/Documents/git/agent-tasks`
-- Ability to run `git status --short` and file system commands
+**Current State**: In `tasks/drafts/` committed to git  
+**Next Step**: Review agent assessment → Human approval → Move to `tasks/backlog/` by human  
+**Do NOT dispatch to implementation agents** until this task is in `tasks/backlog/` with `status: backlog`
+
+See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
+
+---
+
+## Agent Assignment (Human-filled, not seen by agents)
+
+**Assigned To:** Local implementation agent (Qwen via Copilot)  
+**Why This Agent:** Full repo read/write access needed; documentation task is low-risk and well-bounded  
+**Supervision Level:** Standard — local Qwen on a well-specified repeat task type  
+
+---
+
+## Prerequisites — READ FIRST (Sequential Order)
+
+1. **Workflow**: `/Users/tam0013/Documents/git/agent-tasks/README.md` (EXECUTOR Role section)
+2. **Project Guide**: `/Users/tam0013/Documents/git/agent-tasks/projects/library_directory/README.md`
+3. **This Task File**: Everything below
+
+> Agent MUST read in this order. Do not skip. Synthesis report goes in chat BEFORE starting work.
+
+---
 
 ## Context
 
@@ -55,6 +124,8 @@ WVU Libraries Directory is a Rails 7.0.10 / Ruby 3.3.5 application for managing 
 **Current branch:** `feature/dev-environment-updates` (not main)  
 **No wiki or docs folder currently exists** — only root-level README.md, CONTRIBUTING.md, CODE_OF_CONDUCT.md  
 **NEEDS_REVIEW.md** exists in `agent-tasks/projects/library_directory/` with a gem audit organized by priority
+
+---
 
 ## Objective
 
@@ -78,7 +149,17 @@ docs/
 
 ### Authorization to Create Docs
 
-This task is explicitly authorized to create files under `docs/`. Per the template rule "do not create docs during this task," this exception applies because the entire objective is wiki creation. No files outside `docs/` may be modified. If any non-docs file would need changes, stop and report.
+This task is explicitly authorized to create files under `docs/`. The entire objective is wiki creation; no files outside `docs/` may be modified. If any non-docs file would need changes, stop and report.
+
+---
+
+## Risk Assessment
+
+**Risk Level:** 🟢 LOW
+
+- Documentation-only changes, no code modifications
+- `docs/`-only scope enforced by stop conditions
+- Branch state is documented in docs (will be stale after merge)
 
 ---
 
@@ -86,27 +167,47 @@ This task is explicitly authorized to create files under `docs/`. Per the templa
 
 All of the following must pass for this task to be considered complete:
 
-- [ ] All 10 specified files exist under `docs/` (verified with `ls docs/`)
-- [ ] Each page contains required headings: Title, Purpose, Body, Related Pages
-- [ ] `docs/README.md` links to all 9 other wiki pages
-- [ ] Internal relative links resolve (verified with grep over `.md` files for broken `[text](path)` patterns)
-- [ ] Secret scan returns 0 matches: `grep -rniE '(password|secret|token|key)\s*[=:]' docs/`
-- [ ] `git status --short` shows modifications exclusively under `docs/`
-- [ ] All version numbers documented are traceable to source files (Gemfile.lock, docker-compose.dev.yml, Dockerfile.dev)
-- [ ] No `.env` values are pasted into any document — only variable names listed
+1. All 10 specified files exist under `docs/` (verified with `ls docs/`)
+2. Each page contains literal headings: `# Title`, `## Purpose`, `## Body`, `## Related pages`
+3. `docs/README.md` links to all 9 other wiki pages
+4. Internal relative links resolve — verified by extracting `](x.md)` targets and running `test -f docs/x.md` on each
+5. Secret scan returns 0 matches: `grep -rniE '(password|secret|token|key)\s*[=:]' docs/` — any match must be inspected manually; also scan for long hex/base64 strings
+6. `git status --short` shows modifications exclusively under `docs/`
+7. All version numbers documented are traceable to source files (Gemfile.lock, docker-compose.dev.yml, Dockerfile.dev)
+8. No `.env` values are pasted into any document — only variable names listed
+9. A synthesis report file exists in `summaries/` matching the pattern `YYYY-MM-DD-documentation-wiki-setup.md`
+10. Each model named in `database-schema.md` matches a file in `app/models/` and a table in `db/schema.rb`
+
+---
+
+## Synthesis Report Template (Three Stages)
+
+Save as MD file to `summaries/` folder. Update after each stage.
+
+**Filename pattern:** `YYYY-MM-DD-documentation-wiki-setup.md`
+
+### Stage 1 — Before Investigation
+Record: versions derived from source files, models found, schema overview, any discrepancies from stated values.
+
+### Stage 2 — After Investigation / Before Implementation
+Record: proposed outline, version mismatches, missing documentation gaps (e.g., no deployment process in repo). **Requires human approval of approach before proceeding.**
+
+### Stage 3 — After Implementation / Verification
+Record: files created, verification results (secret scan, link check, git status), any issues encountered.
 
 ---
 
 ## Synthesis Report (Investigation Stage)
 
-**Before writing any documentation**, complete this investigation stage and record findings:
+**Before writing any documentation**, complete this investigation stage and record findings in the synthesis report:
 
 1. **Derive versions from source files** — do not rely on stated facts:
    ```bash
-   grep -E '^  rails |^  ruby |^RUBY VERSION' Gemfile.lock
+   grep -nE '^    rails \(' Gemfile.lock
+   grep -A1 '^RUBY VERSION' Gemfile.lock
    cat .ruby-version 2>/dev/null || echo "no .ruby-version"
    grep 'image:' docker-compose.dev.yml
-   grep 'image:' Dockerfile.dev
+   grep -n '^FROM' Dockerfile.dev
    ```
 2. **List all models** in `app/models/` (exclude ActiveRecord base classes)
 3. **Read `db/schema.rb`** — do NOT run `rails db:schema:dump` (it rewrites the file and can cause drift from MySQL version changes)
@@ -127,7 +228,7 @@ If any derived version differs from what is stated above:
 
 ### Stage 1 — Investigation (Do NOT write docs yet)
 
-Run the commands listed in the Synthesis Report above. Record all findings in a synthesis report section at the top of your working notes. If versions differ from stated values, note them explicitly.
+Run the commands listed in the Synthesis Report above. Record all findings in the synthesis report file. If versions differ from stated values, note them explicitly. **Get human approval of the approach before proceeding to implementation.**
 
 ### Stage 2 — Create `docs/` Directory
 
@@ -138,7 +239,7 @@ mkdir -p docs
 
 ### Stage 3 — Create Wiki Pages (docs/ only)
 
-Write each page using the consistent heading structure: **title → purpose → body → Related pages**.
+Write each page using the consistent heading structure: **Title → Purpose → Body → Related pages**. Use literal headings `# Title`, `## Purpose`, `## Related pages`. "Body" is prose content, not a heading.
 
 #### `docs/README.md`
 - Project overview (link to root README.md)
@@ -200,7 +301,7 @@ Write each page using the consistent heading structure: **title → purpose → 
 
 ## Gotchas
 
-1. **Secrets:** List `.env.*` variable names only, never values. Run `grep -rniE '(password|secret|token|key)\s*[=:]' docs/` before committing — must return 0 matches. Never paste `.env` contents into the synthesis report or any doc.
+1. **Secrets:** List `.env.*` variable names only, never values. Run `grep -rniE '(password|secret|token|key)\s*[=:]' docs/` before committing — must return 0 matches (inspect any match manually). Also scan for long hex/base64 strings. Never paste `.env` contents into the synthesis report or any doc.
 2. **No non-docs changes:** `git status --short` must show changes only under `docs/`. If any other file would need changes, stop and report.
 3. **Branch ambiguity:** This task documents the state of `feature/dev-environment-updates`, not main. State this clearly in docs/README.md.
 4. **NEEDS_REVIEW.md may not exist:** If it does not exist when you check, note "Gem audit not yet created" rather than creating a broken link.
@@ -251,9 +352,10 @@ Stop immediately and report if any of these occur:
 
 ## Dependencies
 
-- **NEEDS_REVIEW.md** — referenced in docs/README.md if it exists (may not exist yet)
-- **Root README.md** — linked from docs/README.md
-- **Other WVU Libraries project wikis** — pattern reference only, not a hard dependency (knapsack, acda_portal)
+- **Blocked by:** None
+- **Blocks:** N/A
+- **Related:** NEEDS_REVIEW.md (gem audit), root README.md (linked from docs/README.md)
+- **Pattern reference only:** Other WVU Libraries project wikis (knapsack, acda_portal) — not a hard dependency
 
 ---
 
@@ -268,13 +370,19 @@ git status --short  # verify ONLY docs/ files are staged
 git commit -m "docs: add project wiki with onboarding, architecture, and operational guides"
 ```
 
-**Do NOT push without separate human approval.** This is a review gate — commit only, wait for GO.
+**Review Gate:** This task requires THREE separate approvals before implementation:
+1. **Review Agent GO** — confirms the task spec is complete and accurate
+2. **Human approval of approach** — authorizes investigation findings review
+3. **Separate human message for commit** — "commit it"
+4. **Separate human message for push** — "push it"
+
+Neither reviewer GO nor human approval alone is sufficient. Do NOT dispatch to implementation until all are received.
 
 ---
 
 ## Documentation
 
-- All pages use consistent heading structure: title → purpose → body → Related pages
+- All pages use consistent heading structure: `# Title`, `## Purpose`, prose body, `## Related pages`
 - Internal links between wiki pages use relative paths (e.g., `[Architecture](architecture.md)`)
 - No secrets or sensitive data in any document
 - External links use full URLs, not local paths
@@ -289,6 +397,10 @@ If work is interrupted at any point:
 2. Record the synthesis report findings (versions, models, etc.)
 3. Note which pages remain unwritten
 4. The next agent can resume from the synthesis report without re-investigating
+
+**Done so far:** [to be filled by agent]  
+**Next step:** [to be filled by agent]  
+**Last verified fact:** [to be filled by agent]
 
 ---
 
@@ -305,8 +417,8 @@ After finishing, provide:
 - Broken internal links: [count — must be 0]
 - Non-docs files changed: [must be none]
 
-### Synthesis Report
-[Record investigation findings from Stage 1]
+### Synthesis Report (Stage 3)
+[Record investigation findings, approach approval status, verification results]
 
 ### Handoff Summary
 [Any notes for next agent or reviewer]
@@ -314,41 +426,34 @@ After finishing, provide:
 
 ---
 
-## Review Gate
+## 🟡 DRAFT REVIEW CHECKLIST (Human — before approving move from drafts/ to backlog/)
 
-**This task requires TWO separate approvals before implementation:**
+**APPLIES ONLY IF status: draft above. Use this checklist BEFORE moving task to tasks/backlog/.**
 
-1. **Review Agent GO** — confirms the task spec is complete and accurate
-2. **Human (Tracy) approval** — authorizes commit and push
+After review agent has returned assessment:
 
-Neither alone is sufficient. Do NOT dispatch to implementation until both are received.
+- [ ] Acceptance Criteria are clear and measurable (no ambiguity)
+- [ ] Task scope is well-bounded (not too broad, not overlapping with active tasks)
+- [ ] Dependencies listed and verified against status.md (all prerequisites exist)
+- [ ] No contradictions in the task specification
+- [ ] Architecture aligns with current codebase patterns (review agent verified)
+- [ ] Review agent disposition is GO (not REVISE or STOP)
 
----
-
-## DRAFT STATUS NOTE
-
-This is a **draft task**. It has NOT been reviewed or approved. Follow the standard workflow:
-1. Commit this draft to `tasks/drafts/`
-2. Send to web-based review agent for assessment
-3. Wait for BOTH reviewer GO AND human approval before implementation
-4. Do NOT dispatch until in backlog
+**Once ALL boxes checked:** Approve by moving task from `tasks/drafts/` to `tasks/backlog/[SUBFOLDER]/` and changing `status: draft → status: backlog`.
 
 ---
 
-## Draft Review Checklist (Template Version — Unticked)
+## 🔴 CRITICAL: Task Readiness Checklist (Human — before dispatching to implementation)
 
-- [ ] Acceptance criteria are measurable and verifiable
-- [ ] Scope is bounded and appropriate
-- [ ] Dependencies are identified
-- [ ] No contradictions between task sections
-- [ ] Architecture alignment verified against source files
-- [ ] GO disposition recommended by reviewer
+**APPLIES ONLY IF status: backlog. STOP. Do not send this task to an agent until ALL boxes are checked.**
 
----
+- [ ] Agent Dispatch Interface section above is complete and accurate (no placeholders)
+- [ ] All Step 0-N instructions are clear and actionable (not vague)
+- [ ] Synthesis report template is provided (copy/paste ready, not as example)
+- [ ] No placeholder text remains in Implementation Steps
+- [ ] All file paths are verified to exist
+- [ ] Architecture Gotchas are specific (not generic)
+- [ ] Acceptance Criteria are measurable
+- [ ] Dependencies and Blocked/Blocks relationships are clear
 
-## Task Readiness Checklist (Template Version — Unticked)
-
-- [ ] Review agent assessment received with GO disposition
-- [ ] Human approval granted
-- [ ] Task moved to backlog/ or active/
-- [ ] Implementation started from approved task file
+**Task is NOT READY until all checkboxes are completed.**
