@@ -121,7 +121,7 @@ See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedu
 
 WVU Libraries Directory is a Rails 7.0.10 / Ruby 3.3.5 application for managing and displaying faculty/staff directory information. It uses MySQL 8.4, Elasticsearch 7.17, Docker Compose for dev environment, CAS authentication, and CarrierWave file uploads.
 
-**Target branch:** `main` (wiki will be built on main)  
+**Target branch:** `develop` (deployed on `directorydev.lib.wvu.edu`)  
 **No wiki or docs folder currently exists** — only root-level README.md, CONTRIBUTING.md, CODE_OF_CONDUCT.md  
 **NEEDS_REVIEW.md** exists in `agent-tasks/projects/library_directory/` with a gem audit organized by priority
 
@@ -303,7 +303,7 @@ Write each page using the consistent heading structure: **Title → Purpose → 
 
 1. **Secrets:** List `.env.*` variable names only, never values. Run `grep -rniE '(password|secret|token|key)\s*[=:]' docs/` before committing — must return 0 matches (inspect any match manually). Also scan for long hex/base64 strings. Never paste `.env` contents into the synthesis report or any doc.
 - No non-docs changes: `git status --short` must show changes only under `docs/wiki/`. If any other file would need changes, stop and report.
-- **Branch ambiguity:** This task documents the state of `feature/dev-environment-updates`, not main. State this clearly in docs/wiki/README.md.
+- **Branch scope:** This task documents the `develop` branch deployed on `directorydev.lib.wvu.edu`. State this clearly in `docs/wiki/README.md`.
 4. **NEEDS_REVIEW.md may not exist:** If it does not exist when you check, note "Gem audit not yet created" rather than creating a broken link.
 5. **External references:** Do not reference `/Users/tam0013/Documents/git/galaxyGame/docs/` or other local paths — they are machine-specific and inaccessible to reviewers.
 6. **Operations docs:** Only document what exists. If monitoring/backups are not configured, state "Not currently configured" — do NOT invent procedures.
@@ -316,7 +316,7 @@ Project-specific risks for this documentation task:
 - **Derive all versions from source files only** — never state a version without citing the exact file and line (Gemfile.lock, docker-compose.dev.yml, Dockerfile.dev). If a source file is missing or ambiguous, document the gap rather than guessing.
 - **Do not document inferred deployment procedures** — if no deployment process exists in the repository, state "Deployment process not documented in repository." Never invent CI/CD steps from assumptions.
 - **Never expose `.env` values** — list variable names only. Run a secret scan before committing. Inspect any grep match manually; false positives are possible on prose text.
-- **Treat branch-specific behavior as branch-specific documentation** — this wiki documents `feature/dev-environment-updates`, not main. State this clearly in docs/README.md so future readers understand the scope.
+- **Treat branch-specific behavior as branch-specific documentation** — this wiki documents `develop`, deployed on `directorydev.lib.wvu.edu`. State this clearly in docs/README.md so future readers understand the scope.
 - **Synthesis reports may reference files outside `docs/wiki/`** — the synthesis report is saved to `agent-tasks/projects/library_directory/summaries/`, which is outside the app repo. This is allowed; only wiki content under `docs/wiki/` is restricted.
 
 ---
