@@ -6,6 +6,12 @@
 
 **Agent Selection Note**: Reviewers are independent agent instances, not a fixed list of models or providers. Any suitable agent may create or review tasks, including local Ollama models, web agents with GitHub access, and models running through GitHub Copilot in VS Code. Select by the actual session's repository access, local-workspace access, execution tools, context, availability, and required evidence. Model names are examples only; availability changes, and premium Copilot model selection is controlled by Tracy.
 
+**Private Repository Constraint**: Web-based agents (Claude, Grok, Gemini, ChatGPT, Perplexity, Office 365 Copilot) **cannot access private GitHub repositories**. For private repos:
+- Use a model running through GitHub Copilot in VS Code with local workspace access (e.g., Haiku via Copilot)
+- The agent reads files directly from the local filesystem — no uploads or pasting needed
+- Provide the review prompt plus local file paths to TASK_TEMPLATE.md, REVIEW_AGENT_GUIDE.md, and the draft task
+- Web-based agents can only review private repo content if the human uploads/pastes the files manually
+
 ---
 
 ## Independent Agent Reviews

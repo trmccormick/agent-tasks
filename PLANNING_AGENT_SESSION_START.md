@@ -9,9 +9,10 @@ Give this file to a planning or review agent at the start of a session, then tel
 Agents are described along **two independent dimensions**. Confusing them causes routing errors.
 
 **Dimension 1 — Access type** (where the agent runs):
-- **Web-based agents**: Browser-only access (Claude, Grok, Gemini, ChatGPT, Perplexity, Office 365 Copilot). No file system or git operations.
+- **Web-based agents**: Browser-only access (Claude, Grok, Gemini, ChatGPT, Perplexity, Office 365 Copilot). No file system or git operations. **Cannot access private GitHub repositories.** For private repos, web-based agents can only review via uploaded/pasted content.
 - **Local agents**: Run via Ollama on this machine. Full repo read/write access.
-- **Premium agents**: GitHub Copilot in VS Code. Deep codebase access + IDE integration.
+- **Premium agents (VS Code)**: GitHub Copilot in VS Code with local workspace access. Can read files from the local filesystem and perform git-aware reviews on private repos. Use for final review when the repo is private.
+- **Local models through Copilot**: Models like Haiku running via GitHub Copilot in VS Code have local filesystem access. They can read task files, templates, and guides directly from disk — no uploads needed. This is the recommended reviewer for private repos.
 
 **Dimension 2 — Agent role** (what the agent does):
 - **Planning agent**: Decomposes work, drafts task files, coordinates reviews, curates status.md. Does NOT implement code.
@@ -100,6 +101,8 @@ tasks/drafts/ → [git commit] → [review agent reads from git] → [human appr
    - The human will use your recommendation to dispatch the task to a web-based review agent next
 
 4. **Review agent routing recommendation** — After committing draft task, provide brief guidance on which review agent suits this task:
+
+   **For public repos:**
    ```
    Suggested review agent: [Claude | Grok | Gemini | ChatGPT | Perplexity | Office 365 Copilot]
    Reason: [one line on why this agent's strengths fit this task]
@@ -109,10 +112,20 @@ tasks/drafts/ → [git commit] → [review agent reads from git] → [human appr
    - "Gemini (long context needed for complex multi-component task)"
    - "Office 365 Copilot (straightforward scope review, no special capabilities needed)"
 
+   **For private repos:**
+   ```
+   Suggested review agent: [GitHub Copilot in VS Code with local workspace access]
+   Reason: [one line — e.g., "Private repo requires filesystem access; web agents cannot read from git"]
+   ```
+   - Use a model like Haiku running via GitHub Copilot in VS Code
+   - Provide the prompt (see below) and point to the local file paths
+   - The agent reads TASK_TEMPLATE.md, REVIEW_AGENT_GUIDE.md, and the draft directly from disk
+
 5. **Human workflow** (what happens next — you do not do this):
-   - Human sends a **web-based review agent** (Claude, Grok, Gemini, ChatGPT, Perplexity, or Office 365 Copilot — NOT local Qwen/Ollama) to read draft task from git repo
+   - For **public repos**: Human sends a **web-based review agent** (Claude, Grok, Gemini, ChatGPT, Perplexity, or Office 365 Copilot) to read draft task from git repo
+   - For **private repos**: Human uses **GitHub Copilot in VS Code** with local workspace access — the agent reads files from the filesystem, not from git
    - Uses your agent recommendation as routing guidance (can accept, modify, or override)
-   - The web-based review agent assesses scope, clarity, dependencies, architecture fit
+   - The review agent assesses scope, clarity, dependencies, architecture fit
    - The review agent returns assessment with GO/REVISE/STOP disposition
    - Human reviews assessment + task file, then:
      - If GO: approves move to backlog/ by running `git mv tasks/drafts/[TASKNAME].md tasks/backlog/[SUBFOLDER]/[TASKNAME].md`
