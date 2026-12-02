@@ -121,7 +121,7 @@ See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedu
 
 WVU Libraries Directory is a Rails 7.0.10 / Ruby 3.3.5 application for managing and displaying faculty/staff directory information. It uses MySQL 8.4, Elasticsearch 7.17, Docker Compose for dev environment, CAS authentication, and CarrierWave file uploads.
 
-**Current branch:** `feature/dev-environment-updates` (not main)  
+**Target branch:** `main` (wiki will be built on main)  
 **No wiki or docs folder currently exists** — only root-level README.md, CONTRIBUTING.md, CODE_OF_CONDUCT.md  
 **NEEDS_REVIEW.md** exists in `agent-tasks/projects/library_directory/` with a gem audit organized by priority
 

@@ -5,6 +5,7 @@
 **Resume:** Local implementation agent with repo access  
 **System Domain:** library_directory dev environment  
 **MVP Alignment:** Vulnerability remediation — update gem constraints to get security patches, requires full test suite verification
+**Target Branch:** `develop` (all updates apply to the develop branch)
 
 ---
 

@@ -5,6 +5,7 @@
 **Resume:** Local implementation agent with repo access  
 **System Domain:** library_directory dev environment  
 **MVP Alignment:** Critical vulnerability remediation — update gems with CVE fixes without changing Gemfile constraints
+**Target Branch:** `develop` (all updates apply to the develop branch)
 
 ---
 
