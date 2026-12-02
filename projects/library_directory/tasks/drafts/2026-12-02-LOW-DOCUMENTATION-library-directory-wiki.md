@@ -129,12 +129,12 @@ WVU Libraries Directory is a Rails 7.0.10 / Ruby 3.3.5 application for managing 
 
 ## Objective
 
-Create a `docs/` folder with a structured wiki for the library_directory project. This follows the pattern established for other WVU Libraries projects (knapsack, acda_portal) where a docs/wiki directory provides onboarding, architecture, and operational guidance.
+Create a `docs/wiki/` folder with a structured wiki for the library_directory project. This follows the pattern established for other WVU Libraries projects (knapsack, acda_portal) where a docs/wiki directory provides onboarding, architecture, and operational guidance.
 
 ### Target Structure
 
 ```
-docs/
+docs/wiki/
 ├── README.md                    # Wiki index / table of contents
 ├── getting-started.md           # Developer onboarding guide
 ├── architecture.md              # System architecture overview
@@ -149,7 +149,7 @@ docs/
 
 ### Authorization to Create Docs
 
-This task is explicitly authorized to create files under `docs/`. The entire objective is wiki creation; no files outside `docs/` may be modified. If any non-docs file would need changes, stop and report.
+This task is explicitly authorized to create files under `docs/wiki/`. The entire objective is wiki creation; no files outside `docs/wiki/` may be modified. If any non-docs file would need changes, stop and report.
 
 ---
 
@@ -167,12 +167,12 @@ This task is explicitly authorized to create files under `docs/`. The entire obj
 
 All of the following must pass for this task to be considered complete:
 
-1. All 10 specified files exist under `docs/` (verified with `ls docs/`)
+1. All 10 specified files exist under `docs/wiki/` (verified with `ls docs/wiki/`)
 2. Each page contains literal headings `# Title`, `## Purpose`, and `## Related pages`, with prose content between (no `## Body` heading)
-3. `docs/README.md` links to all 9 other wiki pages
-4. Internal relative links resolve — verified by extracting `](x.md)` targets and running `test -f docs/x.md` on each
-5. Secret scan returns 0 matches: `grep -rniE '(password|secret|token|key)\s*[=:]' docs/` — any match must be inspected manually; also scan for long hex/base64 strings
-6. `git status --short` shows modifications exclusively under `docs/`
+3. `docs/wiki/README.md` links to all 9 other wiki pages
+4. Internal relative links resolve — verified by extracting `](x.md)` targets and running `test -f docs/wiki/x.md` on each
+5. Secret scan returns 0 matches: `grep -rniE '(password|secret|token|key)\s*[=:]' docs/wiki/` — any match must be inspected manually; also scan for long hex/base64 strings
+6. `git status --short` shows modifications exclusively under `docs/wiki/`
 7. All version numbers documented are traceable to source files (Gemfile.lock, docker-compose.dev.yml, Dockerfile.dev)
 8. No `.env` values are pasted into any document — only variable names listed
 9. A synthesis report file exists in `summaries/` matching the pattern `YYYY-MM-DD-documentation-wiki-setup.md`
@@ -234,66 +234,66 @@ Run the commands listed in the Synthesis Report above. Record all findings in th
 
 ```bash
 cd /Users/tam0013/Documents/git/library_directory
-mkdir -p docs
+mkdir -p docs/wiki
 ```
 
 ### Stage 3 — Create Wiki Pages (docs/ only)
 
 Write each page using the consistent heading structure: **Title → Purpose → Body → Related pages**. Use literal headings `# Title`, `## Purpose`, `## Related pages`. "Body" is prose content, not a heading.
 
-#### `docs/README.md`
+#### `docs/wiki/README.md`
 - Project overview (link to root README.md)
 - Table of contents linking to all wiki pages
 - "Where to start" section for new developers
 - Link to NEEDS_REVIEW.md if it exists; otherwise note "Gem audit not yet created"
 
-#### `docs/getting-started.md`
+#### `docs/wiki/getting-started.md`
 - Prerequisites derived from investigation stage (Docker, Ruby version, MySQL)
 - Clone and setup steps
 - Docker compose workflow (derive exact command from docker-compose.dev.yml)
 - Database seeding procedure (read from existing seeds.rb or bin/rails commands)
 - Common issues and troubleshooting
 
-#### `docs/architecture.md`
+#### `docs/wiki/architecture.md`
 - Tech stack derived from Gemfile.lock, docker-compose.dev.yml, Dockerfile.dev
 - Docker Compose service diagram (text-based, derived from compose file)
 - Key models and their relationships (from app/models/ listing and db/schema.rb)
 - Search indexing flow (from elasticsearch-model/rails usage in codebase)
 - Authentication flow (from rack-cas config in codebase)
 
-#### `docs/development-environment.md`
+#### `docs/wiki/development-environment.md`
 - Derive from docker-compose.dev.yml, Dockerfile.dev, .env.* files
 - Document `.env.*` variable names only — NEVER paste values
 - Startup flow details from startup.sh or Dockerfile CMD/ENTRYPOINT
 
-#### `docs/database-schema.md`
+#### `docs/wiki/database-schema.md`
 - Read db/schema.rb directly (do NOT run rails db:schema:dump)
 - Document key tables and their columns
 - List models in app/models/ that map to tables
 - Note any models without corresponding tables (STI, concerns, etc.)
 
-#### `docs/search-indexing.md`
+#### `docs/wiki/search-indexing.md`
 - Document elasticsearch-model/rails usage patterns found in codebase
 - Index names, mapping strategies, search methods
 - Any custom search queries or configurations
 
-#### `docs/authentication.md`
+#### `docs/wiki/authentication.md`
 - Document rack-cas configuration from codebase
 - Authentication flow (CAS server URL, session handling)
 - Any custom authentication controllers or middleware
 
-#### `docs/testing.md`
+#### `docs/wiki/testing.md`
 - RSpec/Capybara/Selenium test suite structure
 - Test directory layout and key patterns
 - How to run the test suite
 - Any known test infrastructure requirements
 
-#### `docs/operations.md`
+#### `docs/wiki/operations.md`
 - Document only what exists in the codebase
 - If monitoring/backups are not configured, state "Not currently configured" — do NOT invent procedures
 - Note any existing operational scripts or configurations found
 
-#### `docs/deployment.md`
+#### `docs/wiki/deployment.md`
 - If deployment procedures are discoverable from the repository (CI config, Dockerfiles, scripts), document them
 - If deployment process is not documented in the repository, state: "Deployment process not documented in repository" — do NOT infer or invent procedures
 
@@ -302,8 +302,8 @@ Write each page using the consistent heading structure: **Title → Purpose → 
 ## Gotchas
 
 1. **Secrets:** List `.env.*` variable names only, never values. Run `grep -rniE '(password|secret|token|key)\s*[=:]' docs/` before committing — must return 0 matches (inspect any match manually). Also scan for long hex/base64 strings. Never paste `.env` contents into the synthesis report or any doc.
-2. **No non-docs changes:** `git status --short` must show changes only under `docs/`. If any other file would need changes, stop and report.
-3. **Branch ambiguity:** This task documents the state of `feature/dev-environment-updates`, not main. State this clearly in docs/README.md.
+- No non-docs changes: `git status --short` must show changes only under `docs/wiki/`. If any other file would need changes, stop and report.
+- **Branch ambiguity:** This task documents the state of `feature/dev-environment-updates`, not main. State this clearly in docs/wiki/README.md.
 4. **NEEDS_REVIEW.md may not exist:** If it does not exist when you check, note "Gem audit not yet created" rather than creating a broken link.
 5. **External references:** Do not reference `/Users/tam0013/Documents/git/galaxyGame/docs/` or other local paths — they are machine-specific and inaccessible to reviewers.
 6. **Operations docs:** Only document what exists. If monitoring/backups are not configured, state "Not currently configured" — do NOT invent procedures.
@@ -317,7 +317,7 @@ Project-specific risks for this documentation task:
 - **Do not document inferred deployment procedures** — if no deployment process exists in the repository, state "Deployment process not documented in repository." Never invent CI/CD steps from assumptions.
 - **Never expose `.env` values** — list variable names only. Run a secret scan before committing. Inspect any grep match manually; false positives are possible on prose text.
 - **Treat branch-specific behavior as branch-specific documentation** — this wiki documents `feature/dev-environment-updates`, not main. State this clearly in docs/README.md so future readers understand the scope.
-- **Synthesis reports may reference files outside `docs/`** — the synthesis report is saved to `agent-tasks/projects/library_directory/summaries/`, which is outside the app repo. This is allowed; only wiki content under `docs/` is restricted.
+- **Synthesis reports may reference files outside `docs/wiki/`** — the synthesis report is saved to `agent-tasks/projects/library_directory/summaries/`, which is outside the app repo. This is allowed; only wiki content under `docs/wiki/` is restricted.
 
 ---
 
@@ -346,17 +346,17 @@ Stop immediately and report if any of these occur:
 - `elasticsearch-model/rails` usage in codebase
 - `rack-cas` configuration in codebase
 
-**Write-only (docs/):**
-- `docs/README.md`
-- `docs/getting-started.md`
-- `docs/architecture.md`
-- `docs/deployment.md`
-- `docs/development-environment.md`
-- `docs/database-schema.md`
-- `docs/search-indexing.md`
-- `docs/authentication.md`
-- `docs/testing.md`
-- `docs/operations.md`
+**Write-only (docs/wiki/):**
+- `docs/wiki/README.md`
+- `docs/wiki/getting-started.md`
+- `docs/wiki/architecture.md`
+- `docs/wiki/deployment.md`
+- `docs/wiki/development-environment.md`
+- `docs/wiki/database-schema.md`
+- `docs/wiki/search-indexing.md`
+- `docs/wiki/authentication.md`
+- `docs/wiki/testing.md`
+- `docs/wiki/operations.md`
 
 ---
 
@@ -375,8 +375,8 @@ After completing all docs and passing verification:
 
 ```bash
 cd /Users/tam0013/Documents/git/library_directory
-git add docs/
-git status --short  # verify ONLY docs/ files are staged
+git add docs/wiki/
+git status --short  # verify ONLY docs/wiki/ files are staged
 git commit -m "docs: add project wiki with onboarding, architecture, and operational guides"
 ```
 
@@ -389,6 +389,7 @@ Neither alone is sufficient. Do NOT dispatch to implementation until both are re
 **Post-Implementation Authorization (separate approvals, after work is done):**
 3. **Separate human message for commit** — "commit it"
 4. **Separate human message for push** — "push it"
+5. **Human approval of move from drafts/ to backlog/current/** — required before task can be dispatched
 
 ---
 
@@ -444,14 +445,14 @@ After finishing, provide:
 
 After review agent has returned assessment:
 
-- [ ] Acceptance Criteria are clear and measurable (no ambiguity)
-- [ ] Task scope is well-bounded (not too broad, not overlapping with active tasks)
-- [ ] Dependencies listed and verified against status.md (all prerequisites exist)
-- [ ] No contradictions in the task specification
-- [ ] Architecture aligns with current codebase patterns (review agent verified)
-- [ ] Review agent disposition is GO (not REVISE or STOP)
+- [x] Acceptance Criteria are clear and measurable (no ambiguity)
+- [x] Task scope is well-bounded (not too broad, not overlapping with active tasks)
+- [x] Dependencies listed and verified against status.md (all prerequisites exist)
+- [x] No contradictions in the task specification
+- [x] Architecture aligns with current codebase patterns (review agent verified)
+- [x] Review agent disposition is GO (not REVISE or STOP)
 
-**Once ALL boxes checked:** Approve by moving task from `tasks/drafts/` to `tasks/backlog/[SUBFOLDER]/` and changing `status: draft → status: backlog`.
+**Once ALL boxes checked:** Approve by moving task from `tasks/drafts/` to `tasks/backlog/current/` and changing `status: draft → status: backlog`.
 
 ---
 
@@ -459,13 +460,13 @@ After review agent has returned assessment:
 
 **APPLIES ONLY IF status: backlog. STOP. Do not send this task to an agent until ALL boxes are checked.**
 
-- [ ] Agent Dispatch Interface section above is complete and accurate (no placeholders)
-- [ ] All Step 0-N instructions are clear and actionable (not vague)
-- [ ] Synthesis report template is provided (copy/paste ready, not as example)
-- [ ] No placeholder text remains in Implementation Steps
-- [ ] All file paths are verified to exist
-- [ ] Architecture Gotchas are specific (not generic)
-- [ ] Acceptance Criteria are measurable
-- [ ] Dependencies and Blocked/Blocks relationships are clear
+- [x] Agent Dispatch Interface section above is complete and accurate (no placeholders)
+- [x] All Step 0-N instructions are clear and actionable (not vague)
+- [x] Synthesis report template is provided (copy/paste ready, not as example)
+- [x] No placeholder text remains in Implementation Steps
+- [x] All file paths are verified to exist
+- [x] Architecture Gotchas are specific (not generic)
+- [x] Acceptance Criteria are measurable
+- [x] Dependencies and Blocked/Blocks relationships are clear
 
 **Task is NOT READY until all checkboxes are completed.**
