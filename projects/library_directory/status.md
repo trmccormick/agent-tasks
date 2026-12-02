@@ -60,15 +60,14 @@ WVU Libraries Directory — Rails 7.0.8 / Ruby 3.3.2 application for managing an
 
 ---
 
-## 🔐 SECURITY UPDATE — MySQL Local + databasesdev (2026-12-02)
+## 🔐 SECURITY UPDATE — MySQL Local Update (2026-12-02)
 
-**Status:** Completed for local development and `databasesdev`; production remains separate and is not approved by this update.
+**Status:** Local update and testing completed. No remote deployment for `library_directory` is confirmed by the current record.
 
 - MySQL was updated in the local environment first and tested locally.
-- The same update was then applied to `databasesdev` on 2026-12-02.
 - The planning record currently identifies the version change as `8.4.10` → `8.4.13.1`; confirm exact before/after values against the application configuration and runtime evidence before publishing formal remediation documentation.
-- Record local test evidence separately from databasesdev deployment/verification evidence.
-- Do not create an implementation task to repeat this MySQL update. The remaining documentation task should document the completed work and applicable Oracle advisory/CVEs.
+- Record local test evidence. Verify the actual `library_directory` remote deployment target and its rollout evidence before documenting any remote completion.
+- Do not create an implementation task to repeat the completed local update. The remaining documentation task should document the verified local work and applicable Oracle advisory/CVEs; remote deployment status must be confirmed separately.
 - Production deployment requires a separate assessment and explicit authorization.
 
 **Access note:** The connected GitHub integration can read/write this `agent-tasks` repository. The application repository `wvulibraries/library_directory` returned 404 during this review, so its source files and lockfile have not been independently inspected here.
@@ -79,4 +78,4 @@ WVU Libraries Directory — Rails 7.0.8 / Ruby 3.3.2 application for managing an
 - The active application branch is `develop`.
 - The `develop` branch is deployed on the `directorydev.lib.wvu.edu` VM.
 - Treat `feature/dev-environment-updates` references in older task material as stale; do not use that branch name as the current target.
-- Keep the MySQL rollout record distinct: local update and test first, then update applied to `databasesdev`. Do not assume `directorydev.lib.wvu.edu` and `databasesdev` are the same host or environment; preserve the user's stated environment names unless verified otherwise.
+- `databasesdev` belongs to a different application and was incorrectly included in this `library_directory` record. Do not associate its deployment history with this project. The `develop` branch is deployed on `directorydev.lib.wvu.edu`, but that fact alone does not confirm the MySQL update was deployed there.
