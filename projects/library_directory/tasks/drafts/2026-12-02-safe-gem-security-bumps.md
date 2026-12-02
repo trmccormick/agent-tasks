@@ -15,7 +15,7 @@ local_worker_safe: true
 **Resume:** Local implementation agent with repo access  
 **System Domain:** library_directory dev environment  
 **MVP Alignment:** Critical vulnerability remediation — update gems with CVE fixes without changing Gemfile constraints
-**Target Branch:** `develop` (deployed on `directorydev.lib.wvu.edu`). Verify the checked-out branch before implementation.
+**Target branch/environment:** development only — `develop` is recorded as deployed at `directorydev.lib.wvu.edu`. Verify the checkout and deployed commit. Production is `directory.lib.wvu.edu` and is excluded.
 
 ---
 
@@ -89,10 +89,10 @@ bundle update nokogiri sanitize ssrf_filter websocket-driver mini_magick
 
 ## Risk Assessment
 
-**Risk Level:** 🟢 LOW
+**Risk Level:** UNASSESSED — do not assign LOW until the baseline inventory, compatibility review, and lockfile diff are complete.
 
-- All gems are within existing Gemfile constraints — no constraint changes needed
-- These are patch-level updates within the same minor version
+- The draft assumes these gems are within existing constraints; verify this against the actual Rails 7 checkout before approval
+- Do not assume these are patch-level updates; compare actual installed and proposed versions and review transitive changes
 - The draft's CVE claims for nokogiri and sanitize must be matched to current vendor advisories before implementation.
 - Do not classify ssrf_filter or websocket-driver as security-critical without a specific advisory relevant to the resolved versions.
 - mini_magick is a minor patch (5.3 → 5.4)
