@@ -168,7 +168,7 @@ This task is explicitly authorized to create files under `docs/`. The entire obj
 All of the following must pass for this task to be considered complete:
 
 1. All 10 specified files exist under `docs/` (verified with `ls docs/`)
-2. Each page contains literal headings: `# Title`, `## Purpose`, `## Body`, `## Related pages`
+2. Each page contains literal headings `# Title`, `## Purpose`, and `## Related pages`, with prose content between (no `## Body` heading)
 3. `docs/README.md` links to all 9 other wiki pages
 4. Internal relative links resolve — verified by extracting `](x.md)` targets and running `test -f docs/x.md` on each
 5. Secret scan returns 0 matches: `grep -rniE '(password|secret|token|key)\s*[=:]' docs/` — any match must be inspected manually; also scan for long hex/base64 strings
