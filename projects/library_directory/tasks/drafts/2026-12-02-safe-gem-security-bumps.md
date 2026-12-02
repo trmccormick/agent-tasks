@@ -1,3 +1,13 @@
+---
+status: draft
+resume: false
+priority: MEDIUM
+type: maintenance
+system_domain: OTHER
+mvp_alignment: OTHER
+local_worker_safe: true
+---
+
 # Task: Safe Gem Security Bumps (No Constraint Changes)
 
 **Created:** 2026-12-02  
@@ -5,13 +15,13 @@
 **Resume:** Local implementation agent with repo access  
 **System Domain:** library_directory dev environment  
 **MVP Alignment:** Critical vulnerability remediation — update gems with CVE fixes without changing Gemfile constraints
-**Target Branch:** `develop` (all updates apply to the develop branch)
+**Target Branch:** Confirm the intended application branch before implementation; do not assume `develop`.
 
 ---
 
 ## Objective
 
-Run `bundle update` for gems that have security patches available but are already constrained by flexible enough Gemfile specs. These updates should resolve to latest compatible versions **without any Gemfile changes**.
+Run `bundle update` for gems that have security patches available but are already constrained by flexible enough Gemfile specs. These updates should resolve to compatible versions **without any Gemfile changes**. The listed versions are candidate targets from the draft, not verified current targets; the implementation agent must inspect the checked-out branch's Gemfile.lock and current vendor advisories before changing dependencies.
 
 ### Gems to Update (Safe — No Constraint Changes)
 
@@ -23,11 +33,19 @@ Run `bundle update` for gems that have security patches available but are alread
 | websocket-driver | 0.8.2 | 0.9.2 | *(none — transitive)* |
 | mini_magick | 5.3.2 | 5.4.0 | `>= 4.9.5, < 6` (via image_processing) |
 
+### Pre-implementation checks
+
+- Confirm the target branch with the project owner and inspect the actual Gemfile and Gemfile.lock.
+- Verify each proposed version is still available and compatible with the current Gemfile constraints.
+- Identify the specific CVE or vendor advisory for every gem described as a security fix. Do not label a version bump security-related without a supporting advisory.
+- If the lockfile or constraints differ from this draft, stop and report the discrepancy rather than forcing the listed versions.
+
 ### Command to Run
 
 ```bash
 cd /Users/tam0013/Documents/git/library_directory
 bundle update nokogiri sanitize ssrf_filter websocket-driver mini_magick
+# Then inspect the COMPLETE Gemfile.lock diff, including transitive dependency changes.
 ```
 
 ---
@@ -45,7 +63,11 @@ bundle update nokogiri sanitize ssrf_filter websocket-driver mini_magick
    curl -s -o /dev/null -w "%{http_code}" http://localhost:3000
    # Should return 200
    ```
-5. **Verify database connectivity**:
+5. **Run the full RSpec suite** (not just an HTTP smoke test):
+   ```bash
+   docker exec directory bundle exec rspec
+   ```
+6. **Verify database connectivity**:
    ```bash
    docker exec directory rails db:status 2>/dev/null
    ```
@@ -55,10 +77,13 @@ bundle update nokogiri sanitize ssrf_filter websocket-driver mini_magick
 ## Verification Checklist
 
 - [ ] `bundle update` completes without errors
-- [ ] Gemfile.lock shows updated versions (nokogiri 1.19.7, sanitize 7.0.3, ssrf_filter 1.6.0, websocket-driver 0.9.2, mini_magick 5.4.0)
+- [ ] Actual resolved versions are recorded from Gemfile.lock (do not assume the candidate versions in this draft remain current)
+- [ ] Full Gemfile.lock diff reviewed, including transitive changes
+- [ ] CVE/vendor advisory references recorded for each claimed security fix
 - [ ] Rails container restarts cleanly
 - [ ] HTTP 200 on localhost:3000
 - [ ] Database connection works (no errors in logs)
+- [ ] Full RSpec suite passes
 
 ---
 
@@ -68,8 +93,8 @@ bundle update nokogiri sanitize ssrf_filter websocket-driver mini_magick
 
 - All gems are within existing Gemfile constraints — no constraint changes needed
 - These are patch-level updates within the same minor version
-- nokogiri and sanitize have known CVE fixes
-- ssrf_filter and websocket-driver are security-critical transitive deps
+- The draft's CVE claims for nokogiri and sanitize must be matched to current vendor advisories before implementation.
+- Do not classify ssrf_filter or websocket-driver as security-critical without a specific advisory relevant to the resolved versions.
 - mini_magick is a minor patch (5.3 → 5.4)
 
 ---
@@ -93,12 +118,12 @@ This is a **draft task**. It has NOT been reviewed or approved. Follow the stand
 
 ## Draft Review Checklist
 
-- [x] YAML fields complete (resume, system_domain, mvp_alignment, local_worker_safe)
+- [x] YAML front matter added using the project task metadata convention
 - [x] DRAFT STATUS NOTE included
 - [x] Full task specification with all sections
-- [x] All gem versions verified against `bundle outdated` output
+- [ ] Candidate gem versions and advisories re-verified against the current application branch before approval
 - [x] Implementation steps are concrete and testable
-- [x] Risk assessment is accurate (low risk confirmed)
+- [ ] Risk assessment reviewed against actual dependency and application impact
 
 ---
 
