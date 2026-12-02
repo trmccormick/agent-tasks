@@ -56,7 +56,7 @@ After review, create separate draft tasks for each approved change. Each task mu
 
 Do not edit the Gemfile or run bundle updates under this combined draft. Verify the actual branch, Gemfile, Gemfile.lock, runtime configuration, and vendor compatibility notes. Produce a recommendation identifying which individual upgrade tasks should be created.
 
-### Deferred implementation outline (for the separate tasks below)
+### Deferred implementation outline (for separate approved tasks)
 
 ### Step 1 — Update Gemfile Constraints
 
@@ -166,7 +166,7 @@ docker exec directory bundle exec rspec
 
 ## Scope and Branch Guard
 
-No application files are authorized for modification under this combined review draft. The implementation branch must be confirmed before any future task is approved. The earlier project status names `feature/dev-environment-updates`; other drafts name `develop`. Resolve that discrepancy with the project owner rather than selecting one by assumption.
+This is an inspection-only planning draft; no application files are authorized for modification. The current project record identifies `develop` as the active branch deployed at `directorydev.lib.wvu.edu`. Confirm the actual checkout and deployed commit before any future implementation. The production host is `directory.lib.wvu.edu` and is not a target for this development review.
 
 ## DRAFT STATUS NOTE
 
