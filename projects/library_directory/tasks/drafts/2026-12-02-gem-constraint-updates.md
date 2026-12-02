@@ -1,3 +1,13 @@
+---
+status: draft
+resume: false
+priority: MEDIUM
+type: maintenance
+system_domain: OTHER
+mvp_alignment: OTHER
+local_worker_safe: true
+---
+
 # Task: Gem Constraint Updates Requiring Test Suite Verification
 
 **Created:** 2026-12-02  
@@ -5,13 +15,13 @@
 **Resume:** Local implementation agent with repo access  
 **System Domain:** library_directory dev environment  
 **MVP Alignment:** Vulnerability remediation — update gem constraints to get security patches, requires full test suite verification
-**Target Branch:** `develop` (all updates apply to the develop branch)
+**Target Branch:** Confirm the intended application branch before implementation; do not assume `develop`.
 
 ---
 
 ## Objective
 
-Update Gemfile constraints for gems that have newer versions available but are blocked by overly restrictive version pins. Each constraint change must be followed by a full test suite run and manual verification.
+Review proposed Gemfile constraint changes against the actual application branch, then split approved changes into independent, narrowly scoped implementation tasks. Do not apply all listed changes as one batch. The versions and constraints below are draft claims and must be verified against the current Gemfile, Gemfile.lock, and vendor release notes before approval.
 
 ### Gems Requiring Constraint Updates
 
@@ -26,7 +36,27 @@ Update Gemfile constraints for gems that have newer versions available but are b
 
 ---
 
+## Required Review Before Any Implementation
+
+This draft combines multiple independent upgrades, including major-version changes with different compatibility risks. It is **not ready to dispatch as a single implementation task**.
+
+- Separate Puma, CarrierWave, Font Awesome, Selenium, Spring Watcher, and Coffee Rails decisions.
+- Puma 8 and CarrierWave 3 require individual compatibility review and focused tests.
+- Font Awesome 5-to-6 is a UI migration, not merely a constraint relaxation; inventory icon usage and test affected pages.
+- Selenium and Spring Watcher should be evaluated independently from production runtime dependencies.
+- Coffee Rails appears in the version table but is omitted from the Gemfile edit list; decide whether it is in scope or remove it.
+- Do not broaden Selenium's constraint to `>= 4.4` without an explicit upper-bound/compatibility rationale.
+- Do not describe these upgrades as vulnerability remediation unless a specific advisory applies to the current version.
+
+After review, create separate draft tasks for each approved change. Each task must state its own rollback considerations and focused verification, with a full RSpec run where appropriate.
+
 ## Implementation Steps
+
+### Step 1 — Inspect and report only
+
+Do not edit the Gemfile or run bundle updates under this combined draft. Verify the actual branch, Gemfile, Gemfile.lock, runtime configuration, and vendor compatibility notes. Produce a recommendation identifying which individual upgrade tasks should be created.
+
+### Deferred implementation outline (for the separate tasks below)
 
 ### Step 1 — Update Gemfile Constraints
 
@@ -134,6 +164,10 @@ docker exec directory bundle exec rspec
 
 ---
 
+## Scope and Branch Guard
+
+No application files are authorized for modification under this combined review draft. The implementation branch must be confirmed before any future task is approved. The earlier project status names `feature/dev-environment-updates`; other drafts name `develop`. Resolve that discrepancy with the project owner rather than selecting one by assumption.
+
 ## DRAFT STATUS NOTE
 
 This is a **draft task**. It has NOT been reviewed or approved. Follow the standard workflow:
@@ -145,12 +179,12 @@ This is a **draft task**. It has NOT been reviewed or approved. Follow the stand
 
 ## Draft Review Checklist
 
-- [x] YAML fields complete (resume, system_domain, mvp_alignment, local_worker_safe)
+- [x] YAML front matter added using the project task metadata convention
 - [x] DRAFT STATUS NOTE included
 - [x] Full task specification with all sections
-- [x] All gem versions verified against `bundle outdated` output
+- [ ] Candidate versions and constraints verified against the current application branch
 - [x] Implementation steps are concrete and testable
-- [x] Risk assessment is accurate (medium risk confirmed)
+- [ ] Individual risk assessments verified; combined task is not approved for implementation
 - [x] Font Awesome 6 migration warning included
 
 ---
