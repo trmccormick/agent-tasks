@@ -1,6 +1,6 @@
 ---
 status: draft
-resume: Local implementation agent with repo access
+resume: false
 priority: LOW
 type: documentation
 system_domain: OTHER
@@ -12,6 +12,29 @@ local_worker_safe: true
 
 **Filename:** `2026-12-02-LOW-DOCUMENTATION-library-directory-wiki.md`  
 **Created:** 2026-12-02  
+
+## Agent Dispatch Interface
+
+```bash
+cd /Users/tam0013/Documents/git/agent-tasks
+git mv projects/library_directory/tasks/drafts/2026-12-02-project-wiki-setup.md projects/library_directory/tasks/backlog/[SUBFOLDER]/2026-12-02-project-wiki-setup.md
+```
+
+**Lifecycle Rules:**
+- This task moves from `drafts/` → `backlog/` (human only) → `active/` (implementation)
+- Do NOT move to backlog yourself — human decides
+- Do NOT dispatch to implementation until in active/ AND both reviewer GO + human approval received
+
+**READ FIRST:**
+1. `/Users/tam0013/Documents/git/agent-tasks/projects/library_directory/tasks/drafts/TASK_TEMPLATE.md` (if available)
+2. `/Users/tam0013/Documents/git/agent-tasks/projects/library_directory/tasks/drafts/REVIEW_AGENT_GUIDE.md` (if available)
+3. This task file
+
+**Summaries Path:** `/Users/tam0013/Documents/git/agent-tasks/projects/library_directory/summaries/`
+
+**Synthesis Contract:** Record all investigation findings before writing any docs. Document versions from source files, not stated facts. If versions differ, record actual values and flag in completion report.
+
+---
 
 ## Agent Assignment
 
@@ -31,7 +54,7 @@ WVU Libraries Directory is a Rails 7.0.10 / Ruby 3.3.5 application for managing 
 
 **Current branch:** `feature/dev-environment-updates` (not main)  
 **No wiki or docs folder currently exists** — only root-level README.md, CONTRIBUTING.md, CODE_OF_CONDUCT.md  
-**NEEDS_REVIEW.md** exists in the repo root with a gem audit organized by priority
+**NEEDS_REVIEW.md** exists in `agent-tasks/projects/library_directory/` with a gem audit organized by priority
 
 ## Objective
 
@@ -59,6 +82,21 @@ This task is explicitly authorized to create files under `docs/`. Per the templa
 
 ---
 
+## Acceptance Criteria
+
+All of the following must pass for this task to be considered complete:
+
+- [ ] All 10 specified files exist under `docs/` (verified with `ls docs/`)
+- [ ] Each page contains required headings: Title, Purpose, Body, Related Pages
+- [ ] `docs/README.md` links to all 9 other wiki pages
+- [ ] Internal relative links resolve (verified with grep over `.md` files for broken `[text](path)` patterns)
+- [ ] Secret scan returns 0 matches: `grep -rniE '(password|secret|token|key)\s*[=:]' docs/`
+- [ ] `git status --short` shows modifications exclusively under `docs/`
+- [ ] All version numbers documented are traceable to source files (Gemfile.lock, docker-compose.dev.yml, Dockerfile.dev)
+- [ ] No `.env` values are pasted into any document — only variable names listed
+
+---
+
 ## Synthesis Report (Investigation Stage)
 
 **Before writing any documentation**, complete this investigation stage and record findings:
@@ -73,7 +111,7 @@ This task is explicitly authorized to create files under `docs/`. Per the templa
 2. **List all models** in `app/models/` (exclude ActiveRecord base classes)
 3. **Read `db/schema.rb`** — do NOT run `rails db:schema:dump` (it rewrites the file and can cause drift from MySQL version changes)
 4. **Read `config/routes.rb`** — note main route groups
-5. **Check NEEDS_REVIEW.md exists** — if missing, note it in synthesis report
+5. **Check NEEDS_REVIEW.md exists** in `agent-tasks/projects/library_directory/` — if missing, note it in synthesis report
 
 ### Version Mismatch Protocol
 
@@ -154,6 +192,10 @@ Write each page using the consistent heading structure: **title → purpose → 
 - If monitoring/backups are not configured, state "Not currently configured" — do NOT invent procedures
 - Note any existing operational scripts or configurations found
 
+#### `docs/deployment.md`
+- If deployment procedures are discoverable from the repository (CI config, Dockerfiles, scripts), document them
+- If deployment process is not documented in the repository, state: "Deployment process not documented in repository" — do NOT infer or invent procedures
+
 ---
 
 ## Gotchas
@@ -164,17 +206,18 @@ Write each page using the consistent heading structure: **title → purpose → 
 4. **NEEDS_REVIEW.md may not exist:** If it does not exist when you check, note "Gem audit not yet created" rather than creating a broken link.
 5. **External references:** Do not reference `/Users/tam0013/Documents/git/galaxyGame/docs/` or other local paths — they are machine-specific and inaccessible to reviewers.
 6. **Operations docs:** Only document what exists. If monitoring/backups are not configured, state "Not currently configured" — do NOT invent procedures.
+7. **Deployment docs:** Only document what is discoverable from the repository. If no deployment process is documented, state "Deployment process not documented in repository."
 
 ---
 
 ## Stop Conditions
 
 Stop immediately and report if any of these occur:
-- Versions in the codebase differ from derived values (document the discrepancy)
-- The docker-compose.dev.yml file does not run or is missing required services
 - A secret appears in a file you would document (stop, do not include it)
 - Any non-`docs/` file would need to change
 - You cannot derive version information from source files
+
+**Note:** Version mismatches are NOT a stop condition — use the Version Mismatch Protocol to document discrepancies instead.
 
 ---
 
