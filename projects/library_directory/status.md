@@ -1,5 +1,5 @@
 # WVU Libraries Directory — Project Status & Task Tracking
-**Last Updated:** 2026-07-24
+**Last Updated:** 2026-12-02
 
 ---
 
@@ -56,3 +56,19 @@ WVU Libraries Directory — Rails 7.0.8 / Ruby 3.3.2 application for managing an
 **Notes / Follow-up**:
 - Keep CI service memory settings as-is unless test workload significantly changes
 - Revisit Elasticsearch service settings if future suite growth causes memory pressure
+
+
+---
+
+## 🔐 SECURITY UPDATE — MySQL Local + databasesdev (2026-12-02)
+
+**Status:** Completed for local development and `databasesdev`; production remains separate and is not approved by this update.
+
+- MySQL was updated in the local environment first and tested locally.
+- The same update was then applied to `databasesdev` on 2026-12-02.
+- The planning record currently identifies the version change as `8.4.10` → `8.4.13.1`; confirm exact before/after values against the application configuration and runtime evidence before publishing formal remediation documentation.
+- Record local test evidence separately from databasesdev deployment/verification evidence.
+- Do not create an implementation task to repeat this MySQL update. The remaining documentation task should document the completed work and applicable Oracle advisory/CVEs.
+- Production deployment requires a separate assessment and explicit authorization.
+
+**Access note:** The connected GitHub integration can read/write this `agent-tasks` repository. The application repository `wvulibraries/library_directory` returned 404 during this review, so its source files and lockfile have not been independently inspected here.
