@@ -6,13 +6,13 @@
 ## Project Overview
 WVU Libraries Directory — Rails 7.0.8 / Ruby 3.3.2 application for managing and displaying faculty/staff directory information. Uses MySQL 8, Elasticsearch 7.17.10, Docker Compose for dev environment.
 
-**Context**: Initial project setup in agent-tasks tracking system. Project is a library employee/department directory rebuild application with search indexing capabilities.
+**Context**: Project tracking for the WVU Libraries Directory application. The `develop` branch is deployed on the `directorydev.lib.wvu.edu` VM. Project is a library employee/department directory rebuild application with search indexing capabilities.
 
 ---
 
 ## Current Status
 - **Status:** ✅ **DEV/CI ENVIRONMENT STABILIZED** — CI passing after environment alignment
-- **Active Branches:** `feature/dev-environment-updates`
+- **Active Branch:** `develop` — deployed on the `directorydev.lib.wvu.edu` VM
 - **Last Session:** 2026-07-24
 - **Last Update:** 2026-07-24 — CI recovered; Docker and CircleCI environment updates validated
 
@@ -72,3 +72,11 @@ WVU Libraries Directory — Rails 7.0.8 / Ruby 3.3.2 application for managing an
 - Production deployment requires a separate assessment and explicit authorization.
 
 **Access note:** The connected GitHub integration can read/write this `agent-tasks` repository. The application repository `wvulibraries/library_directory` returned 404 during this review, so its source files and lockfile have not been independently inspected here.
+
+
+### Branch / Development VM Clarification (2026-12-02)
+
+- The active application branch is `develop`.
+- The `develop` branch is deployed on the `directorydev.lib.wvu.edu` VM.
+- Treat `feature/dev-environment-updates` references in older task material as stale; do not use that branch name as the current target.
+- Keep the MySQL rollout record distinct: local update and test first, then update applied to `databasesdev`. Do not assume `directorydev.lib.wvu.edu` and `databasesdev` are the same host or environment; preserve the user's stated environment names unless verified otherwise.
