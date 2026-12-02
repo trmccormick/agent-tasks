@@ -18,32 +18,32 @@ local_worker_safe: true
 **This section is MANDATORY and NON-NEGOTIABLE. Do not edit, abbreviate, paraphrase, or summarize.**
 Agents receive this exact text as the startup contract. Every word matters.
 
-**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `[project_name]`, `[project]`, `[SUBFOLDER]` and `[FILENAME]` in the file when the task is drafted, so the block carries no other placeholders at dispatch; the only substitution made at dispatch is `<agent-tasks>`. If the project's backlog is flat (no subfolders), omit the `[SUBFOLDER]/` segment from the paths. Change nothing else.
+**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). This block carries no placeholders at all — every value is filled in. Change nothing else.
 
 ```
 You are **Implementation Agent**.
 
 Project: WVU Libraries Directory
-Task: <agent-tasks>/projects/library_directory/tasks/backlog/[SUBFOLDER]/2026-12-02-LOW-DOCUMENTATION-library-directory-wiki.md
+Task: <agent-tasks>/projects/library_directory/tasks/backlog/2026-12-02-LOW-DOCUMENTATION-library-directory-wiki.md
 
 STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
   Run from the agent-tasks repository root.
 
   1. Inspect the source Git state:
-       git status --short -- projects/library_directory/tasks/backlog/[SUBFOLDER]/2026-12-02-LOW-DOCUMENTATION-library-directory-wiki.md
-       git ls-files --error-unmatch projects/library_directory/tasks/backlog/[SUBFOLDER]/2026-12-02-LOW-DOCUMENTATION-library-directory-wiki.md
+       git status --short -- projects/library_directory/tasks/backlog/2026-12-02-LOW-DOCUMENTATION-library-directory-wiki.md
+       git ls-files --error-unmatch projects/library_directory/tasks/backlog/2026-12-02-LOW-DOCUMENTATION-library-directory-wiki.md
      If the source is not tracked, stage the source first:
-       git add projects/library_directory/tasks/backlog/[SUBFOLDER]/2026-12-02-LOW-DOCUMENTATION-library-directory-wiki.md
+       git add projects/library_directory/tasks/backlog/2026-12-02-LOW-DOCUMENTATION-library-directory-wiki.md
      Preserve all pre-existing changes; do not discard or overwrite them.
 
   2. Move the task:
-       git mv projects/library_directory/tasks/backlog/[SUBFOLDER]/2026-12-02-LOW-DOCUMENTATION-library-directory-wiki.md \
+       git mv projects/library_directory/tasks/backlog/2026-12-02-LOW-DOCUMENTATION-library-directory-wiki.md \
               projects/library_directory/tasks/active/2026-12-02-LOW-DOCUMENTATION-library-directory-wiki.md
 
   3. Verify the move:
        git status --short
        git ls-files --error-unmatch projects/library_directory/tasks/active/2026-12-02-LOW-DOCUMENTATION-library-directory-wiki.md
-       test ! -e projects/library_directory/tasks/backlog/[SUBFOLDER]/2026-12-02-LOW-DOCUMENTATION-library-directory-wiki.md && test -f projects/library_directory/tasks/active/2026-12-02-LOW-DOCUMENTATION-library-directory-wiki.md
+       test ! -e projects/library_directory/tasks/backlog/2026-12-02-LOW-DOCUMENTATION-library-directory-wiki.md && test -f projects/library_directory/tasks/active/2026-12-02-LOW-DOCUMENTATION-library-directory-wiki.md
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
   4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
@@ -309,6 +309,16 @@ Write each page using the consistent heading structure: **Title → Purpose → 
 6. **Operations docs:** Only document what exists. If monitoring/backups are not configured, state "Not currently configured" — do NOT invent procedures.
 7. **Deployment docs:** Only document what is discoverable from the repository. If no deployment process is documented, state "Deployment process not documented in repository."
 
+## Architecture Gotchas
+
+Project-specific risks for this documentation task:
+
+- **Derive all versions from source files only** — never state a version without citing the exact file and line (Gemfile.lock, docker-compose.dev.yml, Dockerfile.dev). If a source file is missing or ambiguous, document the gap rather than guessing.
+- **Do not document inferred deployment procedures** — if no deployment process exists in the repository, state "Deployment process not documented in repository." Never invent CI/CD steps from assumptions.
+- **Never expose `.env` values** — list variable names only. Run a secret scan before committing. Inspect any grep match manually; false positives are possible on prose text.
+- **Treat branch-specific behavior as branch-specific documentation** — this wiki documents `feature/dev-environment-updates`, not main. State this clearly in docs/README.md so future readers understand the scope.
+- **Synthesis reports may reference files outside `docs/`** — the synthesis report is saved to `agent-tasks/projects/library_directory/summaries/`, which is outside the app repo. This is allowed; only wiki content under `docs/` is restricted.
+
 ---
 
 ## Stop Conditions
@@ -370,13 +380,15 @@ git status --short  # verify ONLY docs/ files are staged
 git commit -m "docs: add project wiki with onboarding, architecture, and operational guides"
 ```
 
-**Review Gate:** This task requires THREE separate approvals before implementation:
+**Review Gate — Before Implementation:**
 1. **Review Agent GO** — confirms the task spec is complete and accurate
 2. **Human approval of approach** — authorizes investigation findings review
+
+Neither alone is sufficient. Do NOT dispatch to implementation until both are received.
+
+**Post-Implementation Authorization (separate approvals, after work is done):**
 3. **Separate human message for commit** — "commit it"
 4. **Separate human message for push** — "push it"
-
-Neither reviewer GO nor human approval alone is sufficient. Do NOT dispatch to implementation until all are received.
 
 ---
 
