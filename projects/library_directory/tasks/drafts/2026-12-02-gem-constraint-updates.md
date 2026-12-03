@@ -128,9 +128,9 @@ After review, create separate draft tasks for each approved change. Each task mu
 
 Do not edit the Gemfile or run bundle updates under this combined draft. Verify the actual branch, Gemfile, Gemfile.lock, runtime configuration, and vendor compatibility notes. Produce a recommendation identifying which individual upgrade tasks should be created.
 
-### Deferred implementation notes
+### Deferred scope
 
-No Gemfile edits, bundle commands, container restarts, smoke tests, or implementation actions are authorized by this combined review draft. Those activities belong only in separate task files created after this inspection and recommendation are complete. The detailed compatibility considerations below are context for deciding which individual tasks, if any, should be drafted.
+This draft ends with inspection and recommendations only. Do not implement any dependency upgrades under this task. If an upgrade is recommended and later approved, it must be handled in a separate, independently reviewed task. The compatibility considerations below are context for deciding which individual tasks, if any, should be drafted.
 
 ## Risk Assessment by Gem
 
