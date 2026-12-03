@@ -25,12 +25,12 @@ Short-list of items flagged for planning review or human decision.
 - The local development container reports Ruby 3.3.14 and the application setup completed; no application data imports were performed.
 - The intended tracked change set is `Dockerfile`, `Dockerfile.dev`, and `hydra/Gemfile`.
 - `hydra/Gemfile.lock` remains ignored and is deliberately excluded from this commit pending the separate lockfile review below.
-- The three tracked files have not yet been committed/pushed according to the latest working-state report.
+- At the time of the original entry, the three tracked files had not yet been committed/pushed. This statement is superseded by the owner's 2026-12-03 confirmation that DevOps applied the Ruby update to both development and production VMs; the deployed commit/image identifiers are not recorded here.
 
 **What needs follow-up**:
-1. Review and commit/push only the three intended tracked runtime files on `develop`; preserve unrelated local/untracked development-script changes.
-2. Afterward, audit and update gems on the existing Rails 7 baseline under the new draft task.
-3. Do not deploy to production as part of this work. Production rollout remains subject to normal approval and validation.
+1. Record the exact deployed application commit/image and Ruby runtime output from DevOps if needed for a future audit; do not repeat the completed rollout.
+2. Proceed to the Rails 7 gem security/compatibility audit under the existing draft task.
+3. Keep the ignored lockfile policy/build-context question open and separate from the completed VM rollout.
 
 **Status**: IN PROGRESS — local runtime test passed; tracked commit/push remains pending. The 3.4.13 target in the original entry is superseded for this maintenance step.
 
@@ -155,3 +155,8 @@ Short-list of items flagged for planning review or human decision.
 4. Create frontend implementation tasks only for confirmed, bounded user-facing work; the existing public-portal UX documentation draft is not an implementation task.
 
 **Status**: OPEN — sequencing guidance added; task/handoff audit remains to be completed before dispatch.
+
+
+### 2026-12-03 — ACDA Ruby rollout to both VMs
+
+The owner confirms that DevOps applied the ACDA Ruby `3.3.14` runtime update to both development and production VMs. This closes the immediate runtime rollout work for planning purposes. It does not close the separate `hydra/Gemfile.lock` policy/build-context issue, the Rails 7 gem audit, or the PostgreSQL/ActiveRecord modernization work. ACDA uses PostgreSQL; no MySQL update is applicable to this application.
