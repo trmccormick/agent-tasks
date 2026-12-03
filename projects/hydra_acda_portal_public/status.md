@@ -1,16 +1,22 @@
 # ACDA Portal — Project Status & Task Tracking
-**Last Updated:** 2026-11-30  
+**Last Updated:** 2026-12-03  
 **Repository:** https://github.com/wvulibraries/hydra_acda_portal_public  
-**Current review branch:** `feature/postgres-migration`
+**Current maintenance branch:** `develop`  
+**Modernization branch under separate review:** `feature/postgres-migration`
 
 
-## Immediate security priority — Ruby runtime update
+## Immediate maintenance sequence — Ruby runtime, then Rails 7 gems
 
-**ASAP / do this before the other ACDA continuation work:** update the production Docker image from `ruby:3.3.5` to `ruby:3.4.13` to remediate the Ruby security vulnerability (CVE-2026-132825 / Ruby2shell). This is a reminder and priority marker, **not a separate task**; do not create or dispatch a task for it.
+The immediate ACDA maintenance work is being performed on `develop`, following the same order used for the other Rails 7 applications.
 
-The initial repository check found the production root `Dockerfile` uses Ruby 3.3.5. The application Gemfile at `hydra/Gemfile` also declares Ruby 3.3.5, and CircleCI uses `cimg/ruby:3.3.5-browsers`; these must be reconciled with the target runtime so Bundler and CI do not remain on the vulnerable version. Check the development Dockerfile as part of consistency review, but prioritize production remediation. After the change, rebuild and verify the production image and both web/worker runtime containers report Ruby 3.4.13, then run appropriate smoke checks.
+- Ruby 3.3.14 has been built and tested locally in the ACDA development container.
+- The intended tracked change set is limited to `Dockerfile`, `Dockerfile.dev`, and `hydra/Gemfile`.
+- The local `hydra/Gemfile.lock` is ignored by Git and is not included in this runtime change. Its policy and clean-build implications remain open in `NEEDS_REVIEW.md`.
+- The three tracked files still require final review, commit, and push. This is not a production deployment.
+- After that change is committed and pushed, the next maintenance work is a security and compatibility audit of gems on the existing Rails 7 baseline. Do not combine this with Rails 8 or the PostgreSQL/ActiveRecord modernization.
 
-This security update takes precedence over the Bulkrax/ActiveRecord modernization drafts and the non-urgent wiki documentation drafts. It does not authorize a production deployment without the normal operational approval and validation.
+See [tasks/backlog/drafts/README.md](tasks/backlog/drafts/README.md) for the controlling sequence and [the Rails 7 gem audit draft](tasks/backlog/drafts/2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md).
+
 
 ## Source of project intent
 
@@ -67,11 +73,14 @@ These are review findings and work items, not proof that all are confirmed produ
 
 ## Developer handoff — 2026-11-30
 
-Praneeth Byna's last day was November 30, 2026. He was asked to document the work he had been handling; that handoff material is expected and has not yet been reconciled here. Until a replacement junior developer is available, Tracy is carrying the continuation work.
+Praneeth Byna's last day was Monday, November 30, 2026. He was asked to document the work he had been handling; that handoff material is expected and has not yet been reconciled here. Tracy is currently the sole developer carrying backend, infrastructure, dependency, integration, and release work. Two frontend developers are available for some related work; confirm their capacity before assigning bounded frontend tasks. Keep backend/infrastructure implementation sequential and retain integration and release ownership with Tracy.
 
 The current branch review and draft work packages preserve some of the implementation context, but they are not a complete inventory of everything Praneeth worked on. When his notes arrive, reconcile them against commits, branches, pull requests, and the actual repository state. Distinguish completed work, partial work, uncommitted/local work if reported, and follow-up tasks. Do not assume every recent repository change was his.
 
 ## Task tracking
+
+- The controlling draft sequence is [tasks/backlog/drafts/README.md](tasks/backlog/drafts/README.md). It prioritizes the Ruby 3.3.14 commit/push, then Rails 7 dependency maintenance, then modernization-branch reconciliation and migration-dependent work.
+- The Rails 7 dependency audit is now represented by `tasks/backlog/drafts/2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md`.
 
 - There are **no active implementation tasks** after retiring stale task files on 2026-11-30.
 - New work remains staged as drafts under `tasks/backlog/drafts/`.
@@ -121,6 +130,6 @@ The preferred modernization direction is to retain ACDA as a **standalone Blackl
 
 Keep ACDA distinct from the WVU Knapsack data migration. Knapsack may be one of ACDA's sources; ACDA is not being folded into Knapsack.
 
-The immediate ACDA sequence remains: Ruby 3.4.13 security update first, then the required Bulkrax non-Hyrax upgrade/validation and focused continuation of the reviewed PostgreSQL/ActiveRecord modernization. Existing draft documentation work should record the discovery architecture and source boundaries without reopening the settled Blacklight preference.
+The immediate ACDA sequence is Ruby 3.3.14 runtime commit/push, then gem security/compatibility maintenance on the existing Rails 7 baseline. The PostgreSQL/ActiveRecord modernization remains a later, separately sequenced workstream. Rails 8 is deferred until the Rails 7 baseline and modernization state are understood. Existing draft documentation work should record the discovery architecture and source boundaries without reopening the settled Blacklight preference.
 
 Some currently running WVU applications use the shared Hydra Head setup, so there is operational overlap with ACDA's Ruby 3.4.13 security update. Coordinate the runtime review with those running sites and establish which ones are affected by the same Ruby vulnerability/update; do not assume every site has an identical Dockerfile or deployment path. This is a focused update-coordination concern only. The Hydra Head sites are being retired, and their existing transition arrangements are already in place: do not create individual site wikis or a new broad documentation/inventory effort. Record only the relevant overlap and any concrete update dependency. ACDA remains a separate standalone Blacklight application.
