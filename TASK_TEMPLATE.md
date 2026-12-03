@@ -14,14 +14,15 @@
 # Copy this file, rename it to describe the task, fill in all sections.
 # Delete these instruction comments before saving.
 # For NEW TASKS: Place in tasks/drafts/ with status: draft
-# For APPROVED TASKS: Place in tasks/backlog/[SUBFOLDER]/ (grouped by phase or domain; no date folders; flat if the project has no subfolders) or tasks/active/ as directed by human after review approval.
+# For APPROVED TASKS: Place in tasks/backlog/[SUBFOLDER]/ (grouped by domain; no date folders) or tasks/active/ as directed by human after review approval.
+# SUBFOLDER: Use the project's established backlog subfolder when one exists. If the project uses a flat backlog, omit the [SUBFOLDER]/ path segment everywhere in the dispatch block.
 #
 # FILENAME CONVENTION — mandatory for all task files:
 #   YYYY-MM-DD-PRIORITY-TYPE-DESCRIPTIVE-NAME.md
 #
 #   YYYY-MM-DD  = date the task was created (not assigned, not completed)
 #   PRIORITY    = CRITICAL | HIGH | MEDIUM | LOW
-#   TYPE        = bug-fix | feature | refactor | architecture | data | documentation
+#   TYPE        = bug-fix | feature | refactor | architecture | data | documentation | maintenance | infrastructure
 #   NAME        = kebab-case, descriptive, no spaces
 #
 #   Examples:
@@ -55,7 +56,7 @@
 #   - If this section is missing or incomplete, the task is NOT READY
 #   - Human must complete readiness checklist (above) before sending this to any agent
 #   
-#   The dispatch interface is minimal (2-4 lines in the code block) and must contain:
+#   The dispatch interface is a complete startup contract. Keep it limited to bootstrap and lifecycle instructions; do not put task-specific research or implementation details in it. The required template example below is intentionally longer than 2-4 lines and is the canonical form. It must contain:
 #     - Agent role and project name
 #     - Path to task file location
 #     - Step 0 instructions (move task to active/, update status)
@@ -70,7 +71,7 @@ resume: false
 priority: HIGH
 type: bug-fix
 system_domain: AI_MANAGER | MANUFACTURING | TERRA_SIM | CONTROLLERS | UNITS | OTHER
-mvp_alignment: AI_MANAGER_LUNA_SETTLEMENT | ISRU_PRODUCTION | SPEC_HEALTH | OTHER
+mvp_alignment: [project-specific value defined in the project README] | OTHER
 local_worker_safe: true | false
 ---
 
