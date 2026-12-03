@@ -19,26 +19,26 @@ Agents receive this exact text as the startup contract. Every word matters.
 You are **Implementation Agent**.
 
 Project: Library Directory
-Task: <agent-tasks>/projects/library_directory/tasks/backlog/current/2026-12-02-gem-constraint-updates
+Task: <agent-tasks>/projects/library_directory/tasks/backlog/current/2026-12-02-gem-constraint-updates.md
 
 STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
   Run from the agent-tasks repository root.
 
   1. Inspect the source Git state:
-       git status --short -- projects/library_directory/tasks/backlog/current/2026-12-02-gem-constraint-updates
-       git ls-files --error-unmatch projects/library_directory/tasks/backlog/current/2026-12-02-gem-constraint-updates
+       git status --short -- projects/library_directory/tasks/backlog/current/2026-12-02-gem-constraint-updates.md
+       git ls-files --error-unmatch projects/library_directory/tasks/backlog/current/2026-12-02-gem-constraint-updates.md
      If the source is not tracked, stage the source first:
-       git add projects/library_directory/tasks/backlog/current/2026-12-02-gem-constraint-updates
+       git add projects/library_directory/tasks/backlog/current/2026-12-02-gem-constraint-updates.md
      Preserve all pre-existing changes; do not discard or overwrite them.
 
   2. Move the task:
-       git mv projects/library_directory/tasks/backlog/current/2026-12-02-gem-constraint-updates \
-              projects/library_directory/tasks/active/2026-12-02-gem-constraint-updates
+       git mv projects/library_directory/tasks/backlog/current/2026-12-02-gem-constraint-updates.md \
+              projects/library_directory/tasks/active/2026-12-02-gem-constraint-updates.md
 
   3. Verify the move:
        git status --short
-       git ls-files --error-unmatch projects/library_directory/tasks/active/2026-12-02-gem-constraint-updates
-       test ! -e projects/library_directory/tasks/backlog/current/2026-12-02-gem-constraint-updates && test -f projects/library_directory/tasks/active/2026-12-02-gem-constraint-updates
+       git ls-files --error-unmatch projects/library_directory/tasks/active/2026-12-02-gem-constraint-updates.md
+       test ! -e projects/library_directory/tasks/backlog/current/2026-12-02-gem-constraint-updates.md && test -f projects/library_directory/tasks/active/2026-12-02-gem-constraint-updates.md
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
   4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
@@ -52,7 +52,7 @@ LIFECYCLE: backlog → active → completed
   - New/untracked file: git add the source first, then git mv the source to the destination.
   - Never use plain mv or cp for task lifecycle moves.
   - Never leave stale copies in the source folder.
-  - Verify with: find agent-tasks/projects/library_directory/tasks -name "2026-12-02-gem-constraint-updates"
+  - Verify with: find agent-tasks/projects/library_directory/tasks -name "2026-12-02-gem-constraint-updates.md"
     Exactly ONE result should exist. Record this output in the synthesis/evidence report.
 
 READ FIRST (after Step 0), in this order:
