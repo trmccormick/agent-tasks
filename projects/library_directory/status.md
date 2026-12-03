@@ -98,19 +98,17 @@ WVU Libraries Directory — Rails 7 application for managing and displaying facu
 
 ## Local Ruby Runtime Update — 2026-12-03
 
-**Status:** Local Docker build and basic application smoke test successful. Changes are ready for the user's application-repository commit; no remote deployment has occurred.
+**Status:** Local Docker build and basic application smoke test successful. At the time this entry was first recorded, the application commit/push was still pending; see the later Application Repository Checkpoint section for the completed commit and push.
 
 - Updated both `Dockerfile` and `Dockerfile.dev` to use `ruby:3.3.14-bookworm`. Pinning Bookworm avoids the Debian Trixie package-name/availability failures encountered with the unqualified `ruby:3.3.14` image.
 - Updated the Gemfile Ruby declaration from `3.3.5` to `3.3.14`.
-- `bundle install --jobs=4 --retry=3` completed successfully after the Ruby declaration was aligned. Confirm whether it changed `Gemfile.lock` before including that file in the application commit; no lockfile diff has been independently inspected here.
+- `bundle install --jobs=4 --retry=3` completed successfully after the Ruby declaration was aligned. The later application commit included `Gemfile.lock`; its broader dependency and platform changes are documented in the Application Commit Review section.
 - Docker Compose successfully built the Rails image and started the application, MySQL, Elasticsearch, and Selenium containers.
 - Local smoke testing confirmed the directory pages were accessible. Rails logs showed successful HTTP 200 responses for `/buildings/1/employees` and `/employees`, with database queries and view rendering completing.
 - The development log included the expected Rails development-console network restriction message for the Docker host address; this did not prevent page rendering.
 - Rails remains on the existing Rails 7.0.10 application baseline. No Rails upgrade, general gem updates, dependency cleanup, or application-code changes were part of this checkpoint.
 - The Gemfile still reports duplicate declarations for `rspec_junit_formatter` and `simplecov`. These are cleanup items for a later, separate checkpoint.
-- This is local validation only. It does not establish that the updated files have been committed, pushed, deployed to `directorydev.lib.wvu.edu`, or tested in production.
-
-**Checkpoint sequence:** Commit the tested Dockerfile/Gemfile changes in the application repository (including `Gemfile.lock` only if the verified diff warrants it), then record/push this status update. Do not begin the next dependency-cleanup step until this checkpoint is complete.
+- This entry records local validation only. The application commit and push were completed later in the same session and are recorded below. No deployment to `directorydev.lib.wvu.edu` or production is confirmed.
 
 
 ## Application Repository Checkpoint — 2026-12-03
