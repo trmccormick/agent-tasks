@@ -113,3 +113,24 @@ The initial runtime mismatch identified in the historical audit has been resolve
 - Confirm with DevOps the intended deployment/runtime strategy before any changes are promoted to the development VM or production.
 
 **Scope boundary:** No application-code changes, Rails upgrade, broad gem update, remote deployment, or production change was included in the Ruby 3.3.14 local validation checkpoint.
+
+
+---
+
+## Application Commit Review — 2026-12-03
+
+The Ruby 3.3.14 runtime change has now been committed and pushed to `wvulibraries/library_directory`:
+
+- Branch: `develop`
+- Commit: `68dedd3` (`Update Docker runtime to Ruby 3.3.14`)
+- Files: `Dockerfile`, `Dockerfile.dev`, `Gemfile`, and `Gemfile.lock`.
+
+The lockfile diff is broader than a Ruby metadata update. It updates a number of resolved gems (including addressable, bootsnap, bullet, crass, date, execjs, factory_bot, faraday, nokogiri, Rack 2, Rails HTML sanitizer, RSpec components, selenium-webdriver, simplecov, sprockets, websocket-driver, and others), and changes the lockfile platform list from both `aarch64-linux` and `x86_64-linux` to only `x86_64-linux`.
+
+### Follow-up checks — do not conflate with the runtime commit
+
+1. **Lockfile/platform portability:** Determine whether the loss of `aarch64-linux` is intentional and whether the lockfile should continue supporting the architectures used by development/CI/deployment. Review the exact dependency changes before describing them as a planned security update.
+2. **Rails version declaration:** Both Dockerfiles still contain `ENV RAILS_VERSION=7.0.8`, while `Gemfile.lock` resolves Rails `7.0.10`. Verify whether this environment variable is used by the build and reconcile the discrepancy in a separate, scoped change if necessary.
+3. **GitHub security alert:** The push response reported 110 vulnerabilities on the repository's default branch (4 critical, 24 high, 57 moderate, 25 low). This is a default-branch repository alert; it does not establish that every finding affects `develop` or this commit. Review the Dependabot/security details, affected manifests/branches, and patched versions before proposing targeted remediation.
+
+The runtime checkpoint is committed and pushed to `origin/develop`; no remote deployment is confirmed. Keep the duplicate Gemfile declaration cleanup and any security/dependency updates separate from this completed checkpoint.
