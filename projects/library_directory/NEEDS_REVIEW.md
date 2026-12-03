@@ -1,6 +1,6 @@
 # Historical Gem Audit — Needs Verification
 
-**Review status (2026-12-02):** This file is a historical candidate audit, not an approved update list or verified current dependency inventory.
+**Review status (updated 2026-12-03):** This file is a historical candidate audit, not an approved update list or verified current dependency inventory.
 
 - The audit source records container `directory` and branch `feature/dev-environment-updates`. The current application branch is recorded as `develop`, deployed to `directorydev.lib.wvu.edu`. Do not treat the old branch/source as current without checkout and deployment evidence.
 - Version numbers, constraints, "latest" values, security labels, and risk descriptions below must be checked against the current application Gemfile, Gemfile.lock, actual runtime, and vendor advisories.
@@ -91,3 +91,25 @@ These are not directly in the Gemfile but are pulled in by gems that are:
 ## Historical action suggestions — not authorized
 
 The commands and recommendations in the original audit are retained as historical context only. Do not run them. The current baseline and separate assessment tasks must establish which candidates remain applicable, compatible, and justified. Any implementation requires a new, narrowly scoped task and human approval.
+
+
+---
+
+## Follow-up After Ruby 3.3.14 Local Validation (2026-12-03)
+
+The initial runtime mismatch identified in the historical audit has been resolved in the local development checkout:
+
+- The local Dockerfiles now use `ruby:3.3.14-bookworm`. The unqualified `ruby:3.3.14` image resolved to Debian Trixie and failed because several existing APT package names/dependencies were unavailable there. Pinning Bookworm allowed the existing package installation layer to complete without broad package-list changes.
+- The Gemfile Ruby declaration was changed from `3.3.5` to `3.3.14`, after which Bundler completed successfully.
+- The application, MySQL, Elasticsearch, and Selenium containers started. Local directory pages rendered successfully with HTTP 200 responses.
+- This confirms a basic local runtime/build smoke test only. It does not verify the production VM's runtime, deployment image, or deployed commit.
+
+### Items to verify during the next dependency review
+
+- Inspect the actual application-repository diff for `Gemfile.lock`. Bundler completed, but whether the lockfile changed and what changed in it have not yet been established.
+- Remove duplicate `rspec_junit_formatter` and `simplecov` declarations from the Gemfile in a separate cleanup step, after preserving the current successful runtime checkpoint.
+- Reconcile all historical gem versions and security claims in this file against the current Gemfile, Gemfile.lock, deployed runtime, and authoritative vendor advisories before proposing updates. The candidate tables above remain historical/unverified and are not an update instruction.
+- Keep Rails on the existing 7.0.10 baseline during the immediate Ruby/runtime and targeted dependency-maintenance work. Rails modernization is a separate planning decision.
+- Confirm with DevOps the intended deployment/runtime strategy before any changes are promoted to the development VM or production.
+
+**Scope boundary:** No application-code changes, Rails upgrade, broad gem update, remote deployment, or production change was included in the Ruby 3.3.14 local validation checkpoint.
