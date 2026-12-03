@@ -95,12 +95,16 @@ Prepare a production-specific deployment, validation, and rollback plan for a sp
 
 Planning only. Do not connect to, inspect, or modify production services as part of this task. Use authorized deployment records and operator-provided information; record unavailable facts as blockers. This task does not authorize production changes.
 
+## Additional hold — DevOps strategy and owner approval
+
+This planning draft must not be dispatched as an operational task until the owner has discussed the deployment/runtime strategy with DevOps. It remains planning-only; no production access or execution is authorized. The current Ruby runtime commit `68dedd3` is pushed to `develop`, but development deployment is unconfirmed.
+
 ## Preconditions
 
 - Dependency baseline and security claims have been reviewed.
-- The exact change set has been implemented and validated on develop.
+- The exact change set has been implemented and validated on develop, with the deployed commit independently confirmed.
 - Development deployment and test results are documented.
-- Production runtime/configuration differences have been inspected.
+- Production runtime/configuration differences have been supplied through authorized records or operator evidence; do not access production as part of this planning task.
 - The production plan can be prepared from authorized deployment records and operator-provided evidence. A separate explicit owner authorization is required before any production deployment; this planning task does not request or grant it.
 
 ## Planning requirements
