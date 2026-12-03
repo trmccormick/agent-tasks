@@ -97,12 +97,12 @@ Planning only. Do not connect to, inspect, or modify production services as part
 
 ## Additional hold — DevOps strategy and owner approval
 
-This planning draft must not be dispatched as an operational task until the owner has discussed the deployment/runtime strategy with DevOps. It remains planning-only; no production access or execution is authorized. The current Ruby runtime commit `68dedd3` is pushed to `develop`, but development deployment is unconfirmed.
+This planning draft must not be dispatched as an operational task until the owner has discussed the deployment/runtime strategy with DevOps. It remains planning-only; no production access or execution is authorized. The owner reports that DevOps applied the Ruby `3.3.14` and MySQL `8.4.13.1` updates to both development and production VMs on 2026-12-03. This supersedes the earlier unconfirmed-deployment assumption for those runtime changes. Exact deployed image/build identifiers and live version command output are not attached. This draft must not be dispatched to repeat that completed rollout; it remains a planning template for a future, distinct change set.
 
 ## Preconditions
 
 - Dependency baseline and security claims have been reviewed.
-- The exact change set has been implemented and validated on develop, with the deployed commit independently confirmed.
+- For any future change set, the exact implementation and development validation must be documented, with deployed commit/image identified. The Ruby/MySQL runtime change is already owner-reported as deployed to both VMs.
 - Development deployment and test results are documented.
 - Production runtime/configuration differences have been supplied through authorized records or operator evidence; do not access production as part of this planning task.
 - The production plan can be prepared from authorized deployment records and operator-provided evidence. A separate explicit owner authorization is required before any production deployment; this planning task does not request or grant it.
@@ -163,3 +163,8 @@ This task is a draft in `tasks/drafts/`. It has not been approved for implementa
 - [ ] Human approval granted
 - [ ] Task moved to approved backlog with `status: backlog`
 - [ ] Implementation started only from the approved task file
+
+
+## Status update — 2026-12-03
+
+The owner confirms that DevOps applied the Library Directory Ruby and MySQL updates to both development and production VMs. Do not use this draft to plan or repeat that rollout. Retain it for a future production release only after a new change set is defined. The broader dependency/security review and other follow-up items remain separate.
