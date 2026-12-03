@@ -84,18 +84,18 @@ The dispatch interface above is ONLY the bootstrap instructions.
 # Task: Verify and Validate Library Directory Development Rollout
 
 **Created:** 2026-12-02  
-**Status:** draft — gated on dependency baseline review  
+**Status:** DRAFT — original Ruby/MySQL rollout scope superseded by owner-confirmed DevOps deployment on 2026-12-03; do not dispatch to repeat it  
 **Target branch:** develop  
 **Development environment:** directorydev.lib.wvu.edu  
 **Production environment:** directory.lib.wvu.edu (not in scope for deployment)
 
 ## Objective
 
-Define and, after separate approval, validate a controlled development rollout for the specific dependency or infrastructure changes approved after the Rails 7 baseline inventory. This is not blanket authorization to apply every proposed gem update.
+Historical objective: define a controlled development rollout for a specific approved dependency or infrastructure change set. The Ruby/MySQL runtime rollout described in this draft is now reported complete on both development and production VMs (2026-12-03). Do not use this draft to repeat that work or to imply that other gem updates were deployed.
 
 ## Additional hold — DevOps discussion required
 
-Do not dispatch or execute this task until the project owner has discussed the deployment/runtime strategy with DevOps and recorded the agreed approach. The Ruby 3.3.14 change is pushed to `develop` as `68dedd3`, but deployment to `directorydev.lib.wvu.edu` is not confirmed. A branch-to-host mapping is not deployment evidence.
+The owner reports that DevOps has now applied the Ruby and MySQL updates to both `directorydev.lib.wvu.edu` and `directory.lib.wvu.edu`. This draft is therefore superseded for that runtime change and must not be dispatched to repeat it. Preserve it as historical planning context. Reuse or replace it only for a new, explicitly scoped development rollout; capture exact deployed commit/image and runtime versions in that future task.
 
 ## Preconditions
 
@@ -155,3 +155,8 @@ This task is a draft in `tasks/drafts/`. It has not been approved for implementa
 - [ ] Human approval granted
 - [ ] Task moved to approved backlog with `status: backlog`
 - [ ] Implementation started only from the approved task file
+
+
+## Supersession note — 2026-12-03
+
+Owner confirmation: DevOps applied the Library Directory Ruby and MySQL updates on both development and production VMs. The recorded targets are Ruby `3.3.14` and MySQL `8.4.13.1`. Exact deployed image/build identifiers and live version command output are not attached to this file. This task remains a draft for history only; no further action is required for the completed runtime rollout.
