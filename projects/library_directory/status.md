@@ -4,7 +4,7 @@
 ---
 
 ## Project Overview
-WVU Libraries Directory — Rails 7 application for managing and displaying faculty/staff directory information. The local development environment has now been validated with Ruby 3.3.14 on the Debian Bookworm Ruby image, MySQL 8.4.13.1, Elasticsearch 7.17.10, and Docker Compose. The deployed runtime baseline still requires separate verification.
+WVU Libraries Directory — Rails 7 application for managing and displaying faculty/staff directory information. The local development environment has now been validated with Ruby 3.3.14 on the Debian Bookworm Ruby image, MySQL 8.4.13.1, Elasticsearch 7.17.10, and Docker Compose. Owner reports the Ruby and MySQL runtime updates have now been applied on both the development and production VMs; see the December 3 rollout confirmation below.
 
 **Context**: Project tracking for the WVU Libraries Directory application. The `develop` branch is deployed on the `directorydev.lib.wvu.edu` VM. Project is a library employee/department directory rebuild application with search indexing capabilities.
 
@@ -28,7 +28,7 @@ WVU Libraries Directory — Rails 7 application for managing and displaying facu
 - `databases` and `databasesdev` are separate and must not be included in this project's environment map.
 - The eight-file local drafts inventory is being reorganized into a thin-task sequence. The drafts README defines assessment, human review, implementation, local verification, development validation, documentation, and separate production authorization gates.
 - The dependency baseline remains unverified against the actual application checkout. Historical Rails/Ruby patch-version discrepancies and candidate gem/security claims are recorded in `NEEDS_REVIEW.md`.
-- The local MySQL update is reported complete; directorydev deployment remains unconfirmed. Do not repeat the local update or infer remote completion.
+- Superseded by the 2026-12-03 DevOps rollout confirmation below: owner reports the Ruby and MySQL updates were applied to both development and production VMs.
 - Durable runtime, dependency, advisory, and environment findings belong in the project wiki. Tasks should contain bounded actions and link to the relevant reference.
 
 ## 🆕 INITIALIZED — Agent Tasks Setup (2026-07-23)
@@ -153,3 +153,14 @@ The Ruby 3.3.14 runtime checkpoint is complete on application `develop` (commit 
 - Outstanding review items and restart instructions are recorded in NEEDS_REVIEW.md.
 - All draft tasks remain drafts. Nothing was promoted, dispatched, or authorized for execution.
 - On resumption, read README.md, this file, NEEDS_REVIEW.md, and tasks/drafts/README.md before choosing the next bounded step.
+
+
+## DevOps rollout confirmation — 2026-12-03
+
+**Status:** The owner reports that DevOps updated both the Library Directory development VM (`directorydev.lib.wvu.edu`) and production VM (`directory.lib.wvu.edu`) with the Ruby and MySQL runtime updates.
+
+- Ruby target recorded by the project work: `3.3.14` (Bookworm image; application commit `68dedd3` on `develop`).
+- MySQL target recorded by the local update notes: `8.4.13.1` (the prior local baseline was recorded as `8.4.10`).
+- Treat the VM rollout as owner-confirmed. The exact deployed image/build identifiers and live `ruby -v` / `SELECT VERSION()` output have not been attached to this task record; capture them from DevOps if exact runtime evidence is needed for a future audit.
+- This confirmation supersedes earlier statements that directorydev and production deployment were unconfirmed. It does not imply that the broader gem-security audit, Rails version declaration cleanup, lockfile/platform review, or unrelated draft tasks are complete.
+- ACDA is a separate application and uses PostgreSQL; do not apply the Library Directory MySQL version to ACDA.
