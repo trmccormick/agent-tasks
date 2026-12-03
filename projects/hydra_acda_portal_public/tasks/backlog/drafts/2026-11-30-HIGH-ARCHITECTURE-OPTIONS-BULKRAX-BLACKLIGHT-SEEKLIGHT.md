@@ -13,6 +13,8 @@ local_worker_safe: false
 **Created:** 2026-11-30  
 **Status:** Draft — research and stakeholder clarification only. Do not implement a platform migration under this task.
 
+> **Scope update — 2026-12-03:** The platform-direction decision is settled: ACDA remains a standalone Blacklight discovery application. Do not repeat a generic Blacklight-versus-Spotlight platform evaluation or treat Spotlight as an active alternative. This draft is retained only for the remaining source/hosting responsibility map and a separate, longer-term assessment of Bulkrax maintenance options. The required Bulkrax upgrade remains its own implementation task and must not wait for this research. Seeklight should be investigated only if LaRita confirms that was the product she meant.
+
 ## Objective
 
 Evaluate whether Spotlight would add value to ACDA's existing Blacklight discovery experience and assess the long-term maintainability of ACDA's non-Hyrax Bulkrax integration. **The Bulkrax upgrade is required regardless of this strategic research** and is tracked separately; this task must not delay it or treat replacing Bulkrax as a prerequisite. Evaluate Spotlight as an extension to Blacklight, not a replacement. Confirm with LaRita whether Spotlight was the product she had in mind; JSTOR Seeklight is a separate, conditional possibility only if she confirms that name.
