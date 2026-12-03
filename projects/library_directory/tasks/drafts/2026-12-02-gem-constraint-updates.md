@@ -8,6 +8,78 @@ mvp_alignment: OTHER
 local_worker_safe: true
 ---
 
+## 🔴 Agent Dispatch Interface (Required — copy this EXACTLY to send to agent)
+
+**This section is MANDATORY and NON-NEGOTIABLE. Do not edit, abbreviate, paraphrase, or summarize.**
+Agents receive this exact text as the startup contract. Every word matters.
+
+**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `Library Directory`, `library_directory`, `current` and `2026-12-02-gem-constraint-updates.md` in the file when the task is drafted, so the block carries no other placeholders at dispatch; the only substitution made at dispatch is `<agent-tasks>`. If the project's backlog is flat (no subfolders), omit the `current/` segment from the paths. Change nothing else.
+
+```
+You are **Implementation Agent**.
+
+Project: Library Directory
+Task: <agent-tasks>/projects/library_directory/tasks/backlog/current/2026-12-02-gem-constraint-updates.md.md
+
+STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
+  Run from the agent-tasks repository root.
+
+  1. Inspect the source Git state:
+       git status --short -- projects/library_directory/tasks/backlog/current/2026-12-02-gem-constraint-updates.md.md
+       git ls-files --error-unmatch projects/library_directory/tasks/backlog/current/2026-12-02-gem-constraint-updates.md.md
+     If the source is not tracked, stage the source first:
+       git add projects/library_directory/tasks/backlog/current/2026-12-02-gem-constraint-updates.md.md
+     Preserve all pre-existing changes; do not discard or overwrite them.
+
+  2. Move the task:
+       git mv projects/library_directory/tasks/backlog/current/2026-12-02-gem-constraint-updates.md.md \
+              projects/library_directory/tasks/active/2026-12-02-gem-constraint-updates.md.md
+
+  3. Verify the move:
+       git status --short
+       git ls-files --error-unmatch projects/library_directory/tasks/active/2026-12-02-gem-constraint-updates.md.md
+       test ! -e projects/library_directory/tasks/backlog/current/2026-12-02-gem-constraint-updates.md.md && test -f projects/library_directory/tasks/active/2026-12-02-gem-constraint-updates.md.md
+     Confirm the source is absent, destination exists, and Git tracks the destination.
+
+  4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
+
+  5. Record Git-state inspection, any staging command, git mv, verification outputs, and YAML status change in the synthesis report. Do not begin investigation or implementation until Step 0 and the initial synthesis report are complete.
+
+If the task YAML has `resume: true`, read the Progress / Resume block first, continue from "Next step", and set `resume: false` when moving the file to `active/`. Do not restart the task.
+
+LIFECYCLE: backlog → active → completed
+  - Tracked file: git mv.
+  - New/untracked file: git add the source first, then git mv the source to the destination.
+  - Never use plain mv or cp for task lifecycle moves.
+  - Never leave stale copies in the source folder.
+  - Verify with: find agent-tasks/projects/library_directory/tasks -name "2026-12-02-gem-constraint-updates.md.md"
+    Exactly ONE result should exist. Record this output in the synthesis/evidence report.
+
+READ FIRST (after Step 0), in this order:
+  1. <agent-tasks>/rules/GUARDRAILS.md
+  2. <agent-tasks>/projects/library_directory/README.md
+  3. <agent-tasks>/projects/library_directory/SESSION_GUIDANCE.md (if the project has one)
+  4. The task file. It holds what is specific to this task; the files above hold standing rules.
+
+CRITICAL: Save synthesis report as MD file to summaries folder BEFORE starting investigation.
+  Summaries path: <agent-tasks>/projects/library_directory/summaries/
+  Filename pattern: YYYY-MM-DD-[TYPE]-[SHORT-DESCRIPTION].md
+  Update the report after Step 0/before investigation, after investigation/before implementation, and after implementation/verification.
+  In chat, provide only the report path and concise status; do not paste the report or raw command output.
+
+Closeout: follow SESSION_CLOSEOUT.md only.
+```
+
+**IMPORTANT: Do not modify or abbreviate the text above.**
+Copy it exactly as-is when dispatching this task to an agent.
+This is the startup contract — every element is required.
+
+Everything else (details, gotchas, acceptance criteria, implementation steps) is in the sections below.
+The dispatch interface above is ONLY the bootstrap instructions.
+
+
+---
+
 # Task: Gem Constraint Updates Requiring Test Suite Verification
 
 **Created:** 2026-12-02  
