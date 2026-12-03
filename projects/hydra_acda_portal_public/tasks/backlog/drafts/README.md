@@ -102,7 +102,7 @@ Production data migration, cutover, and deployment require separate validation a
 | `2026-11-30-HIGH-DOCUMENTATION-PARTNER-CSV-INGESTION-AND-ASSET-PROCESSING.md` | Sequence 6 | Document full pipeline, not just Bulkrax |
 | `2026-11-30-MEDIUM-DOCUMENTATION-MAP-PUBLIC-PORTAL-USER-EXPERIENCE.md` | Sequence 5/6 | Documentation only; not a frontend implementation task |
 | `2026-11-30-MEDIUM-DOCUMENTATION-VERIFY-PROJECT-HISTORY-AND-EDUCATIONAL-MISSION.md` | Sequence 6 | Lower priority than runtime and dependency work |
-| `2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md` | Sequence 2 | Next maintenance candidate; verify deployed Ruby baseline and lockfile/dependency-resolution behavior first |
+| `2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md` | Sequence 2 | Next maintenance candidate; verify deployed Ruby baseline and lockfile/dependency-resolution behavior first |\n| `2026-12-03-HIGH-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md` | Sequence 0 / separate UI track | Pre-existing visible overlap; investigate actual cause before fixing; not assumed to be a Rails/Propshaft regression |
 
 ## Task lifecycle and safety
 
@@ -118,3 +118,12 @@ Production data migration, cutover, and deployment require separate validation a
 ## 2026-12-03 runtime rollout reconciliation
 
 The Ruby 3.3.14 update is no longer a pending implementation/deployment step. Owner confirmation says DevOps applied it to both ACDA VMs. The next active planning priority is the Rails 7 gem audit. The lockfile ignore/build-context question remains open, and ACDA's PostgreSQL architecture remains separate from Library Directory's MySQL maintenance.
+
+
+### 0. Pre-existing public record-page UI defect — document and investigate
+
+Before assigning unrelated modernization work, retain the owner-reported record-page overlap as a separately tracked UI issue. The supplied screenshot shows record metadata (notably Contributing Institution) extending underneath the right-hand Chicago citation panel.
+
+Draft: [Record-page citation layout overlap](2026-12-03-HIGH-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md).
+
+This is a pre-existing issue, not a confirmed Rails/Propshaft regression. Reproduce it and inspect the actual view/grid/CSS before choosing a fix. It may be suitable for bounded frontend work after capacity is confirmed. Keep it separate from dependency, database, and deployment work.
