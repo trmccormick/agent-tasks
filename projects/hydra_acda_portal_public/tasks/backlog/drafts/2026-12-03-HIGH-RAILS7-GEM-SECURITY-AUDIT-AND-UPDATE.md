@@ -11,7 +11,7 @@ local_worker_safe: false
 
 **Project:** ACDA Portal — `hydra_acda_portal_public`  
 **Created:** 2026-12-03  
-**Status:** Draft — do not dispatch until Tracy approves and the Ruby 3.3.14 runtime change is committed/pushed.
+**Status:** Draft — Ruby 3.3.14 rollout is owner-reported complete on both Dev and production VMs (2026-12-03); do not dispatch until Tracy approves and the current deployed branch/dependency baseline is rechecked.
 
 ## Objective
 
@@ -19,8 +19,8 @@ Establish a verified dependency baseline on the current `develop` branch, identi
 
 ## Sequence prerequisite
 
-1. Complete review, commit, and push of the already locally tested Ruby 3.3.14 change to `Dockerfile`, `Dockerfile.dev`, and `hydra/Gemfile`.
-2. Do not force-add `hydra/Gemfile.lock`. Its ignored status and build/CI behavior are a separate open review item in `NEEDS_REVIEW.md`.
+1. Treat the Ruby 3.3.14 VM rollout as owner-reported complete on both development and production VMs. Before dependency work, confirm the current `develop` commit and the actual deployed image/runtime baseline; do not repeat the runtime update.
+2. Do not force-add `hydra/Gemfile.lock`. Its ignored status and build/CI behavior remain a separate open review item in `NEEDS_REVIEW.md`.
 3. Confirm the current branch and cleanly distinguish approved tracked changes from unrelated local development changes.
 
 ## Scope
@@ -58,7 +58,7 @@ Establish a verified dependency baseline on the current `develop` branch, identi
 
 ## Acceptance criteria
 
-- [ ] Baseline branch, commit, Ruby, Rails, and dependency resolution are recorded.
+- [ ] Baseline branch, commit, Ruby, Rails, deployed image/runtime, and dependency resolution are recorded.
 - [ ] Security-relevant dependencies and advisories are identified with evidence.
 - [ ] A Rails 7-compatible update plan is reviewed before implementation.
 - [ ] Approved gem updates are applied without bundling unrelated architecture changes.
@@ -70,3 +70,8 @@ Establish a verified dependency baseline on the current `develop` branch, identi
 ## Handoff notes
 
 Tracy is currently the sole developer for backend, infrastructure, dependency, integration, and release work. Keep this task narrow and reviewable. Frontend developers are not assigned to dependency or infrastructure changes. All work remains subject to Tracy's approval.
+
+
+## Prerequisite update — 2026-12-03
+
+The owner reports that DevOps applied ACDA's Ruby `3.3.14` update to both development and production VMs. The runtime update is no longer pending implementation. Before starting this gem audit, record the deployed `develop` commit/image and determine how the ignored `hydra/Gemfile.lock` is supplied during clean builds and deployments. ACDA uses PostgreSQL; no MySQL change is in scope.
