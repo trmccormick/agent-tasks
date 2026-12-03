@@ -128,63 +128,9 @@ After review, create separate draft tasks for each approved change. Each task mu
 
 Do not edit the Gemfile or run bundle updates under this combined draft. Verify the actual branch, Gemfile, Gemfile.lock, runtime configuration, and vendor compatibility notes. Produce a recommendation identifying which individual upgrade tasks should be created.
 
-### Reference only — deferred implementation outline (NOT authorized by this draft)
+### Deferred implementation notes
 
-The commands and edits below are retained solely as historical planning context. **Do not execute them under this task.** This draft authorizes inspection and recommendations only. Any implementation requires separate, individually scoped task files, review, and explicit human approval.
-
-### Step 1 — Update Gemfile Constraints
-
-Edit `/Users/tam0013/Documents/git/library_directory/Gemfile`:
-
-```ruby
-# Before → After:
-gem 'puma', '~> 6.4.0'          → gem 'puma', '~> 8.0'
-gem 'carrierwave', '~> 2.2'      → gem 'carrierwave', '~> 3.1'
-gem 'selenium-webdriver', '~> 4.4' → gem 'selenium-webdriver', '>= 4.4'
-gem 'font-awesome-sass', '>= 5.15.1', '< 6.0' → gem 'font-awesome-sass', '>= 5.15.1'
-gem 'spring-watcher-listen', '~> 2.0.0' → gem 'spring-watcher-listen', '~> 2.1'
-```
-
-**Note:** coffee-rails constraint update is optional — assess if FA6 migration justifies the change. If uncertain, defer this one.
-
-### Step 2 — Run Bundle Install
-
-```bash
-cd /Users/tam0013/Documents/git/library_directory
-bundle install
-```
-
-Verify Gemfile.lock updates correctly with no conflicts.
-
-### Step 3 — Restart Containers
-
-```bash
-docker compose -f docker-compose.dev.yml restart rails
-```
-
-### Step 4 — Smoke Test
-
-```bash
-curl -s -o /dev/null -w "%{http_code}" http://localhost:3000
-# Should return 200
-```
-
-### Step 5 — Run Full Test Suite
-
-```bash
-cd /Users/tam0013/Documents/git/library_directory
-docker exec directory bundle exec rspec
-```
-
-### Step 6 — Manual Verification
-
-- [ ] Login page loads correctly
-- [ ] Search functionality works
-- [ ] File uploads work (carrierwave test)
-- [ ] UI renders correctly with font-awesome-sass changes (check for class name changes in FA5 → FA6)
-- [ ] Feature tests pass (selenium-webdriver)
-
----
+No Gemfile edits, bundle commands, container restarts, smoke tests, or implementation actions are authorized by this combined review draft. Those activities belong only in separate task files created after this inspection and recommendation are complete. The detailed compatibility considerations below are context for deciding which individual tasks, if any, should be drafted.
 
 ## Risk Assessment by Gem
 
@@ -215,19 +161,15 @@ docker exec directory bundle exec rspec
 
 ## Verification Checklist
 
-- [ ] Gemfile constraints updated
-- [ ] `bundle install` completes without conflicts
-- [ ] Gemfile.lock shows expected versions
-- [ ] Rails container restarts cleanly (no startup errors)
-- [ ] HTTP 200 on localhost:3000
-- [ ] Database connection works
-- [ ] Full RSpec suite passes
-- [ ] Feature tests pass (Capybara/Selenium)
-- [ ] File upload functionality verified
-- [ ] UI icon rendering verified (font-awesome changes)
-- [ ] Puma config reviewed for compatibility
-
----
+- [ ] Actual target branch and deployment record inspected; discrepancies reported
+- [ ] Current Gemfile and Gemfile.lock inspected and exact resolved versions recorded
+- [ ] Vendor release notes and compatibility requirements reviewed for each proposed upgrade
+- [ ] Each gem independently classified: recommend separate task, defer, or reject
+- [ ] Coffee Rails scope explicitly resolved
+- [ ] Selenium upper-bound decision supported by a compatibility rationale
+- [ ] No application files modified and no bundle update/install commands run
+- [ ] Recommendations and evidence recorded for human review
+- [ ] Any approved follow-on work is described as separate, narrowly scoped draft tasks
 
 ## What This Does NOT Cover
 
