@@ -86,13 +86,25 @@ The dispatch interface above is ONLY the bootstrap instructions.
 **Created:** 2026-12-02  
 **Status:** draft — inspection only  
 **Application:** WVU Libraries Directory (wvulibraries/library_directory)  
-**Framework baseline in project records:** Rails 7.0.8; verify actual checkout  
-**Development:** develop deployed at directorydev.lib.wvu.edu  
+**Current evidence:** Rails 7.0.10 in Gemfile.lock; Dockerfiles still declare RAILS_VERSION=7.0.8 (usage unverified)  
+**Development:** active branch develop; directorydev.lib.wvu.edu is the recorded host, but commit 68dedd3 deployment is unconfirmed  
 **Production:** directory.lib.wvu.edu
+
+## Checkpoint context — 2026-12-03
+
+The Ruby runtime change is already committed and pushed to `develop` as `68dedd3`. Both Dockerfiles use `ruby:3.3.14-bookworm`; Gemfile declares Ruby `3.3.14`. The lockfile also changed multiple gem versions and dropped `aarch64-linux`, leaving `x86_64-linux`. Local Docker startup and basic page smoke tests passed. Do not repeat the runtime update or treat all lockfile changes as an approved security update.
+
+The immediate follow-up is to establish the exact current baseline and document:
+- lockfile/platform portability and the actual architectures used by local, CI, and deployment;
+- whether `ENV RAILS_VERSION=7.0.8` in both Dockerfiles is consumed, given Rails `7.0.10` in the lockfile;
+- the actual duplicate Gemfile declarations and their locations;
+- the complete dependency changes already present in commit `68dedd3`.
+
+No deployment to `directorydev.lib.wvu.edu` is confirmed. DevOps discussion is required before any rollout.
 
 ## Objective
 
-Establish the verified application/runtime and dependency baseline before approving changes. Existing gem-version tables and vulnerability labels in NEEDS_REVIEW.md and related drafts are historical planning inputs, not authoritative current state.
+Establish the verified application/runtime and dependency baseline before approving changes. Existing gem-version tables and vulnerability labels in NEEDS_REVIEW.md and related drafts are historical planning inputs, not authoritative current state. Use commit `68dedd3` as the new application-branch checkpoint and distinguish its already-resolved gem changes from future candidates.
 
 Inspection and reporting only. Do not edit application files, change dependencies, rebuild/restart services, or deploy anything. Detailed advisory research and remediation evidence belong in the separate vulnerability investigation task.
 
