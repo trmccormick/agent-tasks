@@ -111,3 +111,19 @@ WVU Libraries Directory — Rails 7 application for managing and displaying facu
 - This is local validation only. It does not establish that the updated files have been committed, pushed, deployed to `directorydev.lib.wvu.edu`, or tested in production.
 
 **Checkpoint sequence:** Commit the tested Dockerfile/Gemfile changes in the application repository (including `Gemfile.lock` only if the verified diff warrants it), then record/push this status update. Do not begin the next dependency-cleanup step until this checkpoint is complete.
+
+
+## Application Repository Checkpoint — 2026-12-03
+
+**Status:** Ruby runtime changes committed and pushed to the application repository's `develop` branch.
+
+- Application repository: `wvulibraries/library_directory`
+- Branch: `develop`
+- Commit: `68dedd3` — `Update Docker runtime to Ruby 3.3.14`
+- Push confirmed by the user's Git output: `origin/develop` advanced from `4383c5f` to `68dedd3`.
+- Commit includes `Dockerfile`, `Dockerfile.dev`, `Gemfile`, and `Gemfile.lock`.
+- The lockfile did change beyond the Ruby version metadata: it records multiple gem version/dependency updates and now lists only `x86_64-linux` under `PLATFORMS`, removing `aarch64-linux`. Review the lockfile/platform implications before relying on this commit for other architectures or treating the dependency changes as a deliberate update set.
+- The Dockerfiles still declare `ENV RAILS_VERSION=7.0.8`, while the lockfile resolves Rails `7.0.10`. This pre-existing/configuration discrepancy should be checked against the intended build behavior; do not silently change it as part of this checkpoint.
+- GitHub reported 110 vulnerabilities on the repository's **default branch** at push time: 4 critical, 24 high, 57 moderate, and 25 low. This is a repository/default-branch alert, not evidence that all findings apply to this `develop` commit. Review Dependabot/security findings separately and establish affected branch/dependency versions before remediation.
+
+**Checkpoint complete:** The local runtime smoke test, application commit, and push to `origin/develop` are confirmed. No deployment to `directorydev.lib.wvu.edu` or production is confirmed. Keep dependency cleanup and security remediation as separate reviewed steps.
