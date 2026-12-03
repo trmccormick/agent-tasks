@@ -1,5 +1,5 @@
 # WVU Libraries Directory — Domain Context Guide
-**Last Updated**: 2026-07-23
+**Last Updated**: 2026-12-02
 **Populated By**: GitHub Copilot & Agent Tasks System
 **Source**: `docs/agent/`
 
@@ -10,7 +10,7 @@
 
 ## Agent Tasks Folder Structure (This Repository)
 
-**This agent-tasks project folder** (`/Users/tam0013/Documents/git/agent-tasks/projects/wvulibraries_library_directory/`) contains:
+**This agent-tasks project folder** (`projects/library_directory/`) contains:
 
 | Folder/File | Purpose |
 |---|---|
@@ -37,11 +37,25 @@ The WVU Libraries Directory is a Rails application that manages and displays fac
 
 **Key aspects**:
 - **Repository**: Hosted at https://github.com/wvulibraries/library_directory
-- **Framework**: Rails 7.0.8 / Ruby 3.3.2
-- **Database**: MySQL 8
-- **Search**: Elasticsearch 7.17.10
+- **Framework**: Rails 7 application. Specific Rails patch and Ruby runtime versions are pending verification against the current application checkout and runtime; older version values in this guide are historical.
+- **Database**: MySQL 8 (exact local/development/production versions must be recorded separately from current evidence)
+- **Search**: Elasticsearch 7.x in the historical project baseline; verify the exact configured and running versions.
 - **Testing**: RSpec, Capybara, Selenium, SimpleCov, CircleCI, Code Climate
 - **Docker**: docker-compose for dev environment (Rails, MySQL, Elasticsearch, Selenium)
+
+---
+
+## Current environment and evidence boundaries
+
+- Application repository: `wvulibraries/library_directory`
+- Active application branch: `develop`
+- Development host: `directorydev.lib.wvu.edu`
+- Production host: `directory.lib.wvu.edu`
+- `databases` is a separate application; `databasesdev` is not a Library Directory environment.
+- The branch-to-host relationship does not prove that a particular change was deployed. Record the deployed commit and runtime evidence independently.
+- The current dependency/runtime baseline is being re-established from the application checkout. Treat version tables in older notes and `NEEDS_REVIEW.md` as historical inputs until verified.
+
+Durable dependency, runtime, security, and deployment findings belong in the project wiki. Execution tasks should remain thin and reference those records rather than duplicate long inventories.
 
 ---
 
