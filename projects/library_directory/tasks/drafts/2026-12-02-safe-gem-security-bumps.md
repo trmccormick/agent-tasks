@@ -13,32 +13,32 @@ local_worker_safe: true
 **This section is MANDATORY and NON-NEGOTIABLE. Do not edit, abbreviate, paraphrase, or summarize.**
 Agents receive this exact text as the startup contract. Every word matters.
 
-**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `Library Directory`, `library_directory`, `current` and `2026-12-02-safe-gem-security-bumps.md` in the file when the task is drafted, so the block carries no other placeholders at dispatch; the only substitution made at dispatch is `<agent-tasks>`. If the project's backlog is flat (no subfolders), omit the `current/` segment from the paths. Change nothing else.
+**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `Library Directory`, `library_directory`, `current` and `2026-12-02-safe-gem-security-bumps` in the file when the task is drafted, so the block carries no other placeholders at dispatch; the only substitution made at dispatch is `<agent-tasks>`. If the project's backlog is flat (no subfolders), omit the `current/` segment from the paths. Change nothing else.
 
 ```
 You are **Implementation Agent**.
 
 Project: Library Directory
-Task: <agent-tasks>/projects/library_directory/tasks/backlog/current/2026-12-02-safe-gem-security-bumps.md.md
+Task: <agent-tasks>/projects/library_directory/tasks/backlog/current/2026-12-02-safe-gem-security-bumps
 
 STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
   Run from the agent-tasks repository root.
 
   1. Inspect the source Git state:
-       git status --short -- projects/library_directory/tasks/backlog/current/2026-12-02-safe-gem-security-bumps.md.md
-       git ls-files --error-unmatch projects/library_directory/tasks/backlog/current/2026-12-02-safe-gem-security-bumps.md.md
+       git status --short -- projects/library_directory/tasks/backlog/current/2026-12-02-safe-gem-security-bumps
+       git ls-files --error-unmatch projects/library_directory/tasks/backlog/current/2026-12-02-safe-gem-security-bumps
      If the source is not tracked, stage the source first:
-       git add projects/library_directory/tasks/backlog/current/2026-12-02-safe-gem-security-bumps.md.md
+       git add projects/library_directory/tasks/backlog/current/2026-12-02-safe-gem-security-bumps
      Preserve all pre-existing changes; do not discard or overwrite them.
 
   2. Move the task:
-       git mv projects/library_directory/tasks/backlog/current/2026-12-02-safe-gem-security-bumps.md.md \
-              projects/library_directory/tasks/active/2026-12-02-safe-gem-security-bumps.md.md
+       git mv projects/library_directory/tasks/backlog/current/2026-12-02-safe-gem-security-bumps \
+              projects/library_directory/tasks/active/2026-12-02-safe-gem-security-bumps
 
   3. Verify the move:
        git status --short
-       git ls-files --error-unmatch projects/library_directory/tasks/active/2026-12-02-safe-gem-security-bumps.md.md
-       test ! -e projects/library_directory/tasks/backlog/current/2026-12-02-safe-gem-security-bumps.md.md && test -f projects/library_directory/tasks/active/2026-12-02-safe-gem-security-bumps.md.md
+       git ls-files --error-unmatch projects/library_directory/tasks/active/2026-12-02-safe-gem-security-bumps
+       test ! -e projects/library_directory/tasks/backlog/current/2026-12-02-safe-gem-security-bumps && test -f projects/library_directory/tasks/active/2026-12-02-safe-gem-security-bumps
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
   4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
@@ -52,7 +52,7 @@ LIFECYCLE: backlog → active → completed
   - New/untracked file: git add the source first, then git mv the source to the destination.
   - Never use plain mv or cp for task lifecycle moves.
   - Never leave stale copies in the source folder.
-  - Verify with: find agent-tasks/projects/library_directory/tasks -name "2026-12-02-safe-gem-security-bumps.md.md"
+  - Verify with: find agent-tasks/projects/library_directory/tasks -name "2026-12-02-safe-gem-security-bumps"
     Exactly ONE result should exist. Record this output in the synthesis/evidence report.
 
 READ FIRST (after Step 0), in this order:
