@@ -49,3 +49,8 @@ Do not dispatch these records as written. Compare each with current code and ver
 **State:** PRESERVE
 
 The local checkout showed an untracked `notes.txt`. Do not remove or overwrite it without the user's direction.
+
+
+## 7. Cross-application rollout boundary — 2026-12-03
+
+The owner reports that DevOps updated Library Directory and ACDA on both their development and production VMs. This is not confirmation of any runtime or database update on the separate Databases application or `databasesdev` VM. The historical Databases MySQL record targets `8.4.10` on the Rails 7 development branch/configuration; actual deployed Dev and production versions remain to be confirmed independently. Do not transfer Library Directory's MySQL `8.4.13.1` or ACDA's Ruby `3.3.14` status to this project without direct evidence.
