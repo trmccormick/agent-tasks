@@ -6,6 +6,8 @@
 > This file provides context for any agent working on the WVU Libraries Directory project.
 > `@file` this into your Continue session for any WVU-specific task.
 
+> **Runtime rollout update (2026-12-03):** The owner confirms DevOps applied the Library Directory Ruby `3.3.14` and MySQL `8.4.13.1` updates to both development (`directorydev.lib.wvu.edu`) and production (`directory.lib.wvu.edu`) VMs. See `status.md` and `NEEDS_REVIEW.md` for scope and remaining evidence gaps. Do not dispatch old drafts to repeat this rollout.
+
 ---
 
 ## Agent Tasks Folder Structure (This Repository)
