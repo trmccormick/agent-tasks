@@ -87,6 +87,10 @@ The dispatch interface above is ONLY the bootstrap instructions.
 **Application:** Library Directory Rails 7 application  
 **Target branch:** `develop` (verify against the actual checkout)
 
+## Checkpoint context — 2026-12-03
+
+The current `develop` checkpoint is commit `68dedd3`. Its lockfile already includes multiple gem version changes. Complete and review the baseline task first, then assess only candidates that remain relevant against that exact lockfile. Do not propose reapplying versions already present in the lockfile or treating them as security fixes without advisory evidence.
+
 ## Objective
 
 Determine which proposed gem updates are supported by current advisory evidence, fit the application's existing Gemfile constraints, and are compatible with the verified Rails/Ruby baseline. Produce recommendations for separate implementation drafts.
