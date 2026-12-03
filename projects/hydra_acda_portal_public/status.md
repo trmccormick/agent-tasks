@@ -101,15 +101,18 @@ Run these sequentially, not as a parallel wiki rewrite. Each task requires evide
 
 ## Current draft work packages
 
-1. Bulkrax non-Hyrax upgrade and validation.
+The [draft README](tasks/backlog/drafts/README.md) is the controlling sequence. The principal implementation drafts, in planned order after the runtime and Rails 7 dependency work, are:
+
+1. Reconcile feature/postgres-migration against current develop and main branch tips; do not assume an integration target before reviewing SHAs.
 2. ActiveRecord model and Bulkrax factory test coverage.
-3. Restore and verify legacy URL, preview, partner-thumbnail, and media-processing behavior.
-4. Verify downstream processing triggers and job reliability after CSV import.
-5. Solr access-control index synchronization.
-6. Identifier assignment and uniqueness.
-7. PostgreSQL/ActiveStorage migration integrity and cutover readiness.
-8. Reconcile the PostgreSQL migration branch with current `main`.
-9. Document and validate the preferred standalone Blacklight discovery architecture and source integrations; Spotlight is conditional only if a concrete curated-exhibit requirement emerges.
+3. Identifier assignment and uniqueness.
+4. Bulkrax non-Hyrax upgrade and ACDA-specific validation.
+5. Post-import job triggers, retries, and failure handling (`2026-12-03-HIGH-POST-IMPORT-JOB-RELIABILITY.md`).
+6. Legacy URL, preview, thumbnail, and media-processing behavior.
+7. Solr access-control index synchronization.
+8. PostgreSQL/ActiveStorage migration integrity and cutover readiness.
+
+The architecture research draft is narrowed to source/hosting responsibility mapping and longer-term Bulkrax sustainability. Standalone Blacklight is the preferred direction; Spotlight is conditional. Documentation drafts remain lower priority and must follow verified code and behavior.
 
 ## Required guardrails
 
