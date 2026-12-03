@@ -1,59 +1,133 @@
-# Library Directory — Draft Task Workflow
+# Library Directory — Draft Task Sequence
 
 **Last updated:** 2026-12-02
 
-This folder contains proposed work only. A task in drafts/ is not approved for implementation or deployment.
+This folder contains proposed work only. Every file remains a draft until the project owner reviews and approves it. A review-agent recommendation is not authorization to implement, deploy, commit, or push.
 
-## Environment map
+## Project and environment boundaries
 
 | Environment | Branch / role | Host |
 |---|---|---|
-| Local | Developer checkout and local test environment | Local machine / Docker |
-| Development | develop branch deployment | directorydev.lib.wvu.edu |
-| Production | Production deployment | directory.lib.wvu.edu |
+| Local | Developer checkout and local verification | Local machine / Docker |
+| Development | Active application branch: `develop` | `directorydev.lib.wvu.edu` |
+| Production | Production application | `directory.lib.wvu.edu` |
 
-The application is recorded as a Rails 7 application. Project notes currently say Rails 7.0.8 and Ruby 3.3.2; verify these against the actual checkout and runtime before relying on them.
+This is the **Rails 7 Library Directory** application. Version details in older project notes are historical planning values until confirmed against the application checkout and runtime.
 
-**Important separation:** databases is a different application with separate tracking. databasesdev is not a Library Directory environment and must not appear as a deployment target for this project.
+**Separate application:** `databases` is not Library Directory. `databasesdev` is not a Library Directory environment and must never be used as its deployment target.
 
-## Draft task order
+## Draft inventory
 
-Follow this sequence. Do not skip gates or bundle unrelated changes.
+The local drafts folder contains eight task/planning files plus this README:
 
-1. **2026-12-02-rails7-dependency-baseline.md — first.** Inspection only. Establish actual Rails/Ruby, Gemfile/lockfile, Docker/CI, advisory, and MySQL deployment state. No changes.
-2. **Review and reconcile existing gem drafts.** Use baseline evidence to correct safe-gem-security-bumps and gem-constraint-updates. Create small independent implementation tasks only for justified changes.
-3. **Implement approved dependency changes locally.** One coherent change set at a time; review the complete lockfile diff and run appropriate tests.
-4. **2026-12-02-directorydev-validation-and-rollout.md.** Only after a specific change set is approved and locally verified. Validate deployment to directorydev.lib.wvu.edu; record exact commit and test evidence.
-5. **2026-12-02-vulnerability-documentation.md.** Document only verified local and development remediation, with specific advisory references and evidence. Keep unknown deployment status explicitly unknown.
-6. **2026-12-02-production-deployment-plan.md.** Planning only after development validation. Prepare production backup, deployment, validation, monitoring, and rollback details for directory.lib.wvu.edu.
-7. **Production deployment.** Requires its own explicit approval for the exact change set and deployment window. Passing development tests is necessary but not sufficient.
+| File | Intended role | Current planning disposition |
+|---|---|---|
+| `2026-12-02-rails7-dependency-baseline.md` | Read-only application/runtime/dependency baseline | Keep; first execution task |
+| `2026-12-02-safe-gem-security-bumps.md` | Assess candidate updates that may fit existing constraints | Narrow to assessment/recommendation; implementation tasks follow approval |
+| `2026-12-02-gem-constraint-updates.md` | Assess constraint changes and compatibility | Keep inspection-only; create individual follow-up tasks only after review |
+| `2026-12-02-RUBY-UPGRADE-ruby-3.3-to-3.4.md` | Ruby 3.4 upgrade proposal | Split into compatibility assessment and later implementation |
+| `2026-12-02-vulnerability-documentation.md` | Verify remediation evidence and document confirmed results | Split investigation from documentation authoring |
+| `2026-12-02-directorydev-validation-and-rollout.md` | Validate one specifically approved change set in development | Keep; use only after local verification and deployment approval |
+| `2026-12-02-production-deployment-plan.md` | Production deployment/rollback planning | Keep planning-only; no production access or execution implied |
+| `2026-12-02-MODERNIZATION-roadmap.md` | Long-range modernization strategy | Retire as an execution task; preserve as a project wiki planning reference |
 
-## Standard task lifecycle
+**Repository synchronization note:** The two files `2026-12-02-RUBY-UPGRADE-ruby-3.3-to-3.4.md` and `2026-12-02-MODERNIZATION-roadmap.md` were present in the owner's local drafts listing but were not present on the accessible `agent-tasks/main` branch during this update. Their contents have not been recreated or modified here. Reconcile the local copies with the repository before treating this inventory as synchronized.
 
-- Drafts are reviewed before approval.
-- The owner approves scope and target branch/environment.
-- Approved tasks move to the appropriate active/backlog location according to repository conventions.
-- Implement only the approved scope. Stop if actual repository state differs from the task.
-- Record commit SHA, environment, versions, test results, deployment evidence, and rollback details.
-- Move completed tasks to the appropriate completed archive and update project status.
+## Recommended sequence and review gates
 
-## Change and deployment safeguards
+The sequence below is a dependency guide, not blanket authorization. Keep each execution task narrow. Put durable inventories, compatibility findings, environment facts, procedures, and decisions in the project wiki; tasks should reference those records rather than repeat them.
 
-- Confirm branch, commit SHA, working-tree state, and target host before work.
-- Never infer a remote deployment from a branch-to-host association.
-- Keep local, development, and production evidence separate.
-- Do not label a gem update a security fix without an applicable vendor advisory/CVE and affected-version evidence.
-- Do not assume latest means compatible with Rails 7.
-- Treat major upgrades and UI migrations (for example Puma 8, CarrierWave 3, Font Awesome 6) as separate compatibility work.
-- Review the entire Gemfile.lock diff, including transitive dependencies.
-- Back up persistent data and verify rollback before database or production changes.
-- No production action without explicit owner authorization.
-- Keep the separate databases application and databasesdev environment out of this project.
+### 1. Establish the verified baseline
 
-## Existing drafts
+**Task:** `2026-12-02-rails7-dependency-baseline.md`
 
-- 2026-12-02-safe-gem-security-bumps.md
-- 2026-12-02-gem-constraint-updates.md
-- 2026-12-02-vulnerability-documentation.md
+Read-only inspection of the actual application checkout and available local/development evidence. Record the exact branch, commit, Ruby/Rails versions, Gemfile and lockfile state, direct/transitive dependency inventory, and Docker/CI service versions. Distinguish observed facts from prior notes and unavailable evidence.
 
-These drafts contain candidate versions and historical claims that must be checked against the baseline task before implementation. They are not a validated dependency inventory.
+**Wiki output:** update the canonical runtime/dependency baseline only after the findings are reviewed. Put discrepancies and unresolved evidence in `NEEDS_REVIEW.md`.
+
+**Gate:** owner reviews the baseline report before candidate changes are approved.
+
+### 2. Assess independent compatibility and security questions
+
+After the baseline is available, these bounded assessments may proceed independently:
+
+- **Safe gem candidates:** revise `2026-12-02-safe-gem-security-bumps.md` to verify advisories, installed versions, constraints, compatibility, and the proposed lockfile impact. Assessment only; no `bundle update`.
+- **Constraint changes:** `2026-12-02-gem-constraint-updates.md` remains inspection-only. Evaluate each gem independently; major migrations and UI changes need their own decisions.
+- **Ruby 3.4 compatibility:** create a separate assessment task from `2026-12-02-RUBY-UPGRADE-ruby-3.3-to-3.4.md`. Do not combine assessment with Gemfile edits, Docker rebuilds, or implementation.
+- **Vulnerability evidence:** extract a separate investigation task from `2026-12-02-vulnerability-documentation.md`. Verify MySQL local/development evidence and relevant Docker/CI advisories; do not write the remediation document in this task.
+
+**Wiki output:** record verified dependency constraints, compatibility results, advisory references, and environment evidence in their canonical wiki locations. Do not duplicate full version tables in execution tasks.
+
+**Gate:** owner reviews each assessment and chooses which specific changes merit follow-up tasks. No candidate version is approved merely because it appears in a draft or an outdated dependency report.
+
+### 3. Create and review small implementation tasks
+
+Create follow-up drafts only for changes approved after assessment. Keep independent upgrades separate unless evidence shows they form one coherent, low-risk change set. Each implementation task must name exact gems/files, compatibility rationale, expected lockfile scope, rollback considerations, and focused tests.
+
+Ruby 3.4 implementation is a separate task created only after the compatibility assessment is reviewed. It must not be bundled with unrelated gem updates.
+
+**Gate:** each implementation draft receives its own review and explicit owner approval before moving from `tasks/drafts/` to the approved backlog.
+
+### 4. Verify implementation locally
+
+Implement one approved task/change set at a time. Review the complete Gemfile.lock diff, run the specified tests, and record exact commit and evidence. Stop if the actual checkout differs from the approved task.
+
+**Gate:** owner reviews local test evidence and authorizes the specific development rollout.
+
+### 5. Validate the development deployment
+
+**Task:** `2026-12-02-directorydev-validation-and-rollout.md`
+
+Use this only for the exact approved and locally verified change set. Confirm the deployed commit and runtime on `directorydev.lib.wvu.edu`; record service versions, relevant smoke/feature checks, logs, and recovery information. Do not combine unrelated upgrades.
+
+**Gate:** owner reviews development evidence. Development success does not authorize production.
+
+### 6. Write remediation documentation from verified evidence
+
+Create a separate documentation task from the vulnerability investigation findings. Author `docs/vulnerability-remediation.md` only after the investigation is reviewed. Clearly distinguish local completion, confirmed development deployment, unverified deployment status, and production status.
+
+**Wiki output:** preserve advisory references, verified remediation evidence, and remaining work in the security documentation and project tracking records.
+
+### 7. Prepare production planning
+
+**Task:** `2026-12-02-production-deployment-plan.md`
+
+Prepare a production-specific deployment, validation, monitoring, backup, and rollback plan for `directory.lib.wvu.edu`, based on the exact change set and observed production constraints available through authorized sources. If production runtime evidence is unavailable, identify it as a blocker rather than assuming parity with development.
+
+**Gate:** production deployment requires a separate, explicit owner authorization naming the exact change set and deployment window. This README and the planning task grant no production access or permission to deploy.
+
+## Independent modernization planning
+
+The modernization roadmap is strategic planning, not a prerequisite for the Rails 7 security/dependency work. Preserve it in the project wiki as a future-planning reference after reviewing its content and reconciling it with current architecture and priorities. Do not turn its multi-year or multi-system ideas into active execution tasks by implication.
+
+## Task and wiki responsibilities
+
+**Execution tasks should contain only:**
+- one bounded objective;
+- exact scope and exclusions;
+- prerequisites and stop conditions;
+- concrete actions and measurable acceptance criteria;
+- required evidence/report location;
+- links to the relevant wiki material.
+
+**The project wiki should contain:**
+- authoritative runtime and dependency inventories;
+- compatibility findings and technical rationale;
+- verified advisory/CVE references;
+- environment topology and deployment procedures;
+- durable decisions, unresolved questions, and modernization plans;
+- verified completion and deployment history.
+
+Use `NEEDS_REVIEW.md` for conflicts and unknowns. Prefer recent verified evidence over older claims, but do not silently erase historical records. Keep `status.md` concise and current.
+
+## Standard lifecycle and safeguards
+
+- Review each draft before approval; a review-agent GO is advice, not owner authorization.
+- Keep files in `tasks/drafts/` until the owner approves promotion.
+- Confirm repository, branch, commit, working-tree state, and target environment before any application work.
+- Never infer remote deployment from a branch-to-host association.
+- Do not call a dependency update a security fix without a relevant advisory and affected-version evidence.
+- Do not assume the newest release is compatible with Rails 7.
+- Review the complete lockfile diff, including transitive changes.
+- Do not perform production actions without separate explicit authorization.
+- Do not modify the separate `databases` application or use `databasesdev` as a Library Directory target.
