@@ -11,12 +11,25 @@ WVU Libraries Directory — Rails 7.0.8 / Ruby 3.3.2 application for managing an
 ---
 
 ## Current Status
-- **Status:** ✅ **DEV/CI ENVIRONMENT STABILIZED** — CI passing after environment alignment
+- **Last implementation status (2026-07-24):** DEV/CI environment stabilized; CI was passing after environment alignment at that time. This is historical verification, not a claim that CI was rerun in December.
 - **Active Branch:** `develop` — deployed on the `directorydev.lib.wvu.edu` VM
 - **Last Session:** 2026-07-24
-- **Last Update:** 2026-07-24 — CI recovered; Docker and CircleCI environment updates validated
+- **Last implementation session:** 2026-07-24 — CI recovered; Docker and CircleCI environment updates validated
+- **Current tracking activity:** 2026-12-02 — reviewing eight local draft tasks, their execution sequence, and the project wiki. No dependency implementation, deployment, or production change is authorized by this planning work.
 
 ---
+
+## Current Planning Review (2026-12-02)
+
+**Status:** Draft review and wiki reconciliation in progress. The current work is planning only.
+
+- The active application branch is recorded as `develop`, deployed to `directorydev.lib.wvu.edu`; verify the actual deployed commit before relying on that relationship for a specific change.
+- Production is `directory.lib.wvu.edu`. No production deployment is authorized.
+- `databases` and `databasesdev` are separate and must not be included in this project's environment map.
+- The eight-file local drafts inventory is being reorganized into a thin-task sequence. The drafts README defines assessment, human review, implementation, local verification, development validation, documentation, and separate production authorization gates.
+- The dependency baseline remains unverified against the actual application checkout. Historical Rails/Ruby patch-version discrepancies and candidate gem/security claims are recorded in `NEEDS_REVIEW.md`.
+- The local MySQL update is reported complete; directorydev deployment remains unconfirmed. Do not repeat the local update or infer remote completion.
+- Durable runtime, dependency, advisory, and environment findings belong in the project wiki. Tasks should contain bounded actions and link to the relevant reference.
 
 ## 🆕 INITIALIZED — Agent Tasks Setup (2026-07-23)
 
