@@ -91,9 +91,9 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 ## Objective
 
-Prepare a production-specific deployment, validation, and rollback plan for dependency or infrastructure changes only after those changes have been implemented and validated in development.
+Prepare a production-specific deployment, validation, and rollback plan for a specific change set after it has been implemented and validated in development.
 
-This task does not authorize production changes.
+Planning only. Do not connect to, inspect, or modify production services as part of this task. Use authorized deployment records and operator-provided information; record unavailable facts as blockers. This task does not authorize production changes.
 
 ## Preconditions
 
@@ -101,7 +101,7 @@ This task does not authorize production changes.
 - The exact change set has been implemented and validated on develop.
 - Development deployment and test results are documented.
 - Production runtime/configuration differences have been inspected.
-- The project owner explicitly approves a production change window and exact change set.
+- The production plan can be prepared from authorized deployment records and operator-provided evidence. A separate explicit owner authorization is required before any production deployment; this planning task does not request or grant it.
 
 ## Planning requirements
 
