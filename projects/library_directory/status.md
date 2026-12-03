@@ -140,3 +140,16 @@ The Ruby 3.3.14 runtime checkpoint is complete on application `develop` (commit 
 **Wiki task reconciliation:** The owner confirms the Library Directory wiki was built on application `main` and pulled to `develop`. The task at `tasks/backlog/current/2026-12-02-LOW-DOCUMENTATION-library-directory-wiki.md` still contains stale "no wiki exists" context and remains in backlog. Do not repeat the wiki creation; archive/reconcile that task after checking its delivered acceptance criteria. Its status has not been changed in this update.
 
 **Draft inventory:** Seven draft tasks are present on the accessible `agent-tasks/main` branch. The Ruby 3.4 and modernization roadmap files mentioned in the draft README are not present on that branch; do not reconstruct them without the owner's local copies.
+
+
+---
+
+## End-of-Session Handoff — 2026-12-03
+
+**Session closed for now:** The owner is shifting focus to a different application. No further Library Directory work is underway today.
+
+- Completed: Ruby 3.3.14 Bookworm runtime update locally validated, committed, and pushed to application develop as 68dedd3.
+- Not completed: remote deployment, production changes, dependency/security remediation, duplicate Gemfile cleanup, and wiki-task archival.
+- Outstanding review items and restart instructions are recorded in NEEDS_REVIEW.md.
+- All draft tasks remain drafts. Nothing was promoted, dispatched, or authorized for execution.
+- On resumption, read README.md, this file, NEEDS_REVIEW.md, and tasks/drafts/README.md before choosing the next bounded step.
