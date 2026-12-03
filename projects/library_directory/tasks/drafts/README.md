@@ -14,7 +14,7 @@ This folder contains proposed work only. Every file remains a draft until the pr
 
 This is the **Rails 7 Library Directory** application. The application repository is `wvulibraries/library_directory`. The separate `databases` application and `databasesdev` host are not part of this project.
 
-The Ruby 3.3.14 Bookworm runtime checkpoint is committed and pushed to `develop` as `68dedd3`. Local Docker build and basic page smoke tests passed. No deployment to development or production is confirmed.
+The Ruby 3.3.14 Bookworm runtime checkpoint is committed and pushed to `develop` as `68dedd3`. The owner now confirms DevOps applied the Ruby and MySQL updates to both development and production VMs (MySQL target recorded as 8.4.13.1). Exact deployed image/build IDs and live version command output are not attached; do not dispatch a task to repeat this rollout.
 
 See the project `README.md`, `status.md`, and `NEEDS_REVIEW.md` for current context and evidence. The project wiki is the durable source for technical intent and operational detail; task files should stay short and link to it.
 
@@ -84,11 +84,11 @@ The separate `2026-12-02-vulnerability-remediation-documentation.md` task remain
 
 ### 5. Development rollout — blocked pending DevOps discussion
 
-Do not dispatch or execute `2026-12-02-directorydev-validation-and-rollout.md` until the owner has discussed the deployment/runtime strategy with DevOps. The branch-to-host relationship does not prove that commit `68dedd3` is deployed. Any later rollout must identify one exact approved change set, use the agreed deployment procedure, and receive separate explicit owner authorization.
+The owner has now confirmed the Ruby/MySQL rollout to both VMs. Do not dispatch `2026-12-02-directorydev-validation-and-rollout.md` to repeat that completed work; retain it as historical planning context unless a new, distinct change set needs a development rollout. For any future change, identify one exact approved change set, use the agreed deployment procedure, and obtain separate explicit authorization.
 
 ### 6. Production planning — downstream and separate
 
-Keep `2026-12-02-production-deployment-plan.md` planning-only. It follows reviewed development evidence and the DevOps strategy discussion. No production inspection, deployment, or change is authorized by these drafts.
+Keep `2026-12-02-production-deployment-plan.md` planning-only. It follows reviewed development evidence and the DevOps strategy discussion. The Ruby/MySQL rollout to production is owner-confirmed as completed by DevOps on 2026-12-03. This does not authorize any further production inspection, deployment, or change through these drafts.
 
 ## Task and wiki responsibilities
 
@@ -109,3 +109,8 @@ Use `NEEDS_REVIEW.md` for conflicts and unknowns. Preserve historical claims but
 - No development rollout before DevOps discussion and separate owner authorization.
 - No production action without separate explicit authorization.
 - Do not modify the separate `databases` application or use `databasesdev` as a Library Directory target.
+
+
+## 2026-12-03 rollout reconciliation
+
+The Ruby `3.3.14` and MySQL `8.4.13.1` updates have been reported by the owner as applied to both the development and production VMs. The earlier rollout and production-plan drafts must not be dispatched to repeat those updates. Remaining work is review of the resulting lockfile/dependency changes, Rails version declaration, and applicable security alerts. Keep future deployment work scoped to a new approved change set.
