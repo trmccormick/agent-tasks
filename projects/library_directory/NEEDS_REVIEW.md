@@ -148,3 +148,25 @@ The runtime checkpoint is committed and pushed to `origin/develop`; no remote de
 - Duplicate `rspec_junit_formatter` and `simplecov` Gemfile declarations remain a small, separate cleanup item. They do not need a broad Qwen task unless the local edit/test reveals a problem.
 - Do not dispatch or execute a development rollout until the owner has discussed the deployment/runtime strategy with DevOps and separately approves a specific change set.
 - The owner confirms the project wiki was built on application `main` and pulled to `develop`; the wiki-creation task still in agent-tasks backlog has stale "no wiki exists" context and needs archival/reconciliation, not re-execution.
+
+
+---
+
+## End-of-Session Handoff — 2026-12-03
+
+**Today's work is complete.** The owner is shifting focus to a different application. No further Library Directory implementation or task dispatch is in progress.
+
+The following items remain open for a future, explicitly resumed review; they are recorded here so they are not lost or mistaken for completed work:
+
+1. **Lockfile/platform portability:** Decide whether aarch64-linux must be retained alongside x86_64-linux for the supported local, CI, or deployment environments. The current pushed lockfile contains only x86_64-linux.
+2. **Lockfile dependency review:** Review the full set of resolved gem changes in commit 68dedd3 against the intended Ruby runtime update. Do not assume the incidental version changes constitute a deliberate or complete security-remediation batch.
+3. **Rails version declaration:** Determine whether ENV RAILS_VERSION=7.0.8 in either Dockerfile is consumed. The lockfile resolves Rails 7.0.10; reconcile only in a separate scoped change if the variable matters.
+4. **Gemfile duplicates:** Remove the duplicate rspec_junit_formatter and simplecov declarations in a separate small cleanup, then run the appropriate local checks.
+5. **Security alerts:** Obtain alert-level Dependabot evidence and map each alert to its affected branch, manifest, installed version, and patched version. The 110-alert notice was for the repository's default branch and is not a verified count for develop.
+6. **Historical audit:** Treat the candidate gem tables above as historical leads only. Revalidate every version and advisory against the current checkout and authoritative vendor sources before proposing any update.
+7. **Wiki task:** The owner confirms the wiki was built on application main and pulled to develop. Reconcile/archive the stale backlog task after checking its acceptance criteria; do not repeat the wiki work.
+8. **Deployment strategy:** No deployment to directorydev.lib.wvu.edu or production is confirmed. Resume rollout planning only after the owner has discussed the approach with DevOps and separately approves a specific change set. Production remains separately gated.
+
+**Completed today:** Ruby 3.3.14 Bookworm runtime changes were locally built and smoke-tested, committed, and pushed to application develop as 68dedd3 (Update Docker runtime to Ruby 3.3.14). This is a local validation and source-control checkpoint, not a remote deployment.
+
+**Resume rule:** When this project is picked up again, read the project README.md, status.md, this file, and tasks/drafts/README.md first. Start with the review items above; do not automatically dispatch or execute the draft tasks.
