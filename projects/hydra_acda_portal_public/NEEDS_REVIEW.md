@@ -16,24 +16,23 @@ Short-list of items flagged for planning review or human decision.
 
 ## Current entries
 
-### 2026-11-30 — ASAP production Ruby security update (no task)
+### 2026-11-30 / updated 2026-12-03 — Ruby runtime security update
 
-**What happened**: Tracy flagged an urgent production security reminder: update ACDA's production Docker base image to `FROM ruby:3.4.13` as soon as possible to remediate the Ruby vulnerability (CVE-2026-132825 / Ruby2shell). This is a priority reminder for the project status and review list, **not a request to create a separate task**.
+**What happened**: The original review entry proposed Ruby 3.4.13, but the immediate maintenance work has since been tested on ACDA's current Rails 7 application using Ruby 3.3.14, following the established update approach used for the other Rails 7 applications. The earlier 3.4.13 target is superseded for this immediate change; do not treat it as the current target.
 
 **What I already checked**:
-- The production root `Dockerfile` on the reviewed `main` branch uses `ruby:3.3.5`.
-- `hydra/Gemfile` also declares `ruby '3.3.5'`; leaving it unchanged would make the declared runtime inconsistent with the production image and can cause Bundler to reject the new Ruby.
-- `.circleci/config.yml` uses `cimg/ruby:3.3.5-browsers`; CI should be aligned with the patched runtime.
-- Review the development Dockerfile for consistency, but do not let non-production cleanup delay the production fix.
+- The ACDA `develop` working tree has been updated locally to Ruby 3.3.14.
+- The local development container reports Ruby 3.3.14 and the application setup completed; no application data imports were performed.
+- The intended tracked change set is `Dockerfile`, `Dockerfile.dev`, and `hydra/Gemfile`.
+- `hydra/Gemfile.lock` remains ignored and is deliberately excluded from this commit pending the separate lockfile review below.
+- The three tracked files have not yet been committed/pushed according to the latest working-state report.
 
 **What needs follow-up**:
-1. Prioritize the production Dockerfile and Gemfile update to Ruby 3.4.13.
-2. Align CircleCI to Ruby 3.4.13 and check any other production build/runtime references.
-3. Build and validate the image; verify both web and worker containers run Ruby 3.4.13 and pass application smoke checks.
-4. Coordinate production rollout through the normal approval/deployment process.
+1. Review and commit/push only the three intended tracked runtime files on `develop`; preserve unrelated local/untracked development-script changes.
+2. Afterward, audit and update gems on the existing Rails 7 baseline under the new draft task.
+3. Do not deploy to production as part of this work. Production rollout remains subject to normal approval and validation.
 
-**Status**: OPEN — ASAP security priority. No task file requested or created. This should be addressed before the existing modernization and documentation drafts.
-
+**Status**: IN PROGRESS — local runtime test passed; tracked commit/push remains pending. The 3.4.13 target in the original entry is superseded for this maintenance step.
 
 
 ### 2026-11-19 — Bulkrax PR #1293: non-Hyrax path docs and fixes
@@ -138,3 +137,21 @@ Short-list of items flagged for planning review or human decision.
 4. If the lockfile remains ignored, document the expected generation/resolution process and how dependency versions are kept reproducible across environments.
 
 **Status**: OPEN — deferred for later review. Do not force-add the lockfile or change the ignore rule as part of the current Ruby runtime update.
+
+
+### 2026-12-03 — ACDA task sequencing and staffing after developer departure
+
+**What happened**: Praneeth Byna's last day was Monday, 2026-11-30. Tracy is now the sole developer for backend, infrastructure, dependency, integration, and release work. Two frontend developers are available for some related work.
+
+**What I already checked**:
+- The ACDA task directory currently has 12 draft files, no `tasks/active/` directory, two files under `tasks/completed/`, and four under `tasks/retired/`.
+- The drafts folder previously had no README defining execution order. A sequencing README has now been added.
+- Frontend availability should be used for bounded UI work only; capacity and assignment must be confirmed rather than assumed.
+
+**What needs follow-up**:
+1. Reconcile Praneeth's final handoff notes, commits, branches, and pull requests when the notes are available.
+2. Re-audit task assumptions against the current application branches before dispatch.
+3. Review `tasks/completed/QWEN_TASK_RAKE_IMPLEMENTATION.md`: despite its location under `completed/`, its content still says ready for implementation and relies on the retired `Acda`/Fedora model. Do not treat it as completed evidence for the current ActiveRecord implementation. Decide whether to annotate, move to retired, or replace it after checking the repository history and current Rake task files.
+4. Create frontend implementation tasks only for confirmed, bounded user-facing work; the existing public-portal UX documentation draft is not an implementation task.
+
+**Status**: OPEN — sequencing guidance added; task/handoff audit remains to be completed before dispatch.
