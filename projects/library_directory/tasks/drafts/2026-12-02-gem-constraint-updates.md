@@ -128,34 +128,9 @@ After review, create separate draft tasks for each approved change. Each task mu
 
 Do not edit the Gemfile or run bundle updates under this combined draft. Verify the actual branch, Gemfile, Gemfile.lock, runtime configuration, and vendor compatibility notes. Produce a recommendation identifying which individual upgrade tasks should be created.
 
-### Deferred scope
+### Deferred follow-on work
 
-This draft ends with inspection and recommendations only. Do not implement any dependency upgrades under this task. If an upgrade is recommended and later approved, it must be handled in a separate, independently reviewed task. The compatibility considerations below are context for deciding which individual tasks, if any, should be drafted.
-
-## Risk Assessment by Gem
-
-### puma 6.4 → 8.0 (⚠️ Medium)
-- Puma v7+ changed worker model (cluster mode is now default)
-- May need to review `config/puma.rb` for compatibility
-- Check for any custom worker lifecycle hooks
-
-### carrierwave 2.2 → 3.1 (⚠️ Medium)
-- v3 requires Ruby 3.0+ (we're on 3.3.5 — ✅ compatible)
-- Upload behavior may have changed
-- Review any custom uploaders for deprecation warnings
-
-### selenium-webdriver 4.46 → 4.54 (🟡 Low)
-- Same major version, feature tests must pass
-- Check for any deprecated WebDriver API usage
-
-### font-awesome-sass 5.x → 6.x (🟡 Medium)
-- **FA6 has breaking CSS class changes** — icons renamed/removed
-- Must review all views for icon class names
-- Run `grep -r "fa-" app/views/` to find all icon usages
-- Test every page that uses icons
-
-### spring-watcher-listen 2.0 → 2.1 (🟢 Low)
-- Minor patch within same major — low risk
+This combined draft ends with inspection and recommendations only. It contains no implementation instructions. If the inspection recommends any upgrades, each must be proposed as a separate, narrowly scoped draft task for human review. No follow-on implementation is authorized here.
 
 ---
 
