@@ -1,10 +1,10 @@
 # WVU Libraries Directory — Project Status & Task Tracking
-**Last Updated:** 2026-12-02
+**Last Updated:** 2026-12-03
 
 ---
 
 ## Project Overview
-WVU Libraries Directory — Rails 7.0.8 / Ruby 3.3.2 application for managing and displaying faculty/staff directory information. Uses MySQL 8, Elasticsearch 7.17.10, Docker Compose for dev environment.
+WVU Libraries Directory — Rails 7 application for managing and displaying faculty/staff directory information. The local development environment has now been validated with Ruby 3.3.14 on the Debian Bookworm Ruby image, MySQL 8.4.13.1, Elasticsearch 7.17.10, and Docker Compose. The deployed runtime baseline still requires separate verification.
 
 **Context**: Project tracking for the WVU Libraries Directory application. The `develop` branch is deployed on the `directorydev.lib.wvu.edu` VM. Project is a library employee/department directory rebuild application with search indexing capabilities.
 
@@ -92,3 +92,22 @@ WVU Libraries Directory — Rails 7.0.8 / Ruby 3.3.2 application for managing an
 - The `develop` branch is deployed on the `directorydev.lib.wvu.edu` VM.
 - Treat `feature/dev-environment-updates` references in older task material as stale; do not use that branch name as the current target.
 - `databasesdev` belongs to a different application and was incorrectly included in this `library_directory` record. Do not associate its deployment history with this project. The `develop` branch is deployed on `directorydev.lib.wvu.edu`, but that fact alone does not confirm the MySQL update was deployed there.
+
+
+---
+
+## Local Ruby Runtime Update — 2026-12-03
+
+**Status:** Local Docker build and basic application smoke test successful. Changes are ready for the user's application-repository commit; no remote deployment has occurred.
+
+- Updated both `Dockerfile` and `Dockerfile.dev` to use `ruby:3.3.14-bookworm`. Pinning Bookworm avoids the Debian Trixie package-name/availability failures encountered with the unqualified `ruby:3.3.14` image.
+- Updated the Gemfile Ruby declaration from `3.3.5` to `3.3.14`.
+- `bundle install --jobs=4 --retry=3` completed successfully after the Ruby declaration was aligned. Confirm whether it changed `Gemfile.lock` before including that file in the application commit; no lockfile diff has been independently inspected here.
+- Docker Compose successfully built the Rails image and started the application, MySQL, Elasticsearch, and Selenium containers.
+- Local smoke testing confirmed the directory pages were accessible. Rails logs showed successful HTTP 200 responses for `/buildings/1/employees` and `/employees`, with database queries and view rendering completing.
+- The development log included the expected Rails development-console network restriction message for the Docker host address; this did not prevent page rendering.
+- Rails remains on the existing Rails 7.0.10 application baseline. No Rails upgrade, general gem updates, dependency cleanup, or application-code changes were part of this checkpoint.
+- The Gemfile still reports duplicate declarations for `rspec_junit_formatter` and `simplecov`. These are cleanup items for a later, separate checkpoint.
+- This is local validation only. It does not establish that the updated files have been committed, pushed, deployed to `directorydev.lib.wvu.edu`, or tested in production.
+
+**Checkpoint sequence:** Commit the tested Dockerfile/Gemfile changes in the application repository (including `Gemfile.lock` only if the verified diff warrants it), then record/push this status update. Do not begin the next dependency-cleanup step until this checkpoint is complete.
