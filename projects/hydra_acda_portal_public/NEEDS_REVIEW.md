@@ -77,7 +77,7 @@ Short-list of items flagged for planning review or human decision.
 8. Keep JSTOR Seeklight as a distinct, conditional alternative only if confirmed; it is not the same product as Spotlight.
 9. Keep PostgreSQL/ActiveRecord migration findings separate from the platform/presentation exploration.
 
-**Status**: OPEN — strategic research and stakeholder clarification required. No Spotlight adoption, Seeklight adoption, or platform replacement is authorized. The required Bulkrax upgrade remains a separate workstream. See `tasks/backlog/drafts/2026-11-30-HIGH-ARCHITECTURE-OPTIONS-BULKRAX-BLACKLIGHT-SEEKLIGHT.md`.
+**Status**: PARTIALLY RESOLVED (2026-12-01 / reaffirmed 2026-12-03) — standalone Blacklight is the preferred direction; a generic Blacklight-versus-Spotlight evaluation is no longer required. No Spotlight adoption, Seeklight adoption, or platform replacement is authorized. Remaining work is limited to mapping source/hosting responsibilities and assessing longer-term Bulkrax maintenance separately from the required upgrade. See `tasks/backlog/drafts/2026-11-30-HIGH-ARCHITECTURE-OPTIONS-BULKRAX-BLACKLIGHT-SEEKLIGHT.md`.
 
 ### 2026-11-30 — ACDA project wiki, history, and educational audience
 
