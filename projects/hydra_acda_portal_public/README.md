@@ -1,4 +1,4 @@
-# CURRENT ARCHITECTURE NOTICE — 2026-11-30
+# CURRENT ARCHITECTURE NOTICE — 2026-12-03
 
 > **Read this notice before using the historical guide below.** This README has not yet been fully rewritten and contains stale descriptions of the pre-migration ACDA stack (ActiveFedora, Fedora, Sidekiq, Redis, and the old `Acda` model). Do not treat those details as current without checking the live repository.
 >
