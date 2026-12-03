@@ -1,39 +1,51 @@
 # Databases — Needs Review
 **Last updated:** 2026-12-03
 
-## 1. Locate and assess the prior Rails 8 upgrade work
-**State:** OPEN — discovery required
+## 1. Wiki and repository documentation review
+**State:** OPEN — first review task
 
-The former junior developer was reportedly working on a Rails 8 upgrade for the Databases application. The branch, PR, commits, worktree, and completion state have not yet been identified.
+The GitHub Wiki is enabled, but its page inventory and current content have not yet been reviewed. Compare wiki and repository documentation with current code and verified environment state. Record stale statements, missing documentation, and conflicts. Preserve frozen/historical pages; do not rewrite them silently.
 
-- Search Databases branches, PRs, commits, tags, local worktrees, task files, and handoffs.
-- Confirm repository identity; do not confuse this with unrelated Rails 8 projects in this task repository.
-- Establish actual Rails/Ruby versions, dependency state, database adapter, assets, Docker/CI configuration, and test baseline.
-- Identify completed, unfinished, conflicting, and uncommitted work.
-- Recommend resume/revise/retire after review. Do not merge or deploy as part of discovery.
+Review task: `tasks/drafts/2026-12-03-HIGH-wiki-and-branch-state-review.md`.
 
-## 2. Ruby 3.4.13 update for Rails 7
-**State:** PROPOSED — implementation not started
+## 2. Branch and modernization review
+**State:** OPEN — discovery underway
 
-Dev VM observation: `rails7-circleci-test` at `9af3928`; Dockerfile declares `FROM ruby:3.4.10`; Compose declares `mysql:8.4.10`. Owner approved considering Ruby `3.4.13` for the Rails 7 line.
+Known branch facts:
+- `main` is the Rails 5 production line.
+- `develop` is the current Rails 7 development line at `a958b9b`.
+- `rails7-circleci-test` remains on GitHub at `a5f2941`; the local branch was renamed and pushed as `develop`.
+- `rails8-upgrade` exists and compares as seven commits ahead and one behind `develop`. Its commits move Rails 7.1 → 7.2 → 8.0 and add `docs/RAILS8_UPGRADE.md`.
+- Other branches include `rails7-upgrade`, `review-rails7`, and `gem-updates-rails7`; their unique work and disposition remain to be assessed.
 
-- Audit Dockerfile, Dockerfile.dev, Compose, CircleCI, version files, scripts, and lockfile metadata.
-- Update only active Rails 7 declarations; keep relevant build/CI environments aligned.
-- Rebuild and verify the actual app container runs Ruby 3.4.13.
-- Run bundle/build/asset checks and RSpec; record exact results.
-- Keep MySQL 8.4.10; do not change Rails 5 `main` or production runtime.
+The Rails 8 handoff claims Rails 8.0.5.2, 466 RSpec examples with no failures, and green CircleCI. Verify these claims using actual workflow runs and code before treating the branch as ready.
 
-## 3. Wiki and current documentation reconciliation
-**State:** OPEN — likely required
+## 3. Dev VM transition and rebuild
+**State:** OPEN — DevOps action pending
 
-Existing task files contain stale paths, contradictory status fields, duplicate records, and historical runtime information. Identify canonical wiki pages and compare them with actual code/environment evidence. Reconcile branch/framework matrix, Ruby/MySQL versions, Docker/Compose, CI, setup, tests, deployment, and offcanvas state. Preserve frozen/historical docs; record conflicts. Do not document Rails 8 as completed until verified.
+DevOps has been informed that the Dev VM should move to `develop` and be rebuilt. Confirm the resulting branch, commit, image/runtime versions, setup, and application behavior after the rebuild. Do not independently change the VM or delete the old remote branch.
 
-## 4. Rails 7 Dev VM Git status
-**State:** OPEN — awaiting terminal evidence
+## 4. Ruby 3.4.13 Rails 7 update
+**State:** LOCAL DEVELOPMENT VERIFIED — environment verification pending
 
-HEAD was shown tracking `origin/rails7-circleci-test`, but `git status --short` and `git branch -vv` output have not yet been reviewed. Confirm local changes and ahead/behind state before pulling, switching branches, or editing.
+On `develop`, Dockerfile and Gemfile now declare Ruby 3.4.13 and Gemfile.lock was refreshed. User reports the local development setup booted normally. Local setup created development/test databases and seeded 56 subjects; zero database-subject associations were reported and should be assessed for expected seed behavior.
 
-## 5. Existing offcanvas task records
-**State:** OPEN — documentation cleanup
+Still verify all active Ruby declarations, CircleCI, version files, Dev VM image, and actual runtime after rebuild. Keep Rails 5 `main` unchanged.
 
-The 2026-10-06 status and older active/backlog tasks disagree about whether Hiraku replacement and overlay viewport work remain active. Some files reference obsolete `projects/wvulibraries_databases/` paths. Compare actual code and Dev VM browser behavior, then reconcile duplicates/stale records. Do not infer completion from old task text alone.
+## 5. Existing tasks moved to review
+**State:** OPEN — disposition after branch/wiki review
+
+All former active and backlog records were moved intact to `tasks/review/`:
+- Hiraku-to-Bootstrap admin offcanvas replacement (two duplicate records retained for review)
+- Overlay viewport coverage
+- Overlay viewport fix plan
+- Bootstrap offcanvas visual seam investigation
+- Ruby 3.4.13 Rails 7 runtime update
+- Flash message styling refinement
+
+Do not dispatch these records as written. Compare each with current code and verified behavior, then mark completed, superseded, retain/revise, or retire. Current `develop` code still uses Hiraku; the Bootstrap replacement is not present in the files inspected so far.
+
+## 6. Local working-tree note
+**State:** PRESERVE
+
+The local checkout showed an untracked `notes.txt`. Do not remove or overwrite it without the user's direction.
