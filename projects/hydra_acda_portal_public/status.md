@@ -77,6 +77,16 @@ Praneeth Byna's last day was Monday, November 30, 2026. He was asked to document
 
 The current branch review and draft work packages preserve some of the implementation context, but they are not a complete inventory of everything Praneeth worked on. When his notes arrive, reconcile them against commits, branches, pull requests, and the actual repository state. Distinguish completed work, partial work, uncommitted/local work if reported, and follow-up tasks. Do not assume every recent repository change was his.
 
+## Recent work completed — 2026-12-03
+
+**CircleCI & Docker maintenance** (passed testing):
+- **Upgraded CircleCI config to version 2.1** — Fixed deprecation warning and migrated from `type: cache-save` to `save_cache:` step syntax (commits: `32ed1ea` develop, `d091ba1` main)
+- **Fixed Ruby version mismatch** — Updated CircleCI image from Ruby 3.3.5 to 3.3.14 to match Dockerfile specifications, resolving "Your Ruby version is 3.3.5, but your Gemfile specified 3.3.14" bundler error (commits: `03ec7b0` develop, `58c3e43` main)
+- **Fixed CircleCI GPG key timeout** — Added `--batch` and `--yes` flags to gpg dearmor command to prevent interactive prompts causing 10+ minute timeouts in CI pipeline (commits: `f36cf38` develop, `d091ba1` main)
+- **Merged develop to main** — Coordinated all three fixes across branches with merge commit `4908bce`
+
+This was ad-hoc maintenance work in response to CI/CD failures. No formal task file was created; work was tracked and completed in this session.
+
 ## Task tracking
 
 - The controlling draft sequence is [tasks/backlog/drafts/README.md](tasks/backlog/drafts/README.md). The Ruby 3.3.14 VM rollout is now owner-confirmed complete; the next maintenance item is the Rails 7 dependency audit, followed by modernization-branch reconciliation and migration-dependent work.
