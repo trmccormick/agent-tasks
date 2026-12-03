@@ -4,7 +4,7 @@
 >
 > ACDA is a **standalone Rails application**, not Knapsack. The current modernization branch under review is `feature/postgres-migration`. Its intended architecture is PostgreSQL/ActiveRecord for record metadata, ActiveStorage for files, Solr/Blacklight for discovery, and Bulkrax configured for non-Hyrax use. The project goal is to remove ActiveFedora as an ACDA application dependency.
 >
-> **Authoritative current tracking:** read `status.md`, then approved tasks under `tasks/backlog/drafts/`. There are no active tasks as of 2026-11-30. See `tasks/retired/2026-11-30-RETIRED-STALE-LEGACY-TASKS.md` for legacy tasks removed from dispatch.
+> **Authoritative current tracking:** read `status.md`, `NEEDS_REVIEW.md`, and `tasks/backlog/drafts/README.md` for the ordered work plan. Files under `tasks/backlog/drafts/` are unapproved drafts, not active or approved tasks. There are no active tasks as of 2026-12-03. See `tasks/retired/2026-11-30-RETIRED-STALE-LEGACY-TASKS.md` for legacy tasks removed from dispatch.
 >
 > **Bulkrax references:** [PR #1293](https://github.com/samvera/bulkrax/pull/1293) and [Using Bulkrax without Hyrax](https://github.com/samvera/bulkrax/wiki/Using-Bulkrax-without-Hyrax). LaRita's November 19, 1:03 PM Slack message said the PR was not merged yet; it was merged later that day (merge commit `6041819e0ef2c34f04c7a831f1b291343503a012`). ACDA's upgrade still requires version verification and application-specific testing.
 >
