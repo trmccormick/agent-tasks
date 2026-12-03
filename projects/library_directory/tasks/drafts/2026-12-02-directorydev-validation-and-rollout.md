@@ -93,11 +93,15 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 Define and, after separate approval, validate a controlled development rollout for the specific dependency or infrastructure changes approved after the Rails 7 baseline inventory. This is not blanket authorization to apply every proposed gem update.
 
+## Additional hold — DevOps discussion required
+
+Do not dispatch or execute this task until the project owner has discussed the deployment/runtime strategy with DevOps and recorded the agreed approach. The Ruby 3.3.14 change is pushed to `develop` as `68dedd3`, but deployment to `directorydev.lib.wvu.edu` is not confirmed. A branch-to-host mapping is not deployment evidence.
+
 ## Preconditions
 
 - The Rails 7 dependency baseline task is completed and reviewed.
 - A separate, narrowly scoped implementation task identifies exact changes, advisories, compatibility notes, and tests.
-- The project owner approves the specific change set and confirms the intended deployment window.
+- The project owner has discussed the deployment approach with DevOps and approves the specific change set and intended deployment window.
 - A known-good development state and rollback method are documented.
 
 ## Procedure
