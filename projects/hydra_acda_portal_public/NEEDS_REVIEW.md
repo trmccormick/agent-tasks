@@ -119,3 +119,22 @@ Short-list of items flagged for planning review or human decision.
 4. Coordinate the ACDA Ruby 3.4.13 security update with the currently running WVU applications that share the Hydra Head setup. Identify which running sites are affected by the same Ruby vulnerability and whether their runtime updates can use the same tested approach. The sites are being retired and existing transition arrangements are already in place; no per-site wikis or broad site inventory/documentation project is needed.
 
 **Status**: RESOLVED for the platform-direction question (2026-12-01): standalone Blacklight is the preferred direction; Spotlight is conditional, not an active competing option. OPEN for source-by-source integration mapping and the narrow operational coordination of the Ruby security update with currently running Hydra Head sites. No separate Hydra Head wiki or inventory task is required. See the ACDA discovery architecture wiki.
+
+
+### 2026-12-03 — Review ACDA's ignored Gemfile.lock policy
+
+**What happened**: During the Ruby 3.3.14 runtime update on the application's `develop` branch, the local `hydra/Gemfile.lock` was updated to record Ruby 3.3.14. Git refused to stage it because `.gitignore` line 20 explicitly ignores `hydra/Gemfile.lock`. `git ls-files hydra/Gemfile.lock` returned no tracked path, and repository history shows commit `35038f0` ("Ignore Gemfile.lock") introduced the ignore rule. The reason for that decision is not currently known.
+
+**What I already checked**:
+- The root `Dockerfile` and `Dockerfile.dev` both use `COPY ./hydra/Gemfile ./hydra/Gemfile.lock /home/hydra/`.
+- Therefore, a Docker build using either Dockerfile requires `hydra/Gemfile.lock` to exist in the build context at build time. An ignored, untracked lockfile will not be present in a clean clone unless it is generated or supplied before the image build.
+- The local lockfile currently records Ruby 3.3.14, matching `hydra/Gemfile` and the locally running `acda_portal` container.
+- The immediate Ruby runtime update is being kept to the three tracked files: `Dockerfile`, `Dockerfile.dev`, and `hydra/Gemfile`. The lockfile is not being force-added as part of this update.
+
+**What needs a second opinion / decision**:
+1. Determine why ACDA intentionally stopped tracking `hydra/Gemfile.lock` in commit `35038f0`.
+2. Confirm whether the lockfile is generated or otherwise supplied in CI, production image builds, and deployment workflows.
+3. Decide whether ACDA should continue excluding the lockfile, restore it to version control, or change the Docker build process so a clean checkout can build reliably without a committed lockfile.
+4. If the lockfile remains ignored, document the expected generation/resolution process and how dependency versions are kept reproducible across environments.
+
+**Status**: OPEN — deferred for later review. Do not force-add the lockfile or change the ignore rule as part of the current Ruby runtime update.
