@@ -91,6 +91,10 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 ---
 
+## Checkpoint context — 2026-12-03
+
+The `develop` branch now includes commit `68dedd3`, which changed the Ruby runtime and resolved multiple gem versions in `Gemfile.lock`. This task remains inspection-only and must follow the updated Rails 7 baseline review. Reconcile each historical candidate with the current Gemfile/lockfile before assessing constraints; do not repeat or broaden changes already present in the lockfile.
+
 ## Objective
 
 Review proposed Gemfile constraint changes against the actual application branch, then split approved changes into independent, narrowly scoped implementation tasks. Do not apply all listed changes as one batch. The versions and constraints below are draft claims and must be verified against the current Gemfile, Gemfile.lock, and vendor release notes before approval.
