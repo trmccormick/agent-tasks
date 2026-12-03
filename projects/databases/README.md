@@ -43,3 +43,11 @@ A Ruby on Rails application for WVU Libraries resource discovery and catalog ind
 - Older handoffs in `handoffs/`
 
 Use these as historical evidence, not as substitutes for current code, branch, CI, or Dev VM verification.
+
+
+## Environment scope clarification — 2026-12-03
+
+The owner-confirmed DevOps updates to both development and production VMs discussed for Library Directory and ACDA do **not** establish that the separate `wvulibraries/databases` application or `databasesdev` VM received the same updates. Keep these projects separate:
+- Library Directory: Ruby `3.3.14` and MySQL target `8.4.13.1` are owner-reported deployed to its Dev and production VMs.
+- ACDA: Ruby `3.3.14` is owner-reported deployed to its Dev and production VMs; ACDA uses PostgreSQL, not MySQL.
+- Databases: the historical MySQL upgrade record documents MySQL `8.4.10` on the Rails 7 development branch/configuration. Its current Dev VM and production runtime still require their own confirmation from DevOps. Do not infer either deployment from the other applications' rollout.
