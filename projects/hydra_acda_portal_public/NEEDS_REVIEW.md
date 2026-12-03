@@ -144,7 +144,7 @@ Short-list of items flagged for planning review or human decision.
 **What happened**: Praneeth Byna's last day was Monday, 2026-11-30. Tracy is now the sole developer for backend, infrastructure, dependency, integration, and release work. Two frontend developers are available for some related work.
 
 **What I already checked**:
-- The ACDA task directory currently has 12 draft files, no `tasks/active/` directory, two files under `tasks/completed/`, and four under `tasks/retired/`.
+- The ACDA task directory currently has 14 draft task files plus the sequencing README, no `tasks/active/` directory, two files under `tasks/completed/`, and four under `tasks/retired/`.
 - The drafts folder previously had no README defining execution order. A sequencing README has now been added.
 - Frontend availability should be used for bounded UI work only; capacity and assignment must be confirmed rather than assumed.
 
