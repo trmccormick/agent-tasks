@@ -128,7 +128,9 @@ After review, create separate draft tasks for each approved change. Each task mu
 
 Do not edit the Gemfile or run bundle updates under this combined draft. Verify the actual branch, Gemfile, Gemfile.lock, runtime configuration, and vendor compatibility notes. Produce a recommendation identifying which individual upgrade tasks should be created.
 
-### Deferred implementation outline (for separate approved tasks)
+### Reference only — deferred implementation outline (NOT authorized by this draft)
+
+The commands and edits below are retained solely as historical planning context. **Do not execute them under this task.** This draft authorizes inspection and recommendations only. Any implementation requires separate, individually scoped task files, review, and explicit human approval.
 
 ### Step 1 — Update Gemfile Constraints
 
