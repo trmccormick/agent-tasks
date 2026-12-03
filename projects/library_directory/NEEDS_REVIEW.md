@@ -1,4 +1,15 @@
-# Gem Audit — Needs Review
+# Historical Gem Audit — Needs Verification
+
+**Review status (2026-12-02):** This file is a historical candidate audit, not an approved update list or verified current dependency inventory.
+
+- The audit source records container `directory` and branch `feature/dev-environment-updates`. The current application branch is recorded as `develop`, deployed to `directorydev.lib.wvu.edu`. Do not treat the old branch/source as current without checkout and deployment evidence.
+- Version numbers, constraints, "latest" values, security labels, and risk descriptions below must be checked against the current application Gemfile, Gemfile.lock, actual runtime, and vendor advisories.
+- Do not execute the old "Do Now" commands. No dependency update is authorized by this audit.
+- Project notes conflict on Rails patch version (7.0.8 vs 7.0.10) and Ruby patch version (3.3.2 vs 3.3.5). The baseline task must resolve these against the actual checkout/runtime.
+- The local MySQL update is reported complete; the recorded 8.4.10 → 8.4.13.1 values still require evidence. Deployment to `directorydev.lib.wvu.edu` is unconfirmed. Production is separate and not authorized for inspection or change by this audit.
+- Use the current Rails 7 dependency baseline task and its reviewed report as the source for follow-up decisions. Preserve this file as historical input until the baseline has been reconciled.
+
+---
 
 **Date:** 2026-12-02  
 **Source:** `bundle outdated` output from running container (`directory`)  
@@ -6,9 +17,9 @@
 
 ---
 
-## 🔴 CRITICAL — Security Fixes (Update Immediately)
+## Candidate security-related updates (unverified)
 
-These gems have known CVEs or security fixes in newer versions. Update ASAP.
+The following security descriptions are historical claims. Confirm a specific vendor advisory/CVE and affected installed version before calling any update a security fix.
 
 | Gem | Current | Latest | Constraint in Gemfile | Risk |
 |-----|---------|--------|----------------------|------|
@@ -19,7 +30,7 @@ These gems have known CVEs or security fixes in newer versions. Update ASAP.
 
 ---
 
-## 🟡 MODERATE — Constraint Updates (Need Testing)
+## Candidate constraint changes (unverified; inspection required)
 
 These gems have newer versions available but the Gemfile constraint blocks them. Updating requires a constraint change + test run.
 
@@ -34,7 +45,7 @@ These gems have newer versions available but the Gemfile constraint blocks them.
 
 ---
 
-## 🟢 LOW PRIORITY — Dev/Test Only (Update When Convenient)
+## Other candidate maintenance updates (unverified)
 
 These are development or test gems with newer versions available. No production impact.
 
@@ -48,7 +59,7 @@ These are development or test gems with newer versions available. No production 
 
 ---
 
-## ❌ MAJOR VERSION UPGRADES (Defer — Requires Full Migration Plan)
+## Major-version candidates (defer pending dedicated compatibility assessment)
 
 These are major version jumps that should NOT be done without a dedicated migration effort.
 
@@ -77,18 +88,6 @@ These are not directly in the Gemfile but are pulled in by gems that are:
 
 ---
 
-## Action Summary
+## Historical action suggestions — not authorized
 
-### Do Now (Safe — No Constraint Changes)
-- `bundle update nokogiri sanitize ssrf_filter websocket-driver mini_magick`
-- These will resolve to latest compatible versions automatically
-
-### Do Next (Constraint Updates + Test Run)
-- Draft task file for each constraint change group
-- Run full test suite after each group
-- Review UI if font-awesome-sass is updated
-
-### Defer (Major Version Migrations)
-- Rails 7 → 8: Plan as separate project
-- Elasticsearch 7 → 8: Plan as separate project  
-- Rack 2 → 3: Requires middleware review
+The commands and recommendations in the original audit are retained as historical context only. Do not run them. The current baseline and separate assessment tasks must establish which candidates remain applicable, compatible, and justified. Any implementation requires a new, narrowly scoped task and human approval.
