@@ -95,22 +95,15 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 Review proposed Gemfile constraint changes against the actual application branch, then split approved changes into independent, narrowly scoped implementation tasks. Do not apply all listed changes as one batch. The versions and constraints below are draft claims and must be verified against the current Gemfile, Gemfile.lock, and vendor release notes before approval.
 
-### Gems Requiring Constraint Updates
+### Candidate list
 
-| Gem | Current Version | Latest Available | Old Constraint | New Constraint | Risk Level |
-|-----|----------------|-----------------|---------------|----------------|------------|
-| puma | 6.4.3 | 8.1.4 | `~> 6.4.0` | `~> 8.0` | ⚠️ Medium |
-| carrierwave | 2.2.7 | 3.1.4 | `~> 2.2` | `~> 3.1` | ⚠️ Medium |
-| selenium-webdriver | 4.46.0 | 4.54.0 | `~> 4.4` | `>= 4.4` | 🟡 Low |
-| coffee-rails | 4.2.2 | 5.0.0 | `~> 4.2` | `~> 5.0` | 🟡 Medium |
-| font-awesome-sass | 5.15.1 | 6.7.2 | `>= 5.15.1, < 6.0` | `>= 5.15.1` | 🟡 Medium |
-| spring-watcher-listen | 2.0.1 | 2.1.0 | `~> 2.0.0` | `~> 2.1` | 🟢 Low |
+Use the candidate gem/constraint table in `projects/library_directory/NEEDS_REVIEW.md` as the historical input list. It is not an authoritative inventory. Verify every entry against the actual Gemfile and Gemfile.lock; do not copy candidate values into this task or assume they remain current.
 
 ---
 
 ## Required Review Before Any Implementation
 
-This draft combines multiple independent upgrades, including major-version changes with different compatibility risks. It is **not ready to dispatch as a single implementation task**.
+This draft is a single read-only triage task, not an implementation task. It evaluates independent candidates and recommends which, if any, deserve separate implementation drafts.
 
 - Separate Puma, CarrierWave, Font Awesome, Selenium, Spring Watcher, and Coffee Rails decisions.
 - Puma 8 and CarrierWave 3 require individual compatibility review and focused tests.
