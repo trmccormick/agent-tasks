@@ -93,17 +93,9 @@ Determine which proposed gem updates are supported by current advisory evidence,
 
 This task does not authorize dependency changes.
 
-## Candidate set
+## Candidate list
 
-The following are unverified candidates from the historical audit. Treat all versions, constraints, and security descriptions as claims to verify against the actual Gemfile, Gemfile.lock, vendor release notes, and applicable advisories:
-
-| Gem | Historical current | Candidate | Review question |
-|---|---:|---:|---|
-| nokogiri | 1.19.4 | 1.19.7 | Is an applicable advisory fixed by this version? |
-| sanitize | 7.0.0 | 7.0.3 | Is an applicable advisory fixed by this version? |
-| ssrf_filter | 1.5.0 | 1.6.0 | Is there a relevant advisory, and is it a direct/transitive dependency? |
-| websocket-driver | 0.8.2 | 0.9.2 | Is there a relevant advisory, and is it a direct/transitive dependency? |
-| mini_magick | 5.3.2 | 5.4.0 | Is this maintenance-only, and does it fit existing constraints? |
+Use the historical candidate list in `projects/library_directory/NEEDS_REVIEW.md` as an input only. Verify installed versions, dependency paths, constraints, and candidate releases against the actual checkout. The audit is not authoritative and must not be treated as a set of approved updates.
 
 ## Required review
 
