@@ -41,3 +41,8 @@ A new review-only draft is available:
 - No assumption that Rails 8 handoff claims are verified without checking workflow/test evidence.
 - No assumption that the planned Bootstrap offcanvas replacement happened: current `develop` code still references Hiraku.
 - Keep Dev VM rebuild and branch transition coordinated by DevOps.
+
+
+## Cross-application deployment clarification — 2026-12-03
+
+The owner has confirmed DevOps updated Library Directory and ACDA on both their development and production VMs. That confirmation does not include this separate Databases application or `databasesdev`. The historical MySQL `8.4.10` upgrade record refers to the Databases Rails 7 development branch/configuration; do not treat it as proof of the current Dev VM or production server version. Verify this application's own deployed branch, Ruby runtime, MySQL version, and Dev VM rebuild/transition with DevOps before changing its release plan.
