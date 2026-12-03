@@ -160,3 +160,22 @@ Short-list of items flagged for planning review or human decision.
 ### 2026-12-03 — ACDA Ruby rollout to both VMs
 
 The owner confirms that DevOps applied the ACDA Ruby `3.3.14` runtime update to both development and production VMs. This closes the immediate runtime rollout work for planning purposes. It does not close the separate `hydra/Gemfile.lock` policy/build-context issue, the Rails 7 gem audit, or the PostgreSQL/ActiveRecord modernization work. ACDA uses PostgreSQL; no MySQL update is applicable to this application.
+
+
+### 2026-12-03 — Pre-existing record-page citation layout overlap
+
+**What happened**: The owner supplied a screenshot of a public ACDA record page (record identifier `P-1014-40791`). The main metadata column visibly extends into the right-hand Chicago citation panel. In particular, the Contributing Institution value runs behind citation text, while the citation panel is constrained to a narrow area. The owner identifies this as a pre-existing issue that should be addressed.
+
+**What I already checked**:
+- The screenshot confirms a visible overlap between the main record metadata and the citation panel.
+- The issue is recorded separately from the Ruby runtime rollout, Rails dependency maintenance, and PostgreSQL/ActiveRecord modernization.
+- The screenshot does not identify the responsible CSS rule, grid structure, template, or browser/viewport conditions.
+
+**What needs a second opinion / investigation**:
+1. Reproduce the same record or an equivalent long-institution-name record on the current application branch and, where possible, the live site.
+2. Record viewport/browser conditions and inspect the record-page template, citation partial/component, Bootstrap grid structure, and relevant styles.
+3. Determine whether the cause is column sizing, grid nesting, floats, fixed widths, overflow, positioning, or breakpoint behavior before changing code.
+4. Verify the correction at desktop, tablet, and mobile widths, including long titles, institution names, and citation text.
+5. Confirm whether a frontend developer can take this bounded UI task; do not assume capacity.
+
+**Status**: OPEN — visual defect documented from the owner-provided screenshot; technical cause and fix remain unverified. See `tasks/backlog/drafts/2026-12-03-HIGH-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md`. No application code or production deployment has been changed.
