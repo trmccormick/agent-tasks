@@ -7,28 +7,28 @@ mvp_alignment: POSTGRESQL_MIGRATION
 local_worker_safe: false
 ---
 
-# Draft Task: Reconcile ACDA PostgreSQL Migration Branch with Current Main
+# Draft Task: Reconcile ACDA PostgreSQL Migration Branch with the Current Supported Baseline
 
 **Project:** ACDA Portal  
 **Created:** 2026-11-30
 
 ## Objective
 
-Reconcile `feature/postgres-migration` with the current ACDA `main` branch after a fresh audit, preserving intended migration work and resolving the branch's reported three-commit lag.
+Reconcile `feature/postgres-migration` with the current supported ACDA application baseline after a fresh audit. For the immediate maintenance sequence, `develop` is the active branch. Compare `develop`, `main`, and `feature/postgres-migration`; do not assume `main` is the correct integration target. Preserve intended migration work and establish current divergence before proposing a reconciliation.
 
 ## Context
 
 The previous branch-reconciliation task targeted `fix/bundler-git-gem-caching`, which is obsolete and unrelated to the current migration branch. Do not reuse its commands or assumptions.
 
-The reviewed `feature/postgres-migration` branch was 45 commits ahead of main and 3 commits behind at review time. Recheck current branch tips before taking action.
+Earlier divergence figures are historical only and must not be reused. The immediate Ruby 3.3.14 and Rails 7 dependency maintenance is being performed on `develop`. Re-fetch remote branch tips and record exact SHAs for `develop`, `main`, and `feature/postgres-migration` before choosing an integration target.
 
 ## Work
 
-1. Fetch current refs and record exact SHAs for main and feature/postgres-migration.
-2. Review commits unique to each branch and changed files.
-3. Identify whether the 3 main commits are safe to merge/rebase and whether any files conflict with migration work.
+1. Fetch current refs and record exact SHAs for `develop`, `main`, and `feature/postgres-migration`.
+2. Compare `feature/postgres-migration` against both `develop` and `main`; review commits unique to each branch and changed files.
+3. Identify changes on `develop` since the migration branch diverged, including the Ruby runtime and subsequent Rails 7 dependency work. Determine the appropriate integration target and whether any changes conflict with migration work.
 4. Audit Gemfile/lockfile, Docker Compose, model/factory, jobs, routes/controllers, specs, and migration tasks.
-5. Reconcile without discarding migration work.
+5. Propose a reconciliation plan for Tracy's approval. Do not execute the merge/rebase as part of the audit task.
 6. Run targeted tests and boot checks after reconciliation.
 7. Report any behavior regressions and unresolved conflicts.
 
