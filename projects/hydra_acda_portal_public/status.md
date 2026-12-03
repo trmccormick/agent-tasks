@@ -1,5 +1,5 @@
 # ACDA Portal — Project Status & Task Tracking
-**Last Updated:** 2026-12-03  
+**Last Updated:** 2026-12-03 (ACDA record-page UI issue documented)  
 **Repository:** https://github.com/wvulibraries/hydra_acda_portal_public  
 **Current maintenance branch:** `develop`  
 **Modernization branch under separate review:** `feature/postgres-migration`
@@ -141,3 +141,13 @@ The immediate ACDA runtime work is Ruby 3.3.14 on the current Rails 7 baseline. 
 ## DevOps runtime rollout confirmation — 2026-12-03
 
 The owner reports that DevOps updated ACDA on both its development and production VMs with the Ruby runtime change. The project target was Ruby `3.3.14`. ACDA's database is PostgreSQL; it does not share Library Directory's MySQL 8.4.13.1 update. The exact deployed image/build identifiers and runtime command output have not yet been recorded here. The ignored `hydra/Gemfile.lock` policy remains an independent reproducibility issue and is not resolved merely by the VM rollout.
+
+
+## Pre-existing public record-page layout defect — 2026-12-03
+
+The owner supplied a screenshot of an ACDA public record page showing the main metadata column extending underneath the right-hand Chicago citation panel. The Contributing Institution value visibly overlaps citation text, and the citation panel is constrained to a narrow column. This is documented as a pre-existing UI issue, not as a confirmed regression from Ruby/Rails, PostgreSQL, or asset-pipeline changes.
+
+A focused draft now records the observed behavior and investigation/fix scope:
+- `tasks/backlog/drafts/2026-12-03-HIGH-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md`
+
+The screenshot establishes the visible overlap but not its technical cause. Reproduction and inspection of the actual record-page markup, Bootstrap layout, and CSS are required before selecting a fix. Keep this issue separate from dependency maintenance and PostgreSQL/ActiveRecord modernization. No application code or production deployment was changed as part of documenting it.
