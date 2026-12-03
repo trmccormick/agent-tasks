@@ -108,7 +108,7 @@ Define and, after separate approval, validate a controlled development rollout f
 4. Apply only the approved change set using the project's established deployment procedure. Do not combine unrelated dependency upgrades.
 5. For Gemfile/lockfile changes, inspect the complete lockfile diff, rebuild/restart only required development services, and capture logs.
 6. For MySQL changes, verify the actual server/container version and application connectivity after rollout. Record SELECT VERSION() and deployment evidence. Do not claim the previously completed local update was deployed unless verified.
-7. Run the agreed test suite and targeted smoke/feature checks. Include search, authentication, uploads, and other affected paths where relevant.
+7. Run the targeted tests and smoke/feature checks agreed for the approved change set. Include search, authentication, uploads, and other affected paths where relevant. Do not start a full project-wide RSpec run unless the owner explicitly authorizes it and the project test workflow permits it.
 8. Verify the development site and record deployed commit, service versions, test results, warnings, and any rollback.
 9. Stop and report if deployed branch/commit, configuration, or runtime differs materially from the approved task.
 
@@ -117,7 +117,7 @@ Define and, after separate approval, validate a controlled development rollout f
 - [ ] Exact approved change set is applied; no unrelated upgrades included.
 - [ ] Deployment branch and commit are verified.
 - [ ] Development deployment evidence is recorded.
-- [ ] Full relevant test suite and targeted checks pass, or failures are documented.
+- [ ] Required targeted tests and smoke/feature checks pass, or failures are documented.
 - [ ] Logs and service health are reviewed.
 - [ ] Rollback path is known and was not compromised.
 - [ ] Results are recorded in project status and task summary.
