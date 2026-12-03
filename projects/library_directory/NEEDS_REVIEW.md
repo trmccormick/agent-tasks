@@ -134,3 +134,17 @@ The lockfile diff is broader than a Ruby metadata update. It updates a number of
 3. **GitHub security alert:** The push response reported 110 vulnerabilities on the repository's default branch (4 critical, 24 high, 57 moderate, 25 low). This is a default-branch repository alert; it does not establish that every finding affects `develop` or this commit. Review the Dependabot/security details, affected manifests/branches, and patched versions before proposing targeted remediation.
 
 The runtime checkpoint is committed and pushed to `origin/develop`; no remote deployment is confirmed. Keep the duplicate Gemfile declaration cleanup and any security/dependency updates separate from this completed checkpoint.
+
+
+---
+
+## Planning Review Findings — 2026-12-03
+
+- The application runtime checkpoint is pushed to `develop` as `68dedd3`; local Docker build and basic page smoke testing passed. No directorydev or production deployment is confirmed.
+- The user-provided lockfile diff has now been reviewed. It includes numerous resolved gem updates and removes `aarch64-linux` from `PLATFORMS`, leaving only `x86_64-linux`. Verify architecture requirements before relying on the lockfile in local Apple Silicon/Docker, CI, or deployment environments.
+- Both Dockerfiles still declare `ENV RAILS_VERSION=7.0.8`, while the lockfile resolves Rails `7.0.10`. Determine whether this variable is used by the build/startup configuration before proposing a correction.
+- The lockfile changes should not be described as a deliberate security-remediation batch. Assess the resulting versions against actual advisories and compatibility separately.
+- GitHub's push notice reported 110 vulnerabilities on the repository's **default branch** (4 critical, 24 high, 57 moderate, 25 low). This count does not prove that those alerts apply to `develop` or commit `68dedd3`; obtain alert-level evidence and map each finding to the affected branch/manifest/version.
+- Duplicate `rspec_junit_formatter` and `simplecov` Gemfile declarations remain a small, separate cleanup item. They do not need a broad Qwen task unless the local edit/test reveals a problem.
+- Do not dispatch or execute a development rollout until the owner has discussed the deployment/runtime strategy with DevOps and separately approves a specific change set.
+- The owner confirms the project wiki was built on application `main` and pulled to `develop`; the wiki-creation task still in agent-tasks backlog has stale "no wiki exists" context and needs archival/reconciliation, not re-execution.
