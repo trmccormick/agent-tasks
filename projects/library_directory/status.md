@@ -127,3 +127,18 @@ WVU Libraries Directory — Rails 7 application for managing and displaying facu
 - GitHub reported 110 vulnerabilities on the repository's **default branch** at push time: 4 critical, 24 high, 57 moderate, and 25 low. This is a repository/default-branch alert, not evidence that all findings apply to this `develop` commit. Review Dependabot/security findings separately and establish affected branch/dependency versions before remediation.
 
 **Checkpoint complete:** The local runtime smoke test, application commit, and push to `origin/develop` are confirmed. No deployment to `directorydev.lib.wvu.edu` or production is confirmed. Keep dependency cleanup and security remediation as separate reviewed steps.
+
+
+## Planning Review — 2026-12-03
+
+The Ruby 3.3.14 runtime checkpoint is complete on application `develop` (commit `68dedd3`). The next work is not another broad upgrade batch:
+
+1. Human-led local follow-up: review lockfile platform portability, already-resolved gem changes, the Docker `RAILS_VERSION=7.0.8` / Rails `7.0.10` discrepancy, and duplicate Gemfile declarations. Keep any corrections separate.
+2. Re-establish the Rails 7 baseline from the current pushed checkout.
+3. Assess remaining security candidates and constraint changes independently; no update is authorized by the drafts.
+4. Investigate MySQL, Docker/CI, and branch-specific Dependabot evidence. The 110-alert notice referred to the repository default branch and is not a verified `develop` count.
+5. Hold development rollout until the owner has discussed the deployment/runtime plan with DevOps and separately approves a specific change set. Production planning remains downstream and planning-only.
+
+**Wiki task reconciliation:** The owner confirms the Library Directory wiki was built on application `main` and pulled to `develop`. The task at `tasks/backlog/current/2026-12-02-LOW-DOCUMENTATION-library-directory-wiki.md` still contains stale "no wiki exists" context and remains in backlog. Do not repeat the wiki creation; archive/reconcile that task after checking its delivered acceptance criteria. Its status has not been changed in this update.
+
+**Draft inventory:** Seven draft tasks are present on the accessible `agent-tasks/main` branch. The Ruby 3.4 and modernization roadmap files mentioned in the draft README are not present on that branch; do not reconstruct them without the owner's local copies.
