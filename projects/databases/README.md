@@ -3,45 +3,43 @@
 
 ## Application and branch boundaries
 
-Repository: `https://github.com/wvulibraries/databases`.
+Repository: https://github.com/wvulibraries/databases
 
-| Branch / effort | Framework | Guardrail |
+| Branch / effort | Known state | Guardrail |
 |---|---|---|
-| `main` | Rails 5 | Production line; do not apply Rails 7 runtime changes here |
-| `rails7-circleci-test` | Rails 7 | Development/modernization line currently being reviewed on Databases Dev VM |
-| Rails 8 upgrade effort | Reported, not located or verified | Former junior developer reportedly worked on this; find actual branch/PR/commits and assess before resuming |
+| `main` | Rails 5 production line | Do not apply Rails 7/8 modernization changes here |
+| `develop` | Current Rails 7 development line; head `a958b9b` | Current maintenance/review target |
+| `rails7-circleci-test` | Old remote branch remains at `a5f2941`; local checkout was renamed and pushed as `develop` | Treat as legacy alias; do not delete until Dev VM transition is confirmed |
+| `rails8-upgrade` | Exists; seven commits ahead and one behind `develop` | Review independently before deciding whether to continue or integrate |
+| `rails7-upgrade`, `review-rails7`, `gem-updates-rails7` | Additional historical branches exist | Compare and disposition during branch review |
 
-Dev VM observations from 2026-12-03: HEAD `9af3928 Update _public.html.erb` on `rails7-circleci-test`, shown tracking `origin/rails7-circleci-test`; remote `https://github.com/wvulibraries/databases.git`; Compose database declaration `mysql:8.4.10`; Dockerfile declaration `FROM ruby:3.4.10`.
+The user renamed the local Rails 7 branch to `develop` and successfully pushed it. DevOps will update/rebuild the Dev VM to use `develop`; that rebuild has not yet been confirmed.
 
-The proposed Ruby baseline is `3.4.13` for the Rails 7 line only. It has not yet been implemented or tested. Audit Dockerfile and Dockerfile.dev, Compose build configuration, CircleCI, version files, scripts, and Gemfile.lock Ruby/Bundler metadata as applicable. Do not assume every environment currently shares one declaration.
+## Current verified observations (2026-12-03)
+
+- On `develop`, Dockerfile and Gemfile declare Ruby `3.4.13`; Gemfile.lock was refreshed. The user reports the local development setup booted normally.
+- Local `scripts/setup.sh` created development and test databases and seeded 56 subjects. It reported zero database-subject associations; assess whether that is expected from seed data.
+- The recent local Git status showed an untracked `notes.txt`; it was not changed.
+- Earlier Dev VM evidence was from the old `rails7-circleci-test` checkout. DevOps is coordinating the branch switch and rebuild.
+- MySQL 8.4.10 is declared in the existing Compose/CI configuration according to prior inspection; verify exact active files and environments during review.
+- `rails8-upgrade` contains a handoff document claiming Rails 8.0.5.2, 466 RSpec examples with no failures, and green CircleCI. These are claims to verify against commit and workflow history, not yet independently accepted as current results.
 
 ## Technology and application context
 
-A Ruby on Rails application for WVU Libraries resource discovery and catalog indexing. Historical notes identify MySQL, Docker Compose, RSpec/ShouldaMatchers, YARD, CAS authentication, Google reCAPTCHA v2, and the `search_index:database` rake task. Verify these details against current code before relying on them.
+A Ruby on Rails application for WVU Libraries resource discovery and catalog indexing. Historical notes identify MySQL, Elasticsearch, Docker Compose, CircleCI, RSpec/ShouldaMatchers, YARD, CAS authentication, Google reCAPTCHA, and the `search_index:database` rake task. Verify details against current code and runtime before relying on them.
 
-## Runtime maintenance rules
+## Documentation and task governance
 
-1. Scope Ruby 3.4.13 changes to `rails7-circleci-test`.
-2. Keep MySQL 8.4.10 alignment intact while auditing Docker/CI configuration.
-3. Inspect all runtime declarations before editing; do not assume Dockerfile, Dockerfile.dev, Compose, and CI are synchronized.
-4. Rebuild the relevant image and verify the actual running container version.
-5. Run established build/test checks and record exact results.
-6. Do not alter Rails 5 `main` or production runtime configuration.
-7. Keep the Rails 8 effort separate until its actual repository/branch/state is established. Do not confuse it with unrelated Rails 8 projects in `agent-tasks`.
+- GitHub Wiki is enabled for the repository; page inventory and content review remain outstanding.
+- Code and verified runtime behavior win over stale documentation. Preserve frozen/historical documents and record conflicts rather than silently rewriting history.
+- `status.md` is the concise current project snapshot; `NEEDS_REVIEW.md` records unresolved questions.
+- Existing Databases active/backlog tasks have been moved intact into `tasks/review/`. They are not approved for dispatch.
+- The new wiki/branch review is a draft at `tasks/drafts/2026-12-03-HIGH-wiki-and-branch-state-review.md`. Keep new implementation work as drafts until explicitly approved.
 
-## Repository structure and documentation
+## Historical references
 
-The Rails app has historically been nested under `databases/databases/` within the repository; verify paths before editing because older tasks contain inconsistent assumptions. CI is CircleCI and Docker setup includes Dockerfiles, Compose files, and startup/setup scripts; verify current filenames and configuration.
+- `summaries/MYSQL-8-UPGRADE-2026-07-28.md`
+- Older offcanvas investigations and completion notes in `summaries/`
+- Older handoffs in `handoffs/`
 
-The project wiki likely needs reconciliation after implementation states are verified. Keep the branch/framework matrix explicit; document Ruby/MySQL versions by environment and reconcile Docker, CI, setup, tests, and deployment instructions. Code wins over stale docs. Preserve frozen/historical documents and record conflicts rather than silently rewriting history.
-
-## Testing
-
-Historical task notes use `RAILS_ENV=test bundle exec rspec`; confirm the current test command and baseline from the Rails 7 branch before running or changing it.
-
-## Historical reference
-
-- `summaries/MYSQL-8-UPGRADE-2026-07-28.md` records MySQL 8.4.10 upgrade work and original branch/test notes.
-- `status.md` is the living project status.
-- `NEEDS_REVIEW.md` records unresolved questions and discovery items.
-- Task files are proposals or historical work records; check their status against code before dispatch.
+Use these as historical evidence, not as substitutes for current code, branch, CI, or Dev VM verification.
