@@ -1,94 +1,47 @@
 # WVU Libraries Databases — Domain Context Guide
-**Last Updated**: 2026-07-24
-**Populated By**: GitHub Copilot & Agent Tasks System
+**Last reviewed:** 2026-12-03
 
-> This file provides context for any agent working on the WVU Libraries Databases project.
-> `@file` this into your session for any task related to this repo.
+## Application and branch boundaries
 
----
+Repository: `https://github.com/wvulibraries/databases`.
 
-## Agent Tasks Folder Structure (This Repository)
+| Branch / effort | Framework | Guardrail |
+|---|---|---|
+| `main` | Rails 5 | Production line; do not apply Rails 7 runtime changes here |
+| `rails7-circleci-test` | Rails 7 | Development/modernization line currently being reviewed on Databases Dev VM |
+| Rails 8 upgrade effort | Reported, not located or verified | Former junior developer reportedly worked on this; find actual branch/PR/commits and assess before resuming |
 
-**This agent-tasks project folder** (`/Users/tam0013/Documents/git/agent-tasks/projects/wvulibraries_databases/`) contains:
+Dev VM observations from 2026-12-03: HEAD `9af3928 Update _public.html.erb` on `rails7-circleci-test`, shown tracking `origin/rails7-circleci-test`; remote `https://github.com/wvulibraries/databases.git`; Compose database declaration `mysql:8.4.10`; Dockerfile declaration `FROM ruby:3.4.10`.
 
-| Folder/File | Purpose |
-|---|---|
-| `README.md` | This file — project context and domain knowledge |
-| `status.md` | Living document — progress tracking, completed work, active tasks, blockers |
-| `tasks/active/` | Tasks currently being worked on — read the task file to understand assignment |
-| `tasks/completed/` | Archived tasks organized by month — reference for patterns and decisions |
-| `tasks/backlog/` | Future work — not yet assigned |
-| `summaries/` | **Agent session data** — synthesis reports, test results, handoff documents |
-| `handoffs/` | Session continuity — what was done, what's next |
+The proposed Ruby baseline is `3.4.13` for the Rails 7 line only. It has not yet been implemented or tested. Audit Dockerfile and Dockerfile.dev, Compose build configuration, CircleCI, version files, scripts, and Gemfile.lock Ruby/Bundler metadata as applicable. Do not assume every environment currently shares one declaration.
 
-**Key Pattern**: Agents save synthesis reports to `summaries/` folder as `SYNTHESIS-[DESCRIPTION].md` BEFORE starting work. This allows data sharing between agents without copy-pasting from chat.
+## Technology and application context
 
----
+A Ruby on Rails application for WVU Libraries resource discovery and catalog indexing. Historical notes identify MySQL, Docker Compose, RSpec/ShouldaMatchers, YARD, CAS authentication, Google reCAPTCHA v2, and the `search_index:database` rake task. Verify these details against current code before relying on them.
 
-## What the Databases Project Is
-A Ruby on Rails application for WVU Libraries that manages and indexes databases (likely a resource discovery/catalog system). It uses:
+## Runtime maintenance rules
 
-- **Framework**: Ruby on Rails
-- **Database**: MySQL (with Docker support via `docker-compose`)
-- **Search Indexing**: Custom rake task `search_index:database` for re-indexing
-- **Testing**: RSpec + ShouldaMatchers
-- **Documentation**: YARD (`yard doc`)
-- **Authentication**: CAS (Central Authentication Service)
-- **CAPTCHA**: Google reCAPTCHA v2
+1. Scope Ruby 3.4.13 changes to `rails7-circleci-test`.
+2. Keep MySQL 8.4.10 alignment intact while auditing Docker/CI configuration.
+3. Inspect all runtime declarations before editing; do not assume Dockerfile, Dockerfile.dev, Compose, and CI are synchronized.
+4. Rebuild the relevant image and verify the actual running container version.
+5. Run established build/test checks and record exact results.
+6. Do not alter Rails 5 `main` or production runtime configuration.
+7. Keep the Rails 8 effort separate until its actual repository/branch/state is established. Do not confuse it with unrelated Rails 8 projects in `agent-tasks`.
 
----
+## Repository structure and documentation
 
-## Repository / Project Structure
-- **Repository**: https://github.com/wvulibraries/databases
-- **CI**: CircleCI
-- **Docker**: `docker-compose.yml` + `docker-compose.dev.yml` for local dev
-- **Key Scripts**: `up.sh`, `down.sh`, `startup.sh`, `setup.sh`, `cleanup.sh`
+The Rails app has historically been nested under `databases/databases/` within the repository; verify paths before editing because older tasks contain inconsistent assumptions. CI is CircleCI and Docker setup includes Dockerfiles, Compose files, and startup/setup scripts; verify current filenames and configuration.
 
-### Configurable Variables (`config/application.yml`)
-| Variable | Purpose |
-|---|---|
-| Proxy URL | Proxy configuration |
-| CAS Authentication | CAS server settings |
-| Time Zone | Application timezone |
-| Campus IP Range | WVU campus IP range for auth |
-| Default HelpText / HelpURL | Fallback help content |
-| Emails | Notification email addresses |
-
-### Key Rake Tasks
-```bash
-rake search_index:database   # Re-index databases
-```
-
----
-
-## Application Setup (Docker)
-1. `git pull`
-2. Docker exec into app container:
-   - `bundle install`
-   - `bundle clean` (optional)
-   - `bin/rails db:create`
-   - `bin/rails db:schema:load`
-   - `bin/rails db:seed` (dev testing data only)
-   - `bin/rails assets:precompile`
-   - `bin/rails restart`
-   - `bin/rails search_index:database`
-3. Load MySQL backup from host:
-   ```bash
-   docker exec -i db mysql -u root -pdocker databases_development < ./mysql-files/{backup}.sql
-   ```
-
----
-
-## Configuration Notes
-- **Email**: Modify `config/environments/development.rb` and `production.rb` to point to your mail server
-- **CAPTCHA**: Update `config/initializers/recaptcha.rb` with Google reCAPTCHA v2 API keys
-- **Ports**: Verify port settings in environment configs match your needs
-
----
+The project wiki likely needs reconciliation after implementation states are verified. Keep the branch/framework matrix explicit; document Ruby/MySQL versions by environment and reconcile Docker, CI, setup, tests, and deployment instructions. Code wins over stale docs. Preserve frozen/historical documents and record conflicts rather than silently rewriting history.
 
 ## Testing
-```bash
-RAILS_ENV=test bundle exec rspec                          # Full test suite
-RAILS_ENV=test bundle exec rspec {directory_path}         # Subset of tests
-RAILS_ENV=test bundle exec rspec {test_file}              # Single test file
-```
+
+Historical task notes use `RAILS_ENV=test bundle exec rspec`; confirm the current test command and baseline from the Rails 7 branch before running or changing it.
+
+## Historical reference
+
+- `summaries/MYSQL-8-UPGRADE-2026-07-28.md` records MySQL 8.4.10 upgrade work and original branch/test notes.
+- `status.md` is the living project status.
+- `NEEDS_REVIEW.md` records unresolved questions and discovery items.
+- Task files are proposals or historical work records; check their status against code before dispatch.
