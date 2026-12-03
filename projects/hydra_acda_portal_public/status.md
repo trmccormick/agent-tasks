@@ -9,11 +9,11 @@
 
 The immediate ACDA maintenance work is being performed on `develop`, following the same order used for the other Rails 7 applications.
 
-- Ruby 3.3.14 has been built and tested locally in the ACDA development container.
-- The intended tracked change set is limited to `Dockerfile`, `Dockerfile.dev`, and `hydra/Gemfile`.
-- The local `hydra/Gemfile.lock` is ignored by Git and is not included in this runtime change. Its policy and clean-build implications remain open in `NEEDS_REVIEW.md`.
-- The three tracked files still require final review, commit, and push. This is not a production deployment.
-- After that change is committed and pushed, the next maintenance work is a security and compatibility audit of gems on the existing Rails 7 baseline. Do not combine this with Rails 8 or the PostgreSQL/ActiveRecord modernization.
+- Ruby 3.3.14 was built and tested locally in the ACDA development container; the owner now confirms DevOps applied the Ruby runtime update to both the development and production VMs (2026-12-03).
+- The intended tracked runtime files were `Dockerfile`, `Dockerfile.dev`, and `hydra/Gemfile`. The exact deployed application commit/image identifiers have not been recorded in this status file.
+- `hydra/Gemfile.lock` remains ignored by Git. The local lockfile/build-context policy and clean-build implications remain open in `NEEDS_REVIEW.md`; VM rollout does not resolve that reproducibility question.
+- The next maintenance work is a security and compatibility audit of gems on the existing Rails 7 baseline. Do not combine this with Rails 8 or the PostgreSQL/ActiveRecord modernization.
+- ACDA uses PostgreSQL, not MySQL. The Library Directory MySQL version/update must not be attributed to ACDA.
 
 See [tasks/backlog/drafts/README.md](tasks/backlog/drafts/README.md) for the controlling sequence and [the Rails 7 gem audit draft](tasks/backlog/drafts/2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md).
 
@@ -79,7 +79,7 @@ The current branch review and draft work packages preserve some of the implement
 
 ## Task tracking
 
-- The controlling draft sequence is [tasks/backlog/drafts/README.md](tasks/backlog/drafts/README.md). It prioritizes the Ruby 3.3.14 commit/push, then Rails 7 dependency maintenance, then modernization-branch reconciliation and migration-dependent work.
+- The controlling draft sequence is [tasks/backlog/drafts/README.md](tasks/backlog/drafts/README.md). The Ruby 3.3.14 VM rollout is now owner-confirmed complete; the next maintenance item is the Rails 7 dependency audit, followed by modernization-branch reconciliation and migration-dependent work.
 - The Rails 7 dependency audit is now represented by `tasks/backlog/drafts/2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md`.
 
 - There are **no active implementation tasks** after retiring stale task files on 2026-11-30.
@@ -136,3 +136,8 @@ Keep ACDA distinct from the WVU Knapsack data migration. Knapsack may be one of 
 The immediate ACDA sequence is Ruby 3.3.14 runtime commit/push, then gem security/compatibility maintenance on the existing Rails 7 baseline. The PostgreSQL/ActiveRecord modernization remains a later, separately sequenced workstream. Rails 8 is deferred until the Rails 7 baseline and modernization state are understood. Existing draft documentation work should record the discovery architecture and source boundaries without reopening the settled Blacklight preference.
 
 The immediate ACDA runtime work is Ruby 3.3.14 on the current Rails 7 baseline. Do not carry forward the superseded Ruby 3.4.13 target in ACDA task planning. Any shared Hydra Head runtime coordination is a separate, narrowly scoped operational check and must be based on the actual runtime and deployment path of each affected application. The Hydra Head sites are being retired and their transition arrangements are already in place; do not create individual site wikis or a broad inventory project. ACDA remains a separate standalone Blacklight application.
+
+
+## DevOps runtime rollout confirmation — 2026-12-03
+
+The owner reports that DevOps updated ACDA on both its development and production VMs with the Ruby runtime change. The project target was Ruby `3.3.14`. ACDA's database is PostgreSQL; it does not share Library Directory's MySQL 8.4.13.1 update. The exact deployed image/build identifiers and runtime command output have not yet been recorded here. The ignored `hydra/Gemfile.lock` policy remains an independent reproducibility issue and is not resolved merely by the VM rollout.
