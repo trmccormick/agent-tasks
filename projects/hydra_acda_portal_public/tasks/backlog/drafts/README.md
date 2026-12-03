@@ -96,6 +96,7 @@ Production data migration, cutover, and deployment require separate validation a
 | `2026-11-30-HIGH-ACTIVERECORD-MODEL-AND-BULKRAX-FACTORY-TESTS.md` | Sequence 4.1 | Depends on confirmed migration branch |
 | `2026-11-30-HIGH-IDENTIFIER-ASSIGNMENT-AND-UNIQUENESS.md` | Sequence 4.2 | Verify against current model and import path |
 | `2026-11-30-HIGH-BULKRAX-NON-HYRAX-UPGRADE-AND-VALIDATION.md` | Sequence 4.3 | Required regardless of architecture research |
+| `2026-12-03-HIGH-POST-IMPORT-JOB-RELIABILITY.md` | Sequence 4.4 | Verify import-triggered jobs, retries, and failure handling |
 | `2026-11-30-HIGH-RESTORE-LEGACY-URL-PREVIEW-AND-THUMBNAIL-BEHAVIOR.md` | Sequence 4.5 | Confirm current media pipeline first |
 | `2026-11-30-HIGH-SOLR-ACCESS-CONTROL-INDEX-SYNCHRONIZATION.md` | Sequence 4.6 | Verify model callbacks/indexing behavior |
 | `2026-11-30-HIGH-POSTGRESQL-MIGRATION-INTEGRITY-AND-CUTOVER-READINESS.md` | Sequence 4.7 | No cutover without explicit approval |
