@@ -6,7 +6,7 @@
 - Version numbers, constraints, "latest" values, security labels, and risk descriptions below must be checked against the current application Gemfile, Gemfile.lock, actual runtime, and vendor advisories.
 - Do not execute the old "Do Now" commands. No dependency update is authorized by this audit.
 - Project notes conflict on Rails patch version (7.0.8 vs 7.0.10) and Ruby patch version (3.3.2 vs 3.3.5). The baseline task must resolve these against the actual checkout/runtime.
-- The local MySQL update is reported complete; the recorded 8.4.10 → 8.4.13.1 values still require evidence. Deployment to `directorydev.lib.wvu.edu` is unconfirmed. Production is separate and not authorized for inspection or change by this audit.
+- The local MySQL update was recorded as `8.4.10` → `8.4.13.1`. On 2026-12-03 the owner confirmed DevOps applied the Ruby and MySQL updates to both development and production VMs. Exact live version/build output is not included in this task record; do not describe it as independently verified command output.
 - Use the current Rails 7 dependency baseline task and its reviewed report as the source for follow-up decisions. Preserve this file as historical input until the baseline has been reconciled.
 
 ---
@@ -170,3 +170,10 @@ The following items remain open for a future, explicitly resumed review; they ar
 **Completed today:** Ruby 3.3.14 Bookworm runtime changes were locally built and smoke-tested, committed, and pushed to application develop as 68dedd3 (Update Docker runtime to Ruby 3.3.14). This is a local validation and source-control checkpoint, not a remote deployment.
 
 **Resume rule:** When this project is picked up again, read the project README.md, status.md, this file, and tasks/drafts/README.md first. Start with the review items above; do not automatically dispatch or execute the draft tasks.
+
+
+## DevOps rollout update — 2026-12-03
+
+The owner confirms that DevOps has now updated both Library Directory VMs (development and production) with the Ruby and MySQL runtime changes. Record the intended versions from the project work as Ruby `3.3.14` and MySQL `8.4.13.1`. This supersedes earlier notes that remote rollout was unconfirmed. The exact deployed image/build identifiers and runtime command output are not attached here; obtain them only if needed for a later audit.
+
+Remaining review items are not deployment blockers by themselves: inspect lockfile dependency/platform changes, reconcile the Dockerfile `RAILS_VERSION=7.0.8` declaration with Rails 7.0.10 in the lockfile if that variable is used, and map default-branch Dependabot alerts to the actual `develop` dependency set. Do not repeat the completed Ruby/MySQL rollout.
