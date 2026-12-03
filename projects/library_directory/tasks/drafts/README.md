@@ -1,8 +1,8 @@
 # Library Directory — Draft Task Sequence
 
-**Last updated:** 2026-12-02
+**Last updated:** 2026-12-03
 
-This folder contains proposed work only. Every file remains a draft until the project owner reviews and approves it. A review-agent recommendation is not authorization to implement, deploy, commit, or push.
+This folder contains proposed work only. Every file remains a draft until the project owner reviews and approves it. A review-agent recommendation is not authorization to implement, deploy, commit, or push application changes.
 
 ## Project and environment boundaries
 
@@ -12,125 +12,100 @@ This folder contains proposed work only. Every file remains a draft until the pr
 | Development | Active application branch: `develop` | `directorydev.lib.wvu.edu` |
 | Production | Production application | `directory.lib.wvu.edu` |
 
-This is the **Rails 7 Library Directory** application. Version details in older project notes are historical planning values until confirmed against the application checkout and runtime.
+This is the **Rails 7 Library Directory** application. The application repository is `wvulibraries/library_directory`. The separate `databases` application and `databasesdev` host are not part of this project.
 
-**Separate application:** `databases` is not Library Directory. `databasesdev` is not a Library Directory environment and must never be used as its deployment target.
+The Ruby 3.3.14 Bookworm runtime checkpoint is committed and pushed to `develop` as `68dedd3`. Local Docker build and basic page smoke tests passed. No deployment to development or production is confirmed.
 
-## Draft inventory
+See the project `README.md`, `status.md`, and `NEEDS_REVIEW.md` for current context and evidence. The project wiki is the durable source for technical intent and operational detail; task files should stay short and link to it.
 
-The owner's original local drafts listing contained eight task/planning files plus this README. This review has also created a separate documentation-authoring draft, so the intended inventory is now nine task/planning files plus this README:
+## Draft inventory and synchronization
 
-| File | Intended role | Current planning disposition |
+The accessible `agent-tasks/main` tree currently contains **seven draft task files** plus this README:
+
+| File | Role | Disposition |
 |---|---|---|
-| `2026-12-02-rails7-dependency-baseline.md` | Read-only application/runtime/dependency baseline | Keep; first execution task |
-| `2026-12-02-safe-gem-security-bumps.md` | Assess candidate updates that may fit existing constraints | Narrow to assessment/recommendation; implementation tasks follow approval |
-| `2026-12-02-gem-constraint-updates.md` | Assess constraint changes and compatibility | Keep inspection-only; create individual follow-up tasks only after review |
-| `2026-12-02-RUBY-UPGRADE-ruby-3.3-to-3.4.md` | Ruby 3.4 upgrade proposal | Split into compatibility assessment and later implementation |
-| `2026-12-02-vulnerability-documentation.md` | Verify remediation evidence | Narrowed to read-only investigation; no document authoring |
-| `2026-12-02-vulnerability-remediation-documentation.md` | Write the verified remediation record | New follow-up draft; blocked by reviewed investigation findings |
-| `2026-12-02-directorydev-validation-and-rollout.md` | Validate one specifically approved change set in development | Keep; use only after local verification and deployment approval |
-| `2026-12-02-production-deployment-plan.md` | Production deployment/rollback planning | Keep planning-only; no production access or execution implied |
-| `2026-12-02-MODERNIZATION-roadmap.md` | Long-range modernization strategy | Retire as an execution task; preserve as a project wiki planning reference |
+| `2026-12-02-rails7-dependency-baseline.md` | Read-only baseline and discrepancy inventory | Keep; revise for commit `68dedd3` and current lockfile state |
+| `2026-12-02-safe-gem-security-bumps.md` | Assess advisory-backed updates within existing constraints | Keep; assessment only, after baseline review |
+| `2026-12-02-gem-constraint-updates.md` | Assess candidates requiring Gemfile constraint changes | Keep as a separate assessment; no implementation |
+| `2026-12-02-vulnerability-documentation.md` | Read-only security evidence investigation | Keep; include Dependabot alert scope and evidence |
+| `2026-12-02-vulnerability-remediation-documentation.md` | Write verified remediation record | Keep; blocked by reviewed investigation evidence |
+| `2026-12-02-directorydev-validation-and-rollout.md` | Validate a specifically approved development rollout | Hold until DevOps discussion and explicit owner approval |
+| `2026-12-02-production-deployment-plan.md` | Production deployment/rollback planning | Hold; planning only and downstream of development validation |
 
-**Repository synchronization note:** The two files `2026-12-02-RUBY-UPGRADE-ruby-3.3-to-3.4.md` and `2026-12-02-MODERNIZATION-roadmap.md` were present in the owner's local drafts listing but were not present on the accessible `agent-tasks/main` branch during this update. Their contents have not been recreated or modified here. Reconcile the local copies with the repository before treating this inventory as synchronized.
+Two files referenced in the earlier inventory — `2026-12-02-RUBY-UPGRADE-ruby-3.3-to-3.4.md` and `2026-12-02-MODERNIZATION-roadmap.md` — are **not present on the accessible main branch**. Do not recreate them from their filenames or assume their contents; reconcile the owner's local copies if they are still relevant.
 
-## Recommended sequence and review gates
+A separate wiki-creation task remains under `tasks/backlog/current/`. The owner has confirmed that the project wiki was built on application `main` and pulled to `develop`. The task's old claim that no wiki exists is stale. Do not rerun the wiki-creation work; reconcile and archive that task after its delivered files/acceptance criteria are confirmed.
 
-The sequence below is a dependency guide, not blanket authorization. Keep each execution task narrow. Put durable inventories, compatibility findings, environment facts, procedures, and decisions in the project wiki; tasks should reference those records rather than repeat them.
+## Completed checkpoint — 2026-12-03
 
-### 1. Establish the verified baseline
+- `Dockerfile` and `Dockerfile.dev` now use `ruby:3.3.14-bookworm`.
+- `Gemfile` now declares Ruby `3.3.14`.
+- `Gemfile.lock` was included in the commit and contains multiple gem version/dependency changes, not just a Ruby version update.
+- The lockfile platform list changed from `aarch64-linux` plus `x86_64-linux` to `x86_64-linux` only.
+- The Dockerfiles still set `RAILS_VERSION=7.0.8`, while the lockfile resolves Rails `7.0.10`. Determine whether that environment variable affects the image/build.
+- Local Docker startup and basic page smoke tests succeeded. This is not a full test-suite result or deployment confirmation.
+- GitHub reported 110 vulnerabilities on the repository's **default branch** at push time (4 critical, 24 high, 57 moderate, 25 low). This count does not prove all findings apply to `develop` or commit `68dedd3`.
 
-**Task:** `2026-12-02-rails7-dependency-baseline.md`
+## Recommended next sequence
 
-Read-only inspection of the actual application checkout and available local/development evidence. Record the exact branch, commit, Ruby/Rails versions, Gemfile and lockfile state, direct/transitive dependency inventory, and Docker/CI service versions. Distinguish observed facts from prior notes and unavailable evidence.
+### 1. Human-led local follow-up — no Qwen task needed
 
-**Wiki output:** update the canonical runtime/dependency baseline only after the findings are reviewed. Put discrepancies and unresolved evidence in `NEEDS_REVIEW.md`.
+Before another dependency update, review the committed lockfile diff and resolve the two runtime/build questions:
 
-**Gate:** owner reviews the baseline report before candidate changes are approved.
+- Confirm whether the lockfile must retain `aarch64-linux` for the actual local/CI/deployment environments.
+- Check whether `RAILS_VERSION=7.0.8` is consumed by the Docker build or startup process, given Rails `7.0.10` in the lockfile.
+- Keep the current commit intact while assessing; any correction should be a separate, narrowly scoped change.
+- Handle duplicate `rspec_junit_formatter` and `simplecov` Gemfile declarations as a small, separate setup cleanup. Do not bundle this with broad gem updates.
 
-### 2. Assess independent compatibility and security questions
+This work can be handled manually as ordinary maintenance unless an unexpected compatibility problem requires a dedicated task.
 
-After the baseline is available, these bounded assessments may proceed independently:
+### 2. Verify the Rails 7 baseline
 
-- **Safe gem candidates:** revise `2026-12-02-safe-gem-security-bumps.md` to verify advisories, installed versions, constraints, compatibility, and the proposed lockfile impact. Assessment only; no `bundle update`.
-- **Constraint changes:** `2026-12-02-gem-constraint-updates.md` remains inspection-only. Evaluate each gem independently; major migrations and UI changes need their own decisions.
-- **Ruby 3.4 compatibility:** create a separate assessment task from `2026-12-02-RUBY-UPGRADE-ruby-3.3-to-3.4.md`. Do not combine assessment with Gemfile edits, Docker rebuilds, or implementation.
-- **Vulnerability evidence:** extract a separate investigation task from `2026-12-02-vulnerability-documentation.md`. Verify MySQL local/development evidence and relevant Docker/CI advisories; do not write the remediation document in this task.
+Use `2026-12-02-rails7-dependency-baseline.md` only after the local checkpoint follow-up is understood. It is read-only: verify the actual `develop` checkout, commit, Ruby/Rails versions, Gemfile/lockfile, Docker/Compose and CI configuration. Record the lockfile changes already present in `68dedd3`; do not repeat them or run bundle updates.
 
-**Wiki output:** record verified dependency constraints, compatibility results, advisory references, and environment evidence in their canonical wiki locations. Do not duplicate full version tables in execution tasks.
+The lockfile's Rails version is `7.0.10`; the Dockerfile environment-variable discrepancy is an open question, not permission to change Rails. Keep Rails 7 as the current application baseline.
 
-**Gate:** owner reviews each assessment and chooses which specific changes merit follow-up tasks. No candidate version is approved merely because it appears in a draft or an outdated dependency report.
+### 3. Assess dependency candidates independently
 
-### 3. Create and review small implementation tasks
+After the baseline is reviewed:
 
-Create follow-up drafts only for changes approved after assessment. Keep independent upgrades separate unless evidence shows they form one coherent, low-risk change set. Each implementation task must name exact gems/files, compatibility rationale, expected lockfile scope, rollback considerations, and focused tests.
+- `2026-12-02-safe-gem-security-bumps.md`: assess candidates that fit existing Gemfile constraints and have verified advisory evidence.
+- `2026-12-02-gem-constraint-updates.md`: assess candidates that require constraint changes, one gem at a time. Major migrations and UI changes remain separate decisions.
+- Neither task may run `bundle update`, edit the Gemfile/lockfile, or implement a change.
+- The existing candidate tables in `NEEDS_REVIEW.md` are historical inputs, not an approved update list. Account for the gem versions already changed in commit `68dedd3`.
 
-Ruby 3.4 implementation is a separate task created only after the compatibility assessment is reviewed. It must not be bundled with unrelated gem updates.
+Create individual implementation drafts only for changes the owner approves after reviewing the evidence.
 
-**Gate:** each implementation draft receives its own review and explicit owner approval before moving from `tasks/drafts/` to the approved backlog.
+### 4. Investigate security evidence
 
-### 4. Verify implementation locally
+Use `2026-12-02-vulnerability-documentation.md` as a read-only investigation. Verify MySQL local/development status, Docker/CI image versions, applicable advisories, and the actual GitHub Dependabot alert records if available. The 110-alert push notice referred to the default branch; map findings to the affected branch and resolved versions before making claims about `develop`.
 
-Implement one approved task/change set at a time. Review the complete Gemfile.lock diff, run the specified tests, and record exact commit and evidence. Stop if the actual checkout differs from the approved task.
+The separate `2026-12-02-vulnerability-remediation-documentation.md` task remains blocked until the investigation report is reviewed and implementation evidence exists.
 
-**Gate:** owner reviews local test evidence and authorizes the specific development rollout.
+### 5. Development rollout — blocked pending DevOps discussion
 
-### 5. Validate the development deployment
+Do not dispatch or execute `2026-12-02-directorydev-validation-and-rollout.md` until the owner has discussed the deployment/runtime strategy with DevOps. The branch-to-host relationship does not prove that commit `68dedd3` is deployed. Any later rollout must identify one exact approved change set, use the agreed deployment procedure, and receive separate explicit owner authorization.
 
-**Task:** `2026-12-02-directorydev-validation-and-rollout.md`
+### 6. Production planning — downstream and separate
 
-Use this only for the exact approved and locally verified change set. Confirm the deployed commit and runtime on `directorydev.lib.wvu.edu`; record service versions, relevant smoke/feature checks, logs, and recovery information. Do not combine unrelated upgrades.
-
-**Gate:** owner reviews development evidence. Development success does not authorize production.
-
-### 6. Write remediation documentation from verified evidence
-
-**Task:** `2026-12-02-vulnerability-remediation-documentation.md`
-
-Use this separate documentation task only after the vulnerability investigation findings are reviewed. Author `docs/vulnerability-remediation.md` only from approved evidence. Clearly distinguish local completion, confirmed development deployment, unverified deployment status, and production status.
-
-**Wiki output:** preserve advisory references, verified remediation evidence, and remaining work in the security documentation and project tracking records.
-
-### 7. Prepare production planning
-
-**Task:** `2026-12-02-production-deployment-plan.md`
-
-Prepare a production-specific deployment, validation, monitoring, backup, and rollback plan for `directory.lib.wvu.edu`, based on the exact change set and observed production constraints available through authorized sources. If production runtime evidence is unavailable, identify it as a blocker rather than assuming parity with development.
-
-**Gate:** production deployment requires a separate, explicit owner authorization naming the exact change set and deployment window. This README and the planning task grant no production access or permission to deploy.
-
-## Independent modernization planning
-
-The modernization roadmap is strategic planning, not a prerequisite for the Rails 7 security/dependency work. Preserve it in the project wiki as a future-planning reference after reviewing its content and reconciling it with current architecture and priorities. Do not turn its multi-year or multi-system ideas into active execution tasks by implication.
+Keep `2026-12-02-production-deployment-plan.md` planning-only. It follows reviewed development evidence and the DevOps strategy discussion. No production inspection, deployment, or change is authorized by these drafts.
 
 ## Task and wiki responsibilities
 
-**Execution tasks should contain only:**
-- one bounded objective;
-- exact scope and exclusions;
-- prerequisites and stop conditions;
-- concrete actions and measurable acceptance criteria;
-- required evidence/report location;
-- links to the relevant wiki material.
+**Tasks contain:** one bounded objective, exact scope/exclusions, prerequisites, stop conditions, measurable acceptance criteria, evidence location, and links to relevant wiki pages.
 
-**The project wiki should contain:**
-- authoritative runtime and dependency inventories;
-- compatibility findings and technical rationale;
-- verified advisory/CVE references;
-- environment topology and deployment procedures;
-- durable decisions, unresolved questions, and modernization plans;
-- verified completion and deployment history.
+**The project wiki contains:** durable runtime/dependency inventories, technical rationale, compatibility findings, advisory references, environment topology, deployment procedures, and decisions.
 
-Use `NEEDS_REVIEW.md` for conflicts and unknowns. Prefer recent verified evidence over older claims, but do not silently erase historical records. Keep `status.md` concise and current.
+Use `NEEDS_REVIEW.md` for conflicts and unknowns. Preserve historical claims but label them; do not silently treat old candidate versions as current. Keep `status.md` concise and current.
 
-## Standard lifecycle and safeguards
+## Lifecycle and safeguards
 
-- Review each draft before approval; a review-agent GO is advice, not owner authorization.
-- Keep files in `tasks/drafts/` until the owner approves promotion.
-- Confirm repository, branch, commit, working-tree state, and target environment before any application work.
-- Never infer remote deployment from a branch-to-host association.
-- Do not call a dependency update a security fix without a relevant advisory and affected-version evidence.
-- Do not assume the newest release is compatible with Rails 7.
-- Review the complete lockfile diff, including transitive changes.
-- Do not perform production actions without separate explicit authorization.
+- All files in `tasks/drafts/` remain unapproved. Do not move them to backlog or active without the review and human approval gates.
+- Do not dispatch a task merely because it has an Agent Dispatch Interface.
+- Confirm repository, branch, commit, and working-tree state before application work.
+- Never infer deployment from branch-to-host mapping.
+- Do not call a dependency update a security fix without applicable advisory and affected-version evidence.
+- Review the complete lockfile diff, including platform changes and transitive dependencies.
+- No development rollout before DevOps discussion and separate owner authorization.
+- No production action without separate explicit authorization.
 - Do not modify the separate `databases` application or use `databasesdev` as a Library Directory target.
