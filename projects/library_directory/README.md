@@ -16,10 +16,11 @@
 |---|---|
 | `README.md` | This file — project context and domain knowledge |
 | `status.md` | Living document — progress tracking, completed work, active tasks, blockers |
-| `tasks/active/` | Tasks currently being worked on — read the task file to understand assignment |
-| `tasks/completed/` | Archived tasks organized by month — reference for patterns and decisions |
-| `tasks/backlog/` | Future work — not yet assigned |
-| `summaries/` | **Agent session data** — synthesis reports, test results, handoff documents |
+| `tasks/drafts/` | Proposed tasks awaiting independent review and human approval |
+| `tasks/backlog/` | Approved work awaiting assignment (currently includes `current/`) |
+| `tasks/active/` | Intended location for approved tasks in progress; create/populate when needed |
+| `tasks/completed/` | Intended archive location, organized by month; create/populate when needed |
+| `summaries/` | Intended location for agent reports and evidence; create/populate when needed |
 
 **Key Pattern**: Agents save synthesis reports to `summaries/` folder as `SYNTHESIS-[DESCRIPTION].md` BEFORE starting work. This allows data sharing between agents without copy-pasting from chat.
 
