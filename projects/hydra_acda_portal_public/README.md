@@ -9,6 +9,8 @@
 > **Bulkrax references:** [PR #1293](https://github.com/samvera/bulkrax/pull/1293) and [Using Bulkrax without Hyrax](https://github.com/samvera/bulkrax/wiki/Using-Bulkrax-without-Hyrax). LaRita's November 19, 1:03 PM Slack message said the PR was not merged yet; it was merged later that day (merge commit `6041819e0ef2c34f04c7a831f1b291343503a012`). ACDA's upgrade still requires version verification and application-specific testing.
 >
 > Keep ACDA and `wvu_knapsack` separate. Do not copy Knapsack dependency overrides, deployment instructions, paths, or configuration into this project.
+>
+> **Runtime rollout update (2026-12-03):** The owner confirms DevOps applied Ruby `3.3.14` to both ACDA development and production VMs. ACDA uses PostgreSQL, not MySQL; do not associate Library Directory's MySQL `8.4.13.1` update with ACDA. See `status.md` and `NEEDS_REVIEW.md` for remaining lockfile/dependency questions.
 
 ---
 
