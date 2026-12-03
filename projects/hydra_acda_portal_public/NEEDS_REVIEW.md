@@ -32,7 +32,7 @@ Short-list of items flagged for planning review or human decision.
 2. Proceed to the Rails 7 gem security/compatibility audit under the existing draft task.
 3. Keep the ignored lockfile policy/build-context question open and separate from the completed VM rollout.
 
-**Status**: IN PROGRESS — local runtime test passed; tracked commit/push remains pending. The 3.4.13 target in the original entry is superseded for this maintenance step.
+**Status**: OWNER-REPORTED DEPLOYMENT COMPLETE (2026-12-03) — DevOps applied Ruby 3.3.14 to both development and production VMs. The earlier commit/push-pending status is superseded; exact deployed commit/image identifiers and live runtime output are not recorded. The ignored lockfile policy remains OPEN.
 
 
 ### 2026-11-19 — Bulkrax PR #1293: non-Hyrax path docs and fixes
