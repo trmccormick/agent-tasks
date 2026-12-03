@@ -21,18 +21,15 @@ Plan accordingly:
 
 ## Required sequence
 
-### 1. Finish the Ruby runtime maintenance already tested locally
+### 1. Ruby runtime rollout — owner-reported complete (2026-12-03)
 
-The ACDA `develop` working tree has been tested locally with Ruby 3.3.14. The intended tracked change set is limited to:
-- `Dockerfile`
-- `Dockerfile.dev`
-- `hydra/Gemfile`
+The owner confirms DevOps applied the ACDA Ruby `3.3.14` runtime update to both development and production VMs. Do not dispatch a task to repeat the runtime change. The intended tracked files were `Dockerfile`, `Dockerfile.dev`, and `hydra/Gemfile`; capture exact deployed commit/image identifiers from DevOps if needed for a future audit.
 
-The ignored `hydra/Gemfile.lock` is not to be force-added as part of this change. The three tracked files still need the user's review, commit, and push. This is a runtime maintenance change only; it is not a production deployment.
+The ignored `hydra/Gemfile.lock` remains a separate open issue. Do not force-add it or assume that a successful VM rollout resolves clean-clone build reproducibility. ACDA uses PostgreSQL, not MySQL; do not apply Library Directory's MySQL update to this project.
 
 ### 2. Audit and update dependencies on the existing Rails 7 baseline
 
-After the Ruby runtime change is committed and pushed:
+The Ruby runtime rollout is complete according to the owner. Proceed with baseline/dependency review only after confirming the deployed `develop` commit and the actual dependency-resolution source; keep the ignored lockfile policy as a separate decision.
 - Establish the actual Rails version and dependency state on `develop`.
 - Review direct and transitive gems for security advisories, supported versions, and Rails 7 compatibility.
 - Separate urgent security fixes from routine upgrades and incompatible modernization changes.
@@ -105,7 +102,7 @@ Production data migration, cutover, and deployment require separate validation a
 | `2026-11-30-HIGH-DOCUMENTATION-PARTNER-CSV-INGESTION-AND-ASSET-PROCESSING.md` | Sequence 6 | Document full pipeline, not just Bulkrax |
 | `2026-11-30-MEDIUM-DOCUMENTATION-MAP-PUBLIC-PORTAL-USER-EXPERIENCE.md` | Sequence 5/6 | Documentation only; not a frontend implementation task |
 | `2026-11-30-MEDIUM-DOCUMENTATION-VERIFY-PROJECT-HISTORY-AND-EDUCATIONAL-MISSION.md` | Sequence 6 | Lower priority than runtime and dependency work |
-| `2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md` | Sequence 2 | New draft for immediate maintenance continuation |
+| `2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md` | Sequence 2 | Next maintenance candidate; verify deployed Ruby baseline and lockfile/dependency-resolution behavior first |
 
 ## Task lifecycle and safety
 
@@ -116,3 +113,8 @@ Production data migration, cutover, and deployment require separate validation a
 - Keep local development-only changes separate from approved runtime/dependency changes.
 - Preserve unresolved decisions in `NEEDS_REVIEW.md`; do not silently resolve historical conflicts.
 - No production deployment, destructive data operation, branch rewrite, or migration cutover without explicit approval.
+
+
+## 2026-12-03 runtime rollout reconciliation
+
+The Ruby 3.3.14 update is no longer a pending implementation/deployment step. Owner confirmation says DevOps applied it to both ACDA VMs. The next active planning priority is the Rails 7 gem audit. The lockfile ignore/build-context question remains open, and ACDA's PostgreSQL architecture remains separate from Library Directory's MySQL maintenance.
