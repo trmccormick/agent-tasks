@@ -133,7 +133,7 @@ The preferred modernization direction is to retain ACDA as a **standalone Blackl
 
 Keep ACDA distinct from the WVU Knapsack data migration. Knapsack may be one of ACDA's sources; ACDA is not being folded into Knapsack.
 
-The immediate ACDA sequence is Ruby 3.3.14 runtime commit/push, then gem security/compatibility maintenance on the existing Rails 7 baseline. The PostgreSQL/ActiveRecord modernization remains a later, separately sequenced workstream. Rails 8 is deferred until the Rails 7 baseline and modernization state are understood. Existing draft documentation work should record the discovery architecture and source boundaries without reopening the settled Blacklight preference.
+The ACDA Ruby 3.3.14 rollout is now owner-reported complete on both development and production VMs. Next, review and maintain dependencies on the existing Rails 7 baseline. PostgreSQL/ActiveRecord modernization remains a later, separately sequenced workstream. Rails 8 is deferred until the Rails 7 baseline and modernization state are understood. Existing draft documentation work should record the discovery architecture and source boundaries without reopening the settled Blacklight preference.
 
 The immediate ACDA runtime work is Ruby 3.3.14 on the current Rails 7 baseline. Do not carry forward the superseded Ruby 3.4.13 target in ACDA task planning. Any shared Hydra Head runtime coordination is a separate, narrowly scoped operational check and must be based on the actual runtime and deployment path of each affected application. The Hydra Head sites are being retired and their transition arrangements are already in place; do not create individual site wikis or a broad inventory project. ACDA remains a separate standalone Blacklight application.
 
