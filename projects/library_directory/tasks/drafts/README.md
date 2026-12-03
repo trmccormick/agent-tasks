@@ -18,7 +18,7 @@ This is the **Rails 7 Library Directory** application. Version details in older 
 
 ## Draft inventory
 
-The local drafts folder contains eight task/planning files plus this README:
+The owner's original local drafts listing contained eight task/planning files plus this README. This review has also created a separate documentation-authoring draft, so the intended inventory is now nine task/planning files plus this README:
 
 | File | Intended role | Current planning disposition |
 |---|---|---|
@@ -26,7 +26,8 @@ The local drafts folder contains eight task/planning files plus this README:
 | `2026-12-02-safe-gem-security-bumps.md` | Assess candidate updates that may fit existing constraints | Narrow to assessment/recommendation; implementation tasks follow approval |
 | `2026-12-02-gem-constraint-updates.md` | Assess constraint changes and compatibility | Keep inspection-only; create individual follow-up tasks only after review |
 | `2026-12-02-RUBY-UPGRADE-ruby-3.3-to-3.4.md` | Ruby 3.4 upgrade proposal | Split into compatibility assessment and later implementation |
-| `2026-12-02-vulnerability-documentation.md` | Verify remediation evidence and document confirmed results | Split investigation from documentation authoring |
+| `2026-12-02-vulnerability-documentation.md` | Verify remediation evidence | Narrowed to read-only investigation; no document authoring |
+| `2026-12-02-vulnerability-remediation-documentation.md` | Write the verified remediation record | New follow-up draft; blocked by reviewed investigation findings |
 | `2026-12-02-directorydev-validation-and-rollout.md` | Validate one specifically approved change set in development | Keep; use only after local verification and deployment approval |
 | `2026-12-02-production-deployment-plan.md` | Production deployment/rollback planning | Keep planning-only; no production access or execution implied |
 | `2026-12-02-MODERNIZATION-roadmap.md` | Long-range modernization strategy | Retire as an execution task; preserve as a project wiki planning reference |
@@ -84,7 +85,9 @@ Use this only for the exact approved and locally verified change set. Confirm th
 
 ### 6. Write remediation documentation from verified evidence
 
-Create a separate documentation task from the vulnerability investigation findings. Author `docs/vulnerability-remediation.md` only after the investigation is reviewed. Clearly distinguish local completion, confirmed development deployment, unverified deployment status, and production status.
+**Task:** `2026-12-02-vulnerability-remediation-documentation.md`
+
+Use this separate documentation task only after the vulnerability investigation findings are reviewed. Author `docs/vulnerability-remediation.md` only from approved evidence. Clearly distinguish local completion, confirmed development deployment, unverified deployment status, and production status.
 
 **Wiki output:** preserve advisory references, verified remediation evidence, and remaining work in the security documentation and project tracking records.
 
