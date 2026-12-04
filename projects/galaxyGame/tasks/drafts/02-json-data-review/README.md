@@ -13,3 +13,8 @@ The review should specifically investigate:
 Use the current wiki and verified code as authority. Record conflicts rather than silently choosing a source. Do not stage or commit raw JSON unless current project rules explicitly authorize it.
 
 This folder is not a dispatch queue. Individual tasks must be revalidated and narrowed before dispatch.
+
+
+## First task: capability and data definition
+
+Before implementation tasks are drafted, the first task in this phase must inventory the affected JSON schemas and assets, materials, blueprints, operational data, active-unit construction path, consuming code, recipes/BOMs, references, and existing tests. Identify what exists, what is inconsistent, what needs revision or design, and what manufacturing/build capabilities are missing. Derive bounded implementation and validation tasks from that evidence; do not edit raw JSON during this planning review without separate authorization.
