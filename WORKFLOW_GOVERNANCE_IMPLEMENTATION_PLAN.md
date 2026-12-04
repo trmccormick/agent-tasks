@@ -1,3 +1,5 @@
+> **Historical implementation proposal (2026-12-04).** This is a dated analysis/specification artifact, not an active workflow or dispatch instruction. Verify any proposed item against the current README, `rules/GUARDRAILS.md`, review guidance, and current templates before relying on it.
+
 # Workflow Governance Implementation Plan
 **Date:** 2026-10-19  
 **Agent:** Haiku (Governance Review)  
