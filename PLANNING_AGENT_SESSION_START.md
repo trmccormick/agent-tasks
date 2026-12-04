@@ -40,7 +40,7 @@ Agents are described along **two independent dimensions**. Confusing them causes
 6. **Preserve unrelated work.** Work on `main` unless told otherwise. Never reset, stash, discard or commit changes that are not yours.
 7. **Planning agents commit and push draft tasks only when the human tells them to; humans control approval gates** (GUARDRAILS Rule 12).  
    - When the human tells you to, commit and push a draft task so web-based review agents can read it from git; until then leave it uncommitted and say so
-   - You may NOT move tasks from `tasks/backlog/drafts/` to an approved backlog folder (human-only operation)
+   - You may NOT independently approve or promote drafts. After the human's final approval, Qwen may perform the separately assigned final path audit and `git mv` promotion described below.
    - You may NOT dispatch tasks to implementation agents (human + review agent decision)
    - Show what you committed and pushed, and wait for human approval before proceeding
 
