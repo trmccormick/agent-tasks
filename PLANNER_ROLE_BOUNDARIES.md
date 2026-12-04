@@ -1,3 +1,5 @@
+> **Historical role reference — not current authority (2026-12-04).** This file describes an older planner/executor split and lifecycle permissions. Follow `rules/GUARDRAILS.md`, `REVIEW_AGENT_GUIDE.md`, the selected task, and current project guidance instead. Responsibilities may overlap in one session; human dispatch and approval authority is not delegated by role labels.
+
 # Planner Role Boundaries
 
 **Effective**: 2026-10-20 (Workflow Update)
