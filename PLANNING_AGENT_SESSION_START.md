@@ -113,7 +113,7 @@ The final local planning agent must:
 
 If a readiness item genuinely cannot be verified, or a mandatory defect cannot be safely corrected within scope, leave it unchecked and STOP. Report exactly what is missing and what evidence or correction is required. Do not promote a task that still needs revision. If all items pass after verification/correction, complete the move immediately; do not pause for another approval.
 
-The human's final-pass handoff authorizes this specific safety-check and promotion assignment. The local planning agent does not make the approval decision; it verifies the task and executes the bounded move on success.
+The human's final-pass handoff authorizes this specific safety-check and promotion assignment. The designated checker does not make the approval decision; the human's handoff authorizes the check, and the checker verifies the task and executes the bounded move on success.
 
 **Approved backlog placement rule:** `current/` is the default destination for an approved standalone task. A separate workstream/phase folder is optional and should be used only for related tasks whose dependencies and dispatch/deployment order need coordination. Each such folder must contain a `README.md` defining purpose, scope, prerequisites, exact dispatch order, and deployment/release sequence or checkpoints. The README controls the sequence; never infer order from folder names or filenames. Do not create a phase folder just to categorize one task. Follow an established project-specific backlog README/SESSION_GUIDANCE when it documents a different layout.
 
@@ -155,7 +155,7 @@ The human's final-pass handoff authorizes this specific safety-check and promoti
    - The task creator or another designated planning agent addresses mandatory REVISE findings in the draft; revisions do not count as independent review.
    - The same reviewer may re-check its own findings for continuity when available. A different reviewer may be used for an additional independent cross-check; do not make either arrangement a fixed requirement.
    - After the required review coverage is complete, the human reviews the consolidated task and findings and gives explicit final approval or requests more work.
-   - Only after approval, assign a qualified local agent to perform the final repository-path/readiness check and promotion. Prefer an agent other than the task creator and prior reviewer when practical; disclose any overlap. Qwen is a suitable option, not the mandatory choice.
+   - Only after approval, assign a qualified agent with access to the actual repository to perform the final repository-path/readiness check and promotion. Prefer an agent other than the task creator and prior reviewer when practical; disclose any overlap. Qwen is a suitable option, not the mandatory choice.
    - If STOP: hold the task for human direction.
 
 ### Key Rule: Planners Do Not Self-Approve
