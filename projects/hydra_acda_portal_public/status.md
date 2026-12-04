@@ -157,7 +157,7 @@ The owner reports that DevOps updated ACDA on both its development and productio
 
 The owner supplied a screenshot of an ACDA public record page showing the main metadata column extending underneath the right-hand Chicago citation panel. The Contributing Institution value visibly overlaps citation text, and the citation panel is constrained to a narrow column. This is documented as a pre-existing UI issue, not as a confirmed regression from Ruby/Rails, PostgreSQL, or asset-pipeline changes.
 
-A focused draft now records the observed behavior and investigation/fix scope:
-- `tasks/backlog/drafts/2026-12-03-HIGH-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md`
+A template-compliant draft records the observed behavior, evidence boundary, investigation/fix scope, lifecycle gates, and acceptance criteria:
+- `tasks/backlog/drafts/2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md`
 
-The screenshot establishes the visible overlap but not its technical cause. Reproduction and inspection of the actual record-page markup, Bootstrap layout, and CSS are required before selecting a fix. Keep this issue separate from dependency maintenance and PostgreSQL/ActiveRecord modernization. No application code or production deployment was changed as part of documenting it.
+The screenshot establishes the visible overlap but not its technical cause. Reproduction and inspection of the actual record-page markup, Bootstrap layout, and CSS are required before selecting a fix. Keep this issue separate from dependency maintenance and PostgreSQL/ActiveRecord modernization. No application code or production deployment was changed as part of documenting it. The initial draft received a Stage 1 REVISE disposition and was replaced with a template-compliant revision on 2026-12-04; the revised draft still requires independent re-review.
