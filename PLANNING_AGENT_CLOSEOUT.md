@@ -1,12 +1,13 @@
 # Planning Agent Closeout and Workspace Maintenance
 
-For the planning session only. Research and implementation sessions use `SESSION_CLOSEOUT.md` and do none of this.
+For planning and coordination work. A session may also perform bounded research, review, or other responsibilities when its actual access, capability, context, and authorization support them. Use a separate session when independence, context isolation, access, or capacity makes that materially better. Other sessions use `SESSION_CLOSEOUT.md` for their closeout responsibilities; this file defines planning/maintenance duties, not an exclusive identity.
 Model-neutral: the role comes from the prompt, not the model. One session, one role.
 
 ## 0. What the planning session does and does not do
 
-- **Does:** read status, curate `status.md`, check `active/` and `backlog/`, plan, write tasks and dispatch prompts, keep the workspace in order, propose actions to the human.
-- **Does not:** run tests, edit application code, or do research or implementation itself. Write a task or dispatch prompt and hand it to a new research or implementation session. This also keeps the planning session's context short.
+- **Does:** read status and handoffs, reconcile current project documentation with verified findings, curate `status.md`, check `active/` and `backlog/`, plan, write thin task records, prepare dispatch prompts, and maintain traceability.
+- **May also:** perform bounded research, review, or implementation when the session has the required capability, access, context, and explicit authorization. Do not split work into separate sessions merely to preserve role labels; use separate sessions when independence, access, context isolation, or capacity genuinely requires them.
+- **Does not:** dispatch work, broaden scope, or make material decisions on the human's behalf.
 - **Context rule:** when the planning session gets long, end it with a handoff file (section 6) and start a new planning session from that handoff.
 - **Handoff file is primary continuity mechanism:** The next planning session reads your handoff file first to understand current state. status.md is a fast human-readable summary; the handoff file is the detailed technical record.
 - **Never without the human's approval:** deleting or archiving task files (Rule 29), moving a task that another session owns, committing or pushing (Rule 26).
