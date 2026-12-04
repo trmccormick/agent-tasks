@@ -206,83 +206,95 @@ specific mapping into general habit.
 
 ### Rule 12 — Task File Lifecycle
 
-Every task follows this exact path:
+Every task follows this path:
 ```
-tasks/drafts/ → (review agent assessment) → (human approval)
-  → tasks/backlog/[SUBFOLDER]/ → tasks/active/ → tasks/completed/[YYYY-MM]/
+tasks/backlog/drafts/ → (independent review) → (human approval)
+  → tasks/backlog/current/ OR documented workstream/phase folder
+  → tasks/active/ → tasks/completed/[YYYY-MM]/
 ```
 
 **Three gates in this lifecycle are non-negotiable:**
 
-1. **Draft Gate** (creation): New tasks start in `tasks/drafts/` with `status: draft`
-2. **Review Gate** (assessment): Independent review agent reads from git and returns GO/REVISE/STOP assessment
-3. **Approval Gate** (human): Only human approves move from `drafts/` to `backlog/` after review assessment
+1. **Draft Gate** (creation): New tasks start in the project's `tasks/backlog/drafts/` with `status: draft`.
+2. **Review Gate** (assessment): An independent reviewer reads the committed draft and returns GO/REVISE/STOP.
+3. **Approval Gate** (human): Only the human owner approves the move from `backlog/drafts/` to an approved backlog location and changes `status: draft` to `status: backlog`.
+
+**Default approved location:** `tasks/backlog/current/`. This is the normal destination after approval.
+
+**Optional workstream/phase folders:** A task may instead be approved into an existing folder such as `tasks/backlog/phase06-lava-tube-base/` only when it belongs to a coordinated group of related tasks whose order matters. Each such folder MUST contain a `README.md` that defines:
+- The workstream/phase purpose and bounded scope.
+- Entry prerequisites and dependencies, including blocking gates.
+- The exact task dispatch order (or explicit criteria for choosing among tasks).
+- The intended deployment/release sequence and verification checkpoints, where applicable.
+- What is explicitly out of scope and what completion unlocks next.
+
+The folder README is the authority for sequence. Do not infer sequence from folder names, filename dates, priority labels, or directory listing order. Do not create a workstream/phase folder merely to categorize one standalone task. A project may retain an established alternative layout when its own README or `SESSION_GUIDANCE.md` documents it; do not reorganize an existing project without owner approval.
 
 **Planning agents cannot skip these gates.** See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for the required procedure.
 
 **Task Folder Structure:**
 
-- `tasks/drafts/` — **New draft tasks only** (status: draft, awaiting review)
-  - Created by planning agents
-  - Committed and pushed when the human tells the planning agent to, so review agents can read it from git
-  - Cannot move to backlog/ without human approval after review agent assessment
-  - Filename: `YYYY-MM-DD-PRIORITY-TYPE-NAME.md` (same convention as backlog/active)
+- `tasks/backlog/drafts/` — **Unapproved draft tasks only** (`status: draft`)
+  - Created by planning agents.
+  - Committed/pushed only when the human asks, so independent reviewers can read the exact draft.
+  - Remain here through all REVISE cycles; the planner updates them in place.
+  - Cannot move to an approved backlog folder without a GO assessment and explicit human approval.
 
-- `tasks/backlog/[SUBFOLDER]/` — **Approved queue** (status: backlog, ready for implementation dispatch)
-  - Moved here ONLY after review approval + human authorization
-  - Approved tasks only. One subfolder per phase or domain (examples: `current`, `design`, `deferred-cleanup`, `procedural_generation`, `research`, `superseded`, `ui`, `ai-manager`). No `drafts` subfolder and no date folders.
-  - Implementation agents dispatch from here to active/
-  - Handoffs reference backlog location
+- `tasks/backlog/current/` — **Default approved queue** (`status: backlog`)
+  - The normal destination after human approval.
+  - Contains approved tasks that do not belong to a documented coordinated workstream/phase.
+  - Implementation agents dispatch from here to `tasks/active/`.
 
-- `tasks/active/` — **Work in progress** (status: active)
-  - Implementation agent has moved task here and begun synthesis report
-  - Work happens; agent moves to completed/ when done
+- `tasks/backlog/[WORKSTREAM_OR_PHASE]/` — **Optional sequenced work groups** (`status: backlog`)
+  - Use only for related tasks that need grouping and a defined order.
+  - A `README.md` is mandatory and defines purpose, scope, prerequisites, dispatch order, and deployment/release sequence/checkpoints.
+  - Dispatch according to that README; if it is missing or ambiguous, stop and ask the human rather than inventing an order.
 
-- `tasks/completed/` — **Finished work** (status: completed)
-  - Final resting place with completion report
+- `tasks/active/` — **Work in progress** (`status: active`)
+  - The assigned implementation agent moves the approved task here under the dispatch instructions.
 
-**CRITICAL ENFORCEMENT — Draft to Backlog Movement:**
-- ❌ **Agents CANNOT move tasks from `tasks/drafts/` to `tasks/backlog/`** — this operation is human-only
-- ❌ **Agents CANNOT self-approve draft tasks** — review agent + human approval required
-- ✅ **Only human may run: `git mv tasks/drafts/[FILENAME].md tasks/backlog/[SUBFOLDER]/[FILENAME].md`**
-- ✅ **Only human may change YAML status: draft → backlog in the moved file**
-- If a planning agent needs to update a draft task after review feedback, it updates the file in-place in `tasks/drafts/`. It commits and pushes the update only when the human tells it to; human still controls the move to backlog
+- `tasks/completed/` — **Finished work** (`status: completed`)
+  - Final resting place with a completion report.
 
-**Note**: This list is deliberately maintained. New subfolders may be added for distinct work domains, but `backlog/` does NOT use date-based folders.
+**CRITICAL ENFORCEMENT — Draft Approval and Backlog Placement:**
+- ❌ Agents CANNOT move a task from `tasks/backlog/drafts/` into an approved backlog folder or self-approve it.
+- ❌ A GO review is a recommendation, not approval or dispatch authorization.
+- ✅ Only the human owner authorizes the move and the YAML status change.
+- ✅ Default approval move:
+  `git mv tasks/backlog/drafts/[FILENAME].md tasks/backlog/current/[FILENAME].md`
+- ✅ If the task belongs to a documented workstream/phase, the human may instead approve it into that folder, provided its README defines the sequence.
+- The planner may revise a draft in place after review feedback. It must not move it or change its status to backlog.
 
 **Moving task files — correct method by location and source status:**
 
-**HUMAN-ONLY moves (approval gates):**
+**HUMAN-ONLY move (draft approval):**
 ```bash
-# Draft → Backlog (human approval required; planning agent cannot do this)
-# After review agent assessment + human approval of move:
-git mv projects/[project]/tasks/drafts/[FILENAME].md \
-       projects/[project]/tasks/backlog/[SUBFOLDER]/[FILENAME].md
-# Then manually edit the moved file: status: draft → status: backlog
-# Then commit: git add [moved-file]; git commit -m "approve draft: [FILENAME]"
+# After independent GO assessment and explicit human approval:
+git mv projects/[project]/tasks/backlog/drafts/[FILENAME].md \
+       projects/[project]/tasks/backlog/current/[FILENAME].md
+# For a documented workstream/phase, replace current/ with that exact folder.
+# Then edit the moved file: status: draft → status: backlog
 ```
 
-**AGENT-ONLY moves (per handoff dispatch):**
+**AGENT-ONLY moves (per explicit dispatch):**
 ```bash
-# Backlog → Active (per handoff dispatch; agent-executable)
-git mv projects/[project]/tasks/backlog/[SUBFOLDER]/[FILENAME].md \
+# Approved backlog → active:
+git mv projects/[project]/tasks/backlog/[BACKLOG_FOLDER]/[FILENAME].md \
        projects/[project]/tasks/active/[FILENAME].md
-# Then manually edit the moved file: status: backlog → status: active
-# Paste find output before proceeding (Step 0 requirement)
-
-# Untracked files: mv then git add (if task is newly created)
-mv /path/to/source /path/to/destination
-git add destination_path
+# Then edit the moved file: status: backlog → status: active
+# BACKLOG_FOLDER is normally current; use the exact documented workstream/phase folder when applicable.
 ```
+
+For an established project whose documented layout differs, follow its current project guidance and preserve the human approval boundary. Do not silently translate paths or reorganize folders.
 
 **After moving, always verify with find:**
 ```bash
 find <agent-tasks>/projects/[project]/tasks \
      -name "[FILENAME].md"
 ```
-Only ONE result should exist. If two appear, stop and report both paths to the human. Do not delete, move or overwrite either copy.
+Exactly ONE result should exist. If two appear, stop and report both paths to the human. Do not delete, move, or overwrite either copy.
 
-**Why**: `git mv` preserves history and stages atomically. Human controls approval gates (draft→backlog). Agents execute operational moves (backlog→active) per explicit handoff instructions.
+**Why**: `git mv` preserves history and stages atomically. The human controls draft approval and approved-folder placement; agents execute approved backlog-to-active moves only under explicit dispatch.
 
 A task in active/ with no completion report is abandoned — flag it.
 Never leave a task in active/ after work is done.
