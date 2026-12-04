@@ -2,10 +2,126 @@
 status: draft
 resume: false
 priority: HIGH
-type: implementation
-system_domain: FRONTEND
+type: bug-fix
+system_domain: OTHER
 mvp_alignment: OTHER
 local_worker_safe: false
+---
+
+## 🔴 Agent Dispatch Interface (Required — copy this EXACTLY to send to agent)
+
+**This section is MANDATORY and NON-NEGOTIABLE. Do not edit, abbreviate, paraphrase, or summarize.**
+Agents receive this exact text as the startup contract. Every word matters.
+
+**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill [project_name], [project], [BACKLOG_FOLDER] and [FILENAME] when drafting the task. Use `current` as the default [BACKLOG_FOLDER]; use the exact existing workstream/phase folder only when its README defines the sequence. Preserve any documented project-specific layout. At dispatch, the only substitution is `<agent-tasks>`. Change nothing else.
+
+```
+You are **Implementation Agent**.
+
+Project: WVU Libraries ACDA Portal
+Task: <agent-tasks>/projects/hydra_acda_portal_public/tasks/backlog/current/2026-12-03-HIGH-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md
+
+STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
+  Run from the agent-tasks repository root.
+
+  1. Inspect the source Git state:
+       git status --short -- projects/hydra_acda_portal_public/tasks/backlog/current/2026-12-03-HIGH-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md
+       git ls-files --error-unmatch projects/hydra_acda_portal_public/tasks/backlog/current/2026-12-03-HIGH-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md
+     If the source is not tracked, stage the source first:
+       git add projects/hydra_acda_portal_public/tasks/backlog/current/2026-12-03-HIGH-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md
+     Preserve all pre-existing changes; do not discard or overwrite them.
+
+  2. Move the task:
+       git mv projects/hydra_acda_portal_public/tasks/backlog/current/2026-12-03-HIGH-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md \
+              projects/hydra_acda_portal_public/tasks/active/2026-12-03-HIGH-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md
+
+  3. Verify the move:
+       git status --short
+       git ls-files --error-unmatch projects/hydra_acda_portal_public/tasks/active/2026-12-03-HIGH-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md
+       test ! -e projects/hydra_acda_portal_public/tasks/backlog/current/2026-12-03-HIGH-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md && test -f projects/hydra_acda_portal_public/tasks/active/2026-12-03-HIGH-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md
+     Confirm the source is absent, destination exists, and Git tracks the destination.
+
+  4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
+
+  5. Record Git-state inspection, any staging command, git mv, verification outputs, and YAML status change in the synthesis report. Do not begin investigation or implementation until Step 0 and the initial synthesis report are complete.
+
+If the task YAML has `resume: true`, read the Progress / Resume block first, continue from "Next step", and set `resume: false` when moving the file to `active/`. Do not restart the task.
+
+LIFECYCLE: backlog → active → completed
+  - Tracked file: git mv.
+  - New/untracked file: git add the source first, then git mv the source to the destination.
+  - Never use plain mv or cp for task lifecycle moves.
+  - Never leave stale copies in the source folder.
+  - Verify with: find agent-tasks/projects/hydra_acda_portal_public/tasks -name "2026-12-03-HIGH-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md"
+    Exactly ONE result should exist. Record this output in the synthesis/evidence report.
+
+READ FIRST (after Step 0), in this order:
+  1. <agent-tasks>/rules/GUARDRAILS.md
+  2. <agent-tasks>/projects/hydra_acda_portal_public/README.md
+  3. <agent-tasks>/projects/hydra_acda_portal_public/SESSION_GUIDANCE.md (if the project has one)
+  4. If [BACKLOG_FOLDER] is not current, read that folder's README.md and follow its dispatch/deployment sequence.
+  5. The task file. It holds what is specific to this task; the files above hold standing rules.
+
+CRITICAL: Save synthesis report as MD file to summaries folder BEFORE starting investigation.
+  Summaries path: <agent-tasks>/projects/hydra_acda_portal_public/summaries/
+  Filename pattern: YYYY-MM-DD-[TYPE]-[SHORT-DESCRIPTION].md
+  Update the report after Step 0/before investigation, after investigation/before implementation, and after implementation/verification.
+  In chat, provide only the report path and concise status; do not paste the report or raw command output.
+
+Closeout: follow SESSION_CLOSEOUT.md only.
+```
+
+**IMPORTANT: Do not modify or abbreviate the text above.**
+Copy it exactly as-is when dispatching this task to an agent.
+This is the startup contract — every element is required.
+
+Everything else (details, gotchas, acceptance criteria, implementation steps) is in the sections below.
+The dispatch interface above is ONLY the bootstrap instructions.
+
+---
+
+
+
+## 🟡 DRAFT STATUS NOTE (for tasks in tasks/backlog/drafts/)
+
+**This section applies ONLY if status: draft above.**
+
+This task is in draft status and awaiting independent review and human approval. It has NOT yet been approved for dispatch.
+
+**Current State**: In `tasks/backlog/drafts/` (committed only when the human directs)  
+**Next Step**: Independent review GO → Human approval → Move to `tasks/backlog/current/` by default, or to the applicable documented workstream/phase folder  
+**Do NOT dispatch to implementation agents** until the human has approved the move and the task is in its approved backlog location with `status: backlog`
+
+See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
+
+## 🟡 DRAFT REVIEW CHECKLIST (Human — before approving move from backlog/drafts/ to an approved backlog folder)
+
+**APPLIES ONLY IF status: draft above. Use this checklist BEFORE approving the move.**
+
+- [x] Acceptance Criteria are clear and measurable (reviewed by Gemini and Grok)
+- [x] Task scope is well-bounded (reviewed by Gemini and Grok)
+- [ ] Dependencies listed and verified against status.md (human/reviewer confirmation still required)
+- [x] No contradictions in the task specification identified by reviewers
+- [x] Architecture aligns with current codebase patterns (static repository review completed; runtime validation remains part of task)
+- [x] Review agent disposition is GO (Gemini and Grok returned GO)
+
+**Once ALL boxes are checked:** The human may approve by moving this task from `tasks/backlog/drafts/` to `tasks/backlog/current/` by default (or the documented workstream/phase folder) and changing `status: draft` to `status: backlog`.
+
+## 🔴 CRITICAL: Task Readiness Checklist (Human — before dispatching to implementation)
+
+**APPLIES ONLY IF status: backlog. STOP. Do not send this task to an agent until ALL boxes are checked.**
+
+- [x] Agent Dispatch Interface section above is complete and accurate (no placeholders)
+- [x] All Step 0-N instructions are clear and actionable
+- [x] Synthesis report template is provided (copy/paste ready)
+- [ ] No placeholder text remains in Implementation Steps
+- [ ] All file paths are verified to exist
+- [ ] Architecture Gotchas are specific (not generic)
+- [ ] Acceptance Criteria are measurable
+- [ ] Dependencies and Blocked/Blocks relationships are clear
+
+**Task is NOT READY until all checkboxes are completed.**
+
 ---
 
 # Draft Task: Diagnose and Correct ACDA Record-Page Citation Layout Overlap
@@ -177,6 +293,57 @@ Stop and report rather than proceeding if:
 - Existing unrelated working-tree changes would be affected.
 - Tests reveal unrelated failures or the issue persists after two focused correction attempts.
 - Browser/live-site access or test data is unavailable and blocks meaningful verification.
+
+---
+
+## 🔴 REQUIRED: Status Synthesis Report (Before Investigation or Implementation)
+
+After completing the dispatch Step 0 move and YAML status update, but before investigation commands, browser navigation, or application-file changes, create the initial **synthesis report** as a Markdown file. Step 0 Git commands are the only commands permitted before this initial report. Update the same report after investigation and before implementation, then again after implementation and verification.
+
+**Synthesis Report Template** (save as MD file; do not paste the report or raw command output into chat):
+```markdown
+## STATUS SYNTHESIS REPORT
+
+**Task**: 2026-12-03-HIGH-RECORD-PAGE-CITATION-LAYOUT-OVERLAP
+**Status**: backlog → active → completed
+**Date**: YYYY-MM-DD
+
+### Stage 1 — Initial understanding and Step 0
+[Record exact Step 0 Git commands/results, source/destination verification, YAML status, task objective, boundaries, unknowns, and planned evidence.]
+
+### Stage 2 — Investigation findings (complete before implementation)
+[Record verified source paths, investigation/reproduction evidence, root cause or unresolved status, proposed correction, exact edit paths, and test plan. Obtain human approval of the proposed approach before implementation.]
+
+### Stage 3 — Implementation and verification
+[After implementation, append actual changes, exact test commands/results, runtime evidence, acceptance disposition, documentation updates, and remaining issues.]
+
+### What I'm About to Do
+[2-3 sentences: the goal, verification method, and success criteria]
+
+### Files I'll Reference
+| File | Purpose | Status |
+|---|---|---|
+| `path/to/file` | [description] | [not started / pending / done] |
+
+### Prerequisites Completed
+- [ ] Step 0: Task file moved to active/ with git mv (find output recorded in this report)
+- [ ] Step 0: YAML status updated from backlog → active
+- [ ] Read README.md and applicable project guidance
+- [ ] Read this task file
+- [ ] Understand architecture gotchas and stop conditions
+
+### Expected Outcomes
+[Exact description of what "done" looks like]
+
+### Critical Gotchas I Will Avoid
+- [wrong approach] — instead [right approach]
+
+---
+
+**SYNTHESIS COMPLETE.** Ready to proceed only after required human approval.
+```
+
+In chat, provide only the report path and a concise status update. Do not start implementation until the investigation report is complete and the human has approved the proposed approach.
 
 ---
 
