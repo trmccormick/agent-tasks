@@ -1,3 +1,5 @@
+> **Historical triage procedure — retired (2026-12-04).** This Continue/DeepSeek/Copilot sequence, active-queue destination, and cleanup instructions are obsolete. Use wiki-first task modernization in `TASK_MODERNIZATION_AND_RETIREMENT.md`, the current task template, and `rules/GUARDRAILS.md`. Do not delete legacy task files as part of triage.
+
 📖 BACKLOG TRIAGE OPERATIONAL GUIDE
 Path: docs/new_agent/rules/TRIAGE_GUIDE.md
 
