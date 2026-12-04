@@ -575,6 +575,14 @@ git commit -m "chore: move [FILENAME] to completed/"
 **Blocks**: [task file name or "none"]
 **Related tasks**: [task file name or "none"]
 
+## Workstream / Phase Context (only when this task belongs to a documented phase)
+**Phase folder**: [exact backlog phase folder, or "none"]
+**Phase README**: [path to the phase README, or "none"]
+**Feature branch**: [exact project-repository branch name, or "N/A"]
+**Base/integration branch**: [exact base branch, or "N/A"]
+
+> A phase maps to exactly one feature branch. Every task in that phase is an increment on the same branch; do not create a branch per task. The phase README is authoritative for branch setup, task order, integration, and merge criteria. Follow project authorization rules for branch creation and merging.
+
 ---
 
 ## Progress / Resume
