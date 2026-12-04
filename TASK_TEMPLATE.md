@@ -17,14 +17,14 @@
 
 # ⚠️ TASK CREATION WORKFLOW:
 # NEW TASKS START IN projects/[project]/tasks/backlog/drafts/ WITH status: draft.
-# After independent review + explicit human approval, move to backlog/current/ by default.
+# After independent review + explicit human final approval, Qwen performs the final repository-path audit and git mv promotion to backlog/current/ by default.
 # Use a workstream/phase folder only when its README.md defines purpose, dependencies,
 # dispatch order, and deployment/release sequence. See Rule 12 in rules/GUARDRAILS.md.
 
 # Copy this file, rename it to describe the task, fill in all sections.
 # Delete these instruction comments before saving.
 # For NEW TASKS: Place in projects/[project]/tasks/backlog/drafts/ with status: draft.
-# For APPROVED TASKS: Human approval moves the task to tasks/backlog/current/ by default.
+# For APPROVED TASKS: After human final approval, Qwen verifies task paths against the project repository and moves the task to tasks/backlog/current/ by default using git mv.
 # If it belongs to a documented sequence, use that existing workstream/phase folder instead.
 # Such a folder requires README.md defining purpose, scope, prerequisites, dispatch order,
 # and deployment/release sequence/checkpoints. Do not create a folder for one standalone task.
