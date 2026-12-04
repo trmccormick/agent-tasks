@@ -273,11 +273,13 @@ The folder README is the authority for sequence. Do not infer sequence from fold
 
 **Moving task files — correct method by location and source status:**
 
-**FINAL QWEN REVIEW + PROMOTION (after human final approval):**
+**FINAL LOCAL SAFETY CHECK + PROMOTION (after human final approval):**
 
-The human's final approval authorizes a bounded Qwen assignment to verify repository paths and promote the draft. Qwen is the final repository-aware path checker and performs the move; this is not an implementation dispatch.
+The task must first pass the independent technical/specification review round and the Git-aware/repository review round. For public repositories, these may use independent reviewers such as Copilot, Perplexity, Gemini, ChatGPT, Claude, and Grok, selected according to the evidence each session can actually access. For private repositories that web-based reviewers cannot inspect, use a local Git-aware reviewer such as Haiku through GitHub Copilot in VS Code, or another qualified local reviewer with checkout access. These are distinct review rounds; a GO from one reviewer does not replace the other round.
 
-Qwen must:
+After those reviews and the human's final task review and explicit approval, Qwen or another designated local planning agent performs the final safety check and promotion. This agent is the final repository-aware readiness/path checker; this is not an implementation dispatch.
+
+The final local planning agent must:
 - Confirm the exact draft path, project repository, and intended destination from the task and project guidance.
 - Verify every concrete project-repository path cited as an existing file/directory against the current checkout. Distinguish verified paths from explicitly preliminary/conditional paths; correct inaccurate references in the task where justified by repository evidence.
 - Verify referenced project docs, dependencies, and any workstream README required for the destination. Do not invent paths or create a workstream folder.
