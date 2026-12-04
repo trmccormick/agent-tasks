@@ -18,6 +18,11 @@ Review the existing Rake task and test conventions before choosing the task name
 
 The Rake task is a validation harness for the HLT mission profile. It should make failures and unmet prerequisites visible so the mission and supporting systems can be corrected before the prototype launch is considered ready.
 
-Keep this scoped to the HLT Mk1 prototype and its first precursor mission. HLT Mk1 does not perform Venus or Titan harvesting; those are later HLT Mk2 and Mk3 programs after the Luna settlement is established and operating. Verify vehicle, payload, deployment, landing, robot capabilities, and mission dependencies against the current project wiki and code before writing execution tasks. Do not assume details that have not yet been validated.
+This is the experimental HLT Prototype, not the operational HLT Mk1. Its first task must define the prototype-specific vehicle, demonstration payload, satellite, sample robotic hardware, blueprints, materials, deployment/landing requirements, support equipment, and integrated test profile. Do not define the full operational Mk1 vehicle or the Luna precursor mission fleet here. HLT Mk1 is introduced in the subsequent Luna buildup precursor missions. Venus harvesting belongs to later HLT Mk2; Titan harvesting belongs to later HLT Mk3. Verify vehicle, payload, deployment, landing, robot capabilities, and mission dependencies against the current project wiki and code before writing execution tasks. Do not assume details that have not yet been validated.
 
 This folder is not a dispatch queue or authorization to implement or launch. Individual tasks must be reviewed and explicitly approved before dispatch.
+
+
+## First task: prototype capability definition
+
+The first task in this phase defines the prototype and demonstration mission hardware, blueprints, materials, payload, deployment/landing capabilities, support systems, and integrated Rake validation needs. It identifies existing versus missing capabilities and derives the implementation tasks. It must not silently expand the prototype into the later operational HLT Mk1 program.
