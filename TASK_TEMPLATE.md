@@ -583,6 +583,16 @@ git commit -m "chore: move [FILENAME] to completed/"
 
 > A phase maps to exactly one feature branch. Every task in that phase is an increment on the same branch; do not create a branch per task. The phase README is authoritative for branch setup, task order, integration, and merge criteria. Follow project authorization rules for branch creation and merging.
 
+## Development and Review Path
+**Task type**: [standalone fix on the established development branch | feature-phase increment]
+**Development branch**: [normally `develop` for standalone fixes; exact phase feature branch for phase work]
+**Local verification**: [specific local check or test]
+**Development VM review**: [pull `develop` / switch VM to phase branch / integrate phase branch into `develop` for final polish]
+**Review confirmation**: [who verifies the running application and what confirms the issue/feature is resolved]
+**PR target**: [normally `main`, subject to project guidance]
+
+> Standalone `current/` fixes normally follow: implement and verify locally → push the established development branch → pull onto the development VM → independent review of the running application → PR from `develop` to `main`. A phase keeps all increments on its one feature branch until feature review; the phase README chooses either VM review on that branch or integration into `develop` for final polish and verification. Then follow the normal PR/review process to `main`. These are planning instructions, not authorization to push, switch shared environments, merge, or deploy.
+
 ---
 
 ## Progress / Resume
