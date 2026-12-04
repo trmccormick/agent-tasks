@@ -1,6 +1,6 @@
 # Luna MVP and Solar-System Infrastructure
 
-**Priority:** Follows the HLT Mk1 prototype and its initial precursor-mission work  
+**Priority:** Follows the HLT Prototype demonstration; HLT Mk1 is introduced in this phase's Luna buildup precursor missions  
 **Status:** Draft workstream organization; mission, code, JSON, and Rake reconciliation required before implementation phases are defined
 
 The central objective is to establish Luna as a human-habitable and progressively industrializing base, then develop the Sol logistics infrastructure. The existing first-human-mission plan is substantially documented. Treat the current project wiki and verified code as the starting point; tune and reconcile the existing plan rather than replacing it wholesale.
