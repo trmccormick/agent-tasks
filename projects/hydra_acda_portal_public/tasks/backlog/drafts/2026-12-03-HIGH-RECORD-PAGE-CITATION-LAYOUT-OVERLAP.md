@@ -233,6 +233,59 @@ A read-only static review of the public application repository's `main` branch i
 
 These are repository-backed investigation leads, not a diagnosis or instruction to edit a particular file. The reproduction, DOM/computed-style inspection, and owner-approval gates below remain mandatory.
 
+## Cross-Hydra Application Analysis — Bootstrap 5 Migration Finding
+
+A comparative analysis of ACDA Portal against four other Hydra applications built from the same template (hydra-pec, hydra_mspl, hydra-iai, hydra-rockcards) reveals a **likely root cause: Bootstrap version mismatch and responsive grid misconfiguration**.
+
+### Record-Page Layout Comparison
+
+**ACDA Portal (Bootstrap 5.1):**
+```erb
+<div id="content" class="col-lg-9 col-md-8 show-document">
+  ...document metadata...
+</div>
+<div id="sidebar" class="col-lg-3 col-md-4">
+  ...Chicago citation...
+</div>
+```
+- **Large screens (lg, ≥992px):** 9+3=12 columns ✓
+- **Medium screens (md, 768–991px):** 8+4=12 columns ✓
+- **Small screens (<768px):** Both revert to 100% width, causing horizontal overlap ⚠️
+
+**Other Hydra applications (hydra-iai, hydra_mspl, hydra-pec, hydra-rockcards — Bootstrap 4):**
+```erb
+<div id="content" class="col-md-9 col-sm-8 show-document">
+  ...document metadata...
+</div>
+<div id="sidebar" class="col-md-3 col-sm-4">
+  ...sidebar content...
+</div>
+```
+- **Medium screens (md, 768–1199px):** 9+3=12 columns ✓
+- **Small screens (sm, 576–767px):** 8+4=12 columns ✓
+- **No overlap at any breakpoint**
+
+### Finding
+
+ACDA Portal is the only application using Bootstrap 5. It defines responsive columns only for `lg` and `md` breakpoints, but provides no explicit sizing for Bootstrap 5's smaller breakpoints (sm, xs). The other Hydra applications use Bootstrap 4's `col-md` / `col-sm` pattern, which provides explicit handling at all responsive sizes.
+
+**Bootstrap version:** Confirmed in `/hydra/Gemfile` line 35: `gem "bootstrap", "~> 5.1"`
+
+### Hypothesis for Implementer
+
+The overlap occurs on medium and smaller viewports because ACDA Portal's show page does not define responsive column sizing for Bootstrap 5's smaller breakpoints. When the viewport is <768px, Bootstrap 5 collapses both `col-lg-9` and `col-lg-3` to their block default (100% width), causing metadata and citation to stack horizontally and overlap.
+
+### Suggested Investigation Path
+
+1. **Confirm the Bootstrap 5 breakpoint behavior** in a local development environment by inspecting computed grid classes at various viewport widths (1440px, 1200px, 1024px, 768px, 576px, 375px).
+2. **Check whether other ACDA-specific CSS rules** (particularly in `hydra/app/assets/stylesheets/partials/_custom.scss`, such as the existing `.document-metadata { width: 100%; overflow: hidden; }` rule) exacerbate the problem by preventing natural wrapping.
+3. **Consider solutions aligned with Bootstrap 5 patterns:**
+   - Add explicit responsive sizing for smaller breakpoints (e.g., `col-sm-12 col-md-8 col-lg-9` for content, `col-sm-12 col-md-4 col-lg-3` for sidebar to stack on mobile and share space on tablet+).
+   - Adjust breakpoint thresholds in the show.html.erb layout OR
+   - Add targeted media-query overrides in `_custom.scss` that force appropriate stacking or width constraints at ACDA's intended breakpoints.
+
+**This analysis does not constitute a diagnosis or instruction to edit code.** It provides context from known, working Hydra applications. The implementer must still follow Steps 1–4 above (reproduction, DOM inspection, owner approval) before making any changes.
+
 ## Preliminary candidate paths — verify before editing
 
 These paths came from the initial investigation notes and are not confirmed. Verify each against the current repository tree; do not assume it exists or is active.
