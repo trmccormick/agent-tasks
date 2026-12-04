@@ -217,7 +217,7 @@ tasks/backlog/drafts/ → (independent review) → (human approval)
 
 1. **Draft Gate** (creation): New tasks start in the project's `tasks/backlog/drafts/` with `status: draft`.
 2. **Review Gate** (assessment): An independent reviewer reads the committed draft and returns GO/REVISE/STOP.
-3. **Approval Gate** (human): Only the human owner approves the move from `backlog/drafts/` to an approved backlog location and changes `status: draft` to `status: backlog`.
+3. **Approval Gate** (human): Only the human owner gives final approval. After that approval, Qwen performs the final repository-path audit and, when it passes, carries out the authorized move from `backlog/drafts/` to the approved backlog location and changes `status: draft` to `status: backlog`. The human approval and Qwen's final verification/move are separate steps.
 
 **Default approved location:** `tasks/backlog/current/`. This is the normal destination after approval.
 
@@ -236,7 +236,7 @@ The folder README is the authority for sequence. Do not infer sequence from fold
 
 **Task sizing and executor workload:** Keep each implementation task small, bounded, and independently reviewable wherever practical. A self-contained fix (for example, a focused CSS correction) belongs in the normal `current/` queue when it can be dispatched and verified on its own; it does not need a phase merely because it relates to a broader feature. Use a workstream/phase as a feature-level coordination and delivery plan when the overall outcome requires several tasks. Decompose that outcome into small task files, each with its own scope and acceptance criteria. The phase is not a single large assignment: dispatch one ready task at a time, review and verify its result, and only then dispatch dependent work. The README must make integration, verification, and deployment/release checkpoints clear. Parallel dispatch is permitted only when the README explicitly identifies tasks as independent and safe to run concurrently.
 
-**Planning agents cannot skip these gates.** See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for the required procedure.
+**Planning agents cannot skip these gates or perform the final promotion.** The human gives final approval; Qwen performs the separately assigned final path audit and move. See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for the required procedure.
 
 **Task Folder Structure:**
 
@@ -273,13 +273,27 @@ The folder README is the authority for sequence. Do not infer sequence from fold
 
 **Moving task files — correct method by location and source status:**
 
-**HUMAN-ONLY move (draft approval):**
+**FINAL QWEN REVIEW + PROMOTION (after human final approval):**
+
+The human's final approval authorizes a bounded Qwen assignment to verify repository paths and promote the draft. Qwen is the final repository-aware path checker and performs the move; this is not an implementation dispatch.
+
+Qwen must:
+- Confirm the exact draft path, project repository, and intended destination from the task and project guidance.
+- Verify every concrete project-repository path cited as an existing file/directory against the current checkout. Distinguish verified paths from explicitly preliminary/conditional paths; correct inaccurate references in the task where justified by repository evidence.
+- Verify referenced project docs, dependencies, and any workstream README required for the destination. Do not invent paths or create a workstream folder.
+- Confirm independent review disposition is GO and the human has explicitly approved promotion. If either is absent, STOP without moving or changing status.
+- Confirm the destination is `tasks/backlog/current/` by default, or the exact already-documented workstream/phase folder when applicable.
+- Use `git mv` from drafts to the approved destination, then change YAML `status: draft` to `status: backlog`.
+- Verify the source is absent, destination exists, Git tracks the destination, and exactly one task file with that filename exists under the project's tasks tree. Report the verified paths and command evidence.
+- Do not dispatch implementation, modify application code, commit, or push unless separately authorized.
+
 ```bash
-# After independent GO assessment and explicit human approval:
-git mv projects/[project]/tasks/backlog/drafts/[FILENAME].md \
+# After independent GO assessment and explicit human final approval:
+git mv projects/[project]/tasks/backlog/drafts/[FILENAME].md \\
        projects/[project]/tasks/backlog/current/[FILENAME].md
-# For a documented workstream/phase, replace current/ with that exact folder.
+# For a documented workstream/phase, use that exact existing folder instead.
 # Then edit the moved file: status: draft → status: backlog
+find projects/[project]/tasks -name "[FILENAME].md"
 ```
 
 **AGENT-ONLY moves (per explicit dispatch):**
