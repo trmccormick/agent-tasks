@@ -49,6 +49,18 @@ Reconcile the existing precursor-mission and first-human-mission plan against cu
 - projects/galaxyGame/handoffs/session_handoff_2026-06-21_LUNA_PRECURSOR_STEP5_MANIFEST_V2_AND_MASS_CAPACITY_GAP.md
 - projects/galaxyGame/handoffs/session_handoff_2026-07-01_PHASE_C_AND_LUNA_ISRU_DESIGN.md
 
+## Initial source-extraction findings
+
+These are useful starting findings, not a substitute for a full current-code and data audit:
+
+- **Initial equipment provisioning:** The deprecated 2026-06-21 provisioning task has an obsolete premise (it assumed a missing resources section), but its correction is useful: the existing luna_mission.rake seeds inventory from manifest required_hardware and consumables. Do not invent a new initial_equipment/resources section without schema evidence.
+- **Precursor manifest/profile:** The completed July 2026 profile/manifest tasks established data-driven phase/hardware mapping and task_affinity concepts. Their Titan/Venus delivery ordering and refuel assumptions are superseded. The July Phase 2 Rake synthesis explicitly says the ISRU step checked manifest outputs/presence rather than validating production quantities.
+- **Luna asset inventory:** The 2026-08-24 industrial-asset audit is a useful inventory lead for TEU Mk1, PVE Mk1, regolith printers, solar/RTG and power distribution, communications, CAR-300 deployment robots, HRV-400 harvesters, RPR-200 miners, and the ECR-300 lava-tube constructor. It also reported gaps/unknown provenance for some higher-mark extractors and a CAR-300 operational-data path convention mismatch. Recheck current files and schemas before relying on this inventory.
+- **Blueprint/operational-data loading:** The 2026-09-10 contract audit reported recursive blueprint and operational-data loaders rather than a settlement-specific manifest load list. Mission manifests still matter for mission cargo and initial inventory provisioning; do not confuse those two roles.
+- **ISRU simulation history:** The 2026-08-09 Luna MVP synthesis found no useful TEU/PVE output in the simulation at that time and identified power/day-night and blueprint connection-schema gaps. Current code now contains TEU/PVE estimates in LunaOperationsSimulationService and data-driven rate estimation in AIManager::ISRUEvaluator, but these paths differ and require current mass-balance/integration verification.
+- **Propellant research:** The 2026-07-24 propellant study states that its 0.1 extraction-rate multiplier is a game-economy scaling factor, not an engine performance equation. Do not use it to calculate hydrolox production or transport performance.
+- **Historical sequencing:** The 2026-07-01 handoff and older Luna documents include Titan-first and early Venus assumptions, and treat PSR mining as late. Retain only still-valid technical detail; do not carry those sequencing decisions forward.
+
 ## Existing code and validation entry points to inspect
 
 - galaxy_game/lib/tasks/lunar_precursor_mission_validation.rake
