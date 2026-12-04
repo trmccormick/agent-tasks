@@ -1,5 +1,30 @@
 # Agent-Tasks — Project Status & Task Tracking
-**Last Updated:** 2026-10-21 — Planning session complete. Stop Condition Enhancement task created (f51b060) for Review Agent assessment. Qwen Galaxy Game Task 2 implementation frozen behind review gate awaiting reviewer disposition + human authorization. Stability-first workflow dependency tree established; architectural expansion on hold pending Items 1-3 completion. Duplicate DASHBOARD-COMMAND-CENTER task identified (active + backlog); requires future investigation. Premium budget conservation mode active. See handoff: `handoffs/planning/2026-10-21-PLANNING-CLOSEOUT.md`
+**Last Updated:** 2026-12-04 — Agent-tasks workflow audit and documentation adjustments completed. Current direction: wiki-first for durable project knowledge, thin actionable tasks, backlog until explicit dispatch, and flexible agent selection based on actual capability/access. Retention policy remains OPEN in `projects/agent-tasks/NEEDS_REVIEW.md`; no retention periods or cleanup actions approved.
+
+
+---
+
+## 📝 Session Log — 2026-12-04 (Workflow Audit & Retention Review)
+
+**Objective**: Continue the agent-tasks workflow audit, align shared guidance with the current wiki-first / thin-task / backlog-first approach, and record the unresolved artifact-retention question.
+
+**Completed Work**:
+- Reviewed and adjusted shared workflow documentation, including `rules/GUARDRAILS.md`, `README.md`, `TASK_TEMPLATE.md`, `TASK_MODERNIZATION_AND_RETIREMENT.md`, planning and closeout guidance, review guidance, and model-selection documentation.
+- Clarified that durable design, architecture, and technical knowledge belongs in the relevant project wiki; task files remain focused execution contracts that link to that knowledge.
+- Clarified that approved tasks remain in backlog until explicitly dispatched; `active/` means execution has actually started.
+- Removed fixed model/provider routing assumptions in favor of capability, actual environment access, evidence needs, availability, and task fit. Older model-lineup and role-routing material is identified as historical where appropriate.
+- Kept review and closeout requirements proportionate to the task; removed assumptions that every task needs the same synthesis/reporting process.
+- Reviewed completed-task and handoff retention. Updated the existing OPEN entry, **2026-10-18 — Handoff rules conflict across docs**, in `NEEDS_REVIEW.md` with a 2026-12-04 addendum covering completed task files and session handoff/closeout files, archive timing, and preservation of useful history.
+- Confirmed retention remains undecided. No retention periods were adopted, no cleanup was authorized, and no task or handoff files were archived or deleted.
+
+**Task State**:
+- No agent-tasks implementation task was dispatched or moved to active as part of this review.
+- Existing backlog remains backlog pending explicit dispatch.
+- Project-specific unresolved needs continue to be tracked in `projects/agent-tasks/NEEDS_REVIEW.md`.
+
+**Commit / Verification**:
+- Retention note committed to `projects/agent-tasks/NEEDS_REVIEW.md` in commit `32f09af`; the updated entry was fetched again and verified on `main`.
+- This status update records the work; it does not authorize implementation, further cleanup, or changes to other projects.
 
 ---
 
