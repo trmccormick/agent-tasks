@@ -106,6 +106,17 @@ Record changed files, root cause, exact test commands/results, browser and viewp
 
 Stop for independent reviewer assessment before any commit/push or completion status change. Follow the repository's current review and authorization gates.
 
+## Repository inspection note from Grok / GitAware review
+
+A read-only static review of the public application repository's `main` branch identified these useful starting points for the implementer:
+
+- The application does not contain an application-level `hydra/app/views/catalog/show.html.erb` override. The record show page appears to rely on Blacklight 7.40 defaults and the application's component configuration; verify the active render path at runtime before drawing conclusions.
+- The custom stylesheet `hydra/app/assets/stylesheets/partials/_custom.scss` contains substantial metadata/layout styling, including wrapping and overflow rules and responsive media queries. Inspect its relevant selectors and their cascade alongside the actual rendered Blacklight markup.
+- The repository's Gemfile indicates Bootstrap `~> 5.1`; confirm the resolved version in the lockfile and the CSS actually loaded by the running application before relying on Bootstrap behavior.
+- `hydra/app/views/catalog/_document.html.erb` customizes document-card rendering and appears primarily index-oriented; do not assume it controls the record show page without runtime evidence.
+
+These are repository-backed investigation leads, not a diagnosis or instruction to edit a particular file. The reproduction, DOM/computed-style inspection, and owner-approval gates below remain mandatory.
+
 ## Preliminary candidate paths — verify before editing
 
 These paths came from the initial investigation notes and are not confirmed. Verify each against the current repository tree; do not assume it exists or is active.
