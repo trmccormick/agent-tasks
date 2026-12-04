@@ -198,7 +198,7 @@ After review agent has returned assessment:
 - [ ] All Step 0-N instructions are clear and actionable (not vague)
 - [ ] Synthesis report template is provided (copy/paste ready, not as example)
 - [ ] No placeholder text remains in Implementation Steps
-- [ ] All file paths are verified to exist
+- [ ] All concrete paths claimed as existing files/directories are verified against the repository; preliminary investigation leads are explicitly labeled as such
 - [ ] Architecture Gotchas are specific (not generic)
 - [ ] Acceptance Criteria are measurable
 - [ ] Dependencies and Blocked/Blocks relationships are clear
