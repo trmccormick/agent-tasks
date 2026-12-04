@@ -104,6 +104,14 @@ Production data migration, cutover, and deployment require separate validation a
 | `2026-11-30-MEDIUM-DOCUMENTATION-VERIFY-PROJECT-HISTORY-AND-EDUCATIONAL-MISSION.md` | Sequence 6 | Lower priority than runtime and dependency work |
 | `2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md` | Sequence 2 | Next maintenance candidate; verify deployed Ruby baseline and lockfile/dependency-resolution behavior first |\n| `2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md` | Sequence 0 / separate UI track | Pre-existing visible overlap; investigate actual cause before fixing; not assumed to be a Rails/Propshaft regression |
 
+## Approved task placement
+
+The drafts directory is `tasks/backlog/drafts/`; tasks here remain unapproved and are not dispatchable. After an independent review returns GO and Tracy explicitly approves the move, place a standalone approved task in `tasks/backlog/current/` and change its YAML status from `draft` to `backlog`.
+
+Do not create an ACDA phase/workstream folder just to categorize an individual task. If future ACDA work genuinely requires several related tasks to be dispatched and deployed in a defined sequence, first establish a workstream folder with a `README.md` defining its purpose, scope, prerequisites/dependencies, dispatch order, and deployment/release sequence or checkpoints. Until then, `current/` is the approved default.
+
+The shared rules in `../../../../rules/GUARDRAILS.md` Rule 12 and the repository-level `TASK_TEMPLATE.md` govern the common lifecycle; this README supplies ACDA's project-specific ordering and staffing constraints.
+
 ## Task lifecycle and safety
 
 - All files in this directory remain `draft` until Tracy approves them.
