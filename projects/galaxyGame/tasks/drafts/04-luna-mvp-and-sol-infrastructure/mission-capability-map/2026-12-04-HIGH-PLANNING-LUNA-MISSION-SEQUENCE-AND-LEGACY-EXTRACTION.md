@@ -68,6 +68,10 @@ These are useful starting findings, not a substitute for a full current-code and
 - galaxy_game/lib/tasks/isru_production_validation.rake
 - galaxy_game/lib/tasks/lunar_base_with_isru_pipeline.rake
 - galaxy_game/lib/tasks/multi_mission_lunar_base_pipeline.rake
+- galaxy_game/lib/tasks/lunar_base_pipeline.rake
+- galaxy_game/lib/tasks/luna_operations_simulation.rake
+- galaxy_game/lib/tasks/cislunar_infrastructure.rake
+- galaxy_game/lib/tasks/structures_assembly_validation.rake
 - Relevant mission services, missions_v2 profiles/manifests/tasks, and unit/production blueprints.
 
 The July precursor Rake sequence currently includes Titan/Venus delivery before Luna ISRU and L1/LEO checks. Treat that as a code/documentation conflict to reconcile, not as the current mission plan. The older ISRU scripts contain duplicated or stubbed production logic and hardcoded estimates; determine which parts are reusable before relying on their output.
