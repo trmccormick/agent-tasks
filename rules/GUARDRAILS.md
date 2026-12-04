@@ -217,7 +217,7 @@ tasks/backlog/drafts/ → (independent review) → (human approval)
 
 1. **Draft Gate** (creation): New tasks start in the project's `tasks/backlog/drafts/` with `status: draft`.
 2. **Review Gate** (assessment): An independent reviewer reads the committed draft and returns GO/REVISE/STOP.
-3. **Approval Gate** (human): Only the human owner gives final approval. After that approval, a designated local planning agent performs the final repository-path/readiness audit and, when it passes, carries out the authorized move from `backlog/drafts/` to the approved backlog location and changes `status: draft` to `status: backlog`. Prefer an agent other than the task creator and prior reviewers when practical; Qwen is eligible but is not mandatory. The human approval and final verification/move are separate steps.
+3. **Final-pass authorization gate (human):** After reviewing the consolidated task and review findings, the human authorizes the final pass by sending the revised draft to the designated final checker (normally Qwen) with the final-pass instruction. That handoff is the human's approval to promote this specific task if it passes verification; no second approval is required after a successful check. The final checker independently verifies readiness, corrects safe in-scope defects, and performs the authorized move. If a genuine blocker remains, the checker leaves the task in drafts and reports it; it does not ask for a redundant approval.
 
 **Default approved location:** `tasks/backlog/current/`. This is the normal destination after approval.
 
@@ -236,7 +236,7 @@ The folder README is the authority for sequence. Do not infer sequence from fold
 
 **Task sizing and executor workload:** Keep each implementation task small, bounded, and independently reviewable wherever practical. A self-contained fix (for example, a focused CSS correction) belongs in the normal `current/` queue when it can be dispatched and verified on its own; it does not need a phase merely because it relates to a broader feature. Use a workstream/phase as a feature-level coordination and delivery plan when the overall outcome requires several tasks. Decompose that outcome into small task files, each with its own scope and acceptance criteria. The phase is not a single large assignment: dispatch one ready task at a time, review and verify its result, and only then dispatch dependent work. The README must make integration, verification, and deployment/release checkpoints clear. Parallel dispatch is permitted only when the README explicitly identifies tasks as independent and safe to run concurrently.
 
-**Planning agents cannot skip these gates or perform the final promotion without the human's explicit approval.** The human gives final approval; a designated local planning agent performs the separately assigned final path/readiness audit and authorized move. Prefer an agent other than the task creator and prior reviewers when practical; Qwen is eligible but is not mandatory. See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for the required procedure.
+**Planning agents cannot skip review or infer final-pass authorization from a reviewer GO.** The human's explicit final-pass handoff is the approval trigger: sending the revised task to Qwen (or another named final checker) for the final pass authorizes that checker to promote the task if all checks pass. No additional approval is required after a successful final pass. See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" and `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`.
 
 **Task Folder Structure:**
 
@@ -263,9 +263,10 @@ The folder README is the authority for sequence. Do not infer sequence from fold
   - Final resting place with a completion report.
 
 **CRITICAL ENFORCEMENT — Draft Approval and Backlog Placement:**
-- ❌ Agents CANNOT move a task from `tasks/backlog/drafts/` into an approved backlog folder or self-approve it.
-- ❌ A GO review is a recommendation, not approval or dispatch authorization.
-- ✅ Only the human owner authorizes the move and the YAML status change.
+- ❌ Agents CANNOT infer promotion authorization from a reviewer GO or move a draft before the human's final-pass handoff.
+- ❌ A reviewer cannot promote a task as part of the review assignment.
+- ✅ The human authorizes promotion by sending the revised task to the designated final checker with the final-pass instruction.
+- ✅ Once that handoff is made, the final checker must perform the verified move if all checks pass; no second approval is needed.
 - ✅ Default approval move:
   `git mv tasks/backlog/drafts/[FILENAME].md tasks/backlog/current/[FILENAME].md`
 - ✅ If the task belongs to a documented workstream/phase, the human may instead approve it into that folder, provided its README defines the sequence.
