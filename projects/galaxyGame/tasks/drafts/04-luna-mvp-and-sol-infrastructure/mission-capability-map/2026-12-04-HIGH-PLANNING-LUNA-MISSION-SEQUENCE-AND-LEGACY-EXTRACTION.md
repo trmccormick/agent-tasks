@@ -61,6 +61,24 @@ These are useful starting findings, not a substitute for a full current-code and
 - **Propellant research:** The 2026-07-24 propellant study states that its 0.1 extraction-rate multiplier is a game-economy scaling factor, not an engine performance equation. Do not use it to calculate hydrolox production or transport performance.
 - **Historical sequencing:** The 2026-07-01 handoff and older Luna documents include Titan-first and early Venus assumptions, and treat PSR mining as late. Retain only still-valid technical detail; do not carry those sequencing decisions forward.
 
+## Extracted mission and equipment inventory leads
+
+The 2026-08-24 Lunar Industrial / Construction Asset State Audit and July 2026 precursor manifest work provide useful candidate groupings. Treat these as inventory leads, not approved payload assignments; recheck current blueprints, operational data, material inputs, and mission dependencies.
+
+| Capability grouping | Existing inventory leads from the older audit | Mission-planning use / caution |
+|---|---|---|
+| Power and comms | RTG, solar array/compact panels, Solar Expansion Rig, Planetary Umbilical Hub, Planetary Power Management Unit, power distribution hub, comms equipment | Early precursor deliveries can establish power and communications. Verify power capacity, deployment order, day/night support, and actual unit data. |
+| Landing and site preparation | Landing legs/radar, Surface Preparation Unit, landing-pad components | Verify which items support the HLT prototype landing versus later recurring cargo landings; do not assume a landing pad is mandatory until the profile confirms it. |
+| Robotic deployment and construction | CAR-300 deployment robot, SMR-500 surveyor, HRV-400 resource harvester, RPR-200 miner, ACR-100/200 space constructors, ECR-300 lava-tube constructor | Candidate precursor and continuing robotic assets. Verify which units can operate at the Marius Hills site, perform PSR access/mining, seal the lava tube, and construct structures. |
+| Habitat and storage | Inflatable habitat, greenhouse and general-purpose inflatable units; inflatable pressure and cryogenic tanks; multipurpose cryogenic storage; storage units | Supports human-readiness and imported gas/fuel storage. Early N₂/CH₄ remain Earth imports. Check tank compatibility and gas-specific storage requirements. |
+| Regolith processing and fabrication | TEU Mk1, PVE Mk1, regolith-shell printer, I-beam printing unit, 3D-printed I-beams and regolith panels | Candidate local material chain for settlement structures. Do not treat TEU/PVE regolith-volatiles processing as proof of PSR ice mining or water extraction. Verify inputs, yields, ports, power, and material recipes. |
+| Fuel and volatile handling | LOX tanks, methane tanks, multipurpose cryogenic storage, volatiles storage, inflatable gas storage | Candidate storage assets. The audit did not establish a complete H₂ cryogenic storage/transfer chain; identify the actual hardware and its compatibility. |
+| Robot support | Robot charging ports and support/storage units | Needed for continued robotic lava-tube and site work after crew arrival; map power and placement requirements. |
+
+The older mission profile groups work as power/comms, ISRU deployment, gas processing, and robot logistics/site hardening. Preserve these as documented capability groupings for comparison, but do not force every activity into one linear schedule. The July manifest also maps hardware by phase and uses task_affinity; that pattern can help connect delivered units to their intended mission tasks.
+
+**Critical distinction for the fuel plan:** the TEU/PVE assets in the older audit are regolith/volatile-processing equipment. Their presence does not prove that a dedicated PSR ice-mining system, water transport, water purification, or the full electrolysis-to-cryogenic-hydrolox chain exists. The first human mission's PSR mining equipment and supporting logistics must be explicitly identified.
+
 ## Existing code and validation entry points to inspect
 
 - galaxy_game/lib/tasks/lunar_precursor_mission_validation.rake
