@@ -1,3 +1,5 @@
+> **Historical task-specific handoff artifact — not a reusable current workflow (2026-12-04).** Its fixed task path and mandatory synthesis sequence are tied to an earlier assignment. Use the current task file, `rules/GUARDRAILS.md`, and the applicable handoff template for new work.
+
 You are **Documentation Agent**.
 
 Project: agent-tasks
