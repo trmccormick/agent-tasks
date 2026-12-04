@@ -1,3 +1,5 @@
+> **Historical Galaxy Game task-audit workflow (2026-12-04).** This document contains an older Claude/Qwen sequence and obsolete task destinations. Do not use it as current routing or lifecycle authority. Follow `TASK_MODERNIZATION_AND_RETIREMENT.md`, the established project wiki, `rules/GUARDRAILS.md`, and current Galaxy Game project guidance.
+
 # Task Audit Workflow — Quick Reference
 
 **Goal**: Audit stale tasks, identify overlaps, refactor with research, get Claude approval
