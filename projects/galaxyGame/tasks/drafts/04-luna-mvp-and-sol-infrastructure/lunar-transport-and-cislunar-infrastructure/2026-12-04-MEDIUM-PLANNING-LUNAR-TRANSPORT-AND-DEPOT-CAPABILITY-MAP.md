@@ -1,0 +1,47 @@
+---
+date: 2026-12-04
+status: draft
+priority: MEDIUM
+type: planning
+project: GalaxyGame
+---
+
+# Lunar Transport and Cislunar Depot Capability Map
+
+## Objective
+
+Map the post-arrival lunar transport and orbital infrastructure requirements, including the hydrolox/mass-driver logistics concept, L1 Depot, identical near-LEO Depot, and L1 shipyards.
+
+## Scope
+
+- Identify the capability and production thresholds needed before Luna can build and operate its own material transport.
+- Trace PSR water extraction, H₂/O₂ production, hydrolox conditioning and storage, and the equipment required to support transport.
+- Determine how mass-driver infrastructure and hydrolox-powered transports divide the work of moving lunar materials toward L1. Do not decide this from assumptions; evaluate the existing design notes and record open engineering questions.
+- Map cargo classes: bulk lunar materials, manufactured structural assemblies, propellant, and Earth-imported high-technology equipment.
+- Identify L1 receiving, storage, transfer, assembly, and maintenance needs.
+- Map construction of the L1 Depot first, then an identical near-LEO Depot, then L1 shipyards.
+- Identify which workstreams can progress concurrently and which are true dependencies.
+- Inventory existing station/depot construction Rake scripts and specs; do not add duplicate validation tasks without need.
+
+## Explicit exclusions
+
+- No application code or raw JSON changes.
+- No vehicle blueprint, engine, tank, mass-driver throughput, payload, or economic values invented.
+- Do not use HLT Mk1 as the lunar-built export transport.
+- Do not make Venus or Titan harvesting a prerequisite for the early hydrolox transport system.
+
+## Deliverables
+
+1. Capability and dependency map from first crew/H₂ production through regular lunar deliveries to L1.
+2. Imported vs lunar-manufactured components and material flow table.
+3. L1 → identical LEO → L1 shipyard construction requirements and concurrency map.
+4. Existing code, blueprint, operational-data, Rake, and test references.
+5. Candidate implementation feature boundaries; one future phase per coherent feature and one branch per phase.
+
+## Acceptance criteria
+
+- L1 Depot is first, near-LEO Depot second and identical in design, L1 shipyards third.
+- Hydrolox and mass-driver roles are both represented without prematurely fixing their detailed architecture.
+- The plan accounts for production, storage, transfer, maintenance, receiving, and material handling.
+- Concurrency and real dependencies are explicit.
+- No implementation is dispatched and no unverified quantities are asserted.
