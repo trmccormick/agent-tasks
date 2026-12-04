@@ -2,7 +2,7 @@
 
 **Purpose:** Dispatch the final local safety check for a revised task after the human has completed his review.
 **Authority:** The human's act of sending this prompt with the task details is explicit approval to promote that task if the checks pass. This is not a request for another approval.
-**Use:** Paste this prompt into the designated local planning-agent session (normally Qwen). Fill every placeholder before sending.
+**Use:** Paste this prompt into whichever session or agent is assigned the final-check role. Fill every placeholder before sending. The recipient may be the current planning session or a separate fresh session.
 
 ---
 
@@ -111,4 +111,4 @@ Do not ask the human to repeat approval after a successful final pass. Do not cl
 
 ## Outcome rule
 
-**The final-pass handoff is the approval.** Qwen does not need another approval to perform a successful promotion. He must stop only for a real failed or unverifiable requirement, not because the task author left checklist boxes unchecked or because he is waiting for a second authorization.
+**The final-pass handoff is the approval.** The designated final checker does not need another approval to perform a successful promotion. Stop only for a real failed or unverifiable requirement, not because the task author left checklist boxes unchecked or because another authorization is expected.
