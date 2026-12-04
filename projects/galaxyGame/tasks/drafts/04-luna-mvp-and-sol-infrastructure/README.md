@@ -1,33 +1,42 @@
 # Luna MVP and Solar-System Infrastructure
 
 **Priority:** Follows the HLT Mk1 prototype and its initial precursor-mission work  
-**Status:** Draft organization only; existing mission plan and implementation state require wiki/code review
+**Status:** Draft workstream organization; mission, code, JSON, and Rake reconciliation required before implementation phases are defined
 
-The central Luna objective is to complete the precursor missions and establish the infrastructure, equipment, logistics, and operational capabilities required for the first human mission to Luna.
+The central objective is to establish Luna as a human-habitable and progressively industrializing base, then develop the Sol logistics infrastructure. The existing first-human-mission plan is substantially documented. Treat the current project wiki and verified code as the starting point; tune and reconcile the existing plan rather than replacing it wholesale.
 
-The first-human-mission plan is already substantially documented. Treat the current project wiki and related project documentation as the starting point. Review and tune them against current code and mission assumptions; identify genuine gaps, conflicts, stale decisions, and missing links rather than replacing the existing plan wholesale.
+## Owner-confirmed mission and resource constraints
+
+- Each robotic precursor mission progressively brings equipment and infrastructure needed to make Luna human-habitable.
+- Initial N₂ and CH₄ are imported from Earth. No early precursor or first-human-mission requirement depends on Venus or Titan harvesting.
+- PSR ice mining begins with the first human mission. That mission brings the mining equipment and support needed to start extracting water; precursor missions may prepare power, access, storage, and other enabling infrastructure.
+- Water processing and electrolysis provide the planned H₂/O₂ production path. Hydrolox production supports the planned Luna-built transport and mass-driver logistics for moving lunar materials toward L1.
+- Robotic lava-tube sealing and development continue after crew arrival, in parallel with human operations, production, and industrial expansion.
+- Local methane production is later: HLT Mk2 brings Venus CO₂ and some supplemental N₂; CO₂ combines with PSR-derived H₂ through the Sabatier process. Venusian N₂ must not be assumed to satisfy the full nitrogen requirement.
+- HLT Mk3 later brings Titan hydrocarbons and N₂. Titan harvesting is not part of Mk1, early precursors, or first-human-mission readiness.
+- Major orbital milestones: L1 Depot first, an identical depot near LEO second, then L1 shipyards. This milestone order does not serialize all contributing work.
+
+## Planning workstreams
+
+- [Mission and capability map](mission-capability-map/README.md) — review the mission plan step by step, extract usable older task content, and map dependencies/concurrency to implementation, JSON, delivery/setup, and verification.
+- [Luna fuel production](luna-fuel-production/README.md) — determine when fuel-production parts arrive, what can be manufactured from local materials, and how production scales from first-crew PSR mining to hydrolox and later methane.
+- [Lunar transport and cislunar infrastructure](lunar-transport-and-cislunar-infrastructure/README.md) — map the hydrolox/mass-driver transport system and the L1 → identical LEO → L1 shipyard buildout.
 
 ## Precursor-mission work
 
-- Review the already documented precursor-mission sequence and its dependencies.
-- Inventory existing Rake scripts and determine which already exercise, validate, or run mission and settlement scenarios.
-- Reuse and improve existing scripts where appropriate; do not create duplicate Rake entry points without a demonstrated need.
-- Connect mission-profile testing to the systems and capabilities needed for the first human mission.
-- Keep the HLT Mk1 capability boundary clear. Venus and Titan harvesting are not Mk1 missions or prerequisites for the first human mission.
+- Inventory existing mission profiles, manifests, and Rake scripts before proposing replacements.
+- Reuse or extend existing verification entry points when appropriate; do not create duplicate Rake tasks without a demonstrated need.
+- Connect mission-profile validation to the actual mission outcomes and supporting systems. A successful script must verify real state changes or meaningful checks, not merely print a success message.
+- Preserve the distinction between required capabilities, preferred paths, and optional settlement approaches.
 
-## Settlement pathways and options
+## Phase and branch workflow
 
-There are multiple possible and optional ways to establish or expand the settlement. Preserve these as alternatives where the design allows them. Do not turn every documented option into a mandatory step in a single linear build sequence. Distinguish:
-- Required capabilities and infrastructure for the first human mission
-- Preferred or planned implementation paths
-- Optional settlement approaches and later expansion choices
+These planning folders are not themselves implementation phases. Once a coherent feature objective is ready for implementation, define one phase for that feature and assign it one feature branch. All bounded tasks within that phase stay on the same branch. Independent phases/workstreams may proceed concurrently when their dependencies allow. Do not create branches or dispatch implementation merely because these drafts exist.
 
-## Later vehicle programs
+## Source and authority rules
 
-Venus and Titan harvesting belong to later development after the settlement is established and operating:
-- HLT Mk2 is being developed specifically for Venus harvesting.
-- HLT Mk3 is being developed specifically for Titan harvesting.
-
-These are later vehicle programs, not prerequisites to the Luna precursor missions or first human mission. Keep their tasks in the appropriate later-development organization rather than mixing them into the Mk1/Luna readiness path.
-
-The former phase groupings are useful historical context, not a fixed implementation sequence. Keep tasks thin and wiki-linked, and do not dispatch work merely because it has been placed in this folder.
+- The current GalaxyGame wiki is the durable design/architecture reference.
+- Code wins when implementation and documentation conflict; record the discrepancy and evidence.
+- Older task files are source material only. Extract valid requirements, implementation discoveries, test coverage, and unresolved gaps; do not revive obsolete assumptions or old phase numbering.
+- Preserve filenames and metadata versioning conventions. Do not edit application JSON, blueprints, operational data, or runtime code during planning-only work.
+- Keep tasks thin, linked to wiki pages, and in draft/backlog until explicitly authorized.
