@@ -39,9 +39,9 @@
 
 ## Queued for Next Session
 
-**CSS Layout Issue — Ready for Qwen Implementation**
-- **Task file:** `2026-12-03-HIGH-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md` (draft)
-- **Status:** Awaiting Tracy's review/approval before dispatch
+**CSS Layout Issue — Draft revised after Stage 1 review; awaiting independent re-review**
+- **Task file:** `2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md` (draft)
+- **Status:** Stage 1 returned REVISE; revised task remains draft and requires independent re-review before owner approval/dispatch
 - **Scope:** Fix record metadata / citation panel overlap on ACDA record pages
 - **Estimated:** Bounded UI defect, narrow scope, no backend/data changes
 - **Type:** Qwen frontend task (unless escalation needed)
