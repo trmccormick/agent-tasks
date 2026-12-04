@@ -5,20 +5,23 @@
 **Purpose**: Shared responsibilities, authority, and evidence standards
 
 **Agent Selection Note**: Select reviewers and implementers based on actual repository access and capabilities available:
-- **Claude** — Read access on public repos; for private repos, needs files pasted/uploaded
-- **Grok** — Read access on public repos; for private repos, needs files pasted/uploaded
-- **ChatGPT** — Read/write access on private repos via GitHub integration; full implementation capability
+- **Claude** — Read access on public repos only
+- **Grok** — Read access on public repos only
+- **ChatGPT** — GitHub integration works for public repos and user's own repos; cannot access WVU private repos
 - **Perplexity, Gemini, Microsoft 365 Copilot** — No GitHub integration; specs review only (files pasted/uploaded)
-- **Local agents (Qwen, OllamaExecutor)** — Git access via local filesystem; full implementation capability
-- **Copilot in VS Code** — Local workspace access; full implementation capability
+- **Local agents (Qwen, OllamaExecutor)** — Full git access via local filesystem for all repos
+- **Copilot in VS Code** — Full local workspace access for all repos
 
-**Review Agent Routing — Git-Aware Reviewers When Possible:**
-- **Phase 1 (Draft → Review)**: Independent review by agent instance **different from the creator**. If the repo is public, prefer Claude or Grok (read access to context + code). If the repo is private, use ChatGPT (via GitHub integration with read/write) or use pasted/uploaded files with Perplexity/Gemini/Copilot. Assessment covers template conformance, scope clarity, evidence quality, feasibility, and actual codebase context when available.
+**Review Agent Routing — Repo Type Determines Access:**
+- **Phase 1 (Draft → Review)**: Independent review by agent instance **different from the creator**. 
+  - For **public repos**: Claude or Grok can inspect code directly, providing context-aware assessment.
+  - For **WVU private repos**: Use pasted/uploaded files with Perplexity/Gemini/Copilot (specs-only review), or use local agents/Copilot in VS Code (full code review).
+  - Assessment covers template conformance, scope clarity, evidence quality, feasibility, and actual codebase context when available.
 - **Phase 2 (Review Disposition)**: Reviewer issues GO/REVISE/STOP. If REVISE, coordinator routes findings to draft author for revision. If GO, coordinator promotes the draft from `drafts/` to `backlog/current/` and updates status to `active`.
 - **Phase 3 (Implementation)**: 
-  - **For public repos**: Any agent (Claude, ChatGPT, local agents) can implement from `backlog/current/`.
-  - **For private repos**: Use ChatGPT (GitHub integration with write access) or local agents (git-aware). Do not assign private-repo implementation to agents without commit capability.
-- **Why this order**: Independent review catches scope defects early; routing by repo type and actual access ensures reviews are thorough and implementation is executable.
+  - **For public repos**: Claude or Grok can implement from `backlog/current/` (if they have write access to your fork) or local agents/Copilot in VS Code.
+  - **For WVU private repos**: Only local agents (Qwen, OllamaExecutor) or Copilot in VS Code can implement. No web models can commit to WVU repos.
+- **Why this routing**: Independent review catches scope defects early; routing by actual repo access ensures reviews are thorough and implementation is executable.
 
 ---
 
