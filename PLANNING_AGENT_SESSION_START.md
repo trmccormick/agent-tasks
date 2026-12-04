@@ -65,21 +65,24 @@ You are a **local planning agent** or **local review agent**. The human will tel
 ### Full Task Lifecycle
 
 ```
-tasks/drafts/ → [git commit] → [review agent reads from git] → [human approves] 
-  → tasks/backlog/[SUBFOLDER]/ → tasks/active/ → tasks/completed/[YYYY-MM]/
+tasks/backlog/drafts/ → [git commit when human directs] → [independent review]
+  → [human approval] → tasks/backlog/current/ (default)
+  OR documented workstream/phase folder → tasks/active/ → tasks/completed/[YYYY-MM]/
 ```
 
 **Three critical gates prevent planners from bypassing review:**
 
-1. **Draft Gate** (you are here if creating tasks): Task starts in `tasks/drafts/` with `status: draft`
+1. **Draft Gate** (you are here if creating tasks): Task starts in `tasks/backlog/drafts/` with `status: draft`
 2. **Review Gate** (happens AFTER you commit): Independent review agent reads from git and returns assessment
 3. **Approval Gate** (human decides): Human reviews BOTH task file AND review assessment, then approves move to backlog
 
 **You (planning agent) CANNOT skip any of these gates.**
 
+**Approved backlog placement rule:** `current/` is the default destination for an approved standalone task. A separate workstream/phase folder is optional and should be used only for related tasks whose dependencies and dispatch/deployment order need coordination. Each such folder must contain a `README.md` defining purpose, scope, prerequisites, exact dispatch order, and deployment/release sequence or checkpoints. The README controls the sequence; never infer order from folder names or filenames. Do not create a phase folder just to categorize one task. Follow an established project-specific backlog README/SESSION_GUIDANCE when it documents a different layout.
+
 ### Procedure for Creating Draft Tasks
 
-1. **Create task file** in `tasks/drafts/[TASKNAME].md` with `status: draft` in YAML frontmatter
+1. **Create task file** in `projects/[project]/tasks/backlog/drafts/[TASKNAME].md` with `status: draft` in YAML frontmatter
    - Use TASK_TEMPLATE.md — ensure "DRAFT STATUS NOTE" section is included
    - Complete full task specification (all sections from template)
    - Fill in the "Draft Review Checklist" in the template with what you've verified (leave unchecked if not verified by you)
@@ -88,7 +91,7 @@ tasks/drafts/ → [git commit] → [review agent reads from git] → [human appr
 2. **Commit and push, only when the human tells you to** — this makes the task reviewable by web-based review agents. Until then leave the draft uncommitted and say so.
    ```bash
    cd <agent-tasks>
-   git add projects/[project]/tasks/drafts/[TASKNAME].md
+   git add projects/[project]/tasks/backlog/drafts/[TASKNAME].md
    git commit -m "draft task: [TASKNAME] [YYYY-MM-DD]"
    git push
    ```
@@ -128,7 +131,7 @@ tasks/drafts/ → [git commit] → [review agent reads from git] → [human appr
    - The review agent assesses scope, clarity, dependencies, architecture fit
    - The review agent returns assessment with GO/REVISE/STOP disposition
    - Human reviews assessment + task file, then:
-     - If GO: approves move to backlog/ by running `git mv tasks/drafts/[TASKNAME].md tasks/backlog/[SUBFOLDER]/[TASKNAME].md`
+     - If GO: the reviewer recommends approval only. The human decides the destination: default `git mv projects/[project]/tasks/backlog/drafts/[TASKNAME].md projects/[project]/tasks/backlog/current/[TASKNAME].md`; use an existing workstream/phase folder only when its README defines purpose, prerequisites, dispatch order, and deployment/release sequence.
      - If REVISE: returns to you with required changes; loop to step 1
      - If STOP: may close or defer task
 
