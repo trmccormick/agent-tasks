@@ -105,22 +105,6 @@ If any readiness item cannot be verified, leave it unchecked and STOP. Report ex
 
 The human's approval authorizes this specific final local safety-check and promotion assignment. The local planning agent does not make the approval decision; it verifies the approved task and executes the bounded move.
 
-### Final Local Safety Check and Draft Promotion
-
-This is the final repository-aware check after the independent review rounds and the human's final review. It is a distinct, bounded local planning-agent assignment—not implementation dispatch.
-
-The final local agent's responsibility is to:
-1. Verify the draft's exact source path and the intended destination against the live agent-tasks checkout and the project's documented task layout.
-2. Audit every concrete path in the task that claims to identify an existing project file or directory against the actual project repository. Check referenced README/session guidance, dependencies, and workstream documentation. Preserve paths explicitly labeled as preliminary leads; do not present them as verified. Correct inaccurate paths only when repository evidence establishes the correct path; otherwise flag the uncertainty.
-3. Confirm the reviewers' GO dispositions and the human's explicit approval are present in the handoff. A missing approval or unresolved mandatory review issue means STOP; leave the file in drafts with `status: draft`.
-4. Use `current/` for a standalone task. Use a workstream/phase destination only when its existing README defines purpose, prerequisites, dispatch order, and deployment/release sequence.
-5. After the checks pass, use `git mv` to move the file from `tasks/backlog/drafts/` to the approved destination and change YAML `status: draft` to `status: backlog`.
-6. Verify the source no longer exists, the destination exists and is tracked, and a `find` over the project's tasks tree returns exactly one copy. Report the paths and verification evidence.
-
-The final local planning agent must not implement the task, edit application code, dispatch an implementation agent, commit, or push as part of this promotion assignment unless separately authorized. If a path cannot be verified or the task needs substantive correction, report the finding and stop; do not promote a task that still needs revision.
-
-The human's approval is the authorization for this specific final local promotion assignment. The local planning agent does not make the approval decision; it verifies and executes the approved move.
-
 **Approved backlog placement rule:** `current/` is the default destination for an approved standalone task. A separate workstream/phase folder is optional and should be used only for related tasks whose dependencies and dispatch/deployment order need coordination. Each such folder must contain a `README.md` defining purpose, scope, prerequisites, exact dispatch order, and deployment/release sequence or checkpoints. The README controls the sequence; never infer order from folder names or filenames. Do not create a phase folder just to categorize one task. Follow an established project-specific backlog README/SESSION_GUIDANCE when it documents a different layout.
 
 **Phase/branch planning rule:** A phase is exactly one feature branch—not a collection of branches and not a long-lived label spanning multiple feature branches. Before drafting its task sequence, identify the project's base/integration branch and propose one exact feature-branch name. Record both in the phase README. Every small task in the phase is an increment on that same feature branch; do not assign a new branch per task. The README must describe the branch-level integration and completion criteria. The phase branch is merged only after all included tasks and integrated checks are complete, through the project's normal approval process. Follow project-specific branch policies and do not create, push, or merge branches without the required authorization.
