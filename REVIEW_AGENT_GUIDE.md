@@ -1,6 +1,6 @@
 # Review & Planning Agent Guide
 
-**Last Updated**: 2026-11-15  
+**Last Updated**: 2026-12-03  
 **Applies To**: Any agent performing planning, research, implementation, or review sessions  
 **Purpose**: Shared responsibilities, authority, and evidence standards
 
@@ -13,21 +13,30 @@
 - **Copilot in VS Code** — Full local workspace access for all repos
 
 **Review Agent Routing — Repo Type Determines Access:**
-- **Phase 1 (Draft → Review)**: Independent review by agent instance **different from the creator**. 
-  - For **public repos**: Claude or Grok can inspect code directly, providing context-aware assessment.
-  - For **WVU private repos**: Use pasted/uploaded files with Perplexity/Gemini/Copilot (specs-only review), or use local agents/Copilot in VS Code (full code review).
-  - Assessment covers template conformance, scope clarity, evidence quality, feasibility, and actual codebase context when available.
-- **Phase 2 (Review Disposition)**: Reviewer issues GO/REVISE/STOP. If REVISE, coordinator routes findings to draft author for revision. If GO, coordinator promotes the draft from `drafts/` to `backlog/current/` and updates status to `active`.
-- **Phase 3 (Implementation)**: 
-  - **For public repos**: Claude or Grok can implement from `backlog/current/` (if they have write access to your fork) or local agents/Copilot in VS Code.
-  - **For WVU private repos**: Only local agents (Qwen, OllamaExecutor) or Copilot in VS Code can implement. No web models can commit to WVU repos.
-- **Why this routing**: Independent review catches scope defects early; routing by actual repo access ensures reviews are thorough and implementation is executable.
+
+**For public repos:**
+- **Phase 1 (Draft → Specs Review)**: Independent web or local agent reviews using Claude/Grok (with code context from public GitHub) or web reviewers (pasted files, specs-only). Assessment covers template conformance, scope clarity, evidence quality, feasibility.
+- **Phase 2 (Disposition)**: Reviewer issues GO/REVISE/STOP. If REVISE, coordinator routes findings to draft author. If GO, promote `drafts/` → `backlog/current/`.
+- **Phase 3 (Implementation)**: Any agent with write access implements from `backlog/current/`.
+
+**For WVU private repos (three-stage review required):**
+- **Stage 1 — Specs Review (Web Reviewer)**: Independent agent (Claude, Grok, Perplexity, Gemini, Copilot via MS 365) reviews the pasted three-file package. Assessment covers template conformance, scope clarity, evidence quality, feasibility. Issues disposition: GO/REVISE/STOP. **No repo access; specs-only review.**
+- **Stage 2 — Technical Review (Different Local Agent)**: After Stage 1 GO, a **different local agent** (not the creator; e.g., Copilot in VS Code or OllamaExecutor) with full repo context reviews the draft against actual codebase patterns, guardrails, dependencies, and architecture. Issues final GO/REVISE/STOP. **Full repo access required.**
+- **Stage 3 (Promotion & Implementation)**: After Stage 2 GO, coordinator promotes `drafts/` → `backlog/current/`. Implementation agent (another local agent instance) implements and commits.
+
+**Why this routing**: For private repos, web reviewers catch spec/scope issues early without repo access; a second independent local agent verifies the draft against actual codebase context before moving to implementation, ensuring two layers of technical review.
 
 ---
 
 ## Independent Agent Reviews
 
-The agent instance that creates or materially authors a task is **not eligible to review that task**. It may revise the task in response to findings, but its own assessment is not an independent review and cannot count toward required reviewer coverage. Reviews must be performed by other agent instances. Prefer different models for perspective diversity when practical, but model diversity does not replace instance independence.
+The agent instance that creates or materially authors a task is **not eligible to review that task**. It may revise the task in response to findings, but its own assessment is not an independent review and cannot count toward required reviewer coverage. Reviews must be performed by other agent instances.
+
+**For WVU private repos**, two independent reviewers are required:
+- **Stage 1 reviewer** (web reviewer): Must be different from task creator. Performs specs-only review.
+- **Stage 2 reviewer** (local agent): Must be different from both task creator and Stage 1 reviewer. Performs full technical review with repo context.
+
+**For public repos**, one independent reviewer is sufficient (Claude, Grok, or web reviewer).
 
 The coordinator records each reviewer instance, model/provider when known, environment, actual access, evidence inspected, and disposition. Do not assume a model has a capability merely because another session using it had that capability.
 
