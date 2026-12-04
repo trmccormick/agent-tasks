@@ -98,3 +98,15 @@ Current operating preference (REPORTED by the human, 2026-12-04):
 - Another model or agent may be used when appropriate; reassess as models and capabilities change.
 
 This is a current preference only, not a fixed routing rule. In every case, the final-pass handoff itself authorizes the designated checker to promote the task on PASS, with no second approval required.
+
+
+## 2026-12-04 — Reassess model assignments when work stalls
+
+Current operating guidance (REPORTED by the human, 2026-12-04):
+- The human chooses models/tools based on the task, how quickly the result is needed, availability, cost, and observed progress.
+- If Qwen or another assigned model struggles, stalls, or produces weak results, consider switching to another model or tool rather than retrying indefinitely.
+- Difficulty may indicate that the task needs to be split into smaller bounded pieces, or that it is too broad or complex for the local model currently being used. It may also reflect missing context/access, a model/tool mismatch, or accumulated session context.
+- Diagnose the likely cause before choosing a response: switch to a better-fitting or stronger model, use another environment with the required access, supply missing evidence, start a clean session when context is the issue, or decompose/replan the work.
+- This is not a Qwen-only rule. Apply the same reassessment to any agent, model, or tool.
+
+This is a flexible operating principle, not a fixed model ranking or mandatory escalation sequence.
