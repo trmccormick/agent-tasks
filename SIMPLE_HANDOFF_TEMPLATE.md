@@ -22,7 +22,7 @@ Project: [project_name]
 
 Task file (backlog): <agent-tasks>/projects/[project_name]/tasks/backlog/[BACKLOG_FOLDER]/[TASKFILE].md
 
-If `[BACKLOG_FOLDER]` is a workstream/phase folder, read its `README.md` and follow its dispatch order before moving the task to active.
+If `[BACKLOG_FOLDER]` is a workstream/phase folder, read its `README.md` and follow its dispatch order before moving the task to active. If it is a phase, also use the exact feature branch recorded there; all tasks in that phase share that branch.
 
 READ FIRST:
 1) <agent-tasks>/README.md
