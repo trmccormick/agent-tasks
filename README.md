@@ -208,7 +208,7 @@ Post success confirmation to chat.
 - ✅ `find` check prevents hidden duplicates in backlog/active/ (common agent mistake)
 - ✅ status.md update keeps project tracking current (essential for continuity)
 - ✅ Synthesis report saves detailed findings (lets next agent understand your work)
-- ✅ `git diff --stat` approval gate prevents incomplete or unintended commits
+- ✅ Explicit human authorization protects commit and push boundaries
 - ✅ Chat confirmations create an audit trail of what was shipped
 
 **Step 4: Commit status.md update**
@@ -239,21 +239,22 @@ When you review an active task to assess completion status or add progress notes
    ```
 3. **Decide**: Is work 100% done?
    - **YES** → Move to completed/ (follow full Task Completion Workflow above)
-   - **NO** → Keep in active/, update notes, commit with message: `"task: Update progress notes — [brief status]"`
-4. **Commit**: Push task file updates to agent-tasks repo
+   - **NO, work is still being actively performed** → Keep in `active/` and record the next action and verified progress in the task/handoff.
+   - **NO, work is paused or no longer being actively dispatched** → Return it to the project's approved backlog location with a clear resume point and metadata.
+4. Do not commit or push automatically. Follow `rules/GUARDRAILS.md` Rule 26 and the human's explicit authorization.
 
 This pattern ensures task files stay current with progress across sessions without duplicate work.
 
 ---
 
 ### 🔬 REVIEWER / SYNTHESIS GATE Role
-**Typical Agent**: Claude (web) (Tier 1 + deep review), Gemini (web) (Tier 2 nuance), Perplexity (Tier 2 research)  
+**Possible agents**: Select reviewers by the actual evidence responsibility, capability, access, independence, availability, and risk. Model examples are not a mandatory roster.  
 **What it means**: Review executor's synthesis report before they implement. Catch architectural gaps, missing gotchas, or edge cases before code is written.
 
-**When synthesis reviews happen**:
-- EXECUTOR saves STATUS SYNTHESIS REPORT as MD file to summaries folder (after reading all prereqs)
-- REVIEWER reads synthesis report and task file
-- REVIEWER either:
+**When a pre-implementation review is required by the task, project guidance, risk, or human handoff**:
+- The assigned agent records a concise understanding/approach and the evidence it will verify
+- A reviewer checks the material points that could affect implementation
+- The reviewer returns a focused disposition; routine low-risk work does not inherit a universal synthesis gate.
   - ✅ **Approves** — "Looks good, proceed with implementation"
   - ❓ **Questions** — "I see you're using admin domain, but the gotchas say use tenant domain — did you catch that?"
   - ❌ **Rejects** — "You missed architecture point X. Re-read [file] section Y, then re-synthesize"
