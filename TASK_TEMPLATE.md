@@ -17,9 +17,9 @@
 
 # ⚠️ TASK CREATION WORKFLOW:
 # NEW TASKS START IN projects/[project]/tasks/backlog/drafts/ WITH status: draft.
-# After independent review + explicit human final approval, a designated local agent performs
-# the final repository-path/readiness audit and authorized git mv promotion to backlog/current/
-# by default. Prefer an agent other than the creator and prior reviewers when practical;
+# After independent review + human final review, the human sends the revised task to the
+# designated final checker with the final-pass prompt. That handoff authorizes promotion on PASS.
+# The checker verifies readiness and paths, then performs git mv to backlog/current/ by default;
 # Qwen is eligible but is not a mandatory choice. See Rule 12 in rules/GUARDRAILS.md.
 # Use a workstream/phase folder only when its README.md defines purpose, dependencies,
 # dispatch order, and deployment/release sequence.
@@ -168,11 +168,11 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 **This section applies ONLY if status: draft above.**
 
-This task is in draft status and awaiting independent review and human approval. It has NOT yet been approved for dispatch.
+This task is in draft status and awaiting independent review and the human's final review. It has NOT yet been approved for promotion or dispatch.
 
 **Current State**: In `tasks/backlog/drafts/` (committed only when the human directs)  
-**Next Step**: Independent review GO → Human approval → Move to `tasks/backlog/current/` by default, or to the applicable documented workstream/phase folder  
-**Do NOT dispatch to implementation agents** until the human has approved the move and the task is in its approved backlog location with `status: backlog`
+**Next Step**: Independent review GO → Human final review → Final-pass handoff to Qwen → Qwen verifies and promotes on PASS to `tasks/backlog/current/` by default, or to the applicable documented workstream/phase folder  
+**Do NOT dispatch to implementation agents** until Qwen has completed the authorized final pass, the task is in its approved backlog location, and it has `status: backlog`
 
 See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
 
