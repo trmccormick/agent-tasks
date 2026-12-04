@@ -27,7 +27,7 @@
 # Copy this file, rename it to describe the task, fill in all sections.
 # Delete these instruction comments before saving.
 # For NEW TASKS: Place in projects/[project]/tasks/backlog/drafts/ with status: draft.
-# For APPROVED TASKS: After human final approval, Qwen verifies task paths against the project repository and moves the task to tasks/backlog/current/ by default using git mv.
+# For APPROVED TASKS: After human final approval, a designated local agent verifies task paths against the project repository and performs the authorized move to tasks/backlog/current/ by default using git mv. Prefer a checker other than the creator/reviewers when practical; Qwen is eligible, not mandatory.
 # If it belongs to a documented sequence, use that existing workstream/phase folder instead.
 # Such a folder requires README.md defining purpose, scope, prerequisites, dispatch order,
 # and deployment/release sequence/checkpoints. Do not create a folder for one standalone task.
