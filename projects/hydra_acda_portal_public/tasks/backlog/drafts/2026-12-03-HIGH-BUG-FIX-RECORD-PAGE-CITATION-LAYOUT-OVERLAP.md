@@ -329,14 +329,34 @@ In chat, provide only the report path and concise status. Do not begin implement
 
 ## 🔴 REVIEW GATE — STOP BEFORE COMMITTING (MANDATORY)
 
-Do not commit, push, or mark the task complete until BOTH conditions are met:
+**You MAY NOT commit, push, or mark any task step as "complete" until BOTH of the following conditions are met:**
 
-1. An independent reviewer has issued a `GO` disposition for the implementation evidence.
-2. The owner has separately and explicitly authorized the particular operation. Commit authorization does not imply push authorization; completion authorization must also be explicit.
+1. **Reviewer has issued a GO disposition** — a reviewer has assessed your work and disposed it as one of: `GO`, `REVISE`, or `STOP`. See REVIEW_AGENT_GUIDE.md for reviewer authority definitions.
+2. **Human authorization** — Requires an explicit human message that authorizes commit (for example, 'commit it') and an explicit human message that authorizes push (for example, 'push it'). Authorization to commit does not imply authorization to push, and authorization to push does not imply authorization to commit.
 
-If review returns `REVISE`, correct the findings, re-test, and request review again. If review returns `STOP`, halt and await owner guidance.
+Confirming a command in an agent's own approval prompt counts as authorization only after a reviewer GO is on record and the human explicitly authorizes that particular operation; before a GO, a click does not authorize commit or push.
 
-The implementation agent may work locally and report evidence, but may not commit, push, or move the task to completed without the required reviewer GO and explicit owner authorization.
+### What This Means In Practice
+
+| You CAN do | You CANNOT do |
+|---|---|
+| Implement changes per task instructions | Commit/push/mark-complete without both conditions above |
+| Run tests and verify your changes locally | Assume reviewer GO is sufficient to proceed to commit |
+| Create synthesis and evidence artifacts | Proceed to the next task step if review disposition is REVISE or STOP |
+| Report results and request review | Override a reviewer's REVISE or STOP disposition |
+
+### Review-Gate Workflow
+
+1. **Complete all implementation and verification steps** listed below this section
+2. **Create evidence artifacts** (test output, synthesis reports)
+3. **STOP** — save all evidence in the synthesis/evidence report. In chat, provide only the report path and a concise update stating: *"Implementation and verification are complete. Requesting reviewer assessment."* Do not paste the report or raw command output.
+4. **Wait for reviewer disposition** (GO / REVISE / STOP)
+5. If **REVISE**: address the listed issues, re-test, return to step 3
+6. If **STOP**: do not proceed; await human guidance
+7. If **GO**: wait for an explicit human message that authorizes commit. Push needs a separate, later human message that authorizes push.
+8. Once **both** conditions are satisfied: proceed to Commit Instructions below
+
+> **This checkpoint is NOT optional.** It applies to all implementation tasks regardless of size or perceived risk. The reviewer does not commit directly; only the human authorizes commits.
 
 ## Acceptance Criteria
 
@@ -363,11 +383,33 @@ The implementation agent may work locally and report evidence, but may not commi
 
 ## Commit Instructions
 
-- No commit or push without independent reviewer GO and separate explicit owner authorization for each operation.
-- Use host Git commands, stage only specifically approved files, and never use `git add .`.
-- Do not deploy to production as part of this task.
-- Task lifecycle moves must use `git mv`, never plain `mv` or `cp`.
-- Follow the project's `SESSION_CLOSEOUT.md` after completion authorization.
+> ⚠️ **PRE-COMMIT CHECK**: Before running ANY of the commands below, confirm:
+> - [ ] Reviewer has issued GO disposition (not just pending)
+> - [ ] Human has explicitly authorized the command I am about to run (commit or push) in a message that names it
+> - [ ] Both conditions documented in your completion report
+>
+> If either condition is unmet, DO NOT proceed. Wait for the missing authorization.
+
+Run git commands on **host only** — never inside the Docker container:
+```bash
+git add [specific files only — never git add .]
+git commit -m "[type]: [spec/file name] — [brief description of root cause and fix]"
+git push
+```
+
+**Task file move on completion:**
+```bash
+# Tracked file (already committed): use git mv
+git mv projects/hydra_acda_portal_public/tasks/active/2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md projects/hydra_acda_portal_public/tasks/completed/[YYYY-MM]/2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md
+
+# New/untracked file: stage the source first, then move with Git
+git add projects/hydra_acda_portal_public/tasks/active/2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md
+git mv projects/hydra_acda_portal_public/tasks/active/2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md projects/hydra_acda_portal_public/tasks/completed/[YYYY-MM]/2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md
+
+git commit -m "chore: move 2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md to completed/"
+```
+
+No production deployment is included in this task. Follow `SESSION_CLOSEOUT.md` after completion authorization.
 
 ## Documentation
 
