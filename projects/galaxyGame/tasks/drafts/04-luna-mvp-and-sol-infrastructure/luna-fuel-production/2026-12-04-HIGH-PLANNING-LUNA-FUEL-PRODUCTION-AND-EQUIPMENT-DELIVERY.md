@@ -31,6 +31,14 @@ Integrate fuel production into the existing Luna mission plan by determining whe
 - Identify which existing Rake scripts/specs can validate extraction, electrolysis, fuel production, storage, and integrated mission readiness. Flag stubs and hardcoded yields.
 - Record unresolved quantities and physical design questions in the wiki/NEEDS_REVIEW rather than inventing values.
 
+## Current code-path evidence to reconcile
+
+- LunaOperationsSimulationService currently contains hardcoded TEU/PVE cycle estimates. Its PVE path calculates H₂ output from H₂O inventory, but the inspected feedstock-consumption path does not visibly subtract that H₂O.
+- AIManager::ISRUEvaluator reads deployed units, operational-data JSON, geosphere stored_volatiles, atmosphere gases, and power to estimate ISRU production rates. Its current methane-capability predicate looks for an atmospheric-processing unit with CH₄ in output_resources; verify whether any actual unit data expresses the intended CO₂ + H₂ Sabatier chemistry.
+- Manufacturing::MaterialProcessingService#complete_job can derive H₂O and other volatile outputs from geosphere stored_volatiles, but the inspected method does not visibly decrement the underlying Geosphere reservoir. Verify source depletion and prevent double extraction.
+- The existing Rake files isru_production_validation.rake and lunar_base_with_isru_pipeline.rake define duplicated/stubbed production calculations with hardcoded yields/gas ratios. multi_mission_lunar_base_pipeline.rake also contains hardcoded timeline/output assumptions. Do not treat these as authoritative production benchmarks.
+- The 2026-08-24 asset audit reported TEU/PVE Mk1, regolith printers, power/comms assets, and several lunar robots as existing inventory leads. Recheck current blueprints, operational data, materials, and schema compatibility before assigning them to a mission.
+
 ## Constraints
 
 - Planning and documentation only. Do not edit application JSON, blueprints, operational data, code, or Rake tasks.
