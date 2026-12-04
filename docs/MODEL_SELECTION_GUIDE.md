@@ -1,3 +1,5 @@
+> **Historical budget plan — not current model routing policy (2026-12-04).** This guide refers to a dated model lineup, pricing assumptions, and budget cycle. Do not use its fixed model assignments or thresholds as current instructions. Select agents per task using actual capability, access, urgency, availability, cost, reliability, and evidence needs; see root `MODEL_SELECTION_GUIDE.md`, `notes/AGENT_NOTES.md`, and `rules/GUARDRAILS.md`.
+
 # Model Selection Guide for Planning Agents
 
 **Purpose**: Decision framework for choosing which model to use for each work category, based on remaining premium budget and task type.
