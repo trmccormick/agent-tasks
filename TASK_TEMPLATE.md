@@ -195,7 +195,7 @@ After review agent has returned assessment:
 
 ## 🔴 CRITICAL: Task Readiness Checklist (final local verification before promotion; reconfirm before implementation dispatch)
 
-**The checklist must be independently verified by the final local planning agent after the human's final review and before the task moves out of drafts. It must remain complete before implementation dispatch. Do not assume human approval or reviewer GO means these boxes are satisfied.**
+**The checklist is completed by the designated final local checker after the human's review and final-pass handoff, before the task moves out of drafts. The checker owns this verification record: do not leave a box unchecked merely because the author did not check it. Verify each item against direct evidence; correct safe in-scope defects and re-verify. Human authorization or reviewer GO does not itself prove an item passes. The human's handoff of the revised task for the final pass authorizes promotion if all checks pass; no second approval is required.**
 
 - [ ] Agent Dispatch Interface section above is complete and accurate (no placeholders)
 - [ ] All Step 0-N instructions are clear and actionable (not vague)
@@ -206,7 +206,7 @@ After review agent has returned assessment:
 - [ ] Acceptance Criteria are measurable
 - [ ] Dependencies and Blocked/Blocks relationships are clear
 
-**Verification rule:** The final local planning agent (Qwen or another designated planning agent with repository access) checks each item against the actual task and repository. Mark a box complete only when supported by direct evidence. If any item is missing, inaccurate, or unverifiable, leave it unchecked, report the exact gap, and leave the task in `backlog/drafts/` with `status: draft`. Do not promote it until the gap is resolved and rechecked.
+**Verification rule:** The final local planning agent (normally Qwen, or another explicitly designated checker) checks each item against the actual task and repository. Mark a box complete when supported by direct evidence, even if the author left it unchecked. If a defect is safely correctable within the task's existing scope, correct it and re-verify before checking the box. If an item genuinely remains failed or unverifiable, leave it unchecked, report the exact gap, and leave the task in `backlog/drafts/` with `status: draft`. If all items pass, promote under the authorization already conveyed by the human's final-pass handoff; do not request another approval.
 
 **Task is NOT READY for promotion or implementation dispatch until all checkboxes are completed.**
 
