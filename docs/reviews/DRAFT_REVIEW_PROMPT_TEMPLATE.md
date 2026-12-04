@@ -37,7 +37,7 @@ Tier A and B use the same package. The only difference is how much the reviewer 
 
 ## Independence and evidence requirements
 
-- The task creator instance is excluded from the review roster. It may revise, but may not review or count toward coverage.
+- The task creator normally stays out of follow-up reviews. It may revise the task, but its assessment does not count as independent review. If availability makes creator participation unavoidable, obtain the human's direction and disclose the overlap.
 - Use separate agent instances for independent reviews; prefer distinct models where practical, without requiring a fixed lineup.
 - Supply GitHub repository paths, branch names, and commit hashes for repository-capable reviewers. Uploads are unnecessary when they can read those files directly.
 - For local VS Code/Copilot or Ollama sessions, state whether the review uses a local checkout or GitHub. Record exact checkout/branch/commit and whether uncommitted changes are visible.
@@ -60,7 +60,7 @@ Use a ZIP only when the reviewer cannot access the repository in the actual sess
 ## THE PROMPT (copy from here)
 
 ```text
-You are an INDEPENDENT REVIEW agent. Confirm you are a different agent instance from the task creator; the creator is not eligible to review or count toward review coverage. Task-specification review only. Do not execute the task, edit or create any file, commit, push, dispatch work, or write a replacement task. Return the review as text in this chat.
+You are an INDEPENDENT REVIEW agent. The task creator normally does not participate in follow-up reviews. If you created or materially authored this task, stop and tell the coordinator; do not present your assessment as independent unless the human explicitly directs an exception, in which case disclose the overlap and do not count it as independent coverage. Task-specification review only. Do not execute the task, edit or create any file, commit, push, dispatch work, or write a replacement task. Return the review as text in this chat.
 
 ASSIGNMENT
 - Draft under review: [TASK_FILE] (path in repo: [TASK_PATH])
