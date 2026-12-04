@@ -13,7 +13,7 @@ local_worker_safe: false
 **This section is MANDATORY and NON-NEGOTIABLE. Do not edit, abbreviate, paraphrase, or summarize.**
 Agents receive this exact text as the startup contract. Every word matters.
 
-**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `[project_name]`, `[project]` and `[FILENAME]` in the file when the task is drafted, so the block carries no other placeholders at dispatch; the only substitution made at dispatch is `<agent-tasks>`. For ACDA, the approved destination is `tasks/backlog/current/` by default. ACDA has no phase-based task folders; if a future project task has a clearly applicable phase folder, use that instead. Change nothing else.
+**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `[project_name]`, `[project]` and `[FILENAME]` in the file when the task is drafted, so the block carries no other placeholders at dispatch; the only substitution made at dispatch is `<agent-tasks>`. The default approved destination is `tasks/backlog/current/`. If the project has an established workstream or phase folder and its `README.md` defines the task grouping and dispatch/deployment order, place the approved task in that folder when it belongs to that sequence. Do not create a phase/workstream folder merely to categorize an individual task; define its purpose and order in its README first. Change nothing else.
 
 ```
 You are **Implementation Agent**.
@@ -86,11 +86,11 @@ The dispatch interface above is ONLY the bootstrap instructions.
 This task is in draft status and awaiting review approval. It has NOT yet been approved for backlog.
 
 **Current State**: In ACDA's `tasks/backlog/drafts/` directory, committed to git.  
-**Approved destination**: `tasks/backlog/current/` (the default approved backlog location; ACDA has no phase folders).  
+**Approved destination**: `tasks/backlog/current/` (the default approved backlog location; no ACDA workstream/phase sequence currently applies to this task).  
 **Next Step**: Review agent assessment → Human approval → Move the file to `tasks/backlog/current/` and change `status: draft` to `status: backlog`.  
 **Do NOT dispatch to implementation agents** until this task is approved, moved to `tasks/backlog/current/`, and has `status: backlog`.
 
-The draft-only folder remains `tasks/backlog/drafts/`. Once approved, tasks move to `tasks/backlog/current/` by default. Use a phase folder only when the task clearly belongs to an established phase; do not create phase folders just to categorize ordinary tasks.
+The draft-only folder remains `tasks/backlog/drafts/`. Once approved, tasks move to `tasks/backlog/current/` by default. A project may instead group related approved tasks in a workstream or phase folder when that grouping has a `README.md` defining its purpose, prerequisites, and dispatch/deployment order. Use such a folder only when the task belongs to that coordinated sequence; otherwise keep it in `current/`. No workstream/phase sequence currently applies to this ACDA task.
 
 ## 🟡 DRAFT REVIEW CHECKLIST (Human — before approving move from drafts/ to backlog/)
 
