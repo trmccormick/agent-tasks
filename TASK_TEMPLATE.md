@@ -17,9 +17,12 @@
 
 # ⚠️ TASK CREATION WORKFLOW:
 # NEW TASKS START IN projects/[project]/tasks/backlog/drafts/ WITH status: draft.
-# After independent review + explicit human final approval, Qwen performs the final repository-path audit and git mv promotion to backlog/current/ by default.
+# After independent review + explicit human final approval, a designated local agent performs
+# the final repository-path/readiness audit and authorized git mv promotion to backlog/current/
+# by default. Prefer an agent other than the creator and prior reviewers when practical;
+# Qwen is eligible but is not a mandatory choice. See Rule 12 in rules/GUARDRAILS.md.
 # Use a workstream/phase folder only when its README.md defines purpose, dependencies,
-# dispatch order, and deployment/release sequence. See Rule 12 in rules/GUARDRAILS.md.
+# dispatch order, and deployment/release sequence.
 
 # Copy this file, rename it to describe the task, fill in all sections.
 # Delete these instruction comments before saving.
