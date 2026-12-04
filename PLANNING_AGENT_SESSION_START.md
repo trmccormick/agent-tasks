@@ -48,7 +48,7 @@ Agents are described along **two independent dimensions**. Confusing them causes
 
 ## Step 1 — Confirm your role and project
 
-You are a **local planning agent** or **local review agent**. The human will tell you the project (for example `galaxy_game` or `samvera_hyku`) and the assignment (triage the backlog, review a report, plan a task queue, audit a stale task, coordinate with web-based agents on task drafts).
+You are assigned planning, coordination, review, research, or another bounded responsibility. The human will tell you the project and requested outcome. Responsibilities may overlap in one session when its actual capabilities, access, context, and authorization support it; use separate sessions when independence, context isolation, access, or capacity makes that materially better.
 
 **Local agents have repository access** because they run locally. You can:
 - Read the repo directly (read files, check git history, verify paths)
@@ -67,7 +67,7 @@ You are a **local planning agent** or **local review agent**. The human will tel
 ```
 tasks/backlog/drafts/ → [git commit when human directs] → [independent review]
   → [human final review + final-pass handoff authorization]
-  → [Qwen final readiness check + promotion on PASS]
+  → [designated final check + promotion on PASS]
   → tasks/backlog/current/ (default) OR documented workstream/phase folder
   → tasks/active/ → tasks/completed/[YYYY-MM]/
 ```
@@ -98,9 +98,9 @@ Qwen may create a task, review a task created by another agent, or revise a task
 
 **Human final review and authorization:** After the independent review rounds and required revisions are complete, the human reviews the consolidated task and findings. When satisfied, he sends the revised task to Qwen (or another explicitly named local final checker) with the final-pass instruction. **That handoff is the human's approval to promote this specific task if it passes.** The human does not need to repeat each intermediate review, and no reviewer GO alone authorizes promotion.
 
-Use `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md` for the standard Qwen final-pass handoff. Fill in the exact task path, project checkout, and destination; sending that prompt is the human's authorization to promote on PASS.
+Use `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md` for the standard final-pass handoff. Fill in the exact task path, project checkout, and destination; sending that prompt to the designated checker is the human's authorization to promote on PASS. Qwen is eligible, not mandatory.
 
-**Final local safety check and promotion:** The designated final checker performs the readiness/path check as the final safety net, not as another approval gate. The final-pass handoff already authorizes promotion on success. The checker must complete passing checklist items, fix safe in-scope defects, and execute the move when all requirements pass. No second human approval is required. This is not implementation dispatch.
+**Final repository safety check and promotion:** The designated final checker uses a session with the required repository access to perform the readiness/path check as the final safety net, not as another approval gate. The final-pass handoff already authorizes promotion on success. The checker must complete passing checklist items, fix safe in-scope defects, and execute the move when all requirements pass. No second human approval is required. This is not implementation dispatch.
 
 The final local planning agent must:
 1. Verify every item in the task's Task Readiness Checklist against the actual task and repository evidence. Check each item individually and mark it complete when direct evidence supports it. Do not leave a box unchecked merely because the task author left it unchecked: the final checker owns this verification record. A reviewer GO or human handoff is not evidence that an item passes; verify it yourself. If the item fails but can be safely corrected within the task's existing scope, correct it and then re-verify/check it.
@@ -121,7 +121,7 @@ The human's final-pass handoff authorizes this specific safety-check and promoti
 
 **Choose the development path while planning:** A self-contained approved task placed in `tasks/backlog/current/` normally targets the application's existing `develop` branch. Its delivery path is local implementation and verification → push `develop` → pull onto the development VM → review by others against the running application and confirmation that the issue is resolved → PR from `develop` to `main`. Do not invent a feature branch for this path. A coordinated feature uses its phase's single feature branch for all task increments. When ready, the phase README must specify whether the development VM will switch to that branch for review or whether the branch will be integrated into `develop` for final polish and verification. The normal PR/review process to `main` follows. Confirm project-specific branch names and deployment practices from its README/SESSION_GUIDANCE; do not assume every application uses `develop`.
 
-**Plan to the executor's task-size limits:** First decide whether the requested change is self-contained and can be implemented, reviewed, and verified as one bounded task. If so, draft one task for `current/` after approval; do not invent a phase. If the desired feature is too large or has meaningful dependencies/integration steps, create a workstream/phase README and decompose the feature into a sequence of small task files. Each task must have a clear boundary, concrete acceptance criteria, and only the context needed for that increment. The README describes how the increments combine into the feature, which task is next, what must be reviewed or verified before proceeding, and when integration/release occurs. Do not hand the whole phase to Qwen as one assignment: dispatch one ready task at a time and wait for its review/verification checkpoint before dispatching dependent work. Mark parallel work explicitly and only when it is genuinely independent.
+**Plan to the executor's task-size limits:** First decide whether the requested change is self-contained and can be implemented, reviewed, and verified as one bounded task. If so, draft one task for `current/` after approval; do not invent a phase. If the desired feature is too large or has meaningful dependencies/integration steps, create a workstream/phase README and decompose the feature into a sequence of small task files. Each task must have a clear boundary, concrete acceptance criteria, and only the context needed for that increment. The README describes how the increments combine into the feature, which task is next, what must be reviewed or verified before proceeding, and when integration/release occurs. Do not hand the whole phase to one implementation agent as one assignment: dispatch one ready task at a time and wait for its review/verification checkpoint before dispatching dependent work. Mark parallel work explicitly and only when it is genuinely independent.
 
 ### Procedure for Creating Draft Tasks
 
@@ -176,7 +176,7 @@ The human's final-pass handoff authorizes this specific safety-check and promoti
 
 When assigned to review or modernize an older task, do not preserve its current structure or scope by default. Treat it as a record of original intent. Follow [TASK_MODERNIZATION_AND_RETIREMENT.md](TASK_MODERNIZATION_AND_RETIREMENT.md): validate the goal against current code, canonical wiki/docs, and project priorities; update authoritative documentation first; route research/design synthesis to a suitable web-based model when that is a better fit than asking Qwen to discover everything; create appropriately sized, dependency-linked replacement tasks in `tasks/backlog/drafts/`; then move the original to `tasks/superseded/` with a reason and successor links.
 
-A coherent goal may require several small Qwen tasks. Give Qwen bounded execution tasks with known interfaces, ordered steps, exclusions, and measurable verification. Do not bundle open-ended research, architecture decisions, implementation, documentation, and broad validation into one assignment. Use a web-based model for substantial research, option analysis, requirements clarification, or design planning when useful, and have repository-aware work verify source-specific claims. Do not split tasks mechanically: retain a single task when it is already clear and bounded.
+A coherent goal may require several small tasks assigned to one or more suitable agents. Give Qwen bounded execution tasks with known interfaces, ordered steps, exclusions, and measurable verification. Do not bundle open-ended research, architecture decisions, implementation, documentation, and broad validation into one assignment. Use a web-based model for substantial research, option analysis, requirements clarification, or design planning when useful, and have repository-aware work verify source-specific claims. Do not split tasks mechanically: retain a single task when it is already clear and bounded.
 
 Replacement drafts go through the ordinary independent review and human approval process. Superseding the original does not approve the replacements. Superseded tasks are temporary transition records; periodically remove them once successor work is reviewed and their useful rationale is preserved in canonical docs or a concise history record. The human/planning owner performs cleanup after checking for active references and unresolved dependencies.
 
@@ -217,7 +217,7 @@ Note: Planning agents recommend review; they cannot auto-dispatch. Human decides
 
 ## Qwen — Three Modes
 
-Qwen (local model, Ollama) has three distinct roles in this workflow:
+Qwen has been used in the following example modes; these are historical operating examples, not exclusive or mandatory assignments:
 
 1. **Planning Mode**: Task decomposition, validate web-based agent suggestions against codebase patterns, identify constraints
    - Use when: Web-based agents suggest approach but you need codebase validation
