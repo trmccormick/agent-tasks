@@ -350,25 +350,37 @@ Once you have answers, you can make smart routing decisions.
 
 ---
 
-## Agent Selection Examples (Not a Fixed Routing Ladder)
+## Agent Selection and Reassessment (Not a Fixed Routing Ladder)
 
-Use these as capability-based options, not a priority order. The actual lineup depends on task risk, evidence requirements, session access, availability, and any human preference or usage constraints:
+Choose the model and tool for the current need, not from a permanent ranking or fixed sequence. The human makes the assignment decision and may weigh:
+- The work required and the capabilities it needs (reasoning, coding, research, review, context capacity, or specialist knowledge).
+- Actual access to the relevant repository, local checkout, files, terminal, tests, and other tools. Local/Git-aware work is available to any agent whose current environment provides that access—not only to a particular model or product.
+- How quickly the result is needed, which agents/tools are available, cost or usage limits, reliability, and expected coordination or evidence-handoff effort.
+- The agent's actual progress and whether its results are useful.
 
-1. **Dispatch Qwen research session if needed**: If architecture/patterns unclear, dispatch dedicated Qwen research session (read-only) → save findings to `.md` → share with Claude for synthesis → use in planning. Don't research inline in planning sessions.
-2. **Use non-GitHub free agents for task decomposition**: Gemini, Perplexity break complex work into smaller, clearer pieces (they don't need repo access). Qwen retries on each piece—often succeeds.
-3. **Use GitHub-capable free agents for code review**: Claude, Grok, ChatGPT can read public GitHub repos directly. Provide GitHub URLs or paste diffs—they review in repo context.
-4. **Use WVU Copilot for Samvera/Hyku specialized review**: Paste diffs to WVU Copilot for architecture/pattern review on WVU/Samvera code (specializes in Rails/Hyku, validates design decisions).
-5. **Use Office 365 Copilot for synthesis/reasoning**: General reasoning, task synthesis, code review (included with subscription, no budget constraint).
-6. **Start a new session if stuck**: Clean context window eliminates bloat and confusion that makes Qwen stall (different from research sessions—use when implementation is stuck, not for exploration).
+**Treat difficulty as a decision signal.** If an assigned agent— including Qwen or another local model—repeatedly struggles, stalls, loops, or produces weak/incomplete results, reassess instead of retrying indefinitely. The problem may be:
+- A context problem that a clean session or better handoff can resolve.
+- Missing repository access, files, examples, logs, or other necessary context.
+- A model/tool mismatch where another available model or environment is better suited.
+- A task that is too broad, has too many coupled concerns, or is too complex for the local model currently being used.
+- A need for specialist knowledge, stronger reasoning, or more capable coding support.
 
-**Typical workflow**:
-- Need architecture clarity → Dispatch Qwen research session on architecture → Save findings.md → Send to Claude → Incorporate results in task
-- Qwen stalls on complex refactor → Gemini/Perplexity breaks into 3 smaller tasks → Qwen succeeds on each piece
-- Qwen generates code → Give Claude/Grok the GitHub URL → They review in repo context → Suggest fixes → Qwen implements
-- WVU/Samvera code review → Paste diffs to WVU Copilot → Validates Samvera patterns + architecture → GO/REVISE/STOP decision
-- Implementation still stuck → New session with cleaner context → Qwen retries → Success
+Choose the response that addresses the likely cause:
+1. Switch to another available model or tool when a better fit, stronger capability, or faster turnaround is needed.
+2. Use a local-capable environment when direct checkout, terminal, or test access is required. Any model operating through a tool that provides the necessary local access may do this.
+3. Supply missing evidence or context when access is the limitation.
+4. Start a clean session when accumulated context is the likely problem; do not treat this as the automatic solution to every stall.
+5. Split broad or overly complex work into smaller, independently understandable tasks with clear boundaries and acceptance criteria. A stronger model may help diagnose and decompose the work before implementation continues.
+6. Reassign or redesign the work if the current approach is not making progress, while preserving verified findings and clearly handing over unresolved questions.
 
-This approach keeps you under budget while improving quality. **Research investigations go to separate research sessions (save .md); implementation blockers get fresh sessions; reviews go to appropriate specialist (WVU Copilot, Claude, Grok).**
+**Examples (illustrative, not prescribed pairings):**
+- A local model stalls on a complicated refactor → ask a stronger/better-fitting model to analyze the problem and split it into bounded tasks; then assign each part to an agent with the needed repository access.
+- A task needs direct code inspection and tests → choose any available agent/tool combination that genuinely has local checkout and terminal access.
+- A task is urgent and the current agent is progressing too slowly → choose an available alternative that can meet the turnaround need, considering cost and access.
+- An agent has enough code to reason about but no repository access → provide relevant files/logs for analysis, then arrange live-checkout verification where required.
+- A session has accumulated confusing context → hand off the current state and verified findings to a clean session, rather than discarding work or blindly repeating attempts.
+
+The purpose is to make effective use of the available models and tools while keeping work moving and preserving quality. Model names, current preferences, and observed performance belong in dated notes; they are not permanent workflow rules.
 
 ---
 
