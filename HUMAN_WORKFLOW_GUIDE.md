@@ -123,12 +123,23 @@ A session never cleans up another session's files. The local planning agent does
 
 ---
 
+## Approved backlog organization
+
+`tasks/backlog/current/` is the default destination for approved tasks that can be dispatched independently.
+
+Use a separate workstream/phase folder only when several related tasks need to be grouped and dispatched in a deliberate sequence. Each such folder must have a `README.md` that defines its purpose, scope, prerequisites/dependencies, exact dispatch order, and deployment/release sequence or checkpoints. The README is the authority for sequencing; do not infer order from folder names, dates, priority, or listing order. Do not create a phase folder solely to categorize one standalone task.
+
+GalaxyGame is the current example of phase-based grouping. This is not a requirement to use phases in every project. Other projects may use the same pattern when their work genuinely needs coordinated sequencing. Preserve an existing project's documented layout unless the owner approves changing it.
+
+Drafts remain in `tasks/backlog/drafts/` until an independent review has returned GO and the human explicitly approves the move. GO is not approval. The human moves the file and changes `status: draft` to `status: backlog`; planners and reviewers do not perform that transition.
+
 ## Task lifecycle
 
 ```
-Planning agent writes the task     → backlog/
+Planning agent writes the task     → backlog/drafts/ (status: draft)
+Independent review + human approval → backlog/current/ by default, or documented workstream/phase folder
 Task is assigned                   → active/       (git mv, status: active)
-Session stops unfinished           → backlog/      (resume: true, Progress / Resume filled in)
+Session stops unfinished           → original approved backlog folder (resume: true, Progress / Resume filled in)
 Work finished and verified         → completed/    (completion report added)
 ```
 
