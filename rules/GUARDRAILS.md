@@ -208,7 +208,8 @@ specific mapping into general habit.
 
 Every task follows this path:
 ```
-tasks/backlog/drafts/ → (independent review) → (human approval)
+tasks/backlog/drafts/ → (independent review) → (human final review + final-pass handoff)
+  → (final checker verifies and promotes on PASS)
   → tasks/backlog/current/ OR documented workstream/phase folder
   → tasks/active/ → tasks/completed/[YYYY-MM]/
 ```
@@ -244,10 +245,10 @@ The folder README is the authority for sequence. Do not infer sequence from fold
   - Created by planning agents.
   - Committed/pushed only when the human asks, so independent reviewers can read the exact draft.
   - Remain here through all REVISE cycles; the planner updates them in place.
-  - Cannot move to an approved backlog folder without a GO assessment and explicit human approval.
+  - Cannot move to an approved backlog folder without required GO review coverage and the human's final-pass handoff authorization.
 
 - `tasks/backlog/current/` — **Default approved queue** (`status: backlog`)
-  - The normal destination after human approval.
+  - The normal destination after a successful authorized final pass.
   - Contains approved tasks that do not belong to a documented coordinated workstream/phase.
   - Implementation agents dispatch from here to `tasks/active/`.
 
