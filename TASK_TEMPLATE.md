@@ -129,7 +129,8 @@ READ FIRST (after Step 0), in this order:
   1. <agent-tasks>/rules/GUARDRAILS.md
   2. <agent-tasks>/projects/[project]/README.md
   3. <agent-tasks>/projects/[project]/SESSION_GUIDANCE.md (if the project has one)
-  4. The task file. It holds what is specific to this task; the files above hold standing rules.
+  4. If [BACKLOG_FOLDER] is not current, read that folder's README.md and follow its dispatch/deployment sequence.
+  5. The task file. It holds what is specific to this task; the files above hold standing rules.
 
 CRITICAL: Save synthesis report as MD file to summaries folder BEFORE starting investigation.
   Summaries path: <agent-tasks>/projects/[project]/summaries/
@@ -156,9 +157,9 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 This task is in draft status and awaiting independent review and human approval. It has NOT yet been approved for dispatch.
 
-**Current State**: In `tasks/backlog/drafts/` committed to git  
-**Next Step**: Review agent assessment → Human approval → Move to `tasks/backlog/` by human  
-**Do NOT dispatch to implementation agents** until this task is in `tasks/backlog/` with `status: backlog`
+**Current State**: In `tasks/backlog/drafts/` (committed only when the human directs)  
+**Next Step**: Independent review GO → Human approval → Move to `tasks/backlog/current/` by default, or to the applicable documented workstream/phase folder  
+**Do NOT dispatch to implementation agents** until the human has approved the move and the task is in its approved backlog location with `status: backlog`
 
 See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
 
