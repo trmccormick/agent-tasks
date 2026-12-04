@@ -76,3 +76,15 @@ From the former Galaxy context file (archived verbatim at `projects/galaxy_game/
 From the former `CLAUDE_SESSION_START.md` (removed in `a74b5f3`; see git history). Not re-verified.
 - ChatGPT image-generation session time is limited. When asset work comes up, check early what can be generated that day and plan around it.
 - Asset creative direction is driven by the human with ChatGPT: prompt refinement, style, and the ChatGPT vs Gemini comparison. Claude's part is to record design decisions, flag real data or architecture inconsistencies, and cross-check claims against the files when asked. It does not second-guess creative direction.
+
+
+## 2026-12-04 — Current preference for final readiness checks
+
+The final readiness-check and promotion workflow is model-agnostic. The human chooses the agent/session for each handoff; model names are not workflow requirements.
+
+Current operating preference (REPORTED by the human, 2026-12-04):
+- Most of the time, use a **new Qwen session** for the final readiness check and promotion.
+- Sometimes, give the final-pass prompt to the **agent already running the planning session**.
+- Another model or agent may be used when appropriate; reassess as models and capabilities change.
+
+This is a current preference only, not a fixed routing rule. In every case, the final-pass handoff itself authorizes the designated checker to promote the task on PASS, with no second approval required.
