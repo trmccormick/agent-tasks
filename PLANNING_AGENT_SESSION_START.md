@@ -66,8 +66,10 @@ You are a **local planning agent** or **local review agent**. The human will tel
 
 ```
 tasks/backlog/drafts/ → [git commit when human directs] → [independent review]
-  → [human approval] → tasks/backlog/current/ (default)
-  OR documented workstream/phase folder → tasks/active/ → tasks/completed/[YYYY-MM]/
+  → [human final review + final-pass handoff authorization]
+  → [Qwen final readiness check + promotion on PASS]
+  → tasks/backlog/current/ (default) OR documented workstream/phase folder
+  → tasks/active/ → tasks/completed/[YYYY-MM]/
 ```
 
 **Three critical gates prevent planners from bypassing review:**
@@ -95,6 +97,8 @@ Qwen may create a task, review a task created by another agent, or revise a task
 **Private-repository route:** Web-based agents cannot inspect a private repository unless the relevant content is supplied to them; supplied content is not live Git verification. When web reviewers cannot access the private repository, use a local Git-aware reviewer such as Haiku through GitHub Copilot in VS Code, or another qualified local reviewer with checkout access. The local reviewer must inspect the actual checkout and record its branch, commit, and working-tree state. Choose reviewers by actual session access, not model name alone.
 
 **Human final review and authorization:** After the independent review rounds and required revisions are complete, the human reviews the consolidated task and findings. When satisfied, he sends the revised task to Qwen (or another explicitly named local final checker) with the final-pass instruction. **That handoff is the human's approval to promote this specific task if it passes.** The human does not need to repeat each intermediate review, and no reviewer GO alone authorizes promotion.
+
+Use `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md` for the standard Qwen final-pass handoff. Fill in the exact task path, project checkout, and destination; sending that prompt is the human's authorization to promote on PASS.
 
 **Final local safety check and promotion:** The designated final checker performs the readiness/path check as the final safety net, not as another approval gate. The final-pass handoff already authorizes promotion on success. The checker must complete passing checklist items, fix safe in-scope defects, and execute the move when all requirements pass. No second human approval is required. This is not implementation dispatch.
 
