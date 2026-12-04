@@ -1,6 +1,6 @@
 # Review & Planning Agent Guide
 
-**Last Updated**: 2026-12-03  
+**Last Updated**: 2026-12-04  
 **Applies To**: Any agent performing planning, research, implementation, or review sessions  
 **Purpose**: Shared responsibilities, authority, and evidence standards
 
