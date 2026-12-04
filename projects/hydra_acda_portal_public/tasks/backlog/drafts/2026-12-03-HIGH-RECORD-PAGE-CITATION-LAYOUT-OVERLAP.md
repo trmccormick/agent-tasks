@@ -89,8 +89,8 @@ The dispatch interface above is ONLY the bootstrap instructions.
 This task is in draft status and awaiting independent review and human approval. It has NOT yet been approved for dispatch.
 
 **Current State**: In `tasks/backlog/drafts/` (committed only when the human directs)  
-**Next Step**: Independent review GO → Human approval → Move to `tasks/backlog/current/` by default, or to the applicable documented workstream/phase folder  
-**Do NOT dispatch to implementation agents** until the human has approved the move and the task is in its approved backlog location with `status: backlog`
+**Next Step**: Independent review GO → Human final review and approval → Qwen final repository-path audit → Qwen moves with `git mv` to `tasks/backlog/current/` by default, or to the applicable documented workstream/phase folder, and changes `status: draft` to `status: backlog`  
+**Do NOT dispatch to implementation agents** until the human has approved promotion, Qwen has completed the final path audit and move, and the task is in its approved backlog location with `status: backlog`
 
 See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
 
