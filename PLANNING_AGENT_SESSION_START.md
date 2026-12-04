@@ -78,11 +78,38 @@ tasks/backlog/drafts/ → [git commit when human directs] → [independent revie
 
 **You (planning agent) CANNOT skip any of these gates.**
 
-### Final Qwen Path Review and Draft Promotion
+### Independent Review Rounds, Human Approval, and Final Local Safety Check
 
-This is the final repository-aware check after the independent reviewers have returned GO and the human has completed the final task review and explicitly approved promotion. It is a distinct, bounded Qwen assignment—not implementation dispatch.
+The task review process uses multiple independent rounds with different evidence responsibilities. These rounds are complementary; one model's GO does not substitute for the other round or for the final local check.
 
-Qwen's responsibility is to:
+**Round 1 — Technical/specification review:** Use independent reviewers such as Microsoft Copilot, Perplexity, and Gemini. They assess the task specification for completeness, technical correctness, feasibility, scope, acceptance criteria, testing strategy, missing requirements, contradictions, and risks. Resolve findings and repeat review as needed. Do not treat a technical GO as proof that repository paths are correct.
+
+**Round 2 — Git-aware/repository review:** Use repository-aware reviewers such as ChatGPT, Claude, and Grok when the specific session can inspect the relevant Git repository and revision. They verify the task against actual project files, architecture, conventions, dependencies, paths, and current code. Their evidence report must state what repository and revision they actually inspected.
+
+**Private-repository route:** Web-based agents cannot inspect a private repository unless the relevant content is supplied to them; supplied content is not live Git verification. When web reviewers cannot access the private repository, use a local Git-aware reviewer such as Haiku through GitHub Copilot in VS Code, or another qualified local reviewer with checkout access. The local reviewer must inspect the actual checkout and record its branch, commit, and working-tree state. Choose reviewers by actual session access, not model name alone.
+
+**Human final review:** After the independent review rounds and required revisions are complete, the human reviews the consolidated task and review findings and decides whether to approve promotion. The human does not need to repeat each intermediate review. No reviewer or planning agent may infer approval from a GO disposition.
+
+**Final local safety check and promotion:** After explicit human approval, Qwen or another designated local planning agent with access to the relevant repositories performs the final readiness and path check. This final check is an independent safety net for anything missed during the human review; it is not another substitute for the technical or Git-aware review rounds, and it is not implementation dispatch.
+
+The final local planning agent must:
+1. Verify every item in the task's Task Readiness Checklist against the actual task and repository evidence. Check each item individually; mark a box complete only when it has been independently verified. Do not tick boxes merely because the human approved the task or a reviewer said GO.
+2. Verify the draft's exact source path and intended destination against the live agent-tasks checkout and the project's documented task layout.
+3. Audit every concrete path in the task that claims to identify an existing project file or directory against the actual project repository. Check referenced README/session guidance, dependencies, and workstream documentation. Preserve paths explicitly labeled as preliminary leads; do not present them as verified. Correct inaccurate paths only when repository evidence establishes the correct path; otherwise flag the uncertainty.
+4. Confirm the technical-review and Git-aware-review findings have been resolved, the required dispositions are GO, and the human's explicit approval is present. A missing review, unresolved mandatory issue, unchecked readiness item, or missing approval means STOP; leave the file in drafts with `status: draft`.
+5. Use `current/` for a standalone task. Use a workstream/phase destination only when its existing README defines purpose, prerequisites, dispatch order, and deployment/release sequence.
+6. Only after every check passes, use `git mv` to move the file from `tasks/backlog/drafts/` to the approved destination and change YAML `status: draft` to `status: backlog`.
+7. Verify the source no longer exists, the destination exists and is tracked, and a `find` over the project's tasks tree returns exactly one copy. Report the readiness checklist results, verified paths, and move evidence.
+
+If any readiness item cannot be verified, leave it unchecked and STOP. Report exactly what is missing and what evidence or correction is required. Do not promote a task that still needs revision.
+
+The human's approval authorizes this specific final local safety-check and promotion assignment. The local planning agent does not make the approval decision; it verifies the approved task and executes the bounded move.
+
+### Final Local Safety Check and Draft Promotion
+
+This is the final repository-aware check after the independent review rounds and the human's final review. It is a distinct, bounded local planning-agent assignment—not implementation dispatch.
+
+The final local agent's responsibility is to:
 1. Verify the draft's exact source path and the intended destination against the live agent-tasks checkout and the project's documented task layout.
 2. Audit every concrete path in the task that claims to identify an existing project file or directory against the actual project repository. Check referenced README/session guidance, dependencies, and workstream documentation. Preserve paths explicitly labeled as preliminary leads; do not present them as verified. Correct inaccurate paths only when repository evidence establishes the correct path; otherwise flag the uncertainty.
 3. Confirm the reviewers' GO dispositions and the human's explicit approval are present in the handoff. A missing approval or unresolved mandatory review issue means STOP; leave the file in drafts with `status: draft`.
@@ -90,9 +117,9 @@ Qwen's responsibility is to:
 5. After the checks pass, use `git mv` to move the file from `tasks/backlog/drafts/` to the approved destination and change YAML `status: draft` to `status: backlog`.
 6. Verify the source no longer exists, the destination exists and is tracked, and a `find` over the project's tasks tree returns exactly one copy. Report the paths and verification evidence.
 
-Qwen must not implement the task, edit application code, dispatch an implementation agent, commit, or push as part of this promotion assignment unless separately authorized. If a path cannot be verified or the task needs substantive correction, report the finding and stop; do not promote a task that still needs revision.
+The final local planning agent must not implement the task, edit application code, dispatch an implementation agent, commit, or push as part of this promotion assignment unless separately authorized. If a path cannot be verified or the task needs substantive correction, report the finding and stop; do not promote a task that still needs revision.
 
-The human's approval is the authorization for this specific Qwen promotion assignment. Qwen does not make the approval decision; Qwen verifies and executes the approved move.
+The human's approval is the authorization for this specific final local promotion assignment. The local planning agent does not make the approval decision; it verifies and executes the approved move.
 
 **Approved backlog placement rule:** `current/` is the default destination for an approved standalone task. A separate workstream/phase folder is optional and should be used only for related tasks whose dependencies and dispatch/deployment order need coordination. Each such folder must contain a `README.md` defining purpose, scope, prerequisites, exact dispatch order, and deployment/release sequence or checkpoints. The README controls the sequence; never infer order from folder names or filenames. Do not create a phase folder just to categorize one task. Follow an established project-specific backlog README/SESSION_GUIDANCE when it documents a different layout.
 
