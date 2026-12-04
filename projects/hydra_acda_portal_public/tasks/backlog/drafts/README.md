@@ -110,7 +110,7 @@ The drafts directory is `tasks/backlog/drafts/`; tasks here remain unapproved an
 
 Do not create an ACDA phase/workstream folder just to categorize an individual task. If future ACDA work genuinely requires several related tasks to be dispatched and deployed in a defined sequence, first establish a workstream folder with a `README.md` defining its purpose, scope, prerequisites/dependencies, dispatch order, and deployment/release sequence or checkpoints. Until then, `current/` is the approved default.
 
-The shared rules in `../../../../rules/GUARDRAILS.md` Rule 12 and the repository-level `TASK_TEMPLATE.md` govern the common lifecycle; this README supplies ACDA's project-specific ordering and staffing constraints.
+The shared rules in `../../../../../rules/GUARDRAILS.md` Rule 12 and the repository-level `../../../../../TASK_TEMPLATE.md` govern the common lifecycle; this README supplies ACDA's project-specific ordering and staffing constraints.
 
 ## Task lifecycle and safety
 
