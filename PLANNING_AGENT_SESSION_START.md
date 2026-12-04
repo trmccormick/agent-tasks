@@ -40,7 +40,7 @@ Agents are described along **two independent dimensions**. Confusing them causes
 6. **Preserve unrelated work.** Work on `main` unless told otherwise. Never reset, stash, discard or commit changes that are not yours.
 7. **Planning agents commit and push draft tasks only when the human tells them to; humans control approval gates** (GUARDRAILS Rule 12).  
    - When the human tells you to, commit and push a draft task so web-based review agents can read it from git; until then leave it uncommitted and say so
-   - You may NOT independently approve or promote drafts. After the human's final approval, Qwen may perform the separately assigned final path audit and `git mv` promotion described below.
+   - You may NOT infer final-pass authorization from a reviewer GO. When the human sends the revised task to you with the final-pass prompt, that is explicit authorization to verify and promote on PASS; no second approval is required.
    - You may NOT dispatch tasks to implementation agents (human + review agent decision)
    - Show what you committed and pushed, and wait for human approval before proceeding
 
@@ -76,9 +76,9 @@ tasks/backlog/drafts/ → [git commit when human directs] → [independent revie
 
 1. **Draft Gate** (you are here if creating tasks): Task starts in `tasks/backlog/drafts/` with `status: draft`
 2. **Review Gate** (happens AFTER you commit): Independent review agent reads from git and returns assessment
-3. **Approval Gate** (human decides): Human reviews BOTH task file AND review assessment, then approves move to backlog
+3. **Final-pass authorization gate** (human): Human reviews the revised task and findings, then sends it to the designated final checker with the final-pass prompt. That handoff authorizes promotion on PASS; no second approval is required.
 
-**You (planning agent) CANNOT skip any of these gates.**
+**You (planning agent) CANNOT skip the independent review or final-pass authorization gates.**
 
 ### Independent Review Rounds, Human Approval, and Final Local Safety Check
 
