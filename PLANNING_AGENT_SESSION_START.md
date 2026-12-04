@@ -154,7 +154,7 @@ The human's approval is the authorization for this specific Qwen promotion assig
    - The review agent assesses scope, clarity, dependencies, architecture fit
    - The review agent returns assessment with GO/REVISE/STOP disposition
    - Human reviews assessment + task file, then:
-     - If GO: the reviewer recommends approval only. The human decides the destination: default `git mv projects/[project]/tasks/backlog/drafts/[TASKNAME].md projects/[project]/tasks/backlog/current/[TASKNAME].md`; use an existing workstream/phase folder only when its README defines purpose, prerequisites, dispatch order, and deployment/release sequence.
+     - If GO: the reviewer recommends approval only. The human reviews the task and assessments and gives final approval. After that approval, assign Qwen the final repository-path audit and promotion step. Qwen verifies actual project paths, then uses `git mv` to move the task to `backlog/current/` by default (or the applicable already-documented workstream/phase folder) and changes `status: draft` to `status: backlog`.
      - If REVISE: returns to you with required changes; loop to step 1
      - If STOP: may close or defer task
 
