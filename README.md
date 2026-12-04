@@ -1,5 +1,5 @@
 # Agent Workspace — Generic Guides for Multi-Project Workflow
-**Last Updated**: 2026-06-23
+**Last Updated**: 2026-12-04
 
 **Purpose**: Generic workflow guidance for ANY project (Galaxy Game, Samvera, WVU Libraries, etc.)  
 **Shared Infrastructure**: Lives in `<agent-tasks>/` (rules, routing, task templates for all projects)
@@ -10,24 +10,19 @@
 
 ## 🚀 READ THIS FIRST — Quick Start for New Sessions
 
-**Every agent session must follow this sequence:**
+**Every session must follow the selected task/handoff and the applicable project guidance:**
 
-1. **Identify your role** — You are assigned ONE of: PLANNING / STRATEGIST / EXECUTOR / REVIEWER / DOMAIN EXPERT (see roles below)
-2. **Read your role section** — Find your assigned role in this README and understand your scope (in-scope ✅ vs out-of-scope ❌)
-3. **If your role is PLANNING or STRATEGIST: read `NEEDS_REVIEW.md`** — Located at `<agent-tasks>/projects/[PROJECT]/NEEDS_REVIEW.md`. This is the primary interface for anything flagged as needing a second opinion — check it before starting new triage, analysis, or task drafting. See "Persistent Coordination Role (Qwen)" below for who maintains it and when.
-4. **Read the task file** (if assigned) — Located at `<agent-tasks>/projects/[PROJECT]/tasks/active/[TASKFILE].md`
-5. **Read project context** (if needed) — Located at `<agent-tasks>/projects/[PROJECT]/README.md`
-6. **Execute the task** — Use terminal tools to verify, implement, test
+1. Identify the requested outcome, responsibilities, authority, and stop conditions from the human's handoff and selected task.
+2. Read `rules/GUARDRAILS.md`, the project's `SESSION_GUIDANCE.md`, the latest relevant handoff, and the selected task or draft as applicable.
+3. Confirm the actual tools, repository/local access, branch, and evidence available in this session. Never assume access from a model name.
+4. Check the current project wiki/docs and status before planning or implementation; update authoritative documentation when verified decisions or technical facts change.
+5. Keep actionable work in the appropriate backlog until the human dispatches it. Move to `active/` only when execution actually starts.
+6. Perform only the authorized work, verify claims, preserve useful details, and record a concise handoff.
 
 **This keeps you targeted and prevents scope creep.**
 
 ### Why This Matters
-The agent-tasks repository is your **work system** — separate from GitHub issues. It tracks:
-- **Assigned tasks** (what needs done)
-- **Your role** (what you're responsible for)
-- **Workflow rules** (how to do it)
-
-Without reading this first, agents get scope-creep, fabricate results, or miss critical context. **Read your role section before doing anything else.**
+The agent-tasks repository is the **continuity and coordination system**. It preserves current project context, decisions, actionable work, ownership, evidence, and next steps. It must help prevent lost details and stale or duplicate tasks. The project wiki is the long-lived source for design and technical knowledge; task files are thin execution records that link to it. Read the governing rules and the relevant task/handoff rather than assuming every legacy role section applies.
 
 ---
 
@@ -49,7 +44,7 @@ Without reading this first, agents get scope-creep, fabricate results, or miss c
 **Lifecycle and modernization:** New tasks are drafted in each project's `tasks/backlog/drafts/` folder with `status: draft`. After independent review and the human's final review, the human sends the revised task to the designated final checker (normally Qwen) using `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`. That final-pass handoff is explicit authorization to promote on PASS. The checker completes the readiness checklist, corrects safe in-scope defects, and moves the task to `tasks/backlog/current/` by default (or an established documented workstream/phase folder) when all checks pass. No second approval is required. If a genuine blocker remains, the task stays in drafts. Legacy tasks are modernized by recovering their core intent, updating canonical documentation, decomposing into bounded successor drafts where appropriate, and moving the original to `tasks/superseded/`. Superseded records are transitional and are cleaned up when no longer needed; they are not a permanent archive. See [TASK_MODERNIZATION_AND_RETIREMENT.md](TASK_MODERNIZATION_AND_RETIREMENT.md) and [the final promotion prompt](docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md).
 
 **Location**: `<agent-tasks>/projects/[project_name]/tasks/backlog/` (with `drafts/`, default `current/`, and optional documented workstream/phase folders), plus project-level `tasks/active/` and `tasks/completed/`.  
-**Scope**: Formal feature or refactor assignments containing detailed technical specifications.  
+**Scope**: Thin, actionable execution records linked to the project's authoritative wiki/docs and relevant evidence. Detailed design and technical rationale belong in the wiki, not duplicated in every task.  
 **Status**: Drafts use `status: draft`; approved tasks use `status: backlog`; execution lifecycle is `backlog` ➔ `active` ➔ `completed`.
 
 **Approved backlog placement:** `current/` is the default home for approved tasks. Use a separate folder only when it represents a meaningful workstream or phase containing related tasks that must be grouped and dispatched in a defined sequence. Every such folder MUST contain a `README.md` defining its purpose, scope, prerequisites/dependencies, task dispatch order, and deployment/release sequence or checkpoints. That README is the sequencing authority; folder names, task filenames, and inferred order are not. Do not create a phase/workstream folder just to categorize one standalone task. Projects with an existing documented task layout retain it until the project owner approves a change; consult that project's backlog README and `SESSION_GUIDANCE.md` before moving files.
@@ -58,7 +53,7 @@ Without reading this first, agents get scope-creep, fabricate results, or miss c
 
 **Development paths for active applications:** Use two paths according to task scope. For an approved standalone task in `tasks/backlog/current/`, use the application's established development branch (normally `develop`) rather than creating a feature branch: implement and verify locally, push the change, pull it onto the development VM, obtain review from others against the running application and confirm the issue is resolved, then open the normal PR from `develop` to `main`. Follow the application's own branch/deployment guidance if it differs. For a coordinated phase, develop all increments on the phase's one feature branch until the feature is ready for review. Then either switch the development VM to that feature branch for review, or integrate/pull it into `develop` for final polish and verification. The normal PR to `main` follows the project's established review and deployment process. A phase branch is not merged task-by-task; the whole feature is reviewed as an integration unit.
 
-**Keep implementation tasks small:** `current/` is appropriate for a self-contained fix or change that can be implemented and verified independently, even when it contributes to a larger product area. A workstream/phase is a feature-level delivery plan, not one oversized implementation assignment. Break the feature into small, independently understandable tasks with explicit boundaries and dependencies. Dispatch only the next ready task to Qwen (or another executor), review and verify it, then proceed to the next task according to the README. Treat integration and release checkpoints as part of the workstream plan.
+**Keep tasks thin and backlog-first:** `current/` is the approved queue, not an active-work queue. Approved tasks remain in backlog until the human dispatches them. A task should point to the wiki and include only its objective, scope, dependencies, verified entry points, acceptance criteria, targeted verification, and handoff. A workstream/phase README records genuine sequencing and integration details. Dispatch only the next ready task when authorized; do not move future tasks to `active/` merely because they are approved.
 
 ### Summaries Folder (Agent Session Data)
 **Location**: `<agent-tasks>/projects/[project_name]/summaries/`  
@@ -119,28 +114,15 @@ Why this matters:
 
 ## ⚠️ Tool Availability (All Agents — Read This First)
 
-**You have access to these tools ONLY:**
-- `run_in_terminal` — Execute shell commands and Docker operations
-- `file_search`, `grep_search`, `semantic_search` — Find files and search codebase
-- `read_file`, `replace_string_in_file`, `list_dir`, `create_file` — Manipulate files
-- `run_task` — Execute VS Code tasks
+## Tool Availability Is Session-Specific
 
-**Do NOT request or ask for:**
-- `run_script` — Not available (use `run_in_terminal` instead)
-- `search_codebase` — Not available (use `file_search`, `grep_search`, or `semantic_search`)
-- Any tools not listed above — They will not be provided
-
-**Why this matters**: Larger language models sometimes request unavailable tools. If you ask for a tool not listed above, the system cannot provide it. Use only the tools above.
+Do not treat this README's historical tool list as universal. Inspect the actual tools exposed by the current environment and use only those. Local checkout/Git/terminal access, GitHub connector access, web access, supplied files, and test execution are separate capabilities that must be confirmed for each session. A model without Git access can still research, review specifications, and reason about code when supplied relevant files and evidence; it must not claim live repository verification.
 
 ---
 
 ## Session Roles (Behavior-Based, Not Model-Specific)
 
-**STOP. Read this section first. Your entire session depends on understanding your role.**
-
-Roles are assigned per session, not per model. The same model can act as strategist in one session and executor in another. **Your role determines what tasks are in scope and what is NOT. If a task is marked "Out of Scope," do not attempt it — delegate to the correct agent or escalate to the human.**
-
-Roles are assigned explicitly in the handoff message you receive. When you see "You are **Implementation Agent**" or "You are **Planning Agent**", find that role section below and read it in full BEFORE starting work.
+Responsibilities may be assigned per task or session and are not exclusive identities. One session may plan, research, review, or implement more than one bounded item when capability, access, context, and authorization allow. Use separate sessions when independent review, context isolation, access, or capacity makes that materially better. The selected task and `rules/GUARDRAILS.md` define scope and authority; the role descriptions below are legacy examples, not a mandatory one-role-per-session pipeline.
 
 ---
 
@@ -162,31 +144,7 @@ Roles are assigned explicitly in the handoff message you receive. When you see "
 **Typical Agent**: GPT-5-mini / Raptor mini (Cloud 0x Tier), Qwen3.5-9B / 27B (Local Implementation)  
 **What it means**: You implement assigned tasks exactly. You do not self-assign new work, plan, or make structural architectural changes.
 
-**CRITICAL: Synthesis-Gated Workflow**
-
-Every EXECUTOR task follows this mandatory pattern:
-
-```
-1. Read task file + prerequisites
-2. Create STATUS SYNTHESIS REPORT (template in task file)
-3. POST synthesis to chat (this gates execution)
-4. WAIT for approval from user or review agent
-5. Only THEN implement the work
-```
-
-**Why synthesis is mandatory**:
-- Proves you understand the gotchas and architecture before executing
-- Enables human/reviewer to catch misalignments early (before code is written)
-- Prevents fabrication — synthesis is explicit about what you will actually test
-- Allows collaborative review — Gemini, Perplexity, or other review agents can spot nuances
-
-**Before starting work:**
-1. ✅ Read the full task file (handed off to you with exact path)
-2. ✅ Read the project-specific guide (linked in task file)
-3. ✅ **Create a synthesis report FIRST** — read target files, understand the problem, outline approach BEFORE coding
-4. ✅ **POST synthesis to chat** — do not start any implementation until approved
-5. ✅ Ask for clarification if any scope is ambiguous (do NOT guess)
-6. ✅ Only then begin implementation
+**Use a synthesis or pre-implementation review when the task, project guidance, risk, or human handoff requires it.** It is not a universal gate for every routine task. Read the task and prerequisites, inspect current state, confirm the wiki and acceptance criteria, and ask about material ambiguity. Do not delay bounded low-risk work with an unnecessary approval cycle; do not bypass a synthesis/review gate that is explicitly required.
 
 | ✅ In Scope | ❌ Out of Scope |
 |---|---|
@@ -212,11 +170,7 @@ Then open the moved file and update YAML header: `status: active → status: com
 ```bash
 find projects/[project]/tasks -name "[TASKFILE].md"
 ```
-🛑 **STOP. This command must return ONLY ONE result in completed/. If you see duplicates in active/ or backlog/, delete them:**
-```bash
-rm -f projects/[project]/tasks/active/[TASKFILE].md projects/[project]/tasks/backlog/[TASKFILE].md
-```
-Post the find output to chat before proceeding.
+🛑 **STOP if more than one plausible canonical copy exists.** Do not select one, merge, move, or delete either copy. Record every path and its YAML status and escalate to the human under `rules/GUARDRAILS.md`. Noncanonical references such as handoffs, review reports, and evidence files are not duplicate task records.
 
 **Step 3: Update project status.md** (located in agent-tasks)
 File: `<agent-tasks>/projects/[project]/status.md`
