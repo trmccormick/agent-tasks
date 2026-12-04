@@ -6,16 +6,19 @@
 # This is the critical contract between human and agent — it cannot be optional or skipped.
 
 # ⚠️ TASK CREATION WORKFLOW:
-# NEW TASKS START IN tasks/drafts/ WITH status: draft
-# Do NOT place tasks directly in tasks/backlog/ or tasks/active/
-# Path: tasks/drafts/ → (git commit) → (review agent assessment) → (human approval) → tasks/backlog/
-# See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for the complete procedure.
+# NEW TASKS START IN projects/[project]/tasks/backlog/drafts/ WITH status: draft.
+# After independent review + explicit human approval, move to backlog/current/ by default.
+# Use a workstream/phase folder only when its README.md defines purpose, dependencies,
+# dispatch order, and deployment/release sequence. See Rule 12 in rules/GUARDRAILS.md.
 
 # Copy this file, rename it to describe the task, fill in all sections.
 # Delete these instruction comments before saving.
-# For NEW TASKS: Place in tasks/drafts/ with status: draft
-# For APPROVED TASKS: Place in tasks/backlog/[SUBFOLDER]/ (grouped by domain; no date folders) or tasks/active/ as directed by human after review approval.
-# SUBFOLDER: Use the project's established backlog subfolder when one exists. If the project uses a flat backlog, omit the [SUBFOLDER]/ path segment everywhere in the dispatch block.
+# For NEW TASKS: Place in projects/[project]/tasks/backlog/drafts/ with status: draft.
+# For APPROVED TASKS: Human approval moves the task to tasks/backlog/current/ by default.
+# If it belongs to a documented sequence, use that existing workstream/phase folder instead.
+# Such a folder requires README.md defining purpose, scope, prerequisites, dispatch order,
+# and deployment/release sequence/checkpoints. Do not create a folder for one standalone task.
+# Preserve an established project-specific layout when its README/SESSION_GUIDANCE documents it.
 #
 # FILENAME CONVENTION — mandatory for all task files:
 #   YYYY-MM-DD-PRIORITY-TYPE-DESCRIPTIVE-NAME.md
@@ -80,32 +83,32 @@ local_worker_safe: true | false
 **This section is MANDATORY and NON-NEGOTIABLE. Do not edit, abbreviate, paraphrase, or summarize.**
 Agents receive this exact text as the startup contract. Every word matters.
 
-**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `[project_name]`, `[project]`, `[SUBFOLDER]` and `[FILENAME]` in the file when the task is drafted, so the block carries no other placeholders at dispatch; the only substitution made at dispatch is `<agent-tasks>`. If the project's backlog is flat (no subfolders), omit the `[SUBFOLDER]/` segment from the paths. Change nothing else.
+**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `[project_name]`, `[project]`, `[BACKLOG_FOLDER]` and `[FILENAME]` when drafting the task. Use `current` as the default `[BACKLOG_FOLDER]`; use the exact existing workstream/phase folder only when its README defines the sequence. Preserve any documented project-specific layout. At dispatch, the only substitution is `<agent-tasks>`. Change nothing else.
 
 ```
 You are **Implementation Agent**.
 
 Project: [project_name]
-Task: <agent-tasks>/projects/[project]/tasks/backlog/[SUBFOLDER]/[FILENAME].md
+Task: <agent-tasks>/projects/[project]/tasks/backlog/[BACKLOG_FOLDER]/[FILENAME].md
 
 STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
   Run from the agent-tasks repository root.
 
   1. Inspect the source Git state:
-       git status --short -- projects/[project]/tasks/backlog/[SUBFOLDER]/[FILENAME].md
-       git ls-files --error-unmatch projects/[project]/tasks/backlog/[SUBFOLDER]/[FILENAME].md
+       git status --short -- projects/[project]/tasks/backlog/[BACKLOG_FOLDER]/[FILENAME].md
+       git ls-files --error-unmatch projects/[project]/tasks/backlog/[BACKLOG_FOLDER]/[FILENAME].md
      If the source is not tracked, stage the source first:
-       git add projects/[project]/tasks/backlog/[SUBFOLDER]/[FILENAME].md
+       git add projects/[project]/tasks/backlog/[BACKLOG_FOLDER]/[FILENAME].md
      Preserve all pre-existing changes; do not discard or overwrite them.
 
   2. Move the task:
-       git mv projects/[project]/tasks/backlog/[SUBFOLDER]/[FILENAME].md \
+       git mv projects/[project]/tasks/backlog/[BACKLOG_FOLDER]/[FILENAME].md \
               projects/[project]/tasks/active/[FILENAME].md
 
   3. Verify the move:
        git status --short
        git ls-files --error-unmatch projects/[project]/tasks/active/[FILENAME].md
-       test ! -e projects/[project]/tasks/backlog/[SUBFOLDER]/[FILENAME].md && test -f projects/[project]/tasks/active/[FILENAME].md
+       test ! -e projects/[project]/tasks/backlog/[BACKLOG_FOLDER]/[FILENAME].md && test -f projects/[project]/tasks/active/[FILENAME].md
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
   4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
@@ -147,21 +150,21 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 ---
 
-## 🟡 DRAFT STATUS NOTE (for tasks in tasks/drafts/)
+## 🟡 DRAFT STATUS NOTE (for tasks in tasks/backlog/drafts/)
 
 **This section applies ONLY if status: draft above.**
 
-This task is in draft status and awaiting review approval. It has NOT yet been approved for backlog.
+This task is in draft status and awaiting independent review and human approval. It has NOT yet been approved for dispatch.
 
-**Current State**: In `tasks/drafts/` committed to git  
+**Current State**: In `tasks/backlog/drafts/` committed to git  
 **Next Step**: Review agent assessment → Human approval → Move to `tasks/backlog/` by human  
 **Do NOT dispatch to implementation agents** until this task is in `tasks/backlog/` with `status: backlog`
 
 See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
 
-## � DRAFT REVIEW CHECKLIST (Human — before approving move from drafts/ to backlog/)
+## � DRAFT REVIEW CHECKLIST (Human — before approving move from backlog/drafts/ to an approved backlog folder)
 
-**APPLIES ONLY IF status: draft above. Use this checklist BEFORE moving task to tasks/backlog/.**
+**APPLIES ONLY IF status: draft above. Use this checklist BEFORE moving task to an approved backlog folder.**
 
 After review agent has returned assessment:
 
@@ -172,7 +175,7 @@ After review agent has returned assessment:
 - [ ] Architecture aligns with current codebase patterns (review agent verified)
 - [ ] Review agent disposition is GO (not REVISE or STOP)
 
-**Once ALL boxes checked:** Approve by moving task from `tasks/drafts/` to `tasks/backlog/[SUBFOLDER]/` and changing `status: draft → status: backlog`.
+**Once ALL boxes checked:** Approve by moving task from `tasks/backlog/drafts/` to `tasks/backlog/current/` by default (or the documented workstream/phase folder) and changing `status: draft → status: backlog`.
 
 ---
 
@@ -435,7 +438,7 @@ This must be done before reading the task content, before synthesis, before any 
 
 ```bash
 # From inside agent-tasks repo root:
-git mv projects/[project]/tasks/backlog/[SUBFOLDER]/[FILENAME].md \
+git mv projects/[project]/tasks/backlog/[BACKLOG_FOLDER]/[FILENAME].md \
        projects/[project]/tasks/active/[FILENAME].md
 ```
 
