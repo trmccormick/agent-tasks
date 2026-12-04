@@ -141,17 +141,21 @@ Keep the implementation unit small. A self-contained change—such as a focused 
 
 GalaxyGame is the current example of phase-based grouping. This is not a requirement to use phases in every project. Other projects may use the same pattern when their work genuinely needs coordinated sequencing. Preserve an existing project's documented layout unless the owner approves changing it.
 
-Drafts remain in `tasks/backlog/drafts/` until an independent review has returned GO and the human explicitly approves the move. GO is not approval. The human moves the file and changes `status: draft` to `status: backlog`; planners and reviewers do not perform that transition.
+Drafts remain in `tasks/backlog/drafts/` through independent review and the human's final review. Reviewer GO is a recommendation, not promotion authorization. When satisfied with the revised task, the human sends it to the designated final checker (normally Qwen) with the final-pass prompt. **That handoff is the human's explicit approval to promote this task if it passes.** The final checker owns the readiness checklist and performs the `git mv` plus `status: draft` → `status: backlog` update on PASS. No second approval is required. If a genuine blocker remains, the task stays in drafts and the checker reports the exact issue. Reviewers do not promote tasks as part of their review assignment.
 
 ## Task lifecycle
 
 ```
-Planning agent writes the task     → backlog/drafts/ (status: draft)
-Independent review + human approval → backlog/current/ by default, or documented workstream/phase folder
-Task is assigned                   → active/       (git mv, status: active)
-Session stops unfinished           → original approved backlog folder (resume: true, Progress / Resume filled in)
-Work finished and verified         → completed/    (completion report added)
+Planning agent writes the task      → backlog/drafts/ (status: draft)
+Independent review + human review   → revised draft
+Human final-pass handoff            → Qwen final check + promotion on PASS
+                                     → backlog/current/ by default, or documented workstream/phase folder
+Task is assigned                    → active/       (git mv, status: active)
+Session stops unfinished            → original approved backlog folder (resume: true, Progress / Resume filled in)
+Work finished and verified          → completed/    (completion report added)
 ```
+
+Use `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md` for the final-pass handoff. The prompt's assignment fields must identify the exact task, project checkout, source, and destination.
 
 Exactly one copy of a task file exists at any time. If you find two, nobody moves or deletes anything until you decide.
 
