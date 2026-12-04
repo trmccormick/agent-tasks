@@ -76,7 +76,7 @@
 #     - Agent role and project name
 #     - Path to task file location
 #     - Step 0 instructions (move task to active/, update status)
-#     - Reference to synthesis report requirement
+#     - Reference to any task-specific synthesis or pre-implementation check that is actually required
 #   DO NOT put implementation details in the dispatch interface.
 #   All that belongs in the task file sections below.
 #   The interface is ONLY the startup contract.
@@ -126,7 +126,7 @@ STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
 
   4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
 
-  5. Record Git-state inspection, any staging command, git mv, verification outputs, and YAML status change in the synthesis report. Do not begin investigation or implementation until Step 0 and the initial synthesis report are complete.
+  5. Record Git-state inspection, any staging command, git mv, verification outputs, and YAML status change in the task handoff or evidence record. If this task requires a synthesis report, record the Step 0 evidence there before proceeding.
 
 If the task YAML has `resume: true`, read the Progress / Resume block first, continue from "Next step", and set `resume: false` when moving the file to `active/`. Do not restart the task.
 
@@ -145,10 +145,10 @@ READ FIRST (after Step 0), in this order:
   4. If [BACKLOG_FOLDER] is not current, read that folder's README.md and follow its dispatch/deployment sequence.
   5. The task file. It holds what is specific to this task; the files above hold standing rules.
 
-CRITICAL: Save synthesis report as MD file to summaries folder BEFORE starting investigation.
+IF A SYNTHESIS/HANDOFF REPORT IS REQUIRED BY THIS TASK: Save it as a Markdown file in the project's summaries or handoffs folder, using the project's naming convention.
   Summaries path: <agent-tasks>/projects/[project]/summaries/
   Filename pattern: YYYY-MM-DD-[TYPE]-[SHORT-DESCRIPTION].md
-  Update the report after Step 0/before investigation, after investigation/before implementation, and after implementation/verification.
+  Record the evidence required by the task and update it at the specified checkpoints. For routine low-risk work where no report is required, provide a concise evidence-based handoff at closeout. Never create a report solely to satisfy a generic template when the task and guardrails do not require one.
   In chat, provide only the report path and concise status; do not paste the report or raw command output.
 
 Closeout: follow SESSION_CLOSEOUT.md only.
@@ -313,9 +313,9 @@ the same capability.*
 
 ---
 
-## 🔴 REQUIRED: Status Synthesis Report (Before Investigation or Implementation)
+## Optional: Status Synthesis / Evidence Report (when required by task or risk)
 
-After completing the dispatch Step 0 move and YAML status update, but before investigation commands, browser navigation, or application-file changes, create the initial **synthesis report** as a Markdown file. Step 0 Git commands are the only commands permitted before this initial report. Update the same report after investigation and before implementation, then again after implementation and verification.
+Use this report when the selected task, project guidance, risk level, or human handoff requires a written pre-implementation synthesis. It is not a universal gate. When required, create it after dispatch Step 0 and before the work it is intended to gate. Update it at the checkpoints specified by the task.
 
 **Synthesis Report Template** (save as MD file; do not paste the report or raw command output into chat):
 ```markdown
@@ -329,7 +329,7 @@ After completing the dispatch Step 0 move and YAML status update, but before inv
 [Record exact Step 0 Git commands/results, source/destination verification, YAML status, task objective, boundaries, unknowns, and planned evidence.]
 
 ### Stage 2 — Investigation findings (complete before implementation)
-[Record verified source paths, investigation/reproduction evidence, root cause or unresolved status, proposed correction, exact edit paths, and test plan. Obtain human approval of the proposed approach before implementation.]
+[Record verified source paths, investigation/reproduction evidence, root cause or unresolved status, proposed correction, exact edit paths, and test plan. Obtain a decision only when the task or applicable approval rules require one.]
 
 ### Stage 3 — Implementation and verification
 [After implementation, append actual changes, exact test commands/results, runtime evidence, acceptance disposition, documentation updates, and remaining issues.]
@@ -363,7 +363,7 @@ After completing the dispatch Step 0 move and YAML status update, but before inv
 **SYNTHESIS COMPLETE.** Ready to proceed with [PRIORITY 1 / PRIORITY 2 / etc].
 ```
 
-In chat, provide only the report path and a concise status update. Do not start implementation until the investigation report is complete and the human has approved the proposed approach.
+If this task requires the report, provide its path and a concise status update. Do not wait for an extra approval unless the task, project guidance, risk, or human handoff explicitly establishes that gate.
 
 ---
 
