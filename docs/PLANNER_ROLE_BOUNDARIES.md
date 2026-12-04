@@ -1,3 +1,5 @@
+> **Historical role reference — not current authority (2026-12-04).** This document duplicates older planner/executor boundaries. Follow `rules/GUARDRAILS.md`, `REVIEW_AGENT_GUIDE.md`, the selected task, and current project guidance instead. Responsibilities may overlap in one session; human dispatch and approval authority is not delegated by role labels.
+
 # Planner Role Boundaries
 
 **Purpose**: Define what planning agents do, what they must NOT do, and where they hand off authority.
