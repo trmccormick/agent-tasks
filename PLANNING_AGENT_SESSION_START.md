@@ -166,7 +166,7 @@ The human's final-pass handoff authorizes this specific safety-check and promoti
 
 ✅ **DO THIS INSTEAD:**
 - Create draft task → commit and push when the human tells you to → stop and wait
-- Only human + review agent decide if task moves to backlog
+- The human's final-pass handoff to the designated checker authorizes promotion on PASS. The checker verifies readiness and performs the move; no second approval is required. A reviewer GO alone does not authorize promotion.
 
 **Rationale**: Independent review catches scope creep, contradictions, and misaligned assumptions before implementation begins.
 
@@ -174,11 +174,11 @@ The human's final-pass handoff authorizes this specific safety-check and promoti
 
 ## Legacy Task Modernization and Retirement
 
-When assigned to review or modernize an older task, do not preserve its current structure or scope by default. Treat it as a record of original intent. Follow [TASK_MODERNIZATION_AND_RETIREMENT.md](TASK_MODERNIZATION_AND_RETIREMENT.md): validate the goal against current code, canonical wiki/docs, and project priorities; update authoritative documentation first; route research/design synthesis to a suitable web-based model when that is a better fit than asking Qwen to discover everything; create appropriately sized, dependency-linked replacement tasks in `tasks/backlog/drafts/`; then move the original to `tasks/superseded/` with a reason and successor links.
+When assigned to review or modernize an older task, do not preserve its current structure or scope by default. Treat it as a record of original intent. Follow [TASK_MODERNIZATION_AND_RETIREMENT.md](TASK_MODERNIZATION_AND_RETIREMENT.md): validate the goal against current code, the established project wiki, and project priorities; update the authoritative wiki first; route research/design synthesis to a suitable agent based on task fit and access; create thin, dependency-linked replacement tasks in `tasks/backlog/drafts/` only for actionable work; then move the original to `tasks/superseded/` with a reason and successor links.
 
-A coherent goal may require several small tasks assigned to one or more suitable agents. Give Qwen bounded execution tasks with known interfaces, ordered steps, exclusions, and measurable verification. Do not bundle open-ended research, architecture decisions, implementation, documentation, and broad validation into one assignment. Use a web-based model for substantial research, option analysis, requirements clarification, or design planning when useful, and have repository-aware work verify source-specific claims. Do not split tasks mechanically: retain a single task when it is already clear and bounded.
+A coherent goal may require several small tasks assigned to one or more suitable agents. Give the selected implementation agent a bounded task with verified entry points, explicit exclusions, and measurable verification. Do not bundle open-ended research, architecture decisions, implementation, documentation, and broad validation into one assignment. Use a web-based model for substantial research, option analysis, requirements clarification, or design planning when useful, and have repository-aware work verify source-specific claims. Do not split tasks mechanically: retain a single task when it is already clear and bounded.
 
-Replacement drafts go through the ordinary independent review and human approval process. Superseding the original does not approve the replacements. Superseded tasks are temporary transition records; periodically remove them once successor work is reviewed and their useful rationale is preserved in canonical docs or a concise history record. The human/planning owner performs cleanup after checking for active references and unresolved dependencies.
+Replacement drafts go through the ordinary independent review and final-promotion process. The human's handoff to the designated final checker authorizes promotion on PASS; no second approval is required. Superseding the original does not approve the replacements. Superseded tasks are temporary transition records; periodically remove them once successor work is reviewed and their useful rationale is preserved in canonical docs or a concise history record. The human/planning owner performs cleanup after checking for active references and unresolved dependencies.
 
 ## Synthesis Report Structure — Evidence Framework
 
