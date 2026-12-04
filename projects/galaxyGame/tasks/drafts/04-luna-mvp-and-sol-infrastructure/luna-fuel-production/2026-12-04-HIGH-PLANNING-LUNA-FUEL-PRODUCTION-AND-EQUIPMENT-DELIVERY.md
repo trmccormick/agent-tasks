@@ -31,6 +31,18 @@ Integrate fuel production into the existing Luna mission plan by determining whe
 - Identify which existing Rake scripts/specs can validate extraction, electrolysis, fuel production, storage, and integrated mission readiness. Flag stubs and hardcoded yields.
 - Record unresolved quantities and physical design questions in the wiki/NEEDS_REVIEW rather than inventing values.
 
+## Legacy equipment leads to verify
+
+The 2026-08-24 asset audit listed TEU Mk1 and PVE Mk1, mining/harvesting equipment, power and comms assets, inflatable pressure/cryogenic tanks, multipurpose cryogenic storage, LOX/methane tank families, volatiles storage, and local regolith shell/I-beam fabrication equipment. It also listed Luna-upgrade provenance for some higher-mark shell printers and storage tanks. Recheck current blueprints, operational data, BOMs, materials, and active-unit construction before assigning any of these to a mission or claiming local manufacture.
+
+Do not conflate:
+- TEU/PVE regolith volatile processing with a dedicated PSR ice-mining operation;
+- H₂ output in a simulation estimate with a complete water extraction and electrolysis chain;
+- a cryogenic methane/LOX tank with a compatible H₂ storage tank;
+- a blueprint's existence with the ability to manufacture it locally from available Luna materials.
+
+The old audit does not establish a complete PSR mining system or H₂ cryogenic storage/transfer package. Those are explicit inventory gaps to resolve.
+
 ## Current code-path evidence to reconcile
 
 - LunaOperationsSimulationService currently contains hardcoded TEU/PVE cycle estimates. Its PVE path calculates H₂ output from H₂O inventory, but the inspected feedstock-consumption path does not visibly subtract that H₂O.
