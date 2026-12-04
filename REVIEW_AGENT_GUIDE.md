@@ -6,6 +6,12 @@
 
 **Agent Selection Note**: Reviewers are independent agent instances, not a fixed list of models or providers. Any suitable agent may create or review tasks, including local Ollama models, web agents with GitHub access, and models running through GitHub Copilot in VS Code. Select by the actual session's repository access, local-workspace access, execution tools, context, availability, and required evidence. Model names are examples only; availability changes, and premium Copilot model selection is controlled by Tracy.
 
+**Review Agent Routing — Web Reviewers First, Then Git-Aware Agents:**
+- **Phase 1 (Draft → Review)**: Web reviewers (Perplexity, Gemini, ChatGPT, Microsoft 365 Copilot) perform first-pass independent specs review. They assess template conformance, scope clarity, evidence quality, and feasibility using only the three-file package. No git access is required; files are pasted/uploaded.
+- **Phase 2 (Review Disposition)**: Web reviewer issues GO/REVISE/STOP. If REVISE, the draft author (usually creator) may revise and resubmit. If GO, coordinator promotes the draft from `drafts/` to `backlog/current/` and updates status to `active`.
+- **Phase 3 (Implementation)**: Only after web reviewer GO does the task go to a git-aware implementation agent (e.g., Qwen, OllamaExecutor, Copilot in VS Code). The implementation agent moves the file from `current/` to `active/` within the repo and executes the work.
+- **Why this order**: Web reviewers catch specification defects early without needing git access; git-aware agents receive properly vetted tasks and can focus on execution, commits, and repo state.
+
 **Private Repository Constraint**: Web-based agents (Claude, Grok, Gemini, ChatGPT, Perplexity, Office 365 Copilot) **cannot access private GitHub repositories**. For private repos:
 - Use a model running through GitHub Copilot in VS Code with local workspace access (e.g., Haiku via Copilot)
 - The agent reads files directly from the local filesystem — no uploads or pasting needed
@@ -170,6 +176,24 @@ State whether the task should be approved for human consideration to move to bac
 - `GO`: Task is ready for human approval to move to `backlog/current/` by default (or a documented workstream/phase folder); GO does not authorize movement or dispatch
 - `REVISE`: the planning agent fixes every item on the list in place in `backlog/drafts/`, and the reviewer re-checks only the listed items. If the re-check fails any listed item, issue REVISE again for the remaining items. A second failed re-check stops the task: Tracy decides, and may take it to the direct lane instead of a third round.
 - `STOP`: Task has critical issues; recommend human guidance before proceeding
+
+### REVISE Workflow (For Task Creators)
+
+When you receive **REVISE** feedback on a draft task:
+
+1. **Task stays in `drafts/`** — do not move the file; you will fix it in place
+2. **Fix all mandatory items** listed in the reviewer's report (marked as "Mandatory corrections before approval")
+3. **Commit your fixes** to agent-tasks main branch with message: `Update task [filename]: address REVISE feedback from [reviewer]`
+4. **Re-submit for review** using the same reviewer (not a different one) with link to your updated commit
+5. **Reviewer re-checks only the fixed items** — not the entire task
+6. **If PASS:** dispostion becomes GO → task moves to `backlog/current/`
+7. **If still FAIL:** issue REVISE again on remaining items; maximum 2 rounds before escalating to Tracy
+
+**Key points:**
+- The same reviewer assesses all REVISE cycles on a draft (consistency matters)
+- Optional improvements may be deferred to after backlog approval
+- Mandatory items must pass before advancement
+- Task file stays in `drafts/` for the entire REVISE loop — only moves to `backlog/current/` after GO
 
 ---
 

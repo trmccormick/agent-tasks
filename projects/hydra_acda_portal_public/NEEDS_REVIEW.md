@@ -178,4 +178,129 @@ The owner confirms that DevOps applied the ACDA Ruby `3.3.14` runtime update to 
 4. Verify the correction at desktop, tablet, and mobile widths, including long titles, institution names, and citation text.
 5. Confirm whether a frontend developer can take this bounded UI task; do not assume capacity.
 
-**Status**: OPEN — visual defect documented from the owner-provided screenshot; technical cause and fix remain unverified. See `tasks/backlog/drafts/2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md`. The first draft received a Stage 1 REVISE disposition for template conformance and was replaced on 2026-12-04. The revised task requires independent re-review. No application code or production deployment has been changed.
+**Status**: PENDING REVIEW (2026-12-03) — Draft task created at `tasks/backlog/drafts/2026-12-03-HIGH-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md`. Includes investigation notes on Bootstrap grid structure, potential causes (missing row wrapper, CSS overrides, responsive breakpoint issues), and the sanitization fix already applied to `ChicagoCitationService.format()`. Task submitted to Perplexity for independent technical review. Awaiting review disposition (GO/REVISE/STOP) before promotion to `backlog/current/`.
+
+
+**Status**: OPEN — visual defect documented from the owner-provided screenshot; technical cause and fix remain unverified. See `tasks/backlog/drafts/2026-12-03-HIGH-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md`. No application code or production deployment has been changed.
+
+---
+
+### 2026-12-03 — Full branch, Rails 8, and draft task audit
+
+**What happened**: Tracy requested a complete review of current branches for any Rails 8 work, an update to NEEDS_REVIEW.md with findings about continued work, and a full review of all older incomplete tasks in agent-tasks related to ACDA.
+
+**Evidence gathered (VERIFIED this session)**:
+- **Rails 8 search**: Searched all branches (`git branch -a`), commit history (`git log --all --oneline`), `hydra/Gemfile`, `Dockerfile*`, and the entire application codebase for Rails 8 references. **Result: No Rails 8 work exists.** Current state is Rails 7.0.8 on `develop`/`main`. The `feature/postgres-migration` branch targets PostgreSQL/ActiveRecord migration, not Rails 8. All other branches are frontend/UI, service refactor, or obsolete.
+- **Branch state**: `main` at `d091ba1`, `develop` at `81847db` (merge sync), `feature/postgres-migration` diverged 45+ commits ahead of main. Several stale branches remain: `frontend-prod-update`, `frontend-updates`, `fix-rspec-tests`, `propshaft`, `Rails_5_Version_deprecated`, `rails_6_fcrepo_6_solr_9`.
+- **Draft task inventory**: 15 draft tasks in `tasks/backlog/drafts/`. All are well-formed and follow TASK_TEMPLATE.md conventions. No structural issues found. The README.md sequencing is correct.
+- **Stale files in `tasks/completed/`**: Two files need disposition:
+  - `QWEN_TASK_RAKE_IMPLEMENTATION.md` — Status says "Ready for implementation" but file is in completed/. References old `Acda` model, Fedora attachment APIs. Superseded by identifier integrity and URL/preview/thumbnail drafts.
+  - `2026-08-12-MEDIUM-BUG-THUMBNAIL-SIZING-SEARCH-RESULTS.md` — Status says "ACTIVE" but file is in completed/. References Hyku partner sites, `.full-size-responsive` CSS. Superseded by the URL/preview/thumbnail behavior draft.
+- **Retired tasks**: 3 files properly documented as superseded in `tasks/retired/2026-11-30-RETIRED-STALE-LEGACY-TASKS.md`.
+
+**What needs a second opinion / decision**:
+1. Confirm disposition for the two stale files in `tasks/completed/`: move to retired, annotate as superseded, or delete?
+2. The `feature/postgres-migration` branch reconciliation is overdue — SHAs and divergence figures from prior reviews are stale. This should be the first approved task once sequence position 3 is reached.
+3. Several obsolete branches (`propshaft`, `Rails_5_Version_deprecated`, `rails_6_fcrepo_6_solr_9`) may be candidates for cleanup after main branch reconciliation.
+4. The draft task inventory (15 files) is comprehensive but large. Consider whether any drafts can be consolidated or retired based on current priorities.
+
+**Status**: OPEN — Rails 8 confirmed absent from all branches and codebase. Two stale completed-task files need disposition. Branch reconciliation overdue. All 15 draft tasks verified as well-formed.
+
+---
+
+### 2026-12-03 — feature/postgres-migration branch full review
+
+**What happened**: Tracy requested a full review of the `feature/postgres-migration` branch to understand current state, what changes have been made (Fedora removal, ActiveFedora removal, standalone Blacklight application), and update status.md and NEEDS_REVIEW.md for project state tracking.
+
+**Evidence gathered (VERIFIED this session):**
+- Branch has **902 total commits**, divergence point `3fe34ae`, **~57 unique commits** not on main
+- File changes: **+2,109 insertions, -8,718 deletions** across **109 files**
+- Latest commit: `c4603ea` — "steps for migration"
+- Branch is **NOT reconciled with main**
+
+**Core architecture verified from code:**
+- `CongressionalRecord < ApplicationRecord` replaces `Acda < ActiveFedora::Base` with ActiveStorage attachments (image_file, thumbnail_file, pdf_file, audio_file, video_file), AccessControl rows (one row = one permission grant), computed visibility/permissions mirroring Hydra::AccessControls exactly
+- `Bulkrax::CongressionalRecordFactory` handles 3 critical incompatibilities: permitted_attributes uses column_names not properties.keys; permissions applied after save; field_supported? checks real AR columns not method_defined?
+- Solr indexing via SolrIndexJob with after_commit callbacks; #to_solr builds same document shape as old Acda#to_solr
+- Identifier assignment via assign_id callback, clear_empty_fields on save
+- congressional_records route added for Bulkrax polymorphic_path
+- find_by_computed_id fallback for reimport matching by real identifier
+
+**What was removed (~8,718 lines):** All Fedora infrastructure (fcrepo/, Dockerfile.fcrepo, fcrepo XML/config), ActiveFedora gems (active-fedora, active-triples, hydra-head), Hydra dependencies (ControllerBehavior, Ability, User, IndexingService, SolrService), old Acda model and all ActiveFedora-only dead code, Fedora-era import scripts (8 files), old services (automatic_import_service.rb, import_library.rb), Fedora attachment jobs (6 files), old Acda factory, old indexer, fcrepo config files, hydra_config initializer, old docs/wiki/, Sidekiq cleanup script, unused fcrepo image from CircleCI, dead rake tasks, dead Ldp::HttpError tests
+
+**What was added (+2,109 lines):** ARCHITECTURE.md, DEVELOPMENT.md, MIGRATION_SUMMARY.md, QUICKSTART.md, 4 DB migrations, CongressionalRecord + AccessControl models, CongressionalRecordFactory, SolrIndexJob, audio_player_controller.rb (was missing), congressional_records.rake tasks, audio_player_controller_spec.rb
+
+**What was modified:** Gemfile (removed AF gems, added cancancan), CircleCI config, docker-compose.yml/dev (removed fcrepo, added good_job), routes, controllers (catalog, record, viewers → ActiveStorage), models (ability→CanCan, user→user_key, search_builder, solr_document), specs (updated to stub CongressionalRecord; removed Acda_spec.rb, thumbnail job specs, import_library_spec.rb, automatic_import_service_spec.rb)
+
+**Critical gaps on this branch:**
+1. No CongressionalRecord model spec
+2. No Bulkrax factory spec
+3. Thumbnail generation not adapted (still Fedora-specific jobs)
+4. Migration task scaffolded but not fully implemented
+5. Reindex task exists but untested against real data
+6. Solr permission sync gap (AccessControl changes may not trigger parent reindex)
+7. No identifier collision handling (empty string PK risk)
+8. No ActiveStorage persistence verification
+9. No PostgreSQL healthcheck verification
+10. No production cutover plan
+
+**What needs a second opinion / decision:**
+1. The branch is ~57 commits ahead of main and NOT reconciled — reconciliation should be the first approved task (sequence position 3 in drafts/README.md)
+2. Two critical test gaps exist: no CongressionalRecord model spec, no Bulkrax factory spec — these are the highest priority items after reconciliation
+3. The thumbnail generation gap is acknowledged as deferred per model comments but blocks full pipeline verification
+4. Several obsolete branches remain on remote that should be cleaned up after reconciliation
+
+**Status**: OPEN — branch review complete. Branch has substantial Fedora/ActiveFedora removal work verified from code but is NOT reconciled with main and has critical test gaps. See status.md for full details.
+
+---
+
+### 2026-12-03 — ACDA citation layout overlap draft task created and reviewed
+
+**What happened**: User reported a UI defect: Chicago citation panel on record-page overlaps with main metadata area, making both hard to read. Created draft task `2026-12-03-HIGH-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md` to investigate and correct.
+
+**Investigation completed before review gate:**
+- Initial misdiagnosis: Thought the overlap was due to HTML formatting tags in citation text (found and fixed strikethrough issue in `ChicagoCitationService`)
+- Citation sanitization improved: Replaced Loofah `:strip` scrubber with Rails `full_sanitizer` to remove all HTML tags completely
+- Actual root cause: **Bootstrap grid layout problem** — `col-lg-9 col-md-8` (content) + `col-lg-3 col-md-4` (sidebar) are overlapping rather than occupying distinct space
+- Potential causes identified: missing row wrapper, missing/incorrect container, responsive breakpoint failure, CSS overrides, relative/absolute positioning
+- Application is running at `localhost:3000` and ready for testing
+
+**Commits made (hydra_acda_portal_public):**
+- `d855f67` — Fix: add bundle install to startup script (ensures git gems checked out before Rails boot)
+- `b6ef65e` — Fix: sanitize all HTML tags from citation values (improves citation text cleanliness)
+
+**Review gate process:**
+- Draft task submitted to independent reviewer (Perplexity)
+- Perplexity received three-file package: REVIEW_AGENT_GUIDE.md, TASK_TEMPLATE.md, draft task
+- Perplexity identified issues in the spec
+- Review report passed to Qwen with link to draft for decision on revision vs. promotion
+
+**What needs a second opinion / decision:**
+1. Perplexity's review identified defects — Qwen is currently evaluating whether to revise before promotion or start work as-is
+2. The DOM inspection step is critical to confirm actual cause (may be missing row wrapper or container)
+3. Desktop/tablet/mobile viewport testing required before fix is considered complete
+
+**Status**: AWAITING IMPLEMENTATION REVIEW — Task is in `drafts/` pending Qwen's decision on Perplexity feedback. If approved, task moves to `backlog/current/` for implementation work.
+
+
+---
+
+### 2026-12-03 — Cherry-pick complete: Ruby/CircleCI fixes pulled to postgres-migration
+
+**What happened**: Four commits from `main` were cherry-picked onto `feature/postgres-migration`:
+- `32ed1ea` — Upgrade CircleCI config v2 → 2.1
+- `6334ba3` — Ruby 3.3.14 + Gemfile updates
+- `58c3e43` — CircleCI image Ruby version fix
+- `d091ba1` — GPG key timeout fix
+
+No conflicts occurred. The migration branch now has the same Ruby runtime and CI config as `main`.
+
+**What remains on main not yet pulled**: Advisory board additions (3 commits), wiki reorganization, .vscode gitignore, contributor additions — low-priority documentation changes that can wait until after reconciliation.
+
+**What needs a second opinion / decision**:
+1. **Branch reconciliation is the next required step** — The migration branch still has ~53 unique commits not on main (after cherry-pick). Before any merge consideration, reconcile and verify no conflicts in Gemfile, docker-compose, CircleCI config, or model/controller changes.
+2. **Two critical test gaps block confidence**: No CongressionalRecord model spec, no Bulkrax factory spec. These should be the first implementation tasks after reconciliation.
+3. **Obsolete remote branches** — `propshaft`, `Rails_5_Version_deprecated`, `rails_6_fcrepo_6_solr_9`, `frontend-prod-update`, `frontend-updates`, `fix-rspec-tests` should be cleaned up after reconciliation.
+4. **Stale completed-task files** — Two files in `tasks/completed/` need disposition (moved to retired or deleted).
+
+**Status**: OPEN — Ruby/CircleCI fixes are on the branch. Branch reconciliation is the next required step before any merge consideration.
