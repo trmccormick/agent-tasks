@@ -1,6 +1,6 @@
 # Session Closeout — Shared Procedure
 
-For research and implementation sessions (and review sessions). One session, one role: a session keeps its role for its whole life, and new work in another role starts a new session.
+For research, implementation, and review sessions. A session may perform more than one responsibility when its capabilities, access, context, and explicit authorization support it. Keep each assigned work item and its boundaries clear; use a separate session when independence, context isolation, access, or capacity makes that materially better. Role labels describe responsibilities, not exclusive model identities.
 Model-neutral. Applies regardless of which agent ran the session.
 Project-specific guidance lives in `projects/<project>/SESSION_GUIDANCE.md`.
 
@@ -139,7 +139,7 @@ Never label something VERIFIED without naming the command.
 Move canonical task files using `git mv`. Verify one canonical copy exists with no stale source copy.
 
 - **Completed work**: record outcome and verification, update status, move to `completed/`
-- **Held work**: record hold reason and restart condition, update status, move to `backlog/` (or the folder the project's `SESSION_GUIDANCE.md` names instead, for example Galaxy's `backlog/current/`)
+- **Held or unfinished work not being actively dispatched**: record the reason, resume point, and restart condition; return it to the project's approved backlog location (for Galaxy, normally `tasks/backlog/current/`) with the appropriate resume metadata. Keep work in `active/` only while an agent is actively working on it or it is explicitly paused for that same session. Follow project-specific lifecycle guidance.
 - **Genuinely continuing**: keep in `active/` with an accurate next action
 
 **Do not**:
