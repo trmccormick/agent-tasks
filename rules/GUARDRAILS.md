@@ -277,6 +277,8 @@ The folder README is the authority for sequence. Do not infer sequence from fold
 
 The task must first pass the independent technical/specification review round and the Git-aware/repository review round. For public repositories, these may use independent reviewers such as Copilot, Perplexity, Gemini, ChatGPT, Claude, and Grok, selected according to the evidence each session can actually access. For private repositories that web-based reviewers cannot inspect, use a local Git-aware reviewer such as Haiku through GitHub Copilot in VS Code, or another qualified local reviewer with checkout access. These are distinct review rounds; a GO from one reviewer does not replace the other round.
 
+Reviewer selection is flexible, not a mandatory model roster. Substitute, add, or omit agents according to availability, task needs, capabilities, and actual evidence access, while retaining distinct review responsibilities and independent perspectives. Qwen may serve as a reviewer when useful. If Qwen reviews the task, have a different qualified local agent perform the final local readiness/path check whenever possible. If that separation is unavailable, disclose the overlap to the human rather than describing the final check as independent.
+
 After those reviews and the human's final task review and explicit approval, Qwen or another designated local planning agent performs the final safety check and promotion. This agent is the final repository-aware readiness/path checker; this is not an implementation dispatch.
 
 The final local planning agent must:
