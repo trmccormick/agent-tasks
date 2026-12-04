@@ -500,8 +500,9 @@ When reporting a material claim about repository state, source or diff scope, Gi
 
 This rule concerns how evidence is characterized; it does not change Rule 20's prohibition on fabrication, MAG-2 human authority, or any other governing rule. If an unverified claim is material to safe task execution and no authorized basis exists to proceed, stop and escalate rather than represent it as verified.
 
-### Rule 21 — Qwen3.5 Triage Phase Requirements
-**Applies to Continue-based Qwen3.5 models during task triage.**
+### Rules 21–24 — Historical Model/Tool Routing (Retired)
+
+> **Non-operative historical material (reviewed 2026-12-04).** The following Qwen3.5, Continue, local-first escalation, and Perplexity routing rules describe a previous tool/model lineup. They are retained as historical context only and MUST NOT be used as current assignments, capability assumptions, mandatory review stages, or escalation order. Confirm actual access and tools in each session. The human selects agents using task requirements, capabilities, repository/local access, evidence needs, urgency, availability, cost, reliability, and coordination effort. See `MODEL_SELECTION_GUIDE.md`, `notes/AGENT_NOTES.md`, and MAG-3/MAG-5 below.
 
 When Qwen3.5 is triaging task files, it MUST:
 1. Add frontmatter fields: `status`, `priority`, `type`, `system_domain`, `mvp_alignment`, `local_worker_safe`
