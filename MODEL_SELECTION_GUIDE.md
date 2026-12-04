@@ -1,11 +1,11 @@
 # Model Selection Guide
 
 **Effective**: 2026-10-24 (Updated for draft review workflow, web agent selection; dated review evidence added)  
-**Status**: Living document — updated as model capabilities evolve
+**Status**: Advisory capability/evidence log — not a fixed routing policy
 
 ## Summary
 
-This guide clarifies which agent model is appropriate for each workflow role, and documents current state of available web models for reference and evolution tracking.
+This guide records observed model capabilities and dated review evidence to inform human selection. It does not prescribe a fixed model for any role or workflow stage. Choose per assignment using task requirements, actual session tools and repository access, reasoning/coding capability, evidence needs, urgency, availability, cost, reliability, and expected coordination effort. A model's access is determined by its environment, not its identity; confirm it in the specific session. Treat ratings and recommendations as observations to revalidate, not standing guarantees.
 
 ---
 
@@ -29,7 +29,7 @@ This guide clarifies which agent model is appropriate for each workflow role, an
 - ✅ Yes (direct) = Can read GitHub repos via URL link
 - ❌ No = Requires copy-paste of file contents
 
-**Current Recommendations**:
+**Advisory examples only — revalidate availability and access in the current session:**
 - **Draft task review** (scope, clarity, dependencies): Claude or Grok (GitHub access for architecture verification)
 - **Long/complex tasks** (multiple components): Gemini (no GitHub needed, long context handles complexity)
 - **Quick reviews** (straightforward scope): Office 365 Copilot (included, no overhead)
