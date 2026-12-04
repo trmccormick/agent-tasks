@@ -280,10 +280,11 @@ The task must first pass the independent technical/specification review round an
 After those reviews and the human's final task review and explicit approval, Qwen or another designated local planning agent performs the final safety check and promotion. This agent is the final repository-aware readiness/path checker; this is not an implementation dispatch.
 
 The final local planning agent must:
+- Independently verify every item in the task's Task Readiness Checklist against the task and actual repository evidence. Mark each box complete only when directly verified; human approval and reviewer GO dispositions do not automatically satisfy checklist items. If any mandatory item is missing or cannot be verified, leave it unchecked, STOP, and keep the task in drafts.
 - Confirm the exact draft path, project repository, and intended destination from the task and project guidance.
 - Verify every concrete project-repository path cited as an existing file/directory against the current checkout. Distinguish verified paths from explicitly preliminary/conditional paths; correct inaccurate references in the task where justified by repository evidence.
 - Verify referenced project docs, dependencies, and any workstream README required for the destination. Do not invent paths or create a workstream folder.
-- Confirm independent review disposition is GO and the human has explicitly approved promotion. If either is absent, STOP without moving or changing status.
+- Confirm both the technical/specification review round and the Git-aware/repository review round have passed, all mandatory findings are resolved, and the human has explicitly approved promotion. If either review round or human approval is absent, STOP without moving or changing status.
 - Confirm the destination is `tasks/backlog/current/` by default, or the exact already-documented workstream/phase folder when applicable.
 - Use `git mv` from drafts to the approved destination, then change YAML `status: draft` to `status: backlog`.
 - Verify the source is absent, destination exists, Git tracks the destination, and exactly one task file with that filename exists under the project's tasks tree. Report the verified paths and command evidence.
