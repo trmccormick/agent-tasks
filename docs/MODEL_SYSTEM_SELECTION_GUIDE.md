@@ -1,3 +1,5 @@
+> **Historical Galaxy Game hardware/model snapshot (June 2026; reviewed 2026-12-04).** Hardware, model versions, context limits, and performance observations are time-bound and may be stale. Treat this as historical test evidence, not a current assignment rule. Confirm current machine/tool availability and benchmark results before routing work.
+
 # Model & System Selection Guide — Galaxy Game Workflow
 **Last Updated**: 2026-06-06  
 **Purpose**: Decision framework for choosing between M4 Mac (Qwen3.5-27B) and Ryzen 7 system based on task complexity, token requirements, and error patterns encountered during testing
