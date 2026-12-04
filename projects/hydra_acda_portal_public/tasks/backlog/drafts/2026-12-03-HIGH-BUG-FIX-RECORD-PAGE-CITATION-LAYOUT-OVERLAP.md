@@ -13,32 +13,32 @@ local_worker_safe: false
 **This section is MANDATORY and NON-NEGOTIABLE. Do not edit, abbreviate, paraphrase, or summarize.**
 Agents receive this exact text as the startup contract. Every word matters.
 
-**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `[project_name]`, `[project]`, `[SUBFOLDER]` and `[FILENAME]` in the file when the task is drafted, so the block carries no other placeholders at dispatch; the only substitution made at dispatch is `<agent-tasks>`. If the project's backlog is flat (no subfolders), omit the `[SUBFOLDER]/` segment from the paths. Change nothing else.
+**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `[project_name]`, `[project]` and `[FILENAME]` in the file when the task is drafted, so the block carries no other placeholders at dispatch; the only substitution made at dispatch is `<agent-tasks>`. For ACDA, the approved destination is `tasks/backlog/current/` by default. ACDA has no phase-based task folders; if a future project task has a clearly applicable phase folder, use that instead. Change nothing else.
 
 ```
 You are **Implementation Agent**.
 
 Project: ACDA Portal
-Task: <agent-tasks>/projects/hydra_acda_portal_public/tasks/backlog/drafts/2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md
+Task: <agent-tasks>/projects/hydra_acda_portal_public/tasks/backlog/current/2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md
 
 STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
   Run from the agent-tasks repository root.
 
   1. Inspect the source Git state:
-       git status --short -- projects/hydra_acda_portal_public/tasks/backlog/drafts/2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md
-       git ls-files --error-unmatch projects/hydra_acda_portal_public/tasks/backlog/drafts/2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md
+       git status --short -- projects/hydra_acda_portal_public/tasks/backlog/current/2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md
+       git ls-files --error-unmatch projects/hydra_acda_portal_public/tasks/backlog/current/2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md
      If the source is not tracked, stage the source first:
-       git add projects/hydra_acda_portal_public/tasks/backlog/drafts/2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md
+       git add projects/hydra_acda_portal_public/tasks/backlog/current/2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md
      Preserve all pre-existing changes; do not discard or overwrite them.
 
   2. Move the task:
-       git mv projects/hydra_acda_portal_public/tasks/backlog/drafts/2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md \
+       git mv projects/hydra_acda_portal_public/tasks/backlog/current/2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md \
               projects/hydra_acda_portal_public/tasks/active/2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md
 
   3. Verify the move:
        git status --short
        git ls-files --error-unmatch projects/hydra_acda_portal_public/tasks/active/2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md
-       test ! -e projects/hydra_acda_portal_public/tasks/backlog/drafts/2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md && test -f projects/hydra_acda_portal_public/tasks/active/2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md
+       test ! -e projects/hydra_acda_portal_public/tasks/backlog/current/2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md && test -f projects/hydra_acda_portal_public/tasks/active/2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
   4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
@@ -85,11 +85,12 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 This task is in draft status and awaiting review approval. It has NOT yet been approved for backlog.
 
-**Current State**: In the project's established `tasks/backlog/drafts/` directory, committed to git  
-**Next Step**: Review agent assessment → Human approval → Move to the project's approved backlog location  
-**Do NOT dispatch to implementation agents** until this task is approved, moved to the approved backlog location, and has `status: backlog`.
+**Current State**: In ACDA's `tasks/backlog/drafts/` directory, committed to git.  
+**Approved destination**: `tasks/backlog/current/` (the default approved backlog location; ACDA has no phase folders).  
+**Next Step**: Review agent assessment → Human approval → Move the file to `tasks/backlog/current/` and change `status: draft` to `status: backlog`.  
+**Do NOT dispatch to implementation agents** until this task is approved, moved to `tasks/backlog/current/`, and has `status: backlog`.
 
-See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure. The ACDA project currently organizes unapproved drafts under `tasks/backlog/drafts/`; preserve that established project structure unless the owner approves a structural change.
+The draft-only folder remains `tasks/backlog/drafts/`. Once approved, tasks move to `tasks/backlog/current/` by default. Use a phase folder only when the task clearly belongs to an established phase; do not create phase folders just to categorize ordinary tasks.
 
 ## 🟡 DRAFT REVIEW CHECKLIST (Human — before approving move from drafts/ to backlog/)
 
@@ -126,7 +127,7 @@ After review agent has returned assessment:
 ---
 
 # TASK: Diagnose and Correct ACDA Record-Page Citation Layout Overlap
-**Status**: BACKLOG | ACTIVE | BLOCKED | COMPLETED  
+**Status**: DRAFT  
 **Priority**: HIGH  
 **Type**: bug-fix  
 **Created**: 2026-12-03  
@@ -211,7 +212,9 @@ Perform these steps in order. Do not change application code until reproduction 
 2. **Reproduce and characterize**
    - Reproduce with record identifier `P-1014-40791`, if available, or an equivalent record with a long Contributing Institution value.
    - Record browser and version, operating system, viewport width/height, zoom, device emulation, and responsive breakpoint.
-   - Capture a baseline screenshot and note whether the issue occurs on the current branch, local environment, and/or live site. Do not assume local and production assets are identical.
+   - Use the ACDA application's current, repository-documented local startup instructions (inspect its README/developer setup and applicable compose/config files); do not borrow GalaxyGame commands. Record the exact startup command or state that the environment was already running, plus the exact test command used. Do not invent commands when repository guidance is absent; report the gap.
+   - Verify whether record `P-1014-40791` exists in the local indexed dataset using a read-only application page or read-only Solr query. Do not reindex, import, seed, reset, or mutate Solr/database data to create it. If the record is absent, stop that reproduction attempt and report the limitation; use an equivalent existing long-value record only if its source can be verified.
+   - Capture a baseline screenshot and note whether the issue occurs on the current branch and local environment. Live-site inspection is optional, read-only, and requires explicit owner permission before access; do not sign in, submit forms, change settings, or perform any write/admin action. Do not assume local and production assets are identical.
 
 3. **Inspect and identify root cause**
    - Before proposing or changing any view or stylesheet, use browser DevTools on a reproduced page to inspect the actual DOM hierarchy and computed styles for both the metadata and citation regions. Record the relevant elements/selectors and computed display, flex/float, width, min/max-width, margin, positioning, overflow, and box-sizing values.
@@ -272,7 +275,7 @@ Perform these steps in order. Do not change application code until reproduction 
 | Gemfile, lockfile, package manifests, and asset/vendor configuration | Identify the actual active Bootstrap dependency/version and how its CSS is loaded |
 | Bootstrap grid and utility documentation corresponding to the verified installed version | Confirm actual grid behavior, breakpoints, and supported wrapping utilities |
 | Blacklight record-page view conventions | Preserve existing application patterns |
-| `hydra/app/services/chicago_citation_service.rb` | Verify reported sanitization work only; not an assumed edit target |
+| `hydra/app/services/chicago_citation_service.rb` | Background reference only; do not inspect or edit for this layout task |
 
 ### Migration
 
@@ -293,7 +296,7 @@ Use filename pattern `YYYY-MM-DD-[TYPE]-[SHORT-DESCRIPTION].md`. Update the same
 ## STATUS SYNTHESIS REPORT
 
 **Task**: 2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP
-**Status**: draft → backlog → active → completed
+**Status**: draft → backlog/current (or an applicable phase folder) → active → completed
 **Date**: YYYY-MM-DD
 
 ### Stage 1 — Initial understanding and Step 0
@@ -368,8 +371,8 @@ Confirming a command in an agent's own approval prompt counts as authorization o
 - [ ] The reported overlap is reproduced, or exact attempts and environmental differences preventing reproduction are documented; no speculative fix is made if it cannot be reproduced.
 - [ ] The root cause is identified from current DOM, view/layout, and computed-style evidence.
 - [ ] The owner approves the proposed correction before implementation.
-- [ ] Metadata and citation content occupy distinct regions without overlap at all specified viewport widths.
-- [ ] Long titles, institution names, and citations remain fully readable; missing optional fields do not break layout.
+- [ ] At every specified viewport width, the rendered metadata and citation region bounding rectangles have no positive-area intersection; the document has no horizontal page overflow (`document.documentElement.scrollWidth` does not exceed `window.innerWidth`). Record measurements or equivalent DevTools evidence.
+- [ ] Long titles, institution names, identifiers, URLs, and citations wrap as needed and remain fully readable without clipping, truncation, or hiding; missing optional fields do not break layout.
 - [ ] Existing Chicago citation output and record-page tools continue to work.
 - [ ] Focused automated tests pass; manual browser verification is documented where automation cannot assert layout.
 - [ ] Before/after screenshots are captured at comparable viewport sizes, with browser/OS and dimensions recorded.
@@ -418,8 +421,7 @@ No production deployment is included in this task. Follow `SESSION_CLOSEOUT.md` 
 
 ## Documentation
 
-- [ ] No documentation changes needed.
-- [ ] Update ACDA `status.md` and `NEEDS_REVIEW.md` to record verified resolution and evidence, if completed.
+- [ ] Update ACDA `status.md` and `NEEDS_REVIEW.md` only if verified findings change project status or resolve the tracked issue; otherwise record that no project-tracking update was warranted. Do not select both outcomes.
 - [ ] Record any new follow-up issue separately; do not silently expand this task.
 
 ## Dependencies
