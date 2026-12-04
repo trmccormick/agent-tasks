@@ -1,10 +1,15 @@
-# JSON Data Review and Reconciliation
+# JSON Materials and Active-Unit Blueprint Build Review
 
-**Priority:** Immediate foundation work, following and alongside StarSim investigation as appropriate  
+**Priority:** Immediate foundation work; proceeds in parallel with StarSim stabilization  
 **Status:** Draft organization only; contents not yet reconciled
 
-Collect work for reviewing the project's JSON data, including blueprints, operational data, schemas, references, and relationships to current code contracts.
+This workstream is separate from StarSim planetary generation. Focus on correcting the project's JSON data and the code/data path that turns blueprints into active units.
 
-The objective is to establish reliable, internally consistent data that matches the current wiki and implementation. Identify invalid, stale, missing, duplicated, or conflicting data; record conflicts rather than silently choosing a source.
+The review should specifically investigate:
+- Materials data and related material definitions, references, and consistency issues.
+- The build/instantiation process that creates active units from blueprints.
+- Mismatches between blueprint definitions, operational data, material requirements, and the implementation that consumes them.
 
-Do not stage or commit raw JSON unless the current project rules explicitly authorize it. This folder is not a dispatch queue.
+Use the current wiki and verified code as authority. Record conflicts rather than silently choosing a source. Do not stage or commit raw JSON unless current project rules explicitly authorize it.
+
+This folder is not a dispatch queue. Individual tasks must be revalidated and narrowed before dispatch.
