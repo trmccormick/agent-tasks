@@ -12,33 +12,24 @@
 - **Local agents (Qwen, OllamaExecutor)** — Full git access via local filesystem for all repos
 - **Copilot in VS Code** — Full local workspace access for all repos
 
-**Review Agent Routing — Repo Type Determines Access:**
+**Reviewer Routing — Evidence and Capability Determine Access:**
 
-**For public repos:**
-- **Phase 1 (Draft → Specs Review)**: Independent web or local agent reviews using Claude/Grok (with code context from public GitHub) or web reviewers (pasted files, specs-only). Assessment covers template conformance, scope clarity, evidence quality, feasibility.
-- **Phase 2 (Disposition)**: Reviewer issues GO/REVISE/STOP. If REVISE, coordinator routes findings to draft author. If GO, promote `drafts/` → `backlog/current/`.
-- **Phase 3 (Implementation)**: Any agent with write access implements from `backlog/current/`.
+The review process is role-based and flexible, not a fixed public/private model roster. Public/private status affects what evidence a session can access, but does not prescribe a mandatory reviewer lineup or fixed number of agents. Select reviewers according to task risk, review responsibility, availability, capability, and actual access.
 
-**For WVU private repos (three-stage review required):**
-- **Stage 1 — Specs Review (Web Reviewer)**: Independent agent (Claude, Grok, Perplexity, Gemini, Copilot via MS 365) reviews the pasted three-file package. Assessment covers template conformance, scope clarity, evidence quality, feasibility. Issues disposition: GO/REVISE/STOP. **No repo access; specs-only review.**
-- **Stage 2 — Technical Review (Different Local Agent)**: After Stage 1 GO, a **different local agent** (not the creator; e.g., Copilot in VS Code or OllamaExecutor) with full repo context reviews the draft against actual codebase patterns, guardrails, dependencies, and architecture. Issues final GO/REVISE/STOP. **Full repo access required.**
-- **Stage 3 (Promotion & Implementation)**: After Stage 2 GO, coordinator promotes `drafts/` → `backlog/current/`. Implementation agent (another local agent instance) implements and commits.
-
-**Why this routing**: For private repos, web reviewers catch spec/scope issues early without repo access; a second independent local agent verifies the draft against actual codebase context before moving to implementation, ensuring two layers of technical review.
+- **Technical/specification review:** A reviewer other than the task creator normally checks template conformance, completeness, scope, feasibility, acceptance criteria, testing, contradictions, and risks. This may be a web-based or local agent. A supplied package supports this review but must be identified as supplied evidence.
+- **Git-aware/repository review:** A reviewer with direct access to the actual repository checkout/revision checks paths, architecture, dependencies, conventions, and implementation assumptions. Prefer a different agent from the specification reviewer when practical. For private repositories, a web reviewer with only pasted/uploaded files cannot claim live Git verification.
+- **Disposition and approval:** Reviewers issue GO/REVISE/STOP for their assigned evidence responsibility. GO recommends readiness for human consideration; it does not promote the task or authorize implementation. The human reviews the consolidated findings and explicitly approves any promotion.
+- **Revision and final check:** The task creator or another designated planning agent may revise the draft in response to findings. After human approval, a designated local agent performs the final checklist/path check and authorized promotion. Prefer separate agents for creation, review, and final checking when practical; disclose any overlap.
 
 ---
 
 ## Independent Agent Reviews
 
-The agent instance that creates or materially authors a task is **not eligible to review that task**. It may revise the task in response to findings, but its own assessment is not an independent review and cannot count toward required reviewer coverage. Reviews must be performed by other agent instances.
+The task creator normally does not participate in follow-up reviews. The creator may revise the task in response to findings, but that work does not count as independent review. This is a practical independence default, not an absolute model ban: if no suitable alternative is available, disclose the overlap and ask the human how to proceed rather than claiming independence.
 
-**For WVU private repos**, two independent reviewers are required:
-- **Stage 1 reviewer** (web reviewer): Must be different from task creator. Performs specs-only review.
-- **Stage 2 reviewer** (local agent): Must be different from both task creator and Stage 1 reviewer. Performs full technical review with repo context.
+Aim for distinct reviewers to cover the technical/specification and Git-aware/repository responsibilities whenever practical. The appropriate number and lineup depend on task complexity, risk, agent availability, capabilities, and actual evidence access. Do not impose a fixed two-reviewer requirement solely because a repository is private, and do not assume one reviewer is always sufficient solely because it is public. A single reviewer may cover more than one responsibility only when necessary; record the limitation and seek additional independent coverage when the task's risk warrants it.
 
-**For public repos**, one independent reviewer is sufficient (Claude, Grok, or web reviewer).
-
-The coordinator records each reviewer instance, model/provider when known, environment, actual access, evidence inspected, and disposition. Do not assume a model has a capability merely because another session using it had that capability.
+The coordinator records each reviewer/creator/reviser/final-checker role, model/provider when known, environment, actual access, evidence inspected, and disposition. Do not assume a model has a capability merely because another session using it had that capability.
 
 ## Session Activities, Not Permanent Identities
 
@@ -48,7 +39,7 @@ Planning, research, implementation, and review are authorized session activities
 
 ## Reviewing Draft Tasks for Scope Approval (Independent Review Agent)
 
-**When assigned**: You are assigned by the human or review coordinator to review a draft created by a different agent instance. Confirm that you are not the task's creator. Select reviewers based on required evidence coverage and the capabilities actually available in each session; the creator cannot count as a reviewer.
+**When assigned**: You are assigned by the human or review coordinator to review a draft. The task creator is normally a different agent/session; if you discover you created or materially authored the task, disclose that and do not present your assessment as independent. Review only the responsibility and evidence access assigned to your session.
 
 **Your role**: Assess whether the draft task is ready for human approval to move from `tasks/backlog/drafts/` to `tasks/backlog/current/` by default, or to a documented workstream/phase folder. You provide a GO/REVISE/STOP disposition that informs human approval decision.
 
@@ -195,19 +186,20 @@ State whether the task should be approved for human consideration to move to bac
 
 When you receive **REVISE** feedback on a draft task:
 
-1. **Task stays in `drafts/`** — do not move the file; you will fix it in place
-2. **Fix all mandatory items** listed in the reviewer's report (marked as "Mandatory corrections before approval")
-3. **Commit your fixes** to agent-tasks main branch with message: `Update task [filename]: address REVISE feedback from [reviewer]`
-4. **Re-submit for review** using the same reviewer (not a different one) with link to your updated commit
-5. **Reviewer re-checks only the fixed items** — not the entire task
-6. **If PASS:** dispostion becomes GO → task moves to `backlog/current/`
-7. **If still FAIL:** issue REVISE again on remaining items; maximum 2 rounds before escalating to Tracy
+1. **Task stays in `drafts/`** — do not move the file; the task creator or another designated planning agent revises it in place.
+2. **Fix all mandatory items** listed in the reviewer's report (marked as "Mandatory corrections before approval").
+3. **Commit/push revisions only when the human authorizes those Git operations.**
+4. **Re-submit the revised task for review** with the updated commit/revision identified. The original reviewer may re-check its findings for continuity when available; another reviewer may be assigned for an independent cross-check or when the original reviewer is unavailable.
+5. **Re-check every mandatory correction** against the updated task. Do not limit the check to superficial wording if a correction affects other sections or acceptance criteria.
+6. **If all mandatory findings pass:** the reviewer updates the disposition to GO, subject to any other required review responsibility and human approval.
+7. **If findings remain unresolved:** issue REVISE with the remaining items. After two unsuccessful re-check cycles, stop and ask the human how to proceed.
 
 **Key points:**
-- The same reviewer assesses all REVISE cycles on a draft (consistency matters)
-- Optional improvements may be deferred to after backlog approval
-- Mandatory items must pass before advancement
-- Task file stays in `drafts/` for the entire REVISE loop — only moves to `backlog/current/` after GO
+- The task creator may revise but does not count as an independent reviewer.
+- Reviewer continuity is useful, but the same reviewer is not mandatory for every revision cycle.
+- Different reviewers may independently check corrections when practical.
+- Optional improvements may be deferred; mandatory items must pass before advancement.
+- The task stays in `drafts/` for the entire REVISE loop and moves only after explicit human approval.
 
 ---
 
@@ -230,7 +222,7 @@ Use `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md` as the full dispatch prompt. 
 
 Tracy (human) authorizes priorities, assignments, dispatch, and scope changes. 
 
-**Planning agents may recommend independent reviewers** based on required evidence and each candidate session's actual capabilities. Do not restrict recommendations to a fixed model roster. Candidates may include separate Ollama instances, web agents with GitHub access, and currently available GitHub Copilot models in VS Code. State each candidate's environment and verified access. The creator instance is ineligible. Tracy decides whether to use premium Copilot models and may choose a different reviewer based on availability/context.
+**Planning agents may recommend reviewers** based on required evidence, task risk, current availability, and each candidate session's actual capabilities/access. Do not restrict recommendations to a fixed model roster. Candidates may include separate Ollama instances, web agents with GitHub access, and currently available GitHub Copilot models in VS Code. State each candidate's environment and verified access. The task creator normally stays out of follow-up reviews; if an exception is proposed, disclose it and leave the decision to Tracy. Tracy selects the actual lineup and may choose a different reviewer based on availability/context.
 
 **Do not assume availability or auto-dispatch** newly drafted tasks — the human makes the dispatch decision.
 
