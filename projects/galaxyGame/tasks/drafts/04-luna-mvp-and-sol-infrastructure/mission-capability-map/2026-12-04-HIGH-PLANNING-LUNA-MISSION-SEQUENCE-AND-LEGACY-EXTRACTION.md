@@ -1,0 +1,81 @@
+---
+date: 2026-12-04
+status: draft
+priority: HIGH
+type: planning
+project: GalaxyGame
+---
+
+# Luna Mission Sequence and Legacy Extraction
+
+## Objective
+
+Reconcile the existing precursor-mission and first-human-mission plan against current wiki intent and verified application state. Extract reusable requirements and evidence from older tasks, then produce a mission/capability map that can drive small, coherent implementation phases.
+
+## Scope
+
+- Review the current mission sequence without replacing the documented plan wholesale.
+- Extract useful material from completed, deprecated, superseded, backlog, and handoff files. Classify each source as: still-valid requirement, implemented capability/evidence, unresolved gap, obsolete assumption, duplicate, or historical-only context.
+- Map each mission/capability to:
+  - intended outcome and delivered/deployed equipment;
+  - Earth-imported parts and consumables;
+  - components and materials that may be manufactured locally;
+  - resource, power, storage, safety, and infrastructure prerequisites;
+  - mission setup and initial conditions;
+  - code areas and JSON data that would need review or change;
+  - existing Rake tasks/specs that can verify the capability;
+  - dependencies and work that can proceed concurrently.
+- Keep precursor preparation distinct from the first human mission. PSR ice mining starts with the first crew; the crew mission must bring the equipment and support needed to begin it.
+- Keep Earth-supplied N₂ and CH₄ in the early plan. Do not put Venus/Titan harvesting into early precursor or first-human-mission dependencies.
+- Include continued robotic lava-tube development after crew arrival as a concurrent workstream.
+- Carry the fuel-production assessment into each relevant early mission rather than treating it as a later add-on.
+
+## Explicit exclusions
+
+- No application code changes.
+- No edits to mission JSON, manifests, blueprints, or operational data.
+- No Rake implementation changes.
+- No dispatch or branch creation.
+- Do not invent payload masses, production rates, hardware counts, or mission dates.
+
+## Existing source material to inspect
+
+- projects/galaxyGame/tasks/deprecated/2026-06-21-CRITICAL-FEATURE-LUNA-INITIAL-EQUIPMENT-PROVISIONING.md — useful manifest provisioning discovery (required_hardware, consumables, inventory seeding); original premise is obsolete and must not be revived.
+- projects/galaxyGame/tasks/completed/2026-07/2026-07-17-HIGH-FEATURE-PRECURSOR-MISSION-PROFILE.md
+- projects/galaxyGame/tasks/completed/2026-07/2026-07-17-HIGH-FEATURE-PRECURSOR-MISSION-MANIFEST.md
+- projects/galaxyGame/tasks/completed/2026-07/2026-07-17-HIGH-FEATURE-PRECURSOR-MISSION-RAKE-PHASE1.md
+- projects/galaxyGame/tasks/completed/2026-07/2026-07-17-HIGH-FEATURE-PRECURSOR-MISSION-RAKE-PHASE2.md
+- projects/galaxyGame/summaries/2026-08-09-LUNA-MVP-VALIDATION-SYNTHESIS.md
+- projects/galaxyGame/handoffs/session_handoff_2026-06-21_LUNA_PRECURSOR_STEP5_MANIFEST_V2_AND_MASS_CAPACITY_GAP.md
+- projects/galaxyGame/handoffs/session_handoff_2026-07-01_PHASE_C_AND_LUNA_ISRU_DESIGN.md
+
+## Existing code and validation entry points to inspect
+
+- galaxy_game/lib/tasks/lunar_precursor_mission_validation.rake
+- galaxy_game/lib/tasks/luna_mission.rake
+- galaxy_game/lib/tasks/isru_production_validation.rake
+- galaxy_game/lib/tasks/lunar_base_with_isru_pipeline.rake
+- galaxy_game/lib/tasks/multi_mission_lunar_base_pipeline.rake
+- Relevant mission services, missions_v2 profiles/manifests/tasks, and unit/production blueprints.
+
+The July precursor Rake sequence currently includes Titan/Venus delivery before Luna ISRU and L1/LEO checks. Treat that as a code/documentation conflict to reconcile, not as the current mission plan. The older ISRU scripts contain duplicated or stubbed production logic and hardcoded estimates; determine which parts are reusable before relying on their output.
+
+## Deliverables
+
+1. Mission/capability matrix from the first robotic precursor through first crew arrival and initial PSR mining.
+2. Separate concurrent-workstream/dependency map for lava-tube development, production, and post-arrival industrial logistics.
+3. Legacy-source disposition table with file paths and reasons.
+4. Existing Rake/spec inventory with reliable reuse candidates and known limitations.
+5. Candidate feature-phase boundaries, each with a single feature objective; do not assign branches until the implementation scope is approved.
+6. Wiki updates or precise proposed corrections for any remaining conflict, with unresolved issues added to NEEDS_REVIEW.md.
+
+## Acceptance criteria
+
+- Every existing mission step is accounted for or explicitly identified as obsolete/open.
+- Equipment arrival and local-manufacturing assumptions are visible at the mission where they matter.
+- PSR mining begins with the first human mission, not during robotic precursors.
+- Fuel-production equipment and dependencies are included in early mission planning.
+- Earth supplies initial N₂ and CH₄; Venus Mk2 and Titan Mk3 remain later programs.
+- Concurrency is represented explicitly; only genuine dependencies are ordered.
+- No duplicate Rake task is proposed without evidence that existing tasks cannot be reused.
+- No implementation or raw JSON changes are made under this planning task.
