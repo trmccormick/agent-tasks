@@ -131,6 +131,12 @@ Use a separate workstream/phase folder only when several related tasks need to b
 
 **One phase equals one feature branch.** The phase README records the exact feature-branch name and base branch. All small tasks in that phase are worked as increments on that one branch; do not make a separate branch for each task. The branch is merged into its base only after the whole feature is integrated, verified, and approved under the project's normal merge process.
 
+### Development and review paths
+
+**Standalone fix (`current/`)** — For an active application, use its established development branch (normally `develop`). Implement and verify locally, push the change, pull it onto the development VM, and have others review the running application to confirm the issue is resolved. Then open the normal PR from `develop` to `main`. No phase or feature branch is needed for a self-contained fix.
+
+**Feature phase** — Keep all phase tasks on the one feature branch until the feature is ready for review. At that point, either switch the development VM to the feature branch for review, or integrate/pull the feature branch into `develop` for final polish and verification. Then use the normal PR/review process to `main`. Record the chosen route and branch names in the phase README. Project-specific guidance may define different branch names or deployment gates; follow it. Switching a shared development VM, pushing, merging, and deploying remain subject to the applicable authorization rules.
+
 Keep the implementation unit small. A self-contained change—such as a focused CSS fix—that can be implemented and verified independently belongs in `current/`, even if it contributes to a larger feature. A workstream/phase is a way to organize a larger feature into several small tasks; it is not one large assignment for Qwen. The phase README explains the feature outcome, dependencies, task order, integration and verification gates, and release sequence. Dispatch one bounded task at a time, review its result, and then move to the next dependent task. Only identify tasks for parallel dispatch when they are genuinely independent.
 
 GalaxyGame is the current example of phase-based grouping. This is not a requirement to use phases in every project. Other projects may use the same pattern when their work genuinely needs coordinated sequencing. Preserve an existing project's documented layout unless the owner approves changing it.
