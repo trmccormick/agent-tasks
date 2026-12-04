@@ -178,4 +178,4 @@ The owner confirms that DevOps applied the ACDA Ruby `3.3.14` runtime update to 
 4. Verify the correction at desktop, tablet, and mobile widths, including long titles, institution names, and citation text.
 5. Confirm whether a frontend developer can take this bounded UI task; do not assume capacity.
 
-**Status**: OPEN — visual defect documented from the owner-provided screenshot; technical cause and fix remain unverified. See `tasks/backlog/drafts/2026-12-03-HIGH-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md`. No application code or production deployment has been changed.
+**Status**: OPEN — visual defect documented from the owner-provided screenshot; technical cause and fix remain unverified. See `tasks/backlog/drafts/2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md`. The first draft received a Stage 1 REVISE disposition for template conformance and was replaced on 2026-12-04. The revised task requires independent re-review. No application code or production deployment has been changed.
