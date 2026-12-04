@@ -519,7 +519,7 @@ When Qwen3.5 is triaging task files, it MUST:
 
 **Triage Phase Output Quality**: Task file should be 100% ready for cloud agent handoff with no additional human specification needed.
 
-### Rule 22 — Continue Model Scope Limits
+### Rule 22 — Continue Model Scope Limits (RETIRED — historical only)
 **Applies to all Continue agents (any model/size).**
 
 Continue models have these fixed constraints:
@@ -540,7 +540,7 @@ When a Continue model hits these limits:
 - ❌ WRONG: Inventing what the test output would be
 - ❌ WRONG: Assuming database schema based on Rails conventions
 
-### Rule 23 — Token Conservation (Core Strategy)
+### Rule 23 — Token Conservation (RETIRED — historical local-first strategy)
 **Applies to all agents in the planning/triage/implementation chain.**
 
 Token conservation is THE core constraint. Local agents are always preferred.
@@ -570,7 +570,7 @@ Cloud agents are fallback only — never first choice.
 **Golden Rule**: Local first. Cloud second. Premium last.
 Spare quota at month end can be used for accelerated implementation sprints.
 
-### Rule 24 — Perplexity Workflow Integration
+### Rule 24 — Perplexity Workflow Integration (RETIRED — historical only)
 **Applies to task validation phase before cloud agent handoff.**
 
 Perplexity's role in the workflow:
