@@ -30,7 +30,7 @@ Planning, research, implementation, and review are authorized session activities
 
 **When assigned**: You are assigned by the human or review coordinator to review a draft created by a different agent instance. Confirm that you are not the task's creator. Select reviewers based on required evidence coverage and the capabilities actually available in each session; the creator cannot count as a reviewer.
 
-**Your role**: Assess whether the draft task is ready to move from `tasks/drafts/` to `tasks/backlog/`. You provide a GO/REVISE/STOP disposition that informs human approval decision.
+**Your role**: Assess whether the draft task is ready for human approval to move from `tasks/backlog/drafts/` to `tasks/backlog/current/` by default, or to a documented workstream/phase folder. You provide a GO/REVISE/STOP disposition that informs human approval decision.
 
 ### Review Package (Required Before Review)
 
@@ -80,6 +80,14 @@ Read TASK_TEMPLATE.md and compare every required section against the draft task 
   - No bracketed placeholders remain in the block. Run `grep -nE '\[(project_name|project|SUBFOLDER|FILENAME|FILL IN)\]' <task file>` and paste the raw output. Expected: exactly one line, the "One allowed substitution" sentence at the head of the block. Any other line is a FAIL (a leftover `[FILL IN]` means the fill pass was skipped). Only `<agent-tasks>` may remain until dispatch.
   - READ FIRST lists `rules/GUARDRAILS.md`, the project's `README.md` and `SESSION_GUIDANCE.md` (if the project has one), then the task file. A task drafted before 2026-11-05 that still has the earlier one-line READ FIRST passes this item; a new draft must use the current block
 - **Task Readiness Checklist** section present
+
+### Backlog Placement Check (required before GO)
+
+- Confirm the project uses the standard `tasks/backlog/drafts/` → approved backlog structure, or identify its documented project-specific alternative.
+- Recommend `tasks/backlog/current/` for a standalone approved task.
+- Recommend an existing workstream/phase folder only when the task belongs to a coordinated sequence and that folder contains a `README.md` defining purpose, scope, prerequisites, dispatch order, and deployment/release sequence/checkpoints.
+- If the README is absent or the sequence is unclear, flag it as a workflow defect; do not invent an order or create a folder.
+- A GO disposition is only a recommendation for human approval. Reviewers never move tasks, change status, or dispatch work.
 
 ### Phase B — Content Assessment (always assessed, in the same pass as Phase A)
 
@@ -159,8 +167,8 @@ State whether the task should be approved for human consideration to move to bac
 ```
 
 **Outcomes:**
-- `GO`: Task is ready for human approval to move to backlog/ and proceed to implementation dispatch
-- `REVISE`: the planning agent fixes every item on the list in place in `drafts/`, and the reviewer re-checks only the listed items. If the re-check fails any listed item, issue REVISE again for the remaining items. A second failed re-check stops the task: Tracy decides, and may take it to the direct lane instead of a third round.
+- `GO`: Task is ready for human approval to move to `backlog/current/` by default (or a documented workstream/phase folder); GO does not authorize movement or dispatch
+- `REVISE`: the planning agent fixes every item on the list in place in `backlog/drafts/`, and the reviewer re-checks only the listed items. If the re-check fails any listed item, issue REVISE again for the remaining items. A second failed re-check stops the task: Tracy decides, and may take it to the direct lane instead of a third round.
 - `STOP`: Task has critical issues; recommend human guidance before proceeding
 
 ---
