@@ -1,7 +1,7 @@
 # Implementation Agent Closeout
 
 For **implementation** sessions only (code, specs, task execution).  
-Model-neutral. One session, one role.
+Model-neutral. A session may perform multiple responsibilities when capability, access, context, and explicit authorization support them. Keep each assigned work item's scope and authority clear; use separate sessions when independence, access, context isolation, or capacity makes that materially better.
 
 - **Planning sessions** use `PLANNING_AGENT_CLOSEOUT.md` — not this file.
 - **Research / review** sessions may use `SESSION_CLOSEOUT.md` instead.
