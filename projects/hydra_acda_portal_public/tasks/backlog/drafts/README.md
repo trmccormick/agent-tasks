@@ -102,7 +102,7 @@ Production data migration, cutover, and deployment require separate validation a
 | `2026-11-30-HIGH-DOCUMENTATION-PARTNER-CSV-INGESTION-AND-ASSET-PROCESSING.md` | Sequence 6 | Document full pipeline, not just Bulkrax |
 | `2026-11-30-MEDIUM-DOCUMENTATION-MAP-PUBLIC-PORTAL-USER-EXPERIENCE.md` | Sequence 5/6 | Documentation only; not a frontend implementation task |
 | `2026-11-30-MEDIUM-DOCUMENTATION-VERIFY-PROJECT-HISTORY-AND-EDUCATIONAL-MISSION.md` | Sequence 6 | Lower priority than runtime and dependency work |
-| `2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md` | Sequence 2 | Next maintenance candidate; verify deployed Ruby baseline and lockfile/dependency-resolution behavior first |\n| `2026-12-03-HIGH-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md` | Sequence 0 / separate UI track | Pre-existing visible overlap; investigate actual cause before fixing; not assumed to be a Rails/Propshaft regression |
+| `2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md` | Sequence 2 | Next maintenance candidate; verify deployed Ruby baseline and lockfile/dependency-resolution behavior first |\n| `2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md` | Sequence 0 / separate UI track | Pre-existing visible overlap; investigate actual cause before fixing; not assumed to be a Rails/Propshaft regression |
 
 ## Task lifecycle and safety
 
@@ -124,6 +124,11 @@ The Ruby 3.3.14 update is no longer a pending implementation/deployment step. Ow
 
 Before assigning unrelated modernization work, retain the owner-reported record-page overlap as a separately tracked UI issue. The supplied screenshot shows record metadata (notably Contributing Institution) extending underneath the right-hand Chicago citation panel.
 
-Draft: [Record-page citation layout overlap](2026-12-03-HIGH-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md).
+Draft: [Record-page citation layout overlap](2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md).
 
 This is a pre-existing issue, not a confirmed Rails/Propshaft regression. Reproduce it and inspect the actual view/grid/CSS before choosing a fix. It may be suitable for bounded frontend work after capacity is confirmed. Keep it separate from dependency, database, and deployment work.
+
+
+## 2026-12-04 draft review reconciliation
+
+The original record-page citation overlap draft received a Stage 1 `REVISE` disposition for missing required task-template sections and ambiguity around reported prior work. It was replaced with `2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md`, which restores the required dispatch interface, draft governance sections, readiness checklist, review/commit gates, stop conditions, dependencies, progress/resume, completion report, and handoff summary. The ChicagoCitationService sanitization change is explicitly labeled as reported prior work, not the unresolved layout fix. The revised task remains a draft and requires an independent re-review; it has not been approved for dispatch.
