@@ -7,15 +7,18 @@
 
 ---
 
-## The roles
+## Responsibilities and session assignments
 
-| Role | Where it runs | What it does | What it does not do |
-|---|---|---|---|
-| **Planning agent** | A local session | Triage, plan, write tasks and dispatch prompts, curate `status.md`, keep the workspace in order | Implement, research, run tests. It stays the planning session and spawns the others. |
-| **Research / implementation agent** | A separate session per task | Does one task from its task file, then closes out | Maintenance, curation, other sessions' files |
-| **Web review agent** | A chat session (any model) | Reviews, drafts task files and plans, hands you files or commands | Edit the repo or run git. You commit. |
+Planning, research, implementation, technical review, specification review, Git-aware review, and final readiness checking describe **responsibilities or workflow checkpoints**, not exclusive agent identities. One agent or session may perform several responsibilities when it has the required capability, access, context, and authorization. Do not require a new session merely because the work moves to another responsibility.
 
-One session, one role. New work in another role is a new session. Long sessions drift, so start a fresh one from a handoff.
+Choose and combine available models to make effective use of their different strengths. Assignment should consider task requirements, actual tool/repository access, context capacity, availability, cost, reliability, and the amount of coordination or evidence handoff required. Model names and current preferences belong in dated notes, not as fixed workflow rules.
+
+Access changes the evidence an agent can independently inspect:
+- An agent with local or Git access can inspect the checkout, paths, code, history, and repository guidance directly.
+- An agent without Git access can still research, draft, reason about supplied code, review specifications, or perform technical analysis. It may need source files, excerpts, logs, or examples supplied and may require additional back-and-forth.
+- Supplied material is evidence supplied to the agent, not proof that it independently inspected the live repository. State the boundary clearly and arrange a Git-aware verification when the task requires it.
+
+Different review responsibilities may receive different dispositions because they assess different criteria and evidence. Preserve the distinct review coverage; do not treat the difference as a hierarchy of agent worth or a restriction on what an agent may do elsewhere in the workflow. Independent review must remain genuinely independent where required, but it does not impose a blanket one-role-per-session or one-agent-per-check rule.
 
 ---
 
@@ -38,7 +41,7 @@ You talk to the local planning agent (local)
   └─ You commit and push (from the laptop where work lives)
 ```
 
-**Workflow pattern:** Local agent → web draft → local adjust → (optional) web review → dispatch → execute. Local agents do research, codebase verification, and status curation. Web agents do high-level review and drafting. This keeps context tight and reduces review cycles.
+**Workflow pattern (illustrative, not mandatory):** Combine planning, drafting, research, reviews, repository verification, and implementation across whichever available sessions best meet the requirements. A single session may cover multiple steps; additional agents are useful when they add independent perspective, needed access, capacity, or specialist capability. A session without Git access may need supplied files and follow-up exchanges for code-level work. Keep evidence boundaries explicit and verify repository-dependent claims against the actual checkout.
 ---
 
 ## Starting a planning session
@@ -148,7 +151,7 @@ Drafts remain in `tasks/backlog/drafts/` through independent review and the huma
 ```
 Planning agent writes the task      → backlog/drafts/ (status: draft)
 Independent review + human review   → revised draft
-Human final-pass handoff            → Qwen final check + promotion on PASS
+Human final-pass handoff            → designated final check + promotion on PASS
                                      → backlog/current/ by default, or documented workstream/phase folder
 Task is assigned                    → active/       (git mv, status: active)
 Session stops unfinished            → original approved backlog folder (resume: true, Progress / Resume filled in)
@@ -220,7 +223,7 @@ Optional. They keep the planning agent focused. Not written down elsewhere in ag
 - **A third fix attempt.** Two, then re-diagnose.
 - **Letting `git add -A`, `git stash`, `git reset`, `git checkout` or a plain `git pull` on a dirty tree near a session's closeout.** They can sweep in or destroy other sessions' work.
 - **Treating "complete" as pushed.** Check origin.
-- **Mixing roles in one long session.** Spawn a new session.
+- **Treating responsibilities as exclusive agent roles.** Reuse a capable session across responsibilities when appropriate; start another session when it adds needed independence, access, context capacity, or a useful second perspective.
 - **A web agent giving you two requests at once, or switching delivery methods mid-job.** Ask it to slow down and follow "Handing over changes".
 
 ---
