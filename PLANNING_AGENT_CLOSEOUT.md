@@ -90,7 +90,7 @@ Every planning session MUST create a formal handoff file so the next session (pl
 3. **Wait for approval.** Act only on approved items.
 4. **Record the slice:**
    - Update the housekeeping file: set item to `in progress` or `done`, add a row to the Session log
-   - Commit with a message referencing the item ID
+   - Stage only the approved paths; follow Rule 26 and wait for explicit human commit/push authorization
    - Add a "Housekeeping Slice" section to the session handoff (section 6 above) documenting what was worked on
 5. **Stop there.** Even if more items are ready, next session picks up the next one.
 
