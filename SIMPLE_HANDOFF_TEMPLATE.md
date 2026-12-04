@@ -3,10 +3,10 @@
 
 ⚠️ **CRITICAL**: Do NOT expand this template. Keep exactly this format. All extra information belongs IN the task file, not in the handoff.
 
-⚠️ **PREREQUISITE**: Task file MUST be in `tasks/backlog/` with `status: backlog` before using this template.  
-If task is in `tasks/drafts/` with `status: draft`, it is NOT ready for dispatch. Human must first:
+⚠️ **PREREQUISITE**: Task file MUST be in an approved backlog folder with `status: backlog` before using this template. The default is `tasks/backlog/current/`; a documented workstream/phase folder may be used when its README defines the task sequence.  
+If task is in `tasks/backlog/drafts/` with `status: draft`, it is NOT ready for dispatch. Human must first:
 1. Get review agent assessment from git
-2. Approve move to `tasks/backlog/`  
+2. Approve move to `tasks/backlog/current/` by default, or to the applicable documented workstream/phase folder  
 3. Change YAML status: draft → backlog
 
 Only then use this handoff template.
@@ -20,7 +20,9 @@ You are the [ROLE: Research/Architecture | Implementation | Planning | Review] A
 
 Project: [project_name]
 
-Task file (backlog): <agent-tasks>/projects/[project_name]/tasks/backlog/[FOLDER_IF_ANY]/[TASKFILE].md
+Task file (backlog): <agent-tasks>/projects/[project_name]/tasks/backlog/[BACKLOG_FOLDER]/[TASKFILE].md
+
+If `[BACKLOG_FOLDER]` is a workstream/phase folder, read its `README.md` and follow its dispatch order before moving the task to active.
 
 READ FIRST:
 1) <agent-tasks>/README.md
@@ -93,7 +95,7 @@ REQUIRED: Create STATUS SYNTHESIS REPORT. Also:
 |-------|---------|-------|
 | `[ROLE]` | Research/Architecture, Implementation, Planning, Review | Must match a role in README.md |
 | `[project_name]` | galaxy_game, samvera_hyku, wvulibraries_acda_portal | Project folder name |
-| `[FOLDER_IF_ANY]` | phase5+, backlog | Subfolder if task is organized; omit if flat |
+| `[BACKLOG_FOLDER]` | `current` (default), or an established phase/workstream folder | Use `current` unless a folder README defines a coordinated sequence |
 | `[TASKFILE]` | 2026-06-26-HIGH-RESEARCH-STRATEGY-SELECTOR-ESCALATION.md | Full filename with date prefix |
 
 ---
