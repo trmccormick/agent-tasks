@@ -22,7 +22,7 @@ Project: [project_name]
 
 Task file (backlog): <agent-tasks>/projects/[project_name]/tasks/backlog/[BACKLOG_FOLDER]/[TASKFILE].md
 
-If `[BACKLOG_FOLDER]` is a workstream/phase folder, read its `README.md` and follow its dispatch order before moving the task to active. If it is a phase, also use the exact feature branch recorded there; all tasks in that phase share that branch.
+If `[BACKLOG_FOLDER]` is a workstream/phase folder, read its `README.md` and follow its dispatch order before moving the task to active. If it is a phase, also use the exact feature branch recorded there; all tasks in that phase share that branch. For a standalone task in `current/`, follow the project's normal development branch (normally `develop`) and its local verification → push → development-VM review → PR-to-`main` path. For a phase, stay on its recorded feature branch; the phase README defines whether review happens by switching the VM to that branch or by integrating it into `develop` for final polish.
 
 READ FIRST:
 1) <agent-tasks>/README.md
