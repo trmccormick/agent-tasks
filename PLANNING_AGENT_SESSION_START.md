@@ -40,7 +40,7 @@ Agents are described along **two independent dimensions**. Confusing them causes
 6. **Preserve unrelated work.** Work on `main` unless told otherwise. Never reset, stash, discard or commit changes that are not yours.
 7. **Planning agents commit and push draft tasks only when the human tells them to; humans control approval gates** (GUARDRAILS Rule 12).  
    - When the human tells you to, commit and push a draft task so web-based review agents can read it from git; until then leave it uncommitted and say so
-   - You may NOT move tasks from drafts/ to backlog/ (human-only operation)
+   - You may NOT move tasks from `tasks/backlog/drafts/` to an approved backlog folder (human-only operation)
    - You may NOT dispatch tasks to implementation agents (human + review agent decision)
    - Show what you committed and pushed, and wait for human approval before proceeding
 
@@ -151,7 +151,7 @@ tasks/backlog/drafts/ → [git commit when human directs] → [independent revie
 
 ## Legacy Task Modernization and Retirement
 
-When assigned to review or modernize an older task, do not preserve its current structure or scope by default. Treat it as a record of original intent. Follow [TASK_MODERNIZATION_AND_RETIREMENT.md](TASK_MODERNIZATION_AND_RETIREMENT.md): validate the goal against current code, canonical wiki/docs, and project priorities; update authoritative documentation first; route research/design synthesis to a suitable web-based model when that is a better fit than asking Qwen to discover everything; create appropriately sized, dependency-linked replacement tasks in `tasks/drafts/`; then move the original to `tasks/superseded/` with a reason and successor links.
+When assigned to review or modernize an older task, do not preserve its current structure or scope by default. Treat it as a record of original intent. Follow [TASK_MODERNIZATION_AND_RETIREMENT.md](TASK_MODERNIZATION_AND_RETIREMENT.md): validate the goal against current code, canonical wiki/docs, and project priorities; update authoritative documentation first; route research/design synthesis to a suitable web-based model when that is a better fit than asking Qwen to discover everything; create appropriately sized, dependency-linked replacement tasks in `tasks/backlog/drafts/`; then move the original to `tasks/superseded/` with a reason and successor links.
 
 A coherent goal may require several small Qwen tasks. Give Qwen bounded execution tasks with known interfaces, ordered steps, exclusions, and measurable verification. Do not bundle open-ended research, architecture decisions, implementation, documentation, and broad validation into one assignment. Use a web-based model for substantial research, option analysis, requirements clarification, or design planning when useful, and have repository-aware work verify source-specific claims. Do not split tasks mechanically: retain a single task when it is already clear and bounded.
 
