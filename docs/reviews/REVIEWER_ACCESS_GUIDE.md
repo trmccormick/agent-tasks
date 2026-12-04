@@ -17,7 +17,7 @@ Access to repository files and ability to execute commands are separate capabili
 | **Local checkout** | Inspect the named local checkout. Record its absolute or otherwise unambiguous location, branch, commit, and working-tree state. Distinguish committed files from uncommitted changes. | Do not imply that the checkout matches origin or another machine unless checked. |
 | **Supplied files/package only** | Review the files attached or pasted by the coordinator. A ZIP may be used as an optional transport container; use the supplied-package-only block. | Conclusions are a review of supplied evidence. Do not claim live path, branch, commit, dependency, or application-code verification unless the relevant evidence is actually included and identified. |
 
-The task creator remains ineligible to review the task, regardless of access profile. Reviewers remain read-only for the review assignment.
+The task creator normally stays out of follow-up reviews, regardless of access profile. The creator may revise the draft in response to findings, but does not count as an independent reviewer. If no suitable alternative is available, ask the human before using the creator in a review role and disclose the overlap. Reviewers remain read-only for the review assignment.
 
 ## Required evidence for draft-task reviews
 
