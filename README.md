@@ -6,6 +6,8 @@
 
 **Paths**: `<agent-tasks>` means the root of your clone of this repository, on whichever machine you are working (for example `/Users/<you>/Documents/git/agent-tasks`). Run commands from that folder. `<project-repo>` means your clone of the project's own repository. Do not copy another machine's absolute path.
 
+**Current operating authority (2026-12-04):** This README contains older role, model, tool, and task-workflow examples that were written for earlier environments. Those sections are retained as history/context, not as mandatory routing or execution policy. For current work, follow `rules/GUARDRAILS.md`, the selected task, and the project's `SESSION_GUIDANCE.md`. The current workflow is wiki-first, thin-task, backlog-first, and human-dispatched: update the established project wiki when verified knowledge changes; link tasks to it rather than duplicating it; keep approved work in backlog until dispatch; and move it to active only when execution starts. Select agents by actual capabilities, access, availability, urgency, cost, reliability, and evidence needs—not fixed model names or one-role-per-session rules. Final task promotion follows the human-authorized final-check handoff in the guardrails.
+
 ---
 
 ## 🚀 READ THIS FIRST — Quick Start for New Sessions
@@ -41,7 +43,7 @@ The agent-tasks repository is the **continuity and coordination system**. It pre
 
 ### Task Files (Shared Backlog Repository)
 
-**Lifecycle and modernization:** New tasks are drafted in each project's `tasks/backlog/drafts/` folder with `status: draft`. After independent review and the human's final review, the human sends the revised task to the designated final checker (normally Qwen) using `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`. That final-pass handoff is explicit authorization to promote on PASS. The checker completes the readiness checklist, corrects safe in-scope defects, and moves the task to `tasks/backlog/current/` by default (or an established documented workstream/phase folder) when all checks pass. No second approval is required. If a genuine blocker remains, the task stays in drafts. Legacy tasks are modernized by recovering their core intent, updating canonical documentation, decomposing into bounded successor drafts where appropriate, and moving the original to `tasks/superseded/`. Superseded records are transitional and are cleaned up when no longer needed; they are not a permanent archive. See [TASK_MODERNIZATION_AND_RETIREMENT.md](TASK_MODERNIZATION_AND_RETIREMENT.md) and [the final promotion prompt](docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md).
+**Lifecycle and modernization:** New tasks are drafted in each project's `tasks/backlog/drafts/` folder with `status: draft`. After independent review and the human's final review, the human sends the revised task to the designated final checker (Qwen is eligible but not mandatory) using `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`. That final-pass handoff is explicit authorization to promote on PASS. The checker completes the readiness checklist, corrects safe in-scope defects, and moves the task to `tasks/backlog/current/` by default (or an established documented workstream/phase folder) when all checks pass. No second approval is required. If a genuine blocker remains, the task stays in drafts. Legacy tasks are modernized by recovering their core intent, updating canonical documentation, decomposing into bounded successor drafts where appropriate, and moving the original to `tasks/superseded/`. Superseded records are transitional and are cleaned up when no longer needed; they are not a permanent archive. See [TASK_MODERNIZATION_AND_RETIREMENT.md](TASK_MODERNIZATION_AND_RETIREMENT.md) and [the final promotion prompt](docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md).
 
 **Location**: `<agent-tasks>/projects/[project_name]/tasks/backlog/` (with `drafts/`, default `current/`, and optional documented workstream/phase folders), plus project-level `tasks/active/` and `tasks/completed/`.  
 **Scope**: Thin, actionable execution records linked to the project's authoritative wiki/docs and relevant evidence. Detailed design and technical rationale belong in the wiki, not duplicated in every task.  
@@ -126,8 +128,8 @@ Responsibilities may be assigned per task or session and are not exclusive ident
 
 ---
 
-### 🧭 STRATEGIST Role
-**Typical Agent**: Qwen3.5-9B (Copilot Endpoint), Gemini (web)  
+### 🧭 STRATEGIST Responsibility (legacy example)
+**Historically used agents**: Qwen3.5-9B (Copilot Endpoint), Gemini (web)  
 **What it means**: You are the human's thinking partner. You triage failures, inspect logs via terminal tools, plan, delegate, and track status. You do not implement application code files in this role.
 
 | ✅ In Scope | ❌ Out of Scope — DELEGATE IMMEDIATELY |
@@ -140,8 +142,8 @@ Responsibilities may be assigned per task or session and are not exclusive ident
 
 ---
 
-### ⚙️ EXECUTOR Role
-**Typical Agent**: GPT-5-mini / Raptor mini (Cloud 0x Tier), Qwen3.5-9B / 27B (Local Implementation)  
+### ⚙️ EXECUTOR Responsibility (legacy example)
+**Historically used agents**: GPT-5-mini / Raptor mini (Cloud 0x Tier), Qwen3.5-9B / 27B (Local Implementation)  
 **What it means**: You implement assigned tasks exactly. You do not self-assign new work, plan, or make structural architectural changes.
 
 **Use a synthesis or pre-implementation review when the task, project guidance, risk, or human handoff requires it.** It is not a universal gate for every routine task. Read the task and prerequisites, inspect current state, confirm the wiki and acceptance criteria, and ask about material ambiguity. Do not delay bounded low-risk work with an unnecessary approval cycle; do not bypass a synthesis/review gate that is explicitly required.
@@ -351,7 +353,9 @@ Premium tokens: ~1,000 / task  ← 10x reduction
 
 ---
 
-## Typical Task Workflow (From Creation to Completion)
+## Historical Task Workflow Example (NOT CURRENT PROCEDURE)
+
+> The following sequence assumes a Qwen-only executor and an older active-on-creation workflow. Do not follow it as current procedure. Use the current draft → independent review → human final-pass handoff → approved backlog → explicit human dispatch lifecycle described in `rules/GUARDRAILS.md` and `TASK_MODERNIZATION_AND_RETIREMENT.md`.
 
 **Phase 1: Task Creation (Planning Agent ONLY — premium)**
 
@@ -640,7 +644,7 @@ Task files are the source of truth. Executors read full context there.
 
 ---
 
-## Persistent Coordination Role (Qwen)
+## Historical Persistent Coordination Role (Qwen) — Not Current Routing Policy
 
 **Role identity clarification (added 2026-07-30):** this is NOT a separate
 agent from the per-session Planning Agent/Session Strategist described
