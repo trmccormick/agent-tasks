@@ -4,6 +4,16 @@
 # Every task file MUST include the "Agent Dispatch Interface" section immediately after YAML frontmatter.
 # If this section is missing or incomplete, the task is NOT READY FOR DISPATCH.
 # This is the critical contract between human and agent — it cannot be optional or skipped.
+#
+# BUILD-TIME VALIDATION (required before a draft is presented for review):
+# The task author must copy the complete canonical Agent Dispatch Interface below,
+# fill only the documented project/path substitutions, and verify that it appears
+# immediately after YAML frontmatter. Compare the full block against this template;
+# checking only for the heading is insufficient. Record "Agent Dispatch Interface:
+# PASS" in the task-build handoff only after verifying every required line and Step 0.
+# If absent, shortened, paraphrased, misplaced, or containing unresolved placeholders,
+# record FAIL, correct it, and do not present the task as built or ready for review.
+# Reviewers must independently repeat this check. A reviewer GO cannot waive a FAIL.
 
 # ⚠️ TASK CREATION WORKFLOW:
 # NEW TASKS START IN projects/[project]/tasks/backlog/drafts/ WITH status: draft.
