@@ -168,11 +168,9 @@ Visible symptoms in the supplied screenshot:
 
 The screenshot is supplied evidence of the visible rendering only. It does not independently establish the browser, viewport, zoom, markup, CSS, or technical cause.
 
-### Prior-work note supplied in the draft
+### Background — previously reported citation sanitization work
 
-The previous draft contained a subsection reporting that `hydra/app/services/chicago_citation_service.rb` had a `sanitize_value` change from Loofah's `:strip` scrubber to `ActionView::Base.full_sanitizer.sanitize`, and that the change was merged to `main`. That report also stated the sanitization change cleans citation text but does not resolve the layout overlap.
-
-This is retained only as a **reported prior-work lead**, not as independently verified repository history or a task objective. During initial repository review, verify whether this change exists on the relevant branch and whether it is already present in the current code. Do not repeat or revert it as part of this task unless a separate defect is demonstrated and the owner approves scope expansion.
+A separate prior change was reported for `hydra/app/services/chicago_citation_service.rb`: `sanitize_value` was changed from Loofah's `:strip` scrubber to `ActionView::Base.full_sanitizer.sanitize`, and the change was reported as merged to `main`. This is background only. It is not part of this layout task, is not a prerequisite, and must not be reopened or repeated here. The current task concerns only the record-page layout overlap. If the executor independently encounters evidence of a separate sanitization defect, stop and raise it as a separate issue rather than expanding this task.
 
 ### Preliminary layout notes supplied in the draft
 
@@ -204,8 +202,10 @@ Perform these steps in order. Do not change application code until reproduction 
 
 1. **Verify repository state and candidate paths**
    - Confirm the application repository, current branch, HEAD SHA, and working-tree state.
-   - Confirm the record-page view, layout, citation component/service, Bootstrap version/grid conventions, and loaded stylesheet paths.
-   - Inspect relevant history only as needed to establish whether the reported citation sanitization change is already present.
+   - Verify the actual record-page view, layout, citation partial/component, and loaded stylesheet paths against the current repository tree; all paths listed in this draft are preliminary candidates until confirmed.
+   - Determine the active Bootstrap version from the actual Gemfile/lockfile and any package manifests or asset/vendor configuration used by the application. Record the exact dependency and version; do not infer Bootstrap 3, 4, or 5 from class names alone.
+   - Confirm the grid/container conventions and breakpoint behavior supported by that installed version, including any application-specific overrides.
+   - Do not investigate or modify the separate citation sanitization change as part of this task. It is background context only.
    - Do not overwrite, discard, or absorb unrelated working-tree changes.
 
 2. **Reproduce and characterize**
@@ -214,8 +214,9 @@ Perform these steps in order. Do not change application code until reproduction 
    - Capture a baseline screenshot and note whether the issue occurs on the current branch, local environment, and/or live site. Do not assume local and production assets are identical.
 
 3. **Inspect and identify root cause**
-   - Inspect actual DOM structure and computed styles for the metadata and citation regions.
-   - Check the real container/row/column nesting, grid sizing, floats, fixed widths, overflow, positioning, CSS overrides, and breakpoint behavior as relevant.
+   - Before proposing or changing any view or stylesheet, use browser DevTools on a reproduced page to inspect the actual DOM hierarchy and computed styles for both the metadata and citation regions. Record the relevant elements/selectors and computed display, flex/float, width, min/max-width, margin, positioning, overflow, and box-sizing values.
+   - Verify the actual container/row/column nesting and grid sizing against the installed Bootstrap version and the application's overrides. Check floats, fixed widths, negative margins, positioning, overflow, CSS cascade/order, and breakpoint behavior as relevant.
+   - Specifically test long and unbroken metadata values, including long institution names/identifiers and URLs. Determine whether missing or ineffective wrapping/word-breaking or overflow constraints cause the metadata column to expand into the citation region. Inspect the citation text for the same failure mode. Do not assume a utility class such as `text-break` or `text-wrap` exists or behaves as expected until the installed Bootstrap version is confirmed.
    - Identify the specific responsible markup/style rule(s). Do not select a fix based only on the screenshot or the candidate causes listed above.
    - If the defect cannot be reproduced, record the exact attempts and environmental differences; do not make speculative CSS changes.
 
@@ -244,9 +245,12 @@ Perform these steps in order. Do not change application code until reproduction 
 ## Architecture Gotchas
 
 - **Do not conflate this defect with modernization.** It is tracked as a pre-existing UI issue; a visual overlap alone is not evidence of a Rails 8/Propshaft regression.
-- **Do not guess at Bootstrap structure.** The previous draft's class names and paths are unverified until checked in the current branch.
+- **Do not guess at Bootstrap structure.** The previous draft's class names and paths are unverified until checked in the current branch; confirm the installed Bootstrap version and its actual grid/utilities before relying on them.
+- **Inspect before editing.** Browser DevTools DOM and computed-style evidence is required before any view or CSS modification.
+- **Check long-value wrapping.** Long or unbroken institution values, identifiers, and URLs must be tested for wrapping/overflow; do not rely on a utility class without confirming version support and behavior.
+- **Keep CSS local.** Prefer a narrowly scoped record-page or citation-component correction. Do not introduce broad global overrides in `_custom.scss` or other shared stylesheets unless evidence proves a shared rule is the root cause and the owner approves the wider impact.
+- **Preserve Blacklight conventions.** Verify custom view overrides and retain applicable Blacklight accessibility behavior and plugin/content hooks.
 - **Do not fix by hiding content.** Citation and record metadata must remain complete and accessible.
-- **Do not treat sanitization as the layout fix.** The reported ChicagoCitationService change is a separate prior-work claim; verify its state, but the task is the layout overlap.
 - **Do not deploy.** This task is limited to local implementation and verification. Production deployment is a separate owner-authorized operation.
 - **Preserve unrelated changes.** Inspect Git state before work and do not reset, clean, stash, or overwrite another developer's changes without explicit instruction.
 
@@ -265,7 +269,8 @@ Perform these steps in order. Do not change application code until reproduction 
 
 | File/area | Why |
 |---|---|
-| Bootstrap dependency/version and grid documentation corresponding to installed version | Confirm actual grid behavior and breakpoints |
+| Gemfile, lockfile, package manifests, and asset/vendor configuration | Identify the actual active Bootstrap dependency/version and how its CSS is loaded |
+| Bootstrap grid and utility documentation corresponding to the verified installed version | Confirm actual grid behavior, breakpoints, and supported wrapping utilities |
 | Blacklight record-page view conventions | Preserve existing application patterns |
 | `hydra/app/services/chicago_citation_service.rb` | Verify reported sanitization work only; not an assumed edit target |
 
