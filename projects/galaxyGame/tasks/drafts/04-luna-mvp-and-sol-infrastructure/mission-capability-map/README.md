@@ -28,3 +28,14 @@ Start with:
 - Existing Rake scripts listed in the task linked from this folder
 
 Legacy task material is evidence to evaluate, not current authority. Do not copy its old Titan/Venus-first ordering into the current plan.
+
+## Owner-confirmed vehicle and infrastructure sequence
+
+- **03 HLT Prototype:** experimental demonstration vehicle, distinct from HLT Mk1.
+- **04 HLT Mk1:** operational transport vehicle for the Luna buildup precursor missions. Those missions prepare the inhabited base; the first human mission begins PSR ice mining.
+- **HLT Mk2 / Venus:** arrives sometime after habitation and the start of PSR mining, while Luna buildup continues. Venus CO₂ enables full-scale lunar methane production and local HLT refuelling; this capability should be available before or during L1 Depot construction.
+- **Depot order:** L1 Depot first, identical near-LEO Depot second, L1 shipyards third. Depots plus local methane production are intended to reduce Earth-export and cislunar logistics costs. Earth exports fill deficits at a cost.
+- **After both depots and methane ramp-up:** Luna's primary infrastructure focus shifts to L1 shipyards; Earth develops HLT Mk3 and multiple Titan remote harvesters in parallel.
+- **After shipyards:** production focus shifts to cyclers and tugs. Cyclers are reusable transport with optional temporary staging uses, never permanent stations. Tugs move smaller asteroids within a size limit still to be defined; Atlas is the much larger Moon Mover for bodies beyond tug capability and remains under design.
+
+The early human-exodus foundation is constrained, but Luna buildup and industrial operations continue in parallel. Later Mars/Venus/system buildouts are options to test in Sol, not universal scripts. The AI Manager should eventually score reusable strategies against local conditions in hybrid and procedurally generated systems.
