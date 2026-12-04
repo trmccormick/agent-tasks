@@ -1,21 +1,20 @@
 # Galaxy Game — Project Status & Task Tracking
-**Last Updated:** 2026-11-28 — monolith superseded by SPEC series; current backlog list adjusted
+**Last Updated:** 2026-12-04 — draft workstreams reorganized; Luna mission/fuel direction reconciled in the wiki
 
-> **NOTE**: Session narrative belongs in handoff docs, not here. This file is a fast
-> snapshot only. Do not add verbose session summaries above Active Tasks.
+> **NOTE**: Session narrative belongs in handoff docs, not here. This file is a fast snapshot only. Historical investigations below are not current task assignments; verify their relevance before acting.
 
-### Current Snapshot (2026-11-28)
-- **agent-tasks**: clean; `main` == `origin/main`; StarSim output contract specs monolith superseded by SPEC series
-- **galaxyGame**: clean; `main` at `5a348d68` (rake task for batch star system generation); no divergence
-- **Active tasks**: 1 file (`active/asset-ui/2026-09-06-HIGH-FEATURE-ASSET-GENERATION-STANDALONE-EXECUTION.md`)
-- **Backlog/current**: 1 file
-  - `2026-10-26-MEDIUM-DOCUMENTATION-PORTAL-WIKI-CONSOLIDATION.md` (status: backlog, ready for dispatch)
-- **Drafts**: 28 files under `tasks/drafts/`
-- **Untracked**: 5 items from paused sessions (left untouched per PLANNING_AGENT_CLOSEOUT.md Rule 6)
+### Current Snapshot (2026-12-04)
+
+- **Current development priorities:** 01 StarSim stabilization and 02 JSON data review are parallel workstreams; HLT Mk1 prototype launch follows; Luna and Sol infrastructure planning follows the Mk1 precursor work.
+- **Draft organization:** 04 Luna/Sol work is divided into mission/capability mapping, Luna fuel production, and lunar transport/cislunar infrastructure. 05 holds later HLT Mk2 Venus and HLT Mk3 Titan harvesting workstreams.
+- **Luna resource plan:** early N₂ and CH₄ are imported from Earth; PSR ice mining begins with the first human mission; water processing/electrolysis provides H₂/O₂ for later hydrolox; Venus Mk2 later supplies CO₂ and supplemental N₂; Titan Mk3 later supplies hydrocarbons and N₂.
+- **Cislunar milestones:** L1 Depot first, an identical near-LEO Depot second, then L1 shipyards. Related production, robotic lava-tube work, settlement operations, and logistics may proceed concurrently where dependencies permit.
+- **Workflow:** one implementation phase maps to one feature branch; bounded tasks within that phase share the branch. Planning folders do not create branches or authorize dispatch.
+- **Current changes:** planning-only Markdown and wiki documentation updates. No application code, mission JSON, blueprints, operational data, or Rake implementation changed. Existing mission JSON and Rake assumptions that still schedule early Venus/Titan deliveries are recorded for later reconciliation.
 
 ---
 
-## 🔍 In Flight — Open Sessions & Staged Tasks
+## Historical Investigations — Not Reverified for Current Dispatch
 
 ### Inventory `add_item` Diagnostic (2026-09-27) — IN PROGRESS
 > **⚠️ NEEDS RE-VERIFY** — last-known 2026-09-27, not re-verified 2026-10-17. May be stale; confirm relevance before next session.
