@@ -4,6 +4,8 @@ These folders organize draft workstreams and legacy backlog material for review 
 
 ## Development workflow
 
+- **Every development phase starts with a capability-definition task.** Before implementation tasks are drafted, this first task inventories the phase's required hardware, units, equipment, blueprints, operational data, materials, recipes, manufacturing dependencies, power/thermal/storage/logistics needs, deployment requirements, existing capabilities, gaps, and unresolved decisions. It distinguishes what already exists, what must be revised, what must be designed, and what can be imported or manufactured locally. For software/data-focused phases, apply the same rule to the relevant architecture, schemas, data assets, and runtime capabilities rather than inventing physical hardware requirements.
+- The definition task derives the actual implementation tasks, dependencies, tests, and parallel workstreams. It maps requirements; it does not force all work into a serial schedule.
 - A defined implementation **phase corresponds to one feature branch**.
 - All bounded tasks belonging to that phase use the same feature branch, with review checkpoints and integrated verification before merge.
 - Do not create a branch merely because a planning folder exists. Establish the phase boundary, base branch, dependencies, task sequence, and acceptance criteria first.
@@ -13,10 +15,11 @@ These folders organize draft workstreams and legacy backlog material for review 
 ## Current development priorities
 
 1. **In parallel:** StarSim planetary-generation repair and NASA data API access; JSON data/materials and active-unit blueprint-build corrections.
-2. **Next milestone:** HLT Mk1 prototype launch and its initial precursor mission. The initial concept deploys the crypto-mining/communications satellite, then lands and deploys sample hardware robots. A landing pad may be included if confirmed by the reviewed mission scope.
-3. **Luna and Sol infrastructure work:** review the existing mission plan step by step, extract still-useful requirements from older tasks, reconcile the wiki and current code, and map mission requirements to implementation, JSON, equipment delivery, local manufacturing, setup, and verification.
-4. **Later vehicle programs:** HLT Mk2 is for Venus harvesting and HLT Mk3 is for Titan harvesting. Neither is part of the Mk1 prototype, early precursor missions, or first-human-mission prerequisites.
-5. **Further development:** broader system expansion, terraforming, gameplay, economy, and UI.
+2. **Next milestone:** HLT Prototype launch and its demonstration mission. The prototype deploys the crypto-mining/communications satellite, then lands and deploys sample hardware robots; a landing-pad test remains subject to mission-scope review. This experimental prototype is not HLT Mk1.
+3. **Luna precursor missions:** HLT Mk1 is the operational vehicle used during the Luna buildup precursor missions. These missions progressively deliver the equipment and infrastructure needed for habitation.
+4. **Luna and Sol infrastructure work:** review the existing mission plan step by step, extract still-useful requirements from older tasks, reconcile the wiki and current code, and map mission requirements to implementation, JSON, equipment delivery, local manufacturing, setup, and verification.
+5. **Later vehicle programs:** After the Luna base is inhabited and PSR mining has begun, HLT Mk2 enables Venus harvesting. Venus CO₂ supports scaling lunar methane production and local HLT refuelling; this capability is needed before full-scale methane production and should arrive before or during L1 Depot construction. Later, Earth develops HLT Mk3 and multiple remote Titan harvesters to supply nitrogen and hydrocarbons for Luna, the L1 shipyards, and new ships. The deployment window and fleet size remain to be determined.
+6. **Further development:** broader system expansion, terraforming, gameplay, economy, and UI.
 
 ## Luna and Sol workstreams
 
@@ -31,3 +34,15 @@ These are related workstreams, not a forced serial chain. The mission/capability
 Legacy tasks should be harvested only after their contents, dependencies, current code status, and overlap with completed/draft/superseded work have been checked. Preserve useful historical evidence, but do not copy stale sequencing or assumptions into new tasks. Record documentation/code conflicts rather than silently resolving them.
 
 Do not edit application JSON, blueprints, operational data, or runtime code during planning-only audits unless a separate implementation task is explicitly authorized.
+
+## Sol foundation, economic purpose, and later flexibility
+
+The early human-exodus buildout has constrained, foundational requirements: an inhabited and industrializing Luna, the L1 Depot, an identical near-LEO Depot, and L1 shipyards. The depot order remains L1 first, near-LEO second, then shipyards. Luna's buildup continues throughout; habitation, PSR mining, Venus harvesting, methane ramp-up, depot construction, and industrial development overlap where dependencies allow.
+
+The depots and lunar methane production are intended to reduce the cost of Earth exports and cislunar logistics, not eliminate Earth trade. Earth exports fill resource deficits when local or remote supply is insufficient, but at a transportation and procurement cost. Venus CO₂ enables large-scale lunar methane production from PSR-derived hydrogen, allowing HLT craft to refuel from Luna-produced methane. After both depots are operational and methane production is ramping up, Luna's primary infrastructure focus shifts to the L1 shipyards while Earth develops HLT Mk3 and Titan remote-harvesting capacity in parallel.
+
+After the shipyards are complete, production focus shifts toward cyclers and conventional tugs. Cyclers are reusable transportation assets, not permanent infrastructure; early in a buildout they can deliver equipment and sometimes provide temporary staging, such as operating near Phobos or Deimos while mining is established. Tugs can move smaller asteroids up to a capability limit that remains to be defined, but cannot move Phobos or Deimos. Atlas is the much larger Moon Mover, intended to reposition bodies beyond tug capability, with Phobos and Deimos as intended applications; Atlas remains in design.
+
+For Mars and Venus, test development strategies rather than prescribe one universal build. Mars options include tug-delivered asteroid conversion and support for moon/infrastructure development. Venus options include imported stations, moved asteroids converted into infrastructure, or a cycler used temporarily as a foothold/staging platform while CNT production and station construction are bootstrapped. The cycler/CNT approach is limited by what can actually be extracted and manufactured locally. These are alternatives to evaluate, not a fixed sequence.
+
+Sol is the deliberately developed reference environment for testing strategies. Across hybrid and procedurally generated systems, the AI Manager must evaluate reusable capabilities and strategies against local resources, environment, infrastructure, logistics, costs, and goals. It should score feasible options and adapt them; it must not depend on a bespoke scripted buildout for every system. The early exodus foundation is constrained, while later planetary and system development becomes increasingly flexible.
