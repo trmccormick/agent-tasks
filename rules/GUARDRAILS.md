@@ -217,7 +217,7 @@ tasks/backlog/drafts/ → (independent review) → (human approval)
 
 1. **Draft Gate** (creation): New tasks start in the project's `tasks/backlog/drafts/` with `status: draft`.
 2. **Review Gate** (assessment): An independent reviewer reads the committed draft and returns GO/REVISE/STOP.
-3. **Approval Gate** (human): Only the human owner gives final approval. After that approval, Qwen performs the final repository-path audit and, when it passes, carries out the authorized move from `backlog/drafts/` to the approved backlog location and changes `status: draft` to `status: backlog`. The human approval and Qwen's final verification/move are separate steps.
+3. **Approval Gate** (human): Only the human owner gives final approval. After that approval, a designated local planning agent performs the final repository-path/readiness audit and, when it passes, carries out the authorized move from `backlog/drafts/` to the approved backlog location and changes `status: draft` to `status: backlog`. Prefer an agent other than the task creator and prior reviewers when practical; Qwen is eligible but is not mandatory. The human approval and final verification/move are separate steps.
 
 **Default approved location:** `tasks/backlog/current/`. This is the normal destination after approval.
 
