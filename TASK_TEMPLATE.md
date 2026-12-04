@@ -143,7 +143,8 @@ READ FIRST (after Step 0), in this order:
   2. <agent-tasks>/projects/[project]/README.md
   3. <agent-tasks>/projects/[project]/SESSION_GUIDANCE.md (if the project has one)
   4. If [BACKLOG_FOLDER] is not current, read that folder's README.md and follow its dispatch/deployment sequence.
-  5. The task file. It holds what is specific to this task; the files above hold standing rules.
+  5. Read the project wiki/design pages linked by this task before acting. They hold durable design intent and technical context.
+  6. The task file. It holds what is specific to this task; the files above hold standing rules and project knowledge.
 
 IF A SYNTHESIS/HANDOFF REPORT IS REQUIRED BY THIS TASK: Save it as a Markdown file in the project's summaries or handoffs folder, using the project's naming convention.
   Summaries path: <agent-tasks>/projects/[project]/summaries/
@@ -199,12 +200,12 @@ After review agent has returned assessment:
 
 - [ ] Agent Dispatch Interface section above is complete and accurate (no placeholders)
 - [ ] All Step 0-N instructions are clear and actionable (not vague)
-- [ ] Synthesis report template is provided (copy/paste ready, not as example)
-- [ ] No placeholder text remains in Implementation Steps
-- [ ] All concrete paths claimed as existing files/directories are verified against the repository; preliminary investigation leads are explicitly labeled as such
-- [ ] Architecture Gotchas are specific (not generic)
-- [ ] Acceptance Criteria are measurable
-- [ ] Dependencies and Blocked/Blocks relationships are clear
+- [ ] A synthesis/evidence report template is provided only if this task's risk or workflow requires one; otherwise mark N/A
+- [ ] No unresolved placeholders remain in any included task-specific steps
+- [ ] All concrete paths claimed as existing files/directories are verified; investigation leads are labeled as unverified
+- [ ] Relevant architecture constraints are linked to the project wiki and any task-specific gotchas are concise
+- [ ] Acceptance criteria are measurable and proportionate to the task
+- [ ] Dependencies and Blocked/Blocks relationships are stated only where they are real; otherwise mark none
 
 **Verification rule:** The designated final checker, using a session with the required repository access, checks each item against the actual task and repository. Mark a box complete when supported by direct evidence, even if the author left it unchecked. If a defect is safely correctable within the task's existing scope, correct it and re-verify before checking the box. If an item genuinely remains failed or unverifiable, leave it unchecked, report the exact gap, and leave the task in `backlog/drafts/` with `status: draft`. If all items pass, promote under the authorization already conveyed by the human's final-pass handoff; do not request another approval.
 
