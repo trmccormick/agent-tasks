@@ -148,5 +148,5 @@ For each: FIXED / NOT FIXED / NEW PROBLEM, with quoted evidence. Do not reopen a
 ## After the review
 
 - The reviewer returns the report in chat. The human or planning agent saves it to `projects/<project>/summaries/YYYY-MM-DD-REVIEW-<topic>.md`.
-- Reviewer GO is not approval. Only Tracy moves a task `drafts/` → `backlog/`.
+- Reviewer GO is not promotion authorization. After reviewing the consolidated findings and revised task, Tracy sends it to the designated final checker using `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`. That handoff authorizes the checker to promote on PASS; the checker performs the `drafts/` → `backlog/` move. No second approval is required.
 - Never use `git add .` or `git add -A` when committing the saved report.
