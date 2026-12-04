@@ -4,13 +4,12 @@
 **Applies To**: Any agent performing planning, research, implementation, or review sessions  
 **Purpose**: Shared responsibilities, authority, and evidence standards
 
-**Agent Selection Note**: Select reviewers and implementers based on actual repository access and capabilities available:
-- **Claude** — Read access on public repos only
-- **Grok** — Read access on public repos only
-- **ChatGPT** — GitHub integration works for public repos and user's own repos; cannot access WVU private repos
-- **Perplexity, Gemini, Microsoft 365 Copilot** — No GitHub integration; specs review only (files pasted/uploaded)
-- **Local agents (Qwen, OllamaExecutor)** — Full git access via local filesystem for all repos
-- **Copilot in VS Code** — Full local workspace access for all repos
+**Agent Selection Note**: Treat provider/model access examples as observations, not guarantees. Confirm the actual capabilities of the specific session and environment before assigning work:
+- Repository access may come from a local checkout, GitHub integration, or another authorized connector; verify the repository, branch, and revision actually available.
+- Local agents and models running through tools such as Qwen CLI or GitHub Copilot may have filesystem, terminal, and Git access when that environment provides it. Do not infer access from the model name.
+- Web agents may have direct GitHub access in some contexts and supplied-file access in others. Confirm whether they can inspect the target private repository and current revision.
+- Agents without Git access can still perform research, specification review, and code reasoning when relevant files, excerpts, logs, or examples are supplied; they must distinguish supplied evidence from live repository verification.
+- Re-check tool availability, permissions, and access for every new session.
 
 **Reviewer Routing — Evidence and Capability Determine Access:**
 
@@ -22,7 +21,7 @@ The review process is responsibility-based and flexible, not a fixed public/priv
 - **Git-aware/repository review:** An agent with direct access to the actual repository checkout/revision checks paths, architecture, dependencies, conventions, and implementation assumptions. This responsibility requires that access for claims of live repository verification; a reviewer with only pasted/uploaded files cannot claim it.
 - **Access and evidence handoff:** An agent without Git access may still perform code or technical analysis when relevant source files, excerpts, logs, or examples are supplied. It may need additional back-and-forth to obtain enough context. Account for that coordination cost when assigning work; do not exclude the agent from other responsibilities solely because it lacks Git access. Clearly distinguish supplied evidence from independently verified repository facts, and obtain Git-aware verification for claims that require the live checkout.
 - **Disposition and approval:** Reviewers issue GO/REVISE/STOP for their assigned evidence responsibility. GO recommends readiness for human consideration; it does not promote the task or authorize implementation. After reviewing the consolidated findings and revised task, the human authorizes the final check by sending the task to the designated final checker with the final-pass instruction. That handoff authorizes promotion if the final check passes; no second approval is required.
-- **Revision and final check:** The task creator or another designated planning agent may revise the draft in response to findings. The designated local final checker verifies every readiness item, checks passing boxes, corrects safe in-scope defects, and performs the authorized promotion on success. An agent may perform multiple responsibilities—including planning, technical/specification review, Git-aware review, revision, implementation, and final readiness checking—when it has the required access, capability, context, and authorization. Use separate agents when they add meaningful independence, a distinct perspective, needed access, or additional capacity; do not require separate sessions merely to preserve role labels. Disclose any overlap that affects review independence.
+- **Revision and final check:** The task creator or another designated planning agent may revise the draft in response to findings. The designated final checker, using an environment with the required repository access, verifies every readiness item, checks passing boxes, corrects safe in-scope defects, and performs the authorized promotion on success. An agent may perform multiple responsibilities—including planning, technical/specification review, Git-aware review, revision, implementation, and final readiness checking—when it has the required access, capability, context, and authorization. Use separate agents when they add meaningful independence, a distinct perspective, needed access, or additional capacity; do not require separate sessions merely to preserve role labels. Disclose any overlap that affects review independence.
 
 ---
 
