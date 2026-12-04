@@ -23,6 +23,16 @@ Map the post-arrival lunar transport and orbital infrastructure requirements, in
 - Identify which workstreams can progress concurrently and which are true dependencies.
 - Inventory existing station/depot construction Rake scripts and specs; do not add duplicate validation tasks without need.
 
+## Existing validation entry points to inspect
+
+- galaxy_game/lib/tasks/lunar_base_pipeline.rake — older manifest-driven base construction path.
+- galaxy_game/lib/tasks/luna_mission.rake — V2 mission execution path and manifest inventory seeding.
+- galaxy_game/lib/tasks/cislunar_infrastructure.rake — currently provisions organizations/accounts and records an initial contract; do not assume it constructs a depot.
+- galaxy_game/lib/tasks/structures_assembly_validation.rake — uses mocked lookup data; do not treat it as proof of live depot assembly.
+- galaxy_game/lib/tasks/lunar_precursor_mission_validation.rake — contains the existing L1/LEO supply validation but is tied to superseded early Venus/Titan sequencing.
+
+Classify each task's actual state changes, input files, dependencies, and test coverage before choosing one for integrated depot/transport validation. Reuse/extend an appropriate entry point rather than creating a duplicate.
+
 ## Explicit exclusions
 
 - No application code or raw JSON changes.
