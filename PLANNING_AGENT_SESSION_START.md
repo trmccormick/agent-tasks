@@ -218,14 +218,14 @@ Qwen (local model, Ollama) has three distinct roles in this workflow:
 1. **Planning Mode**: Task decomposition, validate web-based agent suggestions against codebase patterns, identify constraints
    - Use when: Web-based agents suggest approach but you need codebase validation
    - Output: Refined task file, architecture notes, implementation constraints
-   - Then: Hand off to a web-based review agent or premium implementation agent
+   - Then: Hand off to a suitable independent reviewer or designated implementation agent based on the task, actual access, and current availability
    - Note: Keep planning sessions focused; don't do deep research inline
 
 2. **Research Mode**: Read-only codebase exploration (no implementation)
    - **Dispatch as a separate, dedicated session** (not inline in planning)
    - Use when: Need to understand architecture, find patterns, analyze dependencies
    - Output: Save findings to `.md` file (e.g., `research-findings.md`)
-   - Then: Share `.md` with a web-based review agent (Claude, etc.) for synthesis/analysis; local planning agent incorporates result
+   - Then: Share the research artifact with a suitable analysis/review agent for synthesis; the planning agent incorporates the result
    - Benefit: Cleaner context, reusable research artifact, web-based agents can focus on analysis not exploration
    - Example workflow: Planning agent → "dispatch Qwen research session on Hyku search architecture" → Qwen saves `hyku-search-research.md` → Planning agent sends file to Claude for synthesis → use Claude's analysis in task file
 
@@ -248,9 +248,9 @@ That guide is maintained as web model capabilities evolve and is the source of t
 - Current availability and limitations
 - How to recommend agents based on task needs
 
-**Web-based agent roles:** Web-based agents can serve as planning agents (task decomposition, backlog triage, coordination), review agents (scope/architecture assessment), or drafting agents (task file structure). They pair with local Qwen in two ways:
-- **Planning pairs**: Qwen researches codebase patterns → web-based agent decomposes tasks → Qwen validates against codebase
-- **Review pairs**: Web-based agent drafts task file → Qwen proofs for codebase accuracy → web-based agent reviews proofed version
+**Agent roles and pairings are flexible:** Web-based and local agents can serve as planning agents (task decomposition, backlog triage, coordination), review agents (scope/architecture assessment), research agents, or drafting agents according to their actual capabilities. The following are possible pairings, not a required sequence:
+- **Planning example**: One agent researches codebase patterns → another decomposes tasks → a repository-aware agent validates the result.
+- **Review example**: One agent drafts a task → another checks codebase accuracy → an independent reviewer assesses the revised task.
 
 **GitHub access by agent (current state):**
 | Agent | GitHub Read | GitHub Write | Local File Access |
@@ -320,13 +320,12 @@ The following section is archived. Use MODEL_SELECTION_GUIDE.md § "Available We
    - Grok for drafting (good for exploration, may need more revision)
    - Gemini if high complexity or long context needed
 
-5. **WVU/Samvera projects — WVU Copilot as primary code reviewer (work account):**
-   - Use Claude or Grok for primary task file drafting and initial code generation
-   - Qwen generates implementation (or GitHub Copilot if budget available)
-   - **WVU Copilot reviews ALL AI-generated code first** — catches SQL injection, N+1 queries, hallucinated gems/methods, Rails version mismatches, security patterns
-   - Escalate to Claude/Grok/ChatGPT for secondary review only if WVU Copilot flags uncertainty or needs validation
-   - Typical review sequence: Qwen/GitHub → WVU Copilot (primary) → Claude (escalation only) → human approval → commit
-   - Note: WVU Copilot is experimental; verify all recommendations independently before trusting on production work
+5. **WVU/Samvera projects — select reviewers by current fit and availability:**
+   - WVU Copilot can be useful for Samvera/Hyku architecture and code-pattern review when available.
+   - Claude, Grok, ChatGPT, Qwen, Gemini, Perplexity, or another suitable agent may be used for drafting, research, specification review, or repository review according to the task and actual access.
+   - Use different agents for distinct checks when practical; do not make WVU Copilot, Qwen, or any other model a mandatory first reviewer.
+   - For security-sensitive or production-impacting work, seek an additional independent review when risk warrants it.
+   - Treat the sequence as task-specific; verify all recommendations against repository/runtime evidence before production work.
 
 **Tracking availability:** During your session, note which agents became unavailable or newly available. If an agent becomes unavailable mid-task, signal the next session with a handoff note.
 
@@ -337,8 +336,8 @@ The following section is archived. Use MODEL_SELECTION_GUIDE.md § "Available We
 Before planning work, ask the human:
 
 1. **"What projects are active today?"**
-   - Determines routing: WVU/Samvera → WVU Copilot as primary reviewer; Personal projects → free web-based agents or Office 365 Copilot
-   - Also determines scope of work for this session
+   - Helps identify relevant domain expertise, repository access needs, and likely candidate agents.
+   - Do not infer a fixed reviewer from the project name; select the lineup based on today's availability and the task's evidence requirements.
 
 2. **"Any known blockers or carryover from last session?"**
    - Helps you prioritize and avoid repeated stalls
@@ -347,9 +346,9 @@ Once you have answers, you can make smart routing decisions.
 
 ---
 
-## Escalation Strategy (Web Agent Selection)
+## Agent Selection Examples (Not a Fixed Routing Ladder)
 
-**Agent selection priority** (no budget constraints with Office 365 Copilot):
+Use these as capability-based options, not a priority order. The actual lineup depends on task risk, evidence requirements, session access, availability, and any human preference or usage constraints:
 
 1. **Dispatch Qwen research session if needed**: If architecture/patterns unclear, dispatch dedicated Qwen research session (read-only) → save findings to `.md` → share with Claude for synthesis → use in planning. Don't research inline in planning sessions.
 2. **Use non-GitHub free agents for task decomposition**: Gemini, Perplexity break complex work into smaller, clearer pieces (they don't need repo access). Qwen retries on each piece—often succeeds.
