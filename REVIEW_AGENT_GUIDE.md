@@ -4,19 +4,21 @@
 **Applies To**: Any agent performing planning, research, implementation, or review sessions  
 **Purpose**: Shared responsibilities, authority, and evidence standards
 
-**Agent Selection Note**: Reviewers are independent agent instances, not a fixed list of models or providers. Any suitable agent may create or review tasks, including local Ollama models, web agents with GitHub access, and models running through GitHub Copilot in VS Code. Select by the actual session's repository access, local-workspace access, execution tools, context, availability, and required evidence. Model names are examples only; availability changes, and premium Copilot model selection is controlled by Tracy.
+**Agent Selection Note**: Select reviewers and implementers based on actual repository access and capabilities available:
+- **Claude** — Read access on public repos; for private repos, needs files pasted/uploaded
+- **Grok** — Read access on public repos; for private repos, needs files pasted/uploaded
+- **ChatGPT** — Read/write access on private repos via GitHub integration; full implementation capability
+- **Perplexity, Gemini, Microsoft 365 Copilot** — No GitHub integration; specs review only (files pasted/uploaded)
+- **Local agents (Qwen, OllamaExecutor)** — Git access via local filesystem; full implementation capability
+- **Copilot in VS Code** — Local workspace access; full implementation capability
 
-**Review Agent Routing — Web Reviewers First, Then Git-Aware Agents:**
-- **Phase 1 (Draft → Review)**: Web reviewers (Perplexity, Gemini, ChatGPT, Microsoft 365 Copilot) perform first-pass independent specs review. They assess template conformance, scope clarity, evidence quality, and feasibility using only the three-file package. No git access is required; files are pasted/uploaded.
-- **Phase 2 (Review Disposition)**: Web reviewer issues GO/REVISE/STOP. If REVISE, the draft author (usually creator) may revise and resubmit. If GO, coordinator promotes the draft from `drafts/` to `backlog/current/` and updates status to `active`.
-- **Phase 3 (Implementation)**: Only after web reviewer GO does the task go to a git-aware implementation agent (e.g., Qwen, OllamaExecutor, Copilot in VS Code). The implementation agent moves the file from `current/` to `active/` within the repo and executes the work.
-- **Why this order**: Web reviewers catch specification defects early without needing git access; git-aware agents receive properly vetted tasks and can focus on execution, commits, and repo state.
-
-**Private Repository Constraint**: Web-based agents (Claude, Grok, Gemini, ChatGPT, Perplexity, Office 365 Copilot) **cannot access private GitHub repositories**. For private repos:
-- Use a model running through GitHub Copilot in VS Code with local workspace access (e.g., Haiku via Copilot)
-- The agent reads files directly from the local filesystem — no uploads or pasting needed
-- Provide the review prompt plus local file paths to TASK_TEMPLATE.md, REVIEW_AGENT_GUIDE.md, and the draft task
-- Web-based agents can only review private repo content if the human uploads/pastes the files manually
+**Review Agent Routing — Git-Aware Reviewers When Possible:**
+- **Phase 1 (Draft → Review)**: Independent review by agent instance **different from the creator**. If the repo is public, prefer Claude or Grok (read access to context + code). If the repo is private, use ChatGPT (via GitHub integration with read/write) or use pasted/uploaded files with Perplexity/Gemini/Copilot. Assessment covers template conformance, scope clarity, evidence quality, feasibility, and actual codebase context when available.
+- **Phase 2 (Review Disposition)**: Reviewer issues GO/REVISE/STOP. If REVISE, coordinator routes findings to draft author for revision. If GO, coordinator promotes the draft from `drafts/` to `backlog/current/` and updates status to `active`.
+- **Phase 3 (Implementation)**: 
+  - **For public repos**: Any agent (Claude, ChatGPT, local agents) can implement from `backlog/current/`.
+  - **For private repos**: Use ChatGPT (GitHub integration with write access) or local agents (git-aware). Do not assign private-repo implementation to agents without commit capability.
+- **Why this order**: Independent review catches scope defects early; routing by repo type and actual access ensures reviews are thorough and implementation is executable.
 
 ---
 
