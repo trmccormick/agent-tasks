@@ -52,15 +52,15 @@
 #     - No date prefix = task must be reviewed before assignment, may be obsolete.
 #
 # TASK SIZING AND AGENT ROUTING:
-#   One coherent goal may require multiple small, sequential tasks. Do not force a
-#   broad goal into one oversized Qwen assignment. Split work when research, design,
-#   implementation, documentation, or verification are materially distinct.
-#   Qwen tasks should be bounded, explicit, and independently verifiable. Route
-#   substantial research, requirement clarification, option analysis, or architecture
-#   synthesis to a suitable web-based model when that is a better fit; then validate
-#   repository-specific details with a repository-aware agent.
-#   Do not split mechanically: a clear, bounded task may remain one task.
-#   See TASK_MODERNIZATION_AND_RETIREMENT.md.
+#   Keep project wiki/docs authoritative and task files thin. Update canonical
+#   documentation first when decisions, design, architecture, or technical facts change.
+#   A task links to those sources and records only its actionable outcome, bounded scope,
+#   dependencies, verified entry points, acceptance criteria, targeted verification,
+#   and handoff. Do not duplicate whole wiki pages or unresolved design discussion.
+#   Keep approved work in backlog until the human dispatches it; active/ means work
+#   has actually started. Split a goal only when distinct deliverables or dependencies
+#   make separate tasks clearer. Agent/model selection is capability- and access-based,
+#   not fixed to Qwen or any provider. See TASK_MODERNIZATION_AND_RETIREMENT.md.
 #
 # DISPATCH INTERFACE STRATEGY (CRITICAL):
 
@@ -171,14 +171,14 @@ The dispatch interface above is ONLY the bootstrap instructions.
 This task is in draft status and awaiting independent review and the human's final review. It has NOT yet been approved for promotion or dispatch.
 
 **Current State**: In `tasks/backlog/drafts/` (committed only when the human directs)  
-**Next Step**: Independent review GO → Human final review → Final-pass handoff to Qwen → Qwen verifies and promotes on PASS to `tasks/backlog/current/` by default, or to the applicable documented workstream/phase folder  
-**Do NOT dispatch to implementation agents** until Qwen has completed the authorized final pass, the task is in its approved backlog location, and it has `status: backlog`
+**Next Step**: Independent review → human final review → final-pass handoff to the designated checker → checker verifies and promotes on PASS to `tasks/backlog/current/` by default, or to the applicable documented workstream/phase folder  
+**Do NOT dispatch implementation** until the designated checker has completed the authorized final pass and the task is in its approved backlog location with `status: backlog`. Approval does not itself dispatch or move the task to `active/`; it remains in backlog until the human dispatches it.
 
 See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
 
-## � DRAFT REVIEW CHECKLIST (Human — before approving move from backlog/drafts/ to an approved backlog folder)
+## 📝 HUMAN DRAFT REVIEW CHECKLIST (before authorizing the final readiness check)
 
-**APPLIES ONLY IF status: draft above. Use this checklist BEFORE moving task to an approved backlog folder.**
+**Applies only while `status: draft`. This records the human's substantive review; it does not direct the human to move the file. The final checker performs the authorized promotion after the human sends the final-pass handoff.**
 
 After review agent has returned assessment:
 
@@ -189,7 +189,7 @@ After review agent has returned assessment:
 - [ ] Architecture aligns with current codebase patterns (review agent verified)
 - [ ] Review agent disposition is GO (not REVISE or STOP)
 
-**Once ALL boxes checked:** Approve by moving task from `tasks/backlog/drafts/` to `tasks/backlog/current/` by default (or the documented workstream/phase folder) and changing `status: draft → status: backlog`.
+**Once satisfied:** Send the revised task to the designated final checker with `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`. That handoff authorizes promotion on PASS. Do not perform a separate manual move or require a second approval after PASS.
 
 ---
 
@@ -206,7 +206,7 @@ After review agent has returned assessment:
 - [ ] Acceptance Criteria are measurable
 - [ ] Dependencies and Blocked/Blocks relationships are clear
 
-**Verification rule:** The final local planning agent (normally Qwen, or another explicitly designated checker) checks each item against the actual task and repository. Mark a box complete when supported by direct evidence, even if the author left it unchecked. If a defect is safely correctable within the task's existing scope, correct it and re-verify before checking the box. If an item genuinely remains failed or unverifiable, leave it unchecked, report the exact gap, and leave the task in `backlog/drafts/` with `status: draft`. If all items pass, promote under the authorization already conveyed by the human's final-pass handoff; do not request another approval.
+**Verification rule:** The designated final checker, using a session with the required repository access, checks each item against the actual task and repository. Mark a box complete when supported by direct evidence, even if the author left it unchecked. If a defect is safely correctable within the task's existing scope, correct it and re-verify before checking the box. If an item genuinely remains failed or unverifiable, leave it unchecked, report the exact gap, and leave the task in `backlog/drafts/` with `status: draft`. If all items pass, promote under the authorization already conveyed by the human's final-pass handoff; do not request another approval.
 
 **Task is NOT READY for promotion or implementation dispatch until all checkboxes are completed.**
 
@@ -223,7 +223,7 @@ After review agent has returned assessment:
 ---
 
 ## Local Worker Triage Report (Optional — for backlog review only)
-*Filled in by local model (Qwen via GitHub Copilot custom agent config) during backlog review*
+*Optional. Filled in by an agent with the required local/repository access during backlog review; do not assume a specific model or tool.*
 *This section is NOT sent to agents — it's for human task management only*
 *Local models run via Copilot have terminal/tool-use access — they can grep the codebase,
 check status.md, and run read-only research commands to verify state before triaging.
@@ -241,9 +241,9 @@ the same capability.*
 
 ## Agent Assignment (Human-filled, not seen by agents)
 
-**Assigned To**: [Qwen local via Copilot (primary) | Cloud fallback agent]
-**Why This Agent**: [one line — if cloud agent, state why local failed]
-**Local attempts before cloud**: [N/A | 1 | 2 — cloud only dispatched after 2 local failures]
+**Assigned To**: [agent/session selected by the human for this dispatch]
+**Why This Agent**: [capabilities, access, context, urgency, availability, or cost considerations, if useful]
+**Local attempts before cloud**: [optional; use only when relevant]
 **Supervision Level**: [watched carefully | standard | autonomous OK]
 
 **Supervision Legend**:
@@ -251,9 +251,7 @@ the same capability.*
 - Standard = local Qwen (Copilot) on well-specified repeat task types
 - Autonomous OK = not currently used — all tasks require human approval before commit
 
-> **Primary executor is always local Qwen via the GitHub Copilot custom agent config.**
-> Cloud/paid agents are fallback only.
-> If assigning to cloud, document which local attempts failed and why.
+> **No fixed primary executor.** The human selects the agent/model and environment based on task requirements, actual access, capability, urgency, availability, cost, reliability, and coordination effort. A local or cloud agent may be suitable; repository verification requires actual repository access.
 
 ---
 
