@@ -190,9 +190,9 @@ After review agent has returned assessment:
 
 ---
 
-## 🔴 CRITICAL: Task Readiness Checklist (Human — before dispatching to implementation)
+## 🔴 CRITICAL: Task Readiness Checklist (final local verification before promotion; reconfirm before implementation dispatch)
 
-**APPLIES ONLY IF status: backlog. STOP. Do not send this task to an agent until ALL boxes are checked.**
+**The checklist must be independently verified by the final local planning agent after the human's final review and before the task moves out of drafts. It must remain complete before implementation dispatch. Do not assume human approval or reviewer GO means these boxes are satisfied.**
 
 - [ ] Agent Dispatch Interface section above is complete and accurate (no placeholders)
 - [ ] All Step 0-N instructions are clear and actionable (not vague)
@@ -203,7 +203,9 @@ After review agent has returned assessment:
 - [ ] Acceptance Criteria are measurable
 - [ ] Dependencies and Blocked/Blocks relationships are clear
 
-**Task is NOT READY until all checkboxes are completed.**
+**Verification rule:** The final local planning agent (Qwen or another designated planning agent with repository access) checks each item against the actual task and repository. Mark a box complete only when supported by direct evidence. If any item is missing, inaccurate, or unverifiable, leave it unchecked, report the exact gap, and leave the task in `backlog/drafts/` with `status: draft`. Do not promote it until the gap is resolved and rechecked.
+
+**Task is NOT READY for promotion or implementation dispatch until all checkboxes are completed.**
 
 ---
 
