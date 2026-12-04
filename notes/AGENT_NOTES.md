@@ -78,6 +78,16 @@ From the former `CLAUDE_SESSION_START.md` (removed in `a74b5f3`; see git history
 - Asset creative direction is driven by the human with ChatGPT: prompt refinement, style, and the ChatGPT vs Gemini comparison. Claude's part is to record design decisions, flag real data or architecture inconsistencies, and cross-check claims against the files when asked. It does not second-guess creative direction.
 
 
+## 2026-12-04 — Qwen often serves as planning agent
+
+Current operating observation (REPORTED by the human, 2026-12-04):
+- Qwen often acts as the planning agent because its local environment gives it visibility across the relevant repositories, files, and project state.
+- That makes Qwen a useful coordination and repository-awareness resource; it does not make planning an exclusive Qwen role.
+- Qwen may also perform reviews, implementation, final readiness checks, or other assigned work. Likewise, another capable agent may plan or coordinate when its access and context are sufficient.
+- Use actual session capabilities and available evidence to decide assignments. Do not assume every Qwen session has identical access, or that other models cannot plan.
+
+This is an operating observation and current preference, not a fixed routing rule.
+
 ## 2026-12-04 — Current preference for final readiness checks
 
 The final readiness-check and promotion workflow is model-agnostic. The human chooses the agent/session for each handoff; model names are not workflow requirements.
