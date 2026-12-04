@@ -82,13 +82,15 @@ tasks/backlog/drafts/ → [git commit when human directs] → [independent revie
 
 The task review process uses multiple independent rounds with different evidence responsibilities. These rounds are complementary; one model's GO does not substitute for the other round or for the final local check.
 
-The process is **role-based and model-flexible, not a fixed roster**. The named models below are examples of useful reviewers, not mandatory participants or a required order. Select available agents according to the task's risks, their capabilities, their actual access to the relevant evidence, and the need for independent perspectives. Agents may be substituted, added, or omitted when appropriate, while preserving the distinct review responsibilities and sufficient independent coverage.
+The process is **role-based and model-flexible, not a fixed roster**. The named models below are examples of useful agents, not mandatory participants or a required order. Select available agents according to the task's risks, their capabilities, their actual access to the relevant evidence, and the need for independent perspectives. The lineup may change from task to task or even between review rounds; preserve the distinct review responsibilities and seek different independent perspectives as much as practical.
 
-Qwen is eligible to serve as an independent reviewer when useful or when other reviewers are unavailable. If Qwen performs one of the review roles, assign the final local readiness/path check to a different qualified local planning agent whenever possible, so the final safety check is not merely Qwen re-approving its own earlier review. If no independent local agent is available, disclose the overlap to the human and do not present it as an independent check.
+**Task creator independence:** The agent/session that creates or materially authors a task normally does not participate in its follow-up reviews. It may revise the draft in response to review findings, but its own assessment does not count as an independent review. This is a normal independence safeguard, not a fixed model restriction: if availability makes an exception unavoidable, disclose the overlap and obtain the human's direction rather than presenting the review as independent.
 
-**Round 1 — Technical/specification review:** Use available independent reviewers such as Microsoft Copilot, Perplexity, Gemini, Qwen, or other suitable models. They assess the task specification for completeness, technical correctness, feasibility, scope, acceptance criteria, testing strategy, missing requirements, contradictions, and risks. Resolve findings and repeat review as needed. Do not treat a technical GO as proof that repository paths are correct.
+Qwen may create a task, review a task created by another agent, or revise a task after receiving findings, depending on availability and suitability. If Qwen creates or materially authors the task, another available agent should perform the follow-up reviews. If Qwen reviews or revises a task, assign the final local readiness/path check to a different qualified local planning agent whenever practical. If no separate local agent is available, disclose the overlap to the human.
 
-**Round 2 — Git-aware/repository review:** Use available repository-aware reviewers such as ChatGPT, Claude, Grok, Qwen, Haiku through GitHub Copilot, or other suitable agents when the specific session can inspect the relevant Git repository and revision. They verify the task against actual project files, architecture, conventions, dependencies, paths, and current code. Their evidence report must state what repository and revision they actually inspected.
+**Round 1 — Technical/specification review:** Assign an available reviewer other than the task creator when practical. The reviewer assesses completeness, technical correctness, feasibility, scope, acceptance criteria, testing strategy, missing requirements, contradictions, and risks. The reviewer may be a web-based or local model; choose according to task needs and actual access to the draft/template. Do not treat a technical GO as proof that repository paths are correct.
+
+**Round 2 — Git-aware/repository review:** Assign a reviewer with actual access to the relevant Git repository and revision, preferably a different agent from Round 1 and not the task creator. The reviewer verifies the task against actual project files, architecture, conventions, dependencies, paths, and current code. The evidence report must state what repository and revision were inspected. If the same agent must cover both rounds because of availability, record the overlap and make clear that the perspectives were not independently staffed.
 
 **Private-repository route:** Web-based agents cannot inspect a private repository unless the relevant content is supplied to them; supplied content is not live Git verification. When web reviewers cannot access the private repository, use a local Git-aware reviewer such as Haiku through GitHub Copilot in VS Code, or another qualified local reviewer with checkout access. The local reviewer must inspect the actual checkout and record its branch, commit, and working-tree state. Choose reviewers by actual session access, not model name alone.
 
@@ -138,40 +140,19 @@ The human's approval authorizes this specific final local safety-check and promo
    - Do NOT move the task to backlog/ yourself
    - Do NOT dispatch it to implementation agents
    - Do NOT say "here's the dispatch handoff"
-   - **DO recommend which web-based review agent should assess this draft** based on task needs and agent capabilities (see "Available Web Models for Review Work" in MODEL_SELECTION_GUIDE.md)
-   - The human will use your recommendation to dispatch the task to a web-based review agent next
+   - Recommend suitable follow-up reviewers based on the task's risks, the evidence each review must inspect, actual session capabilities/access, and current availability. Do not assume the creator will review the task.
+   - If you created the task, remain available to revise it after receiving findings, but do not count your own assessment as an independent review.
 
-4. **Review agent routing recommendation** — After committing draft task, provide brief guidance on which review agent suits this task:
-
-   **For public repos:**
-   ```
-   Suggested review agent: [Claude | Grok | Gemini | ChatGPT | Perplexity | Office 365 Copilot]
-   Reason: [one line on why this agent's strengths fit this task]
-   ```
-   Examples:
-   - "Claude (can read GitHub repos directly, strong on architecture review)"
-   - "Gemini (long context needed for complex multi-component task)"
-   - "Office 365 Copilot (straightforward scope review, no special capabilities needed)"
-
-   **For private repos:**
-   ```
-   Suggested review agent: [GitHub Copilot in VS Code with local workspace access]
-   Reason: [one line — e.g., "Private repo requires filesystem access; web agents cannot read from git"]
-   ```
-   - Use a model like Haiku running via GitHub Copilot in VS Code
-   - Provide the prompt (see below) and point to the local file paths
-   - The agent reads TASK_TEMPLATE.md, REVIEW_AGENT_GUIDE.md, and the draft directly from disk
+4. **Reviewer routing recommendation** — After the draft is committed when the human directs, recommend one or more suitable reviewer roles/agents. The recommendation is advisory; the human chooses the actual lineup. State the reason, each candidate's environment/access, and which evidence or review responsibility the candidate can cover. Use local checkout access for live Git verification of private repositories; a supplied package supports specification review but is not live repository verification. The model names in MODEL_SELECTION_GUIDE.md are candidates, not a mandatory roster.
 
 5. **Human workflow** (what happens next — you do not do this):
-   - For **public repos**: Human sends a **web-based review agent** (Claude, Grok, Gemini, ChatGPT, Perplexity, or Office 365 Copilot) to read draft task from git repo
-   - For **private repos**: Human uses **GitHub Copilot in VS Code** with local workspace access — the agent reads files from the filesystem, not from git
-   - Uses your agent recommendation as routing guidance (can accept, modify, or override)
-   - The review agent assesses scope, clarity, dependencies, architecture fit
-   - The review agent returns assessment with GO/REVISE/STOP disposition
-   - Human reviews assessment + task file, then:
-     - If GO: the reviewer recommends approval only. The human reviews the task and assessments and gives final approval. After that approval, assign Qwen the final repository-path audit and promotion step. Qwen verifies actual project paths, then uses `git mv` to move the task to `backlog/current/` by default (or the applicable already-documented workstream/phase folder) and changes `status: draft` to `status: backlog`.
-     - If REVISE: returns to you with required changes; loop to step 1
-     - If STOP: may close or defer task
+   - The human selects and dispatches available reviewers, changing the lineup as needed.
+   - Reviewers assess the assigned responsibility and return an evidence-based GO/REVISE/STOP disposition.
+   - The task creator or another designated planning agent addresses mandatory REVISE findings in the draft; revisions do not count as independent review.
+   - The same reviewer may re-check its own findings for continuity when available. A different reviewer may be used for an additional independent cross-check; do not make either arrangement a fixed requirement.
+   - After the required review coverage is complete, the human reviews the consolidated task and findings and gives explicit final approval or requests more work.
+   - Only after approval, assign a qualified local agent to perform the final repository-path/readiness check and promotion. Prefer an agent other than the task creator and prior reviewer when practical; disclose any overlap. Qwen is a suitable option, not the mandatory choice.
+   - If STOP: hold the task for human direction.
 
 ### Key Rule: Planners Do Not Self-Approve
 
