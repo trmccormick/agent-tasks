@@ -7,14 +7,14 @@
 
 ## Roles, independence, and agent selection
 
-- **Creator**: the agent instance that drafted or materially authored the task. It may revise the task but must not review or approve its own work.
-- **Reviewers**: other agent instances. Use multiple independent reviewers where risk or evidence needs justify it; seek different perspectives when practical.
+- **Creator**: the agent/session that drafted or materially authored the task. It may revise the task in response to findings; it normally stays out of follow-up reviews and does not count as an independent reviewer.
+- **Reviewers**: agents selected for specific evidence responsibilities. Prefer reviewers other than the creator and distinct perspectives/models where practical; adapt the lineup to task risk, availability, capabilities, and actual evidence access. If creator participation is unavoidable, obtain human direction and disclose that the review is not independent.
 - **Coordinator**: prepares the review, selects available reviewers, tracks evidence and dispositions, and identifies uncovered verification requirements.
 - **Human authority**: Tracy decides reviewer availability where user-controlled access is involved and retains lifecycle and dispatch approvals.
 
 Select reviewers by the capabilities of the actual session, not by model name: GitHub repository access (repository/branch/commit); local workspace access (checkout and working-tree state); ability to run commands/tests if required; relevant context; current availability and usage/premium constraints. The pool may include different local Ollama model instances, web agents with GitHub access, and models offered through GitHub Copilot in VS Code. Copilot includes multiple models (including Haiku); do not hardcode a roster or assume premium availability. Tracy alone decides whether a premium Copilot model is available. A model's capabilities must be confirmed per session.
 
-The creator cannot count as a reviewer, even if it opens a separate review prompt. Record reviewer instance, model/provider if known, environment, access, exact evidence/commit inspected, and individual disposition.
+The creator's own assessment cannot count as independent review, even if it opens a separate review prompt. If the human explicitly directs creator participation because no suitable alternative is available, record the overlap and do not count it toward independent review coverage. Record creator, reviser, reviewer, and final-checker roles separately, along with reviewer instance, model/provider if known, environment, access, exact evidence/commit inspected, and individual disposition.
 
 ## Procedure
 
