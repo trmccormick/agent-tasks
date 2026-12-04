@@ -46,11 +46,13 @@ Without reading this first, agents get scope-creep, fabricate results, or miss c
 
 ### Task Files (Shared Backlog Repository)
 
-**Lifecycle and modernization:** New work starts in `tasks/drafts/` and follows independent review plus human approval before backlog. Legacy tasks are modernized by recovering their core intent, updating canonical documentation, decomposing into bounded successor drafts where appropriate, and moving the original to `tasks/superseded/`. Superseded records are transitional and are cleaned up when no longer needed; they are not a permanent archive. See [TASK_MODERNIZATION_AND_RETIREMENT.md](TASK_MODERNIZATION_AND_RETIREMENT.md).
+**Lifecycle and modernization:** New tasks are drafted in each project's `tasks/backlog/drafts/` folder with `status: draft`. After an independent review and explicit human approval, move the task to `tasks/backlog/current/` by default, or to an established workstream/phase folder when the task belongs to a coordinated sequence. Legacy tasks are modernized by recovering their core intent, updating canonical documentation, decomposing into bounded successor drafts where appropriate, and moving the original to `tasks/superseded/`. Superseded records are transitional and are cleaned up when no longer needed; they are not a permanent archive. See [TASK_MODERNIZATION_AND_RETIREMENT.md](TASK_MODERNIZATION_AND_RETIREMENT.md).
 
-**Location**: `<agent-tasks>/projects/[project_name]/tasks/[backlog|active|completed]/`  
+**Location**: `<agent-tasks>/projects/[project_name]/tasks/backlog/` (with `drafts/`, default `current/`, and optional documented workstream/phase folders), plus project-level `tasks/active/` and `tasks/completed/`.  
 **Scope**: Formal feature or refactor assignments containing detailed technical specifications.  
-**Status**: Lifecycle tracked via YAML header (`status: backlog` ➔ `status: active` ➔ `status: completed`).
+**Status**: Drafts use `status: draft`; approved tasks use `status: backlog`; execution lifecycle is `backlog` ➔ `active` ➔ `completed`.
+
+**Approved backlog placement:** `current/` is the default home for approved tasks. Use a separate folder only when it represents a meaningful workstream or phase containing related tasks that must be grouped and dispatched in a defined sequence. Every such folder MUST contain a `README.md` defining its purpose, scope, prerequisites/dependencies, task dispatch order, and deployment/release sequence or checkpoints. That README is the sequencing authority; folder names, task filenames, and inferred order are not. Do not create a phase/workstream folder just to categorize one standalone task. Projects with an existing documented task layout retain it until the project owner approves a change; consult that project's backlog README and `SESSION_GUIDANCE.md` before moving files.
 
 ### Summaries Folder (Agent Session Data)
 **Location**: `<agent-tasks>/projects/[project_name]/summaries/`  
