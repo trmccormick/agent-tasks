@@ -50,6 +50,27 @@ The demonstrator needs a working sample deployment and basic observable robot ac
 
 This work must inspect the actual local prototype blueprint/operational data and mission profile before assuming their names, contents, or current state. JSON files may be gitignored and therefore absent from remote GitHub review.
 
+### E. `missions_v2/tasks` and Rake mission-data readiness
+
+This is a first-class part of the readiness review, not an optional cleanup item. The demonstrator must be driven by correctly structured mission/task definitions that the existing Rake mission harness can load and execute through the application's real mission paths.
+
+Inspect the actual local `missions_v2/tasks` tree and its related profiles, manifests, schemas, lookup/configuration data, and Rake task loaders. Do not assume that filenames, numbered folders, or a successful JSON parse mean a mission is runnable.
+
+For each task definition relevant to the HLT Prototype demonstrator:
+
+- Identify its intended role: mission-stage/task definition, AI Manager choice, reusable operation, profile/manifest input, or other supported type.
+- Verify the filename, folder, metadata/version fields, required keys, references, and value types against the current loader/schema and established project conventions.
+- Trace how the Rake task discovers, loads, resolves, and passes the definition into the mission execution path. Confirm the Rake task uses the intended current files rather than stale copies, hard-coded substitutes, or a different legacy task set.
+- Verify referenced task IDs, prerequisites, dependencies, handlers, units, equipment, locations, and mission/profile identifiers resolve to real supported records or explicitly documented extension points.
+- Check that task ordering and dependency declarations express the intended mission flow without treating folder numbering as a global execution sequence.
+- Distinguish executable behavior from descriptive declarations, placeholders, stubs, and AI Manager candidate choices. A task file must not be considered executable merely because a Rake validation reports that its declaration exists.
+- Run the narrowest safe validation available for parsing, schema/contract checks, reference resolution, and mission loading. Then verify through the controlled Rake scenario that each required stage is actually invoked and its expected persisted effects occur.
+- Report malformed, orphaned, stale, duplicated, unreachable, unsupported, or misleading task definitions. Correct only confirmed defects in the approved task scope; otherwise record the precise follow-up needed.
+
+The output should be a traceable mapping from each demonstrator mission stage to: source task/profile/manifest files, loader/handler entry points, required backend capability, Rake invocation, and observable pass/fail evidence. Include explicit gaps where no supported task/handler exists.
+
+Do not bulk-review or rewrite every historical `missions_v2/tasks` file. Start with files reachable from the selected HLT Prototype mission profile and its Rake entry point, then inspect additional definitions only when a real dependency leads to them. Preserve unrelated work and local-only data.
+
 ### D. Communications — conditional, minimal scope
 
 The satellite is intended to provide mining and communications support, but the remote audit has not established a working end-to-end relay/coverage path.
@@ -60,7 +81,7 @@ Do not implement the full interstellar communications, routing, store-and-forwar
 
 ## Integration and readiness gate
 
-After the independent fixes above, prepare a controlled integration test of the relevant persisted backend paths. The test should prove:
+After the independent fixes and mission-data audit above, prepare a controlled integration test of the relevant persisted backend paths. The test must load the selected `missions_v2/tasks` definitions through the intended Rake entry point and prove:
 
 1. A satellite mining operation can be scheduled/run once, consumes the intended energy once, and credits GCC once.
 2. The HLT can land with a stable location/settlement relationship.
@@ -85,11 +106,13 @@ The full HLT Prototype mission Rake task remains in the parent [HLT Prototype La
 This README records the bounded package and evidence-backed work areas. It is **not itself an implementation dispatch task**.
 
 Before creating individual dispatchable task files:
-1. Inspect the local checkout read-only: working-tree status, ignored prototype JSON/data, HLT Prototype definitions, satellite fit, robot inventory/task data, mission profiles, and relevant Rake tasks.
-2. Reconcile each finding above against current code, tests, local data, and active wiki.
-3. Split A and B into separate implementation tasks only where the remaining defect is confirmed and independently testable.
-4. Create C as a bounded integration task after identifying the authoritative landing/deployment path.
-5. Keep D conditional; create no communications implementation task unless a mission dependency is demonstrated.
-6. Update the parent HLT Prototype README with the resulting task links and actual dependency order.
+1. Inspect the local checkout read-only: working-tree status, ignored prototype JSON/data, HLT Prototype definitions, satellite fit, robot inventory/task data, the reachable `missions_v2/tasks` definitions, related profiles/manifests, and relevant Rake task loaders/entry points.
+2. Build the traceability map described in section E and verify the selected task files are structurally valid, resolvable, and actually invoked by the intended Rake mission path.
+3. Reconcile each backend finding above against current code, tests, local data, task definitions, and active wiki.
+4. Split A and B into separate implementation tasks only where the remaining defect is confirmed and independently testable.
+5. Create C as a bounded integration task after identifying the authoritative landing/deployment path.
+6. Create a separate, bounded mission-data/Rake wiring task only if section E finds confirmed defects that cannot be handled as part of the integration harness; otherwise record the verified status and gaps in the parent task handoff.
+7. Keep D conditional; create no communications implementation task unless a mission dependency is demonstrated.
+8. Update the parent HLT Prototype README with the resulting task links and actual dependency order.
 
 No task in this package is approved for promotion, dispatch, commit, or application-code modification.
