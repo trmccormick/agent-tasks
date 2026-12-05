@@ -68,7 +68,47 @@ Additional source inventories and historical phase alignment records are useful 
 - [Backlog phase-alignment analysis](https://github.com/trmccormick/agent-tasks/blob/main/projects/galaxyGame/research/BACKLOG_TRIAGE_ANALYSIS_PHASE_ALIGNMENT.md)
 - [Historical phase structure](https://github.com/trmccormick/agent-tasks/blob/main/projects/galaxyGame/tasks/backlog/PHASE_STRUCTURE.md)
 
-## 3. Candidate capability proposals
+## 3. Recent task harvest — current review queue
+
+This pass must include recent tasks, not only frozen documents and old archived tasks. Recent task content can already reflect later owner decisions, code audits, and wiki migration work. Harvest it before deciding whether a task should be moved, thinned, superseded, or retained.
+
+### 2026-11-27 — Structure, equipment, thermal, and Player Surface tasks
+
+The 2026-11-27 entry in [agent-tasks NEEDS_REVIEW](https://github.com/trmccormick/agent-tasks/blob/main/projects/galaxyGame/NEEDS_REVIEW.md) records four original drafts and their intended dependency order: installed-equipment data audit → structure/settlement aggregation → power/thermal capacity research; Player Surface drill-down is a related UI research stream that must coordinate with the separate galaxy-game-ui prototype.
+
+| Task | Current finding | Preliminary disposition |
+|---|---|---|
+| Installed equipment and operational data audit | NEEDS_REVIEW records the task as created, but the expected tasks/drafts/2026-11-27-MEDIUM-ARCHITECTURE-INSTALLED-EQUIPMENT-DATA-AUDIT.md path currently returns 404 and it was not present in the inspected review/old-drafts listing. Its actual current location/lifecycle must be resolved before acting. | **Locate first.** Do not recreate it or treat it as deleted based only on the missing expected path. It is the prerequisite for the engineering chain. |
+| Structure and settlement engineering aggregation | The active [Player View Architecture](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/ui/02_player_view_architecture.md) already records the shared structure/equipment hierarchy, distinct structure and settlement aggregation levels, shared-infrastructure boundaries, and double-counting avoidance (owner-confirmed 2026-11-27). | The design-research portion is substantially represented in the wiki. Retain only a source-backed data/code gap audit if needed after locating and reviewing the installed-equipment audit. Do not repeat the design in the task. |
+| Power and thermal capacity research | The active [Settlement Thermal Management](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/infrastructure/settlement_thermal_management.md) page already captures owner intent for direct heat reuse, finite storage/losses, heat pumps, rejection, structure/settlement responsibilities, and lightweight automation. It also explicitly says heat-flow integration is a known missing integration and that current fields/runtime behavior need audit. | Preserve the actual remaining gap: verify available power/thermal fields and identify the smallest missing heat-flow/capacity integration after its prerequisites. Thin away repeated design rationale and arbitrary threshold-setting. Do not dispatch while the prerequisite chain is unresolved. |
+| Player Surface structure selection and equipment drill-down | The active [Player View Architecture](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/ui/02_player_view_architecture.md) already records Surface vs Settlement responsibilities, shared structure detail, equipment drill-down, aggregation boundaries, and access/authority constraints. The task itself warns not to duplicate the separate galaxy-game-ui Surface-view port. | Design intent is substantially migrated. Keep in review until the current main-app behavior and separate UI prototype task are checked. If a real gap remains, make it a narrow implementation/data-contract task that points to the wiki; otherwise mark the research task superseded by the wiki. |
+
+These are enabling engineering/UI capabilities, not automatically post-Snap storyline phases. They may support Luna and later stations, settlements, depots, and AWS infrastructure, but phase placement must follow the wider project plan and actual dependencies.
+
+### 2026-11-23 — AI Manager authoritative task execution
+
+[AI Manager — Complete, Authoritative Task Execution](https://github.com/trmccormick/agent-tasks/blob/main/projects/galaxyGame/tasks/review/ai-manager/2026-11-23-HIGH-FEATURE-AI-MANAGER-END-TO-END-TASK-EXECUTION.md) remains important foundational work: task definitions must produce real, persisted, verifiable game operations, with the Luna Rake as the first integration benchmark.
+
+The active [AI Manager service wiki](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/services/ai_manager.md) and [Mission Profiles, Tasks, and Execution wiki](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/ui/07_mission_profiles_tasks_and_execution.md) already contain a source-backed partial-implementation audit. The task's older path/handler assumptions and its implementation scope must be reconciled against that current audit before any move or dispatch.
+
+**Preliminary disposition:** retain as a candidate foundational task, but thin it to the verified remaining execution/effect gaps, their authoritative domain operations, persistence, and verification. Do not re-audit or rebuild already working operations, do not migrate the entire draft task library, and do not treat a Rake demonstration as proof of complete autonomous mission execution. It is not a post-Snap expansion phase.
+
+### Recent-task handling rules
+
+For each recent task considered, record:
+- original path and current path/status (resolve moves rather than trusting historical links);
+- date and source context;
+- intent already captured in the active wiki, with exact page links;
+- what code/tests prove today versus what remains only design intent;
+- whether the task is still needed, completed, partly superseded, duplicated, blocked, or obsolete;
+- its destination: retain in review, move to an appropriate draft phase, thin in place, split, or mark superseded;
+- any durable owner decision that still needs to be migrated into the active wiki.
+
+Do not move a task solely because a proposed phase seems like a natural home. First reconcile its current lifecycle, code evidence, wiki coverage, and dependencies. When moving, preserve history and verify there is only one active copy. When thinning, remove repeated design rationale and obsolete implementation recipes; retain a clear objective, exact scope, prerequisites, deliverable, acceptance criteria, stop conditions, and wiki links.
+
+**Wiki-first migration rule:** owner-confirmed decisions, domain rules, and durable design rationale belong in the active GalaxyGame wiki. A task should point to those pages and describe only the remaining work needed to verify or implement them. Update the wiki first (or in the same coordinated change), then thin the task against that canonical content. Frozen docs remain untouched as historical sources.
+
+## 4. Candidate capability proposals
 
 These are candidate boundaries for review, not approved numbered phases.
 
