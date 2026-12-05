@@ -28,7 +28,7 @@ Create or correct the advanced-computer unit blueprint to match the approved ope
 2. Confirm the advanced-computer ID and file naming conventions from the current data; do not invent or casually rename IDs.
 3. Define the blueprint's physical properties, connection schema, materials, and template-compliance metadata using only fields supported by the actual template and examples.
 4. Reconcile the blueprint's declared empty mass with its BOM material quantities. Material amounts must sum to the declared mass in the required units.
-5. Use confirmed material IDs and material records. Apply catalog → BOM → mass/transport pricing only where the blueprint/template requires a price; do not duplicate price fields in the operational data if the adopted v1.4 contract excludes them.
+5. Use confirmed material IDs and material records. Apply the [Material Data and Reference Pricing wiki conventions](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/material_data_and_pricing.md) only where the actual blueprint/template requires a price; do not duplicate price fields in operational data if the adopted v1.4 contract excludes them.
 6. Ensure the blueprint is compatible with the approved advanced-computer operational data and the Mk1 fit. Keep the coprocessor out of the Mk1 fit.
 7. Identify any runtime connection or installation limitation as a separate follow-up; do not change code here.
 
