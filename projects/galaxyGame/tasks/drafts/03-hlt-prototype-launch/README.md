@@ -36,6 +36,8 @@ The Rake task is an executable demonstration and diagnostic of the current imple
 This folder is not a dispatch queue or authorization to implement or launch. Individual tasks must be reviewed and explicitly approved before dispatch.
 
 
+The readiness review explicitly includes the reachable `missions_v2/tasks` definitions and their profiles/manifests, schemas, loader paths, handlers, and Rake entry points. The goal is to verify that the intended mission files are valid, resolvable, and actually drive the mission stages through the Rake harness—not simply that the files parse or declarations exist. See work package E in [backend-readiness/README.md](backend-readiness/README.md). The review is targeted to the selected HLT Prototype mission and its dependencies; it is not a bulk audit of every historical task file.
+
 ## Backend readiness before the next integrated test
 
 The remote code audit has identified backend integration defects and unverified paths in GCC mining/satellite scheduling, robot deployment/task execution, and landing/settlement integration. Prepare and review the bounded package in [backend-readiness/README.md](backend-readiness/README.md) before attempting another integrated demonstrator run.
