@@ -469,6 +469,26 @@ This entry records owner-confirmed direction for how a heat-producing unit shoul
 
 These are review questions, not a new implementation task list. Do not invent numerical thresholds, damage values, repair times, or fleet counts.
 
+### 2026-12-04 — Manufacturing factory / Liquid Rocket Engine session (Gemini log)
+
+**What happened**: Implementation-focused session on Manufacturing::Service specs and factory “fit” for liquid rocket / methane engine production. Blueprint + operational-data schema rules were clarified; remaining items are service/code design, not wiki.
+
+**What I already checked**:
+- Manufacturing output is materials + time → inventory item (install later).
+- Rigs are salvaged/basic; precision comes from fitted units in facility slots.
+- recommended_fit belongs in operational data, not blueprint.
+- Existing robot library (MRR, LTR, ACR/ECR) covers logistics/maintenance/construction support only.
+- No existing units carry precision_machining / hazardous_handling / aerospace_assembly traits for advanced propulsion assembly.
+
+**What needs a second opinion**:
+1. Material resolver / ISRU “any regolith” substitution path in Manufacturing::Service (Day-1 fabricators vs strict alloy blueprints).
+2. Job model `material_requests` association (spec Failure #6).
+3. Facility capacity model: limited slots + first-come-first-serve queue — confirm intended and whether code exists.
+4. Settlement power-overhead check before starting a UnitAssemblyJob.
+5. Whether missing high-end imported units (CNC / volatile systems / avionics bench) should be added as real blueprints or remain OPEN placeholders.
+
+**Status**: OPEN
+
 ## Mirrored `thermal` data folders and the loader path adjustment (2026-12-05)
 
 This entry records a deferred code adjustment. It does not authorize any code or data change. The JSON files involved are draft data, not live data.
