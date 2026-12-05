@@ -3,14 +3,20 @@
 **Priority:** Immediate foundation work; proceeds in parallel with StarSim stabilization  
 **Status:** Draft organization only; contents not yet reconciled
 
-This workstream is separate from StarSim planetary generation. Focus on correcting the project's JSON data and the code/data path that turns blueprints into active units.
+This workstream is separate from StarSim planetary generation. Focus on the project's materials and JSON data, the code/data path that turns blueprints into active units, and the concrete requirements for the HLT Prototype demonstration mission. The immediate data work is deliberately narrow: the HLT Prototype and its operational fittings, plus the new small Mk1 satellite required by that demonstration. Establish the needed data first; review and plan code changes only after those requirements are clear.
 
 The review should specifically investigate:
 - Materials data and related material definitions, references, and consistency issues.
 - The build/instantiation process that creates active units from blueprints.
+- Structures, units, modules, rigs, and installed equipment: their existing properties and operational data, including mass/dimensions/capacity, power demand or generation, heat/temperature where defined, environmental requirements, inputs/outputs, throughput, efficiency, and operating limits.
+- How those blueprint and operational-data properties are loaded, interpreted, and consumed by runtime code; distinguish data that exists from behavior that is actually implemented.
 - Mismatches between blueprint definitions, operational data, material requirements, and the implementation that consumes them.
 
 Use the current wiki and verified code as authority. Record conflicts rather than silently choosing a source. Do not stage or commit raw JSON unless current project rules explicitly authorize it.
+
+## Current demonstration focus
+
+The immediate target is only the HLT Prototype demonstration mission, not the full precursor run. Complete the prototype materials, templates, operational data, and fittings before defining the required code changes. The new Mk1 satellite is a small reusable platform sized for this mission, with GCC mining and communications as its primary roles; its communications equipment can also provide relay service when suitably deployed. Alternative fittings may support communications-only, survey, or additional GCC mining missions. The existing generic satellite is too large for this demonstration and is deferred to Mk2. Reuse and tune existing chassis and components wherever practical; identify genuinely missing parts separately. Do not expand this immediate work into general infrastructure aggregation or thermal-management design unless the demonstration requirements expose a direct dependency.
 
 ## Requirements versus design
 
@@ -28,6 +34,6 @@ Do not create a new subsystem when the existing data and lookup services already
 This folder is not a dispatch queue. Individual tasks must be revalidated and narrowed before dispatch.
 
 
-## First task: capability and data definition
+## First task: capability, materials, and data definition
 
-Before implementation tasks are drafted, the first task in this phase must inventory the affected JSON schemas and assets, materials, blueprints, operational data, active-unit construction path, consuming code, recipes/BOMs, references, and existing tests. Identify what exists, what is inconsistent, what needs revision or design, and what manufacturing/build capabilities are missing. Derive bounded implementation and validation tasks from that evidence; do not edit raw JSON during this planning review without separate authorization.
+The first review must inventory the affected JSON schemas and assets, materials, blueprints, operational data, structures, units, modules, rigs, installed equipment, active-unit construction path, consuming code, recipes/BOMs, references, and existing tests. For the HLT Prototype demonstration and new Mk1 satellite, establish the actual required components and fittings, identify what already exists, what is inconsistent, what needs tuning or design, and what manufacturing/build capabilities are missing. Trace the relevant fields from templates and JSON through the code that consumes them. Separate verified runtime behavior from data-only definitions, design intent, and unknowns. Use the findings to define bounded code changes only after the data requirements are understood. Claude's current JSON work is being done on a separate working copy; do not treat that work as authorization to change the main repository's code or JSON.
