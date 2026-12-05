@@ -110,7 +110,9 @@ The [2026-12-03 Claude handoff](https://github.com/trmccormick/agent-tasks/blob/
 
 These recent Phase 01–04 items are intentionally not assigned to the post-Snap proposals. They remain part of the broader task-harvest because the roadmap must not duplicate or contradict current foundations and near-term work.
 
-### 2026-12-04/05 — new Phase 02–04 drafts and demonstrator definition
+### 2026-12-04/05 — newly defined active work (not historical backlog harvest)
+
+These entries are primarily new work being defined for the current development effort, not old backlog items rediscovered during cleanup. Treat their current task definitions and review gates as the starting point. The purpose of including them here is to preserve their boundaries and owner intent while ensuring the post-Snap proposal does not duplicate or prematurely absorb them. Historical tasks and handoffs are evidence to reconcile against this newer work, not the authority for rewriting it.
 
 The current [GalaxyGame Draft Organization](https://github.com/trmccormick/agent-tasks/blob/main/projects/galaxyGame/tasks/drafts/README.md) already states that every development phase starts with a capability-definition task. It also separates design intent, templates, code, Rake mission intent, and data definitions. The rule above makes that practice explicitly just-in-time: the audit is scoped to the next phase's objective, not a reason to fully design later technology now.
 
