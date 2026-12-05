@@ -56,3 +56,33 @@ After the shipyards are complete, production focus shifts toward cyclers and con
 For Mars and Venus, test development strategies rather than prescribe one universal build. Mars options include tug-delivered asteroid conversion and support for moon/infrastructure development. Venus options include imported stations, moved asteroids converted into infrastructure, or a cycler used temporarily as a foothold/staging platform while CNT production and station construction are bootstrapped. The cycler/CNT approach is limited by what can actually be extracted and manufactured locally. These are alternatives to evaluate, not a fixed sequence.
 
 Sol is the deliberately developed reference environment for testing strategies. Across hybrid and procedurally generated systems, the AI Manager must evaluate reusable capabilities and strategies against local resources, environment, infrastructure, logistics, costs, and goals. It should score feasible options and adapt them; it must not depend on a bespoke scripted buildout for every system. The early exodus foundation is constrained, while later planetary and system development becomes increasingly flexible.
+
+## Legacy task harvest — first review batch (2026-12-05)
+
+This section records triage findings from older drafts. The original files remain in `tasks/review/`; no legacy task is promoted or deleted by this inventory. The intent is to extract still-useful requirements into the current workstream plan, then create a bounded draft stub only when a real future capability or implementation gap is identified.
+
+### November 27 engineering/UI cluster
+
+| Legacy task | Current disposition | Planning consequence |
+|---|---|---|
+| `2026-11-27-MEDIUM-ARCHITECTURE-POWER-THERMAL-CAPACITY-RESEARCH.md` | **Hold / narrow later.** Its prerequisites include the installed-equipment audit, which is now in `review/superseded/`; its scope also spans unit, structure, and settlement thermal control. | Do not dispatch as written or make it a prerequisite for the current computer/radiator data drafts. Preserve the useful question of how verified equipment power/heat values roll up to capacity. Revisit only after actual Luna/settlement capabilities demonstrate the need. |
+| `2026-11-27-MEDIUM-ARCHITECTURE-STRUCTURE-SETTLEMENT-AGGREGATION.md` | **Hold / narrow later.** The distinction between one structure and a settlement-wide roll-up remains useful, but the proposed broad audit depends on the superseded installed-equipment audit and risks creating a generalized aggregation system before a concrete use case. | Carry forward the distinction and double-counting concern into the Luna capability map. If needed, stub a focused readout task around a real structure/settlement requirement rather than reviving the original research task. Repeated panels/beams and similar assemblies should remain aggregate quantities unless individual identity has gameplay value. |
+| `2026-11-27-MEDIUM-RESEARCH-PLAYER-SURFACE-STRUCTURE-DRILLDOWN.md` | **Hold for UI capability mapping.** It explicitly references an existing Surface-view port task and current Player-view wiki boundaries. | Do not create a parallel Surface/Settlement UI task now. Harvest the selection and structure/equipment drill-down requirement into the gameplay/UI capability-definition review, then compare it with the existing port task before deciding whether a new stub is needed. |
+
+### November 5 architecture-review cluster
+
+| Legacy task | Current disposition | Planning consequence |
+|---|---|---|
+| `2026-11-05-MEDIUM-ARCHITECTURE-SIMULATION-PROCESSING-BOUNDARIES-REVIEW.md` | **Hold for evidence-based consolidation.** It is a broad architecture review, not a bounded implementation task. | Keep its useful questions—simulation authority, AI Manager versus physical execution, duplicate schedulers, idempotency, and failure reporting—as a candidate audit only if current task-engine or simulation work cannot answer them. Do not introduce workers/services merely to imitate the external example. |
+| `2026-11-05-MEDIUM-ARCHITECTURE-PLAYER-PLANS-UI-STATE-SIMULATION-STATE-REVIEW.md` | **Hold / likely split by concrete need.** It mixes saved player plans, remembered UI state, and authoritative simulation state, while pointing to an existing SystemState persistence task. | Preserve the three-way distinction. Do not create a generic persistence feature. Revisit only when a specific player-owned reusable plan or UI-state requirement is established; keep simulation state separate and avoid duplicating SystemState work. |
+
+### Resulting planning order
+
+1. Continue the StarSim workstream already organized in `01-starsim-stabilization/`: finish the open procedural-generation corrections first; only then wire StarSim setup to the already-completed astronomy API clients. Keep SPEC-04 as its separate human-review-gated contract task.
+2. Continue the JSON/material/equipment review in `02-json-data-review/` as an independent workstream; do not make broad settlement aggregation or thermal-capacity research a prerequisite.
+3. Complete the HLT Prototype capability/data preparation and demonstration work in `03-hlt-prototype-launch/`.
+4. Use the Luna mission/capability map in `04-luna-mvp-and-sol-infrastructure/` to harvest older mission tasks, identify actual dependencies and parallel work, and derive bounded work orders. The current mission sequence is not a single serial chain.
+5. Only after the capability maps identify concrete requirements, stub the next bounded tasks for settlement engineering, player UI, economy, or later system expansion. A stub records a known target and dependency; it does not imply the design is settled or dispatch-ready.
+
+**Triage rule:** Review the newest relevant legacy work first, then work backward. For each item, record whether it is still needed, already implemented/completed, superseded, duplicated, or worth harvesting into a current draft. Keep source files in review until their disposition is clear. Do not revive old phase numbers or copy old dispatch order as authoritative.
+
