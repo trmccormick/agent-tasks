@@ -8,479 +8,240 @@ mvp_alignment: OTHER
 local_worker_safe: true
 ---
 
-## 🔴 Agent Dispatch Interface (Required — copy this EXACTLY to send to agent)
+## 🔴 Agent Dispatch Interface (Required)
 
-**This section is MANDATORY and NON-NEGOTIABLE. Do not edit, abbreviate, paraphrase, or summarize.**
-Agents receive this exact text as the startup contract. Every word matters.
+**Do not dispatch this task while it remains in `tasks/drafts/`.** Human review and approval must move it to `tasks/backlog/` and change YAML status to `backlog` first.
 
-**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `[project_name]`, `[project]`, `[SUBFOLDER]` and `[FILENAME]` in the file when the task is drafted, so the block carries no other placeholders at dispatch; the only substitution made at dispatch is `<agent-tasks>`. If the project's backlog is flat (no subfolders), omit the `[SUBFOLDER]/` segment from the paths. Change nothing else.
+**Current task path:** `projects/galaxyGame/tasks/drafts/01-starsim-stabilization/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md`
+
+When a human later promotes this task to backlog, update the `Task:` path in this interface to its new tracked backlog path as part of that promotion. Do not dispatch until that path and the task's YAML status are current.
+
+Before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone (`pwd` from repo root). No other placeholder substitutions are permitted.
 
 ```
 You are **Implementation Agent**.
 
 Project: Galaxy Game
-Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/current/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md
+Task: <agent-tasks>/projects/galaxyGame/tasks/drafts/01-starsim-stabilization/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md
 
-STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
-  Run from the agent-tasks repository root.
+LIFECYCLE — HUMAN PROMOTION REQUIRED:
+  This task is currently DRAFT. Do not move it or change its status.
+  After human approval promotes it to backlog/current/ with status: backlog,
+  follow the normal lifecycle: backlog → active → completed.
+  Use git mv for every tracked task move; never plain mv or cp.
+  At dispatch, verify the actual tracked path and use that path as the source.
+  Never leave stale copies; find exactly one task file and record the result.
 
-  1. Inspect the source Git state:
-       git status --short -- projects/galaxyGame/tasks/backlog/current/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md
-       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/current/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md
-     If the source is not tracked, stage the source first:
-       git add projects/galaxyGame/tasks/backlog/current/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md
-     Preserve all pre-existing changes; do not discard or overwrite them.
-
-  2. Move the task:
-       git mv projects/galaxyGame/tasks/backlog/current/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md \
-              projects/galaxyGame/tasks/active/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md
-
-  3. Verify the move:
-       git status --short
-       git ls-files --error-unmatch projects/galaxyGame/tasks/active/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md
-       test ! -e projects/galaxyGame/tasks/backlog/current/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md && test -f projects/galaxyGame/tasks/active/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md
-     Confirm the source is absent, destination exists, and Git tracks the destination.
-
-  4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
-
-  5. Record Git-state inspection, any staging command, git mv, verification outputs, and YAML status change in the synthesis report. Do not begin investigation or implementation until Step 0 and the initial synthesis report are complete.
-
-If the task YAML has `resume: true`, read the Progress / Resume block first, continue from "Next step", and set `resume: false` when moving the file to `active/`. Do not restart the task.
-
-LIFECYCLE: backlog → active → completed
-  - Tracked file: git mv.
-  - New/untracked file: git add the source first, then git mv the source to the destination.
-  - Never use plain mv or cp for task lifecycle moves.
-  - Never leave stale copies in the source folder.
-  - Verify with: find agent-tasks/projects/galaxyGame/tasks -name "2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md"
-    Exactly ONE result should exist. Record this output in the synthesis/evidence report.
-
-READ FIRST (after Step 0), in this order:
+READ FIRST, in order:
   1. <agent-tasks>/rules/GUARDRAILS.md
   2. <agent-tasks>/projects/galaxyGame/README.md
-  3. <agent-tasks>/projects/galaxyGame/SESSION_GUIDANCE.md (if the project has one)
-  4. The task file. It holds what is specific to this task; the files above hold standing rules.
+  3. <agent-tasks>/projects/galaxyGame/SESSION_GUIDANCE.md (if present)
+  4. This task file
+  5. <agent-tasks>/README.md — EXECUTOR role
 
-CRITICAL: Save synthesis report as MD file to summaries folder BEFORE starting investigation.
-  Summaries path: <agent-tasks>/projects/galaxyGame/summaries/
-  Filename pattern: YYYY-MM-DD-[TYPE]-[SHORT-DESCRIPTION].md
-  Update the report after Step 0/before investigation, after investigation/before implementation, and after implementation/verification.
-  In chat, provide only the report path and concise status; do not paste the report or raw command output.
+Before investigation, create the Markdown synthesis report in
+<agent-tasks>/projects/galaxyGame/summaries/ using
+YYYY-MM-DD-[TYPE]-[SHORT-DESCRIPTION].md.
+Update it after initial review, investigation, and implementation/verification.
+Do not begin implementation until the investigation report is complete and
+the human has approved the proposed approach.
 
-Closeout: follow SESSION_CLOSEOUT.md only.
+Closeout: follow SESSION_CLOSEOUT.md only. In chat, provide the report path
+and concise status; do not paste the report or raw command output.
 ```
 
-**IMPORTANT: Do not modify or abbreviate the text above.**
-Copy it exactly as-is when dispatching this task to an agent.
-This is the startup contract — every element is required.
-
-Everything else (details, gotchas, acceptance criteria, implementation steps) is in the sections below.
-The dispatch interface above is ONLY the bootstrap instructions.
-
+The lifecycle above is not authorization to promote or dispatch this draft. At dispatch, the task must already have been human-approved and promoted to backlog.
 
 ---
 
----
+## 🟡 DRAFT STATUS NOTE
 
-## 🟡 DRAFT STATUS NOTE (for tasks in tasks/drafts/)
+**Status:** DRAFT — awaiting human review; not approved for backlog or dispatch.  
+**Current location:** `tasks/drafts/01-starsim-stabilization/`  
+**Next step:** Review assessment → human approval → human moves to backlog and changes status to `backlog`.
 
-**This section applies ONLY if status: draft above.**
+Do not dispatch while this file is in drafts/ or while YAML says `status: draft`.
 
-This task is in draft status and awaiting review approval. It has NOT yet been approved for backlog.
+## 🟡 DRAFT REVIEW CHECKLIST
 
-**Current State**: In `tasks/drafts/` committed to git  
-**Next Step**: Review agent assessment → Human approval → Move to `tasks/backlog/` by human  
-**Do NOT dispatch to implementation agents** until this task is in `tasks/backlog/` with `status: backlog`
+- [ ] Acceptance criteria are clear and measurable.
+- [ ] Scope is limited to the one contract spec file.
+- [ ] SPEC-01 through SPEC-03 dependencies and reference paths are verified.
+- [ ] No unresolved contradiction or product decision is hidden in the task.
+- [ ] Review assessment is GO and human approves promotion.
 
-See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
+## 🔴 READINESS CHECKLIST (for later dispatch; applies only after promotion)
 
-## � DRAFT REVIEW CHECKLIST (Human — before approving move from drafts/ to backlog/)
-
-**APPLIES ONLY IF status: draft above. Use this checklist BEFORE moving task to tasks/backlog/.**
-
-After review agent has returned assessment:
-
-- [ ] Acceptance Criteria are clear and measurable (no ambiguity)
-- [ ] Task scope is well-bounded (not too broad, not overlapping with active tasks)
-- [ ] Dependencies listed and verified against status.md (all prerequisites exist)
-- [ ] No contradictions in the task specification
-- [ ] Architecture aligns with current codebase patterns (review agent verified)
-- [ ] Review agent disposition is GO (not REVISE or STOP)
-
-**Once ALL boxes checked:** Approve by moving task from `tasks/drafts/` to `tasks/backlog/current/` and changing `status: draft → status: backlog`.
+- [ ] Agent Dispatch Interface and actual lifecycle paths are accurate.
+- [ ] Synthesis report plan and validation commands are clear.
+- [ ] Required reference files exist.
+- [ ] Acceptance criteria and stop conditions are understood.
+- [ ] Human has promoted the task to backlog and set `status: backlog`.
 
 ---
 
-## 🔴 CRITICAL: Task Readiness Checklist (Human — before dispatching to implementation)
+# TASK: StarSim Spec Part 4 of 4 — Hybrid Seed Preservation and Final Comparison
 
-**APPLIES ONLY IF status: backlog. STOP. Do not send this task to an agent until ALL boxes are checked.**
+**Status:** DRAFT  
+**Priority:** HIGH  
+**Type:** bug-fix  
+**Created:** 2026-11-22  
+**Last Updated:** 2026-12-05  
+**Revision 3 (2026-12-05):** Thinned for the human review gate under `drafts/01-starsim-stabilization/`; lifecycle references corrected; remains DRAFT.  
+**Author:** Claude (draft for human review)
 
-- [ ] Agent Dispatch Interface section above is complete and accurate (no placeholders)
-- [ ] All Step 0-N instructions are clear and actionable (not vague)
-- [ ] Synthesis report template is provided (copy/paste ready, not as example)
-- [ ] No placeholder text remains in Implementation Steps
-- [ ] All file paths are verified to exist
-- [ ] Architecture Gotchas are specific (not generic)
-- [ ] Acceptance Criteria are measurable
-- [ ] Dependencies and Blocked/Blocks relationships are clear
-
-**Task is NOT READY until all checkboxes are completed.**
-
----
-
----
-
-
-# TASK: StarSim Spec Part 4 of 4: Hybrid Seed Preservation and Final Comparison
-**Status**: DRAFT
-**Priority**: HIGH
-**Type**: bug-fix
-**Created**: 2026-11-22
-**Last Updated**: 2026-11-27
-**Revision 2 (2026-11-27)**: Post shared-astronomy-API landing. Backlog destination set to `tasks/backlog/current/`. Explicit non-goals: no SIMBAD/NASA/StarSim enrichment wiring; contract specs only. Notes relationship to completed astronomy clients and still-OPEN design items.
-**Author**: Claude (draft for human review)
-**Revision 1 (2026-11-23)**: after review of the four-part set at 50b7d8a: startup reading order now defers to the Agent Dispatch Interface; the final report must state that the script calls a different hybrid method than the one tested.
-
-Part 4 of 4. These four parts replace the single task `2026-11-20-HIGH-BUG-FIX-STARSIM-OUTPUT-CONTRACT-SPECS.md`, split into smaller steps. Do the parts in order, one at a time: all four edit the same spec file.
-
-### Shared astronomy services (context only — out of scope for this task)
-
-As of 2026-11-27 the shared main-game astronomy clients exist in galaxyGame:
-
-- `Astronomy::BaseTapClient` + `Astronomy::Result`
-- `Astronomy::SimbadClient`
-- `Astronomy::NasaExoplanetArchiveClient`
-- Doc: `docs/wiki/astronomy/shared_services_integration_boundaries.md`
-
-This four-part series remains **generator output-contract specs only**. Do **not** wire SIMBAD/NASA into StarSim, add enrichment calls, invent provenance schema, cache policy, or matching thresholds here. Optional enrichment is a separate future task after the output contract is stable.
-
-
----
-
-## Agent Assignment (Human-filled, not seen by agents)
-
-**Assigned To**: Qwen local via Copilot (primary)
-**Why This Agent**: Small, spec-only step with exact starting code.
-**Local attempts before cloud**: N/A
-**Supervision Level**: watched carefully
-
----
-
-## Prerequisites — READ FIRST (Sequential Order)
-
-1. **Startup order**: follow the READ FIRST list in the Agent Dispatch Interface above (GUARDRAILS, project README, SESSION_GUIDANCE, then this task file). That list is the mandatory startup contract and takes precedence over any other order.
-2. **Also read**, after those files: `<agent-tasks>/README.md` (EXECUTOR Role section)
-3. **This Task File**: Everything below
-4. **Before starting**: Parts 1 to 3 are finished and the spec file exists in galaxyGame.
-
-> Agent MUST read in this order. Do not skip. The synthesis report is saved as an MD file BEFORE starting work.
-
----
-
-## Context
-
-StarSim (`galaxy_game/app/services/star_sim/procedural_generator.rb`) writes star-system JSON that a UI data loader will read. Generated systems have shown duplicate JSON keys (`"atmosphere"` and `:atmosphere` on the same hash) and duplicate or missing identifiers in the hybrid (known data plus generator) path. This task writes specs only; fixing the generator is a separate, later task. Specs that expose a bug are EXPECTED to fail on current code.
-
-**What this part does**: Add examples that seed bodies are preserved and flagged `from_seed`, and that the hybrid output has no key collisions. Then compare the existing spec against the Part 1 baseline.
-
-**Expected result on current code**: All three new examples PASS on current code (they are regression guards). The existing `procedural_generator_spec.rb` has the same counts as the Part 1 baseline.
-
-**Relevant Architecture Docs** (context only): `docs/architecture/starsim/OVERVIEW.md`, `docs/architecture/starsim/PROCEDURAL_INTENT.md` (galaxyGame).
-
----
-
-## Critical Information for This Task
-
-### Credentials (if needed)
-None.
-
-### Architecture Gotchas
-
-⚠️ **GOTCHA 1**: Specs only
-- Do not change application code. A reproducible, expected failure is a valid result, not a reason to stop, retry or repair. Do not mark examples pending or skipped.
-
-⚠️ **GOTCHA 2**: No local data files
-- The spec must not read or write `data/json-data`. Seeds are written to a temporary directory and templates are inline (the generator normally loads templates from local, untracked JSON files, so `load_terraformable_templates` is stubbed in the shared setup).
-- Do not copy the existing spec's `allow(File).to receive(:open)` line.
-
-⚠️ **GOTCHA 3**: Report what you did not do
-- If you could not run or verify something, say so. Do not report results you did not get.
-
----
-
-## 🔴 REQUIRED: Status Synthesis Report (Before Investigation or Implementation)
-
-After completing the dispatch Step 0 move and YAML status update, but before investigation commands, browser navigation, or application-file changes, create the initial **synthesis report** as a Markdown file. Step 0 Git commands are the only commands permitted before this initial report. Update the same report after investigation and before implementation, then again after implementation and verification.
-
-**Synthesis Report Template** (save as MD file; do not paste the report or raw command output into chat):
-```markdown
-## STATUS SYNTHESIS REPORT
-
-**Task**: [name from filename]
-**Status**: [backlog → active → completed]
-**Date**: YYYY-MM-DD
-
-### Stage 1 — Initial understanding and Step 0
-[Record exact Step 0 Git commands/results, source/destination verification, YAML status, task objective, boundaries, unknowns, and planned evidence.]
-
-### Stage 2 — Investigation findings (complete before implementation)
-[Record verified source paths, investigation/reproduction evidence, root cause or unresolved status, proposed correction, exact edit paths, and test plan. Obtain human approval of the proposed approach before implementation.]
-
-### Stage 3 — Implementation and verification
-[After implementation, append actual changes, exact test commands/results, runtime evidence, acceptance disposition, documentation updates, and remaining issues.]
-
-### What I'm About to Do
-[2-3 sentences: the goal, verification method, and success criteria]
-
-### Files I'll Reference
-| File | Purpose | Status |
-|---|---|---|
-| `path/to/file` | [description] | [not started / pending / done] |
-
-### Prerequisites Completed
-- ✅ Step 0: Task file moved to active/ with git mv (find output recorded in this report)
-- ✅ Step 0: YAML status updated from backlog → active
-- ✅ Read README.md EXECUTOR section
-- ✅ Read project guide
-- ✅ Read this task file
-- ✅ Understand architecture gotchas above
-- ✅ Know which domain/credentials to use
-
-### Expected Outcomes
-[Exact description of what "done" looks like]
-
-### Critical Gotchas I Will Avoid
-- ❌ [wrong approach] — instead ✅ [right approach]
-- ❌ [wrong approach] — instead ✅ [right approach]
-
----
-
-**SYNTHESIS COMPLETE.** Ready to proceed with [PRIORITY 1 / PRIORITY 2 / etc].
-```
-
-In chat, provide only the report path and a concise status update. Do not start implementation until the investigation report is complete and the human has approved the proposed approach.
-
----
-
-## 🔴 REVIEW GATE — STOP BEFORE COMMITTING (MANDATORY)
-
-**You MAY NOT commit, push, or mark any task step as "complete" until BOTH of the following conditions are met:**
-
-1. **Reviewer has issued a GO disposition** — a reviewer has assessed your work and disposed it as one of: `GO`, `REVISE`, or `STOP`. See REVIEW_AGENT_GUIDE.md for reviewer authority definitions.
-2. **Human authorization** — Requires an explicit human message that authorizes commit (for example, 'commit it') and an explicit human message that authorizes push (for example, 'push it'). Authorization to commit does not imply authorization to push, and authorization to push does not imply authorization to commit.
-
-Confirming a command in an agent's own approval prompt counts as authorization only after a reviewer GO is on record and the human explicitly authorizes that particular operation; before a GO, a click does not authorize commit or push.
-
-### What This Means In Practice
-
-| You CAN do | You CANNOT do |
-|---|---|
-| Implement changes per task instructions | Commit/push/mark-complete without both conditions above |
-| Run tests and verify your changes locally | Assume reviewer GO is sufficient to proceed to commit |
-| Create synthesis and evidence artifacts | Proceed to the next task step if review disposition is REVISE or STOP |
-| Report results and request review | Override a reviewer's REVISE or STOP disposition |
-
-### Review-Gate Workflow
-
-1. **Complete all implementation and verification steps** listed below this section
-2. **Create evidence artifacts** (test output, synthesis reports)
-3. **STOP** — save all evidence in the synthesis/evidence report. In chat, provide only the report path and a concise update stating: *"Implementation and verification are complete. Requesting reviewer assessment."* Do not paste the report or raw command output into chat.
-4. **Wait for reviewer disposition** (GO / REVISE / STOP)
-5. If **REVISE**: address the listed issues, re-test, return to step 3
-6. If **STOP**: do not proceed; await human guidance
-7. If **GO**: wait for an explicit human message that authorizes commit. Push needs a separate, later human message that authorizes push.
-8. Once **both** conditions are satisfied: proceed to Commit Instructions below
-
-> **This checkpoint is NOT optional.** It applies to all implementation tasks regardless of size or perceived risk. The reviewer does not commit directly; only the human authorizes commits.
-
----
-
----
+Final part of the four-part StarSim output-contract series. SPEC-01, SPEC-02, and SPEC-03 are completed. This task adds hybrid seed-preservation regression examples and records the final comparison against the Part 1 baseline.
 
 ## Problem Statement
 
-Generated system JSON is not guaranteed to be a valid, consistent contract for the loader. This part: Add examples that seed bodies are preserved and flagged `from_seed`, and that the hybrid output has no key collisions. Then compare the existing spec against the Part 1 baseline.
+The hybrid output contract needs explicit regression coverage that seed bodies retain their input fields, are marked `from_seed`, and do not introduce key collisions. The three proposed SPEC-04 examples are currently PASSING; this task records reproducible results and compares the existing generator spec with the Part 1 baseline.
 
-**Current behavior**: All three new examples PASS on current code (they are regression guards). The existing `procedural_generator_spec.rb` has the same counts as the Part 1 baseline.
+## Scope and Non-goals
 
----
+- **Tests only:** edit one contract spec file; no application-code fixes.
+- No NASA/SIMBAD enrichment wiring.
+- No hydrosphere audit, wormhole/StarSim rules, or NASA API work.
+- No generator bugfix implementation; that belongs to a later series after the contract specs land.
+- Do not broaden or refactor earlier SPEC-01 through SPEC-03 examples.
 
 ## Files Involved
 
-### Primary Files
+### Primary — edit only this file
+
 | File | Purpose |
 |---|---|
-| `galaxy_game/spec/services/star_sim/procedural_generator_output_contract_spec.rb` | The one spec file (edited in this part: add one describe block only) |
+| `galaxy_game/spec/services/star_sim/procedural_generator_output_contract_spec.rb` | Add the SPEC-04 hybrid seed-preservation describe block. |
 
-### Reference Files — read but do not edit
-| File | Why You Need It |
+### References — read only
+
+| File | Purpose |
 |---|---|
-| `galaxy_game/app/services/star_sim/procedural_generator.rb` | Code under test |
-| `galaxy_game/spec/services/star_sim/procedural_generator_spec.rb` | Setup conventions for mocks |
+| `galaxy_game/app/services/star_sim/procedural_generator.rb` | Understand the generic hybrid method under test. |
+| `galaxy_game/spec/services/star_sim/procedural_generator_spec.rb` | Compare existing spec results with the Part 1 baseline. |
+| `galaxy_game/scripts/generate_hybrid_system.rb` | Identify the hybrid method the script actually calls; do not imply the generic spec validates that script path. |
 
-### Migration
-- [x] No migration needed
+No migrations or data-file changes.
 
----
+## Context and Contract History
+
+The completed series establishes the current test-contract conventions and decisions. Read these references rather than reconstructing their history here:
+
+- Investigation and series overview: `projects/galaxyGame/summaries/2026-11-21-INVESTIGATION-STARSIM-OUTPUT-CONTRACT-SPECS.md`
+- SPEC-02 synthesis: `projects/galaxyGame/summaries/2026-12-01-SYNTHESIS-STARSIM-SPEC-02-TEMPLATE-PATH.md`
+- SPEC-03 synthesis: `projects/galaxyGame/summaries/2026-12-01-SYNTHESIS-STARSIM-SPEC-03-HYBRID-IDENTIFIERS.md`
+- SPEC-01 completed task: `projects/galaxyGame/tasks/completed/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-01-HELPER-AND-PROCEDURAL.md`
+- SPEC-02 completed task: `projects/galaxyGame/tasks/completed/2026-12/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-02-TEMPLATE-PATH.md`
+- SPEC-03 completed task: `projects/galaxyGame/tasks/completed/2026-11/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-03-HYBRID-IDENTIFIERS.md`
+
+Relevant constraints:
+- Follow the existing Part 3 seed/system setup style; do not refactor earlier examples.
+- Seeds belong in temporary test setup; templates remain inline/stubbed. Do not read or write `data/json-data`.
+- Report exact results; do not claim tests or comparisons that were not run.
+- Expected failures were intentionally committed in SPEC-02 and SPEC-03 as contract examples. That established series practice resolves the old pending question about committing expected-failure examples. SPEC-04's three proposed examples are currently PASSING regression guards.
+
+The former monolithic task is **SUPERSEDED** by the four-part series: `projects/galaxyGame/tasks/superseded/2026-11-20-HIGH-BUG-FIX-STARSIM-OUTPUT-CONTRACT-SPECS.md`. It is not an active dependency.
 
 ## Implementation Steps
 
-> ⚠️ **BEFORE YOU START**: Complete Step 0 first. Then complete and save your STATUS SYNTHESIS REPORT.
-> Do not proceed to the next step until both are done and approved.
+### Step 0 — Lifecycle and startup
 
-- Do not skip steps or reorder them.
-- A clean result means reproducible, classified results. Expected failures (see Context) are clean results.
-- All RSpec commands use the Docker wrapper shown. The container working directory is already `/home/galaxy_game`; do not `cd` into it. Never fabricate results.
+This task remains DRAFT until human approval. After it is promoted to backlog, follow the Agent Dispatch Interface lifecycle instructions. Verify the actual tracked path, use `git mv` for the backlog → active move, update YAML to `status: active`, and record the exact Git evidence in the synthesis report. Do not perform lifecycle changes while it remains draft.
 
-### Step 0 — Move task file to active/ and update status (MANDATORY FIRST STEP)
+### Step 1 — Verify the starting point
 
-Follow Step 0 of the Agent Dispatch Interface exactly. Record the outputs in the synthesis report.
+Confirm the contract spec contains the completed SPEC-01 through SPEC-03 blocks. Run it once and record the baseline result before editing.
 
-### Step 1 — Check the starting point
+### Step 2 — Add three hybrid preservation examples
 
-Confirm the spec file has the Part 1 to 3 blocks. Run it once and record the results.
+Add one describe block inside the top-level RSpec example group, after the existing contract blocks. Reuse the Part 3 seed/system setup style; adapt to the real API without refactoring earlier blocks.
 
-### Step 2 — Add the preservation examples
+Minimal example outline (not a paste-ready implementation):
+1. **Seed fields preserved:** every seed body's original fields and values remain present on its matching hybrid output body.
+2. **Seed/generated flags:** seed bodies have `from_seed: true`; generated bodies are not marked as seeded.
+3. **No hybrid key collisions:** `key_collisions(system)` returns an empty array.
 
-Add this `describe` block inside the top-level `RSpec.describe`, after the existing blocks. Reuse the `seed` and `system` definitions from Part 3 (copy them into this block; do not refactor earlier blocks). Untested sketch: adjust to the real API and say what you changed.
+Match Part 3's seed/system setup and assertion conventions. Do not copy a speculative full RSpec sketch into the file.
 
-```ruby
-  describe 'hybrid completion (generic): seed preservation' do
-    # copy the templates, seed and system lets from the Part 3 block here
+### Step 3 — Reproduce and compare
 
-    it 'keeps every seed field on the seed bodies' do
-      seed['celestial_bodies'].each do |original|
-        out = system['celestial_bodies']['terrestrial_planets'].find { |b| b['name'] == original['name'] }
-        expect(out).not_to be_nil
-        original.each { |key, value| expect(out[key]).to eq(value) }
-      end
-    end
+Run the output-contract spec three times, recording exact commands, example/failure counts, and whether results match. Then run `procedural_generator_spec.rb` and compare its example counts and failures with the Part 1 baseline.
 
-    it 'flags seed bodies from_seed and generated bodies not' do
-      planets = system['celestial_bodies']['terrestrial_planets']
-      seeded, generated = planets.partition { |b| b['from_seed'] }
-      expect(seeded.map { |b| b['name'] }).to match_array(seed['celestial_bodies'].map { |b| b['name'] })
-      expect(generated).not_to be_empty
-    end
-
-    it 'has no key collisions anywhere in the hybrid output' do
-      expect(key_collisions(system)).to eq([])
-    end
-  end
-```
-
-### Step 3 — Run the file, then compare the existing spec
+Use the project's Docker RSpec wrapper from the Galaxy Game container (working directory already `/home/galaxy_game`):
 
 ```bash
 mkdir -p ~/scratch
-docker exec -it web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec spec/services/star_sim/procedural_generator_output_contract_spec.rb --format documentation 2>&1' > ~/scratch/starsim-spec-04-run.txt; echo "rspec exit status: $?"
+docker exec web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec spec/services/star_sim/procedural_generator_output_contract_spec.rb --format documentation' > ~/scratch/starsim-spec-04-run.txt 2>&1
+echo "rspec exit status: $?"
 tail -40 ~/scratch/starsim-spec-04-run.txt
 ```
-If Docker reports the input device is not a TTY, rerun the identical command without `-it` and say so in the report.
 
-Run it twice more. Then rerun the existing spec the same way, saving to `starsim-after.txt`:
+Repeat the contract-spec run twice more, saving separate output files. Then run the existing spec similarly:
 
 ```bash
-mkdir -p ~/scratch
-docker exec -it web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec spec/services/star_sim/procedural_generator_spec.rb --format documentation 2>&1' > ~/scratch/starsim-after.txt; echo "rspec exit status: $?"
+docker exec web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec spec/services/star_sim/procedural_generator_spec.rb --format documentation' > ~/scratch/starsim-after.txt 2>&1
+echo "rspec exit status: $?"
 tail -40 ~/scratch/starsim-after.txt
 ```
-If Docker reports the input device is not a TTY, rerun the identical command without `-it` and say so in the report.
 
-Compare with `~/scratch/starsim-baseline.txt` from Part 1: same example counts and the same failing examples, if any.
+Compare with `~/scratch/starsim-baseline.txt` from Part 1. If Docker requires a different invocation, record the exact command and reason. Never fabricate results.
 
 ### Step 4 — Confirm and report
 
-Read `scripts/generate_hybrid_system.rb` (read only) and say which hybrid method it calls. State in the report that the generic method under test is not the one the script calls, and do not imply these results validate the script's path. Then fill the report with a table of all examples across Parts 1 to 4: pass or fail on current code, with exact failure messages for the failures.
+Read `scripts/generate_hybrid_system.rb` (read only) and identify the hybrid method it calls. State explicitly that the generic method under test is not necessarily the method used by the script, and that these results do not validate the script's execution path.
 
-### Final Step — Synthesis Report
-
-Save the final stage of the synthesis report with the results above and request reviewer assessment. Do not commit.
-
----
+The synthesis report must include a compact pass/fail table for examples across SPEC-01 through SPEC-04, with exact failure messages for any failures, and the Part 1 comparison result.
 
 ## Acceptance Criteria
-- [ ] The `hybrid completion (generic): seed preservation` describe block exists with three examples; earlier blocks are unchanged
-- [ ] Each example is run three times with the same result; the report states pass or fail and the exact failure message for any failure (expected: all pass)
-- [ ] `procedural_generator_spec.rb` has the same counts and failing examples as the Part 1 baseline
-- [ ] The report names the hybrid method `scripts/generate_hybrid_system.rb` calls, confirmed by reading it
-- [ ] The report has one table of all examples across Parts 1 to 4 with pass or fail on current code
-- [ ] No application, seed, or data file was modified
-- [ ] The report states which machine ran the specs
 
----
+- [ ] The contract spec contains the three hybrid preservation examples: seed fields preserved, correct `from_seed` flags, and no key collisions.
+- [ ] The contract spec is run three times; results and exact counts are recorded and reproducible (current expectation: all three new examples pass).
+- [ ] `procedural_generator_spec.rb` counts and failing examples are compared with the Part 1 baseline and recorded.
+- [ ] The synthesis report identifies the hybrid method called by `scripts/generate_hybrid_system.rb` and distinguishes it from the generic method under test.
+- [ ] The synthesis report contains a pass/fail table for all examples across Parts 1–4, including exact failure messages where applicable.
+- [ ] No application code, seed files, or data files are modified.
+- [ ] The report identifies the machine/environment used to run the specs.
+- [ ] A synthesis report is completed and submitted for reviewer assessment.
 
-## Stop Conditions — escalate to user immediately if:
-- Adding SIMBAD, NASA Exoplanet Archive, or any shared astronomy enrichment calls to the generator or these specs
-- A load or syntax error, or a missing constant, that you cannot fix by editing the spec file
-- Results differ across the three runs
-- Other specs start failing
-- The sketch cannot be adapted without changing application code
-- Any architectural decision is required
-- (Not a stop condition: a reproducible, expected failure of the new examples.)
+## Stop Conditions
 
----
+Stop and escalate to the human if:
+- The examples cannot be added without changing application code.
+- A load/syntax error or missing constant cannot be resolved within the one spec file.
+- Results differ across the three runs or unrelated specs begin failing.
+- Any architectural or product decision is required.
+- Work begins to expand into NASA/SIMBAD enrichment, hydrosphere audit, wormhole/StarSim rules, NASA API work, or generator implementation.
+
+A reproducible expected failure is reportable contract evidence; do not silently skip or relabel it.
+
+## Review Gate
+
+After implementation and verification, save all evidence in the synthesis report and stop for reviewer assessment (GO / REVISE / STOP). Do not commit, push, move to completed, or mark the task complete without reviewer GO and separate explicit human authorization for each Git operation. Follow `REVIEW_AGENT_GUIDE.md` and `SESSION_CLOSEOUT.md`.
 
 ## Commit Instructions
 
-> ⚠️ **PRE-COMMIT CHECK**: Before running ANY of the commands below, confirm:
-> - [ ] Reviewer has issued GO disposition (not just pending)
-> - [ ] Human has explicitly authorized the command I am about to run (commit or push) in a message that names it
-> - [ ] Both conditions documented in your completion report
->
-> If either condition is unmet, DO NOT proceed. Wait for the missing authorization.
+Only after reviewer GO and explicit human authorization:
 
-Run git commands on **host only** — never inside the Docker container:
-```bash
-git add [specific files only — never git add .]
-git commit -m "[type]: [spec/file name] — [brief description of root cause and fix]"
-git push
-```
+- Commit the one edited contract spec file in the Galaxy Game repository; do not include application-code or data changes.
+- Use a specific `git add` path, never `git add .`.
+- Do not push without separate explicit human authorization.
 
-**Task file move on completion:**
-```bash
-# Tracked file (already committed): use git mv
-git mv projects/galaxyGame/tasks/active/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md projects/galaxyGame/tasks/completed/[YYYY-MM]/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md
+When the task itself is later completed, move its tracked file with `git mv` from its then-current `tasks/active/` location to `projects/galaxyGame/tasks/completed/[YYYY-MM]/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md`. Do not use a stale `tasks/backlog/current/` source path.
 
-# New/untracked file: stage the source first, then move with Git
-git add projects/galaxyGame/tasks/active/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md
-git mv projects/galaxyGame/tasks/active/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md projects/galaxyGame/tasks/completed/[YYYY-MM]/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md
+## Human Decisions
 
-git commit -m "chore: move 2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md to completed/"
-```
-
----
-
----
-
-## Documentation
-- [x] No doc changes needed
-- [ ] Report only: if you find a doc gap, list it in the completion report. Do not create docs or task files.
-
----
-
-## Human Decisions (do not decide)
-
-- **DECISION PENDING (Tracy)**: how to land specs that fail by design (known-bug tag, or hold the commit until the generator fix task is ready). Until decided, no commit of failing examples.
-- **DECIDED (Tracy, 2026-11-27)**: backlog subfolder is `tasks/backlog/current/` (not act-specific).
-
----
+- **Resolved by completed series practice (SPEC-02 / SPEC-03):** expected-failure contract examples may be committed by design when exposing the intended contract behavior. Record their exact results; do not treat an expected failure as an automatic stop.
+- **No new product decision is requested by SPEC-04.** Its three examples are currently described as passing regression guards; verify rather than assume.
 
 ## Dependencies
-**Blocked by**: Part 3 (`...STARSIM-SPEC-03-HYBRID-IDENTIFIERS`)
-**Blocks**: nothing (last part); the generator fix task will be drafted from these results
-**Related tasks**: `2026-11-20-HIGH-BUG-FIX-STARSIM-OUTPUT-CONTRACT-SPECS.md` (still `active/`; these four parts supersede it — human should close or supersede that monolith when this series is approved).
 
-**Related (completed astronomy stack — do not expand this task into enrichment):**
-- Completed: shared TAP base client, SIMBAD client, NASA Exoplanet Archive client, integration boundaries doc
-- Future (not these four parts): optional StarSim/mapping enrichment using those clients; provenance schema; cache/mirror; matching thresholds
-
-
----
+- **Blocked by:** SPEC-03, completed at `projects/galaxyGame/tasks/completed/2026-11/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-03-HYBRID-IDENTIFIERS.md`.
+- **Blocks:** none; this is the final output-contract spec. Any generator implementation work is a later series.
+- **Superseded predecessor:** `projects/galaxyGame/tasks/superseded/2026-11-20-HIGH-BUG-FIX-STARSIM-OUTPUT-CONTRACT-SPECS.md` (not active).
+- **Related evidence:** SPEC-01 through SPEC-03 summaries and completed tasks linked under Context and Contract History.
 
 ## Progress / Resume
 
-*Updated by the session whenever it stops before the task is finished (SESSION_CLOSEOUT.md section 2a).*
+*Updated by the implementing agent if a session stops before completion.*
 
 - **Done so far:**
 - **Next step:**
@@ -488,31 +249,29 @@ git commit -m "chore: move 2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESER
 - **Local-only commits (`git log --oneline origin/main..HEAD`):**
 - **Owning session / window label:**
 
----
-
 ## Completion Report
-*Filled in by the implementing agent after completion*
 
-**Completed by**: [agent name]
-**Completion date**: YYYY-MM-DD
-**Final test result**: X examples, Y failures
-**Evidence basis:** [direct verification / review of pasted evidence / reported by agent / human assertion]
+*Filled in by the implementing agent after implementation and verification.*
+
+**Completed by:**  
+**Completion date:**  
+**Final test result:**  
+**Evidence basis:**  
 
 ### What was changed
-- `[file]` — [description of change]
+- 
+
+### Verification
+- 
 
 ### Issues discovered
-[Any problems found that were not in the task]
+- 
 
 ### Follow-up tasks needed
-[List only; do not create files]
-
-### Lessons learned
-[What worked, what did not]
-
----
+- 
 
 ## Handoff Summary
-*Filled in at end of session — one scannable line for next agent*
 
-HANDOFF SUMMARY: [files updated] | [structural changes] | [next action needed]
+*Filled in at end of session — one scannable line for the next agent.*
+
+HANDOFF SUMMARY: [files updated] | [verification/evidence] | [next action]
