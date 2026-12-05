@@ -74,7 +74,41 @@ Additional source inventories and historical phase alignment records are useful 
 - [Backlog phase-alignment analysis](https://github.com/trmccormick/agent-tasks/blob/main/projects/galaxyGame/research/BACKLOG_TRIAGE_ANALYSIS_PHASE_ALIGNMENT.md)
 - [Historical phase structure](https://github.com/trmccormick/agent-tasks/blob/main/projects/galaxyGame/tasks/backlog/PHASE_STRUCTURE.md)
 
-## 3. Recent task harvest — current review queue
+## 3. Shared enabling work — AI Manager and defect harvest
+
+This review stream is related to the wider GalaxyGame capability roadmap, but it is **not automatically part of the post-Snap program**. Foundational settlement operations, task execution, simulation reliability, and Admin defects must be reconciled against current priorities and the active wiki before they are assigned to a storyline phase.
+
+### AI Manager — authoritative task execution
+
+The [2026-11-23 AI Manager end-to-end execution task](https://github.com/trmccormick/agent-tasks/blob/main/projects/galaxyGame/tasks/review/ai-manager/2026-11-23-HIGH-FEATURE-AI-MANAGER-END-TO-END-TASK-EXECUTION.md) is a high-value foundational source. Its central intent remains current: AI Manager task effects must invoke authoritative game operations and report success only when the requested outcome is persisted and independently verifiable.
+
+The active [AI Manager service wiki](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/services/ai_manager.md) and [Needs Review register](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/NEEDS_REVIEW.md) now preserve the source-backed findings. Current code search independently confirms that `TaskExecutionEngineV2` still contains a `construct_structure_from_effect` handler that logs “not yet implemented” and returns `true`. The wiki also records additional placeholder/partial execution behavior and wider AI Manager integration gaps. This is therefore not merely a stale historical task.
+
+| Finding | Harvest disposition |
+|---|---|
+| Construction, resource transfer, and manufacturing effects may report success without performing the operation; state checks and unsupported effects also have false-success risks | Retain as concrete capability gaps recorded in the active wiki. The old task should be reconciled against the current source and narrowed to the remaining authoritative operation/effect coverage, not copied wholesale. |
+| The Luna Rake is a benchmark, not the permanent AI Manager operating script | Preserve. Do not hardcode the four-phase Rake sequence into generic planning or treat a Rake pass as proof of a sustained, autonomous settlement. |
+| Exact task selection and task JSON fixtures have changed / are split across checked-in examples and local mission-profile data | Re-verify the actual current fixture and resolver paths before using the older task's exact file assumptions. The active wiki explicitly distinguishes checked-in examples from the absent/independent draft task-library path. |
+| Broader autonomy: objective-led planning, target assessment, cargo-manifest composition, learning from outcomes, adaptation and recovery | Preserve as longer-term intent. Do not combine this entire target architecture into the immediate execution-correctness task. First establish trustworthy operation semantics and a repeatable benchmark. |
+
+**Preliminary disposition:** keep this as foundational Luna/AI Manager work, outside the post-Snap phase sequence. Its next useful step is a bounded current-code reconciliation of the exact Luna-selected effects, handlers, authoritative domain operations, persisted outcomes, and verification. The active wiki already contains much of the design rationale and initial audit; the task should point to that wiki and ask only for unresolved implementation gaps.
+
+### Bug-fix and regression task harvest — first pass
+
+Bug tasks are evidence leads, not proof that a defect remains present. For each one, check the latest GalaxyGame code, tests, wiki, completion/supersession records, and any later replacement before retaining work.
+
+| Source | What the record says | Preliminary disposition |
+|---|---|---|
+| [Admin Planetary Monitor Turbo lifecycle](https://github.com/trmccormick/agent-tasks/blob/main/projects/galaxyGame/tasks/superseded/2026-11-15-HIGH-BUG-FIX-ADMIN-PLANETARY-MONITOR-TURBO-LIFECYCLE.md) | A lifecycle investigation with a narrow scope and explicit requirement to verify the actual current browser behavior and supplied patch. It is now in `superseded`. | Do not revive the old task. Check the current [Admin Celestial Body View wiki](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/ui/05_admin_celestial_body_view.md) and current regression evidence only if this UI is again in scope. |
+| [Catalog image path containment](https://github.com/trmccormick/agent-tasks/blob/main/projects/galaxyGame/tasks/review/old-drafts/2026-10-16-HIGH-BUG-FIX-CATALOG-IMAGE-PATH-CONTAINMENT.md) and [symlink cases](https://github.com/trmccormick/agent-tasks/blob/main/projects/galaxyGame/tasks/review/old-drafts/2026-10-17-HIGH-BUG-FIX-CATALOG-IMAGE-CONTAINMENT-B-SYMLINK-CASES.md) | Detailed path traversal / real-path / symlink reports; the second task depends on the first. Both are old review drafts, not dispatch authorization. | Retain as a security regression lead. Verify whether the core fix and isolated symlink tests exist in current code before deciding whether either task remains. Preserve the dependency; do not dispatch B without confirming A. |
+| [Historical full-suite RSpec investigation](https://github.com/trmccormick/agent-tasks/blob/main/projects/galaxyGame/status.md) | The status file records a 2026-09-30 baseline with many failures and several unfinished diagnostic steps, explicitly marked as needing re-verification. | Treat counts and failure causes as historical only. Do not revive the old baseline task; obtain a current targeted/full-suite baseline when a specific workstream needs it. |
+| Luna mission phase-skip blocker in [project status](https://github.com/trmccormick/agent-tasks/blob/main/projects/galaxyGame/status.md) | The status snapshot records a blocked Rake caused by drift in a gitignored plan file. | Recheck only when running the current Luna benchmark. Do not carry the old local-path or phase assumptions into a new task without inspecting the current mission profile and fixtures. |
+| Sabatier reactor spec disposition in [project status](https://github.com/trmccormick/agent-tasks/blob/main/projects/galaxyGame/status.md) | Historical status says a focused disposition task was ready for dispatch in September. | Reconcile with current wiki, spec, and current Luna fuel-production plan before retaining; “ready” in an old status snapshot is not current dispatch readiness. |
+| StarSim SPEC-01..04 | Recent test-contract series, with SPEC-01..03 completed and SPEC-04 still the current draft/review stream. | Keep in the existing StarSim workstream. Do not re-harvest completed specs as open bugs; keep generator-quality defects separate from output-contract tests. |
+
+**Bug-harvest rule:** distinguish (1) a reproducible current defect, (2) an old defect already fixed, (3) an incomplete investigation whose evidence is stale, (4) a spec/test defect, and (5) a design gap that is not a bug. A task remains only when current evidence supports it; otherwise move its durable intent into the wiki or mark it superseded through the normal task workflow.
+
+## 4. Recent task harvest — current review queue
 
 This pass must include recent tasks, not only frozen documents and old archived tasks. Recent task content can already reflect later owner decisions, code audits, and wiki migration work. Harvest it before deciding whether a task should be moved, thinned, superseded, or retained.
 
