@@ -1,27 +1,50 @@
 # StarSim Planetary Generation Stabilization
 
-**Priority:** Immediate foundation work; proceeds in parallel with JSON data review  
-**Status:** Draft organization only; contents not yet reconciled
+**Status:** Draft organization; tasks are not dispatched.
 
-This workstream is specifically about StarSim planetary generation. Collect and review the work needed to diagnose and fix the current planetary-generation bug, then add API access to NASA data as part of the planetary-generation data workflow.
+This phase separates the StarSim output-contract tests from the independent
+procedural-generation quality work. Workstreams 01 (StarSim) and 02 (JSON data)
+remain parallel.
 
-Keep this work separate from JSON blueprint/material corrections. Review current StarSim wiki specifications, the actual generation code and failure evidence, existing tests, and the intended NASA data API integration. Do not broaden this into unrelated system-generation or JSON cleanup.
+## Intent and sequence
 
-This folder is not a dispatch queue. Individual tasks must be revalidated and narrowed before dispatch.
+**Fix the procedural generator first, then adjust StarSim setup to use the new
+astronomy API.** The shared astronomy API clients are already complete; API
+wiring into StarSim setup follows the generator corrections, not the reverse.
 
+## Contract lane
 
-## First task: capability and data definition
+- **SPEC-01 — Helper + procedural path:** completed.
+- **SPEC-02 — Template path:** completed.
+- **SPEC-03 — Hybrid identifiers:** completed.
+- **SPEC-04 — Hybrid preservation:** draft, next; human review gate required
+  before promotion or dispatch.
 
-Before implementation tasks are drafted, the first task in this phase must define the StarSim capabilities and data requirements: affected generation domains, current architecture and data sources, NASA API needs, existing code/tests, known defects, missing data, provenance/refresh expectations, and unresolved decisions. It must distinguish existing capabilities from revisions and new work, then derive bounded implementation tasks and validation. This is the phase's required definition task, not an instruction to serialize independent StarSim work.
+SPEC-01..04 are the output-contract/API-facing test series. Keep their scope
+separate from the generator-quality tasks. SPEC-04 remains tests-only and its
+scope is unchanged.
 
+## Generator lane — drafts, not started
 
-## StarSim output-contract series index
+These are separate open tasks that have not yet been executed:
 
-- **SPEC-01 Helper + procedural path** → `completed/…` — done; examples pass.
-- **SPEC-02 Template path** → `completed/2026-12/…` — done; expected atmosphere key-collision failures by design.
-- **SPEC-03 Hybrid identifiers** → `completed/2026-11/…` — done; expected empty/duplicate ID failures by design.
-- **SPEC-04 Hybrid preservation** → this folder — **DRAFT; next**. Review gate required before dispatch.
+- **Hydrosphere composition generation audit:** investigation and decision
+  first; determine whether procedural generation should produce composition.
+- **Hydrosphere state_distribution fallback:** reconcile supported legacy
+  shapes and liquid-value units, then update the relevant documentation.
 
-SPEC-04 is tests-only contract examples. Application-code fixes belong to a later series, after the contract specs land. Do not pull the hydrosphere audit, wormhole/StarSim rules, or NASA API work into SPEC-04.
+The [completed hydrosphere composition schema-consistency task](../../completed/2026-08/2026-08-23-MEDIUM-BUG-FIX-HYDROSPHERE-COMPOSITION-SCHEMA-CONSISTENCY.md)
+is a related reference for both tasks. The completed
+[magnetosphere data-driven generation fix](../../completed/2026-08/2026-08-15-HIGH-FIX-MAGNETOSPHERE-STUB-CALCULATION.md)
+is a pattern reference only, not a design mandate.
 
-This index is not a dispatch queue. Workstreams 01 (StarSim) and 02 (JSON data) remain parallel. Define capability before broadening the StarSim work; keep durable design detail in the wiki and task files thin.
+## Later / not moved in this pass
+
+- Wormhole StarSim generation rules.
+- NASA terrain pipeline.
+- StarSim setup/API enrichment wiring, after generator fixes.
+
+This folder is an organization and review area, not a dispatch queue. Every
+task remains a draft until reviewed and explicitly promoted. Keep durable
+design decisions in the project’s authoritative documentation; keep task
+files bounded to their specific work.
