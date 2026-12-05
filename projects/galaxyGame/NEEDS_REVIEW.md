@@ -513,3 +513,26 @@ This entry records a deferred code adjustment. It does not authorize any code or
 
 Do not move or rename live data files until this adjustment is made.
 
+
+### 2026-12-05 — Market bootstrap / EAP pricing notes (parked; not pressing vs draft reorganization)
+**What happened**: Owner + Grok reviewed unit operational-data template issues and market pricing intent. Confirmed direction is largely aligned with existing `markets_eap_and_peg` / `NpcPriceCalculator` design. Work is parked; not pressing relative to the current draft/doc reorganization with ChatGPT. A parked note was incorrectly committed to galaxyGame wiki `docs/wiki/NEEDS_REVIEW.md` (commit `447adfc2c1d0374de911d8ad2990cb1182c8cd53`); agent-tasks is the authoritative NEEDS_REVIEW for this project — wiki note should be reverted later so the two do not diverge.
+
+**What I already checked**:
+- EAP is an Earth-path import reference, not permanent local fair value.
+- Earth-goods EAP fallback order: blueprint finished Earth price → material BOM rollup → mass + transport only.
+- `usd_import_fee` / static unit op-data prices do not belong on unit operational data; settlement policy and calculated references own fees/costs.
+- `Market::NpcPriceCalculator` already has market-based mode (`get_market_average` / price history) outside pure EAP; cost-based bootstrap when history is thin.
+- Local surplus (e.g. Luna LOX) and player undercuts should move local averages via completed trades; EAP remains backstop/import context.
+- Thin-history 80/90 bands remain candidate, not locked policy.
+
+**What needs a second opinion**:
+- Whether any “later work” items below should become formal tasks after the draft reorganization, or stay parked until markets are actively scheduled.
+- Confirm revert of the mistaken galaxyGame wiki parked subsection (recommend yes; not done here).
+
+**Later work only (when markets are in focus again)**:
+- Align cost-based bootstrap with blueprint → BOM → mass+transport.
+- History thresholds / estimator details still OPEN.
+- Buy-side matching, NPC↔NPC formation, dynamic transport wiring remain known gaps.
+- Unit template cleanup (`usd_import_fee`, stored EAP on op data) when templates are next touched.
+
+**Status**: OPEN (Priority: LOW / Deferred — prefer ongoing draft reorganization)
