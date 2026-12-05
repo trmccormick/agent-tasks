@@ -4,10 +4,12 @@ This planning workstream reconciles the existing Luna precursor and first-human-
 
 ## Required review
 
-- Review the documented precursor missions and first-human-mission plan step by step.
+- Review the documented precursor missions and first-human-mission plan step by step, starting after the new Phase 03 HLT Prototype demonstrator.
 - Extract still-useful requirements, decisions, code discoveries, and verification evidence from old tasks and handoffs.
 - Identify obsolete assumptions, duplicate tasks, already-completed implementation, and unresolved design questions.
-- For each mission/capability, map equipment delivered, local construction/manufacturing, resource inputs, mission setup, prerequisites, parallel work, and expected outcome.
+- Reconcile every phase and hardware item in `precursor_mission_manifest_v1.json`: assign it to the Phase 03 demonstrator, the thinned first Phase 04 precursor, a later Luna/orbital milestone, or superseded scope, with rationale.
+- Define the first Phase 04 precursor's starting state as the demonstrator's verified outcome; avoid duplicating satellite deployment, prototype landing, robot deployment, or site-preparation work already completed.
+- For each remaining mission/capability, map equipment delivered, local construction/manufacturing, resource inputs, mission setup, prerequisites, parallel work, and expected outcome.
 - Map each software gap to the relevant code domain and JSON data area.
 - Inventory existing Rake tasks and tests; reuse/extend suitable coverage rather than inventing duplicate entry points.
 - Keep the first crew's arrival and start of PSR ice mining as the milestone boundary. Robotic lava-tube work continues alongside later operations.
