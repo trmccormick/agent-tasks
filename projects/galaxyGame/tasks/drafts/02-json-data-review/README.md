@@ -53,5 +53,5 @@ The advanced-computer operational-data review is the immediate owner-review item
 
 ## Current Claude session state
 
-Claude reports that `radiator_panel_bp.json` and `radiator_panel_data.json` have been created in a separate working copy. The corrected `advanced_computer_data.json` draft still requires Tracy's review/approval. The local JSON files are not in this task repository; verify their actual contents from the files Tracy supplies.
+Claude reports that `radiator_panel_bp.json` and `radiator_panel_data.json` have been created in a separate working copy. The corrected `advanced_computer_data.json` was delivered in chat but the session transcript explicitly says it was not saved on Tracy's side; its original file was not changed. Establish whether Tracy saved the proposed draft before reviewing it. The local JSON files are not in this task repository; verify their actual contents from the files Tracy supplies.
 
