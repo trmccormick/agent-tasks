@@ -29,7 +29,7 @@ Retain the existing mining units and correct their data where needed for the Mk1
 3. Compare existing definitions with the intended GCC-mining role and the current Mk1 satellite platform constraints.
 4. Identify which existing units can be reused as-is, which need data correction, and which limitations are genuinely runtime/code gaps.
 5. Preserve existing IDs unless a documented conflict makes a change necessary. If an ID change is proposed, inventory every reference and obtain Tracy's approval before changing it.
-6. Check BOM quantities against declared mass and apply the agreed pricing hierarchy where applicable: catalog price, BOM rollup, then mass plus transport estimate.
+6. Check BOM quantities against declared mass. Apply the [Material Data and Reference Pricing wiki conventions](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/material_data_and_pricing.md) only where a price is required.
 7. Record the required corrections as a small, explicit diff plan. Do not create replacement mining units merely to avoid correcting existing assets.
 
 ## Boundaries
