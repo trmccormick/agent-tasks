@@ -17,6 +17,19 @@
 6. A proposal may identify an audit or investigation as its first task. Do not create implementation tasks until existing code and tests have been checked.
 7. Keep the current StarSim/JSON/HLT Prototype priorities separate from this longer-term post-Snap program.
 
+## Current design authority to reconcile against
+
+- [Storyline index](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/storyline/README.md)
+- [Narrative arc](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/storyline/01_narrative_arc.md)
+- [Snap and Eden isolation](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/storyline/02_snap_and_eden_isolation.md)
+- [Post-Snap research and expansion](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/storyline/03_post_snap_research_and_expansion.md)
+- [Institutions and factions](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/storyline/04_institutions_and_factions.md)
+- [Natural Wormholes & EM](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/technical/natural_wormholes_and_em.md)
+- [Portals & AWS](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/technical/portals_and_aws.md)
+- [System Blueprints & Procedural Generation](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/astronomy/system_blueprints.md)
+
+These active pages supersede conflicting historical assumptions in the frozen sources below. Use the current wiki for design intent; use code and tests to establish implementation state.
+
 ## 2. Sources harvested
 
 ### Frozen GalaxyGame storyline documentation
