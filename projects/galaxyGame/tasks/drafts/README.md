@@ -24,7 +24,7 @@ These folders organize draft workstreams and legacy backlog material for review 
 
 ## Current development priorities
 
-1. **In parallel:** StarSim planetary-generation repair and NASA data API access; JSON data/materials and active-unit blueprint-build corrections.
+1. **In parallel:** finish StarSim SPEC-04 as the final API/output-contract task, then address the open StarSim generator issues; continue JSON data/materials and active-unit blueprint-build corrections independently. After generator corrections, review StarSim setup/API-client integration against the updated material files and conventions. See `01-starsim-stabilization/README.md` for the StarSim sequence and legacy-task cleanup.
 2. **Next milestone:** HLT Prototype launch and its demonstration mission. The prototype deploys the crypto-mining/communications satellite, then lands and deploys sample hardware robots; a landing-pad test remains subject to mission-scope review. This experimental prototype is not HLT Mk1.
 3. **Luna precursor missions:** HLT Mk1 is the operational vehicle used during the Luna buildup precursor missions. These missions progressively deliver the equipment and infrastructure needed for habitation.
 4. **Luna and Sol infrastructure work:** review the existing mission plan step by step, extract still-useful requirements from older tasks, reconcile the wiki and current code, and map mission requirements to implementation, JSON, equipment delivery, local manufacturing, setup, and verification.
