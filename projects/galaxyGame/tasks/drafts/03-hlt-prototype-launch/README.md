@@ -36,6 +36,14 @@ The Rake task is an executable demonstration and diagnostic of the current imple
 This folder is not a dispatch queue or authorization to implement or launch. Individual tasks must be reviewed and explicitly approved before dispatch.
 
 
+## Backend readiness before the next integrated test
+
+The remote code audit has identified backend integration defects and unverified paths in GCC mining/satellite scheduling, robot deployment/task execution, and landing/settlement integration. Prepare and review the bounded package in [backend-readiness/README.md](backend-readiness/README.md) before attempting another integrated demonstrator run.
+
+Mining and robot work may be independently repairable and tested in parallel. The landing/settlement integration and final readiness check depend on the relevant interfaces being reconciled. Communications remains conditional: add only a minimal local capability if the mission demonstrates that it is required. Do not expand this into a full relay network.
+
+The backend package is a planning container, not a dispatch task. Individual implementation tasks must be created only after the local ignored JSON/data and current mission definitions have been inspected and each remote finding has been reconfirmed against the actual working checkout. The existing mission-definition task below remains relevant, but its integrated Rake validation should consume the backend readiness results rather than being treated as proof that these backend paths already work.
+
 ## First task: demonstrator mission definition
 
 Start with [2026-12-05-HIGH-ARCHITECTURE-HLT-PROTOTYPE-DEMONSTRATOR-MISSION-DEFINITION.md](2026-12-05-HIGH-ARCHITECTURE-HLT-PROTOTYPE-DEMONSTRATOR-MISSION-DEFINITION.md). It defines the minimum mission stages, maps existing versus missing capabilities, evaluates communications and deployment support, and derives the bounded follow-up work needed to run the demonstration end-to-end.
