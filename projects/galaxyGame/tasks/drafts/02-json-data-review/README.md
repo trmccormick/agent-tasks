@@ -1,49 +1,54 @@
 # JSON Materials and Active-Unit Blueprint Build Review
 
 **Priority:** Immediate foundation work; proceeds in parallel with StarSim stabilization  
-**Status:** Draft organization only; contents not yet reconciled
+**Status:** Draft task organization; individual work items require Tracy's approval before dispatch
 
-This workstream is separate from StarSim planetary generation. Focus on the project's materials and JSON data, the code/data path that turns blueprints into active units, and the concrete requirements for the HLT Prototype demonstration mission. The immediate data work is deliberately narrow: the HLT Prototype and its operational fittings, plus the new small Mk1 satellite required by that demonstration. Establish the needed data first; review and plan code changes only after those requirements are clear.
+This workstream covers the materials, blueprints, variants, operational data, and runtime build/installation path needed for the HLT Prototype demonstration and the new smaller Mk1 GCC-mining/communications satellite. It must account for the current Claude JSON session rather than restarting already completed work.
 
-The review should specifically investigate:
-- Materials data and related material definitions, references, and consistency issues.
-- The build/instantiation process that creates active units from blueprints.
-- Structures, units, modules, rigs, and installed equipment: their existing properties and operational data, including mass/dimensions/capacity, power demand or generation, heat/temperature where defined, environmental requirements, inputs/outputs, throughput, efficiency, and operating limits.
-- How those blueprint and operational-data properties are loaded, interpreted, and consumed by runtime code; distinguish data that exists from behavior that is actually implemented.
-- Mismatches between blueprint definitions, operational data, material requirements, and the implementation that consumes them.
+The JSON data directory is gitignored and lives in the local working environment. A GitHub task or code review cannot verify those local JSON records; the agent performing a task must inspect the actual current working copy and templates supplied by Tracy.
 
-Use the current wiki and verified code as authority. Record conflicts rather than silently choosing a source. Do not stage or commit raw JSON unless current project rules explicitly authorize it.
+## Current decisions and constraints
 
-## Current demonstration focus
-
-The immediate target is only the HLT Prototype demonstration mission, not the full precursor run. Complete the prototype materials, templates, operational data, and fittings before defining the required code changes. The new Mk1 satellite is a small reusable platform sized for this mission, with GCC mining and communications as its primary roles; its communications equipment can also provide relay service when suitably deployed. Alternative fittings may support communications-only, survey, or additional GCC mining missions. The existing generic satellite is too large for this demonstration and is deferred to Mk2. Reuse and tune existing chassis and components wherever practical; identify genuinely missing parts separately. Do not expand this immediate work into general infrastructure aggregation or thermal-management design unless the demonstration requirements expose a direct dependency.
-
-## Requirements versus design
-
-Rake tasks and mission/task descriptions are evidence of the intended game outcome and the behavior that should be validated. They are not automatically authoritative hardware specifications or instructions to invent JSON values. Start by understanding the intent, then inspect the actual code path, JSON templates, existing records, related examples, tests, and wiki. Determine which capabilities already exist, which are incomplete or inconsistent, and which genuinely need to be designed. Only then propose blueprint and operational-data changes. Keep verified implementation facts, owner-reported intent, proposed design choices, and unresolved questions visibly separate. A draft JSON record is not an approved design merely because it has been written.
-
-## Reuse existing item, inventory, and aggregate-data patterns
-
-Do not create a new subsystem when the existing data and lookup services already represent the requirement.
-
-- Materials, gases, fuels, components, and finished products are inventory items resolved through the existing lookup services. Storage equipment (including fuel/gas tanks) supplies capacity and compatibility limits; the stored contents remain ordinary inventory items. A tank does not need a special per-substance storage simulation.
-- Repeated physical elements can be represented by aggregate quantities keyed by item/type, using the type's metadata to calculate collective behavior. A solar-shade swarm with `CNT Panel Mk1: 1,000` calculates its total shading from the panel metadata and count. A worldhouse can estimate required panel/I-beam quantities and track aggregate damaged and replacement counts. Do not create one live record per panel, beam, or swarm element unless individual identity is a demonstrated gameplay requirement.
-- Variant operational data may include a recommended NPC/player starting fit. It is a configuration recipe only: each component must be available as inventory, purchased or manufactured, transported, and installed through existing systems. It is not free equipment.
-- Prefer existing blueprint/variant/operational-data shapes and lookup/build/assembly services. Tune the existing records to credible game-scale values; do not expand the schema or introduce bespoke simulation architecture merely to represent a different material, gas, container, or repeated component.
-
-This folder is not a dispatch queue. Individual tasks must be revalidated and narrowed before dispatch.
-
+- Keep and correct the existing mining units; do not replace them without an explicit owner decision.
+- Rigs are optional EVE-style player modifications, not mandatory real-world hardware. The coprocessor is excluded from the Mk1 fit.
+- The items previously called solar and thruster "expansion rigs" are mounting frames. `solar_mounting_frame` and `thruster_mounting_frame` are proposed IDs only; audit references before any rename.
+- Recommended NPC/player starting fits are configuration recipes, not free equipment. Parts must still be acquired or manufactured, transported, and installed.
+- Pricing hierarchy: researched real-world/catalog price first; blueprint BOM/material-cost rollup second; mass plus transport-cost estimate as fallback. Use 2024 as the baseline price year for researched real-world prices.
+- Blueprint material quantities must reconcile to declared mass if the BOM is used for pricing. A prior solar-panel example was reported to have 500 kg declared mass but only 100 kg of listed materials; verify and record this inconsistency rather than copying the pattern.
+- Label evidence **VERIFIED** or **REPORTED**. Do not invent values or template fields; cite sources, calculate from cited inputs, or leave values blank.
+- Code determines implemented behavior; current wiki establishes design intent. Record conflicts rather than silently resolving them.
+- Do not edit code, wiki, templates, or JSON unless a task explicitly authorizes a reviewed data change. No Qwen handoff before Tracy has reviewed the relevant diff/status and approved it.
 
 ## Draft task sequence
 
-The work is split into bounded reviews rather than one broad audit:
+These are separate, bounded work items. They are not a dispatch queue.
 
-1. **Shared materials, equipment, and build-data review** — establish the material/inventory conventions, blueprint-to-active-unit path, installed-equipment property conventions, and runtime consumers needed by both demonstration efforts.
-2. **HLT Prototype hardware and operational-data review** — apply those shared findings to the prototype vehicle, payload, sample robots, support equipment, materials, fittings, and deployment capabilities.
-3. **Mk1 GCC-mining and communications satellite data review** — apply the shared findings to the new smaller Mk1 platform, its combined mining/communications fit, and reusable alternate configurations.
+1. **Review corrected advanced-computer operational data** — inspect the existing draft against the adopted unit operational-data v1.4 template, verify the reported 35 kW heat output and its meaning, and obtain Tracy's approval.
+2. **Mk1 radiator-panel blueprint and operational data** — one task covering both `radiator_panel_bp.json` and `radiator_panel_data.json`. Review Claude's existing drafts, confirm the computer heat requirement and aluminum-alloy material ID, reconcile BOM mass, and apply the agreed pricing hierarchy.
+3. **Advanced-computer unit blueprint** — create/correct the blueprint after the operational-data record is approved, using the unit blueprint v1.4 template and a mass-consistent BOM.
+4. **Review and correct existing mining-unit data** — retain the current units and IDs unless a verified conflict justifies a proposed change; check the Mk1 fit and runtime behavior.
+5. **Review solar and thruster mounting-frame definitions** — audit current records and all references; evaluate the proposed IDs without applying renames in the review task.
+6. **Shared materials, equipment, and build-data review** — consolidate only the common conventions and runtime paths needed by the above work. Do not repeat asset-specific reviews already covered by the focused tasks.
+7. **HLT Prototype hardware and operational-data review** — apply the verified shared conventions to the prototype vehicle, payload, sample robots, support equipment, materials, and deployment capabilities.
+8. **Mk1 GCC-mining and communications satellite data review** — integrate the approved computer, radiator, mining-unit, mounting-frame, power, communications, and platform data into the small reusable Mk1 platform and its primary/alternate fits.
 
-The HLT and satellite reviews may inspect their respective assets independently, but their final recommendations should use the shared audit's verified conventions. These are draft work orders, not a dispatch queue; review and approve one task at a time.
+The advanced-computer operational-data review is the immediate owner-review item. The radiator task follows from the reviewed heat requirement. The computer blueprint follows the approved operational-data record. Mining-unit and mounting-frame reviews inform the satellite integration task.
 
-The HLT Prototype Launch workstream owns the integrated mission-profile Rake test and mission-level validation. This JSON review workstream owns the underlying materials, blueprint/variant, operational-data, and equipment requirements. Avoid duplicating the mission-test task here.
+## Workstream boundaries
 
-Claude's current JSON work is being done on a separate working copy. Do not treat that work as authorization to change the main repository's code or JSON.
+- **02 JSON data review:** materials, item definitions, blueprints, variants, operational data, equipment fit recipes, and the evidence-based requirements for runtime changes.
+- **03 HLT Prototype Launch:** integrated mission profile, deployment sequence, and Rake mission test. It consumes reviewed hardware/data; it does not repeat the same asset audits.
+- Do not pull operational HLT Mk1/Luna buildup, Venus Mk2 harvesting, or Titan Mk3 harvesting into the HLT Prototype mission.
+- Do not expand into general settlement aggregation or thermal-management research unless a demonstrated requirement makes it necessary.
+
+## Reuse existing item, inventory, and aggregate-data patterns
+
+- Materials, gases, fuels, components, and finished products are inventory items resolved through existing lookup services. Storage equipment provides capacity and compatibility; stored contents remain ordinary inventory items.
+- Repeated physical elements use aggregate quantities where supported, not one live record per physical component.
+- Prefer existing blueprint, variant, operational-data, lookup, build, and assembly patterns. Do not introduce bespoke schema or simulation architecture merely to represent an item or fit.
+- A draft JSON record is not an approved design merely because it has been written.
+
+## Current Claude session state
+
+Claude reports that `radiator_panel_bp.json` and `radiator_panel_data.json` have been created in a separate working copy. The corrected `advanced_computer_data.json` draft still requires Tracy's review/approval. The local JSON files are not in this task repository; verify their actual contents from the files Tracy supplies.
+
