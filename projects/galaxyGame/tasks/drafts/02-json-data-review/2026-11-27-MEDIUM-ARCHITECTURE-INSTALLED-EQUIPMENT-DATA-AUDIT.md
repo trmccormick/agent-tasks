@@ -17,6 +17,9 @@ last_updated: 2026-12-04
 
 ## Objective
 
+**Design authority:** [Unit & Manufacturing Blueprints](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/unit_and_manufacturing_blueprints.md) · [Material Data and Reference Pricing](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/material_data_and_pricing.md)
+
+
 Establish the shared data and runtime conventions needed to review the HLT Prototype demonstration hardware and the new small Mk1 GCC-mining satellite. This is a bounded source audit, not a comprehensive infrastructure, settlement, or engineering-system review.
 
 ## Scope
