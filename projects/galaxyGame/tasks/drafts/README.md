@@ -29,7 +29,20 @@ These folders organize draft workstreams and legacy backlog material for review 
 3. **Luna precursor missions:** HLT Mk1 is the operational vehicle used during the Luna buildup precursor missions. These missions progressively deliver the equipment and infrastructure needed for habitation.
 4. **Luna and Sol infrastructure work:** review the existing mission plan step by step, extract still-useful requirements from older tasks, reconcile the wiki and current code, and map mission requirements to implementation, JSON, equipment delivery, local manufacturing, setup, and verification.
 5. **Later vehicle programs:** After the Luna base is inhabited and PSR mining has begun, HLT Mk2 enables Venus harvesting. Venus CO₂ supports scaling lunar methane production and local HLT refuelling; this capability is needed before full-scale methane production and should arrive before or during L1 Depot construction. Later, Earth develops HLT Mk3 and multiple remote Titan harvesters to supply nitrogen and hydrocarbons for Luna, the L1 shipyards, and new ships. The deployment window and fleet size remain to be determined.
-6. **Further development:** broader system expansion, terraforming, gameplay, economy, and UI.
+6. **Further development:** broader system expansion, terraforming, gameplay, economy, and UI. Post-Snap wormhole/AWS development is a later capability program tracked in `future-work/README.md`; it is not part of the immediate StarSim/JSON/HLT Prototype sequence.
+
+## Post-Snap storyline and development planning boundary
+
+The active GalaxyGame wiki now defines a delayed Eden-reconnection progression. Draft tasks must use that storyline rather than older fixed Eden-first assumptions. The intended in-game capability progression is natural-wormhole research and stabilization; experimental artificial-rift work and the first full-scale System B AWS pair; Alpha Centauri survey, retargeting, and destination asteroid conversion; bounded Eden identification using real astronomy data; the final Sol AWS and the existing Eden reconnection operation; then later portal technology and possible further network expansion. Hammer Protocol research runs in parallel against the already-connected System B natural wormhole.
+
+This is a **storyline and capability dependency order**, not a command to implement every capability now or to make all development phases serial. The immediate development priorities above remain unchanged: 01 StarSim and 02 JSON proceed in parallel, followed by 03 HLT Prototype; 04 Luna/Sol infrastructure and 05 later expansion work remain separately planned. Do not create or dispatch wormhole/AWS implementation tasks until the relevant phase is prioritized and the existing code, data, tests, and legacy task material have been audited.
+
+The active wiki pages are the design authority:
+- [Eden Disconnect and Emergent History](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/player/eden_disconnect_and_emergent_history.md)
+- [Portals & AWS](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/technical/portals_and_aws.md)
+- [Natural Wormholes & EM](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/technical/natural_wormholes_and_em.md)
+- [System Blueprints & Procedural Generation](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/astronomy/system_blueprints.md)
+
 
 ## Future work inventory
 
