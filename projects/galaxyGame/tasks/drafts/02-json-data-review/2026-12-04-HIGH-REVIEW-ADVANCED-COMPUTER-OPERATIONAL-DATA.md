@@ -36,13 +36,8 @@ Review the existing corrected `advanced_computer_data.json` draft against the ad
 3. Compare each material operational value with its cited source or project evidence. Mark facts **VERIFIED** or **REPORTED**; leave unsupported values blank rather than estimating.
 4. Confirm the computer's intended role and capabilities in the Mk1 satellite fit. The coprocessor/rig is not part of the Mk1 fit.
 5. Verify the reported 35 kW heat output, what the value represents, and whether it is per computer or otherwise qualified. Do not let an unresolved computer count or fit assumption silently alter the per-unit value.
-6. Apply the agreed pricing hierarchy where the operational-data template calls for a price:
-   - researched real-world/catalog price first;
-   - blueprint material/BOM rollup second, using priced materials;
-   - mass plus transport-cost estimate as fallback.
-   Use 2024 as the baseline price year for researched real-world prices. Record source and year; do not invent a catalog price.
-7. Check consistency with the current material pricing conventions, including `price_year` and `price_source` where required by the adopted material template.
-8. Record unresolved fields, source gaps, and any follow-up needed before approval.
+6. Apply the material reference-pricing and provenance conventions in the [Material Data and Reference Pricing wiki page](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/material_data_and_pricing.md) only where the actual operational-data template calls for a price.
+7. Record unresolved fields, source gaps, and any follow-up needed before approval.
 
 ## Boundaries
 
