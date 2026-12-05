@@ -17,6 +17,9 @@ last_updated: 2026-12-04
 
 ## Objective
 
+**Design authority:** [Unit & Manufacturing Blueprints](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/unit_and_manufacturing_blueprints.md) · [Settlement Thermal Management](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/infrastructure/settlement_thermal_management.md) · [Material Data and Reference Pricing](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/material_data_and_pricing.md)
+
+
 Review and complete the existing radiator-panel draft as one coherent unit definition for the Mk1 satellite. Produce or reconcile its blueprint and operational data using the adopted v1.4 unit templates, with sourced values and a physically consistent material bill of materials.
 
 ## Starting state
