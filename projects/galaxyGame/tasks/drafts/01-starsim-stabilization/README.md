@@ -100,8 +100,8 @@ and must not be treated as implementation specifications.
 
 | Legacy item / cluster | Preliminary disposition | Reason / handling |
 |---|---|---|
-| `2026-06-12-LOW-FEATURE-PROCEDURAL-MAP-GENERATION-QUALITY` | Harvest into generator review | Directly concerns low-quality/pixelated procedural output and use of NASA-derived patterns. Its old "future tuning" framing is superseded by the current decision to address open generator issues after SPEC-04. Reuse its known symptoms and evidence; do not copy its speculative root causes. |
-| `enhance_exoplanet_terrain_realism`, `fix_terrain_quality`, April terrain-quality variants | Consolidate / likely duplicate | These describe overlapping pattern selection, elevation scaling, smoothing, planet-type matching, fallback, and visual-quality concerns. Compare their specific symptoms with the two current hydrosphere/generator drafts and current code before deciding whether any distinct issue remains. Do not create a second broad terrain-quality task. |
+| `2026-06-12-LOW-FEATURE-PROCEDURAL-MAP-GENERATION-QUALITY` and related terrain-quality tasks | Defer as a distinct terrain-quality workstream | Terrain quality is still poor in the current system, but it is not a present StarSim stabilization need for the focused Earth, Luna, Mars, Venus, and Titan work: real GeoTIFF data is available and loads for those bodies. Do not fold general terrain-quality improvement into the current generator/hydrosphere tasks. Preserve the known quality symptoms and prior investigation as future backlog context; revisit when procedural terrain quality or additional body coverage becomes an active requirement. Verify the exact boundary between GeoTIFF-backed terrain and procedural generation before scoping future work. |
+| `enhance_exoplanet_terrain_realism`, `fix_terrain_quality`, April terrain-quality variants | Preserve as future quality backlog; consolidate only when reactivated | They describe overlapping pattern selection, elevation scaling, smoothing, planet-type matching, fallback, and visual-quality concerns. The underlying quality problem is not considered solved, but it is outside the current five-body GeoTIFF-backed focus. Do not create a second broad terrain-quality task or treat these as blockers for current StarSim work. When this work becomes active, first establish which poor-quality outputs are procedural and which are GeoTIFF-backed/rendering issues. |
 | `geosphere_initializer_procedural_architecture` | Separate deferred design concern | Physical derivation of geosphere attributes and confidence/provenance is not the same as the current hybrid system-generator and hydrosphere corrections. Retain as future reference; revisit only when current generation work demonstrates the missing geosphere initialization behavior is needed. |
 | `implement_protoplanet_terrain_generation`, `implement_small_body_terrain_generation` | Future capability; not current stabilization | These expand supported body classes and terrain physics. They should not be bundled into fixing current procedural generation for the playable systems. Reassess after current StarSim generation is reliable and a gameplay need is established. |
 | `extract_reusable_terrain_patterns` | Historical / verify existing implementation before any revival | The task proposes a GeoTIFF-to-pattern pipeline and replacement of runtime GeoTIFF loading. Later completed work and current pattern files mean this must not be reimplemented from the old task. Keep only any demonstrably missing extraction or provenance requirement. |
@@ -135,3 +135,27 @@ current StarSim code, current data, completed task reports, and the two open
 generator drafts. Only then classify each source as retained reference,
 harvested into a current task, completed, superseded, or duplicate. A task
 being old is not, by itself, evidence that its underlying issue is resolved.
+
+
+### Terrain-quality priority clarification — 2026-12-05
+
+The current terrain-quality result is still poor; the completed quality-assessor
+migration and historical rendering work must not be interpreted as proof that
+terrain quality itself has been solved. However, general terrain-quality
+improvement is not a current priority for the active StarSim scope. The current
+focus is Earth, Luna, Mars, Venus, and Titan, for which real GeoTIFF terrain
+data is available and loads.
+
+Keep the unresolved quality concern as a distinct future backlog/workstream.
+Do not attach it to SPEC-04, the current hydrosphere generator drafts, or the
+immediate StarSim generator corrections unless investigation demonstrates a
+specific defect affecting the current five-body path. When reactivated, first
+separate:
+- GeoTIFF source loading and data integrity;
+- procedural terrain generation for bodies or regions without source data;
+- terrain quality assessment/scoring;
+- frontend rendering/resolution and presentation.
+
+This distinction prevents a general quality backlog from blocking the current
+StarSim sequence while preserving the fact that the quality problem remains
+unresolved.
