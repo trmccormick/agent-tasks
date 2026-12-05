@@ -18,6 +18,36 @@ Retain valid design intent while checking each task against current wiki decisio
 
 The first task in this phase defines the available expansion capabilities, vehicles, remote harvesters, blueprints, materials, extraction/processing chains, transport and delivery systems, and candidate planetary infrastructure strategies. It distinguishes tested Sol options from generic capabilities, identifies missing capabilities and unresolved limits, and derives implementation tasks. Do not assume one buildout path for every world.
 
+## Later post-Snap wormhole and interstellar capability program
+
+**Storyline direction:** This is a later capability program, not part of the immediate HLT Prototype, Luna precursor, or HLT Mk2/Mk3 work. Use the active wiki pages linked below as the source of truth. Do not revive old Eden-first task assumptions or dispatch implementation from this outline.
+
+The intended in-game progression is:
+
+1. **Natural-wormhole research:** observe the active Sol–System B natural connection; develop EM capture/reinjection and rift-survey capabilities; compare EM generation, ejection, and counterbalance behavior on both sides.
+2. **Stabilization and experimental AWS:** deploy stabilization satellites at both natural apertures; convert an asteroid in Sol into an experimental EM station; demonstrate a short-lived artificial rift aimed at a monitored System B location.
+3. **System B full-scale AWS pair:** construct the first large-scale Sol AWS opposite Saturn and a corresponding System B AWS. Both systems retain natural and artificial connections for continued observation and tuning.
+4. **Alpha Centauri:** build the next Sol AWS opposite Neptune or Uranus. Open a temporary rift to the known Alpha Centauri system, send stabilization satellites and survey craft, and sustain the rift with EM imported from Sol. Survey a better destination, close and reopen the rift with more precise targeting, then use a tug to reposition a suitable asteroid and convert it into the destination AWS.
+5. **Eden identification:** in parallel, use historical observations and the astronomy API/catalog data to identify Eden's real stellar location. The AI Manager manages no more than 10 plausible candidates, with the actual pool determined by available real data. Surveys can fail but must progressively narrow the search; eventual identification is guaranteed by the main-story progression.
+6. **Eden AWS and reconnection:** after Eden is identified, build the final Sol AWS in the initial three-installation program and perform the existing Eden reconnection operation. Do not replace that established tug, stabilization-satellite, EM-harvester, abandoned-WS, residual-field, and cycler sequence with the earlier System B or Alpha Centauri experiments.
+7. **Later network growth:** a fourth Sol AWS is an emergent opportunity if survey work or Hammer Protocol reveals another worthwhile system. In that later scenario Sol has one natural and four artificial connections (five total). The fourth destination is not predetermined.
+
+**Parallel Kinetic Hammer / Hammer Protocol:** testing proceeds while System B has an active natural connection so observers there can report the far-side effects of a controlled shift. A shift may leave System B needing a new AWS connection, or its existing AWS may need to be relocated/reassigned to serve a suitable natural-wormhole position. These are alternative outcomes to evaluate, not a settled construction specification.
+
+**Portal technology is later:** portals are a lower-powered, miniaturized offshoot of mature AWS technology. They are not an early independent capability and are not required for the System B or Alpha Centauri experiments or the Eden reconnection operation.
+
+### Task-planning rules for this program
+
+- Keep this as a roadmap until the program is prioritized. Do not create a broad implementation epic or dispatch a legacy task merely because it mentions AWS, portals, Eden, or Hammer Protocol.
+- When activated, begin with a capability-definition/reality-check task: inspect current wormhole models/services, EM/stability/counterbalance behavior, station and satellite data, tug/asteroid movement, mission/Rake paths, AI Manager decisions, and the completed astronomy API clients. Separate implemented behavior, reusable existing capability, missing capability, and unresolved physics/game-design decisions.
+- Derive small tasks from the verified gaps. Keep EM capture/reinjection, natural-aperture stabilization, experimental rift opening, AWS construction/targeting, destination survey/retargeting, asteroid reposition/conversion, Eden candidate management, Hammer Protocol, and portal miniaturization as distinct concerns where their dependencies permit.
+- Eden candidate search must be data-aware and bounded to 10 or fewer plausible real-star candidates. Do not assume every provider has complete data or that the full matching workflow already exists.
+- Keep the System B AWS relocation/replacement decision conditional on the actual post-shift geometry and network goal.
+- Keep Sol-side AWS counts distinct from destination-side AWS infrastructure. Initial Sol program: System B, Alpha Centauri, Eden. Later fourth Sol AWS: emergent.
+- Preserve the existing Eden reconnection operation; early AWS research and Alpha Centauri are capability-building steps, not replacements for that operation.
+
+**Design authority:** [Eden Disconnect and Emergent History](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/player/eden_disconnect_and_emergent_history.md) · [Portals & AWS](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/technical/portals_and_aws.md) · [Natural Wormholes & EM](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/technical/natural_wormholes_and_em.md) · [System Blueprints & Procedural Generation](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/astronomy/system_blueprints.md)
+
 ## Sol-tested options and reusable strategy selection
 
 Sol is the reference environment in which we can deliberately test one development path and later try alternatives. It does not imply a bespoke fixed plan for every system. The AI Manager must eventually score feasible strategies against local resources, environment, infrastructure, logistics, costs, and development goals, then adapt to hybrid or procedurally generated systems.
