@@ -50,7 +50,22 @@ The demonstrator needs a working sample deployment and basic observable robot ac
 
 This work must inspect the actual local prototype blueprint/operational data and mission profile before assuming their names, contents, or current state. JSON files may be gitignored and therefore absent from remote GitHub review.
 
-### E. `missions_v2/tasks` and Rake mission-data readiness
+### E. V2 task-library lineage, mission tuning, and Rake examples
+
+Preserve the intended two-layer design:
+
+- `missions/tasks_v2` is the first V2 task build, converted from the original mission files. Its purpose is to provide reusable, world-agnostic operations that can be applied across different worlds and missions. Do not treat it as a Luna-specific task collection.
+- `missions_v2/tasks` is the slower rollout and tuning of those tasks alongside adjusted mission profiles. It represents the evolving mission-facing definitions/configuration and examples, not a replacement generic library or an unrelated competing task system.
+- Mission profiles select, configure, and organize reusable operations for a particular scenario. World-specific assumptions belong in the mission/profile configuration or clearly scoped adapters, not silently inside supposedly reusable library operations.
+
+The Rake tasks are part of the architecture documentation as well as the validation harness. Their descriptions and output should explain this relationship and demonstrate it using the current task/profile examples that are actually built in the repository. Show the path from reusable task definition to mission-specific tuning/profile to engine execution and observable effect. Identify which examples are executable today, which are partial or illustrative, and which remain unconnected. Do not invent examples or claim a definition is executable merely because a file exists. Keep the Rake documentation concise and link to the active wiki for durable design detail.
+
+Audit both directories as related generations/layers, not as duplicates:
+
+- Inventory the relevant reusable definitions in `missions/tasks_v2` and determine their contracts, supported inputs, world assumptions, and intended consumers.
+- Inventory the current built examples in `missions_v2/tasks` reachable from adjusted mission profiles. Compare them with the reusable definitions and classify intentional tuning, configuration, extensions, omissions, drift, and accidental duplication.
+- Confirm whether the execution engine and loaders support the intended separation. Do not blindly merge the directories, redirect constants, or migrate files based on directory age alone.
+- Verify that mission-specific examples preserve the generic library's reusable behavior and do not fork common operations without a demonstrated reason.
 
 ### F. `TaskExecutionEngineV2` integration and real effect dispatch
 
