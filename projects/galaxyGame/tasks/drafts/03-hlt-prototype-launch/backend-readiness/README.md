@@ -52,6 +52,24 @@ This work must inspect the actual local prototype blueprint/operational data and
 
 ### E. `missions_v2/tasks` and Rake mission-data readiness
 
+### F. `TaskExecutionEngineV2` integration and real effect dispatch
+
+The mission-data audit must explicitly follow the execution engine, not stop at the Rake loader. The relevant service is `AIManager::TaskExecutionEngineV2` in `app/services/ai_manager/task_execution_engine_v2.rb`, with related planning/analysis and Rake entry points.
+
+Verify the full path from selected mission/profile and task references through `plan_tasks`, task-library loading, phase/task resolution, action/effect dispatch, and persisted game-state changes. In particular:
+
+- Confirm the exact engine entry point used by the chosen Rake task and whether it invokes `TaskExecutionEngineV2` or merely performs separate hard-coded checks.
+- Reconcile `TASKS_V2_PATH`, `MISSIONS_V2_TASKS_PATH`, `MISSIONS_PATH`, profile/phase/manifest paths, and any legacy compatibility paths. Do not blindly redirect constants: establish the intended ownership and role of the broad draft task library versus checked-in Luna/mission test fixtures.
+- Determine whether `plan_tasks` actually resolves task references from the V2 profile/manifest or only records inline phase metadata. Verify `load_phase_tasks` and other helpers against the actual intended V2 files.
+- Trace each effect/action name in the selected mission tasks to a real supported handler. Identify missing, placeholder, logging-only, silently skipped, or false-success handlers. The current wiki review specifically flags placeholder behavior in construction, resource transfer, manufacturing, and unit-state checks; reconfirm against current code and the subset required by this demonstrator.
+- Verify that handler success means the requested state change or validation really happened. Missing settlements, unsupported actions, unavailable equipment, insufficient inputs, failed transfers, and other unmet preconditions must produce explicit failure/blocked outcomes rather than success.
+- Test task sequencing, prerequisite handling, failure propagation, idempotency/retry behavior, and persistence using the smallest mission scenario that exercises the selected task definitions.
+- Keep unrelated bootstrap/economy capabilities out of the HLT Prototype unless its selected tasks actually depend on them.
+
+The deliverable is an execution traceability matrix: mission stage/task reference → source JSON → loader/planner → engine method/handler → required backend service → persisted effect → test assertion. Mark each link as verified, missing, placeholder, or not required for this demonstrator.
+
+This is not a request to rewrite TaskExecutionEngineV2 wholesale. Fix only confirmed wiring or handler defects required by the selected mission path; record broader autonomous settlement-bootstrap gaps separately for later prioritization.
+
 This is a first-class part of the readiness review, not an optional cleanup item. The demonstrator must be driven by correctly structured mission/task definitions that the existing Rake mission harness can load and execute through the application's real mission paths.
 
 Inspect the actual local `missions_v2/tasks` tree and its related profiles, manifests, schemas, lookup/configuration data, and Rake task loaders. Do not assume that filenames, numbered folders, or a successful JSON parse mean a mission is runnable.
@@ -112,7 +130,8 @@ Before creating individual dispatchable task files:
 4. Split A and B into separate implementation tasks only where the remaining defect is confirmed and independently testable.
 5. Create C as a bounded integration task after identifying the authoritative landing/deployment path.
 6. Create a separate, bounded mission-data/Rake wiring task only if section E finds confirmed defects that cannot be handled as part of the integration harness; otherwise record the verified status and gaps in the parent task handoff.
-7. Keep D conditional; create no communications implementation task unless a mission dependency is demonstrated.
-8. Update the parent HLT Prototype README with the resulting task links and actual dependency order.
+7. Create a bounded TaskExecutionEngineV2 wiring/handler task only for confirmed defects on the selected demonstrator execution path. Keep broader placeholder-handler remediation separate.
+8. Keep D conditional; create no communications implementation task unless a mission dependency is demonstrated.
+9. Update the parent HLT Prototype README with the resulting task links and actual dependency order.
 
 No task in this package is approved for promotion, dispatch, commit, or application-code modification.
