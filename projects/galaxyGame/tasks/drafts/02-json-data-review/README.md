@@ -34,6 +34,16 @@ Do not create a new subsystem when the existing data and lookup services already
 This folder is not a dispatch queue. Individual tasks must be revalidated and narrowed before dispatch.
 
 
-## First task: capability, materials, and data definition
+## Draft task sequence
 
-The first review must inventory the affected JSON schemas and assets, materials, blueprints, operational data, structures, units, modules, rigs, installed equipment, active-unit construction path, consuming code, recipes/BOMs, references, and existing tests. For the HLT Prototype demonstration and new Mk1 satellite, establish the actual required components and fittings, identify what already exists, what is inconsistent, what needs tuning or design, and what manufacturing/build capabilities are missing. Trace the relevant fields from templates and JSON through the code that consumes them. Separate verified runtime behavior from data-only definitions, design intent, and unknowns. Use the findings to define bounded code changes only after the data requirements are understood. Claude's current JSON work is being done on a separate working copy; do not treat that work as authorization to change the main repository's code or JSON.
+The work is split into bounded reviews rather than one broad audit:
+
+1. **Shared materials, equipment, and build-data review** — establish the material/inventory conventions, blueprint-to-active-unit path, installed-equipment property conventions, and runtime consumers needed by both demonstration efforts.
+2. **HLT Prototype hardware and operational-data review** — apply those shared findings to the prototype vehicle, payload, sample robots, support equipment, materials, fittings, and deployment capabilities.
+3. **Mk1 GCC-mining and communications satellite data review** — apply the shared findings to the new smaller Mk1 platform, its combined mining/communications fit, and reusable alternate configurations.
+
+The HLT and satellite reviews may inspect their respective assets independently, but their final recommendations should use the shared audit's verified conventions. These are draft work orders, not a dispatch queue; review and approve one task at a time.
+
+The HLT Prototype Launch workstream owns the integrated mission-profile Rake test and mission-level validation. This JSON review workstream owns the underlying materials, blueprint/variant, operational-data, and equipment requirements. Avoid duplicating the mission-test task here.
+
+Claude's current JSON work is being done on a separate working copy. Do not treat that work as authorization to change the main repository's code or JSON.
