@@ -27,6 +27,7 @@ The central objective is to establish Luna as a human-habitable and progressivel
 - Inventory existing mission profiles, manifests, and Rake scripts before proposing replacements.
 - Reuse or extend existing verification entry points when appropriate; do not create duplicate Rake tasks without a demonstrated need.
 - Connect mission-profile validation to the actual mission outcomes and supporting systems. A successful script must verify real state changes or meaningful checks, not merely print a success message.
+- Treat each Rake task as a statement of intended mission behavior and a validation target, not as a complete hardware or implementation specification. Inspect its implementation, the code and JSON paths it exercises, templates, existing data, and wiki before deriving vehicle, equipment, blueprint, or operational-data requirements. Where the task's desired outcome exceeds current capability, record the gap rather than assuming the capability exists.
 - Preserve the distinction between required capabilities, preferred paths, and optional settlement approaches.
 
 ## Phase and branch workflow
