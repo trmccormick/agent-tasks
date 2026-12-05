@@ -25,7 +25,7 @@ Review and reconcile the existing materials, blueprints, variants, operational d
 2. Inspect the current HLT Prototype-related Rake task and mission intent. Treat it as the desired demonstration outcome, not as an authoritative hardware specification.
 3. Identify the existing prototype vehicle/chassis, demonstration payload, sample robotic hardware, support equipment, and relevant deployment/landing equipment. Verify names and capabilities from actual source files and code.
 4. Review the applicable blueprints, variants, materials, operational data, and recommended NPC/player starting fits. Reuse and tune existing assets wherever practical; identify genuinely missing assets separately.
-5. Trace the prototype's required equipment and capabilities through the shared material/build conventions established by the shared materials, equipment, and build-data review.
+5. Trace the prototype's required equipment and capabilities through the existing material/build conventions and verified findings available from the focused equipment-data reviews. Do not block this prototype-specific review on a broad audit if the needed conventions are already established by the current templates, source records, or earlier verified findings.
 6. Identify the data and runtime requirements needed for the HLT Prototype mission profile, including vehicle and payload configuration, deployment/landing, robot operation, and any confirmed support requirements.
 7. Separate verified implementation, existing data definitions, owner-confirmed design intent, proposed tuning, and unresolved questions.
 8. Produce a bounded list of follow-up data and code changes. Do not implement them.
@@ -60,7 +60,7 @@ Create a concise report in `projects/galaxyGame/summaries/` containing:
 
 ## Dependencies
 
-**Blocked by:** Shared materials, equipment, and build-data review for final conclusions.  
+**Blocked by:** None for initial source inventory. Final recommendations must use verified template/material/build conventions; record any unresolved common convention as an explicit question rather than assuming a broad audit must finish first.  
 **Coordinates with:** HLT Prototype Launch workstream, which owns the integrated mission-profile test and mission-level validation.
 
 ## Progress / Resume
