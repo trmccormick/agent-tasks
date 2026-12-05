@@ -17,6 +17,9 @@ last_updated: 2026-12-04
 
 ## Objective
 
+**Design authority:** [HLT Prototype Demonstration](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/hlt_prototype_demonstration.md) · [Unit & Manufacturing Blueprints](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/unit_and_manufacturing_blueprints.md) · [Material Data and Reference Pricing](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/material_data_and_pricing.md)
+
+
 Review and reconcile the existing materials, blueprints, variants, operational data, and runtime capabilities required by the HLT Prototype demonstration hardware. Define what data already supports the prototype, what needs tuning, and what is genuinely missing.
 
 ## Scope
