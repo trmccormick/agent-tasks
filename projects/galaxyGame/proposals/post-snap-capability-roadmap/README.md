@@ -163,7 +163,9 @@ These are candidate boundaries for review, not approved numbered phases.
 ### Proposal C — Experimental Rift & Core AWS Capability
 - Demonstrate a small, temporary artificial rift aimed at a monitored destination.
 - Establish what targeted opening, location validation, EM requirements, counterbalance, monitoring, and failure handling actually require.
-- Progress from experiment to a full-scale AWS pair, preserving natural connections for observation.
+- The experimental EM station is a converted Sol asteroid; audit whether the existing asteroid conversion and EM infrastructure can support that role before specifying new hardware.
+- Progress from the temporary experiment to the first full-scale Sol AWS opposite Saturn and a corresponding System B installation.
+- Preserve both natural and artificial connections in Sol and System B for continued observation and research; do not treat the first AWS pair as replacing the natural connection.
 - Keep station construction, targeting, and paired-system coordination explicit.
 - **Dependency:** enough EM and topology understanding from Proposals A/B; implementation must be based on verified physics/game rules.
 
@@ -171,7 +173,8 @@ These are candidate boundaries for review, not approved numbered phases.
 - Support temporary access to a known system, stabilization/survey craft, and far-side observation.
 - Allow survey evidence to refine a destination before closing and reopening a more precisely targeted connection.
 - Reposition a suitable asteroid with an appropriate tug and convert it to destination AWS infrastructure.
-- Treat Alpha Centauri as the first known-system demonstration, not a generic scripted template for every destination.
+- The next Sol AWS is opposite Neptune or Uranus (choice remains evidence-dependent) and targets Alpha Centauri.
+- Treat Alpha Centauri as the first known-system demonstration, not a generic scripted template for every destination. A possible fourth Sol AWS is an emergent later opportunity from survey or Hammer discoveries, not a preselected destination.
 - **Dependency:** experimental rift/AWS capability and validated tug/asteroid conversion capabilities.
 
 ### Proposal E — Eden Identification & Reconnection
@@ -200,6 +203,19 @@ These are candidate boundaries for review, not approved numbered phases.
 - Reuse mature AWS knowledge rather than create a parallel early technology tree.
 - Keep outside the early experimental-rift, Alpha Centauri, and Eden-reconnection work.
 
+### Current future-work inventory cross-check (2026-12-05)
+
+The active [Future Work Inventory](https://github.com/trmccormick/agent-tasks/blob/main/projects/galaxyGame/tasks/drafts/future-work/README.md) already records the revised post-Snap progression and the legacy task material that must be audited before reuse. It adds several details that this proposal must preserve:
+
+- The experimental EM station is a converted Sol asteroid, not an assumed new station class.
+- The first full-scale Sol AWS is opposite Saturn with a corresponding System B installation; both systems retain natural and artificial connections for research.
+- The next Sol AWS is opposite Neptune or Uranus for the Alpha Centauri operation; the choice is not fixed prematurely.
+- A fourth Sol AWS is a possible emergent opportunity from survey or Hammer discoveries, not a committed destination.
+- Existing SIMBAD, NASA Exoplanet Archive, and shared TAP client work should be reused; do not recreate astronomy clients.
+- The first eventual post-Snap implementation task should be a bounded read-only capability audit across current wormhole, EM/stability, AWS, tug/asteroid, AI Manager, mission-validation, and astronomy integration code—not a broad refactor or an assumption that every story beat needs a new subsystem.
+
+This cross-check does not authorize a new task now. It keeps the candidate roadmap aligned with the current future-work inventory and reinforces the just-in-time audit rule.
+
 ## 4. Cross-cutting requirements to carry into every proposal
 
 - **Evidence over fixed constants:** old mass limits, multipliers, stability thresholds, and EM yields are not accepted without current design approval and validation.
@@ -219,7 +235,7 @@ These are candidate boundaries for review, not approved numbered phases.
 5. Eden identification can run alongside Alpha Centauri work; Eden reconnection follows identification and destination/AWS readiness.
 6. Hammer Protocol is a parallel workstream once System B observation conditions exist.
 7. Network logistics, AI strategy, and institutional operations mature alongside the network.
-8. Portal miniaturization follows mature AWS technology.
+8. Portal miniaturization follows mature AWS technology. A possible fourth Sol AWS remains an emergent option, not a committed step or fixed destination.
 
 This is intentionally a dependency sketch, not a committed sequence. Hammer research is parallel once the connected System B observation conditions are available. Eden candidate analysis can also run alongside Alpha Centauri work.
 
