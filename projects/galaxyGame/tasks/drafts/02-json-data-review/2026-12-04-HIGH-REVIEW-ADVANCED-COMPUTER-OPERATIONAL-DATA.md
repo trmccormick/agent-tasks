@@ -17,6 +17,9 @@ last_updated: 2026-12-04
 
 ## Objective
 
+**Design authority:** [Unit & Manufacturing Blueprints](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/unit_and_manufacturing_blueprints.md) · [Settlement Thermal Management](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/infrastructure/settlement_thermal_management.md) · [Material Data and Reference Pricing](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/material_data_and_pricing.md)
+
+
 Review the existing corrected `advanced_computer_data.json` draft against the adopted unit operational-data v1.4 template, the Mk1 satellite requirements, and the available source evidence. Decide whether the draft is accurate and ready to become the approved operational-data record.
 
 ## Starting state
