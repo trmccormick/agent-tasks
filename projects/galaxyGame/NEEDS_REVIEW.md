@@ -469,3 +469,27 @@ This entry records owner-confirmed direction for how a heat-producing unit shoul
 
 These are review questions, not a new implementation task list. Do not invent numerical thresholds, damage values, repair times, or fleet counts.
 
+## Mirrored `thermal` data folders and the loader path adjustment (2026-12-05)
+
+This entry records a deferred code adjustment. It does not authorize any code or data change. The JSON files involved are draft data, not live data.
+
+**Owner-confirmed direction**
+- Paths under `blueprints/` and `operational_data/` mirror each other. The draft radiator unit therefore uses a `thermal` folder in both trees rather than placing its operational data under `energy/thermal`.
+- Adjusting how the code resolves paths is the accepted way to support this, and it is done later, not now.
+
+**Affected draft files** (delivered to Tracy as downloadable chat files; not written to any repo)
+- `radiator_panel_bp.json`: blueprint, category `thermal`, subcategory `radiators`.
+- `radiator_panel_data.json`: operational data, category `thermal`.
+- `radiator_panel_data.json` is referenced from the blueprint through `operational_data_reference.file`.
+
+**What to check when the adjustment is made** (reading only so far; the exact change is not scoped)
+- How `config/initializers/game_data_paths.rb` and the blueprint and unit lookup services (`blueprint_lookup_service.rb`, `unit_lookup_service.rb`) discover category folders, and whether a new `thermal` folder is picked up in both trees.
+- Whether `operational_data_reference.file` is resolved relative to the mirrored folder.
+- Any other tool or rake task that lists folders by name.
+
+**Open questions**
+- Whether `thermal` should be the folder name for every radiator-like unit, or whether other thermal units need their own subfolders.
+- Whether the wiki should record the mirrored-folder rule, since it currently has no folder convention.
+
+Do not move or rename live data files until this adjustment is made.
+
