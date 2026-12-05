@@ -17,6 +17,9 @@ last_updated: 2026-12-04
 
 ## Objective
 
+**Design authority:** [Unit & Manufacturing Blueprints](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/unit_and_manufacturing_blueprints.md) · [Settlement Thermal Management](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/infrastructure/settlement_thermal_management.md) · [Material Data and Reference Pricing](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/material_data_and_pricing.md)
+
+
 Create or correct the advanced-computer unit blueprint to match the approved operational-data record, the adopted unit blueprint v1.4 template, and the intended Mk1 satellite installation.
 
 ## Scope
