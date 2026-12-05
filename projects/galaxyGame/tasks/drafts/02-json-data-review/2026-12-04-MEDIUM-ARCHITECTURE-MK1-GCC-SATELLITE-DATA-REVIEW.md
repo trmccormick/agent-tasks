@@ -25,7 +25,7 @@ Define the data requirements for a new, small Mk1 satellite suitable for GCC min
 2. Inspect existing satellite blueprints, including the generic satellite previously found too large for the prototype mission. Confirm its actual size/capability constraints from source; do not simply resize or repurpose it without evidence.
 3. Identify a suitable smaller Mk1 chassis/platform and the required components for GCC mining and communications. Verify existing mining equipment, computers, communications equipment, power sources, and backup energy storage before proposing new assets.
 4. Determine how the communications equipment can provide relay service as part of the satellite's deployment and operating configuration. Record any coverage, range, power, or operating assumptions only where supported by existing code or documented design intent.
-5. Review materials, blueprints, variants, operational data, and recommended NPC/player starting fits. Reuse and tune existing assets wherever practical; identify genuinely missing assets separately.
+5. Integrate the focused Mk1 equipment reviews: corrected advanced-computer operational data and blueprint, the radiator-panel blueprint/data pair, existing mining-unit corrections, and solar/thruster mounting-frame definitions. Reuse and tune existing assets wherever practical; identify genuinely missing assets separately.
 6. Define the intended reusable Mk1 platform and bounded alternate fits for:
    - GCC mining plus communications/relay (primary demonstration fit);
    - communications-only;
@@ -65,7 +65,8 @@ Create a concise report in `projects/galaxyGame/summaries/` containing:
 
 ## Dependencies
 
-**Blocked by:** Shared materials, equipment, and build-data review for final conclusions.  
+**Blocked by:** Approval of the Mk1 equipment data needed for the selected platform and fit. The initial platform/source inventory can proceed independently.  
+**Uses:** Findings from the advanced-computer, radiator-panel, mining-unit, and mounting-frame tasks, plus verified shared material/build conventions.  
 **Coordinates with:** HLT Prototype Launch workstream, which owns the integrated mission-profile test and mission-level validation.
 
 ## Progress / Resume
