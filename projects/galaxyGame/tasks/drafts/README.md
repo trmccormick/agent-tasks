@@ -24,12 +24,16 @@ These folders organize draft workstreams and legacy backlog material for review 
 
 ## Current development priorities
 
-1. **In parallel:** finish StarSim SPEC-04 as the final API/output-contract task, then address the open StarSim generator issues; continue JSON data/materials and active-unit blueprint-build corrections independently. After generator corrections, review StarSim setup/API-client integration against the updated material files and conventions. See `01-starsim-stabilization/README.md` for the StarSim sequence and legacy-task cleanup.
+1. **In parallel:** finish StarSim SPEC-04 as the final API/output-contract task, then address the open StarSim generator issues; continue JSON data/materials and active-unit blueprint-build corrections independently. After generator corrections, review StarSim setup/API-client integration against the updated material files and conventions. See `01-starsim-stabilization/README.md` for the current StarSim sequence. Identified but deferred concerns are catalogued separately in `future-work/README.md`; they are not current tasks.
 2. **Next milestone:** HLT Prototype launch and its demonstration mission. The prototype deploys the crypto-mining/communications satellite, then lands and deploys sample hardware robots; a landing-pad test remains subject to mission-scope review. This experimental prototype is not HLT Mk1.
 3. **Luna precursor missions:** HLT Mk1 is the operational vehicle used during the Luna buildup precursor missions. These missions progressively deliver the equipment and infrastructure needed for habitation.
 4. **Luna and Sol infrastructure work:** review the existing mission plan step by step, extract still-useful requirements from older tasks, reconcile the wiki and current code, and map mission requirements to implementation, JSON, equipment delivery, local manufacturing, setup, and verification.
 5. **Later vehicle programs:** After the Luna base is inhabited and PSR mining has begun, HLT Mk2 enables Venus harvesting. Venus CO₂ supports scaling lunar methane production and local HLT refuelling; this capability is needed before full-scale methane production and should arrive before or during L1 Depot construction. Later, Earth develops HLT Mk3 and multiple remote Titan harvesters to supply nitrogen and hydrocarbons for Luna, the L1 shipyards, and new ships. The deployment window and fleet size remain to be determined.
 6. **Further development:** broader system expansion, terraforming, gameplay, economy, and UI.
+
+## Future work inventory
+
+`future-work/README.md` records identified concerns that are explicitly outside current priorities. It is a planning inventory, not a dispatch queue. Original legacy task files remain in their existing review/archive locations; create a bounded active draft only when a future item becomes necessary and has been checked against current code, data, tests, and wiki decisions.
 
 ## Luna and Sol workstreams
 
