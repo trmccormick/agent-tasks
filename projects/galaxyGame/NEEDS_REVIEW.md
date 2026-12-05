@@ -429,3 +429,43 @@ The wiki distinguishes owner-confirmed direction from open implementation detail
 **What needs a second opinion**: Project is in development; defer full remediation to a future dependency update sprint. Prioritize review of the 4 critical and 28 high severity issues when backend/dependency work resumes.
 
 **Status**: OPEN — dependency updates deferred for development phase; needs review before moving toward production.
+
+## Unit heat, overheating feedback, overclocking, and repair — design intent and open questions (2026-12-04)
+
+This entry records owner-confirmed direction for how a heat-producing unit should behave on a craft such as the Mk1 GCC mining satellite, and the verified code state it must be reconciled with. It extends [Settlement Thermal Management](infrastructure/settlement_thermal_management.md) to craft-level units and does not authorize any code or data change. Code inspected: repository `main` at `ffcf64c` (2026-12-04), by reading only.
+
+**Owner-confirmed design intent**
+- A unit's data describes the heat it gives off. Electrical power drawn by a unit ends up as heat, so heat generated per operating mode follows that mode's power draw.
+- Overclocking increases both power usage and heat output.
+- Heat that is not removed (radiator or other rejection capacity too small) feeds back into the unit. The intended behavior is a shutdown on overheating, possible damage, and a service or repair step before the unit operates again.
+- Whether damage occurs, and whether service needs a visit or an onboard repair robot, is a design and configuration option per unit or craft, not one fixed rule. Some systems may carry an onboard repair bot; others are serviced by a crew or robot visit.
+- Health and damage state belongs in the `operational_data` of the running unit, not in the unit-type JSON. The type JSON describes the unit; the running unit's `operational_data` holds its current state.
+
+**Verified code behavior (read, not run)**
+- `heat_generation_kw` is read by no app or lib code. The wiki's thermal-field inventory lists it as a tools-script example only.
+- The only thermal effect that reaches mining output is `operational_data['thermal_effects']['heat_dissipation_kw']`, set by a module effect of type `thermal_management` (`has_modules.rb`) and applied as +2% output per 10 kW in `cryptocurrency_mining.rb`. A radiator is currently a bonus, not a requirement. The wiki inventory does not list this path.
+- The satellite tick (`base_satellite.rb`, `process_tick`) balances power generation against power usage and the battery. Heat is not part of it.
+- `BaseUnit#operational?` returns false when `operational_properties.status` is `offline`, `disabled`, or `destroyed`. The mining path (`mining_units`) does not check it.
+- `Units::Computer#overclock` raises only the mining rate. It does not change power usage or heat. The `operational_modes` block (standby, active, overclocked) of the computer JSON was not found read by the paths traced.
+- `failure_rate` and `maintenance_interval_hours` on a computer are not read by the mining or power paths. `maintenance_interval_hours` is used as a production-time proxy in `material_processing_service.rb`.
+- No unit health or damage state exists. Health percentages exist for solar panels on enclosed structures, and `Item#degrade` exists for stored items.
+- `MaintenanceMonitorService#start_repair_drones` and `#start_advanced_maintenance` are stubs that log and return true.
+- `Units::Computer` maps `power_consumption` and `mining_power`, not the key `power_consumption_kw`, so its own `power_usage` falls back to 10.0. `power_required_for_mining` reads `power_consumption_kw` directly and adds a fixed 35 kW.
+
+**Open questions (no numbers to be invented)**
+- Field names for a unit's live state (health or condition, overheated or needs-service flag, last-service time) inside `operational_data`, and how they relate to the existing `operational_properties.status` values.
+- Which consequence each unit type uses on overheating (shutdown only, shutdown plus damage, repair robot required) and where that configuration lives.
+- How the radiator relationship should work: keep the current bonus, move to a required capacity, or both. The radiator value is `heat_dissipation_kw` for now; the wiki's proposed `radiator_capacity_kw` is unused and remains a placeholder.
+- Per-mode heat for units with operating modes, and what overclocking gains in output (the computer JSON's overclocked `resource_consumption_multiplier` is 1.5 against a power-draw ratio of 55 / 35, about 1.57; both are existing game values with no real basis).
+- Repair mechanics: which units can repair what, the roles of repair robots (for example the MRR-100 in design docs) and repair kits, and what the Mk1 satellite carries, if anything. Damage amounts, repair times, and repair costs are blank until sourced.
+
+**Deferred code adjustments (logged only)**
+- Make overclock raise power usage and heat together with the mining rate.
+- Add a heat balance (heat generated against heat dissipated) to the satellite tick.
+- Honor `operational?` in the mining path, and map `power_consumption_kw` in `Units::Computer`.
+- Review the fixed 35 kW baseline in `power_required_for_mining`.
+- Replace the repair stubs with real behavior once the design above is settled.
+- Update the wiki thermal-field inventory to include `heat_dissipation_kw`.
+
+These are review questions, not a new implementation task list. Do not invent numerical thresholds, damage values, repair times, or fleet counts.
+
