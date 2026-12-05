@@ -7,17 +7,20 @@ This workstream covers the materials, blueprints, variants, operational data, an
 
 The JSON data directory is gitignored and lives in the local working environment. A GitHub task or code review cannot verify those local JSON records; the agent performing a task must inspect the actual current working copy and templates supplied by Tracy.
 
-## Current decisions and constraints
+## Design authority and shared constraints
 
-- Keep and correct the existing mining units; do not replace them without an explicit owner decision.
-- Rigs are optional EVE-style player modifications, not mandatory real-world hardware. The coprocessor is excluded from the Mk1 fit.
-- The items previously called solar and thruster "expansion rigs" are mounting frames. `solar_mounting_frame` and `thruster_mounting_frame` are proposed IDs only; audit references before any rename.
-- Recommended NPC/player starting fits are configuration recipes, not free equipment. Parts must still be acquired or manufactured, transported, and installed.
-- Pricing hierarchy: researched real-world/catalog price first; blueprint BOM/material-cost rollup second; mass plus transport-cost estimate as fallback. Use 2024 as the baseline price year for researched real-world prices.
-- Blueprint material quantities must reconcile to declared mass if the BOM is used for pricing. A prior solar-panel example was reported to have 500 kg declared mass but only 100 kg of listed materials; verify and record this inconsistency rather than copying the pattern.
-- Label evidence **VERIFIED** or **REPORTED**. Do not invent values or template fields; cite sources, calculate from cited inputs, or leave values blank.
-- Code determines implemented behavior; current wiki establishes design intent. Record conflicts rather than silently resolving them.
-- Do not edit code, wiki, templates, or JSON unless a task explicitly authorizes a reviewed data change. No Qwen handoff before Tracy has reviewed the relevant diff/status and approved it.
+The active GalaxyGame wiki is authoritative for design intent and shared conventions. Keep this README as a workstream index; individual tasks should contain only their asset-specific inspection steps, dependencies, and acceptance criteria.
+
+- [Unit & Manufacturing Blueprints](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/unit_and_manufacturing_blueprints.md) — inventory, blueprint/operational-data roles, recommended fits, BOMs, and existing build/assembly patterns.
+- [Material Data and Reference Pricing](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/material_data_and_pricing.md) — material template direction, provenance, reference-price hierarchy, 2024 baseline where possible, and BOM/mass consistency.
+- [HLT Prototype Demonstration](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/hlt_prototype_demonstration.md) — prototype-only scope and data-first/code-review sequence.
+- [Small Satellite Platforms](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/small_satellite_platforms.md) — small Mk1 GCC-mining/communications platform and alternate configurations.
+- [Propulsion Classes & Heavy-Tug Economy](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/infrastructure/propulsion_and_heavy_tug_economy.md) — operational HLT family and later Mk roles.
+
+Task-level guardrails:
+- The JSON data directory is gitignored and lives in the local working environment. A GitHub task or code review cannot verify those local JSON records; inspect the actual current working copy and templates supplied by Tracy.
+- Treat existing JSON and draft files as evidence to review, not automatically approved specifications.
+- Do not edit code, wiki, templates, or JSON unless a task explicitly authorizes a reviewed change. No Qwen handoff before Tracy reviews and approves the relevant diff/status.
 
 ## Draft task sequence
 
