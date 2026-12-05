@@ -36,6 +36,8 @@ The Rake task is an executable demonstration and diagnostic of the current imple
 This folder is not a dispatch queue or authorization to implement or launch. Individual tasks must be reviewed and explicitly approved before dispatch.
 
 
-## First task: prototype capability definition
+## First task: demonstrator mission definition
 
-The first task in this phase defines the prototype and demonstration mission hardware, blueprints, materials, payload, deployment/landing capabilities, support systems, and integrated Rake validation needs. It identifies existing versus missing capabilities and derives the implementation tasks. It must not silently expand the prototype into the later operational HLT Mk1 program.
+Start with [2026-12-05-HIGH-ARCHITECTURE-HLT-PROTOTYPE-DEMONSTRATOR-MISSION-DEFINITION.md](2026-12-05-HIGH-ARCHITECTURE-HLT-PROTOTYPE-DEMONSTRATOR-MISSION-DEFINITION.md). It defines the minimum mission stages, maps existing versus missing capabilities, evaluates communications and deployment support, and derives the bounded follow-up work needed to run the demonstration end-to-end.
+
+Phase 02 owns the detailed asset/data reviews for the HLT Prototype hardware and the new small Mk1 GCC-mining/communications satellite. Phase 03 consumes those findings and owns the integrated mission profile and Rake validation; do not repeat the Phase 02 component/data audits here.
