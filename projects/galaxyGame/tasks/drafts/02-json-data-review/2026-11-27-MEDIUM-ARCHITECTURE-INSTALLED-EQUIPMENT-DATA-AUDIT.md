@@ -66,7 +66,8 @@ Create a concise source-audit report in `projects/galaxyGame/summaries/` contain
 ## Dependencies
 
 **Blocked by:** None.  
-**Enables:** HLT Prototype data review and Mk1 GCC satellite data review.
+**Purpose:** Consolidate only shared conventions and runtime paths not already established by the focused asset reviews. It is not a gate that forces completed or ongoing Claude work to be repeated.  
+**Supports:** HLT Prototype data review and Mk1 GCC satellite integration where common questions remain.
 
 ## Progress / Resume
 
