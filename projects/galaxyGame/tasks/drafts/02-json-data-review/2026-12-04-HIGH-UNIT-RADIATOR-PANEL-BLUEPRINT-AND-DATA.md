@@ -38,11 +38,7 @@ The intended material is `aluminum_alloy`. The design target was based on the co
 4. Recheck the preliminary radiator-area and mass calculations from their cited inputs. Clearly label source inputs **VERIFIED** or **REPORTED** and label derived values as calculated. Do not present preliminary estimates as approved specifications.
 5. Use `aluminum_alloy` only after confirming the material ID and the current material record. If the ID is unresolved, request the owner-run ID check rather than inventing or substituting an ID.
 6. Ensure the blueprint's material quantities are expressed in the template's required units and sum to the blueprint's declared empty mass. Do not repeat the known type of inconsistency where an item's mass and listed BOM disagree.
-7. Apply the agreed price hierarchy:
-   - researched real-world/catalog price first;
-   - BOM rollup using the priced constituent materials second, with any finishing fee explicit and optional;
-   - mass plus transport-cost estimate as fallback.
-   Use 2024 as the baseline price year for researched real-world prices. Cite the source and year; leave unsupported values blank.
+7. Apply the material reference-pricing and provenance conventions in the [Material Data and Reference Pricing wiki page](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/material_data_and_pricing.md). Leave unsupported values blank.
 8. Confirm that the operational data references the intended blueprint/ID consistently and that all connections, operating modes, and ports conform to the actual template and relevant examples.
 9. Record any uncertainty that affects radiator count, mounting, heat rejection, or fit. Do not assume whether the satellite carries one or two computers; the radiator definition should state a per-unit capacity and allow the fit to determine quantity if that is what the source design supports.
 
