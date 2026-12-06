@@ -133,7 +133,7 @@ After review agent has returned assessment:
 **Type:** bug-fix (tests-only contract coverage)  
 **Created:** 2026-11-22  
 **Last Updated:** 2026-12-06  
-**Revision 4 (2026-12-06):** Revised after independent technical review. Canonical dispatch/readiness sections, historical baseline, intentional-failure ledger, test semantics, source paths, and phase context clarified. Remains DRAFT.  
+**Revision 5 (2026-12-06):** Applied Claude's GO review wording fixes: confirmed active wiki references (no link to the retired `OUTPUT_CONTRACT.md`), clarified copying setup `let`s into the new describe block, and prohibited force-pushing. Remains DRAFT.  
 **Author:** Planning revision based on Claude's draft and Perplexity's independent review
 
 Final part of the four-part StarSim output-contract series. SPEC-01, SPEC-02, and SPEC-03 are completed. This task adds three hybrid seed-preservation regression examples and records the final comparison against the Part 1 baseline.
@@ -250,7 +250,7 @@ SPEC-04 validates only the generic method through the RSpec spec. It does not ru
 
 ### Architecture and environment gotchas
 
-- Follow the existing Part 3 seed/system setup style; do not refactor earlier examples.
+- Follow the existing Part 3 seed/system setup style without refactoring earlier examples. The `templates`, `seed`, and `system` `let` definitions are scoped inside SPEC-03's describe block; copy those three `let` definitions into the new SPEC-04 describe block and adapt only what the actual API requires.
 - Seeds belong in temporary test setup; templates remain inline/stubbed. Do not read or write `data/json-data`.
 - All RSpec commands run inside the GalaxyGame `web` container and must include `unset DATABASE_URL`. The container working directory is already `/home/galaxy_game`; do not add a `cd`.
 - Run only targeted specs, one RSpec process at a time. Do not run the full suite.
@@ -355,7 +355,7 @@ Only after reviewer GO and explicit human authorization:
 
 - Commit the one edited contract spec file in the Galaxy Game repository; do not include application-code or data changes.
 - Use a specific `git add` path, never `git add .`.
-- Do not push without separate explicit human authorization.
+- Do not push without separate explicit human authorization. Never force-push, even if a push is authorized; stop and report if a non-fast-forward or history-rewrite situation arises.
 
 When the task itself is later completed, move its tracked file with `git mv` from its then-current `tasks/active/` location to `projects/galaxyGame/tasks/completed/[YYYY-MM]/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md`. Do not use a stale `tasks/backlog/current/` source path.
 
