@@ -65,3 +65,16 @@ The backend package is a planning container, not a dispatch task. Individual imp
 Start with [2026-12-05-HIGH-ARCHITECTURE-HLT-PROTOTYPE-DEMONSTRATOR-MISSION-DEFINITION.md](2026-12-05-HIGH-ARCHITECTURE-HLT-PROTOTYPE-DEMONSTRATOR-MISSION-DEFINITION.md). It defines the minimum mission stages, maps existing versus missing capabilities, evaluates communications and deployment support, and derives the bounded follow-up work needed to run the demonstration end-to-end.
 
 Phase 02 owns the detailed asset/data reviews for the HLT Prototype hardware and the new small Mk1 GCC-mining/communications satellite. Phase 03 consumes those findings and owns the integrated mission profile and Rake validation; do not repeat the Phase 02 component/data audits here.
+
+## Out of scope
+
+Phase 03 does **not** include:
+
+- Operational HLT Mk1
+- Robotic Luna precursor missions (beyond this prototype evaluation)
+- PSR ice mining (mining starts at human crew arrival in later Luna work)
+- L1 / near-LEO depot construction
+- Luna hydrolox + mass-driver logistics for depot materials
+- Venus (HLT Mk2) or Titan (HLT Mk3) harvesting
+
+Keep the prototype mission concept confined to GCC-mining/comms satellite, sample robots, and an optional landing-pad evaluation. Do not expand this prototype scope.
