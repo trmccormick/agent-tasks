@@ -536,3 +536,23 @@ Do not move or rename live data files until this adjustment is made.
 - Unit template cleanup (`usd_import_fee`, stored EAP on op data) when templates are next touched.
 
 **Status**: OPEN (Priority: LOW / Deferred — prefer ongoing draft reorganization)
+
+
+### 2026-12-05 — Satellite blueprint family and operational data (deferred until current tuning is complete)
+
+**What happened**: The satellite blueprint family (Mk1–Mk5) is still being revised. Claude is actively working on the satellite designs and related updates on another workstation. The corresponding operational data has not yet been completed or generated. The current drafts are therefore not finalized integration assets.
+
+**What I already checked**: Reviewed the current Mk1–Mk5 draft files supplied in this conversation. They represent a mix of baseline and future concepts, with unresolved design details. The original generic satellite must remain intact while its references and the revised family are reconciled. The operational JSON is outside Git, so repository search cannot establish its current local state or path.
+
+**What needs a second opinion**: After Claude completes the blueprint and operational-data work, review the resulting assets against the actual code and runtime:
+1. Confirm the final blueprint definitions, identifiers, and intended roles.
+2. Locate and review the generated operational data in its actual data location.
+3. Verify that the application loads the assets and supports their intended configurations.
+4. Check the GCC-mining/communications demonstrator configuration and whether deployed units actually operate and produce inventory outputs.
+5. Identify any concrete code-side gaps that need a separate, narrowly scoped investigation.
+
+**Coordination**: Do not dispatch Qwen to repeat or overlap Claude's current blueprint or operational-data work. A read-only code-side audit may be useful later, once Claude confirms the final data paths and the assets are ready to check. Do not assume the Mk1–Mk5 drafts are all finalized or ready for operational use.
+
+**Review trigger**: Claude confirms that the current satellite blueprint revisions are stable and the corresponding operational data has been generated. Until then, leave this item deferred; no new task or implementation is authorized.
+
+**Status**: OPEN — DEFERRED pending completion of current satellite updates.
