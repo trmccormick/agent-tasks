@@ -24,13 +24,13 @@ The remaining question is not simply whether an array fallback exists. The
 authoritative meaning of the values is unresolved and documentation conflicts:
 
 - The active [Hydrosphere Water Inventories & Cross-Sphere Cycling](
-  ../../../../../../galaxyGame/docs/wiki/technical/hydrosphere_water_inventories_and_cycle.md)
+  https://github.com/trmccormick/galaxyGame/blob/81a7ed1485e1fcfad40365bab0f393b1da7775a7/docs/wiki/technical/hydrosphere_water_inventories_and_cycle.md)
   page describes `state_distribution` as solid/liquid/vapor phase-state
   percentages.
 - The older `docs/architecture/simulation/hydrosphere_system.md` describes
   the same values as surface-coverage percentages.
 - The active [Sphere Models & Interactions](
-  ../../../../../../galaxyGame/docs/wiki/technical/sphere_models_and_interactions.md)
+  https://github.com/trmccormick/galaxyGame/blob/81a7ed1485e1fcfad40365bab0f393b1da7775a7/docs/wiki/technical/sphere_models_and_interactions.md)
   page explicitly lists the authoritative meaning and unit as an open question.
 - Some current consumers use `state_distribution['liquid']` as a phase
   percentage/fraction, while other presentation paths treat it as surface
