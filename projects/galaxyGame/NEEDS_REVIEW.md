@@ -626,4 +626,29 @@ This entry records code behavior that blocks the generic satellite Mk1/Mk2 split
 
 Do not rename live files until the code and manifests above are updated.
 
+## Blueprint catalog, variant and fit viewing, and player fitting — owner intent and data implications (2026-12-06)
+
+This entry records owner-confirmed intent for how blueprint, variant and fit data will eventually be presented and used by players, and what the current JSON drafts should keep in mind. It does not authorize any UI, API, code or data change. The current work is pre-player: JSON data, wiki planning and Rake-task mission profiles. No UI is needed yet. The UI repository's wiki (`galaxy-game-ui`) does not yet describe a blueprint, fit or operational-data viewer; read on 2026-12-06, not changed.
+
+**Owner-confirmed intent**
+- A **catalog view** lets players browse blueprints. From a blueprint they can link to its **variant view** and to the variant's **recommended fit**.
+- Players can **fit their own craft** as they wish. More options will be provided over time. They must balance **ports and power** in their configuration. The game may warn when a configuration looks wrong; this is a later feature.
+- `recommended_fit` is the NPC/test default and stays adjustable. Players are not limited to it.
+- Eventually players will build their own custom mission profiles. Today, mission profiles are developed as Rake tasks for pre-player missions.
+
+**What the data needs to support this (not yet true everywhere)**
+- Stable ids and a single place for each file type. Folders for related equipment are currently split (`energy`, `power`, `power_generation`), and some unit types do not match how the code finds units. See the Mk1 housekeeping entry.
+- A way to tell which chassis a variant is fitted to. Draft craft template v1.9 adds `chassis_blueprint_id`; the code does not read it yet. See the chassis identification entry.
+- Correct `compatible_units`, `compatible_modules` and port counts on each chassis, so a fitting check has something to compare against. The old `generic_satellite` list does not match its own fit (it lists `solar_panels` and no `satellite_battery`).
+- Fields a balance check would read: per unit `power_consumption_kw`, `power_generation_kw`, `heat_generation_kw` and `heat_dissipation_kw` (draft unit template v1.5), mass, and port type. Whether to check heat in the same warning as power was not decided.
+- Readable names, descriptions and `real_basis` notes so a viewer can show where a value came from without code.
+- Version labels and changelogs on every file, so the loader and a viewer know which template a file was written for.
+
+**Open questions (not decided)**
+- Which checks a fitting warning should include (ports, power balance, heat balance, mass or others), and whether they warn or block.
+- Whether player-built fits are stored as new variant files, as saved fits on a craft, or both.
+- Where a custom mission profile is stored, and how it relates to the Rake-task profiles and the task library.
+- Whether the viewer reads from the main application's API only, per the proposed design in the UI wiki.
+
+These are planning notes, not a task list. Do not invent thresholds, warning rules or UI behavior here.
 
