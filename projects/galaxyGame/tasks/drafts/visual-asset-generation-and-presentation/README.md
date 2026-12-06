@@ -1,0 +1,24 @@
+# Visual Asset Generation and Presentation
+
+This draft workstream reconciles visual-asset generation, asset delivery, and Catalog/Blueprint UI presentation against the current GalaxyGame wiki and repository.
+
+It is a planning and review area, not a dispatch queue. Tasks remain drafts until reviewed and approved.
+
+## Boundaries
+
+- Completed blueprints and operational data are authoritative inputs; visual generation consumes them and does not repair or invent their technical contents.
+- Keep visual definitions, generated representations, runtime asset delivery, and Catalog/Blueprint presentation as distinct layers.
+- Use the RH-400 comprehensive visual package as the reference presentation standard.
+- Do not assume operational JSON, blueprint files, or generated image assets are present in Git. Confirm their actual storage and delivery contract before writing tasks that depend on them.
+- Keep surface sprites, biome tiles, terrain tiles, catalog renders, and inventory icons distinct where their contracts differ.
+- Do not dispatch work from this folder without explicit approval.
+
+## Current draft priorities
+
+1. Reconcile terrain and biome renderer asset URLs, filesystem roots, and RSpec expectations. The Dec 6 full-suite run exposed a large cluster of asset-integrity failures; code inspection found conflicting path conventions.
+2. Review AssetRegistry artifact-path tests for filesystem isolation. The current tests write into Rails data directories without ensuring those directories exist, which may make results depend on local untracked data setup.
+
+## Authority
+
+See the active UI and visual-assets wiki page:
+https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/ui/06_catalog_blueprint_and_visual_assets.md
