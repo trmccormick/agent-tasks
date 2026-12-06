@@ -13,7 +13,7 @@ local_worker_safe: true
 **This section is MANDATORY and NON-NEGOTIABLE. Do not edit, abbreviate, paraphrase, or summarize.**
 Agents receive this exact text as the startup contract. Every word matters.
 
-**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `Galaxy Game`, `galaxyGame`, `01-starsim-stabilization` and `2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION` when drafting the task. Use `current` as the default `01-starsim-stabilization`; use the exact existing workstream/phase folder only when its README defines the sequence. Preserve any documented project-specific layout. At dispatch, the only substitution is `<agent-tasks>`. Change nothing else.
+**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `[project_name]`, `[project]`, `[BACKLOG_FOLDER]` and `[FILENAME]` when drafting the task. Use `current` as the default `[BACKLOG_FOLDER]`; use the exact existing workstream/phase folder only when its README defines the sequence. Preserve any documented project-specific layout. At dispatch, the only substitution is `<agent-tasks>`. Change nothing else.
 
 ```
 You are **Implementation Agent**.
@@ -107,6 +107,24 @@ After review agent has returned assessment:
 
 **Once satisfied:** Send the revised task to the designated final checker with `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`. That handoff authorizes promotion on PASS. Do not perform a separate manual move or require a second approval after PASS.
 
+
+
+## 🔴 CRITICAL: Task Readiness Checklist (final repository verification before promotion; reconfirm before implementation dispatch)
+
+**The checklist is completed by the designated final checker with repository access after the human's review and final-pass handoff, before the task moves out of drafts. The checker owns this verification record: do not leave a box unchecked merely because the author did not check it. Verify each item against direct evidence; correct safe in-scope defects and re-verify. Human authorization or reviewer GO does not itself prove an item passes. The human's handoff of the revised task for the final pass authorizes promotion if all checks pass; no second approval is required.**
+
+- [ ] Agent Dispatch Interface section above is complete and accurate (no placeholders)
+- [ ] All Step 0-N instructions are clear and actionable (not vague)
+- [ ] A synthesis/evidence report template is provided only if this task's risk or workflow requires one; otherwise mark N/A
+- [ ] No unresolved placeholders remain in any included task-specific steps
+- [ ] All concrete paths claimed as existing files/directories are verified; investigation leads are labeled as unverified
+- [ ] Relevant architecture constraints are linked to the project wiki and any task-specific gotchas are concise
+- [ ] Acceptance criteria are measurable and proportionate to the task
+- [ ] Dependencies and Blocked/Blocks relationships are stated only where they are real; otherwise mark none
+
+**Verification rule:** The designated final checker, using a session with the required repository access, checks each item against the actual task and repository. Mark a box complete when supported by direct evidence, even if the author left it unchecked. If a defect is safely correctable within the task's existing scope, correct it and re-verify before checking the box. If an item genuinely remains failed or unverifiable, leave it unchecked, report the exact gap, and leave the task in `backlog/drafts/` with `status: draft`. If all items pass, promote under the authorization already conveyed by the human's final-pass handoff; do not request another approval.
+
+**Task is NOT READY for promotion or implementation dispatch until all checkboxes are completed.**
 
 # TASK: StarSim Spec Part 4 of 4 — Hybrid Seed Preservation and Final Comparison
 
@@ -412,22 +430,3 @@ When the task itself is later completed, move its tracked file with `git mv` fro
 *Filled in at end of session — one scannable line for the next agent.*
 
 HANDOFF SUMMARY: [files updated] | [verification/evidence] | [next action]
-
-
-## 🔴 CRITICAL: Task Readiness Checklist (final repository verification before promotion; reconfirm before implementation dispatch)
-
-**The checklist is completed by the designated final checker with repository access after the human's review and final-pass handoff, before the task moves out of drafts. The checker owns this verification record: do not leave a box unchecked merely because the author did not check it. Verify each item against direct evidence; correct safe in-scope defects and re-verify. Human authorization or reviewer GO does not itself prove an item passes. The human's handoff of the revised task for the final pass authorizes promotion if all checks pass; no second approval is required.**
-
-- [ ] Agent Dispatch Interface section above is complete and accurate (no placeholders)
-- [ ] All Step 0-N instructions are clear and actionable (not vague)
-- [ ] A synthesis/evidence report template is provided only if this task's risk or workflow requires one; otherwise mark N/A
-- [ ] No unresolved placeholders remain in any included task-specific steps
-- [ ] All concrete paths claimed as existing files/directories are verified; investigation leads are labeled as unverified
-- [ ] Relevant architecture constraints are linked to the project wiki and any task-specific gotchas are concise
-- [ ] Acceptance criteria are measurable and proportionate to the task
-- [ ] Dependencies and Blocked/Blocks relationships are stated only where they are real; otherwise mark none
-
-**Verification rule:** The designated final checker, using a session with the required repository access, checks each item against the actual task and repository. Mark a box complete when supported by direct evidence, even if the author left it unchecked. If a defect is safely correctable within the task's existing scope, correct it and re-verify before checking the box. If an item genuinely remains failed or unverifiable, leave it unchecked, report the exact gap, and leave the task in `backlog/drafts/` with `status: draft`. If all items pass, promote under the authorization already conveyed by the human's final-pass handoff; do not request another approval.
-
-**Task is NOT READY for promotion or implementation dispatch until all checkboxes are completed.**
-
