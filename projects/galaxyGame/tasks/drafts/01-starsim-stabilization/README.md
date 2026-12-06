@@ -32,10 +32,13 @@ scope is unchanged.
 
 These are separate open tasks that have not yet been executed:
 
-- **Hydrosphere composition generation audit:** investigation and decision
-  first; determine whether procedural generation should produce composition.
-- **Hydrosphere state_distribution fallback:** reconcile supported legacy
-  shapes and liquid-value units, then update the relevant documentation.
+- **Hydrosphere composition generation audit:** distinguish standard procedural,
+  hybrid/seed-completion, and accretion paths; determine whether any remaining
+  composition gap matters to current use.
+- **Hydrosphere state_distribution contract audit:** verify existing array-to-hash
+  compatibility, inventory consumers, and resolve (or escalate) the conflict
+  between phase-state percentages and surface-coverage semantics. No fix or wiki
+  change is authorized by this investigation.
 
 The [completed hydrosphere composition schema-consistency task](../../completed/2026-08/2026-08-23-MEDIUM-BUG-FIX-HYDROSPHERE-COMPOSITION-SCHEMA-CONSISTENCY.md)
 is a related reference for both tasks. The completed
@@ -66,9 +69,10 @@ After SPEC-04 passes its final human-review gate:
 1. Reassess the hydrosphere composition-generation audit using the completed
    composition-schema findings as reference. Keep the investigation/decision
    boundary; do not assume procedural composition generation is required.
-2. Reassess the hydrosphere `state_distribution` fallback task, especially
+2. Reassess the hydrosphere `state_distribution` contract audit, especially
    reader coverage, canonical meaning/units, and overlap with composition
-   handling. Sequence or split work only where shared files or decisions
+   handling. The current draft is investigation-only; implementation follows
+   only if the evidence and owner decision justify it. Sequence or split work only where shared files or decisions
    actually conflict.
 3. Address the existing generator corrections that are needed for the current
    StarSim path. Keep unrelated terrain-quality, coverage, and rendering
