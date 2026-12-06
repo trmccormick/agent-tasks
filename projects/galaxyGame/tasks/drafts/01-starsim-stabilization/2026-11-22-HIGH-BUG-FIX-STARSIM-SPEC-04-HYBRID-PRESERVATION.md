@@ -19,26 +19,26 @@ Agents receive this exact text as the startup contract. Every word matters.
 You are **Implementation Agent**.
 
 Project: Galaxy Game
-Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/01-starsim-stabilization/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md
+Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/current/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md
 
 STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
   Run from the agent-tasks repository root.
 
   1. Inspect the source Git state:
-       git status --short -- projects/galaxyGame/tasks/backlog/01-starsim-stabilization/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md
-       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/01-starsim-stabilization/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md
+       git status --short -- projects/galaxyGame/tasks/backlog/current/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md
+       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/current/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md
      If the source is not tracked, stage the source first:
-       git add projects/galaxyGame/tasks/backlog/01-starsim-stabilization/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md
+       git add projects/galaxyGame/tasks/backlog/current/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md
      Preserve all pre-existing changes; do not discard or overwrite them.
 
   2. Move the task:
-       git mv projects/galaxyGame/tasks/backlog/01-starsim-stabilization/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md \
+       git mv projects/galaxyGame/tasks/backlog/current/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md \
               projects/galaxyGame/tasks/active/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md
 
   3. Verify the move:
        git status --short
        git ls-files --error-unmatch projects/galaxyGame/tasks/active/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md
-       test ! -e projects/galaxyGame/tasks/backlog/01-starsim-stabilization/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md && test -f projects/galaxyGame/tasks/active/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md
+       test ! -e projects/galaxyGame/tasks/backlog/current/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md && test -f projects/galaxyGame/tasks/active/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
   4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
@@ -59,7 +59,7 @@ READ FIRST (after Step 0), in this order:
   1. <agent-tasks>/rules/GUARDRAILS.md
   2. <agent-tasks>/projects/galaxyGame/README.md
   3. <agent-tasks>/projects/galaxyGame/SESSION_GUIDANCE.md (if the project has one)
-  4. If 01-starsim-stabilization is not current, read that folder's README.md and follow its dispatch/deployment sequence.
+  4. If current is not current, read that folder's README.md and follow its dispatch/deployment sequence.
   5. Read the project wiki/design pages linked by this task before acting. They hold durable design intent and technical context.
   6. The task file. It holds what is specific to this task; the files above hold standing rules and project knowledge.
 
@@ -90,7 +90,7 @@ This task remains in draft status and has NOT been approved for promotion or dis
 **Next step**: Independent technical review → human review → final-pass handoff to the designated repository-aware checker → checker verifies readiness and promotes to the documented backlog phase folder on PASS.  
 **Do NOT dispatch implementation** while this file remains in `tasks/drafts/` or YAML says `status: draft`.
 
-The phase README explicitly identifies this folder as an organization/review area, not a dispatch queue. The intended backlog destination is `projects/galaxyGame/tasks/backlog/01-starsim-stabilization/`; the final checker must verify the destination and phase workflow before promotion.
+The draft-area README explicitly identifies this folder as an organization/review area, not a dispatch queue; it does not establish a dispatch phase. The intended default backlog destination is `projects/galaxyGame/tasks/backlog/current/`. The final checker must verify the destination path and current repository conventions before promotion. Create the `current/` directory only as part of the authorized promotion if it is still absent; do not create a phase folder or invent phase sequencing.
 
 ## 📝 HUMAN DRAFT REVIEW CHECKLIST (before authorizing the final readiness check)
 
@@ -262,7 +262,7 @@ SPEC-04 validates only the generic method through the RSpec spec. It does not ru
 
 ### Step 0 — Lifecycle and startup
 
-This task remains DRAFT until the authorized final readiness check. Do not move it, change its YAML status, create a feature branch, or dispatch implementation while it remains in `tasks/drafts/`. After the human sends the final-pass handoff, the designated repository-aware checker verifies the actual tracked path and phase destination. On a passing final check, the checker promotes it to the documented backlog phase folder and sets `status: backlog`. At later implementation dispatch, follow the exact Agent Dispatch Interface above, use `git mv` for backlog → active, update YAML to `status: active`, and record exact Git evidence in the synthesis report. Do not perform lifecycle changes before the applicable authorization.
+This task remains DRAFT until the authorized final readiness check. Do not move it, change its YAML status, create a feature branch, or dispatch implementation while it remains in `tasks/drafts/`. After the human sends the final-pass handoff, the designated repository-aware checker verifies the actual tracked path and phase destination. On a passing final check, the checker promotes it to `projects/galaxyGame/tasks/backlog/current/` and sets `status: backlog`. At later implementation dispatch, follow the exact Agent Dispatch Interface above, use `git mv` for backlog → active, update YAML to `status: active`, and record exact Git evidence in the synthesis report. Do not perform lifecycle changes before the applicable authorization.
 
 ### Step 1 — Verify the starting point
 
@@ -363,7 +363,7 @@ When the task itself is later completed, move its tracked file with `git mv` fro
 
 - **Resolved by completed series practice (SPEC-02 / SPEC-03):** expected-failure contract examples may be committed by design when exposing the intended contract behavior. Record their exact results; do not treat an expected failure as an automatic stop.
 - **No new product decision is requested by SPEC-04.** The three new examples are hypotheses expected to pass; the executor must verify rather than assume.
-- **Phase branch:** the current phase README defines this directory as a draft organization/review area but does not name a feature branch. Repository branch inspection on 2026-12-06 found no existing StarSim-named branch. The final checker must verify the intended branch/base arrangement before promotion; this task does not authorize branch creation.
+- **Phase branch:** the current phase README defines this directory as a draft organization/review area but does not name a feature branch. Repository branch inspection on 2026-12-06 found no existing StarSim-named branch. The implementation agent must verify the intended branch/base arrangement before implementation; this task does not authorize branch creation.
 
 ## Dependencies
 
@@ -378,17 +378,17 @@ When the task itself is later completed, move its tracked file with `git mv` fro
 
 ## Workstream / Phase Context
 
-**Phase folder:** `projects/galaxyGame/tasks/backlog/01-starsim-stabilization/` (intended promotion destination; verify at final readiness check)  
-**Phase README:** `projects/galaxyGame/tasks/drafts/01-starsim-stabilization/README.md`  
+**Backlog destination:** `projects/galaxyGame/tasks/backlog/current/` (default `current/` destination; create at authorized promotion if still absent)  
+**Draft/review README:** `projects/galaxyGame/tasks/drafts/01-starsim-stabilization/README.md` (organization context only; not a backlog phase README)  
 **Feature branch:** Not yet created; no StarSim-specific branch was present in the repository branch listing on 2026-12-06. Final checker must verify the branch plan before promotion.  
 **Base/integration branch:** `main` (repository branch visible on 2026-12-06; re-verify at final check).
 
-> The README defines the current folder as an organization/review area, not a dispatch queue. It does not define a feature-branch name or base. Do not create a branch or promote this task as part of review; the final checker must resolve the branch arrangement from current repository state and authorized phase guidance.
+> The draft-area README is an organization/review note, not a documented backlog phase README. This task therefore uses the default `backlog/current/` destination rather than a phase-specific folder. The README does not define a feature-branch name or base. Confirm the appropriate branch arrangement when implementation is authorized; do not create a branch as part of draft review.
 
 ## Development and Review Path
 
-**Task type:** Feature-phase increment; tests-only contract coverage.  
-**Development branch:** StarSim feature branch to be confirmed by the final checker before promotion; do not create it during this draft review.  
+**Task type:** Standalone tests-only contract task; final increment in the completed four-part output-contract series.  
+**Development branch:** Confirm the appropriate existing development branch or a short-lived implementation branch when implementation is authorized; no branch is selected or created by this draft.  
 **Local verification:** Run the two targeted RSpec files through the GalaxyGame `web` container using the commands in Step 3.  
 **Development VM review:** Not applicable; this task adds automated test coverage only and does not change running application behavior.  
 **Review confirmation:** Confirm the new examples and existing baseline comparison from the synthesis report and actual RSpec output.  
