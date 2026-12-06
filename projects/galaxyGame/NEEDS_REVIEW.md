@@ -558,3 +558,72 @@ Do not move or rename live data files until this adjustment is made.
 **Review trigger**: Claude confirms that the current satellite blueprint revisions are stable and the corresponding operational data has been generated. Until then, leave this item deferred; no new task or implementation is authorized.
 
 **Status**: OPEN — DEFERRED pending completion of current satellite updates.
+
+## Mk1 satellite equipment drafts — housekeeping, id and folder findings, deferred code follow-ups (2026-12-05)
+
+This entry records findings from drafting the small Mk1 GCC-mining/communications satellite equipment, and deferred adjustments. It does not authorize any code or data change. The JSON files named here are draft data, not live data. Labels: VERIFIED (read in code or files this session), REPORTED (from the owner's pasted file listing or earlier notes, not re-run), CALCULATED, ASSUMPTION.
+
+**Draft files produced (not live)**
+- Units: `basic_computer_mk1`, `radiator_panel_mk1` (and the larger `radiator_panel` sized for `advanced_computer`), `solar_panel_mk1`, `satellite_battery_mk1`. Each has a blueprint and operational data draft. The older `basic_computer`, `solar_panel`, `compact_solar_panel` and `satellite_battery` are left unchanged until nothing references them.
+- Satellites: the renamed large chassis `generic_satellite_mk2`; the wormhole concept drafts renumbered `generic_satellite_mk3`, `mk4`, `mk5`. The old `generic_satellite` file must stay until the code and manifests stop using that id.
+- Draft template `unit_operational_data_v1.5` (v1.4 files remain valid): adds `heat_dissipation_kw`, `efficiency`, per-mode `heat_generation_kw`, `power_generation_kw`, `variable_output`, `environmental_dependency`, `environmental_factors`, and optional `battery`, `physical_properties`, `performance`, `resource_management` (legacy), `operational_flags`, `real_basis` and `aliases` blocks.
+
+**Folder and id housekeeping (REPORTED, from the owner's listing of live `data/json-data`)**
+- Energy-related files are split across `energy`, `power` and `power_generation` folders. Two `solar_panel_bp.json` exist (under `blueprints/units/power` and `blueprints/units/energy`). Solar operational data and the solar blueprint's reference path use `energy`, and the old satellite fit tags solar, battery and power controller as `energy`. Proposed canonical folder: `energy`; merging is deferred. Categories are also split (solar `power`, battery `energy`, solar `unit_type` `power_generation`).
+- `electronics` has two definition files (`resources/materials/processed/components/electronics.json` and `items/components/electronics/electronics.json`).
+- No live material definition was found for `processing_chips`, `computer_frame` or `gold_wire`; they appear only as references (or only in old folders). `assembly_hardware` was not determined. The basic computers cannot be built from materials until these exist or the blueprints change. Ids `lithium_cells`, `conductive_wiring`, `thermal_management_system`, `aluminum_alloy` and `battery_cells` are unchecked.
+- Older operational data (`satellite_battery`, `solar_panel`, `compact_solar_panel`) is still version 1.2 and carries `base_cost_eap` and `usd_import_fee`, which the v1.4 template removed.
+
+**Existing values that disagree with their own files or with real hardware (CALCULATED from the owner's files)**
+- `solar_panel`: 500 kW from 35 m2 (about 14.3 kW/m2) against about 1.36 kW/m2 of sunlight; 1,000 W/kg; build list 100 kg against 500 kg mass; stated volume 1.5 m3 against 3.5 m3 from dimensions. `compact_solar_panel`: 150 kW from 10 m2; 1,000 W/kg; build list 33 kg against 150 kg; volume 0.4 m3 against 0.8 m3 from dimensions. Real arrays are reported at about 30 W/kg (NASA Small Spacecraft State-of-the-Art, power chapter).
+- `satellite_battery`: capacity 500 in 80 kg; if the unit is kWh this is 6,250 Wh/kg against a reported 150-270 Wh/kg. Build list 90 kg plus two units against 80 kg mass.
+- These are settlement-scale game values; no change is made here.
+
+**Verified code behavior (read, not run)**
+- `SatelliteMiningSchedulerJob` selects satellites by `base_units.unit_type` in `advanced_computer` or `basic_computer`. The new `basic_computer_mk1` uses `unit_type: computer`, so it may not be found. How a unit's `unit_type` is set from blueprint or operational data was not traced.
+- The satellite power tick (`base_satellite.rb`) finds the battery by `unit_type == 'satellite_battery'`. The existing battery data file says `battery`, so the tick may not find it. The new `satellite_battery_mk1` uses `satellite_battery`.
+- Units are expected to mirror `blueprints/` and `operational_data/` folders; the loader needs adjusting to read the new `thermal` folder and any folder merge.
+
+**Deferred code adjustments (logged only)**
+- Make unit-type matching in the scheduler and power tick agree with the data (by id, by `unit_type`, or by a family field), and decide which field is authoritative.
+- Read the `version` in each JSON file and accept v1.4 and v1.5 files together.
+- Add `thermal` and any merged `energy` folder to the loader paths; keep the `generic_satellite` id working until the Mk2 rename lands in `base_satellite.rb` and the manifests.
+- Honor `power_generation_kw`, per-mode `heat_generation_kw` and `heat_dissipation_kw` once the thermal behavior in the earlier heat entry is settled.
+
+**Open questions**
+- Replace or define the missing materials (`processing_chips`, `computer_frame`) or change the basic computer blueprints.
+- Confirm the unit of battery capacity (kWh assumed).
+- Choose the single folder and category for energy equipment.
+- Whether to retire the older solar, battery and basic computer files after the fits and manifests that use them are updated.
+
+Do not invent numerical thresholds, fleet counts or prices. Draft values above are labelled as assumptions where they have no real basis.
+
+## Craft chassis identification, variant ids, and the Mk2 rename (2026-12-06)
+
+This entry records code behavior that blocks the generic satellite Mk1/Mk2 split, and the draft data that depends on it. It does not authorize any code or data change. The JSON files named here are draft data on the owner's working copy, not live data. Code inspected: repository `main` (fetched 2026-12-05), by reading only.
+
+**Verified code behavior (read, not run)**
+- `Manufacturing::CraftFactory.build_from_blueprint(blueprint_id:, variant_data:, ...)` looks up `blueprint_id` through `Lookup::BlueprintLookupService` and raises if it is not found. After that check the blueprint is not used. The craft's data comes from `Lookup::CraftLookupService.find_craft(craft_id)`, where `craft_id` is `variant_data['craft']['id']`, else `variant_data['id']`, else the literal `"crypto_mining_satellite"`. The craft class comes from the data's `subcategory` or `craft_type`.
+- `Craft::Satellite::BaseSatellite#default_blueprint_id` returns the fixed id `'generic_satellite'`. `has_mass_calculation.rb`, `has_blueprint_ports.rb` and `has_construction_costs.rb` all use `default_blueprint_id` to find the chassis blueprint. A satellite therefore takes its mass, port counts and construction costs from `generic_satellite`, whatever chassis the manifest names. No chassis id is read from the craft's own data.
+- Renaming `generic_satellite` to `generic_satellite_mk2` would make those lookups fail until `default_blueprint_id` changes. A new `generic_satellite_mk1` would still report the large chassis's mass and ports.
+- `Craft::VariantManager` is a second variant mechanism: base data at `operational_data/crafts/<craft>_data.json` and variants in a `variants/` folder. Whether satellites use it was not traced.
+
+**Draft data affected**
+- Chassis: `generic_satellite_mk1` (new small), `generic_satellite_mk2` (the existing large chassis renamed), and the wormhole concept drafts renumbered `generic_satellite_mk3`, `mk4`, `mk5`.
+- Variants (craft operational data, found by `id`): draft `gcc_mining_comms_satellite_mk1`; the existing `crypto_mining_satellite` and `wormhole_stabilization_satellite` renamed as drafts `gcc_mining_satellite_mk2` and `wormhole_stabilization_satellite_mk2`. Draft template `craft_operational_data_v1.9` adds `chassis_blueprint_id`, which names the chassis a variant is fitted to. The proposed naming is function plus chassis suffix; the names are the owner's to confirm.
+
+**Deferred code adjustments (logged only)**
+- Read the chassis id from the craft data (`chassis_blueprint_id`) instead of the fixed `default_blueprint_id`, and fall back to `generic_satellite` for older files.
+- Use the manifest's `blueprint_id` to build the craft, not only to check it exists.
+- Replace the hard-coded `"crypto_mining_satellite"` default in `CraftFactory`.
+- Update everything that uses the old variant ids before the renamed files replace the originals. Known or reported references: the manifest `crypto_mining_satellite_01_manifest_v2.json` (`craft.id`, `blueprint_id`), `celestial_bodies_controller.rb` (a query on `craft_type` `crypto_mining_satellite` and the manifest path), `ai_manager_controller.rb` (`gcc_mining_satellite_01_pattern`), `satellite_mining_scheduler_job.rb` (unit types), and rake tasks under `lib/tasks`. The full list was not traced.
+- Read the `version` in each JSON file so v1.7, v1.8 and v1.9 craft files load together.
+
+**Open questions**
+- Confirm the variant naming pattern (function plus chassis suffix) and the id for each variant.
+- Whether `Craft::VariantManager` or the craft lookup is the intended mechanism for satellite variants.
+- Whether the old `generic_satellite` id should stay as an alias for `generic_satellite_mk2` during the transition.
+
+Do not rename live files until the code and manifests above are updated.
+
+
