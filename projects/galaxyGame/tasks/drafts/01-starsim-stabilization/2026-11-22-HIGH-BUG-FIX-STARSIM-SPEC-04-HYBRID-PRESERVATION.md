@@ -262,7 +262,7 @@ SPEC-04 validates only the generic method through the RSpec spec. It does not ru
 
 ### Step 0 — Lifecycle and startup
 
-This task remains DRAFT until the authorized final readiness check. Do not move it, change its YAML status, create a feature branch, or dispatch implementation while it remains in `tasks/drafts/`. After the human sends the final-pass handoff, the designated repository-aware checker verifies the actual tracked path and phase destination. On a passing final check, the checker promotes it to `projects/galaxyGame/tasks/backlog/current/` and sets `status: backlog`. At later implementation dispatch, follow the exact Agent Dispatch Interface above, use `git mv` for backlog → active, update YAML to `status: active`, and record exact Git evidence in the synthesis report. Do not perform lifecycle changes before the applicable authorization.
+This task remains DRAFT until the authorized final readiness check. Do not move it, change its YAML status, create a feature branch, or dispatch implementation while it remains in `tasks/drafts/`. After the human sends the final-pass handoff, the designated repository-aware checker verifies the actual tracked path and default backlog destination. On a passing final check, the checker promotes it to `projects/galaxyGame/tasks/backlog/current/` and sets `status: backlog`. At later implementation dispatch, follow the exact Agent Dispatch Interface above, use `git mv` for backlog → active, update YAML to `status: active`, and record exact Git evidence in the synthesis report. Do not perform lifecycle changes before the applicable authorization.
 
 ### Step 1 — Verify the starting point
 
