@@ -1,0 +1,70 @@
+---
+status: draft
+priority: HIGH
+type: bug-fix
+system_domain: UI
+mvp_alignment: UI
+local_worker_safe: true
+---
+
+# Terrain and Biome Renderer Asset-Path Contract Reconciliation
+
+## Context
+
+The Dec 6, 2026 full RSpec run reported 99 failures in `terrain_tile_renderer_spec.rb` and 14 in `biome_renderer_config_spec.rb`. Code inspection shows that the current renderer, controller, configuration, and specs do not consistently describe one asset-delivery contract.
+
+Verified repository evidence:
+
+- `galaxy_game/app/assets/javascripts/terrain_tile_renderer.js` requests `/api/assets/terrain/...`.
+- `galaxy_game/app/controllers/api/assets_controller.rb` serves from `GalaxyGame::Paths::ASSETS_PATH`.
+- `galaxy_game/config/initializers/game_data_paths.rb` defines `ASSETS_PATH` as `JSON_DATA/images`, with `TERRAIN_ASSETS_PATH` and `BIOME_ASSETS_PATH` beneath it. The default `JSON_DATA` root is `Rails.root/app/data`.
+- `galaxy_game/spec/services/tileset/terrain_tile_renderer_spec.rb` instead hardcodes `Rails.root/data/images/terrain` and also expects `Rails.root/public/assets/terrain`.
+- `galaxy_game/public/tilesets/galaxy_game/biomes.json` sets `asset_path` to `/assets/biomes/`, while the configured API asset route is `/api/assets/*path`.
+- `galaxy_game/spec/services/tileset/biome_renderer_config_spec.rb` checks `public/assets/biomes`, not the configured `GalaxyGame::Paths::BIOME_ASSETS_PATH` or the actual serving endpoint.
+
+The 113 failures must not be treated as 113 independent renderer-code defects. The actual tile and biome image files may be supplied outside Git; do not assume they should be committed or generate replacements as part of this task.
+
+## Objective
+
+Establish one explicit, working asset-delivery contract for terrain and biome images, then make the specs validate that contract rather than unrelated hardcoded directories.
+
+## Scope
+
+1. Trace the intended source location and deployment/mount mechanism for terrain and biome PNGs. Respect `GalaxyGame::Paths::TERRAIN_ASSETS_PATH` and `BIOME_ASSETS_PATH` unless current deployment evidence establishes a different canonical location.
+2. Reconcile the biome JSON `asset_path` with an actual route. If the API controller is the intended serving mechanism, configure the biome path to use that route; otherwise document and verify the intended static route.
+3. Update terrain and biome specs to use the canonical path constants and/or request the actual asset-serving endpoint. Remove assertions for `public/assets` only if that directory is not part of the approved runtime contract.
+4. Avoid one failure per absent file when the entire external asset collection is unavailable. Report missing asset collections clearly, while retaining per-file integrity checks when the collection is present.
+5. Keep asset provisioning distinct from code-path correction. If required files are genuinely absent from their intended external source, record the exact missing collection and owner/dependency rather than inventing or silently generating assets.
+6. Verify the renderer's expected names, counts, file extensions, and configured URLs against the same canonical manifest/configuration. Do not change the established biome or terrain catalog without evidence.
+
+## Out of scope
+
+- Replacing or generating terrain/biome art.
+- Changing StarSim generation or JSON schemas.
+- Changing Catalog/Blueprint identity or RH-400 visual presentation.
+- Reworking the asset-serving security boundary or catalog image path-containment behavior.
+- Modifying unrelated surface rendering behavior.
+
+## Acceptance criteria
+
+- One documented source root and one working URL contract exist for both terrain and biome images.
+- The biome configuration URL resolves through a real route and is covered by a request-level test.
+- Terrain and biome specs use canonical path constants or exercise the serving endpoint; they do not assert unrelated filesystem locations.
+- With the required asset collection mounted, all expected files are found and validated.
+- Without the collection mounted, failures clearly identify the missing dependency instead of producing a misleading cascade of per-file failures.
+- Existing JavaScript fallback behavior remains intact when optional images are unavailable.
+- The targeted specs pass in the supported Docker test environment with the expected asset mount configured.
+
+## Evidence to review
+
+- `galaxy_game/app/assets/javascripts/terrain_tile_renderer.js`
+- `galaxy_game/app/assets/javascripts/biome_renderer.js`
+- `galaxy_game/app/controllers/api/assets_controller.rb`
+- `galaxy_game/config/initializers/game_data_paths.rb`
+- `galaxy_game/public/tilesets/galaxy_game/biomes.json`
+- `galaxy_game/spec/services/tileset/terrain_tile_renderer_spec.rb`
+- `galaxy_game/spec/services/tileset/biome_renderer_config_spec.rb`
+
+## Dispatch notes
+
+Planning only. Do not implement until the intended external asset location/mount is confirmed against the current development environment and wiki. Do not overlap with Claude's StarSim/JSON work or Qwen's `missions_v2` demonstration mission.
