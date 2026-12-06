@@ -31,6 +31,20 @@ The mission Rake task must do more than print a report or create mock representa
 
 The Rake task may be a dedicated integration/mission harness outside the normal player game loop. That is acceptable: its purpose is to set up and run a controlled mission scenario. But the entities it creates and the state it records must be the same real game entities and state the running game would use, so deployed equipment can be inspected and tracked after the scenario. Record what was deployed, where it ended up, its installed configuration, and the result of each mission stage using the existing persistence/state conventions. Use test isolation and cleanup/reset conventions so repeated runs are safe; do not fake success when a real creation or deployment step fails.
 
+### Required evidence for a productive mission run
+
+Every required mission stage must be validated against real persisted game state, not just task declarations or console output. For each asset or unit, the harness must establish the full evidence chain:
+
+1. **Asset exists:** identify the real persisted craft, unit, equipment, or other game entity created through the normal application path.
+2. **Deployment is correct:** record its persisted owner, location, settlement association, and installed configuration as applicable.
+3. **Operation actually runs:** invoke the supported operating cycle or task handler used by the application; a scheduled job or assigned task that never executes is not a successful stage.
+4. **An observable effect occurs:** compare persisted state before and after execution. For productive operations, verify the actual output is recorded in the authoritative inventory, resource store, or account/ledger. Also verify relevant inputs such as power or materials are consumed once.
+5. **The result is evidenced:** retain entity IDs and before/after values or records sufficient for a test assertion and a reviewer to verify the result.
+
+A unit is not required to manufacture inventory if its demonstrated role is not productive. In that case, define and verify the smallest real effect its supported operation should produce (for example, a persisted task completion, location change, or scan result). Do not invent a production capability or synthetic inventory output to make the test pass. Where the mission expects production, however, a modeled yield or success message is insufficient: the produced item/resource/credit must appear in the correct persisted destination.
+
+The harness must not report **PASS** solely because JSON parsed, a task/profile reference resolved, a message was printed, a handler returned `true`, or a modeled output was calculated. Use **PASS** only when the expected persisted effect is verified; **BLOCKED** when a required capability or prerequisite is unavailable; and **FAIL** when an attempted operation produces the wrong result or violates an invariant. A repeated run must not create duplicate assets/jobs or duplicate credits/outputs, nor repeat inventory or energy deductions unexpectedly.
+
 The Rake task is an executable demonstration and diagnostic of the current implementation, not proof that the blueprint values, operational data, mission design, or implementation are already correct. Report failures, mismatches, missing capabilities, and assumptions clearly. The mission and its data remain subject to review and correction.
 
 This folder is not a dispatch queue or authorization to implement or launch. Individual tasks must be reviewed and explicitly approved before dispatch.
