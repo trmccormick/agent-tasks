@@ -14,59 +14,83 @@ local_worker_safe: true
 
 ## Problem
 
-Historical review of Sol data found inconsistent shapes for
-`hydrosphere_attributes.composition`: most bodies used a flat compound-to-value
-object, while Earth used an array of compound/percentage objects. The importer
-was reported to pass the value through without normalization, while procedural
-generation paths were reported to omit composition entirely.
+Historical review found inconsistent shapes for
+`hydrosphere_attributes.composition`: most bodies used a flat
+compound-to-value object, while Earth used an array of compound/percentage
+objects. The importer and procedural-generation behavior were not fully
+reconciled at that time.
 
-Those findings are starting evidence, not assumed current truth. Verify them
-against the current code and data before recommending a change.
+The current source contains relevant behavior that must be verified rather
+than rediscovered or assumed:
+
+- `SystemBuilderService#create_hydrosphere` converts array-form composition
+  entries into a compound-to-percentage hash and supplies a default H2O
+  composition when composition is absent.
+- The standard `ProceduralGenerator` path uses
+  `HydrosphereGeneratorService#generate`, which supplies a default
+  H2O/dissolved-salts composition.
+- The separate accretion `PlanetBuilder#generate_hydrosphere_data` path
+  appears to emit only basic hydrosphere fields and may omit composition.
+
+These are source-level leads, not a completed current-branch audit. Confirm
+which paths are active, how their outputs are consumed, and whether the
+accretion-path difference matters to current gameplay. Do not assume that all
+procedural paths omit composition or that every path must produce it.
 
 ## Questions to resolve
 
-1. What shape is present in current hand-authored Sol data, and what does the
-   importer/loader do with it?
-2. Do any current consumers read composition, and do they require one shape?
-3. Which procedural generation paths create hydrospheres, and do they populate
-   composition or leave it absent?
-4. Is procedural composition needed now? If so, what is the smallest
-   data-driven approach consistent with existing generation patterns?
-5. Is a schema decision or a separate implementation task warranted?
+1. What composition shapes are present in the current hand-authored Sol data,
+   and what does the importer/loader normalize or preserve?
+2. Which current consumers read hydrosphere composition, and what shape do
+   they expect?
+3. Which generation routes produce hydrosphere data (standard procedural,
+   hybrid/seed completion, and accretion), and what composition does each
+   route emit?
+4. Is composition required for the current active StarSim paths, or is any
+   omission limited to a separate mode that is not currently needed?
+5. Is a schema decision, documentation correction, or separate implementation
+   task warranted? Recommend only the smallest justified next step.
 
-Do not assume that an absent functional consumer makes the data-quality issue
-irrelevant; explain the practical consequences and sequencing either way.
+Do not duplicate the completed schema inventory. Use it as historical
+reference, then verify the current source and active data conventions.
 
 ## Files and references
 
 **Investigation targets in the GalaxyGame application repository (read-only):**
-- `app/services/star_sim/system_builder_service.rb` — hydrosphere import path
-  and any normalization/validation.
-- `app/services/star_sim/planet_builder.rb` — procedural hydrosphere generation.
-- `app/services/star_sim/procedural_generator.rb` — terrestrial generation path.
-- `data/json-data/star_systems/sol-complete.json` and related source data —
-  actual composition shapes.
+- `galaxy_game/app/services/star_sim/system_builder_service.rb` — imported
+  hydrosphere composition normalization and defaults.
+- `galaxy_game/app/services/star_sim/hydrosphere_generator_service.rb` —
+  standard procedural hydrosphere composition generation.
+- `galaxy_game/app/services/star_sim/procedural_generator.rb` — standard
+  procedural and hybrid generation call paths.
+- `galaxy_game/app/services/star_sim/planet_builder.rb` — separate accretion
+  body-data path.
+- Current Sol system JSON and any other tracked source data carrying
+  `hydrosphere_attributes.composition`.
+- Current composition readers, if any.
 
 **Project references in agent-tasks:**
 - Completed sibling: [Hydrosphere composition schema consistency](../../completed/2026-08/2026-08-23-MEDIUM-BUG-FIX-HYDROSPHERE-COMPOSITION-SCHEMA-CONSISTENCY.md).
 - Prior inventory: [Hydrosphere composition schema research](../../../summaries/2026-08-23-RESEARCH-HYDROSPHERE-COMPOSITION-SCHEMA.md).
-- Data-driven pattern reference only: [Magnetosphere generation handoff](../../../handoffs/session_handoff_2026-08-02_MAGNETOSPHERE_ARCHITECTURE_AND_DATA_DRIVEN_GENERATION.md), plus the completed magnetosphere generation tasks under `../../completed/2026-08/`.
+- The active wiki page [Hydrosphere Water Inventories & Cross-Sphere Cycling](../../../../../../galaxyGame/docs/wiki/technical/hydrosphere_water_inventories_and_cycle.md) documents the current JSON loader and procedural generator paths. Verify its statements against source rather than treating prose as code evidence.
 
 Use the completed schema-consistency task for its findings; do not duplicate
-its schema inventory here. The magnetosphere work is a pattern reference, not
-a mandate to copy its implementation.
+its schema inventory. The magnetosphere work is a pattern reference, not a
+mandate to copy its implementation.
 
 ## Investigation outline
 
-1. Read the project’s current StarSim design guidance and relevant code paths.
-2. Verify importer behavior, including downstream consumers and validation.
-3. Verify every relevant procedural hydrosphere path and whether composition
-   is produced elsewhere.
-4. Compare current source data with the completed schema-consistency findings.
-5. Decide whether the gap is functional, a data-quality concern, or premature
-   to address; explain evidence and impact.
+1. Read the current StarSim wiki guidance and the relevant code paths.
+2. Verify importer normalization, defaults, validation, and downstream
+   composition consumers.
+3. Trace standard procedural, hybrid/seed-completion, and accretion paths
+   separately; identify where each hydrosphere payload is created and consumed.
+4. Compare current tracked source data with the completed schema-consistency
+   findings.
+5. Decide whether any remaining difference is a functional gap, a data-quality
+   concern, a mode-specific limitation, or premature to address.
 6. Recommend the smallest next step. If implementation is justified, describe
-   the boundary and sequencing, but leave implementation to a separately
+   its boundary and sequencing, but leave implementation to a separately
    approved task.
 
 Record file-and-line evidence for findings. Do not create a new task file as
@@ -74,10 +98,12 @@ part of this investigation; list any proposed follow-up in the report only.
 
 ## Acceptance criteria
 
-- [ ] Current importer behavior and any normalization/validation are verified.
+- [ ] Current importer normalization/default behavior is verified.
 - [ ] Current consumers of composition and their expected shape are identified.
-- [ ] Relevant procedural generation paths are checked for composition output.
+- [ ] Standard procedural, hybrid/seed-completion, and accretion paths are
+      distinguished and checked for composition output.
 - [ ] Current data shapes are compared with the completed schema audit.
+- [ ] The practical impact of any path-specific omission is explained.
 - [ ] A reasoned recommendation states whether action is needed and why.
 - [ ] Any proposed schema or implementation boundary is minimal and explicit.
 - [ ] Investigation report records evidence and unresolved questions.
