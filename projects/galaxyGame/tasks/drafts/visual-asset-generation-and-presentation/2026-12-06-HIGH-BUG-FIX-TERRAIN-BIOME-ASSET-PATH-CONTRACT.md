@@ -9,6 +9,10 @@ local_worker_safe: true
 
 # Terrain and Biome Renderer Asset-Path Contract Reconciliation
 
+## Prior task reconciliation
+
+This draft supersedes the implementation assumptions and stale dispatch instructions in the older review item `projects/galaxyGame/tasks/review/deferred-cleanup/2026-08-23-LOW-BUG-FIX-MISSING-BIOME-TERRAIN-TILE-ASSETS.md`. Preserve that older file as historical evidence until its disposition is reviewed; do not dispatch it alongside this task. The Dec 6 code inspection identifies path-contract inconsistencies that must be resolved before deciding whether any image regeneration is necessary.
+
 ## Context
 
 The Dec 6, 2026 full RSpec run reported 99 failures in `terrain_tile_renderer_spec.rb` and 14 in `biome_renderer_config_spec.rb`. Code inspection shows that the current renderer, controller, configuration, and specs do not consistently describe one asset-delivery contract.
