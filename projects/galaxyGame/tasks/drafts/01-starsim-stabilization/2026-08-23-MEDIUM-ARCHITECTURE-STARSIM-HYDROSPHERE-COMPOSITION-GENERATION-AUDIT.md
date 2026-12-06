@@ -72,7 +72,7 @@ reference, then verify the current source and active data conventions.
 **Project references in agent-tasks:**
 - Completed sibling: [Hydrosphere composition schema consistency](../../completed/2026-08/2026-08-23-MEDIUM-BUG-FIX-HYDROSPHERE-COMPOSITION-SCHEMA-CONSISTENCY.md).
 - Prior inventory: [Hydrosphere composition schema research](../../../summaries/2026-08-23-RESEARCH-HYDROSPHERE-COMPOSITION-SCHEMA.md).
-- The active wiki page [Hydrosphere Water Inventories & Cross-Sphere Cycling](../../../../../../galaxyGame/docs/wiki/technical/hydrosphere_water_inventories_and_cycle.md) documents the current JSON loader and procedural generator paths. Verify its statements against source rather than treating prose as code evidence.
+- The active wiki page [Hydrosphere Water Inventories & Cross-Sphere Cycling](https://github.com/trmccormick/galaxyGame/blob/81a7ed1485e1fcfad40365bab0f393b1da7775a7/docs/wiki/technical/hydrosphere_water_inventories_and_cycle.md) documents the current JSON loader and procedural generator paths. Verify its statements against source rather than treating prose as code evidence.
 
 Use the completed schema-consistency task for its findings; do not duplicate
 its schema inventory. The magnetosphere work is a pattern reference, not a
