@@ -87,7 +87,7 @@ The dispatch interface above is ONLY the bootstrap instructions.
 This task remains in draft status and has NOT been approved for promotion or dispatch.
 
 **Current location**: `projects/galaxyGame/tasks/drafts/01-starsim-stabilization/`  
-**Next step**: Independent technical review → human review → final-pass handoff to the designated repository-aware checker → checker verifies readiness and promotes to the documented backlog phase folder on PASS.  
+**Next step**: Human review of the revised destination → final-pass handoff to the designated repository-aware checker → checker verifies readiness and promotes to the default `backlog/current/` destination on PASS.  
 **Do NOT dispatch implementation** while this file remains in `tasks/drafts/` or YAML says `status: draft`.
 
 The draft-area README explicitly identifies this folder as an organization/review area, not a dispatch queue; it does not establish a dispatch phase. The intended default backlog destination is `projects/galaxyGame/tasks/backlog/current/`. The final checker must verify the destination path and current repository conventions before promotion. Create the `current/` directory only as part of the authorized promotion if it is still absent; do not create a phase folder or invent phase sequencing.
@@ -363,7 +363,7 @@ When the task itself is later completed, move its tracked file with `git mv` fro
 
 - **Resolved by completed series practice (SPEC-02 / SPEC-03):** expected-failure contract examples may be committed by design when exposing the intended contract behavior. Record their exact results; do not treat an expected failure as an automatic stop.
 - **No new product decision is requested by SPEC-04.** The three new examples are hypotheses expected to pass; the executor must verify rather than assume.
-- **Phase branch:** the current phase README defines this directory as a draft organization/review area but does not name a feature branch. Repository branch inspection on 2026-12-06 found no existing StarSim-named branch. The implementation agent must verify the intended branch/base arrangement before implementation; this task does not authorize branch creation.
+- **Implementation branch:** Qwen's review did not inspect the GalaxyGame branch listing. Verify available branches and select the appropriate development/feature branch when implementation is authorized; this task does not authorize branch creation.
 
 ## Dependencies
 
@@ -380,7 +380,7 @@ When the task itself is later completed, move its tracked file with `git mv` fro
 
 **Backlog destination:** `projects/galaxyGame/tasks/backlog/current/` (default `current/` destination; create at authorized promotion if still absent)  
 **Draft/review README:** `projects/galaxyGame/tasks/drafts/01-starsim-stabilization/README.md` (organization context only; not a backlog phase README)  
-**Feature branch:** Not yet created; no StarSim-specific branch was present in the repository branch listing on 2026-12-06. Final checker must verify the branch plan before promotion.  
+**Implementation branch:** Not verified by this review; inspect the current GalaxyGame branch listing and confirm the branch plan before implementation.  
 **Base/integration branch:** `main` (repository branch visible on 2026-12-06; re-verify at final check).
 
 > The draft-area README is an organization/review note, not a documented backlog phase README. This task therefore uses the default `backlog/current/` destination rather than a phase-specific folder. The README does not define a feature-branch name or base. Confirm the appropriate branch arrangement when implementation is authorized; do not create a branch as part of draft review.
@@ -392,14 +392,14 @@ When the task itself is later completed, move its tracked file with `git mv` fro
 **Local verification:** Run the two targeted RSpec files through the GalaxyGame `web` container using the commands in Step 3.  
 **Development VM review:** Not applicable; this task adds automated test coverage only and does not change running application behavior.  
 **Review confirmation:** Confirm the new examples and existing baseline comparison from the synthesis report and actual RSpec output.  
-**PR target:** `main`, subject to the phase branch arrangement confirmed at final readiness check.
+**PR target:** `main`, subject to the development branch selected and confirmed when implementation is authorized.
 
 ## Progress / Resume
 
 *Updated by the implementing agent if a session stops before completion.*
 
 - **Done so far:** Draft revised after Perplexity's independent review; technical and template corrections incorporated.
-- **Next step:** Independent technical-format review by Gemini, followed by repository-aware final readiness verification if the review is satisfactory.
+- **Next step:** Human review of the `backlog/current/` destination correction, followed by a final repository-aware readiness check. Qwen's review found the technical specification sound; branch availability remains to be checked before implementation.
 - **Last verified fact (with command):** GitHub source inspection on 2026-12-06 confirmed `scripts/generate_hybrid_system.rb` calls `generate_hybrid_system_from_seed`, while `scripts/local_bubble_expand.rb` calls `generate_hybrid_system_from_seed_generic`.
 - **Local-only commits (`git log --oneline origin/main..HEAD`):** Not inspected in this review-only update.
 - **Owning session / window label:** Planning revision session; no implementation session started.
