@@ -515,3 +515,46 @@ This entry records a deferred code adjustment. It does not authorize any code or
 
 Do not move or rename live data files until this adjustment is made.
 
+
+### 2026-12-05 — Market bootstrap / EAP pricing notes (parked; not pressing vs draft reorganization)
+**What happened**: Owner + Grok reviewed unit operational-data template issues and market pricing intent. Confirmed direction is largely aligned with existing `markets_eap_and_peg` / `NpcPriceCalculator` design. Work is parked; not pressing relative to the current draft/doc reorganization with ChatGPT. A parked note was incorrectly committed to galaxyGame wiki `docs/wiki/NEEDS_REVIEW.md` (commit `447adfc2c1d0374de911d8ad2990cb1182c8cd53`); agent-tasks is the authoritative NEEDS_REVIEW for this project — wiki note should be reverted later so the two do not diverge.
+
+**What I already checked**:
+- EAP is an Earth-path import reference, not permanent local fair value.
+- Earth-goods EAP fallback order: blueprint finished Earth price → material BOM rollup → mass + transport only.
+- `usd_import_fee` / static unit op-data prices do not belong on unit operational data; settlement policy and calculated references own fees/costs.
+- `Market::NpcPriceCalculator` already has market-based mode (`get_market_average` / price history) outside pure EAP; cost-based bootstrap when history is thin.
+- Local surplus (e.g. Luna LOX) and player undercuts should move local averages via completed trades; EAP remains backstop/import context.
+- Thin-history 80/90 bands remain candidate, not locked policy.
+
+**What needs a second opinion**:
+- Whether any “later work” items below should become formal tasks after the draft reorganization, or stay parked until markets are actively scheduled.
+- Confirm revert of the mistaken galaxyGame wiki parked subsection (recommend yes; not done here).
+
+**Later work only (when markets are in focus again)**:
+- Align cost-based bootstrap with blueprint → BOM → mass+transport.
+- History thresholds / estimator details still OPEN.
+- Buy-side matching, NPC↔NPC formation, dynamic transport wiring remain known gaps.
+- Unit template cleanup (`usd_import_fee`, stored EAP on op data) when templates are next touched.
+
+**Status**: OPEN (Priority: LOW / Deferred — prefer ongoing draft reorganization)
+
+
+### 2026-12-05 — Satellite blueprint family and operational data (deferred until current tuning is complete)
+
+**What happened**: The satellite blueprint family (Mk1–Mk5) is still being revised. Claude is actively working on the satellite designs and related updates on another workstation. The corresponding operational data has not yet been completed or generated. The current drafts are therefore not finalized integration assets.
+
+**What I already checked**: Reviewed the current Mk1–Mk5 draft files supplied in this conversation. They represent a mix of baseline and future concepts, with unresolved design details. The original generic satellite must remain intact while its references and the revised family are reconciled. The operational JSON is outside Git, so repository search cannot establish its current local state or path.
+
+**What needs a second opinion**: After Claude completes the blueprint and operational-data work, review the resulting assets against the actual code and runtime:
+1. Confirm the final blueprint definitions, identifiers, and intended roles.
+2. Locate and review the generated operational data in its actual data location.
+3. Verify that the application loads the assets and supports their intended configurations.
+4. Check the GCC-mining/communications demonstrator configuration and whether deployed units actually operate and produce inventory outputs.
+5. Identify any concrete code-side gaps that need a separate, narrowly scoped investigation.
+
+**Coordination**: Do not dispatch Qwen to repeat or overlap Claude's current blueprint or operational-data work. A read-only code-side audit may be useful later, once Claude confirms the final data paths and the assets are ready to check. Do not assume the Mk1–Mk5 drafts are all finalized or ready for operational use.
+
+**Review trigger**: Claude confirms that the current satellite blueprint revisions are stable and the corresponding operational data has been generated. Until then, leave this item deferred; no new task or implementation is authorized.
+
+**Status**: OPEN — DEFERRED pending completion of current satellite updates.

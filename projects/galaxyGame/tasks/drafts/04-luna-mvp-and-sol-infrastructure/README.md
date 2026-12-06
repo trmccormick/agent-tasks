@@ -7,7 +7,8 @@ The central objective is to establish Luna as a human-habitable and progressivel
 
 ## Owner-confirmed mission and resource constraints
 
-- The HLT Prototype demonstration (03) is distinct from HLT Mk1. HLT Mk1 is the operational vehicle used during the Luna buildup precursor missions; those missions progressively deliver equipment and infrastructure needed to make Luna human-habitable.
+- The HLT Prototype demonstration (03) is a new, smaller mission before the Luna buildup precursor sequence. It deploys the small Mk1 GCC-mining/communications satellite, lands the experimental HLT Prototype on Luna, deploys a limited robot package, and demonstrates initial landing-site preparation. It is not the first full precursor mission.
+- The Phase 04 first precursor mission begins from the state established by the Phase 03 demonstrator. It must not repeat completed demonstrator objectives or carry the full original precursor manifest unchanged. HLT Mk1 is the operational vehicle used during the thinned Luna buildup precursor missions; those missions progressively deliver equipment and infrastructure needed to make Luna human-habitable.
 - Initial N₂ and CH₄ are imported from Earth. No early precursor or first-human-mission requirement depends on Venus or Titan harvesting.
 - PSR ice mining begins with the first human mission. That mission brings the mining equipment and support needed to start extracting water; precursor missions may prepare power, access, storage, and other enabling infrastructure.
 - Water processing and electrolysis provide the planned H₂/O₂ production path. Hydrolox production supports the planned Luna-built transport and mass-driver logistics for moving lunar materials toward L1.
@@ -24,7 +25,7 @@ The central objective is to establish Luna as a human-habitable and progressivel
 
 ## Precursor-mission work
 
-- Inventory existing mission profiles, manifests, and Rake scripts before proposing replacements.
+- Inventory existing mission profiles, manifests, and Rake scripts before proposing replacements. Reconcile the original `precursor_mission_manifest_v1.json` against the demonstrator and revised Phase 04 sequence; do not treat its original phases, hardware counts, or success conditions as fixed.
 - Reuse or extend existing verification entry points when appropriate; do not create duplicate Rake tasks without a demonstrated need.
 - Connect mission-profile validation to the actual mission outcomes and supporting systems. A successful script must verify real state changes or meaningful checks, not merely print a success message.
 - Treat each Rake task as a statement of intended mission behavior and a validation target, not as a complete hardware or implementation specification. Inspect its implementation, the code and JSON paths it exercises, templates, existing data, and wiki before deriving vehicle, equipment, blueprint, or operational-data requirements. Where the task's desired outcome exceeds current capability, record the gap rather than assuming the capability exists.
