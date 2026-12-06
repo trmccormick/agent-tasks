@@ -373,3 +373,7 @@ git commit -m "chore: move 2026-09-29-HIGH-REFACTOR-TRANSIT-ENGINE.md to complet
 *Filled in at end of session — one scannable line for next agent*
 
 HANDOFF SUMMARY: transit_engine.rb refactored | transit specs passing | backlog cleared
+
+## Current review addendum — 2026-12-06
+
+This task is **stale and not dispatchable as written**. The current `Mission::TransitEngine` has a Phase 1 topology-containment guard, and the current spec has dedicated topology characterization tests. The Dec 6 suite reports six failures in this spec area, whereas this task describes an older eight-failure baseline and a hardcoded-vs-dynamic mismatch. Do not follow the old instructions to revise numeric assertions until the exact six current failed examples and exception messages are captured from the local full-suite log. Re-triage the failures into topology, dynamic orbital-data characterization, and legacy helper/fallback expectations. Do not alter the transfer model or remove fixtures to force legacy route-table values. The read-only code findings are in [the Dec 6 RSpec triage report](../../summaries/2026-12-06-RSPEC-FAILURE-INVENTORY-TRIAGE.md).
