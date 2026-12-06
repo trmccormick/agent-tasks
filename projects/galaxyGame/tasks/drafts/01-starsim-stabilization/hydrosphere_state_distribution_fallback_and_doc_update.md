@@ -2,81 +2,131 @@
 status: draft
 resume: false
 priority: MEDIUM
-type: bug-fix
+type: architecture
 system_domain: TERRA_SIM
 mvp_alignment: OTHER
 local_worker_safe: true
 ---
 
-# Hydrosphere state_distribution fallback and documentation
+# Hydrosphere state_distribution contract audit
+
+**Purpose:** Read-only investigation and decision. This task does not authorize
+implementation or a broad data migration.
 
 ## Problem
 
-Existing and generated star-system data use inconsistent representations of
-`hydrosphere_attributes.state_distribution` (arrays of objects and objects).
-The meaning and units of the liquid value have also varied: surface-coverage
-percentage versus mass fraction. Readers and monitors can therefore interpret
-the same field inconsistently or fail on a legacy shape.
+The JSON loader already contains compatibility logic for
+`hydrosphere_attributes.state_distribution`: array entries are converted to
+a state-to-percentage hash before the Hydrosphere record is saved. The active
+wiki also documents this conversion.
 
-The completed hydrosphere composition schema-consistency task is related
-context, but this task concerns `state_distribution`, not
-`composition`.
+The remaining question is not simply whether an array fallback exists. The
+authoritative meaning of the values is unresolved and documentation conflicts:
 
-## Files involved
+- The active [Hydrosphere Water Inventories & Cross-Sphere Cycling](
+  ../../../../../../galaxyGame/docs/wiki/technical/hydrosphere_water_inventories_and_cycle.md)
+  page describes `state_distribution` as solid/liquid/vapor phase-state
+  percentages.
+- The older `docs/architecture/simulation/hydrosphere_system.md` describes
+  the same values as surface-coverage percentages.
+- The active [Sphere Models & Interactions](
+  ../../../../../../galaxyGame/docs/wiki/technical/sphere_models_and_interactions.md)
+  page explicitly lists the authoritative meaning and unit as an open question.
+- Some current consumers use `state_distribution['liquid']` as a phase
+  percentage/fraction, while other presentation paths treat it as surface
+  coverage. Separate regional `water_bodies[*].coverage` values also exist.
 
-Verify current paths and consumers before editing. Expected application targets:
-- `app/services/star_sim/system_builder_service.rb` — hydrosphere import.
-- `monitor.js` and relevant terrain-analysis services — state-distribution
-  readers.
-- `docs/architecture/simulation/hydrosphere_system.md` — documented field
-  shape and units.
-- Existing/generated star-system JSON containing
-  `hydrosphere_attributes.state_distribution`.
+The draft must establish the actual producer/reader contract before proposing
+any code or data change. Do not assume surface coverage, mass fraction, or
+phase fraction merely because one legacy document says so.
 
-Project reference: [Completed hydrosphere composition schema consistency](../../completed/2026-08/2026-08-23-MEDIUM-BUG-FIX-HYDROSPHERE-COMPOSITION-SCHEMA-CONSISTENCY.md).
-That task is a related schema reference, not a substitute for inspecting the
-state-distribution field.
+## Investigation questions
 
-## Investigation and implementation outline
+1. What shapes are currently produced and stored: array, object/hash, missing,
+   or other? Which paths produce each shape?
+2. What does `SystemBuilderService#create_hydrosphere` currently normalize,
+   and what cases does it not normalize or validate?
+3. Which Ruby services/models, JavaScript views/monitors, and other consumers
+   read `state_distribution`? What does each assume about keys, units, and
+   meaning?
+4. Is `liquid` intended to represent a phase-state percentage, surface
+   coverage, a mass fraction, or something else? What evidence supports each
+   interpretation?
+5. How should `vapor` versus `gas` be represented, and are the keys
+   consistent across producers and readers?
+6. Is surface coverage already represented separately (for example through
+   regional `water_bodies` coverage or a dedicated surface-coverage value)?
+7. What is the smallest documentation, compatibility, or implementation
+   follow-up justified by the evidence?
 
-1. Inventory the current array and object forms and identify every reader.
-2. Confirm the intended meaning and units of the liquid value from current
-   domain behavior and documentation; do not silently assume a conversion.
-3. Define the compatibility behavior for both legacy representations.
-4. Add the smallest fallback/normalization needed so all identified readers
-   handle supported forms consistently.
-5. Document the canonical representation and the liquid value’s meaning/units
-   in the hydrosphere design document.
-6. Review generated data for impact. Bulk migration or generator changes are
-   included only if investigation shows they are necessary and are kept
-   explicitly scoped; do not perform optional broad data rewrites by default.
-7. Verify legacy and canonical examples through the affected readers and tests.
+## Files and references
+
+**GalaxyGame source targets (read-only; verify current paths):**
+- `galaxy_game/app/services/star_sim/system_builder_service.rb` —
+  `create_hydrosphere` array-to-hash normalization.
+- `galaxy_game/app/services/star_sim/hydrosphere_generator_service.rb` —
+  generated phase-state values.
+- `galaxy_game/app/services/terra_sim/hydrosphere_simulation_service.rb` —
+  phase-state updates and key usage.
+- `galaxy_game/app/models/celestial_bodies/spheres/hydrosphere.rb` and
+  `galaxy_game/app/models/concerns/hydrosphere_concern.rb` — model defaults,
+  accessors, and calculations.
+- All current Ruby and JavaScript readers, including the admin monitor,
+  habitability/biology, body classification, system discovery, and terrain
+  presentation paths.
+- Relevant current JSON examples and tests.
+
+**Documentation targets:**
+- Active: `docs/wiki/technical/hydrosphere_water_inventories_and_cycle.md`.
+- Active: `docs/wiki/technical/sphere_models_and_interactions.md`.
+- Older conflicting reference:
+  `docs/architecture/simulation/hydrosphere_system.md`.
+- Related active pages that consume the liquid value, including biology,
+  terraforming, and surface/monitor documentation.
+
+## Investigation outline
+
+1. Verify the current code and data producers; do not rely on historical task
+   descriptions or old logs as proof of current behavior.
+2. Inventory every reader and classify its use of the value: phase calculation,
+   habitability, resource evaluation, surface rendering, or another purpose.
+3. Compare array and object forms, string/symbol keys, and `vapor`/`gas`
+   naming across the importer, generators, models, and consumers.
+4. Reconcile the active wiki with the older architecture document. Treat the
+   active wiki as the current intent source, but preserve its explicitly open
+   semantic question until evidence and owner review settle it.
+5. Determine whether separate surface-coverage data already exists and whether
+   any consumer incorrectly substitutes phase distribution for coverage.
+6. Produce a concise evidence-based recommendation and list any bounded
+   follow-up tasks that should be drafted separately.
 
 ## Acceptance criteria
 
-- [ ] All current `state_distribution` readers are identified.
-- [ ] Array and object legacy forms are handled without monitor or simulation
-  breakage, or unsupported forms fail clearly.
-- [ ] The liquid value’s meaning and units are established and applied
-  consistently; no mass-fraction/surface-coverage ambiguity remains.
-- [ ] Hydrosphere documentation describes the supported representation and
-  units accurately.
-- [ ] Relevant tests cover both supported input forms and the liquid value.
-- [ ] Any required generator/data changes are justified by findings and verified.
-- [ ] No unrelated StarSim behavior is changed.
+- [ ] Current producer and loader behavior is verified, including the existing
+      array-to-hash normalization.
+- [ ] Current source-data shapes and key conventions are inventoried.
+- [ ] All relevant readers are identified and their assumptions documented.
+- [ ] The difference between phase-state distribution and surface coverage is
+      made explicit.
+- [ ] The meaning, units, and key vocabulary are recommended with evidence,
+      while any owner decision still needed is clearly identified.
+- [ ] Any required compatibility or implementation work is proposed as a
+      separate bounded follow-up, not performed here.
+- [ ] Documentation conflicts and the smallest correction are identified.
+- [ ] No application code, JSON data, tests, or wiki documentation is modified.
 
 ## Non-goals
 
+- No implementation of a generic fallback or normalization layer.
+- No mass migration or wholesale JSON rewrite.
+- No hydrosphere physics redesign or recalibration.
+- No unrelated StarSim generator, terrain, or rendering improvements.
 - No astronomy API, NASA, or SIMBAD enrichment/wiring.
 - No change to SPEC-04 or its hybrid-preservation contract scope.
-- No wormhole generation, wormhole StarSim rules, or wormhole documentation.
-- No unrelated composition-generation redesign; use the completed composition
-  task as reference only.
-- No optional wholesale JSON migration unless evidence makes it necessary.
 
 ## Draft handling
 
-This file is in `tasks/drafts/01-starsim-stabilization/` with
-`status: draft`. It is not in backlog or active and is not dispatchable.
-A human must review and approve it before any lifecycle promotion. Update any
-dispatch/path references only as part of that later promotion.
+This file remains in `tasks/drafts/01-starsim-stabilization/` with
+`status: draft`. It is not dispatchable. A human must review and approve it
+before any lifecycle promotion. This review does not authorize moving the file,
+changing its status, or starting implementation.
