@@ -245,3 +245,7 @@ docker exec web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec 
 # After move (adjust path)
 docker exec web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec path/to/new_spec.rb'
 ```
+
+## Current review addendum — 2026-12-06
+
+This task remains **review-only and not dispatchable as written**. The three direct spec failures still arise from indexing `pricing.lunar_production` when it is absent, but current `MaterialGeneratorService` loads the static material through `Lookup::MaterialLookupService` and deep-merges it over `material_v1.4.json`; it does not invoke the separate LLM/migration generator. Current `Market::NpcPriceCalculator` still reads `pricing.lunar_production.cost_per_kg` and checks `available`, so the pricing path is not simply dead code. However, the inspected consumer does not establish `facility_required` as a consumed contract. Do not add pricing data solely to satisfy the spec or delete the pricing behavior as unused. Inspect local ignored methane/material/template data and settle the authoritative schema first; move the market behavior test to a market spec if retained. See [the Dec 6 RSpec triage report](../../summaries/2026-12-06-RSPEC-FAILURE-INVENTORY-TRIAGE.md).
