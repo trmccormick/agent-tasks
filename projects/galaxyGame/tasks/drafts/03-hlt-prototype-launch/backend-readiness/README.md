@@ -122,6 +122,27 @@ After the independent fixes and mission-data audit above, prepare a controlled i
 4. Failures are surfaced as failures; no placeholder or logging-only path reports success.
 5. Repeated test runs are isolated and do not accumulate duplicate jobs, credits, robots, inventory deductions, or stale mission state.
 
+### Persisted-effect acceptance evidence
+
+The gate is not satisfied by a printed success message, a task declaration, a handler returning `true`, a parsed JSON file, or a modeled/estimated output. Each stage must prove that a real persisted entity was created, deployed to the intended owner/location/settlement with the intended configuration, and then operated through a supported application path.
+
+For every operation under test, capture enough evidence to make the result independently verifiable:
+
+- persisted asset/entity IDs and entity type;
+- owner, location, settlement, and installed configuration;
+- selected task/profile reference and actual handler/operating-cycle entry point;
+- starting state, account balance, inventory quantities, and relevant power/material levels;
+- inputs actually consumed;
+- output actually created and its authoritative destination (inventory/resource store/account/ledger);
+- final persisted state and the assertions or records proving the delta;
+- outcome: **PASS**, **BLOCKED**, or **FAIL**, with the reason.
+
+For the satellite, prove the mining cycle actually ran, record the energy/battery delta, and show the resulting GCC credit in the intended owner account/ledger exactly once. Do not count a declared `currency_per_day` value as production evidence.
+
+For robots, prove that the assigned task was accepted and executed and that the resulting persisted state changed as intended. If the selected robot operation is productive, verify the resulting resource/item in the correct inventory and verify input consumption. If the current supported operation is not productive, use its genuine observable effect (such as task completion, location/state transition, or scan result); do not fabricate an inventory item or claim production that the code does not implement.
+
+Apply the same rule to landing and deployment: verify persisted craft location and settlement association, robot/equipment records, and inventory deductions rather than trusting a return value. A stage is **BLOCKED** if the required operation is not implemented or a prerequisite is absent; it is **FAIL** if it runs but yields an incorrect state or violates an invariant. Only a verified persisted effect earns **PASS**.
+
 The full HLT Prototype mission Rake task remains in the parent [HLT Prototype Launch README](../README.md). This package establishes backend prerequisites; it does not replace the mission definition or integrated mission harness.
 
 ## Evidence and boundaries
