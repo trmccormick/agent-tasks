@@ -47,6 +47,7 @@ The demonstrator needs a working sample deployment and basic observable robot ac
 - Reconcile the separate `SettlementDeploymentService` and `HeavyLander#deploy_units` paths. Reuse the authoritative path where possible; do not create a third deployment mechanism.
 - Add a focused integration test proving that a landed craft, settlement, and deployed sample entities retain consistent persisted locations and associations.
 - Identify which existing creation/build/inventory services the eventual Rake demonstrator can safely reuse.
+- Before treating craft fit/assembly as ready, reconcile the supporting draft [UnitModuleAssembly inventory-seeding and storage-fixture diagnosis](../../validation-support/2026-12-06-MEDIUM-TEST-FIX-UNIT-MODULE-ASSEMBLY-INVENTORY-SETUP.md). It investigates eight recurring RSpec failures and a likely invalid inventory fixture; it does not yet establish a production assembly defect.
 
 This work must inspect the actual local prototype blueprint/operational data and mission profile before assuming their names, contents, or current state. JSON files may be gitignored and therefore absent from remote GitHub review.
 
