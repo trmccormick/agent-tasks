@@ -22,6 +22,12 @@ The wiki holds durable design detail. Task files identify bounded reviews, depen
 
 The first two items are read-only planning investigations and should wait until current StarSim work settles. The third is a separate implementation candidate, still an unapproved draft; it can be scheduled once its source-level contract is reconciled. It must be completed and its RSpec coverage passing before Luna PSR ice mines rely on lazy materialization. The package investigation is an architectural option, not a prerequisite to survey implementation: use the least complex shared-code arrangement that meets demonstrated needs.
 
+## Cleanup and deployment workflow
+
+- First migrate and reconcile the related older tasks in this group. This is intentionally gradual; do not rush to make every draft dispatch-ready.
+- Put durable design decisions and technical detail in the wiki. Keep task drafts thin and linked to the relevant wiki pages.
+- When a task is genuinely ready for deployment, update it to the current task template and dispatch standard. Do not retrofit the full deployment template prematurely.
+
 ## Sequence and coordination
 
 - Before Luna PSR ice mines depend on lazy deposit materialization, complete the focused materialization/RSpec task (or document that the behavior already exists and is adequately tested). This is an earlier dependency than Phobos/Deimos outpost implementation.
@@ -33,9 +39,9 @@ The first two items are read-only planning investigations and should wait until 
 - Keep asteroid structural-integrity/seismic assessment distinct from mineral/resource survey. Reuse generic observation or mission patterns only where source and tests support it.
 - After the audits, update the wiki with durable decisions and conflicts. Then derive thin, bounded implementation tasks from verified gaps. These drafts do not authorize implementation, data changes, package extraction, or mission edits.
 
-## Prior work to inspect
+## Prior work to reconcile
 
-Keep original completed/review/deprecated records in their current locations as historical evidence. Consolidate applicable requirements here rather than silently rewriting their status.
+This folder is the working home for the related resource-generation, deposit, spawning, prospecting, and survey planning. Tasks moved here from `review` were moved for cleanup and reconciliation, not permanent archival. Review their original intent, retain useful decisions, correct stale assumptions, and thin the resulting tasks. The wiki is the durable home for design content; task files should point to it rather than repeat it. Preserve useful implementation history and completion evidence, but do not leave unfinished planning scattered in the old review locations.
 
 - Completed TAP base client, Result object, SIMBAD client, NASA Exoplanet Archive client, and shared-service integration-boundary documentation.
 - Completed ResourceDeposit model/migration/spec work.
@@ -57,7 +63,7 @@ Keep original completed/review/deprecated records in their current locations as 
 | Review-folder seismic-survey mode and asteroid-integrity gate | Structural integrity/thermal-risk observations for relocation and hollowing. | Separate capability, not the general mineral/resource survey. Reuse only generic mission/result patterns supported by code/tests. |
 | Review-folder small-body terrain-generation task | Asteroid/KBO terrain and surface-feature generation. | Separate terrain capability. Do not fold it into survey discovery or create a second terrain pipeline; reassess after current StarSim work if a concrete need remains. |
 
-The source tasks remain in their completed, review, or deprecated locations as evidence. Their useful requirements are consolidated into the survey audit; their old statuses and implementation instructions are not silently promoted.
+Reconcile each related source task into this group. Do not assume its old status, folder, or implementation instructions are still authoritative. Keep completed implementation evidence where appropriate, but make the current disposition and any replacement task discoverable from this group. Do not treat moving a task into drafts as approval for dispatch.
 
 ## Downstream relationship
 
