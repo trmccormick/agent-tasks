@@ -1,0 +1,131 @@
+# Mars Settlement and Worldhouse Review
+
+**Status:** Draft — provisional planning  
+**Priority:** Later / exploratory; this is a review task, not an implementation dispatch.
+
+## Purpose
+
+Review the supplied `mars_settlement(1).zip` archive against current GalaxyGame wiki intent and the recently refined Luna settlement / Worldhouse design. Determine which parts of the Mars plan remain useful, which need adaptation, and which legacy assumptions should be retained only as historical options or moved to review.
+
+The output should improve the maintained wiki and identify a small number of follow-up draft tasks only where a real gap exists. Do not convert the old mission phases into a new fixed sequence.
+
+## Read first
+
+- `docs/wiki/engineering/mars_settlement_development_path.md`
+- `docs/wiki/infrastructure/worldhouse_engineering.md`
+- `docs/wiki/infrastructure/settlement_infrastructure.md`
+- `docs/wiki/infrastructure/surface_habitat_options.md`
+- `docs/wiki/infrastructure/power_options.md`
+- `docs/wiki/infrastructure/settlement_thermal_management.md`
+- `docs/wiki/infrastructure/life_support_systems_and_waste_recycling.md`
+- `docs/wiki/infrastructure/artificial_magnetosphere.md`
+- `docs/wiki/infrastructure/terraforming_options.md`
+
+Review the archive files, especially:
+
+- `README.md`
+- `phases/mars_genesis_phase1_surface_outposts.json`
+- `phases/mars_genesis_phase2_resource_infrastructure.json`
+- `phases/mars_genesis_phase3_advanced_mining.json`
+- `phases/mars_cnt_foundry_establishment.json`
+- `phases/mars_genesis_phase4_worldhouse_construction.json`
+- `phases/mars_genesis_phase5_atmospheric_enrichment.json`
+- `phases/mars_genesis_phase6_human_settlement.json`
+- `phases/mars_genesis_phase8_great_warming.json`
+- the orbital-establishment profile, manifest, and Phobos/Deimos phase files.
+
+## Review questions
+
+### 1. Protected foothold and human arrival
+
+- Compare the Noctis Labyrinthus lava-tube outpost concept with the Luna Marius Hills settlement pattern.
+- Reuse the general site-assessment, access, natural-shielding, habitat-placement, independent life-support, sealing, pressure-test, and commissioning principles where applicable.
+- Identify what is genuinely Mars-specific: atmospheric conditions, dust, thermal environment, gravity, local resource access, terrain, and the selected site's geology.
+- Keep robotic precursor/outpost capability distinct from human-rated occupancy. A protected natural feature is not automatically sealed or suitable for habitation.
+- Do not assume the first crew must wait for a planet-scale Valles Marineris Worldhouse.
+
+### 2. Valles Marineris Worldhouse
+
+- Treat the canyon-spanning Worldhouse as a separate megastructure proposal, not a simple extension of the lava-tube outpost.
+- Examine the proposed canyon anchors, rib/I-beam framework, panel layers, aerogel insulation, maintenance access, pressure boundary, seal testing, and distributed environmental systems.
+- Compare the proposed structure with the generic structure blueprint / operational-data templates and current Worldhouse intent.
+- Identify whether construction should be modular and independently testable by sections, and whether the initial inhabited footprint can be smaller than the ultimate concept.
+- Do not accept the archive's spans, depths, quantities, pressures, ratings, leak rates, or material performance claims as validated values. Mark them for evidence or design review.
+- Distinguish the pressure boundary from outer protection, insulation, maintenance cavities, transparent daylight sections, photovoltaic surfaces, and opaque structural panels. Do not assume the full canyon roof is transparent or that all panels perform the same role.
+
+### 3. Shared materials and manufacturing
+
+- Compare Mars regolith panel and printed I-beam use with the shared Luna design intent: depleted regolith is abundant feedstock, but additives and material variants depend on application and local availability.
+- Separate basic regolith panels and structural members from transparent glass/metal glazing and higher-performance composite/aerogel assemblies.
+- Review the silica, iron/steel, rare-earth, CNT, and titanium/composite manufacturing claims as separate material/process chains.
+- Determine which are local Mars capabilities, which depend on imported equipment or feedstock, and which are legacy speculative claims.
+- Do not make the CNT foundry a universal prerequisite for initial shelter or the first crew.
+
+### 4. Power, thermal management, and lighting
+
+- Reconcile the legacy nuclear-power emphasis with current early-power options and the staged availability of advanced technologies. Fusion must not be assumed to exist at initial Mars settlement.
+- Consider solar generation at Mars, dust accumulation/storms, storage, nuclear generation, distribution, redundancy, and industrial load.
+- Apply the reusable settlement lighting concept: photovoltaic generation is distinct from daylight collection; collected natural daylight can be distributed optically; artificial light supplements it and supports a managed interior schedule. Mars's near-Earth-length day helps schedule management but does not remove the need for controlled lighting in underground or poorly lit areas.
+- Use the settlement thermal-management model rather than inventing Mars-only heat rules. Identify environmental parameters that require adaptation.
+
+### 5. Local ISRU vs. terraforming supply chains
+
+Keep separate:
+- Local water extraction for crew, agriculture, and industrial use.
+- Local oxygen production and storage for settlement needs.
+- Local CO2 processing / methalox production where supported by the actual process chain.
+- Regolith and mineral extraction for construction and manufacturing.
+- Planetary-scale atmospheric imports, magnetosphere, warming, and any future ocean / biogenesis program.
+
+Check whether the archive incorrectly conflates oxygen and nitrogen storage, cryogenic propellant storage, and bulk atmosphere storage. Identify what each tank farm actually stores and why. Avoid carrying forward mass, rate, pressure, and throughput figures without validation.
+
+### 6. Orbital support and logistics
+
+- Preserve the current wiki's position that Phobos/Deimos roles and any repositioning remain under reconsideration.
+- Do not treat the historical two-moon architecture as a prerequisite for the first Mars foothold or Worldhouse.
+- Reconcile the archive's cycler, depot, station, construction, and transport concepts with current tug/Atlas capability and the rule that cyclers are temporary transport/staging platforms, not permanent stations.
+- Separate useful orbital-support functions from legacy vehicle and maneuver assumptions.
+
+### 7. Archive integrity and phase inconsistencies
+
+The archive README contains repeated and shifted phase labels, and its files include inconsistent mission IDs and references. Identify:
+- actual file-to-file dependencies rather than trusting README phase numbering;
+- duplicate, superseded, or renamed concepts;
+- references to missing or differently named files;
+- contradictory ordering between surface outposts, Worldhouse construction, human settlement, magnetosphere, atmospheric enrichment, and warming;
+- any profile/manifest assumptions that no longer match current mission/task conventions.
+
+Do not silently repair the source archive or rewrite its JSON during this review.
+
+## Expected output
+
+1. A concise comparison matrix: **shared with Luna / Mars adaptation / Mars-specific / unresolved / legacy-only**.
+2. A corrected conceptual relationship map showing:
+   - robotic precursor and protected foothold;
+   - first human-rated habitat and local life support;
+   - industrial ISRU and material production;
+   - optional/expandable Valles Marineris Worldhouse;
+   - orbital support and logistics;
+   - separate planetary atmospheric engineering.
+3. A list of concrete wiki corrections, with exact target pages and rationale.
+4. A list of genuine capability gaps that may warrant later draft tasks.
+5. A short list of archive contradictions and unsupported quantitative assumptions for `NEEDS_REVIEW.md` or the relevant wiki OPEN sections.
+
+## Constraints
+
+- Active wiki is the design-intent source. Code wins for claims about current implementation.
+- Treat the supplied Mars archive as historical design material, not current authority.
+- Reuse Luna's general settlement and Worldhouse principles without forcing Luna's exact site, hardware, resource chain, or construction order onto Mars.
+- The Worldhouse is an engineered environmental volume; it is not automatically one giant building, and its internal facilities remain separate structure assets.
+- Do not conflate local habitat pressurization with global planetary atmospheric enrichment.
+- Keep decisions and implementation options open where the source material does not resolve them.
+- Do not create blueprints, change runtime code, modify mission JSON, or promote this draft.
+- Keep follow-up tasks thin and independent where possible; do not create a monolithic Mars implementation epic.
+
+## Completion criteria
+
+- The Mars wiki and supplied archive have been compared against current Luna / Worldhouse intent.
+- Shared principles and Mars-specific adaptations are clearly distinguished.
+- Legacy phase/order conflicts and unsupported assumptions are recorded rather than silently normalized.
+- Any proposed wiki edits are grounded in the review and verified against current source/code.
+- Follow-up draft tasks are created only for confirmed, separable gaps.
