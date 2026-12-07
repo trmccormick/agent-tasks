@@ -14,7 +14,7 @@ project: GalaxyGame
 
 Identify the shared infrastructure required to support multiple structures and growing settlement activity inside the Marius Hills lava tube.
 
-This task is about infrastructure shared across the settlement, not the detailed design of every internal building. The lava tube is intended to be sealed as a gas-retaining Worldhouse, but the initial Luna environment is not intended to be bulk-pressurized to habitat conditions. Distinguish the shared low-pressure volume from independently pressurized habitats and specialized enclosures.
+This task is about infrastructure shared across the settlement, not the detailed design of every internal building. The lava tube is intended to be sealed as a gas-retaining Worldhouse. After sealing, establish a site-appropriate pressure to test the enclosure's seals and pressure boundary before long-term atmospheric conditioning. On Luna, this should begin at a controlled low positive pressure supported by available gas, not an assumed habitat-level bulk fill. Distinguish the shared Worldhouse volume from independently pressurized habitats and specialized enclosures.
 
 ## Infrastructure areas to assess
 
@@ -22,7 +22,7 @@ This task is about infrastructure shared across the settlement, not the detailed
 - **Structural protection and reinforcement:** local stabilization, sealing work, support structures, barriers, and interfaces with the lava-tube construction equipment.
 - **Power distribution:** generation interfaces, distribution, storage, redundancy, load growth, and connections to individual structures.
 - **Thermal management:** heat collection, distribution, storage, and rejection; assess shared systems versus facility-specific equipment.
-- **Gas capture, retention, and atmosphere management:** plan for sealing the tube so vented gases from habitation, life support, and industrial activity can be captured rather than lost. On Luna, imported gas is too costly initially to fill the tube; the early shared environment may remain at very low pressure and gradually develop only a slight atmosphere. Include capture, storage, recycling, monitoring, leak management, and interfaces to independently pressurized spaces.
+- **Gas capture, retention, and atmosphere management:** plan for sealing the tube so vented gases from habitation, life support, and industrial activity can be captured rather than lost. Include the initial pressure-test gas supply, pressure/retention monitoring, leak localization, repair and retest, later capture/storage/recycling, and interfaces to independently pressurized spaces. On Luna, use a controlled low positive test/early operating pressure supported by available gas; do not assume an initial habitat-level bulk fill. Raise pressure only as inventory and structural validation permit, repeating integrity checks as pressure changes.
 - **Water and life-support distribution:** storage, treatment, recycling, oxygen, water, and interfaces to habitat and agriculture systems.
 - **Data and communications:** shared network infrastructure, monitoring, controls, and links to surface/orbital communications.
 - **Fire, contamination, and emergency separation:** compartmentation, isolation, safe shutdown, emergency access, and separation of industrial, medical, and biological functions.
@@ -34,15 +34,15 @@ This task is about infrastructure shared across the settlement, not the detailed
 
 The lava tube is intended to be sealed so it can retain gases released by settlement operations. This is established Worldhouse intent, not an open question about whether to seal it. The detailed engineering design for sealing, gas capture, leak management, and safe operation still requires review.
 
-On Luna, importing enough gas to pressurize the entire tube to habitat conditions would be prohibitively expensive initially. The early Worldhouse should therefore be a sealed, gas-retaining volume that captures and recycles gases vented by habitation, life support, and industrial activity. It may gradually develop only a slight atmosphere; no initial breathable or habitat-level pressure is assumed.
+On Luna, importing enough gas to pressurize the entire tube to habitat conditions would be prohibitively expensive initially. The first pressure after sealing is therefore a commissioning/test pressure selected to be supportable by available stored, recovered, or produced gas and appropriate to the enclosure's structural limits. A controlled low positive pressure can verify that the tube retains gas without implying that the whole volume is ready for habitation. A successful test at that pressure does not certify the enclosure for higher pressures; repeat validation as pressure is increased. After commissioning, the Worldhouse should capture and recycle gases vented by habitation, life support, and industrial activity, and may gradually develop only a slight shared atmosphere while starter habitats retain their own breathable pressure.
 
 Distinguish:
-- the shared Worldhouse volume, sealed but initially at very low pressure;
+- the shared Worldhouse volume, sealed and pressure-tested at a site-appropriate initial pressure, with pressure increased only as gas inventory and structural validation permit;
 - inflatable starter habitats and other spaces that maintain their own breathable pressure;
 - internal structures that can operate openly in the shared low-pressure environment;
 - selected structures or compartments that need independent pressure, environmental, biological, medical, or hazardous-process containment.
 
-This planning task should identify the required interfaces and engineering questions for sealing, gas capture/retention, monitoring, recycling, leak management, and safety. It must not invent numeric pressure targets, leak rates, gas inventories, or safety limits, or implement/redefine a generic sealed-volume system. The open architectural question is the role and enclosure level of structures inside the sealed tube—not whether the tube is sealed.
+The pressure test is a real sealing-validation step: monitor pressure retention, leakage, and structural behavior; isolate suspect areas where practical; repair and retest; and retain ongoing monitoring after acceptance. It is not a breathable-atmosphere test. This planning task should identify the required interfaces and engineering questions for sealing, test-gas supply, pressure/retention monitoring, recycling, leak management, and safety. It must not invent numeric pressure targets, leak rates, gas inventories, or safety limits, or implement/redefine a generic sealed-volume system. The open architectural question is the role and enclosure level of structures inside the sealed tube—not whether the tube is sealed.
 ## Work required
 
 1. Audit existing structure connection systems, external ports, power/data/atmosphere distribution fields, thermal and safety systems, and the services that use them.
