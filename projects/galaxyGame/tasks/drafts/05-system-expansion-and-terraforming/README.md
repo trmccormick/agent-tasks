@@ -18,6 +18,12 @@ Retain valid design intent while checking each task against current wiki decisio
 
 The first task in this phase defines the available expansion capabilities, vehicles, remote harvesters, blueprints, materials, extraction/processing chains, transport and delivery systems, and candidate planetary infrastructure strategies. It distinguishes tested Sol options from generic capabilities, identifies missing capabilities and unresolved limits, and derives implementation tasks. Do not assume one buildout path for every world.
 
+## Astronomy and survey foundation
+
+The [Astronomy and Survey Foundation](astronomy-and-survey-foundation/README.md) group holds the reusable body-characterization/resource-discovery work and the optional shared astronomy/planetary-science package investigation. This capability must be developed before the Phobos/Deimos outpost plan can be finalized, but it is general to asteroids, moons, and planets.
+
+The group waits for current StarSim implementation/stabilization work to settle, then audits and reuses existing StarSim, astronomy, geological, deposit, inventory, mission, mapping, and AI Manager work before deriving bounded tasks. The package investigation is not a mandatory prerequisite; extraction depends on evidence of genuine shared code.
+
 ## Later post-Snap wormhole and interstellar capability program
 
 **Storyline direction:** This is a later capability program, not part of the immediate HLT Prototype, Luna precursor, or HLT Mk2/Mk3 work. Use the active wiki pages linked below as the source of truth. Do not revive old Eden-first task assumptions or dispatch implementation from this outline.
