@@ -19,7 +19,7 @@ This is a capability and investment plan, not a fixed mission deployment sequenc
 ## Established direction
 
 - Inflatable modules are the initial crew habitat units.
-- The settlement may later add purpose-built structures inside the lava tube.
+- The settlement may later add purpose-built structures inside the sealed, gas-retaining lava tube. This does not imply that the shared tube volume is initially pressurized to habitat conditions.
 - Early regolith use includes site leveling and suitable feedstock for existing 3D-printing capabilities; neither should depend on the smelter.
 - Existing PVE/TEU capabilities already cover regolith handling and oxygen production. Do not create a duplicate general mining system.
 - Later smelter/material-recovery capability may expand the useful material feedstocks available for construction and manufacturing.
