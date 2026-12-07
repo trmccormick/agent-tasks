@@ -10,7 +10,7 @@ This is a later Worldhouse-development workstream, not a prerequisite for the in
 
 ## Source intent and mission-profile reconciliation
 
-Use the active [Worldhouse Engineering wiki](../../../../../../docs/wiki/infrastructure/worldhouse_engineering.md) as the durable design-intent source. Review the supplied v1 profile families as historical implementation leads, not as authoritative current sequencing:
+Use the active [Worldhouse Engineering wiki](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/infrastructure/worldhouse_engineering.md) as the durable design-intent source. Review the supplied v1 profile families as historical implementation leads, not as authoritative current sequencing:
 
 - The original `luna_base_establishment` profile focuses on power/comms, ISRU deployment, gas processing/storage, and robot logistics/site hardening. It does not define a complete lava-tube Worldhouse sealing buildout.
 - The later `npc-base-deploy` material contains useful candidate work such as habitat-location preparation in the tube, skylight survey/framework work, I-beam production, shell printing, surface power, and tank-mount/tank-farm construction. Audit the newest relevant phase/task versions and manifests rather than copying old task lists or identifiers.
