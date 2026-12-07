@@ -1,0 +1,79 @@
+---
+date: 2026-12-07
+status: draft
+priority: MEDIUM
+type: planning
+project: GalaxyGame
+---
+
+# Plan the Lunar Construction and Service Facility
+
+**Status:** Draft — future work; not approved for promotion or dispatch.
+
+## Objective
+
+Plan a lunar construction-facility buildout that establishes the capability needed to build Luna's future locally produced transport craft. The facility is a prerequisite to those transport builds and must be constructed and commissioned first.
+
+The facility will likely have a second role: servicing HLT craft operating from or returning to Luna. Treat HLT servicing as an important capability to evaluate in the facility design, not as an already-defined or guaranteed feature.
+
+This is a separate infrastructure buildout from the generic craft-construction system. The generic construction workflow is intended to be reusable at L1 and, later, at Luna; this task plans the lunar facility that will make the latter possible.
+
+## Planning direction
+
+- Luna's facility is expected to be smaller and more limited than the L1 shipyards. Do not reproduce an orbital shipyard at lunar scale by assumption.
+- Separate the reusable construction process from the capabilities of the facility selected to perform the work.
+- Determine which manufacturing, assembly, handling, power, thermal, storage, logistics, and support capabilities are actually needed on Luna.
+- Evaluate whether construction and HLT servicing can share one facility, require distinct bays or equipment, or should be staged as separate capability additions.
+- The facility should support future Luna-built transport craft once their physical blueprints and operational-data configurations are available.
+- Assess servicing needs for HLT craft using their actual craft definitions, operational data, equipment fits, and expected Luna operating pattern. Potential servicing may include inspection, maintenance, repair, refit, equipment replacement, and other demonstrated requirements; do not assume every service is required or supported.
+- Do not assume the facility can build itself. Establish how its initial structures, equipment, manufacturing units, utilities, and materials are delivered or produced, and what existing lunar construction capability can assemble and commission them.
+
+## Work required
+
+1. **Audit current lunar infrastructure and capabilities.** Review the active Luna wiki, mission plan/profile, existing tasks, construction and manufacturing services, structure/equipment data, and relevant Rake/spec coverage. Distinguish implemented and tested capability from data declarations, estimates, stubs, and mission-specific orchestration.
+2. **Establish the facility's users and requirements.** Use the best available transport and HLT blueprint/operational-data references. Record missing or evolving designs as dependencies; do not invent dimensions, masses, throughput, equipment counts, costs, or schedules.
+3. **Define a minimum useful facility.** Identify the smallest credible initial buildout that can support the planned transport construction workflow. Separately identify which HLT servicing capabilities are justified by current craft data and operations, and which can be deferred.
+4. **Resolve the buildout path.** Determine how the facility itself is delivered, manufactured, assembled, powered, supplied, and commissioned on Luna. Reuse existing generic mission tasks and supported construction services where appropriate; identify genuine missing capabilities without creating duplicate generic tasks.
+5. **Define commissioning and capability checks.** Specify evidence that the facility can accept a craft build request, validate blueprint and operational-data references, meet the craft's physical requirements, and perform the supported assembly/configuration workflow. Define separate checks for any HLT service capabilities included in the initial facility.
+6. **Plan the mission integration.** Place the facility buildout before Luna transport construction in the mission dependency structure. Keep the mission/profile thin: select the facility buildout and pass references to reusable tasks rather than duplicating generic construction logic.
+
+## Dependencies and sequencing
+
+- This is future planning work, not part of the immediate L1 generic construction implementation.
+- The generic craft-construction contract and L1 implementation should establish the reusable build-request pattern first. Lunar facility-specific capability checks and integration can follow.
+- The facility must be built and commissioned before any Luna transport craft construction mission can use it.
+- Transport blueprints and operational-data definitions are required to finalize transport-specific facility requirements. Do not block the initial facility audit on designs that are still evolving; mark unresolved requirements explicitly.
+- HLT craft data and the Luna operating plan should inform the servicing assessment. Do not claim HLT service readiness from the facility's construction capability alone.
+- Coordinate with the existing Luna mission/capability map and lunar transport/cislunar infrastructure planning. Preserve the current mission sequence and identify dependencies rather than imposing a fully serial build schedule.
+
+## Deliverables
+
+- Evidence-based inventory of existing lunar construction, manufacturing, assembly, maintenance, and service capabilities.
+- Facility requirements matrix separating transport construction from HLT servicing, with each capability marked verified, partial, missing, proposed, or unresolved.
+- Proposed minimum facility configuration and a staged expansion path, without unsupported engineering values.
+- Buildout and commissioning plan showing how the facility itself is established on Luna.
+- Mission dependency update placing facility construction and commissioning before Luna transport construction.
+- Active-wiki updates for durable facility intent and capability boundaries; record unresolved conflicts in GalaxyGame `NEEDS_REVIEW.md`.
+- Candidate implementation tasks only for gaps confirmed by the audit. Keep this planning task separate from the generic construction pipeline and avoid duplicating its tasks.
+
+## Acceptance criteria
+
+- [ ] The lunar facility is treated as a distinct, smaller installation, not an assumed copy of the L1 shipyards.
+- [ ] The facility buildout is an explicit prerequisite to Luna transport construction.
+- [ ] The plan explains how the initial facility is delivered/assembled/commissioned without assuming it can build itself.
+- [ ] Transport construction requirements are grounded in available craft blueprints and operational data, with unresolved design inputs identified.
+- [ ] HLT servicing is evaluated as a likely additional use, with supported and unsupported service capabilities clearly distinguished.
+- [ ] Construction and HLT servicing are assessed separately even if they share the same facility.
+- [ ] The design uses the reusable construction workflow where supported and models lunar facility limitations separately.
+- [ ] No unsupported dimensions, capacities, production rates, material quantities, costs, crew counts, or dates are invented.
+- [ ] No transport-specific construction engine or duplicate generic mission tasks are introduced.
+- [ ] No application code, blueprints, operational data, or mission JSON is changed as part of this planning task.
+
+## Out of scope
+
+- Designing the Luna transports or finalizing their blueprints and operational-data fits.
+- Implementing the generic L1 craft-construction pipeline.
+- Building or implementing the lunar facility now.
+- Assuming every HLT variant can be serviced by the initial facility.
+- Treating Atlas or other future large craft as a current lunar facility requirement.
+- Replacing the L1 shipyard buildout or making L1 and Luna facilities identical.
