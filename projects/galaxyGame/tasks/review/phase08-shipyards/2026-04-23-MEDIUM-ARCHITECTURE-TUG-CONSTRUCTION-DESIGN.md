@@ -1,63 +1,39 @@
 ---
-name: "Tug Construction System Design"
+name: "Tug Construction System Design — Superseded"
 priority: MEDIUM
 phase: phase10+
 created: 2026-06-21
-status: backlog
+status: superseded
 type: architecture
 ---
 
-# TASK: Tug Construction System Design — Blueprint, Mission Profile, Service Fix
+# SUPERSEDED: Tug Construction System Design
 
-**Priority**: MEDIUM  
-**Phase**: phase10+ (Late Game)  
-**Type**: architecture/design  
-**Created**: 2026-06-21  
+**Disposition:** This task is retained for historical reference only. It is not active backlog, must not be promoted or dispatched, and must not be used as the implementation specification.
 
-## Problem Statement
+**Superseded by:** `projects/galaxyGame/tasks/drafts/l1-large-craft-construction/README.md` and its three task files, especially `03-reusable-mission-task-pattern-and-examples.md`.
 
-The asteroid relocation tug is a large orbital craft built at an L1 station orbital shipyard. It is used for capturing and relocating asteroids — a key late-game industrial activity. Four specs are currently marked `xit` pending this design work.
+## Why it was superseded
 
-**Current**: Tug construction specs exist but are skipped (xit) awaiting design  
-**Expected**: Design document with blueprint content, mission profile structure, material requirements approved before implementation
+The project direction is now to use one generic, data-driven large-craft construction workflow. A build request supplies:
 
-## Evidence of Incompleteness
+- the craft's physical blueprint reference;
+- its separate operational-data reference;
+- the selected capable construction facility/location; and
+- legitimate mission-specific constraints only.
 
-```bash
-grep -n "xit\|skip" galaxy_game/spec/integration/tug_construction_integration_spec.rb 2>/dev/null | head -5
-# Likely shows 4 skipped specs awaiting design approval
-```
+The tug is the first example of that generic workflow, not a reason to build a tug-specific construction engine or mission-task sequence. The cycler is the second data-driven example using the same workflow.
 
-## Files to Review/Create
+## Historical material retained as evidence
 
-| File | Purpose | Key Section |
-|------|---------|-------------|
-| `galaxy_game/app/services/construction/orbital_shipyard_service.rb` | Shipyard construction | Tug bay requirements |
-| `galaxy_game/spec/integration/tug_construction_integration_spec.rb` | Integration spec | xit specs to unmark |
-| `docs/architecture/systems/job_system_mechanics_spec.md` | Job system docs | Design reference |
+The original task proposed a tug-specific three-phase construction mission, developer-supplied material quantities and construction duration, hardcoded shipyard bay/robotic-arm assumptions, a tug-only service implementation, and unblocking old pending integration specs. These are historical proposals, not approved requirements.
 
-## Acceptance Criteria
+The old references to `Construction::OrbitalShipyardService` and `galaxy_game/spec/integration/tug_construction_integration_spec.rb` may be useful during the generic contract/code audit. Recheck the current code and tests before relying on them.
 
-- [ ] Blueprint content approved (materials, quantities, craft_type)
-- [ ] Required facility type defined (orbital shipyard bay count, robotic arms)
-- [ ] Construction time estimate documented
-- [ ] Mission profile with 3 phases designed (capture, relocate, deploy)
-- [ ] Design document ready for implementation by GPT-4.1 or equivalent
+## Required handling
 
-## Implementation Steps
-
-1. Answer design decisions required from developer:
-   - Asteroid relocation tug materials and quantities
-   - Required facility type (orbital shipyard bay count, robotic arms)
-   - Construction time estimate
-   - Category/craft_type value
-2. Design mission profile with 3 phases (capture asteroid, relocate to destination, deploy for mining)
-3. Document design in architecture docs
-4. Unmark xit specs and verify they pass after implementation
-
-## Commit Instructions
-
-```bash
-git add docs/architecture/systems/tug_construction_design.md
-git commit -m "docs: design tug construction system blueprint and mission profile"
-```
+- Do not implement the old task's bespoke service recipe, blueprint values, facility counts, three-phase mission, adaptive parameters, or factory-trait proposal.
+- Do not assume its old tug capability or deployment narrative is authoritative. Use current active wiki and verified code/data.
+- Route any still-valid construction gaps through the generic construction package.
+- Keep tug-specific operational/deployment work in the tug mission plan; only construction mechanics are generalized.
+- No GalaxyGame runtime code, blueprint, operational data, or mission JSON is changed by this disposition.
