@@ -20,13 +20,15 @@ Treat this as a capability and production-expansion plan. Do not make every smel
 
 ## Draft facility references
 
-The current `metal_smelter_facility_bp.json` and `metal_smelter_facility_data.json` are working drafts, not approved designs or locked requirements. The uploaded Nuclear Fuel Reprocessing Facility blueprint and operational data are also draft comparison references.
+The project already has generic structure templates: `structure_blueprint_v1` and `structure_operational_data_v1`. Use these as the established data schemas when reviewing facility definitions; do not infer or invent a new shared shell schema from repeated facility values.
 
-The two facility pairs appear to share a common proposed shell pattern: 40 × 40 m footprint, 15 m height, 850,000 kg mass, matching unit/module slot layouts, a manufacturing rig slot in operational data, four external connection ports, and similar power/data/atmosphere/structural connection definitions. Their specialized processing equipment, safety needs, and material requirements differ.
+The current `metal_smelter_facility_bp.json` and `metal_smelter_facility_data.json` are working drafts, not approved designs or locked requirements. The Nuclear Fuel Reprocessing Facility blueprint and operational data are also draft examples. Their repeated dimensions, slot layouts, and connection values are draft configuration choices, not proof that every facility should have the same shell.
 
-Treat this resemblance as a hypothesis to investigate, not an established generic facility architecture. Audit whether the common shell is intentional, supported by the structure model and implementation, and reusable across facilities. Record mismatches between blueprint and operational data rather than silently reconciling them. In particular, both draft blueprints specify 2,500 kW consumption while their operational data specifies 1,000 kW power-distribution capacity. Do not assume either value is correct.
+Review how each facility should populate the existing templates. The blueprint template covers physical properties, required materials, construction requirements, power requirements, hazard level, and safety requirements. The operational-data template covers operating status, unit/module/rig slots, physical properties, connection systems, external connections, structural systems, and recommended fit. Keep the roles of the two files distinct and check actual implementation expectations before proposing changes.
 
-The future lunar craft-construction facility may use a related shell pattern, but its requirements may differ substantially in assembly bays, craft handling, logistics, maintenance, and service equipment. This task should identify smelter shell and utility requirements that could inform that separate facility assessment without prescribing its design.
+Record mismatches between each draft blueprint and its operational data rather than silently reconciling them. In particular, the smelter draft specifies 2,500 kW operational consumption while its operational data specifies 1,000 kW power-distribution capacity. Determine whether these fields represent different concepts or a genuine incompatibility from the code and service contracts; do not assume either value is correct.
+
+The future lunar craft-construction facility should also use the existing structure templates, with its own facility-specific values and fit. Its requirements may differ substantially in assembly/work areas, craft handling, logistics, maintenance, and service equipment. This task should identify what the existing templates can represent and document genuine schema gaps only where implementation evidence demonstrates them.
 
 ## Established direction
 
