@@ -149,9 +149,11 @@ Do not silently repair the source archive or rewrite its JSON during this review
 
 ## Completion criteria
 
-- The Phobos/Deimos orbital-first track has been reconstructed as the initial Mars-system staging and logistics workstream, with prerequisites and surface interfaces made explicit.
+- The Phobos/Deimos orbital-first track has been reconstructed as the initial Mars-system staging and logistics workstream, with two small starter outposts, provisional game resource profiles, and surface interfaces made explicit.
 - The Mars wiki and supplied archive have been compared against current Luna / Worldhouse intent.
 - Shared principles and Mars-specific adaptations are clearly distinguished.
+- The two starter outposts have distinct but configurable resource, processing, and fabrication assumptions.
+- Natural-cavity assessment and tug-laser excavation are both considered as paths to a protected Worldhouse; current `ExcavatedCavity` code behavior is separated from unimplemented workflow gaps.
 - Legacy phase/order conflicts and unsupported assumptions are recorded rather than silently normalized.
 - Any proposed wiki edits are grounded in the review and verified against current source/code.
 - Follow-up draft tasks are created only for confirmed, separable gaps.
