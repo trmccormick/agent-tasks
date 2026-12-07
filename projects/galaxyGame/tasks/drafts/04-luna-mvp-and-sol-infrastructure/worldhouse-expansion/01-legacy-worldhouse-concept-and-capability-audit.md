@@ -26,7 +26,7 @@ Inspect current wiki intent first, then relevant code/data and historical planni
 - TEU/PVE, regolith-shell printer, I-beam printer, regolith panels and local structural manufacturing.
 - Worldhouse construction segments and reuse of structural elements for reinforcement and enclosure.
 - Historical settlement ideas for workshops/fabrication, medical/lab facilities, bio-nursery/greenhouse areas, daylight piping, grow lighting, dust control, and waste/resource recycling.
-- Existing sealed-volume atmosphere design intent. It is a parked, separate design topic; do not implement it or assume its unresolved design questions are settled by this audit.
+- Existing Worldhouse sealing and gas-retention concepts. Sealing the tube is established strategic intent; the detailed engineering design remains a separate review. Do not confuse sealing/gas capture with initially pressurizing the entire tube.
 
 Historical files and prior concepts are evidence leads only. Recent active wiki intent and actual code/data take precedence. Do not revive old population limits, mission ordering, economic triggers, hardware counts, or unsupported architecture simply because they appear in an older document.
 
@@ -62,5 +62,6 @@ Historical files and prior concepts are evidence leads only. Recent active wiki 
 - [ ] Existing Worldhouse/lava-tube concepts are reviewed before proposing new designs.
 - [ ] Implemented capability is distinguished from planned or historical concept.
 - [ ] Existing structure templates and reusable assets are identified; no new generic shell schema is invented.
-- [ ] Sealed-volume atmosphere work remains a separately scoped design topic.
+- [ ] Tube sealing and gas retention are treated as established Worldhouse intent; detailed engineering remains a design topic.
+- [ ] Luna's initial Worldhouse is not assumed to be filled to habitat pressure; vented gases are captured and recycled, with only a possible slight ambient atmosphere.
 - [ ] No code, wiki, mission JSON, blueprints, operational data, or Rake files are changed.
