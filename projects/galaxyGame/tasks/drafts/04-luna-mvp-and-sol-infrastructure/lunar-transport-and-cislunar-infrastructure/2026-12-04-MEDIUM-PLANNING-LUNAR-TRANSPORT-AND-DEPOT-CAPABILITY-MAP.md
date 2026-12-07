@@ -48,6 +48,14 @@ Classify each task's actual state changes, input files, dependencies, and test c
 4. Existing code, blueprint, operational-data, Rake, and test references.
 5. Candidate implementation feature boundaries; one future phase per coherent feature and one branch per phase.
 
+
+
+## Iterative review boundary
+
+This is an initial capability-mapping pass, not a final tuned mission design. Haiku's tuning of the existing `missions_v2` material yesterday is the current baseline; preserve that work and review it in context rather than rebuilding the structure. Review the supplied V1 L1 construction profiles and their component plans incrementally to determine which capabilities and stages are genuinely required, reusable, optional, superseded, or still unresolved. Claude's L1/shipyard blueprint work is not complete, so do not freeze blueprint-dependent quantities, materials, equipment, crew, schedules, costs, or success criteria. Record open questions and evidence, then derive additional focused Qwen tasks as real gaps emerge. Do not try to finish every profile or resolve every V1 discrepancy in this pass.
+
+The current `missions_v2` folder is the working source. Follow its existing `mission_plans/`, `phases/`, `profiles/`, `tasks/`, and `manifests/` organization and inspect actual code/path resolution. Treat current files as first-pass mission material under ongoing tuning, not as final specifications. Reuse the existing task library; create or revise generic reusable tasks only where review demonstrates a genuine gap. Do not use the removed, unauthorized HLT Prototype Demonstrator as a reference.
+
 ## Acceptance criteria
 
 - L1 Depot is first, near-LEO Depot second and identical in design, L1 shipyards third.
