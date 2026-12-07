@@ -14,7 +14,7 @@ project: GalaxyGame
 
 Identify the shared infrastructure required to support multiple structures and growing settlement activity inside the Marius Hills lava tube.
 
-This task is about infrastructure shared across the settlement, not the detailed design of every internal building. It must distinguish the natural protection of the lava tube, the initial inflatable habitat environment, and any future engineered Worldhouse environment.
+This task is about infrastructure shared across the settlement, not the detailed design of every internal building. The lava tube is intended to be sealed as a gas-retaining Worldhouse, but the initial Luna environment is not intended to be bulk-pressurized to habitat conditions. Distinguish the shared low-pressure volume from independently pressurized habitats and specialized enclosures.
 
 ## Infrastructure areas to assess
 
@@ -22,7 +22,7 @@ This task is about infrastructure shared across the settlement, not the detailed
 - **Structural protection and reinforcement:** local stabilization, sealing work, support structures, barriers, and interfaces with the lava-tube construction equipment.
 - **Power distribution:** generation interfaces, distribution, storage, redundancy, load growth, and connections to individual structures.
 - **Thermal management:** heat collection, distribution, storage, and rejection; assess shared systems versus facility-specific equipment.
-- **Atmosphere and pressure management:** identify requirements and design dependencies, but do not settle or implement the parked sealed-volume atmosphere concept in this task.
+- **Gas capture, retention, and atmosphere management:** plan for sealing the tube so vented gases from habitation, life support, and industrial activity can be captured rather than lost. On Luna, imported gas is too costly initially to fill the tube; the early shared environment may remain at very low pressure and gradually develop only a slight atmosphere. Include capture, storage, recycling, monitoring, leak management, and interfaces to independently pressurized spaces.
 - **Water and life-support distribution:** storage, treatment, recycling, oxygen, water, and interfaces to habitat and agriculture systems.
 - **Data and communications:** shared network infrastructure, monitoring, controls, and links to surface/orbital communications.
 - **Fire, contamination, and emergency separation:** compartmentation, isolation, safe shutdown, emergency access, and separation of industrial, medical, and biological functions.
@@ -53,7 +53,7 @@ It must not:
 4. Evaluate expansion, redundancy, isolation, maintenance access, and safe failure behavior at a conceptual level.
 5. Reconcile existing Worldhouse and lava-tube construction ideas with current implementation.
 6. Identify interfaces to the regolith production, smelter/material recovery, lunar construction facility, surface power, storage, and cargo/logistics workstreams.
-7. Record the sealed-volume design questions as a dependency or separate design task; do not expand scope into implementation.
+7. Record the detailed engineering questions for tube sealing, gas capture/retention, monitoring, leak management, and safety as design work. Treat sealing as the baseline; do not expand scope into implementation.
 8. Identify missing shared infrastructure capabilities only where a real candidate structure or existing system requires them.
 
 ## Deliverables
@@ -62,14 +62,15 @@ It must not:
 - Separation of settlement-wide systems from structure-specific systems.
 - Interface map for power, thermal, data, atmosphere, water, access, logistics, and safety.
 - Expansion and isolation considerations.
-- Explicit sealed-volume design questions and dependency record.
+- Explicit tube-sealing and gas-retention engineering questions, plus interfaces to independently pressurized spaces.
 - Evidence-based gaps and candidate follow-up tasks.
 
 ## Acceptance criteria
 
 - [ ] The tube, starter inflatables, individual structures, and shared utilities are treated as distinct layers.
-- [ ] No assumption is made that the whole tube is already sealed or pressurized.
-- [ ] Parked sealed-volume design intent is respected and not treated as implemented.
+- [ ] Tube sealing and gas retention are treated as established intent, not optional.
+- [ ] No assumption is made that the whole tube is initially pressurized to habitat conditions; Luna's initial shared volume may be very low pressure with only captured/retained vent gases.
+- [ ] Detailed sealing/gas-retention engineering is identified for review and not treated as already implemented.
 - [ ] Existing connection and structure schemas are reused where possible.
 - [ ] No unsupported pressure, thermal, power, throughput, or safety values are invented.
 - [ ] No code, wiki, mission JSON, blueprints, operational data, or Rake files are changed.
