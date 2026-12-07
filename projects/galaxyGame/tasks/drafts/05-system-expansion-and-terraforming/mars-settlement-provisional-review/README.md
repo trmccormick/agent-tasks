@@ -27,6 +27,9 @@ Do not create or promote implementation tasks, rewrite mission profiles, assume 
 
 ## Current provisional framing
 
+**Important development relationship: Mars orbital foothold first.** The Mars program begins with arrival from the Earth/Luna network into Mars orbit and establishment of the Phobos/Deimos orbital-support track before relying on the surface settlement track. Treat this as a major early workstream, not a later optional appendix. The two moons provide the first Mars-system staging, logistics, and infrastructure opportunity; their exact facility roles, construction sequence, and any repositioning remain to be reconciled with the archive and current tug/Atlas capabilities. Do not assume either moon must be moved, converted wholesale, or assigned a fixed role before the review.
+
+- **Orbital foothold:** Review the coordinated Phobos and Deimos development track as the first Mars-system destination after Earth/Luna departure: arrival and staging, communications, transfer/cycler interfaces, depot and cargo handling, crew staging, local resource assessment, construction/repair capability, and links to later surface operations. Evaluate the moons individually and as a system; preserve the historical Phobos/Deimos concepts as candidates, not finalized role assignments.
 - **Initial foothold:** The archive's Noctis Labyrinthus lava-tube outpost is the closest Mars parallel to the Luna protected underground settlement pattern. Site suitability, access, sealing, and available resources still require assessment.
 - **Worldhouse:** Valles Marineris is a separate large engineered enclosure concept. It is not simply a larger lava tube, and it should not be conflated with the first crew habitat.
 - **Shared construction principles:** Reuse the general lifecycle of enclosure, sealing and validation, pressure establishment, gas inventory, conditioning, and maintenance. Adapt materials and construction methods to Mars.
@@ -34,7 +37,7 @@ Do not create or promote implementation tasks, rewrite mission profiles, assume 
 - **Lighting:** Apply the reusable combination of photovoltaic generation, natural daylight collection/distribution, and artificial lighting. Mars's roughly 24-hour-39-minute solar day makes a managed near-Earth interior schedule comparatively straightforward, but dust, seasons, terrain, and underground locations still affect natural light and power.
 - **Power and thermal systems:** Evaluate early power using technologies actually available at that stage. Do not assume fusion is an initial utility. Account for Mars-specific solar intensity, dust, storage, nuclear options, heat recovery, and heat rejection.
 - **Local resources vs. planetary imports:** Keep settlement water, oxygen, construction materials, and methalox production separate from the much larger imported gas and water flows proposed for planetary terraforming.
-- **Orbital architecture:** Phobos/Deimos facility roles and repositioning remain under review in the maintained Mars wiki. Do not turn the legacy dual-moon plan into a mandatory prerequisite.
+- **Orbital architecture:** The early Phobos/Deimos orbital-support track is a planned first stage of Mars-system arrival and logistics. The review must recover its intended facilities and dependencies from the archive. Moon repositioning, exact facility allocation, and whether every legacy orbital concept remains valid are separate decisions; do not conflate those open questions with whether orbital infrastructure is needed first.
 
 ## First review task
 
