@@ -11,9 +11,15 @@ This is a later Earth-led vehicle and remote-harvesting workstream, pursued in p
 - Track the actual captured atmospheric mixture and its constituent masses.
 - Determine downstream separation, storage, and processing requirements from verified composition and operational data.
 
+## Cross-generation volatile-handling intent
+
+Carry forward the original harvester operating philosophy into HLT Mk3: onboard processing is limited to extracting and retaining the fuel and operational reserves the craft needs for its mission and return journey. The craft is not a mobile bulk refinery. Capture the actual Titan atmospheric mixture, process only what is required for onboard fuel, and retain other recoverable volatile constituents as cargo for return to Luna. Preserve each constituent's identity and mass through processing, storage, transit, and offload. Do not discard useful remaining volatiles merely because they are not the immediate fuel target.
+
+At Luna, offload the retained mixed-volatile cargo into receiving storage for the shared Gas Separator and product tank farm. The separator routes recovered constituents to compatible tanks; if suitable product storage is unavailable or full, retain the constituent in mixed-volatile storage subject to available capacity. Titan's actual mixture and delivered constituent masses determine which product tanks are useful and whether Luna should expand the tank farm.
+
 ## Design boundaries
 
-Review long-duration transit, thermal and cryogenic management, storage losses, extraction throughput, propellant use, cargo handling, and the intended delivery route. Do not assume Titan delivers only methane, a fixed gas ratio, or a directly usable fuel product without verified processing.
+Review long-duration transit, thermal and cryogenic management, storage losses, extraction throughput, limited onboard fuel processing, propellant use, cargo handling, and the intended return route to Luna. Do not assume Titan delivers only methane, a fixed gas ratio, or that all captured hydrocarbons are directly usable as fuel without verified processing.
 
 No HLT Mk3 blueprint, mission profile, payload, or implementation is authorized by this folder. Reconcile the current wiki and code before defining an implementation phase.
 ## Parallel development and economic purpose
