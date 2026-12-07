@@ -43,6 +43,10 @@ Do not create or promote implementation tasks, rewrite mission profiles, assume 
 - **Local resources vs. planetary imports:** Keep settlement water, oxygen, construction materials, and methalox production separate from the much larger imported gas and water flows proposed for planetary terraforming.
 - **Orbital architecture:** Phobos and Deimos remain in place as mining outposts; a separate Mars-orbit depot and station are built using the Earth–L1 pattern. The review should recover detailed dependencies and resource/facility requirements, not reopen the settled no-relocation or separate-infrastructure decisions.
 
+## Survey foundation dependency
+
+The [Astronomy and Survey Foundation](../astronomy-and-survey-foundation/README.md) is the shared prerequisite for finalizing the Phobos/Deimos outpost architecture. The [Phobos and Deimos Starter Mining Outposts](02-phobos-deimos-mining-outposts.md) draft remains downstream and provisional: survey findings must drive each moon's resource and site plan. Do not duplicate survey architecture in this Mars review folder or finalize either moon's extraction/processing manifest before the shared capability is available.
+
 ## First review task
 
 See [01 — Mars Settlement and Worldhouse Review](01-mars-settlement-and-worldhouse-review.md).
