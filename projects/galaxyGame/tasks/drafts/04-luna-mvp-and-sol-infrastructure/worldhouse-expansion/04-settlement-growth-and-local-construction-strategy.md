@@ -18,7 +18,9 @@ This is a capability and investment plan, not a fixed mission deployment sequenc
 
 ## Established direction
 
-- Inflatable modules are the initial crew habitat units.
+- Inflatable modules are the initial independently pressurized crew habitat units.
+- The lava tube is intended to be sealed as a gas-retaining Worldhouse, not initially filled to habitat pressure. On Luna, imported gas is too costly for bulk pressurization; capture and recycle gases vented by settlement activity, with only a possible slight ambient atmosphere developing over time.
+- Evaluate which internal structures can operate in that shared low-pressure environment and which need their own sealed or controlled atmosphere.
 - The settlement may later add purpose-built structures inside the sealed, gas-retaining lava tube. This does not imply that the shared tube volume is initially pressurized to habitat conditions.
 - Early regolith use includes site leveling and suitable feedstock for existing 3D-printing capabilities; neither should depend on the smelter.
 - Existing PVE/TEU capabilities already cover regolith handling and oxygen production. Do not create a duplicate general mining system.
