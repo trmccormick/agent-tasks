@@ -5,49 +5,55 @@
 
 ## Purpose
 
-Define the first practical development stage for Phobos and Deimos as two distinct, small mining outposts in their existing Mars orbits. The goal is a playable, internally consistent game plan—not a claim that real deposits or engineering details are known.
+Define the first practical development stage for Phobos and Deimos as two small mining outposts in their existing Mars orbits. Use the Luna settlement/outpost pattern as a starting capability baseline, adapted to the two moons and their survey findings. The goal is a playable survey-driven development loop, not a predetermined resource manifest.
 
-Use explicit, tunable game-world composition assumptions so the AI Manager can make concrete development choices. Revisit quantities and recipes during balancing without requiring a new architecture.
+## Survey-first resource and site characterization
 
-## Starting game-world resource profiles
+Do not assign Phobos or Deimos fixed resource compositions in advance. Their actual game-world resource distributions and what is initially known about them are separate concerns. The survey loop supplies the missing knowledge.
 
-These are intentional gameplay assumptions, not assertions about confirmed real-world composition.
+Survey missions should progressively reveal or characterize:
 
-- **Phobos:** mixed rocky/silicate feedstock, iron/nickel-bearing material, and some water-/volatile-bearing deposits. Give it a balanced mining profile that supports modest mineral/metal processing and basic fabrication.
-- **Deimos:** more carbon-/volatile-rich material, water-bearing deposits, and some rocky/mineral feedstock, with less emphasis on bulk metal production. Give it a profile suited to volatile extraction, separation, storage, and limited fabrication.
+- Body and local-site composition.
+- Deposit locations, resource types, concentrations/grades, and depth.
+- Estimated deposit quantity and accessible/extractable amount.
+- Terrain, surface material, slopes, hazards, and operating conditions.
+- Natural cavities, voids, sheltered areas, and candidate Worldhouse sites.
+- Confidence, uncertainty, conflicting observations, and provenance of findings.
 
-Keep exact abundance, accessibility, grade, and extraction yield configurable. Do not assign unsupported precision or assume the two moons have identical resource mixes.
+Preserve raw observations separately from accepted discoveries and active world values. Survey results become persistent information for follow-on operations and AI Manager planning. A survey characterizes or discovers a deposit; it does not create the physical resource. Extraction must draw down the authoritative geological inventory.
 
-## Shared starter-outpost capabilities
+The exact division of responsibility between StarSim/world generation, survey missions, AI Manager, and any resource/discovery service remains an implementation question. Existing design notes describe both initial resource distributions and survey-triggered discovery/placement as possibilities; inspect and reconcile those notes rather than assuming the pipeline is already implemented.
 
-Both outposts begin small and build incrementally. The baseline capability set should include:
+## Starter outpost baseline
 
-- Survey/prospecting and site selection.
+Both moons receive a small initial outpost, using the Luna pattern as a starting baseline for capabilities rather than copying its exact manifest or sequence. Initial capabilities should be sufficient to conduct follow-up surveys and begin limited operations:
+
+- Survey/prospecting and site characterization.
 - Communications and navigation support.
 - Local power generation, distribution, and thermal management.
-- Robotic excavation, collection, and material handling.
-- Sorting/separation and limited pilot processing.
+- Robotic access, excavation, collection, and material handling.
+- Basic sorting and limited pilot processing.
 - Storage for raw materials, processed products, and operational supplies.
 - Maintenance, repair, spare parts, and modest fabrication.
-- Cargo handling and transfer to Mars-orbit logistics.
+- Cargo handling and transfer to the separate Mars-orbit logistics network.
 
-The outposts should be able to repair equipment and fabricate selected simple components or infrastructure parts when the required feedstock and recipes are available. They are not initially full refineries, shipyards, or large settlements.
+Keep initial processing and fabrication deliberately limited. The outposts should support repairs and incremental growth, not begin as full refineries, shipyards, or large settlements.
 
-## Moon-specific emphasis
+## AI Manager adaptation after survey
 
-- **Phobos:** prioritize mixed mineral extraction, modest metal/mineral concentration or refining, and fabrication of selected structural/mechanical parts where the assumed feedstock supports it.
-- **Deimos:** prioritize water/volatile extraction and separation, storage/transfer, carbon-bearing material handling, and fabrication of selected consumables or simple components where supported.
-- Both may share equipment classes, but do not force identical manifests, throughput, or facility layouts. The AI Manager should select modules based on the resource profile and local operating needs.
+The AI Manager should use survey discoveries and operational constraints to choose each moon's next development steps. It may select different extraction targets, processing modules, fabrication capability, storage, or site layouts for Phobos and Deimos. Do not predetermine which moon is richer in metals, volatiles, water, or any other resource.
+
+Use the supplied Luna, Psyche, Puck, Rhea, Ceres, and Ariel examples as a library of candidate capabilities and patterns. Reuse appropriate functions, not complete architectures. Compare alternatives against discovered resources, accessibility, expected yield, equipment and transport cost, power/thermal needs, maintenance, and strategic value.
 
 ## Protected work and living volume
 
-Assess natural cavities or sheltered terrain first, but do not make their availability a prerequisite.
+Use survey results to assess natural cavities, sheltered terrain, and potential excavation sites. A suitable natural cavity is preferred when the survey supports its use, but it is not a prerequisite for a protected outpost.
 
-If no suitable natural cavity is available, allow the small-body tug's hollowing laser to excavate a purpose-built cavity in the host moon. The excavated cavity can become the enclosed volume for a Worldhouse after structural assessment, access installation, reinforcement as needed, sealing, pressure testing, and commissioning.
+If no suitable natural cavity or sheltered site is available, allow the small-body tug's hollowing laser to excavate a purpose-built local cavity in the host moon. This is local site preparation, not whole-moon hollowing or conversion. The cavity may become a Worldhouse after structural assessment, access installation, reinforcement as needed, enclosure, sealing, pressure testing, and commissioning.
 
-Review `CelestialBodies::Features::ExcavatedCavity` as the current implementation reference. It models host-body association, dimensions/estimated volume, rotation-related structural stress, suitability/cost adjustments, advantages/challenges, and pressurization eligibility when enclosed and all openings are sealed. Verify whether the tug hollowing operation and the construction/sealing lifecycle are implemented elsewhere before proposing new runtime work.
+Review `CelestialBodies::Features::ExcavatedCavity` as the current implementation reference. It models host-body association, dimensions/estimated volume, rotation-related structural stress, suitability/cost adjustments, advantages/challenges, and pressurization eligibility when enclosed and all openings are sealed. Verify whether tug-laser excavation and the construction/sealing lifecycle are implemented elsewhere before proposing new runtime work.
 
-The Worldhouse is the environmental enclosure; workshops, processing equipment, storage, life support, and other internal facilities remain separate structures/assets. Hollowing is local cavity construction, not whole-moon conversion.
+The Worldhouse is the environmental enclosure; workshops, processing equipment, storage, life support, and other internal facilities remain separate structures/assets.
 
 ## Relationship to Mars orbital infrastructure
 
@@ -57,22 +63,20 @@ The Worldhouse is the environmental enclosure; workshops, processing equipment, 
 - Do not require Atlas or moon relocation for this plan.
 - Cyclers remain transport and temporary staging assets, not permanent stations.
 
-## Design references
-
-Use Luna, Psyche Mining Hub, Puck Conversion Hub, Rhea Resource Extraction, Ceres, and Ariel as a library of candidate capabilities and patterns. Reuse appropriate functions, not complete architectures. Luna's resource chain and construction assumptions are not automatically transferable.
-
 ## Expected result
 
-1. A concise Phobos starter-outpost capability and development plan.
-2. A concise Deimos starter-outpost capability and development plan.
-3. A shared-versus-moon-specific capability matrix.
-4. A configurable resource/processing/fabrication assumption set suitable for later game data.
-5. A natural-cavity versus hollowed-cavity decision flow, including the Worldhouse sealing and commissioning steps.
-6. A short implementation gap list grounded in current code, without changing runtime code, blueprints, or mission JSON.
+1. A small starter-outpost plan for each moon using a shared baseline capability set.
+2. A survey-to-discovery data flow that distinguishes unknowns, observations, accepted discoveries, and authoritative geological inventory.
+3. A shared-versus-moon-specific capability matrix driven by survey findings, not assumed compositions.
+4. A configurable process for the AI Manager to select extraction, processing, and fabrication modules after discoveries.
+5. A natural-cavity versus tug-hollowed-cavity decision flow, including Worldhouse sealing and commissioning.
+6. A short implementation gap list grounded in current code and design notes, without changing runtime code, blueprints, or mission JSON.
 
 ## Constraints
 
-- Treat composition profiles as game assumptions and label them clearly.
+- Do not hard-code Phobos or Deimos resource composition in this plan.
+- Clearly distinguish intended survey gameplay from implemented runtime behavior.
+- Do not assume lunar-style regolith or copy Luna's resource chain unchanged.
 - Keep this a draft planning task; do not promote or dispatch it.
 - Do not modify mission profiles, runtime code, blueprints, or operational data.
 - Do not invent precise resource percentages, production rates, cavity dimensions, pressure targets, or laser performance.
