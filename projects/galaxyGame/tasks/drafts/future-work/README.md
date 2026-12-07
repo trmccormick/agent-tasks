@@ -83,6 +83,18 @@ Future draft: [Survey-Driven Body Characterization and Resource Discovery](2026-
 
 Do not assign fixed compositions to Phobos or Deimos, dispatch this draft, or treat survey/discovery ownership as implemented. First audit and reuse existing code, reconcile generation versus discovery ownership, and define a bounded end-to-end vertical slice.
 
+### Shared astronomy and planetary-science package — architectural option
+
+**Status:** Future investigation draft created; no extraction decision made.
+
+A shared managed package could let StarSim and future survey capabilities reuse stable astronomy and planetary-science code. This is not a commitment to create a gem or separate repository. First inventory existing code and completed work, including `Astronomy::BaseTapClient`, `Astronomy::Result`, SIMBAD and NASA Exoplanet Archive clients, and the shared-services integration-boundary documentation. The TAP base/provider clients have isolated specs, but live-provider compatibility and consumer integration remain open; do not treat them as fully validated or rebuild them.
+
+The investigation must wait until current StarSim implementation/stabilization work settles. It must trace candidate shared code to actual callers/tests, separate scientific/domain logic from StarSim generation and GalaxyGame gameplay ownership, compare an internal library with an in-repository or separately versioned package, and recommend extraction only where evidence supports it.
+
+Future draft: [Shared Astronomy and Planetary-Science Package Investigation](2026-12-07-MEDIUM-ARCHITECTURE-SHARED-ASTRONOMY-PLANETARY-SCIENCE-PACKAGE-INVESTIGATION.md)
+
+The survey-driven characterization draft references this investigation as an option, not a prerequisite. No package implementation or consumer changes are authorized.
+
 ## Other StarSim-adjacent future work
 
 ### Wormhole generation and network systems
