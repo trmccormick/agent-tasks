@@ -16,12 +16,16 @@ The wiki holds durable design detail. Task files identify bounded reviews, depen
 
 ## Work items
 
+3. [Lazy resource materialization and RSpec coverage](2026-12-07-HIGH-IMPL-LAZY-RESOURCE-MATERIALIZATION-AND-RSPEC-COVERAGE.md) — validate and, if needed, implement deterministic lazy deposit-record materialization before Luna PSR ice mining depends on it.
+
 1. [Survey-driven body characterization and resource discovery](2026-12-07-HIGH-FEATURE-SURVEY-DRIVEN-BODY-CHARACTERIZATION-AND-RESOURCE-DISCOVERY.md) — audit and reconcile existing generation, deposit, survey, inventory, mission, and AI Manager capabilities; derive a bounded implementation plan.
 2. [Shared astronomy and planetary-science package investigation](2026-12-07-MEDIUM-ARCHITECTURE-SHARED-ASTRONOMY-PLANETARY-SCIENCE-PACKAGE-INVESTIGATION.md) — determine whether genuinely shared StarSim/scientific code warrants a managed package or should remain an internal library.
 
 These are read-only planning investigations. They may proceed together after current StarSim work settles. The package investigation is an architectural option, not a prerequisite to survey implementation: use the least complex shared-code arrangement that meets demonstrated needs.
 
 ## Sequence and coordination
+
+- Before Luna PSR ice mines depend on lazy deposit materialization, complete the focused materialization/RSpec task (or document that the behavior already exists and is adequately tested). This is an earlier dependency than Phobos/Deimos outpost implementation.
 
 - Wait for current StarSim implementation/stabilization work to settle. Do not create parallel work on the same generator paths or shared files. Inspect its completed code, tests, decisions, and handoff before planning downstream changes.
 - Astronomy::BaseTapClient, Astronomy::Result, and provider clients exist with isolated specs, but are new/incompletely validated. Live-provider compatibility and consumer integration must be verified; do not describe them as production-ready or recreate them.
