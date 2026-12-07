@@ -31,7 +31,7 @@ The work should draw from useful existing GalaxyGame ideas and assets, reconcile
 2. **02 — Internal structure portfolio:** define the candidate structures the settlement may need, grouped into expected needs and optional expansion.
 3. **03 — Worldhouse shared infrastructure:** map common utilities, gas capture/retention, environmental systems, access, safety, logistics, and interfaces that support multiple internal structures. Treat tube sealing as established intent while reviewing its technical implementation; do not assume bulk pressurization.
 4. **04 — Growth and local construction strategy:** assess how structures and supporting infrastructure can be added over time using imported enabling equipment and progressively local materials/manufacturing.
-5. **05 — Lava-tube construction and sealing:** plan the physical work to prepare, enclose, seal, pressure-test, and commission the Marius Hills lava tube as a gas-retaining Worldhouse. This fills a gap not covered by the current Luna base-establishment phases.
+5. **05 — Lava-tube construction and sealing:** plan the physical work to prepare, enclose, seal, pressure-test, and commission the Marius Hills lava tube as a gas-retaining Worldhouse. This fills a gap not covered by the current Luna base-establishment phases. The staged panel concept is a first basic transparent layer, followed later by a higher-quality second layer with an air gap; Mars is the more-developed example, but the same approach is intended for Luna.
 
 These are related planning tasks, not four sequential implementation phases. Work can overlap where useful. The output should identify real dependencies and leave optional investments independently selectable.
 
