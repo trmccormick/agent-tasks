@@ -42,7 +42,10 @@ Treat this as the first major Mars-system development track after departure from
 
 - Reconstruct the archive's orbital-establishment profile, manifest, and Phobos/Deimos phases as a connected program. Follow actual file dependencies rather than the README's potentially shifted phase numbering.
 - Identify the intended arrival, staging, communications, cargo handling, crew staging, propellant/depot, repair/construction, resource-processing, and transport-transfer capabilities.
-- Recover the resource and operational differences between Phobos and Deimos, while preserving the confirmed shared role: both remain in place and are developed as mining outposts. Their exact mining portfolios, equipment, and output logistics can differ.
+- Recover what the source material actually establishes about Phobos and Deimos, and identify what remains unknown about their resource composition and accessible materials. Both remain in place as mining outposts, but their mining portfolios, equipment, and output logistics can differ.
+- Compare the supplied Psyche Mining Hub, Puck Conversion Hub, and Rhea Resource Extraction examples as alternative architectures. Treat the Luna outpost as another candidate pattern, not the default.
+- Evaluate common capabilities separately from facility architecture: survey, access, communications, power, robotics, extraction, processing, storage, utilities, and export logistics may be reusable, while the chosen arrangement and sequence should depend on local conditions.
+- Do not assume Phobos or Deimos has lunar-style regolith, or that lunar regolith processing, panel production, or construction methods transfer unchanged. Identify evidence needed before selecting surface-material handling or construction methods.
 - Evaluate both moons as distinct sites and as a coordinated orbital network. Identify which functions need to exist before surface deployment and which can be developed later or in parallel.
 - Establish how the orbital foothold supports robotic precursor missions and cargo/crew delivery to the Mars surface, including interfaces with cyclers and transfer vehicles. Cyclers remain transport and temporary staging assets, not permanent stations.
 - Do not relocate Phobos or Deimos, convert either moon into the orbital depot/station, or make Atlas a prerequisite for this Mars plan. Treat legacy relocation and whole-moon conversion profiles as historical alternatives that are superseded for the selected Mars architecture.
@@ -68,7 +71,7 @@ Treat this as the first major Mars-system development track after departure from
 
 ### 4. Shared materials and manufacturing
 
-- Compare Mars regolith panel and printed I-beam use with the shared Luna design intent: depleted regolith is abundant feedstock, but additives and material variants depend on application and local availability.
+- Compare Mars regolith panel and printed I-beam use with the shared Luna design intent, while keeping it specific to Mars evidence. Do not transfer the lunar assumption that depleted regolith is abundant feedstock to Phobos or Deimos. For the moons, first establish what surface materials are present, accessible, and suitable for processing before proposing regolith-derived panels or printed structural members.
 - Separate basic regolith panels and structural members from transparent glass/metal glazing and higher-performance composite/aerogel assemblies.
 - Review the silica, iron/steel, rare-earth, CNT, and titanium/composite manufacturing claims as separate material/process chains.
 - Determine which are local Mars capabilities, which depend on imported equipment or feedstock, and which are legacy speculative claims.
@@ -127,7 +130,7 @@ Do not silently repair the source archive or rewrite its JSON during this review
 
 - Active wiki is the design-intent source. Code wins for claims about current implementation.
 - Treat the supplied Mars archive as historical design material, not current authority.
-- Reuse Luna's general settlement and Worldhouse principles without forcing Luna's exact site, hardware, resource chain, or construction order onto Mars.
+- Treat Luna's settlement/outpost architecture as one reusable option, not a universal template. Reuse general capabilities where appropriate, but do not force Luna's site, hardware, surface-material assumptions, resource chain, or construction order onto Mars or its moons.
 - The Worldhouse is an engineered environmental volume; it is not automatically one giant building, and its internal facilities remain separate structure assets.
 - Do not conflate local habitat pressurization with global planetary atmospheric enrichment.
 - Keep decisions and implementation options open where the source material does not resolve them.
