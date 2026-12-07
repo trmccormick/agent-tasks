@@ -34,6 +34,27 @@ The Luna mission Rake is a useful integration reference because it currently per
 9. Refactor the Luna Rake to call the generic engine loading path where practical. Keep settlement bootstrap, inventory seeding, mission-specific setup, test fixtures and mission-specific verification in the Rake or their proper domain services.
 10. Add focused tests for profile loading, plan/phase/task/manifest reference resolution, invalid/missing references, path boundaries, ordering, and backward compatibility. Add a focused integration test proving the Luna demonstration can use the generic loader without depending on Rake-only file-resolution logic.
 
+## Historical engine work to reconcile before implementation
+
+Do not treat this loader task as a blank-slate engine redesign. Review these earlier records and verify their current code/wiki status before adding scope:
+
+- **V2.1 parameter interpolation:** The 2026-07-05 V2 design review explicitly identified `$variable` interpolation as unsupported by the then-current engine and required a resolution pass before execution. The July 6 canonical path-resolution task explicitly left parameter interpolation as a separate future engine task. Inspect current profiles/tasks and determine whether they use runtime parameters or interpolation tokens. If still required, define its inputs, supported fields, precedence and validation; keep it a separately testable concern rather than burying it in file loading.
+- **Mission-plan DAG:** The July 6 implementation explicitly excluded DAG execution changes. Current session guidance states DAG dependencies belong in `mission_plans/`, not phase/task files. Verify whether the engine currently consumes the plan's dependency/order declarations or merely loads phase references. Loading a plan and scheduling its DAG are distinct capabilities. Do not implement DAG scheduling in this loader task unless the agreed contract makes it inseparable; otherwise propose a separate bounded follow-up.
+- **Asset reservation/locking:** A November 21 V2.1 planning discussion included exclusive asset locking. No corresponding tracked implementation task was located in this search. Check the current wiki, engine, asset/inventory reservation services and tests for an existing equivalent. Record whether this remains a requirement, is already covered, or needs a separate task. Do not invent a lock model as part of profile loading.
+- **LegacyPortAdapter:** The June 24 implementation task is recorded completed, and current session guidance says the adapter is implemented production code. Do not reimplement or migrate it as part of this task.
+- **Hub bus routing / `register_to_bus`:** The July 1 hub-routing task records completion on July 2, including the engine action and 13/13 Luna Rake result. Treat this as prior completed work; verify only if current code or tests show a regression.
+- **July 6 V2 canonical implementation:** Its approved scope was path constants and Luna Rake path resolution, explicitly excluding engine changes, interpolation, LegacyPortAdapter, and DAG execution. It did not establish that the engine generically loads a profile → mission plan → phases → task references.
+
+Relevant historical sources:
+- `summaries/2026-07-05-V2-DESIGN-REVIEW-FEEDBACK-FOR-GEMINI.md`
+- `tasks/completed/2026-07/2026-07-06-HIGH-PROFILES-V2-CANONICAL-IMPLEMENTATION.md`
+- `tasks/completed/2026-06/2026-06-24-HIGH-ARCHITECTURE-LEGACY-PORT-ADAPTER-IMPLEMENTATION.md`
+- `tasks/completed/2026-07/2026-07-01-HIGH-ARCHITECTURE-HUB-BUS-ROUTING.md`
+- `summaries/2026-07-07-HANDOFF-V2-MISSION-SYSTEM-TASK-CLEANUP.md`
+- `SESSION_GUIDANCE.md` (especially the locked V2 structure and LegacyPortAdapter/DAG decisions)
+
+Deliver a short disposition table in the loader task's synthesis report: **pull into this task / separate follow-up / already implemented / no longer required / needs owner decision**. Do not automatically absorb every historical proposal into this loader task.
+
 ## Design guardrails
 
 - The approved active wiki and schema/template task are the authority for the intended structure; the Rake is evidence of current behavior, not a schema by itself.
