@@ -1,0 +1,59 @@
+# V2 mission profile loading and authoring cleanup
+
+**Status:** Draft package — planning only; not approved for backlog promotion or dispatch.
+
+## Purpose
+
+Recent V2 mission work exposed a mismatch between the intended file-based mission structure, the profile/template guidance, and what `TaskExecutionEngineV2` currently loads. The Luna mission Rake contains a working example of some V2 profile/plan/phase resolution, but also contains mission-specific setup and hardcoded behavior that must not become generic engine behavior.
+
+This package separates the correction into three bounded tasks:
+
+1. **Confirm and clarify the canonical V2 authoring contract.** Inspect the actual templates, current Luna files, engine, Rake, and wiki; then clarify the template/wiki so agents know what belongs in each file.
+2. **Add generic V2 profile loading to `TaskExecutionEngineV2`.** Move only the reusable loading and reference-resolution responsibilities into the engine; do not copy Luna-specific execution setup.
+3. **Audit and correct the mission V2 files created/tuned during the recent Haiku pass.** Preserve valid work, identify structural/semantic mismatches against the confirmed contract, and correct only supported findings.
+
+## Intended structure to confirm
+
+The expected separation is:
+
+- **Profile:** mission identity, objective, target/context, constraints and references to the mission plan; not a container for duplicated phase/task definitions when using the file-based V2 structure.
+- **Mission plan:** the mission's phase sequence/organization and references to phase definitions.
+- **Phase:** a bounded stage that references reusable task definitions and expresses its own phase-level dependencies/conditions.
+- **Manifest:** the mission's required hardware/resources/capabilities and other supported execution inputs, using the established manifest contract.
+- **Task:** a reusable operation definition; mission-specific choices/configuration should reference or parameterize it rather than create near-duplicate mission-only task definitions.
+
+This is a working hypothesis to verify against the current local templates, Luna fixtures, code, tests and active wiki before treating it as canonical. Do not impose a new schema based only on this summary.
+
+The current repository has shown mixed profile styles (including an older profile with inline phases and a newer Luna Rake path that follows `mission_plan_ref`). Determine whether inline phases are a supported legacy format, a migration state, or an accidental inconsistency. Preserve backward compatibility only where current code/tests or an explicit owner decision require it.
+
+## Work sequence and dependencies
+
+- **Task 1 — Authoring contract/template:** first. Establish the source-backed contract and update the active wiki/template guidance.
+- **Task 2 — Engine loader:** depends on Task 1's confirmed contract. Implement generic loading/resolution and focused tests.
+- **Task 3 — Mission data correction:** depends on Task 1. Can proceed alongside Task 2 after the contract is approved, but validate against the engine's actual supported loader contract before declaring files runnable.
+
+Task 2 and Task 3 must coordinate their findings; neither should invent a competing schema. The data correction task must not be used to conceal loader defects, and the engine task must not silently rewrite mission content.
+
+## Boundaries
+
+- This is a draft planning package, not authorization to edit local mission JSON or application code.
+- Do not bulk-rewrite every historical file under `missions_v2`; begin with the current active profiles/plans/phases/manifests and the mission examples relevant to current work.
+- Do not confuse the broad reusable `missions/tasks_v2` library with the mission-facing `missions_v2/tasks` collection. Establish the intended relationship from the active wiki and actual consumers.
+- Do not copy the Luna Rake's inventory seeding, settlement bootstrap, fixed phase ordering, special path fallbacks, outcome verification, or other mission-specific setup wholesale into the generic engine.
+- Do not broaden this into implementing placeholder effect handlers or all end-to-end AI Manager operations. Those are separate execution-capability concerns.
+- Do not lock blueprint-dependent quantities, masses, costs, crew/equipment counts, schedules, or other mission values while Claude's blueprint work remains in progress.
+- Keep task files thin and point to the active wiki for durable design decisions.
+- Do not commit raw JSON data files; follow the current local-data workflow and preserve ignored/uncommitted files.
+
+## Design authority and starting points
+
+- [Mission Profiles, Tasks, and Execution](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/ui/07_mission_profiles_tasks_and_execution.md)
+- [AI Manager service](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/services/ai_manager.md)
+- `galaxy_game/app/services/ai_manager/task_execution_engine_v2.rb`
+- `galaxy_game/config/initializers/game_data_paths.rb`
+- `galaxy_game/lib/tasks/luna_mission.rake`
+- Current local `data/json-data/missions_v2/` templates, profiles, mission plans, manifests, phases and tasks. These may be gitignored; inspect the actual checkout and do not substitute stale remote copies.
+
+## Completion
+
+The package is ready for owner review when the three task files are present, cross-linked, and clearly identify their dependency order. Nothing is promoted or dispatched by creating this package.
