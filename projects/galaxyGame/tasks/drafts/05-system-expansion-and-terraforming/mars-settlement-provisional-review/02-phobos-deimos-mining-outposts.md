@@ -9,20 +9,11 @@ Define the first practical development stage for Phobos and Deimos as two small 
 
 ## Survey-first resource and site characterization
 
-Do not assign Phobos or Deimos fixed resource compositions in advance. Their actual game-world resource distributions and what is initially known about them are separate concerns. The survey loop supplies the missing knowledge.
+This outpost plan depends on the shared [Astronomy and Survey Foundation](../astronomy-and-survey-foundation/README.md), not a moon-specific survey implementation. Do not assign Phobos or Deimos fixed resource compositions. Their individual hidden physical inventories and the knowledge available to the AI Manager must remain distinct.
 
-Survey missions should progressively reveal or characterize:
+Use the survey wiki as the authoritative description of observation, discovery, uncertainty, provenance, and inventory boundaries. For this plan, surveys must provide enough body/site characterization to compare candidate deposits, accessibility, terrain hazards, natural cavities, and protected work sites. Preserve observations separately from accepted discoveries. Survey reveals or refines knowledge; it does not create physical resources. Extraction consumes the authoritative geological inventory.
 
-- Body and local-site composition.
-- Deposit locations, resource types, concentrations/grades, and depth.
-- Estimated deposit quantity and accessible/extractable amount.
-- Terrain, surface material, slopes, hazards, and operating conditions.
-- Natural cavities, voids, sheltered areas, and candidate Worldhouse sites.
-- Confidence, uncertainty, conflicting observations, and provenance of findings.
-
-Preserve raw observations separately from accepted discoveries and active world values. Survey results become persistent information for follow-on operations and AI Manager planning. A survey characterizes or discovers a deposit; it does not create the physical resource. Extraction must draw down the authoritative geological inventory.
-
-The exact division of responsibility between StarSim/world generation, survey missions, AI Manager, and any resource/discovery service remains an implementation question. Existing design notes describe both initial resource distributions and survey-triggered discovery/placement as possibilities; inspect and reconcile those notes rather than assuming the pipeline is already implemented.
+The foundation audit must reconcile the existing ResourceDeposit model and older lazy-on-survey deposit design before this outpost plan is finalized. Do not assume that the complete survey-to-discovery pipeline is already implemented.
 
 ## Starter outpost baseline
 
