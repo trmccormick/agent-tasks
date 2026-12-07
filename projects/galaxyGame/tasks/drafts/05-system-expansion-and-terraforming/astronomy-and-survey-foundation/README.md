@@ -40,6 +40,21 @@ Keep original completed/review/deprecated records in their current locations as 
 - Review-folder seismic survey mode and companion asteroid-integrity work.
 - Existing StarSim, body/sphere/geology, mapping/resource-positioning, inventory, mission, and AI Manager code and tests.
 
+## Prior-work dispositions
+
+| Existing task/work | What it contributes | Current treatment |
+|---|---|---|
+| Completed 2026-05 ResourceDeposit model task | The ResourceDeposit model, migration, factory, and specs already exist in GalaxyGame source. | Reuse and inspect the existing model; do not recreate the persistence layer. |
+| Review-folder ResourceDeposit model/persistence design | Earlier schema, geological-parent, status, and depletion questions. | Superseded as a schema-creation task by the completed model. Retain as historical design evidence; verify the current model contract. |
+| Review-folder plausibility-engine design, including the 2026-05-29 “complete” design | Geological constraints, source-property bounds, clustering, and generated-world fallback. | Design material exists, but current source search did not find a PlausibilityEngine implementation. Verify at audit time; do not assume the service was built. The old random spawn examples are not authoritative. |
+| Review-folder 2026-05-19 resource-deposit decisions | Survey as the canonical MVP trigger, lazy record creation, geological-parent association, and ownership on extraction structures. | Reconcile with current wiki intent. Lazy record materialization is acceptable only when deterministic and tied to pre-existing hidden inventory; survey must not create physical resources. |
+| Review-folder DepositSpawner and game-event integration tasks | Proposed survey hooks, idempotency, equipment visibility, and persistence integration. | Absorbed as prior design input into the survey audit. The old implementation plan is not dispatchable as written; it includes random creation and extra triggers not established as current intent. |
+| Completed 2026-08-02 data-driven celestial-body-generation task | Earlier work on separating body data from generation code. | Inspect carefully: the task is marked completed but explicitly says its completion claims were false and it was reopened. Do not treat it as proof that general generation is complete; reconcile against GalaxyGame NEEDS_REVIEW #7 and current StarSim code. |
+| Review-folder seismic-survey mode and asteroid-integrity gate | Structural integrity/thermal-risk observations for relocation and hollowing. | Separate capability, not the general mineral/resource survey. Reuse only generic mission/result patterns supported by code/tests. |
+| Review-folder small-body terrain-generation task | Asteroid/KBO terrain and surface-feature generation. | Separate terrain capability. Do not fold it into survey discovery or create a second terrain pipeline; reassess after current StarSim work if a concrete need remains. |
+
+The source tasks remain in their completed, review, or deprecated locations as evidence. Their useful requirements are consolidated into the survey audit; their old statuses and implementation instructions are not silently promoted.
+
 ## Downstream relationship
 
 The Phobos/Deimos outpost draft remains downstream and provisional. It must use survey findings rather than assumed compositions. Do not finalize either moon's extraction or processing manifest until the shared survey capability is sufficiently implemented and its findings can inform AI Manager planning.
