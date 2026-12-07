@@ -7,6 +7,10 @@
 
 Define the first practical development stage for Phobos and Deimos as two small mining outposts in their existing Mars orbits. Use the Luna settlement/outpost pattern as a starting capability baseline, adapted to the two moons and their survey findings. The goal is a playable survey-driven development loop, not a predetermined resource manifest.
 
+## Scenario role in capability planning
+
+Treat this outpost concept as a scenario used to test and discover shared capabilities, not as a fixed resource or construction manifest. As questions arise about composition, site selection, equipment, processing, or logistics, trace each prerequisite to existing wiki intent, code, tests, completed work, and related drafts before proposing something new. Capture cross-cutting prerequisites in their owning foundation group rather than duplicating their design here. See [Scenario-Driven Capability Discovery](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/design/scenario_driven_capability_discovery.md).
+
 ## Survey-first resource and site characterization
 
 This outpost plan depends on the shared [Astronomy and Survey Foundation](../astronomy-and-survey-foundation/README.md), not a moon-specific survey implementation. Do not assign Phobos or Deimos fixed resource compositions. Their individual hidden physical inventories and the knowledge available to the AI Manager must remain distinct.
