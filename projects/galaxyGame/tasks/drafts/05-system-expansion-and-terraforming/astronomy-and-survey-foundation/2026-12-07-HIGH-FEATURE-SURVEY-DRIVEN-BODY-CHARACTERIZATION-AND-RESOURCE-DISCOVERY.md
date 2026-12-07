@@ -58,7 +58,9 @@ Classify each candidate as reusable as-is, reusable with a narrow adapter, incom
 - Body classifications and physical constraints inform plausible priors; they do not prescribe exact compositions or deposit manifests.
 - Survey results progressively refine knowledge and retain appropriate method, coverage, provenance, confidence, uncertainty, and limitations.
 - Survey reveals or refines knowledge; it does not create physical resources.
+- Distinguish orbital body-level composition characterization from local prospecting that narrows candidate deposit locations and may trigger lazy record materialization. Orbital survey alone must not claim exact mine-ready deposit coordinates.
 - Reconcile the older lazy-on-survey deposit-record design with this rule. Lazy materialization is acceptable only if the record deterministically represents a portion of an already-defined hidden physical inventory; do not adopt random resource creation on survey.
+- Treat lazy materialization as an early mining dependency: validate it with focused RSpec coverage before Luna PSR ice mines rely on it. See the separate [lazy resource materialization task](2026-12-07-HIGH-IMPL-LAZY-RESOURCE-MATERIALIZATION-AND-RSPEC-COVERAGE.md).
 - Extraction consumes authoritative geological inventory.
 - The AI Manager reasons from discovered knowledge, not hidden generated truth, and can request further survey when evidence is insufficient.
 - Keep the model game-scale; do not build a generalized scientific simulation or provenance platform without demonstrated need.
@@ -66,7 +68,7 @@ Classify each candidate as reusable as-is, reusable with a narrow adapter, incom
 ## Deliverables
 
 1. Reuse/gap map covering source paths, tests, completed work, and relevant review tasks.
-2. Explicit reconciliation of older deposit-spawning decisions with current survey and physical-inventory intent.
+2. Explicit reconciliation of older deposit-spawning decisions with current survey and physical-inventory intent, including orbital-versus-local discovery and the RSpec-tested lazy materialization prerequisite.
 3. Survey capability/result and persistence boundaries, based on existing mission and data contracts.
 4. AI Manager and mission-prerequisite integration path.
 5. Conflicts or owner decisions recorded in the appropriate NEEDS_REVIEW.md.
