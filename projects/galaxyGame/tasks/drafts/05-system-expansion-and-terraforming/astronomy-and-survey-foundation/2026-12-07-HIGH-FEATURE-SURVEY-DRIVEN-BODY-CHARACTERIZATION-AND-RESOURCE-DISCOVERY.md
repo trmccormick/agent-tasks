@@ -65,6 +65,10 @@ Classify each candidate as reusable as-is, reusable with a narrow adapter, incom
 - The AI Manager reasons from discovered knowledge, not hidden generated truth, and can request further survey when evidence is insufficient.
 - Keep the model game-scale; do not build a generalized scientific simulation or provenance platform without demonstrated need.
 
+## Scenario-based completeness check
+
+Use at least the Luna PSR ice-mining workflow and the provisional Phobos/Deimos outpost examples to test the proposed capability/dependency map. These are contrasting consumers: Luna exposes an early dependency on materializing known PSR ice inventory, while the small-body examples expose the need for body-level characterization followed by local prospecting. Include other scenarios only where they reveal a distinct reusable requirement. Do not turn these examples into fixed resource manifests or an implementation sequence.
+
 ## Deliverables
 
 1. Reuse/gap map covering source paths, tests, completed work, and relevant review tasks.
