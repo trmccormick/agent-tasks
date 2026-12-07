@@ -11,8 +11,10 @@ remain parallel.
 **SPEC-04 is the final API/output-contract task. After its human-review gate,
 address the open StarSim generator issues.** StarSim work proceeds in parallel
 with the independent JSON-data/material workstream. Once the generator
-corrections are settled, review and adjust StarSim setup to use the already-
-completed astronomy API clients. That setup review must also check compatibility
+corrections are settled, review and adjust StarSim setup to use the existing
+Astronomy provider clients. Their isolated specs exist, but live-provider
+compatibility and consumer integration remain unverified; validate the clients
+rather than treating them as production-ready or recreating them. That setup review must also check compatibility
 with the updated material files and conventions being developed in the JSON
 workstream; unrelated generator work does not wait for the JSON workstream.
 
@@ -63,6 +65,8 @@ files bounded to their specific work.
 
 ## Next review and coordination
 
+Current StarSim implementation/stabilization work is underway. Coordinate against that work and do not dispatch overlapping changes to the same generator paths or shared files. The existing generator drafts remain the planning record; reconcile their scope with the current implementation handoff before any further dispatch.
+
 The existing generator drafts are active, unexecuted work—not stale backlog.
 After SPEC-04 passes its final human-review gate:
 
@@ -79,7 +83,8 @@ After SPEC-04 passes its final human-review gate:
    concerns in the future-work area unless evidence ties a defect to the
    current five-body path.
 4. After generator corrections, define the bounded StarSim setup/API-client
-   integration task. Include a compatibility check against the current material
+   integration task. Verify provider query/response compatibility and the
+   consumer integration path for the existing astronomy clients. Include a compatibility check against the current material
    data files and the conventions emerging from `02-json-data-review/`.
 
 ### Parallel work with JSON data
