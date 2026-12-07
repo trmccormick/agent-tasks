@@ -29,17 +29,29 @@ Validate and, if the audit confirms the gap, implement the lazy materialization 
 - Materialization creates or retrieves a game record for physical resources already represented in the hidden world model. It must not create, increase, or duplicate physical resource inventory.
 - Survey/prospecting records evidence and knowledge. Extraction alone debits authoritative remaining inventory.
 
+## Verified starting point (source audit)
+
+At the inspected GalaxyGame main-branch snapshot (`2d057a6c8d31c6f340d3a56730b78991aa708a8e`):
+
+- `ResourceDeposit` exists with location, material, initial/current mass, depletion, and status fields. Its model spec tests validations using an unsaved instance; it does not exercise persistence or spawning.
+- The ResourceDeposit factory deliberately raises on persistence with the message that records must be created via `DepositSpawner`.
+- The migration enforces exactly one location column, but no unique body/site/material key exists to guarantee idempotency.
+- Repository source search found no `DepositSpawner`, `DepositSpawnerService`, `PlausibilityEngine`, or production creation/caller path for `ResourceDeposit`.
+- Geosphere `stored_volatiles` already represents compound/location reservoirs, but the inspected code does not connect those reservoirs to spatial deposit records. The Geosphere wiki audit also flags processing paths that read reservoir values without decrementing them.
+
+This is the initial source snapshot for the task, not a substitute for rechecking the implementation branch at dispatch time. The earlier full-suite run may establish whether the existing model spec passes, but aggregate suite counts alone do not prove lazy-spawn behavior.
+
 ## Work
 
-1. Inspect the current ResourceDeposit model, geological inventory representation, generation/initialization paths, survey/prospecting hooks, and all existing callers.
+1. Recheck the current ResourceDeposit model, migration, factory, model specs, geological inventory representation, generation/initialization paths, survey/prospecting hooks, and all existing callers.
 2. Reconcile the older DepositSpawner, plausibility-engine, lazy-spawn, and game-event proposals. Reuse suitable code; do not recreate the ResourceDeposit persistence layer.
 3. Identify the canonical deterministic identity/key and source of truth for a materialized deposit. Preserve body/site/geological-parent relationships already supported by the model.
 4. Implement only the smallest missing materialization behavior, using existing application conventions. Avoid random resource creation, parallel material catalogs, or speculative schema expansion.
-5. Add focused automated RSpec coverage before relying on the behavior in mining workflows.
+5. Add focused automated RSpec coverage before relying on the behavior in mining workflows. The existing `resource_deposit_spec.rb` is model-validation coverage only; extend or add service/integration specs for the actual materialization contract rather than mistaking the current model spec for lazy-spawn coverage.
 
 ## Required RSpec coverage
 
-- Same body/site/underlying inventory input produces the same materialized deposit identity and contents.
+- Same body/site/underlying inventory input produces the same materialized deposit identity and contents; enforce idempotency at the database/service boundary so concurrent requests cannot duplicate the same physical inventory portion.
 - Repeated survey/prospecting requests are idempotent and do not create duplicate records or duplicate quantities.
 - Materialization does not increase authoritative physical resource totals.
 - Distinct sites/inventory portions remain distinct without overlap or double allocation.
