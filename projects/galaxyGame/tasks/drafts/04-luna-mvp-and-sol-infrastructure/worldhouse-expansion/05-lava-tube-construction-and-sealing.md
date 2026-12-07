@@ -35,6 +35,19 @@ The earlier crew-readiness split is important: the lava tube does **not** need t
 - The shared tube atmosphere does not need to be breathable to begin pressure testing or to operate as an industrial Worldhouse. Final atmospheric composition is a later, resource- and demand-driven program.
 - Keep human-rated habitat pressure and Worldhouse shared-volume pressure as distinct state/configuration values. Do not assume the tube's initial pressure equals habitat pressure.
 
+## Existing example hardware to audit
+
+The current v1 hardware examples already contain several relevant concepts. Treat these as existing candidate assets to inspect and reconcile, not as automatically approved final designs or as proof that the complete two-layer assembly is implemented.
+
+- `basic_transparent_crater_tube_cover_array` — component blueprint for an early modular transparent cover. It specifies a printed frame, regolith composite, aluminum alloy, reinforced smart glass, and polymer sealant, with basic, reinforced, filtered, and adaptive transparent variants.
+- `basic_crater_tube_cover_array` — operational-style infrastructure concept combining 3D-printed regolith I-beams, reinforced transparent panels, anchoring, monitoring, and repair support. Audit its schema and implementation status; do not assume its stated dimensions, capacities, or automation are validated by the current simulation.
+- `transparent_cover_panel` — locally sourced panel concept using silicate glass, aluminum frame, ceramic composite, and local regolith, with standard, enhanced-clarity, heavy-duty, and thermal-optimized variants. The enhanced-clarity variant is a possible higher-quality panel candidate, but the source does not define it as the later second layer.
+- `sealed_lava_tube_cover` — a separate entrance/access-control concept with framework, airlocks, hangar/cargo access, and utility integration. Consider it for sealing and controlling entrances, not as a substitute for the broad transparent skylight/opening cover array.
+- `3d_printed_ibeam_mk5` and `3d_printed_regolith_panel_mk5` — later advanced structural component examples using regolith composite, aluminum alloy, binding agent, nano-additives, and CNT powder or fiber. Check their technology and material prerequisites before assigning them to the initial Luna enclosure stage; they may represent a later upgrade rather than early available hardware.
+- `basic_structural_components_bp` — basic aluminum structural elements that may be relevant to early supports, subject to checking how the generic component blueprint is consumed by construction systems.
+
+**Important gap to resolve:** These examples describe individual panels, cover arrays, structural members, and entrance covers. They do not, by themselves, specify a complete staged dual-layer installation with a defined inter-layer air gap. The task must determine whether the second layer can reuse an existing panel/array pattern with separate mounting and spacing components, or whether a distinct assembly/operational representation is actually needed. Do not claim that the air gap is already implemented. Also do not assume the gap is sealed, evacuated, pressurized, or connected to the Worldhouse atmosphere; its treatment remains to be determined from the design and code audit.
+
 ## Planning questions and required investigation
 
 1. **Site and geometry:** What do the existing lava-tube feature model and Worldhouse/segment models represent about openings, segments, coverable surfaces, and access? What site survey information is missing?
