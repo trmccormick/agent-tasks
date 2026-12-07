@@ -43,11 +43,13 @@ At minimum, reconcile:
 - StarSim real-data, hybrid, and procedural generation paths after current work completes.
 - Completed astronomy clients and shared-service integration-boundary work.
 - Existing celestial-body, sphere/geosphere, geological-feature, terrain, crater/cavity, and spatial models.
-- Existing ResourceDeposit model, migration, and specs; review-folder deposit plausibility, trigger/equipment-gating, spawner, and task-breakdown designs.
+- Existing ResourceDeposit model, migration, and specs; review-folder 2026-05-19 deposit decisions, plausibility design (including the 2026-05-29 design marked complete), trigger/equipment-gating, spawner, and task-breakdown designs.
+- The completed 2026-08-02 data-driven celestial-body-generation task. It is explicitly marked as reopened because completion claims were false; inspect its NEEDS_REVIEW #7 references and current source rather than treating its completed-folder location as proof of a finished general generation capability.
+- The review-folder small-body terrain-generation task, as a separate terrain workstream rather than survey/discovery implementation.
 - Existing mapping/resource-positioning services, inventory/extraction/depletion paths, survey/scouting missions, mission execution, and AI Manager planning.
 - The separate seismic-survey/asteroid-integrity task: identify reusable generic observation or mission patterns, but do not conflate structural-integrity assessment with resource survey.
 
-Classify each candidate as reusable as-is, reusable with a narrow adapter, incomplete/unverified, unsuitable, superseded, or requiring an owner decision. Preserve useful prior work; do not start greenfield by default.
+Classify each candidate as reusable as-is, reusable with a narrow adapter, incomplete/unverified, unsuitable, superseded, or requiring an owner decision. Preserve useful prior work; do not start greenfield by default. Record which older deposit tasks are absorbed by this audit and which remain separate.
 
 ## Design constraints to preserve
 
