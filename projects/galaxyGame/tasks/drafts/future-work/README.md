@@ -69,6 +69,20 @@ there is an active requirement and current code/data evidence.
   completed; SPEC-04 and the current generator drafts remain in the active
   StarSim workstream, not here.
 
+### Survey-driven body characterization and resource discovery
+
+**Status:** Future capability identified; draft specification created, not approved for promotion or dispatch.
+
+The game needs a reusable survey/discovery capability before Phobos and Deimos mining-outpost plans can be finalized. StarSim must establish plausible hidden body characteristics when real data is absent; surveys progressively reveal probable composition, structure, deposits, and site conditions with uncertainty and provenance. Survey findings inform the AI Manager, while extraction consumes authoritative geological inventory.
+
+The design must reuse shared assets where appropriate rather than begin greenfield. Audit StarSim generation paths, the shared Astronomy TAP/provider clients, celestial-body and sphere/geology models, material/inventory services, geological features, mission execution, AI Manager, and existing mapping/resource-positioning work. Existing astronomy clients are possible sources of real observations, not a substitute for in-game survey operations; their live-provider validation and consumer integration remain open.
+
+Primary design: [Survey, Body Characterization & Resource Discovery](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/astronomy/survey_and_resource_discovery.md)
+
+Future draft: [Survey-Driven Body Characterization and Resource Discovery](2026-12-07-HIGH-FEATURE-SURVEY-DRIVEN-BODY-CHARACTERIZATION-AND-RESOURCE-DISCOVERY.md)
+
+Do not assign fixed compositions to Phobos or Deimos, dispatch this draft, or treat survey/discovery ownership as implemented. First audit and reuse existing code, reconcile generation versus discovery ownership, and define a bounded end-to-end vertical slice.
+
 ## Other StarSim-adjacent future work
 
 ### Wormhole generation and network systems
