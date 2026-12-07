@@ -16,12 +16,11 @@ The wiki holds durable design detail. Task files identify bounded reviews, depen
 
 ## Work items
 
-3. [Lazy resource materialization and RSpec coverage](2026-12-07-HIGH-IMPL-LAZY-RESOURCE-MATERIALIZATION-AND-RSPEC-COVERAGE.md) — validate and, if needed, implement deterministic lazy deposit-record materialization before Luna PSR ice mining depends on it.
-
 1. [Survey-driven body characterization and resource discovery](2026-12-07-HIGH-FEATURE-SURVEY-DRIVEN-BODY-CHARACTERIZATION-AND-RESOURCE-DISCOVERY.md) — audit and reconcile existing generation, deposit, survey, inventory, mission, and AI Manager capabilities; derive a bounded implementation plan.
 2. [Shared astronomy and planetary-science package investigation](2026-12-07-MEDIUM-ARCHITECTURE-SHARED-ASTRONOMY-PLANETARY-SCIENCE-PACKAGE-INVESTIGATION.md) — determine whether genuinely shared StarSim/scientific code warrants a managed package or should remain an internal library.
+3. [Lazy resource materialization and RSpec coverage](2026-12-07-HIGH-IMPL-LAZY-RESOURCE-MATERIALIZATION-AND-RSPEC-COVERAGE.md) — validate and, if needed, implement deterministic lazy deposit-record materialization before Luna PSR ice mining depends on it.
 
-These are read-only planning investigations. They may proceed together after current StarSim work settles. The package investigation is an architectural option, not a prerequisite to survey implementation: use the least complex shared-code arrangement that meets demonstrated needs.
+The first two items are read-only planning investigations and should wait until current StarSim work settles. The third is a separate implementation candidate, still an unapproved draft; it can be scheduled once its source-level contract is reconciled. It must be completed and its RSpec coverage passing before Luna PSR ice mines rely on lazy materialization. The package investigation is an architectural option, not a prerequisite to survey implementation: use the least complex shared-code arrangement that meets demonstrated needs.
 
 ## Sequence and coordination
 
