@@ -48,6 +48,10 @@ The active wiki pages are the design authority:
 
 `future-work/README.md` records identified concerns that are explicitly outside current priorities. It is a planning inventory, not a dispatch queue. Original legacy task files remain in their existing review/archive locations; create a bounded active draft only when a future item becomes necessary and has been checked against current code, data, tests, and wiki decisions.
 
+## System expansion and survey foundation
+
+The [05-system-expansion-and-terraforming/astronomy-and-survey-foundation](05-system-expansion-and-terraforming/astronomy-and-survey-foundation/README.md) group consolidates the future survey-driven body-characterization work and optional shared astronomy/planetary-science package investigation. It is downstream of current StarSim stabilization and upstream of final Phobos/Deimos outpost planning. Keep the detailed design in the GalaxyGame wiki and the task files thin and evidence-focused.
+
 ## Luna and Sol workstreams
 
 The 04-luna-mvp-and-sol-infrastructure folder is divided into related planning areas:
