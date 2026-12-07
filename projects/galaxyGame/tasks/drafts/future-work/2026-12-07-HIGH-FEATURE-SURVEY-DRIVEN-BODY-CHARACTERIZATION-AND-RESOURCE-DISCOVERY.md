@@ -61,6 +61,15 @@ At minimum, inspect:
 - Mapping/resource-positioning work such as `PlanetaryMapGenerator`, `ResourcePositioningService`, and the Earth-specific map workflow. Treat these as candidates to evaluate, not automatically reusable components.
 - Relevant specs, factories, fixtures, rake scripts, and mission/demo paths.
 
+#### Existing work that must be reconciled before designing replacements
+
+- Completed `Astronomy::BaseTapClient` / `Astronomy::Result` task (`tasks/completed/2026-11-25-HIGH-FEATURE-ASTRONOMY-SHARED-TAP-BASE-CLIENT.md`), completed SIMBAD and NASA Exoplanet Archive client tasks, and completed shared-services integration-boundaries documentation. The code and isolated specs exist. Provider query/response compatibility and consumer integration remain unverified; `BaseTapClient` is new and must not be treated as fully validated merely because unit specs exist. Reuse and validate it; do not recreate it.
+- The review-folder resource-deposit cluster includes `tasks/review/phase07-depot-building/2026-05-18-DESIGN-Resource-Deposit-Model-And-Persistence.md`, `2026-05-18-DESIGN-Deposit-Plausibility-Engine.md`, `2026-05-18-DESIGN-Deposit-Trigger-System-And-Equipment-Gating.md`, `2026-05-18-IMPL-Create-DepositSpawner-Service.md`, and `2026-05-18-OVERVIEW-Resource-Spawning-Task-Breakdown.md`. The `ResourceDeposit` model is now present in source. Older decisions that survey creates deposit records / deposits are not represented until survey conflict with current wiki intent that survey reveals or refines knowledge of already-defined physical inventory and does not create resources. Inspect current services, data, and tests; reconcile explicitly rather than silently adopting either description. Determine whether lazy record materialization can represent a deterministic portion of pre-existing hidden inventory.
+- `tasks/review/phase09-mars/2026-07-15-HIGH-FEATURE-SEISMIC-SURVEY-MODE.md` concerns asteroid structural-integrity classification for relocation/hollowing/station conversion. It is not the general mineral/resource survey capability. Inspect for reusable mission/result patterns only; do not conflate survey purposes.
+- Existing `ResourcePositioningService` and `PlanetaryMapGenerator` perform map/resource-placement work. Do not assume they implement persistent geological deposits, survey observations, or discovery knowledge; establish responsibilities from source and tests.
+
+Current StarSim implementation/stabilization work is already underway. Do not assign parallel work that edits the same generator paths. Keep survey work deferred until that work settles, then inspect its resulting implementation and build on it. Do not hardcode an agent/model name or make this a competing StarSim implementation.
+
 Classify each candidate as reusable as-is, reusable with a small adapter, unsuitable, incomplete/unverified, or requiring an owner decision. Preserve useful existing work; do not start greenfield by default.
 
 ### 2. Reconcile the generation and discovery ownership
@@ -113,6 +122,8 @@ Keep generation, observation/discovery, AI orchestration, and extraction account
 ## Dependencies and sequencing
 
 - This is future work, not part of the current SPEC-04 or immediate StarSim generator-correction sequence.
+- Current StarSim implementation/stabilization work is already underway. Wait for it to settle before auditing or changing overlapping generator paths; inspect its results and tests as the starting point.
+- A separate future investigation may evaluate extracting stable, genuinely shared astronomy/planetary-science code from StarSim and existing astronomy services into a managed package. See [Shared Astronomy and Planetary-Science Package Investigation](2026-12-07-MEDIUM-ARCHITECTURE-SHARED-ASTRONOMY-PLANETARY-SCIENCE-PACKAGE-INVESTIGATION.md). Do not assume extraction is required or make survey implementation depend on a package existing; first determine whether shared APIs inside the current application are sufficient.
 - It may reuse and extend the existing StarSim generation paths and shared astronomy clients after their documented integration/validation boundaries are respected.
 - It must be completed sufficiently for survey results to inform body/site development before Phobos and Deimos outpost architecture is finalized.
 - The Phobos/Deimos mining-outpost draft remains a downstream planning option. Do not assign either moon a fixed composition or finalize its extraction/processing manifest before the survey capability is available.
@@ -121,7 +132,8 @@ Keep generation, observation/discovery, AI orchestration, and extraction account
 ## Acceptance criteria for the audit/design stage
 
 - [ ] Current implementation is mapped with concrete source/test/data references; implemented, partial, legacy, and absent behavior are distinguished.
-- [ ] A shared-asset reuse map identifies existing StarSim, astronomy, body/sphere, geological, material/inventory, mission, mapping, and AI Manager components and their suitability.
+- [ ] A shared-asset reuse map identifies existing StarSim, astronomy, body/sphere, geological, material/inventory, mission, mapping, and AI Manager components and their suitability, including completed work and relevant review-folder tasks.
+- [ ] The potential shared-package boundary is considered against existing code; the task records whether extraction is justified, unnecessary, or should be deferred, without assuming a separate package is mandatory.
 - [ ] The boundary between generated hidden world state, survey observations, accepted discoveries, and physical inventory is explicit.
 - [ ] Resource-generation versus survey-discovery/materialization ownership is reconciled or escalated as a specific owner decision.
 - [ ] Survey methods are mapped to supported observations, coverage, uncertainty, and limitations without unsupported precision.
