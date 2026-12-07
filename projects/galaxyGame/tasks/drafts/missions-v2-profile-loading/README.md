@@ -24,7 +24,7 @@ The expected separation is:
 
 This is a working hypothesis to verify against the current local templates, Luna fixtures, code, tests and active wiki before treating it as canonical. Do not impose a new schema based only on this summary.
 
-The current repository has shown mixed profile styles (including an older profile with inline phases and a newer Luna Rake path that follows `mission_plan_ref`). Determine whether inline phases are a supported legacy format, a migration state, or an accidental inconsistency. Preserve backward compatibility only where current code/tests or an explicit owner decision require it.
+The current working set also includes two profiles represented as folders rather than single JSON files. Preserve that observed structure while investigating; do not flatten or reorganize them by assumption. Establish whether each folder is a profile package or a workspace containing separate artifacts. The repository has also shown mixed profile styles (including an older profile with inline phases and a newer Luna Rake path that follows `mission_plan_ref`). Determine whether inline phases are a supported legacy format, a migration state, or an accidental inconsistency. Preserve backward compatibility only where current code/tests or an explicit owner decision require it.
 
 ## Work sequence and dependencies
 
