@@ -22,6 +22,16 @@ The wiki holds durable design detail. Task files identify bounded reviews, depen
 
 The first two items are read-only planning investigations and should wait until current StarSim work settles. The third is a separate implementation candidate, still an unapproved draft; it can be scheduled once its source-level contract is reconciled. It must be completed and its RSpec coverage passing before Luna PSR ice mines rely on lazy materialization. The package investigation is an architectural option, not a prerequisite to survey implementation: use the least complex shared-code arrangement that meets demonstrated needs.
 
+## Scenario-driven design discovery
+
+Mission profiles, settlement examples, mining-outpost concepts, and infrastructure scenarios are also design probes. Work through realistic examples to discover missing capabilities, dependencies, shared systems, and previously recorded ideas before deciding what to build. A scenario is not automatically an implementation commitment.
+
+When a discussion reveals a dependency outside the immediate scenario, capture it in the relevant draft group and link the groups; do not leave it only in chat or force it into the current phase. Check the wiki, source, tests, completed work, and review tasks before proposing something new. Preserve the idea and its rationale in the wiki, then keep draft tasks thin and focused on the bounded gap, dependency, and evidence.
+
+The Phobos/Deimos composition discussion is an example: it exposed the need to distinguish orbital characterization from local prospecting and to validate deterministic lazy deposit materialization. That same capability is needed earlier for Luna PSR ice mining, so the dependency belongs in the shared foundation rather than being deferred to the later moon-outpost plan.
+
+See [Scenario-Driven Capability Discovery](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/design/scenario_driven_capability_discovery.md).
+
 ## Cleanup and deployment workflow
 
 - First migrate and reconcile the related older tasks in this group. This is intentionally gradual; do not rush to make every draft dispatch-ready.
@@ -64,6 +74,10 @@ This folder is the working home for the related resource-generation, deposit, sp
 | Review-folder small-body terrain-generation task | Asteroid/KBO terrain and surface-feature generation. | Separate terrain capability. Do not fold it into survey discovery or create a second terrain pipeline; reassess after current StarSim work if a concrete need remains. |
 
 Reconcile each related source task into this group. Do not assume its old status, folder, or implementation instructions are still authoritative. Keep completed implementation evidence where appropriate, but make the current disposition and any replacement task discoverable from this group. Do not treat moving a task into drafts as approval for dispatch.
+
+## Scenario coverage and cross-group dependencies
+
+Use concrete scenarios to test whether the capability plan is complete, not to lock in a single build sequence. At minimum, retain the Luna PSR ice-mining use case as an early consumer of resource materialization and Phobos/Deimos as later survey-driven small-body consumers. Record newly discovered shared prerequisites in their owning foundation group and link downstream drafts to them.
 
 ## Downstream relationship
 
