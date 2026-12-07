@@ -21,7 +21,9 @@ The objective is not to design a complete underground city in one pass. Identify
 - The first crew is supported by inflatable starter habitat units and associated life-support, storage, power, and surface infrastructure.
 - The planning baseline is the established initial crew of six, with the planned follow-on group of six at six months. Do not invent a maximum population or exact growth rate.
 - Additional structures are built inside the lava tube as site preparation, construction capability, materials, and utilities become available.
-- The tube's protective geology does not automatically provide a sealed, pressurized, illuminated, thermally controlled, or fully habitable environment.
+- The tube is intended to be sealed as a gas-retaining Worldhouse. That does not mean it is initially filled to habitat pressure or made uniformly habitable.
+- On Luna, imported gas is too costly for initial bulk pressurization. The early Worldhouse captures and retains gases vented by settlement activity, recycles them where possible, and may gradually develop a slight ambient atmosphere.
+- Inflatable starter habitats and other spaces needing breathable or specialized conditions retain their own pressure boundaries.
 - Individual structures use the existing `structure_blueprint_v1` and `structure_operational_data_v1` templates with role-specific values and equipment fit.
 
 ## Candidate structure groups
@@ -57,7 +59,7 @@ Evaluate these as candidates, not as a pre-approved fixed list.
 1. Audit existing structure, module, unit, and facility data before creating a proposed structure list.
 2. For each candidate, describe its role, users, expected stage of need, whether it is a standalone structure or a function that can remain in an existing module, and what it shares with other structures.
 3. Identify footprint, height, mass, material, construction, power, hazard, safety, connection, and equipment-fit fields that must be populated in the existing generic templates. Do not invent numeric values.
-4. Distinguish pressure-retaining structures from structures installed inside a potentially shared pressurized volume. Do not assume the whole tube is pressurized; record the sealed-volume design dependency.
+4. Distinguish the sealed, low-pressure gas-retaining Worldhouse volume from independently pressurized habitats and specialized enclosures. Evaluate which internal structures can operate openly in the shared environment and which require their own sealed/controlled volume. Do not assume whole-tube habitat pressure.
 5. Identify which structures can be built from existing imported components and which may benefit from locally printed regolith products, I-beams, panels, or later smelted materials.
 6. Consider adjacency and operational separation: clean/dirty work, noisy/hot industrial areas, medical and biological containment, agriculture, habitation, storage, and traffic.
 7. Identify which structures are genuinely required for the initial crew, which are driven by population growth, and which are optional investments.
