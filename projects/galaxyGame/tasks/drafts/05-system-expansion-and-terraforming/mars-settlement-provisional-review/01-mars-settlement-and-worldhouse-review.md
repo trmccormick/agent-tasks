@@ -38,7 +38,7 @@ Review the archive files, especially:
 
 ### 1. Mars orbital arrival, moon mining outposts, and separate depot/station — first
 
-Treat this as the first major Mars-system development track after departure from the Earth/Luna network. The selected architecture is to retain Phobos and Deimos in their existing orbits as mining outposts, and build a separate Mars-orbit depot and station following the Earth–L1 pattern. This orbital infrastructure is not a side issue to be considered after the surface base; it is the initial Mars-system staging and logistics layer that enables and supports subsequent surface development.
+Treat this as the first major Mars-system development track after departure from the Earth/Luna network. The selected architecture is to retain Phobos and Deimos in their existing orbits as small mining outposts, and build a separate Mars-orbit depot and station following the Earth–L1 pattern. Each moon receives a provisional, distinct game resource profile and limited initial processing/fabrication. This orbital infrastructure is not a side issue to be considered after the surface base; it is the initial Mars-system staging and logistics layer that enables and supports subsequent surface development.
 
 - Reconstruct the archive's orbital-establishment profile, manifest, and Phobos/Deimos phases as a connected program. Follow actual file dependencies rather than the README's potentially shifted phase numbering.
 - Identify the intended arrival, staging, communications, cargo handling, crew staging, propellant/depot, repair/construction, resource-processing, and transport-transfer capabilities.
@@ -48,7 +48,7 @@ Treat this as the first major Mars-system development track after departure from
 - Do not assume lunar-style regolith or transfer Luna's material-processing chain unchanged. Select game materials and fabrication recipes from the explicit provisional resource profiles above; keep the profiles and recipes configurable so later balancing can change them.
 - Evaluate both moons as distinct sites and as a coordinated orbital network. Identify which functions need to exist before surface deployment and which can be developed later or in parallel.
 - Establish how the orbital foothold supports robotic precursor missions and cargo/crew delivery to the Mars surface, including interfaces with cyclers and transfer vehicles. Cyclers remain transport and temporary staging assets, not permanent stations.
-- Do not relocate Phobos or Deimos, convert either moon into the orbital depot/station, or make Atlas a prerequisite for this Mars plan. Treat legacy relocation and whole-moon conversion profiles as historical alternatives that are superseded for the selected Mars architecture.
+- Do not relocate Phobos or Deimos, hollow out either entire moon, convert either moon into the orbital depot/station, or make Atlas a prerequisite for this Mars plan. Local cavity excavation with the tug's hollowing laser is allowed as a protected-outpost construction option. Treat legacy relocation and whole-moon conversion profiles as historical alternatives that are superseded for this Mars architecture.
 
 #### Small-body excavation and Worldhouse construction
 
@@ -124,9 +124,7 @@ Do not silently repair the source archive or rewrite its JSON during this review
 
 1. Two distinct but comparable Phobos and Deimos starter-outpost plans using the provisional game resource profiles, with shared baseline capabilities and moon-specific processing/fabrication differences.
 2. A natural-cavity versus tug-hollowed-cavity decision path, including the Worldhouse lifecycle and a code-versus-design gap check for `ExcavatedCavity`.
-3.
-
-1. A concise comparison matrix: **shared with Luna / Mars adaptation / Mars-specific / unresolved / legacy-only**.
+3. A concise comparison matrix: **shared with Luna / Mars adaptation / Mars-specific / unresolved / legacy-only**.
 2. A corrected conceptual relationship map showing:
    - robotic precursor and protected foothold;
    - first human-rated habitat and local life support;
