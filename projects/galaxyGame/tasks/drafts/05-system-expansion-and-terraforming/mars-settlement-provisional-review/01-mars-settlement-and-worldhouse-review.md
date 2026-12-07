@@ -36,17 +36,17 @@ Review the archive files, especially:
 
 ## Review questions
 
-### 1. Mars orbital arrival and the Phobos/Deimos track — first
+### 1. Mars orbital arrival, moon mining outposts, and separate depot/station — first
 
-Treat this as the first major Mars-system development track after departure from the Earth/Luna network. The orbital foothold is not a side issue to be considered after the surface base; it is the initial Mars-system staging and logistics layer that enables and supports subsequent surface development.
+Treat this as the first major Mars-system development track after departure from the Earth/Luna network. The selected architecture is to retain Phobos and Deimos in their existing orbits as mining outposts, and build a separate Mars-orbit depot and station following the Earth–L1 pattern. This orbital infrastructure is not a side issue to be considered after the surface base; it is the initial Mars-system staging and logistics layer that enables and supports subsequent surface development.
 
 - Reconstruct the archive's orbital-establishment profile, manifest, and Phobos/Deimos phases as a connected program. Follow actual file dependencies rather than the README's potentially shifted phase numbering.
 - Identify the intended arrival, staging, communications, cargo handling, crew staging, propellant/depot, repair/construction, resource-processing, and transport-transfer capabilities.
-- Recover the intended relationship and division of work between Phobos and Deimos. Preserve the source's proposed roles for evaluation, but distinguish them from confirmed current decisions.
+- Recover the resource and operational differences between Phobos and Deimos, while preserving the confirmed shared role: both remain in place and are developed as mining outposts. Their exact mining portfolios, equipment, and output logistics can differ.
 - Evaluate both moons as distinct sites and as a coordinated orbital network. Identify which functions need to exist before surface deployment and which can be developed later or in parallel.
 - Establish how the orbital foothold supports robotic precursor missions and cargo/crew delivery to the Mars surface, including interfaces with cyclers and transfer vehicles. Cyclers remain transport and temporary staging assets, not permanent stations.
-- Reconcile any asteroid/moon conversion or repositioning proposals with current vehicle capabilities: small-body tugs cannot move Phobos or Deimos; Atlas is the larger-body, target-installed propulsion concept and remains in design. Do not treat legacy tug-based moon relocation steps as currently executable.
-- Do not assume both moons must be repositioned, that either must be converted wholesale, or that historical facility assignments are settled. Preserve in-place development and imported/assembled orbital facilities as alternatives where the archive supports them.
+- Do not relocate Phobos or Deimos, convert either moon into the orbital depot/station, or make Atlas a prerequisite for this Mars plan. Treat legacy relocation and whole-moon conversion profiles as historical alternatives that are superseded for the selected Mars architecture.
+- Define the separate Mars-orbit depot and station as constructed infrastructure modeled on the Earth–L1 pattern. Keep their functions distinct from the moon mining outposts.
 - Identify the minimum useful orbital foothold versus the later full orbital-industrial vision. Do not assume all legacy orbital facilities must be completed before any surface robotic work can begin; make dependencies explicit.
 
 ### 2. Protected foothold and human arrival
@@ -94,8 +94,8 @@ Check whether the archive incorrectly conflates oxygen and nitrogen storage, cry
 
 ### 7. Later orbital expansion and logistics reconciliation
 
-- After establishing the first Phobos/Deimos orbital foothold, identify which additional depots, shipbuilding, industrial conversion, and transport capabilities are later expansions rather than arrival prerequisites.
-- Reconcile the archive's cycler, depot, station, construction, and transport concepts with current tug/Atlas capability and the rule that cyclers are temporary transport/staging platforms, not permanent stations.
+- Distinguish the initial separate Mars-orbit depot and station from later expansion such as shipyards, additional depots, and larger industrial facilities.
+- Reconcile the archive's cycler, depot, station, construction, and transport concepts with the Earth–L1 depot/station pattern and the rule that cyclers are temporary transport/staging platforms, not permanent stations.
 - Separate useful orbital-support functions from legacy vehicle and maneuver assumptions.
 
 ### 8. Archive integrity and phase inconsistencies
