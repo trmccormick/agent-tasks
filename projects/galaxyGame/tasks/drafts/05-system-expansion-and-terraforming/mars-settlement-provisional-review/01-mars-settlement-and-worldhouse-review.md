@@ -36,7 +36,20 @@ Review the archive files, especially:
 
 ## Review questions
 
-### 1. Protected foothold and human arrival
+### 1. Mars orbital arrival and the Phobos/Deimos track — first
+
+Treat this as the first major Mars-system development track after departure from the Earth/Luna network. The orbital foothold is not a side issue to be considered after the surface base; it is the initial Mars-system staging and logistics layer that enables and supports subsequent surface development.
+
+- Reconstruct the archive's orbital-establishment profile, manifest, and Phobos/Deimos phases as a connected program. Follow actual file dependencies rather than the README's potentially shifted phase numbering.
+- Identify the intended arrival, staging, communications, cargo handling, crew staging, propellant/depot, repair/construction, resource-processing, and transport-transfer capabilities.
+- Recover the intended relationship and division of work between Phobos and Deimos. Preserve the source's proposed roles for evaluation, but distinguish them from confirmed current decisions.
+- Evaluate both moons as distinct sites and as a coordinated orbital network. Identify which functions need to exist before surface deployment and which can be developed later or in parallel.
+- Establish how the orbital foothold supports robotic precursor missions and cargo/crew delivery to the Mars surface, including interfaces with cyclers and transfer vehicles. Cyclers remain transport and temporary staging assets, not permanent stations.
+- Reconcile any asteroid/moon conversion or repositioning proposals with current vehicle capabilities: small-body tugs cannot move Phobos or Deimos; Atlas is the larger-body, target-installed propulsion concept and remains in design. Do not treat legacy tug-based moon relocation steps as currently executable.
+- Do not assume both moons must be repositioned, that either must be converted wholesale, or that historical facility assignments are settled. Preserve in-place development and imported/assembled orbital facilities as alternatives where the archive supports them.
+- Identify the minimum useful orbital foothold versus the later full orbital-industrial vision. Do not assume all legacy orbital facilities must be completed before any surface robotic work can begin; make dependencies explicit.
+
+### 2. Protected foothold and human arrival
 
 - Compare the Noctis Labyrinthus lava-tube outpost concept with the Luna Marius Hills settlement pattern.
 - Reuse the general site-assessment, access, natural-shielding, habitat-placement, independent life-support, sealing, pressure-test, and commissioning principles where applicable.
@@ -44,7 +57,7 @@ Review the archive files, especially:
 - Keep robotic precursor/outpost capability distinct from human-rated occupancy. A protected natural feature is not automatically sealed or suitable for habitation.
 - Do not assume the first crew must wait for a planet-scale Valles Marineris Worldhouse.
 
-### 2. Valles Marineris Worldhouse
+### 3. Valles Marineris Worldhouse
 
 - Treat the canyon-spanning Worldhouse as a separate megastructure proposal, not a simple extension of the lava-tube outpost.
 - Examine the proposed canyon anchors, rib/I-beam framework, panel layers, aerogel insulation, maintenance access, pressure boundary, seal testing, and distributed environmental systems.
@@ -53,7 +66,7 @@ Review the archive files, especially:
 - Do not accept the archive's spans, depths, quantities, pressures, ratings, leak rates, or material performance claims as validated values. Mark them for evidence or design review.
 - Distinguish the pressure boundary from outer protection, insulation, maintenance cavities, transparent daylight sections, photovoltaic surfaces, and opaque structural panels. Do not assume the full canyon roof is transparent or that all panels perform the same role.
 
-### 3. Shared materials and manufacturing
+### 4. Shared materials and manufacturing
 
 - Compare Mars regolith panel and printed I-beam use with the shared Luna design intent: depleted regolith is abundant feedstock, but additives and material variants depend on application and local availability.
 - Separate basic regolith panels and structural members from transparent glass/metal glazing and higher-performance composite/aerogel assemblies.
@@ -61,14 +74,14 @@ Review the archive files, especially:
 - Determine which are local Mars capabilities, which depend on imported equipment or feedstock, and which are legacy speculative claims.
 - Do not make the CNT foundry a universal prerequisite for initial shelter or the first crew.
 
-### 4. Power, thermal management, and lighting
+### 5. Power, thermal management, and lighting
 
 - Reconcile the legacy nuclear-power emphasis with current early-power options and the staged availability of advanced technologies. Fusion must not be assumed to exist at initial Mars settlement.
 - Consider solar generation at Mars, dust accumulation/storms, storage, nuclear generation, distribution, redundancy, and industrial load.
 - Apply the reusable settlement lighting concept: photovoltaic generation is distinct from daylight collection; collected natural daylight can be distributed optically; artificial light supplements it and supports a managed interior schedule. Mars's near-Earth-length day helps schedule management but does not remove the need for controlled lighting in underground or poorly lit areas.
 - Use the settlement thermal-management model rather than inventing Mars-only heat rules. Identify environmental parameters that require adaptation.
 
-### 5. Local ISRU vs. terraforming supply chains
+### 6. Local ISRU vs. terraforming supply chains
 
 Keep separate:
 - Local water extraction for crew, agriculture, and industrial use.
@@ -79,14 +92,13 @@ Keep separate:
 
 Check whether the archive incorrectly conflates oxygen and nitrogen storage, cryogenic propellant storage, and bulk atmosphere storage. Identify what each tank farm actually stores and why. Avoid carrying forward mass, rate, pressure, and throughput figures without validation.
 
-### 6. Orbital support and logistics
+### 7. Later orbital expansion and logistics reconciliation
 
-- Preserve the current wiki's position that Phobos/Deimos roles and any repositioning remain under reconsideration.
-- Do not treat the historical two-moon architecture as a prerequisite for the first Mars foothold or Worldhouse.
+- After establishing the first Phobos/Deimos orbital foothold, identify which additional depots, shipbuilding, industrial conversion, and transport capabilities are later expansions rather than arrival prerequisites.
 - Reconcile the archive's cycler, depot, station, construction, and transport concepts with current tug/Atlas capability and the rule that cyclers are temporary transport/staging platforms, not permanent stations.
 - Separate useful orbital-support functions from legacy vehicle and maneuver assumptions.
 
-### 7. Archive integrity and phase inconsistencies
+### 8. Archive integrity and phase inconsistencies
 
 The archive README contains repeated and shifted phase labels, and its files include inconsistent mission IDs and references. Identify:
 - actual file-to-file dependencies rather than trusting README phase numbering;
@@ -105,7 +117,7 @@ Do not silently repair the source archive or rewrite its JSON during this review
    - first human-rated habitat and local life support;
    - industrial ISRU and material production;
    - optional/expandable Valles Marineris Worldhouse;
-   - orbital support and logistics;
+   - first-stage Phobos/Deimos orbital arrival and support, followed by later orbital expansion;
    - separate planetary atmospheric engineering.
 3. A list of concrete wiki corrections, with exact target pages and rationale.
 4. A list of genuine capability gaps that may warrant later draft tasks.
@@ -124,6 +136,7 @@ Do not silently repair the source archive or rewrite its JSON during this review
 
 ## Completion criteria
 
+- The Phobos/Deimos orbital-first track has been reconstructed as the initial Mars-system staging and logistics workstream, with prerequisites and surface interfaces made explicit.
 - The Mars wiki and supplied archive have been compared against current Luna / Worldhouse intent.
 - Shared principles and Mars-specific adaptations are clearly distinguished.
 - Legacy phase/order conflicts and unsupported assumptions are recorded rather than silently normalized.
