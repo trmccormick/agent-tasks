@@ -31,6 +31,7 @@ The work should draw from useful existing GalaxyGame ideas and assets, reconcile
 2. **02 — Internal structure portfolio:** define the candidate structures the settlement may need, grouped into expected needs and optional expansion.
 3. **03 — Worldhouse shared infrastructure:** map common utilities, gas capture/retention, environmental systems, access, safety, logistics, and interfaces that support multiple internal structures. Treat tube sealing as established intent while reviewing its technical implementation; do not assume bulk pressurization.
 4. **04 — Growth and local construction strategy:** assess how structures and supporting infrastructure can be added over time using imported enabling equipment and progressively local materials/manufacturing.
+5. **05 — Lava-tube construction and sealing:** plan the physical work to prepare, enclose, seal, pressure-test, and commission the Marius Hills lava tube as a gas-retaining Worldhouse. This fills a gap not covered by the current Luna base-establishment phases.
 
 These are related planning tasks, not four sequential implementation phases. Work can overlap where useful. The output should identify real dependencies and leave optional investments independently selectable.
 
@@ -40,4 +41,4 @@ These are related planning tasks, not four sequential implementation phases. Wor
 - `../2026-12-07-MEDIUM-PLANNING-LUNAR-REGOLITH-PRODUCTION-EXPANSION.md` — early site preparation and regolith printer-feedstock capacity.
 - `../2026-12-07-MEDIUM-PLANNING-LUNAR-SMELTER-MATERIAL-RECOVERY.md` — later material recovery and manufacturing feedstocks.
 
-The Worldhouse series should identify where these capabilities support settlement expansion, not duplicate their detailed work.
+The Worldhouse series should identify where these capabilities support settlement expansion, not duplicate their detailed work. Draft 05 is a focused construction/sealing workstream; it should reuse the power, ISRU, storage, robot-logistics, regolith-shell, and I-beam capabilities where they fit rather than restating those tasks.
