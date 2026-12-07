@@ -26,6 +26,7 @@ This is an option to evaluate, not a decision to create a gem, package, or separ
 - [Astronomy and Survey Foundation](README.md)
 - Completed tasks: TAP base client/Result, SIMBAD client, NASA Exoplanet Archive client, and shared-services integration-boundary documentation.
 - Current StarSim work: [StarSim stabilization drafts](../../01-starsim-stabilization/README.md).
+- The 2026-08-02 data-driven celestial-body-generation task is stored under completed but explicitly records false completion claims and a reopen; inspect its NEEDS_REVIEW #7 evidence before treating any candidate generator logic as reusable or complete.
 
 The existing astronomy clients and isolated specs are real prior work, but are new/incompletely validated: live-provider query/response compatibility and consumer integration remain open. Reuse and validate them; do not recreate their transport implementation.
 
