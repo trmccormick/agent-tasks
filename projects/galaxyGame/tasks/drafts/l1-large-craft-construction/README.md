@@ -46,7 +46,8 @@ The system must validate the inputs independently. It must not assume operationa
 
 1. **Construction contract and capability audit:** confirm the exact input references, current data schemas, existing service responsibilities, and facility capability representation. Include both L1 shipyard use and the later Luna transport use case. Update the active wiki with the agreed contract and explicit current-code versus target behavior.
 2. **Generic construction build pipeline:** close the verified implementation gaps by composing existing services into a real project lifecycle driven by both craft data references and the selected facility. Avoid a parallel bespoke manufacturing or craft-creation stack.
-3. **Reusable mission task pattern and craft examples:** define the generic mission-facing task set and demonstrate it with the tug, then the cycler. Later apply it to Luna-built transport craft when their blueprints and operational data are ready. Keep each craft request thin: references and legitimate mission/facility constraints only.
+3. **Reusable mission task pattern and craft examples:** define the generic mission-facing task set and demonstrate it with the tug, then the cycler. As part of this task, review the existing tug and cycler construction/deployment mission plans and remove or rewrite any craft-specific construction steps that duplicate the generic workflow. Keep each mission's operational purpose, deployment sequencing, cargo/equipment payload, and genuine mission-specific constraints separate from construction mechanics. The tug and cycler remain distinct craft and missions; only their construction workflow is shared.
+4. **Legacy tug-task disposition:** the old tug-specific architecture/design task is superseded by this package. Retain it only as historical evidence; do not dispatch it or use its proposed three-phase mission, hardcoded facility assumptions, material values, or implementation recipe as requirements.
 
 Tasks 2 and 3 depend on Task 1's confirmed contract. The mission-task work should be coordinated with the current `missions_v2` authoring/execution contract; do not create a second task schema or bypass the generic V2 loader.
 
@@ -61,6 +62,7 @@ Tasks 2 and 3 depend on Task 1's confirmed contract. The mission-task work shoul
 - Do not include Atlas blueprint work or Atlas mission development.
 - Do not treat project progress reaching 100% as proof of physical assembly or successful commissioning. Verification must be based on actual created/configured state and supported capability checks.
 - Do not revive the old tug-specific architecture task as written. Harvest useful evidence from it, but reconcile it against current code and the generic design.
+- Do not treat the old phase roadmap's tug/cycler deployment narrative as authoritative where it conflicts with current wiki/code or the corrected craft capabilities. Record unresolved conflicts in GalaxyGame `NEEDS_REVIEW.md`; update only the active wiki/mission plan after evidence review.
 
 ## Design authority
 
