@@ -69,31 +69,13 @@ there is an active requirement and current code/data evidence.
   completed; SPEC-04 and the current generator drafts remain in the active
   StarSim workstream, not here.
 
-### Survey-driven body characterization and resource discovery
+### Astronomy and survey foundation
 
-**Status:** Future capability identified; draft specification created, not approved for promotion or dispatch.
+The reusable body-characterization, survey/discovery, and shared-science-code work is now grouped under [05-system-expansion-and-terraforming/astronomy-and-survey-foundation](../05-system-expansion-and-terraforming/astronomy-and-survey-foundation/README.md). It is a future capability group, not a current dispatch queue.
 
-The game needs a reusable survey/discovery capability before Phobos and Deimos mining-outpost plans can be finalized. StarSim must establish plausible hidden body characteristics when real data is absent; surveys progressively reveal probable composition, structure, deposits, and site conditions with uncertainty and provenance. Survey findings inform the AI Manager, while extraction consumes authoritative geological inventory.
+The group consolidates the survey-driven characterization audit and the optional managed-package investigation. It explicitly waits for current StarSim work to settle, reuses completed astronomy-client work without treating the new TAP base client as fully validated, and reconciles the earlier resource-deposit design with the rule that surveys reveal pre-existing hidden resources rather than create physical resources.
 
-The design must reuse shared assets where appropriate rather than begin greenfield. Audit StarSim generation paths, the shared Astronomy TAP/provider clients, celestial-body and sphere/geology models, material/inventory services, geological features, mission execution, AI Manager, and existing mapping/resource-positioning work. Existing astronomy clients are possible sources of real observations, not a substitute for in-game survey operations; their live-provider validation and consumer integration remain open.
-
-Primary design: [Survey, Body Characterization & Resource Discovery](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/astronomy/survey_and_resource_discovery.md)
-
-Future draft: [Survey-Driven Body Characterization and Resource Discovery](2026-12-07-HIGH-FEATURE-SURVEY-DRIVEN-BODY-CHARACTERIZATION-AND-RESOURCE-DISCOVERY.md)
-
-Do not assign fixed compositions to Phobos or Deimos, dispatch this draft, or treat survey/discovery ownership as implemented. First audit and reuse existing code, reconcile generation versus discovery ownership, and define a bounded end-to-end vertical slice.
-
-### Shared astronomy and planetary-science package — architectural option
-
-**Status:** Future investigation draft created; no extraction decision made.
-
-A shared managed package could let StarSim and future survey capabilities reuse stable astronomy and planetary-science code. This is not a commitment to create a gem or separate repository. First inventory existing code and completed work, including `Astronomy::BaseTapClient`, `Astronomy::Result`, SIMBAD and NASA Exoplanet Archive clients, and the shared-services integration-boundary documentation. The TAP base/provider clients have isolated specs, but live-provider compatibility and consumer integration remain open; do not treat them as fully validated or rebuild them.
-
-The investigation must wait until current StarSim implementation/stabilization work settles. It must trace candidate shared code to actual callers/tests, separate scientific/domain logic from StarSim generation and GalaxyGame gameplay ownership, compare an internal library with an in-repository or separately versioned package, and recommend extraction only where evidence supports it.
-
-Future draft: [Shared Astronomy and Planetary-Science Package Investigation](2026-12-07-MEDIUM-ARCHITECTURE-SHARED-ASTRONOMY-PLANETARY-SCIENCE-PACKAGE-INVESTIGATION.md)
-
-The survey-driven characterization draft references this investigation as an option, not a prerequisite. No package implementation or consumer changes are authorized.
+The Phobos/Deimos outpost draft remains downstream. Do not assign fixed compositions or finalize extraction/processing manifests before survey findings can inform AI Manager planning.
 
 ## Other StarSim-adjacent future work
 
