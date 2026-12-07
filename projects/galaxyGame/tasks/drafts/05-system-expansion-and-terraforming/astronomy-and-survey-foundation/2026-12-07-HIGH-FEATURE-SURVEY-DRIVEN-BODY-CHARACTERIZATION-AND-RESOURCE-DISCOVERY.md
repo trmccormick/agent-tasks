@@ -44,6 +44,7 @@ At minimum, reconcile:
 - Completed astronomy clients and shared-service integration-boundary work.
 - Existing celestial-body, sphere/geosphere, geological-feature, terrain, crater/cavity, and spatial models.
 - Existing ResourceDeposit model, migration, and specs; review-folder 2026-05-19 deposit decisions, plausibility design (including the 2026-05-29 design marked complete), trigger/equipment-gating, spawner, and task-breakdown designs.
+- The review-folder GeosphereInitializer procedural-architecture note: physical-parameter-derived geosphere properties, JSON > computed > nil precedence, an observed/modeled/generated confidence distinction, and no rand()-based derivation. Verify its current validity and implementation after StarSim work settles.
 - The completed 2026-08-02 data-driven celestial-body-generation task. It is explicitly marked as reopened because completion claims were false; inspect its NEEDS_REVIEW #7 references and current source rather than treating its completed-folder location as proof of a finished general generation capability.
 - The review-folder small-body terrain-generation task, as a separate terrain workstream rather than survey/discovery implementation.
 - Existing mapping/resource-positioning services, inventory/extraction/depletion paths, survey/scouting missions, mission execution, and AI Manager planning.
