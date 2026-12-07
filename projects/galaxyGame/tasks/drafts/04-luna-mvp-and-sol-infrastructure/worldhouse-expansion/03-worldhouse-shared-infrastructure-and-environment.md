@@ -30,21 +30,19 @@ This task is about infrastructure shared across the settlement, not the detailed
 - **Lighting and agriculture support:** natural-light delivery concepts, grow lighting, power and thermal implications, and dedicated greenhouse interfaces.
 - **Robot and maintenance support:** charging, tool storage, access, maintenance areas, and continued robotic construction after crew arrival.
 
-## Important design boundary: sealed volume
+## Established Worldhouse boundary: sealed does not mean fully pressurized
 
-A prior design handoff identified a general sealed-volume/atmosphere-retention requirement applicable to lava tubes, Worldhouses, habitats, and craft. That work was explicitly parked for a dedicated design session and is not confirmed implemented.
+The lava tube is intended to be sealed so it can retain gases released by settlement operations. This is established Worldhouse intent, not an open question about whether to seal it. The detailed engineering design for sealing, gas capture, leak management, and safe operation still requires review.
 
-This planning task may:
-- identify where Worldhouse expansion depends on a sealed-volume capability;
-- document questions and interfaces that a dedicated design review must resolve;
-- distinguish local sealed structures or compartments from any proposal to pressurize a much larger tube volume.
+On Luna, importing enough gas to pressurize the entire tube to habitat conditions would be prohibitively expensive initially. The early Worldhouse should therefore be a sealed, gas-retaining volume that captures and recycles gases vented by habitation, life support, and industrial activity. It may gradually develop only a slight atmosphere; no initial breathable or habitat-level pressure is assumed.
 
-It must not:
-- assume the whole lava tube can be pressurized;
-- invent atmosphere-retention behavior, pressure boundaries, leak rates, or safety limits;
-- implement or redefine the general sealed-volume system;
-- treat a historical proposal as an approved architecture.
+Distinguish:
+- the shared Worldhouse volume, sealed but initially at very low pressure;
+- inflatable starter habitats and other spaces that maintain their own breathable pressure;
+- internal structures that can operate openly in the shared low-pressure environment;
+- selected structures or compartments that need independent pressure, environmental, biological, medical, or hazardous-process containment.
 
+This planning task should identify the required interfaces and engineering questions for sealing, gas capture/retention, monitoring, recycling, leak management, and safety. It must not invent numeric pressure targets, leak rates, gas inventories, or safety limits, or implement/redefine a generic sealed-volume system. The open architectural question is the role and enclosure level of structures inside the sealed tube—not whether the tube is sealed.
 ## Work required
 
 1. Audit existing structure connection systems, external ports, power/data/atmosphere distribution fields, thermal and safety systems, and the services that use them.
