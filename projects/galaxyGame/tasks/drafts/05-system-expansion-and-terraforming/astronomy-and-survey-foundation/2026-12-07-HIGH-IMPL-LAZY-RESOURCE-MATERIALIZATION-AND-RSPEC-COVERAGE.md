@@ -49,6 +49,10 @@ This is the initial source snapshot for the task, not a substitute for recheckin
 4. Implement only the smallest missing materialization behavior, using existing application conventions. Avoid random resource creation, parallel material catalogs, or speculative schema expansion.
 5. Add focused automated RSpec coverage before relying on the behavior in mining workflows. The existing `resource_deposit_spec.rb` is model-validation coverage only; extend or add service/integration specs for the actual materialization contract rather than mistaking the current model spec for lazy-spawn coverage.
 
+## First consumer and scenario boundary
+
+Luna PSR ice mining is the first explicit consumer to validate, not a future follow-up. The materialization contract must be proven before the mine workflow relies on it. Phobos/Deimos are later consumers that should reuse the same capability where appropriate; their composition discussion is what helped expose this shared dependency. Do not scope the implementation only around the later moons.
+
 ## Required RSpec coverage
 
 - Same body/site/underlying inventory input produces the same materialized deposit identity and contents; enforce idempotency at the database/service boundary so concurrent requests cannot duplicate the same physical inventory portion.
