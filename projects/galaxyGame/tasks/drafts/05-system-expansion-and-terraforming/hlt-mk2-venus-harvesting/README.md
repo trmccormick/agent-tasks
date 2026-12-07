@@ -9,9 +9,15 @@ This is a later vehicle-development workstream. It arrives sometime after the Lu
 - Combine delivered CO₂ with H₂ derived from Luna PSR water through the Sabatier reaction to produce CH₄ and water.
 - Enable full-scale lunar methane production and local HLT refuelling. This capability is needed before full-scale methane production and should arrive before or during L1 Depot construction; it is not a prerequisite for beginning the first inhabited Luna base or PSR mining.
 
+## Cross-generation volatile-handling intent
+
+Carry forward the original harvester operating philosophy into HLT Mk2: onboard processing is limited to obtaining the fuel and operational reserves needed for the mission and return journey. The craft is not a mobile bulk refinery. Capture the actual atmospheric mixture, process only the portion required for its own fuel needs, and retain other recoverable constituents as cargo for return to Luna. Preserve constituent identities and masses through onboard processing, storage, transit, and offload. Do not discard useful remaining volatiles merely because they are not the immediate fuel target.
+
+At Luna, offload the retained mixed-volatile cargo into receiving storage for the shared Gas Separator and product tank farm. The separator routes recovered constituents to compatible tanks; if suitable product storage is unavailable or full, retain the constituent in mixed-volatile storage subject to available capacity. Actual cargo and tank-farm expansion depend on measured composition, throughput, capacity, and losses—not fixed assumed gas ratios.
+
 ## Design boundaries
 
-Review the actual atmospheric mixture, extraction and onboard processing, exhaust, cargo composition, tank capacity, boiloff, transit, refueling, and return mass balance. Keep raw-mixture extraction distinct from onboard processing and downstream Luna separation. Do not assume targeted gas capture or a fully self-sufficient vehicle without evidence.
+Review the actual atmospheric mixture, the limited onboard fuel-processing path, exhaust, remaining cargo composition, tank capacity, boiloff, transit, refueling, and return mass balance. Keep raw-mixture extraction distinct from the small amount of onboard processing and Luna's bulk separation/refining. Do not assume targeted capture of only CO₂/N₂, onboard methane manufacture, or a fully self-sufficient vehicle without evidence.
 
 No HLT Mk2 blueprint, mission profile, payload, or implementation is authorized by this folder. Reconcile the current wiki and code before defining an implementation phase.
 ## Timing and economic purpose
