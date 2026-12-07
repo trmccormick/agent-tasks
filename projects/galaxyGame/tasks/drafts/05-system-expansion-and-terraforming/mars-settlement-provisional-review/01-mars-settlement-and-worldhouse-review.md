@@ -42,13 +42,21 @@ Treat this as the first major Mars-system development track after departure from
 
 - Reconstruct the archive's orbital-establishment profile, manifest, and Phobos/Deimos phases as a connected program. Follow actual file dependencies rather than the README's potentially shifted phase numbering.
 - Identify the intended arrival, staging, communications, cargo handling, crew staging, propellant/depot, repair/construction, resource-processing, and transport-transfer capabilities.
-- Recover what the source material actually establishes about Phobos and Deimos, and identify what remains unknown about their resource composition and accessible materials. Both remain in place as mining outposts, but their mining portfolios, equipment, and output logistics can differ.
-- Compare the supplied Psyche Mining Hub, Puck Conversion Hub, and Rhea Resource Extraction examples as alternative architectures. Treat the Luna outpost as another candidate pattern, not the default.
+- Establish explicit, provisional game-world resource profiles for Phobos and Deimos and build the starting outpost plans around them. Use Phobos as a mixed rocky/silicate and iron/nickel-bearing resource body with some water-/volatile-bearing deposits; use Deimos as more carbon-/volatile-rich, with water-bearing material and some rocky/mineral feedstock but less emphasis on bulk metal production. Mark these as gameplay assumptions rather than real-world deposit claims; keep quantities tunable and avoid false precision.
+- Use the supplied Psyche, Puck, Rhea, Ceres, and Ariel examples, plus Luna, as a design library of options. Extract reusable capabilities but do not copy any one complete architecture. Build both moon plans as small initial mining outposts with limited processing and fabrication, then identify plausible growth paths based on their distinct assumed resource profiles.
 - Evaluate common capabilities separately from facility architecture: survey, access, communications, power, robotics, extraction, processing, storage, utilities, and export logistics may be reusable, while the chosen arrangement and sequence should depend on local conditions.
-- Do not assume Phobos or Deimos has lunar-style regolith, or that lunar regolith processing, panel production, or construction methods transfer unchanged. Identify evidence needed before selecting surface-material handling or construction methods.
+- Do not assume lunar-style regolith or transfer Luna's material-processing chain unchanged. Select game materials and fabrication recipes from the explicit provisional resource profiles above; keep the profiles and recipes configurable so later balancing can change them.
 - Evaluate both moons as distinct sites and as a coordinated orbital network. Identify which functions need to exist before surface deployment and which can be developed later or in parallel.
 - Establish how the orbital foothold supports robotic precursor missions and cargo/crew delivery to the Mars surface, including interfaces with cyclers and transfer vehicles. Cyclers remain transport and temporary staging assets, not permanent stations.
 - Do not relocate Phobos or Deimos, convert either moon into the orbital depot/station, or make Atlas a prerequisite for this Mars plan. Treat legacy relocation and whole-moon conversion profiles as historical alternatives that are superseded for the selected Mars architecture.
+
+#### Small-body excavation and Worldhouse construction
+
+- Start by assessing natural cavities and accessible sheltered terrain, but do not require a naturally suitable cavity for either outpost.
+- If a suitable natural cavity is unavailable, plan an option to use the small-body tug's hollowing laser to excavate a purpose-built cavity in the host moon. This is a local construction operation, not whole-moon hollowing or conversion.
+- Review the uploaded/current `CelestialBodies::Features::ExcavatedCavity` implementation. It already models a cavity associated with a host body and settlement, dimensions/estimated volume, host-body rotation effects on structural suitability/cost, advantages/challenges, and pressurization eligibility once enclosed and all openings are sealed. Distinguish these implemented data/behavior hooks from any missing tug-laser excavation, reinforcement, sealing, and construction workflow.
+- Plan the cavity lifecycle: site assessment → hollowing/excavation → structural assessment and any reinforcement → access/airlock installation → enclosure and seal validation → pressure establishment and commissioning. Do not invent cavity dimensions, pressure targets, or laser performance values; use game-scale assumptions where balancing requires them and mark them configurable.
+- Keep the small-body Worldhouse as an option for a protected working/living volume. Internal workshops, processing plants, storage, and other facilities remain separate structures/assets within or adjacent to that volume.
 - Define the separate Mars-orbit depot and station as constructed infrastructure modeled on the Earth–L1 pattern. Keep their functions distinct from the moon mining outposts.
 - Identify the minimum useful orbital foothold versus the later full orbital-industrial vision. Do not assume all legacy orbital facilities must be completed before any surface robotic work can begin; make dependencies explicit.
 
@@ -113,6 +121,10 @@ The archive README contains repeated and shifted phase labels, and its files inc
 Do not silently repair the source archive or rewrite its JSON during this review.
 
 ## Expected output
+
+1. Two distinct but comparable Phobos and Deimos starter-outpost plans using the provisional game resource profiles, with shared baseline capabilities and moon-specific processing/fabrication differences.
+2. A natural-cavity versus tug-hollowed-cavity decision path, including the Worldhouse lifecycle and a code-versus-design gap check for `ExcavatedCavity`.
+3.
 
 1. A concise comparison matrix: **shared with Luna / Mars adaptation / Mars-specific / unresolved / legacy-only**.
 2. A corrected conceptual relationship map showing:
