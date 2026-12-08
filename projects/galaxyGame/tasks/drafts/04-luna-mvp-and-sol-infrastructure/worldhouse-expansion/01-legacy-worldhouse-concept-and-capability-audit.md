@@ -16,6 +16,12 @@ Recover and reconcile the useful ideas already developed for the Luna lava-tube 
 
 The initial inflatable habitat modules are the starter units for the first crew. This work plans the settlement that can grow around and beyond those units inside the Marius Hills lava tube.
 
+## Current confirmed Worldhouse lighting and enclosure intent
+
+The active Worldhouse wiki and the focused construction/sealing draft now distinguish three separate enclosure/lighting functions: photovoltaic assemblies generate settlement electricity; dedicated daylight collectors capture natural sunlight and distribute it into selected interior areas through fiber optics; and artificial lighting supplements natural light and maintains a managed 24-hour interior day/night cycle. A shared optical distribution network may carry collected daylight and artificial light to common delivery points where practical, with independently controllable sources and zone-level scheduling/blending. Do not collapse photovoltaic generation, daylight collection, and transparent glazing into one assumed panel type. Transparent glazing is only needed in selected sections. Treat this as current owner-confirmed design intent, not merely an unverified historical idea.
+
+Historical references to daylight piping, grow lighting, or similar systems should be compared with this current direction. Preserve useful older ideas only where compatible; do not create duplicate lighting or optical-distribution systems.
+
 ## Sources and leads to review
 
 Inspect current wiki intent first, then relevant code/data and historical planning material. Leads include:
