@@ -188,6 +188,7 @@ this file should stay small. Historical detail stays in dated handoffs and the a
 
 **Priority**: HIGH — affects the Venus-to-Luna gas supply and Luna habitation/industrial planning.  
 **Status**: OPEN — awaiting Claude review. No code changes or tests performed in this documentation pass.
+**Addendum 2026-12-07**: Related. The current Venus harvester operational data (read 2026-12-07) outputs O2 132.4, CO 231.6, N2 22.6 and 613.4 kg/hr exhaust (61 percent of the 1000 kg/hr intake) and lists CO2 only under `gas_handling_policy.process`. The planning drafts intend CO2 to be delivered to Luna and useful volatiles retained as cargo. Not yet reconciled with this entry. See the 2026-12-07 HLT hulls entry at the end of this file.
 
 **Addendum 2026-11-11**: ON HOLD — galaxy_game backend work is paused while the project works on galaxy-game-ui and the main and UI wikis (REPORTED, Tracy, 2026-11-11). This entry is not awaiting review, and no task should be created from it until backend work resumes. The Status line above is unchanged; this addendum is the current status.
 
@@ -432,7 +433,7 @@ The wiki distinguishes owner-confirmed direction from open implementation detail
 
 **Status**: OPEN — dependency updates deferred for development phase; needs review before moving toward production.
 
-## Unit heat, overheating feedback, overclocking, and repair — design intent and open questions (2026-12-04)
+### 2026-12-04 — Unit heat, overheating feedback, overclocking, and repair — design intent and open questions
 
 This entry records owner-confirmed direction for how a heat-producing unit should behave on a craft such as the Mk1 GCC mining satellite, and the verified code state it must be reconciled with. It extends [Settlement Thermal Management](infrastructure/settlement_thermal_management.md) to craft-level units and does not authorize any code or data change. Code inspected: repository `main` at `ffcf64c` (2026-12-04), by reading only.
 
@@ -470,6 +471,7 @@ This entry records owner-confirmed direction for how a heat-producing unit shoul
 - Update the wiki thermal-field inventory to include `heat_dissipation_kw`.
 
 These are review questions, not a new implementation task list. Do not invent numerical thresholds, damage values, repair times, or fleet counts.
+**Status**: OPEN — design intent recorded; no code change authorized.
 
 ### 2026-12-04 — Manufacturing factory / Liquid Rocket Engine session (Gemini log)
 
@@ -491,7 +493,7 @@ These are review questions, not a new implementation task list. Do not invent nu
 
 **Status**: OPEN
 
-## Mirrored `thermal` data folders and the loader path adjustment (2026-12-05)
+### 2026-12-05 — Mirrored `thermal` data folders and the loader path adjustment
 
 This entry records a deferred code adjustment. It does not authorize any code or data change. The JSON files involved are draft data, not live data.
 
@@ -514,6 +516,7 @@ This entry records a deferred code adjustment. It does not authorize any code or
 - Whether the wiki should record the mirrored-folder rule, since it currently has no folder convention.
 
 Do not move or rename live data files until this adjustment is made.
+**Status**: OPEN — deferred loader adjustment; no code or live data change authorized.
 
 
 ### 2026-12-05 — Market bootstrap / EAP pricing notes (parked; not pressing vs draft reorganization)
@@ -558,8 +561,9 @@ Do not move or rename live data files until this adjustment is made.
 **Review trigger**: Claude confirms that the current satellite blueprint revisions are stable and the corresponding operational data has been generated. Until then, leave this item deferred; no new task or implementation is authorized.
 
 **Status**: OPEN — DEFERRED pending completion of current satellite updates.
+**Addendum 2026-12-07**: Partly superseded. The Mk1 satellite drafts were completed 2026-12-05 to 2026-12-06: chassis `generic_satellite_mk1`; variants `gcc_mining_comms_satellite_mk1`, `gcc_mining_satellite_mk2` and `wormhole_stabilization_satellite_mk2`; and the Mk1 computer, radiator, solar array, battery, radio, thruster and tank units. Review notes are in `projects/galaxyGame/summaries/`: `2026-12-06-REVIEW-MK1-COMMS-THRUSTER-TANK-AND-MK2-RENAMES.md`, `2026-12-06-REVIEW-MK1-SATELLITE-CHASSIS-AND-VARIANTS.md` and `2026-12-06-REVIEW-MK1-SOLAR-ARRAY-AND-BATTERY.md`. Owner decides whether this entry is resolved.
 
-## Mk1 satellite equipment drafts — housekeeping, id and folder findings, deferred code follow-ups (2026-12-05)
+### 2026-12-05 — Mk1 satellite equipment drafts — housekeeping, id and folder findings, deferred code follow-ups
 
 This entry records findings from drafting the small Mk1 GCC-mining/communications satellite equipment, and deferred adjustments. It does not authorize any code or data change. The JSON files named here are draft data, not live data. Labels: VERIFIED (read in code or files this session), REPORTED (from the owner's pasted file listing or earlier notes, not re-run), CALCULATED, ASSUMPTION.
 
@@ -597,8 +601,10 @@ This entry records findings from drafting the small Mk1 GCC-mining/communication
 - Whether to retire the older solar, battery and basic computer files after the fits and manifests that use them are updated.
 
 Do not invent numerical thresholds, fleet counts or prices. Draft values above are labelled as assumptions where they have no real basis.
+**Status**: OPEN — draft JSON only; code follow-ups deferred; no live data change authorized.
+**Addendum 2026-12-07**: The Mk1 communications, thruster and tank units were drafted 2026-12-06 as `communication_module_mk1`, `basic_ion_thruster_mk1` and `fuel_tank_s_mk1`; the existing three were renamed in draft to `communication_module_mk2`, `basic_ion_thruster_mk2` and `fuel_tank_s_mk2`. The unit_type values `thruster` and `communication` are assumptions; how the code finds those units was not traced. Material ids `titanium`, `aluminum_alloy`, `pressure_valves`, `titanium_alloy` and `electronics` are not verified against live data.
 
-## Craft chassis identification, variant ids, and the Mk2 rename (2026-12-06)
+### 2026-12-06 — Craft chassis identification, variant ids, and the Mk2 rename
 
 This entry records code behavior that blocks the generic satellite Mk1/Mk2 split, and the draft data that depends on it. It does not authorize any code or data change. The JSON files named here are draft data on the owner's working copy, not live data. Code inspected: repository `main` (fetched 2026-12-05), by reading only.
 
@@ -625,8 +631,9 @@ This entry records code behavior that blocks the generic satellite Mk1/Mk2 split
 - Whether the old `generic_satellite` id should stay as an alias for `generic_satellite_mk2` during the transition.
 
 Do not rename live files until the code and manifests above are updated.
+**Status**: OPEN — code does not read chassis_blueprint_id yet; deferred code follow-up; no live data change authorized.
 
-## Blueprint catalog, variant and fit viewing, and player fitting — owner intent and data implications (2026-12-06)
+### 2026-12-06 — Blueprint catalog, variant and fit viewing, and player fitting — owner intent and data implications
 
 This entry records owner-confirmed intent for how blueprint, variant and fit data will eventually be presented and used by players, and what the current JSON drafts should keep in mind. It does not authorize any UI, API, code or data change. The current work is pre-player: JSON data, wiki planning and Rake-task mission profiles. No UI is needed yet. The UI repository's wiki (`galaxy-game-ui`) does not yet describe a blueprint, fit or operational-data viewer; read on 2026-12-06, not changed.
 
@@ -651,4 +658,21 @@ This entry records owner-confirmed intent for how blueprint, variant and fit dat
 - Whether the viewer reads from the main application's API only, per the proposed design in the UI wiki.
 
 These are planning notes, not a task list. Do not invent thresholds, warning rules or UI behavior here.
+**Status**: OPEN — planning note only; no UI, API, code or data change authorized.
 
+### 2026-12-07 — HLT Mk1/Mk2/Mk3 hulls and the Venus and Titan harvester variants (draft rename)
+**What happened**: Owner confirmed the HLT Mk1 hull does not suit Venus or Titan. Venus harvesting uses an HLT Mk2 hull and Titan harvesting an HLT Mk3 hull, tailored to each job; the existing HLT stays Mk1. The Mars harvester is a concept to supply Mars stations with Mars atmospheric gases; the Mk1 design is adequate, so it stays on Mk1 and is not renamed. Mk2 and Mk3 craft could also carry Titan gases to Mars later (owner; not planned in any file yet). Draft renamed variant files were delivered as downloads, not written to any repo: `heavy_lift_transport_harvester_venus_mk2_data.json` (chassis_blueprint_id `heavy_lift_transport_mk2`) and `heavy_lift_transport_harvester_titan_mk3_data.json` (`heavy_lift_transport_mk3`). Content is unchanged except id, name, `chassis_blueprint_id` and a changelog; the old files stay until the code and manifests stop using them. Outside the Phase 03 demonstrator boundary, which excludes Venus and Titan harvesting. All JSON is draft on the separate working copy.
+**What I already checked**: (VERIFIED by reading attached files, not run)
+- Hull blueprints `heavy_lift_transport`, `heavy_lift_transport_mk2` (175 t, 160 t payload, 8 propulsion ports, 2 cooling ports, tier release Phase 7-8) and `heavy_lift_transport_mk3` (185 t, 170 t payload, 8 propulsion ports, tier release Phase 12+). The Mk2 and Mk3 step sizes look like round numbers rather than values derived from need (CALCULATED).
+- Twelve HLT variants exist (base, cargo, Mars, Titan, Venus, icy lander, interplanetary crew, landing, landing cargo, lunar, prototype, tanker). None names a hull.
+- Duplicate hull id: `heavy_lift_transport_bp.json` and `heavy_lift_transport_mk1_bp.json` both carry `id: heavy_lift_transport`. The Mk1 file adds `max_payload_kg` and lists Mk1 and Mk2 cryogenic tanks as compatible.
+- Hull `compatible_units` omit `harvester_unit`, `navigation_unit`, `power_distribution_unit`, `cryogenic_storage_unit` and `rtg_power_unit`; `compatible_modules` list only the habitat module and landing legs, while the harvester fits use harvester, splitter, solar_array, landing and cargo modules. The HLT Prototype hull also omits `navigation_unit` and `power_distribution_unit`, which its own fit uses.
+- Mk3 has no `cooling_ports` and no `cooling_system`, which Mk2 has.
+- Venus fit has 6 `solar_array` modules against 4 external module ports on Mk2, if arrays mount externally (CALCULATED; port types unconfirmed).
+- Venus outputs O2, CO, N2 and 613.4 kg/hr exhaust (61 percent of intake) and lists CO2 only under `process`; Titan outputs CH4 and N2 plus 70 kg/hr exhaust. Planning drafts intend retain-as-cargo and CO2 delivered to Luna.
+- Mars (concept; stays on Mk1) still uses `oxygen`, `nitrogen` and `carbon_monoxide` where the July correction task asked for chemical formulas, and its outputs sum to 735.8 kg/hr against 800 kg/hr in (CALCULATED).
+- Engine id split: `raptor_engine` in the base, cargo, landing and lunar variants; `methane_engine` in the others and in every hull's compatible list.
+- Heat: only Titan has waste heat equal to power (235 kW). Venus has 822 kW heat at 1470 kW power; the other variants have more heat than power (for example 200 against 120 kW).
+- Templates: hull files v1.4 (Mk2 and Mk3 labeled v1.0), prototype hull v1.6, Venus and Titan labeled 2.1 against template v1.8, Mars and most others v1.7. The icy lander has no metadata.
+**What needs a second opinion**: Which hull file the code loads for id `heavy_lift_transport`, and whether the duplicate is intentional. How the code chooses an HLT hull for a variant (not traced; for satellites a hard-coded default hull drives mass and ports, see the 2026-12-06 chassis identification entry). Whether Venus and Titan data should be corrected to the retain-as-cargo intent before or after the hull rename. Related entries: 2026-11-10 (Venus mass balance) and 2026-11-28 (HLT class progression).
+**Status**: OPEN — draft only; no code or live data change authorized; Phase 03 excludes Venus and Titan harvesting.
