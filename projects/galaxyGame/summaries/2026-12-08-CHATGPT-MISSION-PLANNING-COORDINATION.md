@@ -73,3 +73,50 @@ Start with a cross-world capability matrix for Phobos/Deimos and selected existi
 5. blueprint/operational-data dependency to verify with Claude later.
 
 Do not create or tune final mission JSON references until the active data work and relevant task-engine contracts are reconciled.
+
+## Additional discussion — Demonstrator power package and modular solar assembly
+
+**Status:** Working design discussion only. Proposed manifest allocation; not a finalized mission design. No local mission JSON, blueprint, operational-data, or code files have been changed.
+
+### Modular solar assembly — original intent
+
+The solar assembly was originally conceived as reusable, modular supplemental-power hardware for **any compatible spacecraft**, not exclusively HLT craft. The craft needs a suitable rig port and a structural mounting arrangement capable of supporting the panel assembly. The exact naming (the current term “solar rig” may be inaccurate), mounting structure, port compatibility, and whether craft-specific adapters are needed remain under discussion with Claude.
+
+Intended operating patterns:
+
+- **Earth launch:** Do not launch with the solar assembly attached to the external rig port; launch stresses could damage it. Carry it protected in the payload bay.
+- **Space-only mission:** After Earth launch, install it on a compatible craft's external rig port and use it for supplemental solar power, including on longer-distance missions such as Mars transfers.
+- **Landing mission:** Carry it protected in the payload bay during launch and landing. After landing, robots can remove it from the bay and attach it to the craft's external rig port if the mission needs it.
+- **In-space servicing/configuration:** It can be installed or removed in space as mission needs change.
+
+The solar assembly is craft-mounted hardware operated through the craft's rig interface. It does **not** connect to the surface umbilical hub. Its mounting structure and interface must be designed to support the panels during operation. Retain the generic/modular compatibility intent unless the design review identifies a reason to narrow it.
+
+### Proposed Demonstrator power arrangement
+
+The current proposal is to allocate the following to the HLT Prototype Demonstrator:
+
+- **One RTG** for baseline power, including during lunar night.
+- **One umbilical hub** as the surface power distribution/connection point, supporting multiple connections between the HLT and deployed equipment, including the robot charging port and RTG power system.
+- **One solar assembly** as supplemental daytime generation, installed on the HLT's external rig port after landing by the robots.
+
+The intended functional separation is important: the RTG supplies baseline power; the solar assembly adds power when sunlight is available; the umbilical hub distributes/connects power to surface equipment. The HLT can operate the solar assembly directly through its rig interface. The solar assembly is not a hub-connected surface power unit.
+
+Actual RTG capacity, equipment loads, overnight operating requirements, and the need for any additional storage or power-management equipment have not been established. Do not assume the proposed package is sufficient until those requirements are checked.
+
+### Relationship to Precursor 1
+
+Precursor 1's original power intent was:
+
+- RTGs and an umbilical hub establish baseline/continuous power for the initial surface system.
+- The solar farm/solar expansion equipment provides additional daytime generation so more equipment can operate.
+
+The Demonstrator proposal may mean moving one RTG, one hub, and one solar assembly from the Precursor 1 proposal, or it may mean providing additional/independent equipment and redundancy. **That allocation has not been decided.** Do not subtract equipment from Precursor 1 or treat the Demonstrator package as a confirmed transfer. Review both missions' power needs and deployment sequence before reconciling quantities.
+
+### Coordination instructions
+
+- Treat all of the above as discussion-level intent and candidate allocation, not approved manifest changes.
+- Do not edit mission manifests or blueprints as a result of this note alone.
+- Preserve the generic solar-assembly concept and the launch/installation constraints when discussing the design with Claude.
+- Resolve terminology, structural mounting, rig-port compatibility, electrical/control interface, and power capacity with Claude.
+- Reconcile Demonstrator and Precursor 1 power packages only after their equipment loads and deployment requirements are understood.
+
