@@ -99,7 +99,7 @@ This section records triage findings from older drafts. The original files remai
 
 ### Resulting planning order
 
-1. Continue the StarSim workstream already organized in `01-starsim-stabilization/`: finish the open procedural-generation corrections first; only then wire StarSim setup to the already-completed astronomy API clients. Keep SPEC-04 as its separate human-review-gated contract task.
+1. Continue the StarSim world-building work in `01-starsim-stabilization/` using its phase README: human review of SPEC-04, the two existing hydrosphere audits, evidence-based generator corrections, then live-provider and consumer-path validation for the existing astronomy clients. The small-body population/materialization audit is a deferred follow-up, not part of this sequence.
 2. Continue the JSON/material/equipment review in `02-json-data-review/` as an independent workstream; do not make broad settlement aggregation or thermal-capacity research a prerequisite.
 3. Complete the HLT Prototype capability/data preparation and demonstration work in `03-hlt-prototype-launch/`.
 4. Use the Luna mission/capability map in `04-luna-mvp-and-sol-infrastructure/` to harvest older mission tasks, identify actual dependencies and parallel work, and derive bounded work orders. The current mission sequence is not a single serial chain.
