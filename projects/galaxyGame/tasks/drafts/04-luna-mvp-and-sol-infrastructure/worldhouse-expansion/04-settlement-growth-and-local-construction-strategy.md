@@ -27,6 +27,7 @@ This is a capability and investment plan, not a fixed mission deployment sequenc
 - Later smelter/material-recovery capability may expand the useful material feedstocks available for construction and manufacturing.
 - The lunar construction/service facility is a separate planned capability required before Luna-built transports can be constructed. Its potential role in settlement structure construction should be evaluated, not assumed.
 - Existing generic structure templates and generic construction patterns should be reused where appropriate.
+- Treat photovoltaic electricity generation and optical daylight collection as separate settlement capabilities. Dedicated daylight collectors can route natural light through fiber optics to selected interior areas; artificial lighting supplements it and supports a managed 24-hour interior cycle. Where practical, natural and artificial light may share optical distribution runs and delivery points with independent source controls. Evaluate this infrastructure alongside power distribution, storage, thermal management, and greenhouse/biological requirements rather than assuming it is part of the transparent-glazing manufacturing chain.
 
 ## Work required
 
