@@ -676,3 +676,29 @@ These are planning notes, not a task list. Do not invent thresholds, warning rul
 - Templates: hull files v1.4 (Mk2 and Mk3 labeled v1.0), prototype hull v1.6, Venus and Titan labeled 2.1 against template v1.8, Mars and most others v1.7. The icy lander has no metadata.
 **What needs a second opinion**: Which hull file the code loads for id `heavy_lift_transport`, and whether the duplicate is intentional. How the code chooses an HLT hull for a variant (not traced; for satellites a hard-coded default hull drives mass and ports, see the 2026-12-06 chassis identification entry). Whether Venus and Titan data should be corrected to the retain-as-cargo intent before or after the hull rename. Related entries: 2026-11-10 (Venus mass balance) and 2026-11-28 (HLT class progression).
 **Status**: OPEN — draft only; no code or live data change authorized; Phase 03 excludes Venus and Titan harvesting.
+
+### 2026-12-08 — Luna Worldhouse construction sequence and legacy construction references
+
+**What happened**: A current review of the Worldhouse wiki, construction code, and lunar construction references found older sequencing statements that need reconciliation with the current owner-confirmed Luna baseline. This is a documentation/implementation alignment item, not approval for code or mission-data changes.
+
+**Current owner-confirmed direction**
+- The initial crew occupies independently life-supported inflatable habitats inside the Marius Hills lava tube.
+- Robotic sealing and development of the larger lava-tube Worldhouse continue alongside crew operations; the whole tube does not need to be sealed, pressurized, or made habitable before crew arrival.
+- Initial Luna printing supports the lava-tube settlement first. Later manufacturing growth can support orbital I-beams, panels, and larger structures.
+- The Worldhouse uses selective enclosure functions: opaque/regolith structural panels, selected transparent glazing, photovoltaic generation, and separate optical daylight collection/distribution with artificial-light supplementation.
+
+**Evidence reviewed**
+- `galaxy_game/lib/tasks/multi_mission_lunar_base_pipeline.rake` includes a legacy sequence that reports the lava tube sealed/pressurized before crew arrival. Its own output labels construction actions as simulated; it is an exploratory/demo Rake, not evidence of mission-complete runtime behavior or a current crew-arrival prerequisite.
+- `docs/architecture/isru/3d_printing.md` says the first printed structure is solar-panel support and describes that as canonical across all worlds. This needs reconciliation with the newer Luna direction that initial printing supports the lava-tube settlement first and orbital structural production follows as the industrial base grows.
+- `docs/architecture/simulation/construction_system.md` contains generic Worldhouse and construction descriptions that should be checked against the active Worldhouse wiki before being treated as current Luna sequencing requirements.
+- Current code has partial transparent/solar panel type and covering workflows, but a `solar_cover_panel` or `solar_panel_array` material recipe does not demonstrate a complete electrical-generation/storage/distribution path. A focused search did not locate fiber-optic daylight collection/distribution behavior.
+- `Structures::WorldhouseSegment#required_materials` and `Manufacturing::Construction::SegmentCoveringService` contain separate generic material/equipment requirement paths; these should be reconciled before either is treated as the canonical construction recipe.
+
+**What needs review**
+1. Confirm the active wiki direction supersedes the older generic solar-array-first sequence for Luna, while allowing other worlds to have different local priorities.
+2. Ensure the Rake's simulated crew-arrival and pressurization order is not copied into mission profiles or tasks as a hard prerequisite.
+3. Reconcile generic construction documentation with current owner intent and the actual Worldhouse/segment code paths.
+4. Identify whether the panel/material workflow needs only tuning/integration or a real representation gap; do not invent panel recipes, equipment counts, or engineering values.
+5. Keep photovoltaic electricity generation, fiber-optic daylight collection, transparent glazing, and artificial lighting as distinct functions even if some future assemblies integrate more than one.
+
+**Status**: OPEN — current direction is recorded in `docs/wiki/infrastructure/worldhouse_engineering.md`; the conflicting/older references need review. No code, mission JSON, blueprint, operational-data, or Rake changes authorized.
