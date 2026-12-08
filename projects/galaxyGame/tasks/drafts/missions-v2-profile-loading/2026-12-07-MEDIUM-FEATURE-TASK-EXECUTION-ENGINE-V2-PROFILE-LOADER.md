@@ -19,7 +19,7 @@ last_updated: 2026-12-07
 
 Make `AIManager::TaskExecutionEngineV2` able to load the intended V2 mission structure through a generic, reusable entry point: mission profile → referenced mission plan → phase definitions → referenced task definitions, with manifest resolution where the established contract requires it.
 
-The Luna mission Rake is a useful integration reference because it currently performs parts of this loading flow. The goal is to move reusable file loading and reference resolution into the engine, not to copy the Rake's mission-specific behavior or turn the engine into a Luna-only runner.
+The Luna mission Rake is the behavioral reference because it currently resolves a profile file directly from `MISSIONS_V2_PROFILES_PATH`, follows `mission_plan_ref` through `MISSIONS_V2_PLANS_PATH`, loads phase files through `MISSIONS_V2_PHASES_PATH`, and resolves task references through `MISSIONS_V2_TASKS_PATH`. The goal is to move this generic file loading and reference resolution into the engine. Do not copy its mission-specific settlement bootstrap, manifest inventory seeding, launch staging, hardcoded Luna phase execution order, fallback path search, or mission-specific outcome verification.
 
 ## Required work
 
