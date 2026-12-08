@@ -24,7 +24,7 @@ The expected separation is:
 
 This is a working hypothesis to verify against the current local templates, Luna fixtures, code, tests and active wiki before treating it as canonical. Do not impose a new schema based only on this summary.
 
-The current working set also includes two profiles represented as folders rather than single JSON files. Preserve that observed structure while investigating; do not flatten or reorganize them by assumption. Establish whether each folder is a profile package or a workspace containing separate artifacts. The repository has also shown mixed profile styles (including an older profile with inline phases and a newer Luna Rake path that follows `mission_plan_ref`). Determine whether inline phases are a supported legacy format, a migration state, or an accidental inconsistency. Preserve backward compatibility only where current code/tests or an explicit owner decision require it.
+The intended profile layout is one JSON file directly under `missions_v2/profiles/`. A subfolder containing only one profile JSON is not a supported or useful profile package and creates unnecessary path depth. The current Rake resolves a named profile directly from `MISSIONS_V2_PROFILES_PATH`; it does not recursively discover profile subfolders. The current local working tree shows this convention has drifted and must be corrected as part of the profile-data task, after checking references and preserving unrelated work. Separate mission plans, phases, manifests and task definitions remain in their own collection directories. The older root-level profile with inline `phases` must be classified against current code/tests; do not assume inline phases are the desired V2 contract.
 
 ## Work sequence and dependencies
 
