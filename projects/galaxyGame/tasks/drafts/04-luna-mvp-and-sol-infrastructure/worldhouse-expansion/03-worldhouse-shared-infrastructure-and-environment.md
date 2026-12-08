@@ -27,8 +27,14 @@ This task is about infrastructure shared across the settlement, not the detailed
 - **Data and communications:** shared network infrastructure, monitoring, controls, and links to surface/orbital communications.
 - **Fire, contamination, and emergency separation:** compartmentation, isolation, safe shutdown, emergency access, and separation of industrial, medical, and biological functions.
 - **Waste and material logistics:** movement of waste, recyclables, feedstocks, finished components, spare parts, and consumables.
-- **Lighting and agriculture support:** natural-light delivery concepts, grow lighting, power and thermal implications, and dedicated greenhouse interfaces.
+- **Lighting and agriculture support:** treat photovoltaic electricity generation separately from natural-daylight collection. Assess dedicated daylight-collection surfaces that redirect available sunlight through fiber optics into selected Worldhouse areas, plus artificial lighting that supplements natural light and maintains a managed 24-hour interior day/night cycle. Where practical, collected daylight and artificial light may share optical distribution runs and delivery points while remaining independently controllable. Evaluate zone-level source selection/blending, schedules, distribution, power demand/storage, thermal effects, and dedicated greenhouse/grow-light interfaces. Do not assume natural daylight is continuously available, that every area needs the same lighting, or that photovoltaic panels are themselves daylight collectors.
 - **Robot and maintenance support:** charging, tool storage, access, maintenance areas, and continued robotic construction after crew arrival.
+
+## Lighting and optical daylight distribution
+
+For the Luna reference Worldhouse, plan two distinct external collection systems: photovoltaic panel assemblies that generate electrical power, and dedicated optical daylight collectors that capture available natural sunlight and route it into selected interior spaces through fiber optics. These are different functions and should not be represented as one interchangeable panel type. Transparent glazing is another distinct, selective enclosure function.
+
+Artificial lighting supplements collected daylight when it is unavailable or insufficient and supports a controlled 24-hour interior day/night cycle despite Luna's long external day/night period. Where practical, natural daylight and artificial light can use shared fiber-optic distribution runs and delivery points, while the sources remain independently controllable. The infrastructure plan should consider zone-level controls, source selection/blending, schedules, power demand and storage, thermal effects, and the different needs of habitation, work areas, and biological/growing systems. Direct fixtures remain appropriate where optical distribution is unsuitable. Adapt collector design and schedules to local conditions on other worlds; do not impose Luna's long-cycle solution unchanged everywhere.
 
 ## Established Worldhouse boundary: sealed does not mean fully pressurized
 
