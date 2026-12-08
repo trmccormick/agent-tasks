@@ -18,6 +18,19 @@ rather than treating them as production-ready or recreating them. That setup rev
 with the updated material files and conventions being developed in the JSON
 workstream; unrelated generator work does not wait for the JSON workstream.
 
+## Playability and progressive-accuracy acceptance
+
+Use the StarSim wiki's [progressive astronomical accuracy and playability principle](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/astronomy/starsim_world_generation_and_population.md#progressive-astronomical-accuracy-and-playability) when reviewing test findings.
+
+The acceptance question is **whether the generated system is good enough to play on**, not whether every generated value is scientifically exact. Classify findings before proposing work:
+
+- Playability defects that break generation, JSON persistence/loading, or gameplay are stabilization candidates.
+- Unrealistic but usable values are generator-tuning findings; they do not automatically block playability.
+- Estimates or incomplete knowledge that can be refined through in-game surveying are part of the intended progressive-accuracy loop.
+- Broader realism improvements that do not affect the current playable path remain future work.
+
+Generator tuning improves future output; surveying can refine existing systems. Do not require wholesale regeneration of existing systems to benefit from improved generation rules, and do not assign survey/knowledge behavior to StarSim itself. Keep physical-body existence separate from what a player or NPC currently knows about it.
+
 ## Contract lane
 
 - **SPEC-01 — Helper + procedural path:** completed.
