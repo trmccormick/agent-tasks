@@ -36,6 +36,17 @@ For the Luna reference Worldhouse, plan two distinct external collection systems
 
 Artificial lighting supplements collected daylight when it is unavailable or insufficient and supports a controlled 24-hour interior day/night cycle despite Luna's long external day/night period. Where practical, natural daylight and artificial light can use shared fiber-optic distribution runs and delivery points, while the sources remain independently controllable. The infrastructure plan should consider zone-level controls, source selection/blending, schedules, power demand and storage, thermal effects, and the different needs of habitation, work areas, and biological/growing systems. Direct fixtures remain appropriate where optical distribution is unsuitable. Adapt collector design and schedules to local conditions on other worlds; do not impose Luna's long-cycle solution unchanged everywhere.
 
+## Current panel and lighting code audit leads
+
+The current code has partial panel-type and covering support that must be inspected before proposing new infrastructure:
+
+- `Manufacturing::Construction::SkylightService` recognizes transparent, solar, thermal-insulation, and structural cover types. Its solar panel material recipe includes solar cells and power-related materials, but this alone does not demonstrate electrical generation or connection to settlement power storage/distribution.
+- `Manufacturing::Construction::SegmentCoveringService` has a separate `solar_panel_array` material path and defaults Worldhouse segments to `modular_structural_panel`. Its equipment quantities and generic recipes are not validated Luna requirements.
+- `Structures::WorldhouseSegment#required_materials` defines another panel/support/seal/mount material list. Reconcile this with the segment-covering service so the two paths do not create competing requirements.
+- A focused code search did not locate fiber-optic daylight collection or distribution behavior. Treat the optical daylight network and shared natural/artificial light distribution as design intent until implementation is demonstrated.
+
+Use these as evidence leads. Distinguish a named panel type or material recipe from an end-to-end capability, and identify the smallest integration gap rather than creating duplicate panel, power, or lighting systems.
+
 ## Established Worldhouse boundary: sealed does not mean fully pressurized
 
 The lava tube is intended to be sealed so it can retain gases released by settlement operations. This is established Worldhouse intent, not an open question about whether to seal it. The detailed engineering design for sealing, gas capture, leak management, and safe operation still requires review.
