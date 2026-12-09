@@ -6,68 +6,113 @@ type: architecture
 system_domain: OTHER
 mvp_alignment: OTHER
 local_worker_safe: true
-last_updated: 2026-12-04
+last_updated: 2026-12-09
 ---
 
-# HLT Prototype hardware and operational-data review
+# HLT Prototype equipment manifest and craft-fit review
 
 ## Agent Dispatch Interface
 
-**DRAFT ONLY — NOT DISPATCHABLE.** Suggested first-pass research agent: Qwen. Tracy must review and approve before dispatch. Research and recommendations only; no implementation is authorized.
+**DRAFT ONLY — NOT DISPATCHABLE.** Tracy must review and approve before dispatch. This is a bounded planning and data-inspection task. It does not authorize JSON, blueprint, operational-data, code, or mission changes.
 
 ## Objective
 
 **Design authority:** [HLT Prototype Demonstration](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/hlt_prototype_demonstration.md) · [Unit & Manufacturing Blueprints](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/unit_and_manufacturing_blueprints.md) · [Material Data and Reference Pricing](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/material_data_and_pricing.md)
 
+Establish the intended Phase 03 HLT Prototype equipment manifest and determine whether the selected equipment can physically fit the proposed craft. The immediate decision criteria are **equipment mass and packed/stowed dimensions**, checked against the current HLT Prototype payload capacity, cargo envelope, and relevant mounting/port constraints.
 
-Review and reconcile the existing materials, blueprints, variants, operational data, and runtime capabilities required by the HLT Prototype demonstration hardware. Define what data already supports the prototype, what needs tuning, and what is genuinely missing.
+This is not a general hardware redesign or a robot/power-system repair task. Identify data conflicts and missing values, record their effect on confidence in the fit assessment, and define later follow-up work without attempting to resolve those issues here.
+
+## Confirmed manifest intent
+
+Use the current local manifest as the working starting point:
+
+`data/json-data/missions_v2/manifests/hlt_prototype_manifest_v2.json`
+
+Current working version: `2.2`. It contains 9 inventory entries representing 10 physical units:
+
+- GCC mining/communications satellite Mk1 ×1
+- CAR-300 deployment robot Mk1 ×2
+- Surface preparation unit Mk1 ×1
+- Surface communications relay Mk1 ×1
+- Robot charging port Mk1 ×1
+- SMR-500 surveyor robot Mk1 ×1
+- Radioisotope thermoelectric generator ×1
+- Planetary umbilical hub ×1
+- Solar Expansion Rig ×1
+
+The next manifest revision must list **four standard solar panels as a separate item (quantity 4)**. The Solar Expansion Rig is mounting framing, not the panels. Verify the existing panel item identifier and blueprint in the actual local data before proposing the manifest entry; do not invent a new ID. The current v2.2 file does not yet include the four panels.
+
+The satellite is deployed before the lunar landing/deployment portion. Keep the initial launch load distinct from the HLT's retained load after satellite release and from equipment deployed on Luna. The intended robot sequence is SMR-500 landing-area survey/site selection first, CAR-300 surface preparation next, then SMR-500 lava-tube exploration and mapping. HRV-400 is excluded.
+
+The baseline power arrangement is recorded in the wiki: RTG through the Planetary Umbilical Hub to the charging port and connected surface equipment; Solar Expansion Rig and its separate panels mount to the HLT external rig port and are operated directly by the HLT. This is arrangement context only, not an invitation to calculate or redesign electrical systems.
 
 ## Scope
 
-1. Read current project guidance and the relevant HLT, craft, equipment, inventory, and mission wiki pages.
-2. Inspect the current HLT Prototype-related Rake task and mission intent. Treat it as the desired demonstration outcome, not as an authoritative hardware specification.
-3. Identify the existing prototype vehicle/chassis, demonstration payload, sample robotic hardware, support equipment, and relevant deployment/landing equipment. Verify names and capabilities from actual source files and code.
-4. Review the applicable blueprints, variants, materials, operational data, and recommended NPC/player starting fits. Reuse and tune existing assets wherever practical; identify genuinely missing assets separately.
-5. Trace the prototype's required equipment and capabilities through the existing material/build conventions and verified findings available from the focused equipment-data reviews. Do not block this prototype-specific review on a broad audit if the needed conventions are already established by the current templates, source records, or earlier verified findings.
-6. Identify the data and runtime requirements needed for the HLT Prototype mission profile, including vehicle and payload configuration, deployment/landing, robot operation, and any confirmed support requirements.
-7. Separate verified implementation, existing data definitions, owner-confirmed design intent, proposed tuning, and unresolved questions.
-8. Produce a bounded list of follow-up data and code changes. Do not implement them.
+1. Read the HLT Prototype Demonstration wiki page and the current local manifest. Treat the wiki as owner-confirmed intent and the local JSON as a working data artifact, not as proof that every item identifier or physical property is correct.
+2. Verify each manifest item identifier, quantity, and intended role against the current local blueprint/operational-data records. Inspect the actual working copy because JSON data is gitignored and is not fully represented in this task repository.
+3. Add the four-panel requirement to the proposed manifest reconciliation as a separate line item from the Solar Expansion Rig. Verify the panel's existing ID, blueprint, unit mass, and packed dimensions. Do not edit the JSON.
+4. For every manifest item, collect the best available **mass and packed/stowed dimensions**, citing the exact local source file and field. Keep blueprint values and operational-data values distinguishable.
+5. Where mass or dimensions are absent or conflict, record the alternatives and mark the item provisional/blocked. Do not select a preferred value without evidence or owner approval.
+6. Inspect the current HLT Prototype craft blueprint and relevant variant/profile for:
+   - authoritative payload-mass capacity;
+   - cargo bay or payload envelope dimensions;
+   - available internal/external mounts and relevant port types/counts;
+   - any stowage or deployment constraints already represented in data.
+7. Do not reuse the old 800 kg profile value as authoritative. Verify the current craft data and clearly identify stale or conflicting capacity values.
+8. Calculate per-item mass subtotals and total carried mass at the initial launch stage. Also show the load after satellite release and the retained/deployed equipment by mission stage. Include the four panels as a distinct line item in the proposed revised-manifest calculation.
+9. Assess physical fit as well as mass: check packed dimensions and required mounts against the craft's actual envelope/ports. Do not treat a payload-mass total alone as proof that equipment fits.
+10. Separate confirmed fit, provisional fit, no-fit, and blocked/unknown results. State exactly which missing or conflicting source values prevent a firm conclusion.
+11. Record robot data discrepancies and other deferred hardware issues as follow-up notes only. Recommend narrowly scoped later tasks where justified; do not fix the underlying data or runtime behavior.
 
-## Boundaries
+## Explicit boundaries
 
-- This is the experimental HLT Prototype demonstration, not the operational HLT Mk1 or the full Luna precursor fleet.
-- HLT Mk1 is for the later Luna buildup; Venus harvesting belongs to HLT Mk2 and Titan harvesting to HLT Mk3. Do not pull those later programs into this prototype.
-- Do not invent a new spacecraft/equipment architecture or perform a complete real-world engineering design. The game-concept hardware has already been designed; inspect and tune existing blueprints and variants.
-- A recommended fit is a configuration recipe only. Components must still be acquired or manufactured, transported, and installed through existing game systems.
-- Do not duplicate the integrated mission-profile Rake-test design owned by the HLT Prototype Launch workstream. Identify the prototype data/capability inputs that the mission test needs.
-- Do not edit code, JSON, blueprints, wiki pages, or other task files.
+- The purpose is to select and validate the intended equipment manifest, not to redesign the HLT, robots, satellite, power system, or other hardware.
+- Do not fix CAR-300 or SMR-500 blueprints or operational data. Do not reconcile their battery, recharge, mobility, sensors, interfaces, or runtime behavior.
+- Do not redesign or repair batteries, power generation, power distribution, thermal behavior, electrical budgets, or charging behavior. The RTG/hub/solar arrangement is recorded only to distinguish the equipment and its mounting.
+- Do not implement changes to code, JSON, blueprints, operational data, templates, manifests, Rake tasks, or wiki pages.
+- Do not invent equipment IDs, mass/dimension values, payload limits, or cargo-bay dimensions.
+- Do not expand the manifest into habitats, full ISRU, tank farms, permanent solar-grid expansion, PSR mining, Venus/Titan harvesting, or depot work.
+- This is the experimental HLT Prototype, not operational HLT Mk1 or the later Mk2/Mk3 programs.
+- A missing value is a valid review finding. Preserve uncertainty rather than forcing a fit decision.
 
 ## Deliverable
 
 Create a concise report in `projects/galaxyGame/summaries/` containing:
-- the verified prototype hardware and equipment inventory;
-- existing versus missing materials, blueprints, variants, operational data, and capabilities;
-- recommended tuning or data corrections, with evidence and rationale;
-- runtime gaps that require code work;
-- dependencies and a bounded, prioritized list of follow-up tasks;
-- open questions requiring owner decisions.
+
+- the reconciled intended manifest, including the four standard solar panels as a separate proposed entry;
+- an item-by-item table with identifier, quantity, role, mass source/value, packed dimensions source/value, and confidence/status;
+- mass subtotals and total initial launch mass;
+- post-satellite-release and lunar-deployment load breakdowns;
+- the verified HLT Prototype payload-mass limit, cargo/stowage envelope, and relevant ports/mounts, with source paths;
+- a physical fit assessment distinguishing mass fit from dimensional/port fit;
+- a list of missing, conflicting, stale, or ambiguous data, especially the robot physical-property discrepancies;
+- deferred follow-up tasks, kept separate from the current manifest/fit work;
+- owner decisions required to finalize the manifest or fit.
+
+The report must make clear whether the proposed load is confirmed to fit, provisionally fits, does not fit, or cannot yet be determined. Do not conceal uncertainty behind a single aggregate number.
 
 ## Acceptance criteria
 
-- [ ] Prototype scope is distinguished from operational HLT Mk1 and later Mk2/Mk3 programs.
-- [ ] Existing assets are inspected before proposing new ones.
-- [ ] Data definitions are not mistaken for implemented runtime capabilities.
-- [ ] Required components and fits are not treated as free equipment.
-- [ ] Findings trace to actual source paths and code.
-- [ ] No code, JSON, blueprint, wiki, or other task-file changes are made.
+- [ ] Manifest roles and quantities match the active HLT Prototype Demonstration wiki intent.
+- [ ] Four standard solar panels are listed as a separate proposed manifest item, distinct from the Solar Expansion Rig; the existing panel ID is verified rather than invented.
+- [ ] Initial launch mass is distinguished from the load after satellite release and the equipment deployed on Luna.
+- [ ] Every mass and dimension value is traceable to a current local source record.
+- [ ] Conflicting blueprint/operational-data values remain visible and are not silently reconciled.
+- [ ] Craft payload capacity, cargo envelope, and relevant mounts/ports are verified from current data.
+- [ ] Mass fit and physical/dimensional fit are assessed separately.
+- [ ] The stale 800 kg value is not treated as authoritative without verification.
+- [ ] Robot and battery issues are documented only as deferred follow-up work; no redesign or repair is attempted.
+- [ ] No JSON, code, blueprint, operational-data, template, manifest, Rake, or wiki files are changed.
 
 ## Dependencies
 
-**Blocked by:** None for initial source inventory. Final recommendations must use verified template/material/build conventions; record any unresolved common convention as an explicit question rather than assuming a broad audit must finish first.  
-**Coordinates with:** HLT Prototype Launch workstream, which owns the integrated mission-profile test and mission-level validation.
+**Can begin with:** Current wiki, manifest v2.2, HLT Prototype craft data, and local blueprint/operational-data files.
+
+**Coordinates with:** Phase 03 HLT Prototype Launch, which consumes the manifest and fit assessment for mission sequencing and later integrated validation. It should not repeat this asset-by-asset mass/dimension review.
 
 ## Progress / Resume
 
-- **Done so far:** Scope drafted from the current HLT Prototype demonstration intent.
-- **Next step:** Human review; after approval, review prototype-specific data and runtime capabilities.
+- **Done so far:** Owner-confirmed manifest roles, the SMR-500/CAR-300 sequence, the Solar Expansion Rig versus separate solar-panel distinction, and the bounded mass/dimension review focus are recorded in the active wiki.
+- **Next step:** Human review; after approval, inspect the current local JSON working copy and produce the manifest/fit report.
 - **Status:** Draft; not approved for dispatch.
