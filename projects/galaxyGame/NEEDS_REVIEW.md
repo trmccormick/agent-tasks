@@ -831,3 +831,31 @@ These are planning notes, not a task list. Do not invent thresholds, warning rul
 4. Review the biome/terrain dataflow findings before deciding whether classification ownership or a PlanetBiome bridge needs adjustment.
 
 **Status**: OPEN — planning drafts only; no dispatch, implementation, code changes, or test execution authorized.
+
+
+### 2026-12-09 — StarSim legacy generation and world-design review
+
+**What was reviewed**: Historical geosphere initializer architecture, procedural/protoplanet/small-body terrain proposals, data-driven celestial-body generation, magnetosphere implementation history, biosphere seeding/development proposals, and planetary naming architecture. Compared those plans with the current StarSim wiki, system-blueprint specification, and selected current generator/builder services. This was a read-only source review; no application code or tests changed or ran.
+
+**Source-backed findings**
+- `TerraSim::GeosphereInitializer` and `StarSim::PlanetarySeedGenerator` still exist. The old architecture note's claim that both are dead files is stale as a file-status statement; neither was found on the current production system-generation call path in this bounded review.
+- The existing GeosphereInitializer still uses body-class switches and random values. The current ProceduralGenerator also randomizes geological activity, tectonic activity, and layer mass fractions. PlanetBuilder contains a separate lightweight placeholder generation path. Seeded JSON geosphere loading remains a separate SystemBuilderService path.
+- The old precedence rule—explicit seed data, then derived values, then unknown—is worth preserving. A single geosphere-level confidence enum may be too coarse if different properties have different origins.
+- The magnetosphere calculation is present in ProceduralGenerator following the focused implementation task. It is a simplified gameplay heuristic with thresholds, not a validated complete planetary dynamo model.
+- Current biosphere generation has a terrestrial/atmosphere/liquid-water gate. Older tasks proposed a strict current-surface-liquid-water gate and Earth-only biosphere creation; these are not suitable as universal rules for past life, subsurface environments, alien life, or player-built worldhouse ecosystems.
+- The old naming task's stable identity versus mutable names/aliases idea remains useful. Its rigid tiers, single primary world, and mandatory settlement rename trigger do not match current wiki intent.
+- Old small-body terrain proposals contain useful surface-profile and mission-data ideas, but their AI pattern-learning pipeline and full terrain generation for all small bodies are not established requirements. Terrain ownership remains separate from StarSim.
+
+**Wiki and task-index updates**
+- Expanded `docs/wiki/astronomy/starsim_world_generation_and_population.md` with source findings, design options, recommendations, and unresolved questions for geosphere provenance, magnetosphere modeling, biosphere/habitability, naming, and small-body terrain.
+- Updated `tasks/drafts/01-starsim-stabilization/README.md` with the dispositions of the old tasks and links to the active wiki.
+- No old tasks were deleted, promoted, or dispatched.
+
+**Owner review / design decisions still open**
+1. Which geosphere properties materially affect gameplay and should receive physically informed derivation first? Recommendation: begin with a small set that supports settlement, resource evaluation, and TerraSim rather than a detailed geology model.
+2. Should provenance be property-level from the start, or should an initial simpler origin field be used with a clear upgrade path? Recommendation: property-level origin/context where feasible; a body-level summary can supplement it.
+3. How should the game distinguish habitability potential, current life, extinct/past life, and player knowledge? Recommendation: separate these concepts; liquid water alone should not establish life.
+4. What should trigger detailed small-body materialization and terrain generation? Recommendation: broad population/profile data first, with detailed maps generated for survey, landing, mining, or settlement targets.
+5. How should player/settlement naming coexist with catalog, scientific, cultural, and historical names? Recommendation: stable identifiers and additive/contextual names; never replace the underlying identity.
+
+**Status**: OPEN — design options documented for owner consideration; no implementation or task dispatch authorized.
