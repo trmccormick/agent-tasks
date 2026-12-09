@@ -2,17 +2,24 @@
 
 **Status:** Draft organization; tasks are not dispatched.
 
-This phase separates the StarSim output-contract tests from the independent
-procedural-generation quality work. Workstreams 01 (StarSim) and 02 (JSON data)
-remain parallel.
+This phase separates the StarSim output-contract tests from the procedural-
+generation quality work. SPEC-04 and the required StarSim stabilization are
+the current foundation priority. Independent JSON/blueprint work may proceed
+where agent availability and file boundaries allow, but do not overload agents
+or create overlapping edits. The owner selects the next piece according to
+deployment needs; agent availability may change scheduling without changing
+the underlying dependency gates.
 
 ## Intent and sequence
 
 **SPEC-04 is the final API/output-contract task. After its human-review gate,
-address the open StarSim generator issues.** StarSim work proceeds in parallel
-with the independent JSON-data/material workstream. Once the generator
-corrections are settled, review and adjust StarSim setup to use the existing
-Astronomy provider clients. Their isolated specs exist, but live-provider
+complete the required StarSim stabilization work before moving the deployment
+sequence on to the prototype Rake.** The independent JSON/blueprint workstream
+may continue in parallel when a separate agent can work without conflicting
+with StarSim or overloading the team. Claude is expected to coordinate the
+StarSim work with Qwen executing the assigned task when available. Once the
+generator corrections are settled, review and adjust StarSim setup to use the
+existing Astronomy provider clients. Their isolated specs exist, but live-provider
 compatibility and consumer integration remain unverified; validate the clients
 rather than treating them as production-ready or recreating them. That setup review must also check compatibility
 with the updated material files and conventions being developed in the JSON
@@ -96,7 +103,9 @@ current sequence unless a specific defect is shown to affect the active
 five-body path.
 
 This folder is an organization and review area, not a dispatch queue. Every
-task remains a draft until reviewed and explicitly promoted. Keep durable
+task remains a draft until reviewed and explicitly promoted. SPEC-04 and the
+bounded StarSim sequence remain the current StarSim focus; do not add deferred
+work or start overlapping tasks merely because an agent is available. Keep durable
 design decisions in the project’s authoritative documentation; keep task
 files bounded to their specific work.
 
