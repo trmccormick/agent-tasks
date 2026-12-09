@@ -30,3 +30,12 @@ All tasks remain `status: draft`. No dispatch or implementation is authorized by
 ## Historical task disposition
 
 See [review/terrasim/README.md](../../review/terrasim/README.md) for the source tasks retained, rewritten, deferred, or left in their original review areas.
+
+
+## Atmospheric escape review — 2026-12-09
+
+The current implementation and historical-task reconciliation are documented in the active wiki:
+- [Atmospheric Escape, Retention & Recovery](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/infrastructure/atmospheric_escape_and_recovery.md)
+- [Atmosphere Gas Inventories & Evolution](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/technical/atmosphere_gas_inventories_and_evolution.md)
+
+The August 2 atmospheric-loss task is no longer an unimplemented feature request: a simplified per-gas runtime loss calculation exists. The completed magnetosphere task also introduced a generation-time heuristic and static parent influence. The remaining questions are about the actual production cadence/time contract, mass/composition accounting, and whether gameplay justifies any refinement. Do not reopen the old implementation recipe or create a replacement task until those questions are resolved. This review does not authorize implementation; no task was promoted or dispatched.
