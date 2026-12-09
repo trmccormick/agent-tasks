@@ -878,3 +878,26 @@ These are planning notes, not a task list. Do not invent thresholds, warning rul
 **Owner review still needed:** Confirm the authoritative atmosphere simulation cadence and elapsed-time contract; determine whether immediate percentage/ppm and pressure refresh is required; identify player/AI decisions that materially consume these outcomes; and decide whether any refinement beyond validating the existing heuristic is worthwhile. No rates or technology effectiveness values are proposed.
 
 **Disposition:** Documentation and planning only. Do not reopen the August implementation recipe as a new task. No code, tests, data, or task status changed; no implementation was dispatched.
+
+### 2026-12-09 — HLT Prototype hardware: hull ports, robot data, charging and code follow-ups
+
+**What happened**: A review of the 12 HLT variants, the early Starship records, the Prototype hull, the solar expansion rig and the 13 robot designs found data gaps and some code behavior that affects the HLT Prototype demonstrator. Today's scope is JSON data only; the code items below are recorded for later and are not authorized. Detail is in `summaries/2026-12-09-HANDOFF-HLT-PROTOTYPE-HARDWARE-AND-ROBOTS.md` and `summaries/2026-12-08-REVIEW-HLT-VARIANT-DATA-ALL-TWELVE.md`.
+
+**Data gaps (draft fixes exist on the owner's side, not in git)**
+- The Prototype hull has 1 external unit port and 0 rig ports. The design needs 3 landing legs (external port type), a landing radar and a solar expansion unit, so a draft raises `external_unit_ports` to 5. Solar expansion and legs are units, not rigs (owner decision 2026-12-09).
+- `landing_radar` has no blueprint found. `landing_control_module`, `landing_gear_system` and `cargo_management_system` have no files; the early Starship Landing Cargo record used `autonomous_control_module`, `landing_guidance_system`, `retractable_landing_legs` and `landing_radar` instead.
+- The early Starship crew-support items (life support, CO2 venting, emergency power, water recycling and others) are missing from the current `lunar` and `base` variants. The wiki says not to drop them silently.
+- Robot operational data: only 5 of 14 files contain `mobility_type`; robot template v1.1 dropped `physical_properties`; CAR-300 has a 0 kWh battery and an id mismatch (`car_300_deployment_robot_mk1` vs `car_300_lunar_deployment_robot_mk1`); the MRR-300 data file is a blueprint; the charging ports module file is not valid JSON and has charge rates of 0.
+- Compact and standard solar panels give about 14 to 15 kW/m2, roughly 38 times real-world output. Owner decision pending on game scale versus real scale.
+
+**Code observations (not authorized)**
+- `Units::Robot` requires `operational_data['mobility_type']`, so unpacking CAR-300, SMR-500, HRV-400 and others from current data would fail validation (read from code, not run).
+- Charging docks exist on `Craft::Transport::HeavyLander`, not on the Prototype, which maps to `BaseCraft` like all 12 HLT variants.
+- Hull `mounting_points` is not read by Ruby code. `LegacyPortAdapter` lists internal and external unit ports, propulsion, rig and storage ports but not module ports.
+- `HasRigs#add_rig` applies processing and mining boosts only; it is not a mounted-power-hardware path.
+- Robots stay units per owner decision; a separate robot type or craft-side charging for the Prototype would be a later code task.
+
+**What needs a second opinion**: The real demonstrator hardware list and quantities (the wiki's draft manifest is not the plan); whether the Prototype fit should start from early Landing Cargo ids; panel scale; the CAR-300 id, mass and payload (data 1,200 kg, wiki 4,500 kg); whether the 163 t empty mass includes legs; and any code follow-up for robot creation and Prototype charging. Related: 2026-12-07 HLT Mk1/Mk2/Mk3 entry.
+
+**Status**: OPEN — draft only; no code, live data, manifest or Rake change authorized. Demonstrator work proceeds by JSON data and template changes; code items wait for a later task.
+
