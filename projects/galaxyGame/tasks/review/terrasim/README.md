@@ -23,3 +23,12 @@ This folder indexes TerraSim-related task material reviewed during consolidation
 3. Deferred reference-world calibration/process evaluation.
 
 No task has been dispatched or promoted.
+
+
+## Atmospheric escape and planetary-history reconciliation — 2026-12-09
+
+- `completed/2026-08/2026-08-02-HIGH-FEATURE-ATMOSPHERIC-LOSS-SOLAR-WIND-EROSION.md` — retain as the historical implementation record. Its original premise that no runtime loss existed is stale: the current TerraSim atmosphere service already removes per-gas mass. The file's frontmatter says `active` while it resides under `completed`, and its body still says `BACKLOG`; treat that as stale task metadata, not as an instruction to reopen or dispatch it. The active implementation and design status are recorded in [Atmospheric Escape, Retention & Recovery](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/infrastructure/atmospheric_escape_and_recovery.md) and [Atmosphere Gas Inventories & Evolution](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/technical/atmosphere_gas_inventories_and_evolution.md).
+- `completed/2026-08/2026-08-15-HIGH-FIX-MAGNETOSPHERE-STUB-CALCULATION.md` and `completed/2026-08/2026-08-07-RESEARCH-PARENT-MAGNETOSPHERE-INFLUENCE-GAMEPLAY-VALUE.md` — retain as completed generation-time work and its gameplay-value assessment. They do not establish a runtime, time-varying parent-field model or justify treating a magnetic field as a universal atmospheric-loss switch.
+- `completed/2026-07/2026-07-14-HIGH-ARCHITECTURE-BIOSPHERE-DEVELOPMENT-MODELING.md` — retain as historical design exploration, not as an approved schema or scoring specification. Its durable question is the separation of past environmental opportunity, present habitability, actual/extinct life, and what players know. Its fixed age thresholds, scoring weights, and simplified Mars/Venus conclusions should not be reused as implementation rules. See the active StarSim and TerraSim wiki for current boundaries and uncertainty treatment.
+
+The remaining atmospheric questions are already captured in `projects/galaxyGame/NEEDS_REVIEW.md` and the active wiki: establish the production simulation cadence and elapsed-time contract, confirm mass/composition/pressure refresh behavior, and determine whether gameplay warrants refining the existing aggregate heuristic. No replacement implementation task is created by this review.
