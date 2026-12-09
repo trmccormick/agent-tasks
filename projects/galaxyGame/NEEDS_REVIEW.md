@@ -197,8 +197,7 @@ this file should stay small. Historical detail stays in dated handoffs and the a
 **Context:** The proposal is to upgrade the existing main `galaxyGame` application from Rails 7.x to Rails 8, while keeping it a separate application/repository from the Rails 8 `galaxy-game-ui` prototype. Initially, the two applications should remain independently developed and independently runnable, with separate databases. The main application remains authoritative for game state and domain behavior and is the proposed API provider; the prototype is the proposed new UI client. This is a proposal, not an adopted architecture or a claim that the upgrade/API exists.
 **What needs review / proposed work:**
 1. **Assess and plan the main-app Rails 8 upgrade.** Verify the actual Rails/Ruby versions, Gemfile and lockfile, dependencies, asset/build setup, database adapter, background jobs, and test baseline. Identify breaking changes and upgrade blockers; define a staged upgrade and verification plan before changing the framework. Preserve existing game behavior and data.
-2. **Keep the applications separate initially.** Continue the main game and UI prototype as two Rails applications in their own repositories, with independent processes, configuration, and release/development workflows. Do not merge the repositories or turn the prototype into an in-place rewrite of the main app.
-3. **Use separate databases initially.** The main app retains its existing game database. The UI prototype should use its own database only if it needs persistence; otherwise it can continue without one. They may eventually run on one PostgreSQL server/container, but must use distinct logical databases and credentials. The UI must not read or write main-game tables directly.
+2. **Keep the applications separate initially.** Continue the main game and UI prototype as two Rails applications in their own repositories, with independent processes, configuration, and release/development workflows. Do not merge the repositories or turn the prototype into an in-place rewrite of the main app.3. **Use separate databases initially.** The main app retains its existing game database. The UI prototype should use its own database only if it needs persistence; otherwise it can continue without one. They may eventually run on one PostgreSQL server/container, but must use distinct logical databases and credentials. The UI must not read or write main-game tables directly.
 4. **Inventory backend capabilities before defining the API.** Map useful existing Planetary/Orbital, Surface, Map Studio, Monitor, resource, infrastructure, and operational workflows to their current controllers, models, services, lookup code, data sources, and tests. Record what is functional, partial, stubbed, or unverified. Do not infer capability from a view name alone.
 5. **Define a small game-oriented API incrementally.** For each selected UI workflow, identify the authoritative service/data source, request and response shape, error/empty behavior, authentication/authorization requirements, and whether it is read-only or state-changing. Reuse existing services; do not expose Active Record internals or arbitrary private JSON paths. Start with a narrow vertical slice when both sides are ready.
 6. **Keep game authority in the main app.** Simulation state, game rules, calculations, validation, persistence, permissions, and execution of operations remain in the main application. The UI client must not duplicate domain logic.
@@ -397,8 +396,7 @@ this file should stay small. Historical detail stays in dated handoffs and the a
 The wiki distinguishes owner-confirmed direction from open implementation details. The current documented code gaps include the absence of an explicit NPC overdraft/credit limit in the inspected path, VirtualLedgerService audit recording without a complete payment policy, skeletal NPC debt reconciliation, and an empty USD settlement stub. It also records unresolved USD transaction routing, GCC reserve/credit policy, cross-currency settlement after any future unpeg, and how the AI Manager accounts for LDC's committed development support. The older LDC mint/sponsor summary was reconciled with the newer central-bank and development-network role. These are wiki-recorded findings; this entry does not claim a fresh source-code audit in this session.
 
 **What needs a second opinion**:
-1. Review the current financial code against the wiki's documented gaps and confirm which remain current: NPC overdraft/credit limits, VirtualLedgerService responsibilities, debt reconciliation, and USD settlement.
-2. Decide the minimum reserve and credit rules needed for the NPC running-account model without building a detailed bilateral banking system.
+1. Review the current financial code against the wiki's documented gaps and confirm which remain current: NPC overdraft/credit limits, VirtualLedgerService responsibilities, debt reconciliation, and USD settlement.2. Decide the minimum reserve and credit rules needed for the NPC running-account model without building a detailed bilateral banking system.
 3. Define the accounting boundary for USD-denominated NPC transactions while keeping LDC's Earth-facing USD business distinct from its GCC central-bank mandate.
 4. Determine how LDC's available funding, operating reserves, and committed support to other DCs should be represented to the AI Manager so Earth-side revenue is not treated as an unlimited subsidy.
 5. Defer research into GCC independence and peg removal until the space economy's productive capacity, trade composition, liquidity, reserves, and economic scale can be assessed. Do not create an unpeg implementation task or invent a volume threshold now.
@@ -597,8 +595,7 @@ This entry records findings from drafting the small Mk1 GCC-mining/communication
 **Open questions**
 - Replace or define the missing materials (`processing_chips`, `computer_frame`) or change the basic computer blueprints.
 - Confirm the unit of battery capacity (kWh assumed).
-- Choose the single folder and category for energy equipment.
-- Whether to retire the older solar, battery and basic computer files after the fits and manifests that use them are updated.
+- Choose the single folder and category for energy equipment.- Whether to retire the older solar, battery and basic computer files after the fits and manifests that use them are updated.
 
 Do not invent numerical thresholds, fleet counts or prices. Draft values above are labelled as assumptions where they have no real basis.
 **Status**: OPEN — draft JSON only; code follow-ups deferred; no live data change authorized.
@@ -702,3 +699,13 @@ These are planning notes, not a task list. Do not invent thresholds, warning rul
 5. Keep photovoltaic electricity generation, fiber-optic daylight collection, transparent glazing, and artificial lighting as distinct functions even if some future assemblies integrate more than one.
 
 **Status**: OPEN — current direction is recorded in `docs/wiki/infrastructure/worldhouse_engineering.md`; the conflicting/older references need review. No code, mission JSON, blueprint, operational-data, or Rake changes authorized.
+
+### 2026-12-08 — HLT Prototype landing-leg unit identifier should be singular
+
+**What happened**: The HLT Prototype blueprint currently refers to the compatible unit as `retractable_landing_legs`. The intended item is one retractable landing leg; the plural identifier is therefore likely incorrect. The craft requires three units, one per landing leg.
+
+**What I already checked**: The uploaded HLT Prototype blueprint lists `retractable_landing_legs` under `compatible_units`. The owner clarified that the item name should be singular, while the required quantity remains three. No `landing_gear_system` component is established; that identifier was introduced incorrectly during discussion.
+
+**What needs review**: Rename the unit identifier to `retractable_landing_leg` in the appropriate blueprint/data references when the naming change is picked up, and ensure the HLT fit specifies quantity 3. Trace references before renaming so the old identifier is not left in use. This is a small deferred naming correction, not a request to change today's mission work.
+
+**Status**: OPEN — document the intended singular item name and quantity; no blueprint or operational JSON changed.
