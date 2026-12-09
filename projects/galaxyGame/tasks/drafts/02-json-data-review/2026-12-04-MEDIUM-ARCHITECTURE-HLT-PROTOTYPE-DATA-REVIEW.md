@@ -40,6 +40,7 @@ Latest Claude working artifact found: version `2.3` (confirm against the actual 
 - Radioisotope thermoelectric generator ×1
 - Planetary umbilical hub ×1
 - Solar Expansion Rig ×1
+- Standard Mk1 solar panel ×4
 
 Version 2.3 lists **four standard Mk1 solar panels as a separate item (quantity 4)** using `solar_panel_mk1`. Verify that identifier and the actual local blueprint, mass, and packed dimensions. The Solar Expansion Rig is mounting framing, not the panels. Confirm whether v2.3 is the current local manifest rather than assuming the Library artifact is the active working copy.
 
@@ -51,7 +52,7 @@ The baseline power arrangement is recorded in the wiki: RTG through the Planetar
 
 1. Read the HLT Prototype Demonstration wiki page and the current local manifest. Treat the wiki as owner-confirmed intent and the local JSON as a working data artifact, not as proof that every item identifier or physical property is correct.
 2. Verify each manifest item identifier, quantity, and intended role against the current local blueprint/operational-data records. Inspect the actual working copy because JSON data is gitignored and is not fully represented in this task repository.
-3. Add the four-panel requirement to the proposed manifest reconciliation as a separate line item from the Solar Expansion Rig. Verify the panel's existing ID, blueprint, unit mass, and packed dimensions. Do not edit the JSON.
+3. Verify the four standard Mk1 solar panels already listed in the v2.3 working artifact as a separate line item from the Solar Expansion Rig. Verify `solar_panel_mk1`, its blueprint, unit mass, and packed dimensions. Do not edit the JSON.
 4. For every manifest item, collect the best available **mass and packed/stowed dimensions**, citing the exact local source file and field. Keep blueprint values and operational-data values distinguishable.
 5. Where mass or dimensions are absent or conflict, record the alternatives and mark the item provisional/blocked. Do not select a preferred value without evidence or owner approval.
 6. Inspect the current HLT Prototype craft blueprint and relevant variant/profile, including the Claude working draft `heavy_lift_transport_prototype_bp.json` if present, for:
@@ -59,7 +60,8 @@ The baseline power arrangement is recorded in the wiki: RTG through the Planetar
    - cargo bay or payload envelope dimensions;
    - available internal/external mounts and relevant port types/counts;
    - any stowage or deployment constraints already represented in data;
-   - the draft's reported external-unit-port allocation (three landing legs, one landing radar, one solar expansion unit), compatible-unit list, and `external_equipment_mounts` field; distinguish data documentation from fields actually consumed by code.
+   - the draft's reported external-unit-port allocation (three landing legs, one landing radar, one solar expansion unit), compatible-unit list, and `external_equipment_mounts` field; distinguish data documentation from fields actually consumed by code;
+   - the owner-confirmed landing-leg item ID `retractable_landing_leg` ×3. Do not adopt `landing_gear_system` from the v2.3 notes or Claude's plural `retractable_landing_legs` as the item ID.
 7. Obtain the local source-file inventory that Claude could not complete. Run the requested `find` for the engine, tank, navigation, power-distribution, landing-control, landing-gear, retractable-leg, and cargo-management blueprint/operational-data files (excluding old/backup paths), and include the results in the fit report. Do not guess the missing filenames or substitute stale versions.
 8. Do not reuse the old 800 kg profile value as authoritative. Verify the current craft data and clearly identify stale or conflicting capacity values.
 9. Calculate per-item mass subtotals and total carried mass at the initial launch stage. Also show the load after satellite release and the retained/deployed equipment by mission stage. Include the four panels as a distinct line item in the proposed revised-manifest calculation.
@@ -70,8 +72,8 @@ The baseline power arrangement is recorded in the wiki: RTG through the Planetar
 ## Explicit boundaries
 
 - The purpose is to select and validate the intended equipment manifest, not to redesign the HLT, robots, satellite, power system, or other hardware.
-- Do not fix CAR-300 or SMR-500 blueprints or operational data. Do not reconcile their battery, recharge, mobility, sensors, interfaces, or runtime behavior.
-- Do not redesign or repair batteries, power generation, power distribution, thermal behavior, electrical budgets, or charging behavior. The RTG/hub/solar arrangement is recorded only to distinguish the equipment and its mounting.
+- Do not fix CAR-300 or SMR-500 blueprints or operational data. Do not reconcile their battery, recharge, mobility, sensors, interfaces, or runtime behavior. Record the reported missing `mobility_type` field as a possible robot-unpacking/Rake blocker for later verification.
+- Do not redesign or repair batteries, power generation, power distribution, thermal behavior, electrical budgets, or charging behavior. The RTG/hub/solar arrangement is recorded only to distinguish the equipment and its mounting. The reported `charging_ports_module` identity mismatch, invalid JSON comment, and zero charge rate are deferred; do not fix them in this task.
 - Do not implement changes to code, JSON, blueprints, operational data, templates, manifests, Rake tasks, or wiki pages.
 - Do not invent equipment IDs, mass/dimension values, payload limits, or cargo-bay dimensions. The craft blueprint's reported 163,000 kg empty mass may or may not include the reported 16,500 kg landing-leg mass; leave this unresolved until source data confirms it.
 - Claude's handoff reports no solar expansion unit blueprint and no landing-radar blueprint. Verify those absences in the current local data; do not create either item in this review task.
@@ -83,7 +85,7 @@ The baseline power arrangement is recorded in the wiki: RTG through the Planetar
 
 Create a concise report in `projects/galaxyGame/summaries/` containing:
 
-- the reconciled intended manifest, including the four standard solar panels as a separate proposed entry;
+- the reconciled intended manifest, including the four standard solar panels as a separate entry;
 - an item-by-item table with identifier, quantity, role, mass source/value, packed dimensions source/value, and confidence/status;
 - mass subtotals and total initial launch mass;
 - post-satellite-release and lunar-deployment load breakdowns;
@@ -110,7 +112,7 @@ The report must make clear whether the proposed load is confirmed to fit, provis
 
 ## Dependencies
 
-**Can begin with:** Current wiki, manifest v2.2, HLT Prototype craft data, and local blueprint/operational-data files.
+**Can begin with:** Current wiki, latest Claude manifest artifact v2.3 (after confirming it is the active local copy), HLT Prototype craft data, and local blueprint/operational-data files.
 
 **Coordinates with:** Phase 03 HLT Prototype Launch, which consumes the manifest and fit assessment for mission sequencing and later integrated validation. It should not repeat this asset-by-asset mass/dimension review.
 
