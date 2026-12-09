@@ -21,11 +21,12 @@ The current code review found that the local GCC path calls a player-contract me
 1. Trace the full local path: shortage/need → market decision → player contract → fulfillment → inventory receipt.
 2. Trace the external path: EAP/price input → USD affordability gate → LogisticsContract → provider/transport scheduling → arrival → inventory receipt and financial settlement.
 3. Trace shortage escalation: inventory/consumption timing, scheduled resupply, local production/harvesting, emergency player mission, and import fallback.
-4. For every step, identify the authoritative model/service/job and the persisted state that proves the step occurred.
-5. Reconcile existing Market, Logistics, Contract, MaterialRequest, EscalationService, and EmergencyMissionService implementations before proposing edits.
-6. Check whether current owner-confirmed player-first, GCC/USD, LDC/EAP, and NPC-corporation rules are represented by the actual path.
-7. Separate immediate Luna survival/resupply requirements from later multi-system source optimization.
-8. Produce a concise gap list and thin implementation drafts. Do not implement during this review.
+4. Trace `ServiceCoordinator#process_resource_requests`: verify when a request is considered available, when acquisition should be ordered, and when it may truthfully be marked fulfilled. The current condition appears to order and fulfill only when local inventory already meets the requested quantity.
+5. For every step, identify the authoritative model/service/job and the persisted state that proves the step occurred.
+6. Reconcile existing Market, Logistics, Contract, MaterialRequest, EscalationService, and EmergencyMissionService implementations before proposing edits.
+7. Check whether current owner-confirmed player-first, GCC/USD, LDC/EAP, and NPC-corporation rules are represented by the actual path.
+8. Separate immediate Luna survival/resupply requirements from later multi-system source optimization.
+9. Produce a concise gap list and thin implementation drafts. Do not implement during this review.
 
 ## Acceptance criteria
 
