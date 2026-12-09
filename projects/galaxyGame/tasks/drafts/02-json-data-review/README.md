@@ -3,7 +3,7 @@
 **Priority:** Immediate foundation work; proceeds in parallel with StarSim stabilization  
 **Status:** Draft task organization; individual work items require Tracy's approval before dispatch
 
-This workstream covers the materials, blueprints, variants, operational data, and runtime build/installation path needed for the HLT Prototype demonstration and the new smaller Mk1 GCC-mining/communications satellite. It must account for the current Claude JSON session rather than restarting already completed work.
+This workstream covers the materials, blueprints, variants, operational data, and runtime build/installation path needed by the HLT Prototype demonstration and the new smaller Mk1 GCC-mining/communications satellite. It must account for the current Claude JSON session rather than restarting already completed work.
 
 The JSON data directory is gitignored and lives in the local working environment. A GitHub task or code review cannot verify those local JSON records; the agent performing a task must inspect the actual current working copy and templates supplied by Tracy.
 
@@ -13,7 +13,7 @@ The active GalaxyGame wiki is authoritative for design intent and shared convent
 
 - [Unit & Manufacturing Blueprints](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/unit_and_manufacturing_blueprints.md) — inventory, blueprint/operational-data roles, recommended fits, BOMs, and existing build/assembly patterns.
 - [Material Data and Reference Pricing](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/material_data_and_pricing.md) — material template direction, provenance, reference-price hierarchy, 2024 baseline where possible, and BOM/mass consistency.
-- [HLT Prototype Demonstration](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/hlt_prototype_demonstration.md) — prototype-only scope and data-first/code-review sequence.
+- [HLT Prototype Demonstration](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/hlt_prototype_demonstration.md) — prototype-only scope, current manifest v2.2, separate Solar Expansion Rig/panel items, mass/dimension fit review, and deferred robot-data issues.
 - [Small Satellite Platforms](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/small_satellite_platforms.md) — small Mk1 GCC-mining/communications platform and alternate configurations.
 - [Propulsion Classes & Heavy-Tug Economy](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/infrastructure/propulsion_and_heavy_tug_economy.md) — operational HLT family and later Mk roles.
 
@@ -32,7 +32,7 @@ These are separate, bounded work items. They are not a dispatch queue.
 4. **Review and correct existing mining-unit data** — retain the current units and IDs unless a verified conflict justifies a proposed change; check the Mk1 fit and runtime behavior.
 5. **Review solar and thruster mounting-frame definitions** — audit current records and all references; evaluate the proposed IDs without applying renames in the review task.
 6. **Shared materials, equipment, and build-data review** — consolidate only the common conventions and runtime paths needed by the above work. Do not repeat asset-specific reviews already covered by the focused tasks.
-7. **HLT Prototype hardware and operational-data review** — apply the verified shared conventions to the prototype vehicle, payload, sample robots, support equipment, materials, and deployment capabilities.
+7. **HLT Prototype equipment manifest and craft-fit review** — establish the intended Phase 03 payload, add the four standard solar panels as a separate proposed item from the Solar Expansion Rig, and assess item mass, packed dimensions, payload capacity, cargo envelope, and mounting/port fit. Record robot-data conflicts as deferred follow-up; do not redesign robots, batteries, or power systems.
 8. **Mk1 GCC-mining and communications satellite data review** — integrate the approved computer, radiator, mining-unit, mounting-frame, power, communications, and platform data into the small reusable Mk1 platform and its primary/alternate fits.
 
 The advanced-computer operational-data review is the immediate owner-review item. The radiator task follows from the reviewed heat requirement. The computer blueprint follows the approved operational-data record. Mining-unit and mounting-frame reviews inform the satellite integration task.
@@ -40,9 +40,10 @@ The advanced-computer operational-data review is the immediate owner-review item
 ## Workstream boundaries
 
 - **02 JSON data review:** materials, item definitions, blueprints, variants, operational data, equipment fit recipes, and the evidence-based requirements for runtime changes.
-- **03 HLT Prototype Launch:** integrated mission profile, deployment sequence, and Rake mission test. It consumes reviewed hardware/data; it does not repeat the same asset audits.
+- **03 HLT Prototype Launch:** integrated mission profile, deployment sequence, and Rake mission test. It consumes reviewed hardware/data and the Phase 02 manifest/fit assessment; it does not repeat the same asset audits.
 - Do not pull operational HLT Mk1/Luna buildup, Venus Mk2 harvesting, or Titan Mk3 harvesting into the HLT Prototype mission.
 - Do not expand into general settlement aggregation or thermal-management research unless a demonstrated requirement makes it necessary.
+- The HLT Prototype manifest/fit task is limited to selecting the intended equipment and checking mass/dimensions/physical fit. Robot, battery, power, thermal, and runtime corrections are separate later work.
 
 ## Reuse existing item, inventory, and aggregate-data patterns
 
@@ -54,4 +55,3 @@ The advanced-computer operational-data review is the immediate owner-review item
 ## Current Claude session state
 
 Claude reports that `radiator_panel_bp.json` and `radiator_panel_data.json` have been created in a separate working copy. The corrected `advanced_computer_data.json` was delivered in chat but the session transcript explicitly says it was not saved on Tracy's side; its original file was not changed. Establish whether Tracy saved the proposed draft before reviewing it. The local JSON files are not in this task repository; verify their actual contents from the files Tracy supplies.
-
