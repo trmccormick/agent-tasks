@@ -1,6 +1,6 @@
 # JSON Materials and Active-Unit Blueprint Build Review
 
-**Priority:** Immediate foundation work; proceeds in parallel with StarSim stabilization  
+**Priority:** Required blueprint foundation for the prototype deployment; schedule around the current SPEC-04/StarSim work and available agents  
 **Status:** Draft task organization; individual work items require Tracy's approval before dispatch
 
 This workstream covers the materials, blueprints, variants, operational data, and runtime build/installation path needed by the HLT Prototype demonstration and the new smaller Mk1 GCC-mining/communications satellite. It must account for the current Claude JSON session rather than restarting already completed work.
@@ -24,7 +24,11 @@ Task-level guardrails:
 
 ## Draft task sequence
 
-These are separate, bounded work items. They are not a dispatch queue.
+These are separate, bounded work items. They are not a dispatch queue. The owner
+selects the next item according to deployment needs and agent availability;
+do not overload agents or overlap an active naming/blueprint edit. The current
+Grok/Qwen equipment-naming pass must settle before dependent manifest and
+mission references are reconciled.
 
 1. **Review corrected advanced-computer operational data** — inspect the existing draft against the adopted unit operational-data v1.4 template, verify the reported 35 kW heat output and its meaning, and obtain Tracy's approval.
 2. **Mk1 radiator-panel blueprint and operational data** — one task covering both `radiator_panel_bp.json` and `radiator_panel_data.json`. Review Claude's existing drafts, confirm the computer heat requirement and aluminum-alloy material ID, reconcile BOM mass, and apply the agreed pricing hierarchy.
@@ -32,10 +36,29 @@ These are separate, bounded work items. They are not a dispatch queue.
 4. **Review and correct existing mining-unit data** — retain the current units and IDs unless a verified conflict justifies a proposed change; check the Mk1 fit and runtime behavior.
 5. **Review solar and thruster mounting-frame definitions** — audit current records and all references; evaluate the proposed IDs without applying renames in the review task.
 6. **Shared materials, equipment, and build-data review** — consolidate only the common conventions and runtime paths needed by the above work. Do not repeat asset-specific reviews already covered by the focused tasks.
-7. **HLT Prototype equipment manifest and craft-fit review** — establish the intended Phase 03 payload, verify the four separate `solar_panel_mk1` entries in the latest v2.3 working artifact, and assess item mass, packed dimensions, payload capacity, cargo envelope, and mounting/port fit. Confirm the owner-approved singular `retractable_landing_leg` ×3 craft hardware separately. Record robot-data conflicts as deferred follow-up; do not redesign robots, batteries, or power systems.
+7. **HLT Prototype equipment manifest and craft-fit review** — establish the intended Phase 03 payload, reconcile inventory IDs after the equipment naming pass, verify the four separate `solar_panel_mk1` entries in the current `hlt_prototype_manifest_v2.json` working artifact, and assess item mass, packed dimensions, payload capacity, cargo envelope, and mounting/port fit. Confirm the owner-approved singular `retractable_landing_leg` ×3 craft hardware separately. Record robot-data conflicts as deferred follow-up; do not redesign robots, batteries, or power systems.
 8. **Mk1 GCC-mining and communications satellite data review** — integrate the approved computer, radiator, mining-unit, mounting-frame, power, communications, and platform data into the small reusable Mk1 platform and its primary/alternate fits.
 
 The advanced-computer operational-data review is the immediate owner-review item. The radiator task follows from the reviewed heat requirement. The computer blueprint follows the approved operational-data record. Mining-unit and mounting-frame reviews inform the satellite integration task.
+
+## Deployment dependency and handoff
+
+The HLT Prototype Rake test is gated on the required hardware blueprints and
+operational data being complete and reconciled with the manifest. A manifest
+entry or task affinity does not substitute for a real blueprint. Finish the
+equipment naming pass first, then reconcile all affected inventory IDs and
+references. Once the required blueprints are ready, Phase 03 can proceed to the
+integrated Rake test.
+
+The prototype Rake does **not** require the AI Manager. It is a controlled
+validation harness for the current mission profile and real game entities.
+AI Manager work is deferred until a later deployment requirement needs
+autonomous selection, scoring, or management of buildout options.
+
+This workstream must remain coordinated with SPEC-04/StarSim rather than
+competing for the same agent capacity. The owner decides which independent
+piece to advance next; agent availability can change the scheduling order,
+but not the hardware-before-Rake dependency.
 
 ## Workstream boundaries
 
