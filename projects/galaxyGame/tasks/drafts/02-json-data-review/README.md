@@ -1,6 +1,6 @@
 # JSON Materials and Active-Unit Blueprint Build Review
 
-**Priority:** Required blueprint foundation for the prototype deployment; schedule around the current SPEC-04/StarSim work and available agents  
+**Priority:** Required blueprint foundation before the prototype Rake; work proceeds when selected by the owner, without overloading or conflicting with SPEC-04/StarSim  
 **Status:** Draft task organization; individual work items require Tracy's approval before dispatch
 
 This workstream covers the materials, blueprints, variants, operational data, and runtime build/installation path needed by the HLT Prototype demonstration and the new smaller Mk1 GCC-mining/communications satellite. It must account for the current Claude JSON session rather than restarting already completed work.
@@ -24,11 +24,12 @@ Task-level guardrails:
 
 ## Draft task sequence
 
-These are separate, bounded work items. They are not a dispatch queue. The owner
-selects the next item according to deployment needs and agent availability;
-do not overload agents or overlap an active naming/blueprint edit. The current
-Grok/Qwen equipment-naming pass must settle before dependent manifest and
-mission references are reconciled.
+These are separate, bounded work items. They are not a dispatch queue. The
+owner selects which item proceeds according to deployment needs. Agent
+availability alone does not authorize starting another item or parallelizing
+the work. The current Grok/Qwen equipment-naming pass may finish as an already
+selected assignment; do not overlap its edits. Dependent manifest and mission
+references are reconciled only after the relevant names and blueprints settle.
 
 1. **Review corrected advanced-computer operational data** — inspect the existing draft against the adopted unit operational-data v1.4 template, verify the reported 35 kW heat output and its meaning, and obtain Tracy's approval.
 2. **Mk1 radiator-panel blueprint and operational data** — one task covering both `radiator_panel_bp.json` and `radiator_panel_data.json`. Review Claude's existing drafts, confirm the computer heat requirement and aluminum-alloy material ID, reconcile BOM mass, and apply the agreed pricing hierarchy.
@@ -56,10 +57,11 @@ validation harness for the current mission profile and real game entities.
 AI Manager work is deferred until a later deployment requirement needs
 autonomous selection, scoring, or management of buildout options.
 
-This workstream must remain coordinated with SPEC-04/StarSim rather than
-competing for the same agent capacity. The owner decides which independent
-piece to advance next; agent availability can change the scheduling order,
-but not the hardware-before-Rake dependency.
+This workstream must remain coordinated with SPEC-04/StarSim and must not
+compete for the same agent capacity. The owner decides whether and when a
+separate blueprint item is advanced. Agent availability changes scheduling
+only when the owner explicitly directs it; it does not independently change
+the work order or authorize additional concurrent tasks.
 
 ## Workstream boundaries
 
