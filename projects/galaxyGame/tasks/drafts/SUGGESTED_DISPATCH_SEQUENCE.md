@@ -23,7 +23,7 @@ SPEC-04's human review/readiness gate remains the first StarSim checkpoint. Afte
 
 - Keep SPEC-04 within its tests-only hybrid-preservation scope.
 - Keep StarSim work focused on the selected stabilization needs and the existing implementation.
-- Do not pull deferred terrain, small-body population, wormhole, optional astronomy-provider integration, or unrelated audits into the active work without a demonstrated deployment dependency and owner direction.
+- Do not pull deferred terrain, small-body population, wormhole, or unrelated work outside the selected StarSim scope into the active work without a demonstrated deployment dependency and owner direction.
 - The intended current coordination is Claude working on the selected StarSim scope with Qwen executing the assigned task when available. This is an assignment arrangement, not authorization for extra tasks.
 
 ### 2. Complete the required equipment blueprints and data
