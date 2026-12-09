@@ -4,19 +4,20 @@
 
 This phase separates the StarSim output-contract tests from the procedural-
 generation quality work. SPEC-04 and the required StarSim stabilization are
-the current foundation priority. Independent JSON/blueprint work may proceed
-where agent availability and file boundaries allow, but do not overload agents
-or create overlapping edits. The owner selects the next piece according to
-deployment needs; agent availability may change scheduling without changing
-the underlying dependency gates.
+the current foundation priority. The owner has separately selected the
+equipment naming pass already underway; that existing assignment may finish
+without opening additional JSON/blueprint tasks. Do not infer permission for
+more parallel work from agent availability. The owner selects the next piece
+according to deployment needs.
 
 ## Intent and sequence
 
 **SPEC-04 is the final API/output-contract task. After its human-review gate,
 complete the required StarSim stabilization work before moving the deployment
-sequence on to the prototype Rake.** The independent JSON/blueprint workstream
-may continue in parallel when a separate agent can work without conflicting
-with StarSim or overloading the team. Claude is expected to coordinate the
+sequence on to the prototype Rake.** Do not automatically continue or expand
+the JSON/blueprint workstream in parallel. The already-selected equipment
+naming pass is an existing assignment; any additional Phase 02 work requires
+the owner's explicit selection. Claude is expected to coordinate the
 StarSim work with Qwen executing the assigned task when available. Once the
 generator corrections are settled, review and adjust StarSim setup to use the
 existing Astronomy provider clients. Their isolated specs exist, but live-provider
