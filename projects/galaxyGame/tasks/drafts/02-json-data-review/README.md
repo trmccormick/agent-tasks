@@ -13,7 +13,7 @@ The active GalaxyGame wiki is authoritative for design intent and shared convent
 
 - [Unit & Manufacturing Blueprints](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/unit_and_manufacturing_blueprints.md) — inventory, blueprint/operational-data roles, recommended fits, BOMs, and existing build/assembly patterns.
 - [Material Data and Reference Pricing](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/material_data_and_pricing.md) — material template direction, provenance, reference-price hierarchy, 2024 baseline where possible, and BOM/mass consistency.
-- [HLT Prototype Demonstration](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/hlt_prototype_demonstration.md) — prototype-only scope, current manifest v2.2, separate Solar Expansion Rig/panel items, mass/dimension fit review, and deferred robot-data issues.
+- [HLT Prototype Demonstration](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/hlt_prototype_demonstration.md) — prototype-only scope, latest Claude working manifest artifact v2.3 (confirm active local copy), separate Solar Expansion Rig/panel items, mass/dimension fit review, and deferred robot-data issues.
 - [Small Satellite Platforms](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/small_satellite_platforms.md) — small Mk1 GCC-mining/communications platform and alternate configurations.
 - [Propulsion Classes & Heavy-Tug Economy](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/infrastructure/propulsion_and_heavy_tug_economy.md) — operational HLT family and later Mk roles.
 
