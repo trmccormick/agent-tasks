@@ -8,7 +8,7 @@ Collect work for expansion beyond the initial Solar-System foothold, including M
 ## Later HLT harvesting programs
 
 - [HLT Mk2 — Venus harvesting](hlt-mk2-venus-harvesting/README.md): a later vehicle program, developed after Luna is established and operating. Its intended Luna supply role is to deliver Venus CO₂ for methane synthesis and some supplemental N₂. Venusian N₂ is not assumed to satisfy Luna's full nitrogen requirement.
-- [HLT Mk3 — Titan harvesting](hlt-mk3-titan-harvesting/README.md): a later Earth-led development program, pursued in parallel with Luna's shift toward L1 shipyards after the depots are operating and methane production is ramping up. The intended program uses multiple remote harvesters to supply cheaper N₂ and another hydrocarbon source for Luna expansion, L1 shipyards, and new ships. Determine fleet size and throughput from demand; no deployment window is fixed. Earth exports fill remaining deficits at a cost.
+- [HLT Mk3 — Titan harvesting](hlt-mk3-titan-harvesting/README.md): a later Earth-led development program. Early Titan deliveries support Luna before Mars orbital depots and the core cycler loop are operational. Once that network is running, the Saturn/Titan buildout establishes local infrastructure and multiple persistent harvesters, with cyclers delivering gases to Mars orbital depots. Determine fleet size and throughput from demand; no deployment window is fixed. Earth exports fill remaining deficits at a cost.
 
 Neither program belongs to the HLT Mk1 prototype, robotic precursor missions, or first-human-mission readiness. Keep them separate from early Luna fuel imports and first-crew PSR ice mining.
 
