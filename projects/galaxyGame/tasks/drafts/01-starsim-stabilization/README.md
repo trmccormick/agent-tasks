@@ -71,7 +71,12 @@ is a pattern reference only, not a design mandate.
 
 This folder is the planning home for StarSim world-building work. It is a draft/review area; its presence does not authorize dispatch or create an implementation branch.
 
-### Current stabilization sequence
+### Current stabilization work map
+
+The items below describe the bounded StarSim work and its technical dependencies;
+they are not an autonomous dispatch queue. The owner selects the next StarSim
+piece. Do not start the next listed audit or derived task automatically just
+because the preceding item is complete or an agent becomes available.
 
 1. **SPEC-04 — hybrid seed preservation:** final human review and readiness gate remain outstanding. SPEC-01, SPEC-02, and SPEC-03 are completed; SPEC-04 is tests-only and remains separate from generator implementation.
 2. **Hydrosphere composition-generation audit:** existing draft in this folder. Reassess procedural, hybrid/seed-completion, and accretion behavior against current source and completed schema findings.
@@ -118,8 +123,9 @@ files bounded to their specific work.
 
 Current StarSim implementation/stabilization work is underway. Coordinate against that work and do not dispatch overlapping changes to the same generator paths or shared files. The existing generator drafts remain the planning record; reconcile their scope with the current implementation handoff before any further dispatch.
 
-The existing generator drafts are active, unexecuted work—not stale backlog.
-After SPEC-04 passes its final human-review gate:
+The existing generator drafts are retained, unexecuted work—not an automatic
+dispatch queue. After SPEC-04 passes its final human-review gate, the owner
+selects the next StarSim item from the agreed deployment need:
 
 1. Reassess the hydrosphere composition-generation audit using the completed
    composition-schema findings as reference. Keep the investigation/decision
