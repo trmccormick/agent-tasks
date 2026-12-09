@@ -1,95 +1,72 @@
 # Suggested Dispatch Sequence
 
-**Status:** Planning recommendation only — not an approved dispatch queue  
+**Status:** Owner-controlled planning record — not an autonomous dispatch queue  
 **Last reconciled:** 2026-12-09
 
-This file is the cross-workstream view of the work that is suggested for dispatch next. It is deliberately separate from the draft task folders and their READMEs.
+This document records the current owner-directed development progression. It does not authorize task promotion, dispatch, or implementation. The owner chooses the next piece of work according to the needs of the deployment sequence.
 
-- **Task reconciliation** determines which work remains useful and should be retained, rewritten, or created as a draft. This applies to prototype work and to later GalaxyGame capabilities alike.
-- **Dispatch planning** recommends when to assign already-drafted work, based on dependencies, current activity, risk, and priority.
-- A task does not need to affect the HLT Prototype to remain a valid task or to be represented in the backlog.
-- This sequence is a recommendation for owner review. A task or folder being listed here does not authorize promotion, implementation, or dispatch.
-- Phase folders are workstream/feature organization, not a claim that all work is serial. Independent tasks may proceed in parallel when they do not conflict over shared files, decisions, or runtime paths.
+## Controlling rules
 
-## Dispatch principles
+1. **Owner selects the work.** Agents must not choose the next draft, start another workstream, create follow-on tasks, or broaden scope merely because they have availability or discover a possible improvement.
+2. **Availability is not authorization.** Agent availability may change assignment or timing only when the owner explicitly directs it. If the owner redirects work to another bounded piece to use an available agent, record that as a deliberate scheduling override.
+3. **No automatic parallelism.** Independent work may overlap only when the owner has selected/authorized both pieces, dependencies permit it, and they do not conflict over files, decisions, or runtime paths. Do not overload agents.
+4. **Findings are not automatically tasks.** Record incidental gaps in the selected task's handoff or `projects/galaxyGame/NEEDS_REVIEW.md`. Create or promote a draft only when the capability is needed by the deployment sequence and the owner selects it.
+5. **Drafts and folders do not create priority.** A task's presence, readiness, phase number, or location does not make it next. Folder numbering is organizational, not a global execution schedule.
+6. **Preserve hard dependencies.** Do not bypass required specifications, blueprints, operational data, manifest references, or fit checks to reach an integration test.
+7. **The wiki is design authority.** This document summarizes work order only; technical intent and decisions remain in the GalaxyGame wiki.
 
-1. Avoid overlapping an agent with active work on the same files or generator/runtime paths. Reconcile the latest handoff and working-copy state before assigning a task.
-2. Keep StarSim stabilization and JSON/material work independent where their dependencies permit. Coordinate at the material-data/provider integration boundary; do not make unrelated StarSim work wait for JSON work.
-3. Use owner-review gates where the task READMEs identify them. Do not silently treat a draft or agent-produced artifact as approved.
-4. Derive implementation/fix tasks from verified findings. Investigation tasks do not authorize fixes or documentation changes unless their scope explicitly says so.
-5. Keep prototype readiness as a downstream integration objective, not the filter for whether other useful work is retained.
-6. Update this file as task reconciliation, owner decisions, and agent results change the recommended order. Do not copy detailed technical intent out of the wiki into this sequence.
+## Current owner-directed progression
 
-## Current focus — StarSim planetary-generation stabilization
+### 1. Finish SPEC-04 and the required StarSim work
 
-**Current development focus:** stabilize StarSim planetary generation because it is a dependency for the related UI work. Dispatch decisions should be based on whether a task unblocks, validates, or fixes that active generation/UI path—not simply on its location in the StarSim folder.
+SPEC-04's human review/readiness gate remains the first StarSim checkpoint. After that gate, finish the required StarSim stabilization work already defined in `01-starsim-stabilization/README.md`.
 
-### First: SPEC-04 review gate
+- Keep SPEC-04 within its tests-only hybrid-preservation scope.
+- Keep StarSim work focused on the selected stabilization needs and the existing implementation.
+- Do not pull deferred terrain, small-body population, wormhole, optional astronomy-provider integration, or unrelated audits into the active work without a demonstrated deployment dependency and owner direction.
+- The intended current coordination is Claude working on the selected StarSim scope with Qwen executing the assigned task when available. This is an assignment arrangement, not authorization for extra tasks.
 
-The existing **SPEC-04 — hybrid seed preservation** task remains on the list and must not be dropped. Its current task file is still marked `status: draft`; its Progress / Resume section says the next step is human review of the `backlog/current/` destination correction, followed by a final repository-aware readiness check. The task has not been promoted or dispatched.
+### 2. Complete the required equipment blueprints and data
 
-- Incorporate Claude's review from the previous day's work when that review/evidence is available.
-- Reconcile any Claude findings with the current task file and repository state.
-- Complete the outstanding human review and final readiness check.
-- Only then decide whether to promote and dispatch SPEC-04. Do not describe it as completed or dispatched before the repository/task evidence confirms that state.
+The prototype requires real, usable equipment blueprints and operational data before its Rake test can be meaningful.
 
-SPEC-04 is a distinct hybrid-preservation contract task. Keep its existing tests-only scope; do not expand it into the planetary-generator fixes or UI work.
+- The already-running Grok/Qwen equipment naming pass may finish; do not overlap its active edits.
+- Complete only the blueprints and operational data required by the next deployment and prototype payload.
+- Reconcile manifest identifiers and mission references after the relevant naming decisions and blueprint definitions are settled.
+- Do not start every item in the Phase 02 README or treat the full JSON review list as an automatically parallel work queue. The owner selects the next required item.
 
-### Then: prioritize verified planetary-generation/UI blockers
+### 3. Run the HLT Prototype Rake after the hardware gate
 
-After the SPEC-04 gate, or independently where there is no conflict, dispatch the smallest clearly scoped task that addresses a verified issue in the active StarSim planetary-generation path or its UI dependency.
+The Phase 03 Rake is the directed integrated validation of the prototype mission. Its entry conditions are:
 
-- Use current implementation findings, test failures, and the active developer handoff to identify the actual blocker.
-- Create or refine a bounded task for each confirmed correction, with clear files/interfaces, expected behavior, and verification.
-- Avoid broad generator refactors or speculative realism work.
-- If a small, self-contained defect can be fixed safely without conflicting with ongoing StarSim work, it may be dispatched opportunistically rather than waiting for an artificial sequence.
+- required equipment blueprints and operational data are complete and reviewed;
+- the manifest references the finalized item identifiers;
+- required mass, packed dimensions, payload capacity, cargo envelope, and mounting/port fit inputs are available to the extent needed to define the test;
+- the mission profile and existing execution path have been reconciled against current code and wiki intent.
 
-The immediate objective is a stable, playable planetary-generation path that the UI can consume. The order among generator fixes should follow actual dependencies and shared-file conflicts, not a predetermined numbered chain.
+The Rake must exercise real persisted game entities and report verified effects and gaps. It must not mock missing hardware or report success for unexecuted operations.
 
-### StarSim items not currently in the dispatch path
+**The prototype Rake does not require the AI Manager.** Do not implement AI Manager work as a prerequisite for this test.
 
-The remaining StarSim drafts are retained as legitimate work candidates, but they are **not automatic next dispatches**:
+### 4. Defer AI Manager until deployment needs it
 
-- **Hydrosphere composition-generation audit:** keep available for later review unless current planetary-generation/UI evidence shows it is part of an active defect.
-- **Hydrosphere `state_distribution` contract audit:** keep available for later review unless a current consumer or generation failure demonstrates that it blocks the active path.
-- **Astronomy provider integration:** defer until a concrete need is established for the current work. Do not assume provider integration is required to stabilize the existing Sol generation/UI path.
-- **Small-body population/materialization audit:** remains deferred future StarSim work.
+AI Manager implementation becomes relevant when the deployment sequence requires autonomous option selection, scoring, or management of flexible buildout options. It is later than the directed prototype Rake and must not be pulled forward merely because it is an attractive or available workstream.
 
-The current understanding is that the JSON loader still works for Sol and these other audits do not presently affect the Sol path being stabilized. Do not create or dispatch a JSON-loader repair or pull these audits forward without new evidence that changes that assessment. Preserve the drafts so they can be selected later if priorities or requirements change.
+### 5. Owner selects the next deployment capability
 
-### Other workstreams and selectable quick fixes
+After the prototype test, use its verified findings and the Luna/Sol deployment requirements to decide what capability is needed next. The owner selects that work explicitly. Do not assume that Phase 04, Phase 05, or every draft folder must be executed in numeric order.
 
-The JSON/material/blueprint workstream remains separately organized. It is not automatically part of the current StarSim dispatch simply because the workstreams were previously described as parallel. Dispatch a Phase 02 task when its own dependency, owner priority, or a concrete downstream need makes it worthwhile.
+## Later work retained without dispatch priority
 
-A dispatch sequence is a **priority guide, not a serial queue**. At any point, Tracy may select a clearly scoped, independently useful fix from another workstream and assign it to an available agent (including Qwen) without waiting for the StarSim chain to finish. Before doing so:
-
-1. Confirm the task is sufficiently defined and has the required handoff/acceptance criteria.
-2. Check that it does not conflict with active edits or depend on an unresolved decision.
-3. Confirm its priority and expected value against current work.
-4. Dispatch only after the normal owner approval and task-lifecycle steps.
-
-### Prototype integration remains downstream
-
-The HLT Prototype is still a later integration milestone, not the sole criterion for dispatch. Prepare it when the required foundation and backend work is ready. Its mission-definition, backend-readiness, manifest, and integrated Rake validation tasks remain in the HLT Prototype workstream. Do not pull those tasks into the current StarSim planetary-generation/UI stabilization unless a real dependency is demonstrated.
-
-## Later work — retain in the backlog, do not lose it
-
-These are valid workstreams and task candidates even though they are not prerequisites for the initial HLT Prototype. Their order should be revisited when the corresponding capability is prioritized and after current code/data/wiki state is rechecked.
-
-- **TerraSim:** the current drafts in `terrasim/` cover runtime entrypoints/time contract and biome/terrain dataflow; reference-world calibration/process evaluation is deferred. These are independent from the HLT Prototype unless a concrete dependency is demonstrated. Dispatch the bounded runtime contract work before any dependent scheduling or elapsed-time corrections; sequence biome/terrain work according to its actual consumers; keep calibration as later evidence-based work.
-- **Further StarSim world-building:** retain the deferred small-body population/materialization audit and future terrain, geosphere, atmosphere, magnetosphere, hydrosphere, biosphere, biodiversity, and naming-system options where reconciliation shows a real gap or worthwhile future capability. Rewritten tasks must follow current wiki intent and verified source, not revive stale historical plans unchanged.
-- **System expansion and survey foundation:** keep the future survey/body-characterization and optional shared astronomy/planetary-science package work in its existing workstream. It is downstream of current StarSim stabilization and should be dispatched when its dependencies and priority are established.
-- **Luna/Sol infrastructure and later expansion:** use the Phase 04 and Phase 05 workstream plans when those capabilities are prioritized. Their detailed mission/capability dependencies belong in their own planning documents, not in this cross-workstream sequence.
-- **Gameplay, economy, and UI:** retain useful recovered requirements and bounded future tasks in their appropriate workstreams. Do not promote them merely because they appear in the draft inventory.
+Other StarSim, TerraSim, survey, Luna/Sol, Venus, Titan, depot, shipyard, cycler, wormhole, UI, economy, and system-expansion ideas may remain documented in their workstream folders. Their presence preserves useful work; it does not make them current, dispatchable, or next. Reassess them only when the owner selects the capability based on deployment needs and current evidence.
 
 ## Update procedure
 
-After each meaningful reconciliation or completed dispatch:
+After an owner-selected task or deliberate scheduling override:
 
-1. Record the outcome in the task's own status/handoff and the relevant workstream README.
-2. Reassess dependencies and parallelism; move completed, blocked, or superseded items out of the suggested next-up position.
-3. Add newly recovered worthwhile work to the appropriate draft/workstream even if it is not prototype-related.
-4. Update this file only for cross-workstream ordering, priority, or dependency changes.
-5. Keep the single project review log at `projects/galaxyGame/NEEDS_REVIEW.md`; do not create another review log here.
+1. Record the task result and any blockers in its handoff/status.
+2. Update the relevant workstream README only when the selected work's status or dependency changes.
+3. Update this sequence only when the owner changes the cross-workstream order or a verified result changes a hard dependency.
+4. Record incidental conflicts and unresolved questions in the existing `projects/galaxyGame/NEEDS_REVIEW.md`; do not create another review log.
+5. Keep task lifecycle and approval gates intact. This document never substitutes for owner approval or dispatch.
 
-This document is a living recommendation, not a substitute for task acceptance, owner approval, or the detailed phase/task instructions.
