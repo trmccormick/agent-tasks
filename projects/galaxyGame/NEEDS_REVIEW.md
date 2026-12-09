@@ -744,3 +744,35 @@ These are planning notes, not a task list. Do not invent thresholds, warning rul
 **Clarification 2026-12-09 — template-version code compatibility**: The v1.5 proposal is not merely a JSON-format cleanup. Any adopted operational-data template version must be supported by the code that loads, validates, interprets, writes, and uses those records. The JSON-data workstream should compare v1.5 with v1.4 and current records, identify each new/changed field and its intended meaning, inspect current code support, and record a compatibility gap list. If code changes are required, create separate bounded draft code tasks from those findings; do not implement code changes inside the current JSON-only review. Do not assume that optional fields are runtime-supported or that a template version is ready for adoption until compatibility is verified. Also define the intended handling of existing v1.4 records (continued support, migration, or explicit deprecation) before adoption.
 
 **Status**: OPEN — craft fit not completed; local file inventory and mass/dimension reconciliation still required; runtime issues deferred.
+
+
+### 2026-12-09 — RH rover family runtime and equipment integration trace
+
+**What was reviewed**: The attached `RH_Rover_Family_Focused_Runtime_Equipment_Trace.md` records a read-only trace of craft creation, unit installation/deployment, resource-output readers, equipment references, and the HLT Prototype guide. No code, mission data, blueprints, operational data, or tests were changed as part of the trace.
+
+**Verified current behavior**
+- `Manufacturing::CraftFactory#determine_craft_class` special-cases satellites and Starship/heavy-lander craft types. Other craft, including records with `subcategory: "harvester"`, become `Craft::BaseCraft`.
+- No inspected production path creates `Craft::Rover`. `Craft::Harvester` is used in tests and looked up by a job, but is not selected by the manufacturing factory.
+- `HasUnits#add_unit` creates `Units::BaseUnit` directly. The inspected satellite and unit-deployment paths do not instantiate `Units::Extractor`.
+- `apply_unit_effects` / `BaseCraft#recalculate_stats` does not activate extraction or surface-construction rates from installed units; the reviewed recalculation only aggregates mining GCC/hour from computer units and GPU rigs.
+- `BaseCraft#output_resources` expects `operational_data.resources.output_resources`. RH third-pass data places `output_resources` at the top level, so the accessor returns an empty list for those records.
+- No EngineV2 task or continuous simulation consumer of craft-level `BaseCraft#output_resources` was found in the inspected paths. The existing `Craft::Harvester#extract_resources` path updates inventory directly, but the factory does not create that class for RH.
+- `regolith_bucket_loader` has no definition in the inspected repository/workspace paths. No grading/dozer blade unit definition was found.
+- CAR-300, SMR-500, and HRV-400 are documented robot designs. The Surface Preparation Unit is named in settlement/Prototype intent, but its unit blueprint/operational-data asset was not found in the inspected clone; its task filename is reported as unreferenced from phase files.
+- The focused inspection ran against a shallow clone where the bulk JSON catalogs were absent under the default data paths. Therefore, absence of a JSON asset in that clone is not proof that no external or uncommitted data workspace contains it.
+
+**HLT Prototype boundary**
+- The Prototype robot core is CAR-300 ×2 and SMR-500 ×1.
+- HRV-400 is not required for the Prototype demonstration. No RH-family rover is part of the Prototype robot core or a Prototype requirement.
+- Keep the RH family integration work separate from the Phase 03 HLT Prototype payload and validation.
+
+**Open decisions and next steps**
+1. Decide the intended RH runtime policy only after choosing the first concrete RH operation. Current factory behavior is BaseCraft; neither the empty `Craft::Rover` subclass nor the test-oriented `Craft::Harvester` is automatically an appropriate general RH class.
+2. Identify the actual equipment definition intended for each RH capability/fit. Do not retain `regolith_bucket_loader` in any `recommended_fit` as if it were a valid catalog item. Do not substitute HRV-400 or the Surface Preparation Unit without confirming that its design and interfaces match the operation.
+3. Determine whether existing generic unit/job/inventory mechanisms can express the selected surface operation before proposing a new class, service, or runtime abstraction.
+4. Review the RH third-pass operational-data shape and rate placement only after identifying a real runtime consumer. Do not make another RH blueprint/data pass merely to relocate fields that no verified production path currently consumes.
+5. After the runtime/equipment path is selected, define one bounded EngineV2 integration test/task for a concrete operation (for example, site preparation or regolith collection) and verify actual site-state/inventory changes. Do not create a mission task before its equipment and execution path are understood.
+
+**Scope boundary**: This is a planning/review record. No code changes, RH blueprint regeneration, RH operational-data edits, equipment invention, or HLT Prototype manifest expansion are authorized by this entry.
+
+**Status**: OPEN — runtime policy, valid equipment identity, and first EngineV2 surface-operation integration target remain undecided.
