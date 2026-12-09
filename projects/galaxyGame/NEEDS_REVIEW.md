@@ -776,3 +776,29 @@ These are planning notes, not a task list. Do not invent thresholds, warning rul
 **Scope boundary**: This is a planning/review record. No code changes, RH blueprint regeneration, RH operational-data edits, equipment invention, or HLT Prototype manifest expansion are authorized by this entry.
 
 **Status**: OPEN — runtime policy, valid equipment identity, and first EngineV2 surface-operation integration target remain undecided.
+
+
+### 2026-12-09 — AI Manager runtime integration and decision-loop gaps
+
+**What was reviewed**: Current tracked GalaxyGame AI Manager services, selected specs, Sidekiq location-operation jobs, task execution paths, acquisition/escalation services, and related review tasks. Findings are consolidated in `galaxyGame/docs/wiki/services/ai_manager.md`. No GalaxyGame code, schema, mission JSON, or operational data was changed.
+
+**Source-verified gaps**
+- `AIManager::Manager#advance_time` exists, but a production Manager constructor/tick caller was not found in the tracked source search. Confirm runtime/deployment scheduling and intended object lifetime before wiring it.
+- `SystemOrchestrator` is optional and not injected by the default Manager path. Its current dependencies/opportunity/economic coordination helpers include empty or no-op implementations; `SettlementManager` still supplies mock values.
+- `StateAnalyzer` does not return several fields consumed by `StrategySelector` and `MissionScorer`. Existing selector specs stub those fields, so they do not prove the real analyzer/selector contract.
+- `ServiceCoordinator` starts the legacy `TaskExecutionEngine`; the V2 engine is used by other paths. Mission queues and active engine instances are held in in-memory `SharedContext`.
+- Strategy expansion/infrastructure handlers can log and return success without executing domain work. Mission dependency updates are placeholders.
+- Local GCC acquisition calls a player-contract method that only logs; external import contract creation does not prove delivery. EAP/player-price checks and several escalation/mission/manifest paths remain placeholders.
+- The V2 profile-loader draft is separate from V2 effect execution and should remain so.
+
+**Task disposition**
+- Created `tasks/drafts/ai-manager/` with focused drafts for runtime lifecycle review, decision-state contract alignment, Luna V2 task execution, and acquisition/escalation review.
+- Moved the Luna worked-example and multi-system coordination items into a deferred subfolder with explicit prerequisites.
+- The old AI Manager review README now points to the draft workstream. Related May expansion tasks and the June training audit remain in their original review locations because their assumptions are superseded or require fresh source review.
+
+**Owner review still needed**
+1. Confirm the intended production owner and lifecycle for Manager ticks and system-wide orchestration.
+2. Confirm the authoritative state inputs and policies for selector/scorer decisions; do not invent missing metrics or thresholds.
+3. Confirm the intended persisted/player-visible contract path for local GCC acquisition and the delivery proof required for external imports.
+
+**Status**: OPEN — drafts only; no dispatch or implementation authorized.
