@@ -41,7 +41,7 @@ Evaluate these as candidates, not as a pre-approved fixed list.
 
 ### Likely growth capabilities
 
-- **Greenhouse / food production:** controlled-environment agriculture, nursery space, seed/plant propagation, water/nutrient handling, lighting and environmental controls.
+- **Greenhouse / food production:** controlled-environment agriculture, nursery space, seed/plant propagation, water/nutrient handling, lighting and environmental controls. Evaluate whether selected growing areas can use the shared fiber-optic daylight distribution network, with controllable artificial grow lighting supplementing or replacing natural light as required. Do not assume every greenhouse zone receives daylight or shares identical lighting schedules; coordinate lighting needs with power, thermal management, and biological requirements.
 - **Laboratory and research:** geology, materials testing, biological research, and sample handling; determine which functions need separate containment.
 - **Industrial fabrication:** regolith/metal printing, component production, assembly and quality inspection, linked to the actual local manufacturing chain.
 - **Communal and operational space:** shared dining, recreation, training, administration, and crew support as the settlement becomes more than a small outpost.

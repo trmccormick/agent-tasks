@@ -63,7 +63,7 @@ this file should stay small. Historical detail stays in dated handoffs and the a
 **Research task filed**: `2026-08-01-MEDIUM-RESEARCH-UNIT-NAMING-CONVENTIONS-MK-VS-DESIGNATION.md` in backlog/research/ (assigned to Qwen for post-wiki work).
 **Status**: RESOLVED / SETTLED (2026-12-05) — convention established; residual migration/wiki mention are owner-optional; no further action required.
 
-**Addendum 2026-11-12**: The research task `2026-08-01-MEDIUM-RESEARCH-UNIT-NAMING-CONVENTIONS-MK-VS-DESIGNATION.md` is in `projects/galaxy_game/tasks/completed/2026-08/` (VERIFIED 2026-11-12, Claude, agent-tasks tree). The blocker above ("wiki reorganization must complete first") is out of date: `docs/wiki` is now the source of truth. The wiki does not yet state the blueprint naming rule (designation + descriptive name + mk{num}); `docs/wiki/engineering/unit_and_manufacturing_blueprints.md` mentions naming only for propulsion units (VERIFIED by search at galaxyGame `fc1fda0`). The wiki is the right home for that rule; the migration and backward-compatibility questions are still Tracy's. No migration is authorized. Backend work is on hold (REPORTED, Tracy, 2026-11-11). The Status line above is unchanged; this addendum is the current status.
+**Addendum 2026-11-12**: The research task `2026-08-01-MEDIUM-RESEARCH-UNIT-NAMING-CONVENTIONS-MK-VS-DESIGNATION.md` is in `projects/galaxy_game/tasks/completed/2026-08/` (VERIFIED 2026-11-12, Claude, agent-tasks tree). The blocker above ("wiki reorganization must complete first") is out of date: `docs/wiki` is now the source of truth. The wiki does not yet state the blueprint naming rule (designation + descriptive name + mk{num}); `docs/wiki/engineering/unit_and_manufacturing_blueprints.md` mentions naming only for propulsion units (VERIFIED by search at galaxyGame `fc1fda0`). The wiki is the right home for that rule; the migration and backward-compatibility questions are still Tracy's. No migration is authorized. Backend work is on hold (REPORTED, Tracy, 2026-11-11). The Status line above is unchanged; this addendum is the current status. A later read-only reconciliation is tracked in `tasks/drafts/01-starsim-stabilization/2026-12-08-LOW-ARCHITECTURE-STARSIM-SMALL-BODY-POPULATION-AND-MATERIALIZATION-AUDIT.md`; this does not resolve the discrepancy or authorize JSON/generator edits. A later read-only reconciliation is tracked in `tasks/drafts/01-starsim-stabilization/2026-12-08-LOW-ARCHITECTURE-STARSIM-SMALL-BODY-POPULATION-AND-MATERIALIZATION-AUDIT.md`; this does not resolve the discrepancy or authorize JSON/generator edits.
 
 **Addendum 2026-12-05**: Convention is established and in active use. Research task completed. Active blueprint and operational-data work is proceeding under the established naming pattern in `tasks/drafts/02-json-data-review`. Remaining residual questions (whether to migrate any pre-convention files, and whether to add a one-sentence rule to the live wiki page) are optional owner decisions and do not block current work. No further action required on this entry.
 
@@ -197,8 +197,7 @@ this file should stay small. Historical detail stays in dated handoffs and the a
 **Context:** The proposal is to upgrade the existing main `galaxyGame` application from Rails 7.x to Rails 8, while keeping it a separate application/repository from the Rails 8 `galaxy-game-ui` prototype. Initially, the two applications should remain independently developed and independently runnable, with separate databases. The main application remains authoritative for game state and domain behavior and is the proposed API provider; the prototype is the proposed new UI client. This is a proposal, not an adopted architecture or a claim that the upgrade/API exists.
 **What needs review / proposed work:**
 1. **Assess and plan the main-app Rails 8 upgrade.** Verify the actual Rails/Ruby versions, Gemfile and lockfile, dependencies, asset/build setup, database adapter, background jobs, and test baseline. Identify breaking changes and upgrade blockers; define a staged upgrade and verification plan before changing the framework. Preserve existing game behavior and data.
-2. **Keep the applications separate initially.** Continue the main game and UI prototype as two Rails applications in their own repositories, with independent processes, configuration, and release/development workflows. Do not merge the repositories or turn the prototype into an in-place rewrite of the main app.
-3. **Use separate databases initially.** The main app retains its existing game database. The UI prototype should use its own database only if it needs persistence; otherwise it can continue without one. They may eventually run on one PostgreSQL server/container, but must use distinct logical databases and credentials. The UI must not read or write main-game tables directly.
+2. **Keep the applications separate initially.** Continue the main game and UI prototype as two Rails applications in their own repositories, with independent processes, configuration, and release/development workflows. Do not merge the repositories or turn the prototype into an in-place rewrite of the main app.3. **Use separate databases initially.** The main app retains its existing game database. The UI prototype should use its own database only if it needs persistence; otherwise it can continue without one. They may eventually run on one PostgreSQL server/container, but must use distinct logical databases and credentials. The UI must not read or write main-game tables directly.
 4. **Inventory backend capabilities before defining the API.** Map useful existing Planetary/Orbital, Surface, Map Studio, Monitor, resource, infrastructure, and operational workflows to their current controllers, models, services, lookup code, data sources, and tests. Record what is functional, partial, stubbed, or unverified. Do not infer capability from a view name alone.
 5. **Define a small game-oriented API incrementally.** For each selected UI workflow, identify the authoritative service/data source, request and response shape, error/empty behavior, authentication/authorization requirements, and whether it is read-only or state-changing. Reuse existing services; do not expose Active Record internals or arbitrary private JSON paths. Start with a narrow vertical slice when both sides are ready.
 6. **Keep game authority in the main app.** Simulation state, game rules, calculations, validation, persistence, permissions, and execution of operations remain in the main application. The UI client must not duplicate domain logic.
@@ -397,8 +396,7 @@ this file should stay small. Historical detail stays in dated handoffs and the a
 The wiki distinguishes owner-confirmed direction from open implementation details. The current documented code gaps include the absence of an explicit NPC overdraft/credit limit in the inspected path, VirtualLedgerService audit recording without a complete payment policy, skeletal NPC debt reconciliation, and an empty USD settlement stub. It also records unresolved USD transaction routing, GCC reserve/credit policy, cross-currency settlement after any future unpeg, and how the AI Manager accounts for LDC's committed development support. The older LDC mint/sponsor summary was reconciled with the newer central-bank and development-network role. These are wiki-recorded findings; this entry does not claim a fresh source-code audit in this session.
 
 **What needs a second opinion**:
-1. Review the current financial code against the wiki's documented gaps and confirm which remain current: NPC overdraft/credit limits, VirtualLedgerService responsibilities, debt reconciliation, and USD settlement.
-2. Decide the minimum reserve and credit rules needed for the NPC running-account model without building a detailed bilateral banking system.
+1. Review the current financial code against the wiki's documented gaps and confirm which remain current: NPC overdraft/credit limits, VirtualLedgerService responsibilities, debt reconciliation, and USD settlement.2. Decide the minimum reserve and credit rules needed for the NPC running-account model without building a detailed bilateral banking system.
 3. Define the accounting boundary for USD-denominated NPC transactions while keeping LDC's Earth-facing USD business distinct from its GCC central-bank mandate.
 4. Determine how LDC's available funding, operating reserves, and committed support to other DCs should be represented to the AI Manager so Earth-side revenue is not treated as an unlimited subsidy.
 5. Defer research into GCC independence and peg removal until the space economy's productive capacity, trade composition, liquidity, reserves, and economic scale can be assessed. Do not create an unpeg implementation task or invent a volume threshold now.
@@ -597,8 +595,7 @@ This entry records findings from drafting the small Mk1 GCC-mining/communication
 **Open questions**
 - Replace or define the missing materials (`processing_chips`, `computer_frame`) or change the basic computer blueprints.
 - Confirm the unit of battery capacity (kWh assumed).
-- Choose the single folder and category for energy equipment.
-- Whether to retire the older solar, battery and basic computer files after the fits and manifests that use them are updated.
+- Choose the single folder and category for energy equipment.- Whether to retire the older solar, battery and basic computer files after the fits and manifests that use them are updated.
 
 Do not invent numerical thresholds, fleet counts or prices. Draft values above are labelled as assumptions where they have no real basis.
 **Status**: OPEN — draft JSON only; code follow-ups deferred; no live data change authorized.
@@ -676,3 +673,74 @@ These are planning notes, not a task list. Do not invent thresholds, warning rul
 - Templates: hull files v1.4 (Mk2 and Mk3 labeled v1.0), prototype hull v1.6, Venus and Titan labeled 2.1 against template v1.8, Mars and most others v1.7. The icy lander has no metadata.
 **What needs a second opinion**: Which hull file the code loads for id `heavy_lift_transport`, and whether the duplicate is intentional. How the code chooses an HLT hull for a variant (not traced; for satellites a hard-coded default hull drives mass and ports, see the 2026-12-06 chassis identification entry). Whether Venus and Titan data should be corrected to the retain-as-cargo intent before or after the hull rename. Related entries: 2026-11-10 (Venus mass balance) and 2026-11-28 (HLT class progression).
 **Status**: OPEN — draft only; no code or live data change authorized; Phase 03 excludes Venus and Titan harvesting.
+
+### 2026-12-08 — Luna Worldhouse construction sequence and legacy construction references
+
+**What happened**: A current review of the Worldhouse wiki, construction code, and lunar construction references found older sequencing statements that need reconciliation with the current owner-confirmed Luna baseline. This is a documentation/implementation alignment item, not approval for code or mission-data changes.
+
+**Current owner-confirmed direction**
+- The initial crew occupies independently life-supported inflatable habitats inside the Marius Hills lava tube.
+- Robotic sealing and development of the larger lava-tube Worldhouse continue alongside crew operations; the whole tube does not need to be sealed, pressurized, or made habitable before crew arrival.
+- Initial Luna printing supports the lava-tube settlement first. Later manufacturing growth can support orbital I-beams, panels, and larger structures.
+- The Worldhouse uses selective enclosure functions: opaque/regolith structural panels, selected transparent glazing, photovoltaic generation, and separate optical daylight collection/distribution with artificial-light supplementation.
+
+**Evidence reviewed**
+- `galaxy_game/lib/tasks/multi_mission_lunar_base_pipeline.rake` includes a legacy sequence that reports the lava tube sealed/pressurized before crew arrival. Its own output labels construction actions as simulated; it is an exploratory/demo Rake, not evidence of mission-complete runtime behavior or a current crew-arrival prerequisite.
+- `docs/architecture/isru/3d_printing.md` says the first printed structure is solar-panel support and describes that as canonical across all worlds. This needs reconciliation with the newer Luna direction that initial printing supports the lava-tube settlement first and orbital structural production follows as the industrial base grows.
+- `docs/architecture/simulation/construction_system.md` contains generic Worldhouse and construction descriptions that should be checked against the active Worldhouse wiki before being treated as current Luna sequencing requirements.
+- Current code has partial transparent/solar panel type and covering workflows, but a `solar_cover_panel` or `solar_panel_array` material recipe does not demonstrate a complete electrical-generation/storage/distribution path. A focused search did not locate fiber-optic daylight collection/distribution behavior.
+- `Structures::WorldhouseSegment#required_materials` and `Manufacturing::Construction::SegmentCoveringService` contain separate generic material/equipment requirement paths; these should be reconciled before either is treated as the canonical construction recipe.
+
+**What needs review**
+1. Confirm the active wiki direction supersedes the older generic solar-array-first sequence for Luna, while allowing other worlds to have different local priorities.
+2. Ensure the Rake's simulated crew-arrival and pressurization order is not copied into mission profiles or tasks as a hard prerequisite.
+3. Reconcile generic construction documentation with current owner intent and the actual Worldhouse/segment code paths.
+4. Identify whether the panel/material workflow needs only tuning/integration or a real representation gap; do not invent panel recipes, equipment counts, or engineering values.
+5. Keep photovoltaic electricity generation, fiber-optic daylight collection, transparent glazing, and artificial lighting as distinct functions even if some future assemblies integrate more than one.
+
+**Status**: OPEN — current direction is recorded in `docs/wiki/infrastructure/worldhouse_engineering.md`; the conflicting/older references need review. No code, mission JSON, blueprint, operational-data, or Rake changes authorized.
+
+### 2026-12-08 — HLT Prototype landing-leg unit identifier should be singular
+
+**What happened**: The HLT Prototype blueprint currently refers to the compatible unit as `retractable_landing_legs`. The intended item is one retractable landing leg; the plural identifier is therefore likely incorrect. The craft requires three units, one per landing leg.
+
+**What I already checked**: The uploaded HLT Prototype blueprint lists `retractable_landing_legs` under `compatible_units`. The owner clarified that the item name should be singular, while the required quantity remains three. No `landing_gear_system` component is established; that identifier was introduced incorrectly during discussion.
+
+**What needs review**: Rename the unit identifier to `retractable_landing_leg` in the appropriate blueprint/data references when the naming change is picked up, and ensure the HLT fit specifies quantity 3. Trace references before renaming so the old identifier is not left in use. This is a small deferred naming correction, not a request to change today's mission work.
+
+**Status**: OPEN — document the intended singular item name and quantity; no blueprint or operational JSON changed.
+
+
+### 2026-12-09 — HLT Prototype hull fit, manifest v2.3, and deferred Rake blockers
+
+**What happened**: Review of Claude's 2026-12-08 handoff found additional unfinished Prototype work beyond the robot physical-data conflicts. Claude drafted a working `heavy_lift_transport_prototype_bp.json` from the earlier HLT blueprint, but did not complete the craft fit. The latest located manifest artifact is v2.3: it adds four separate `solar_panel_mk1` entries to the Solar Expansion Rig (four mounts), but its notes refer to three `landing_gear_system` units. That identifier conflicts with the owner's established correction: the craft uses three units of singular `retractable_landing_leg`. The actual current local JSON files still need verification; Library copies and Claude handoff statements are not proof of the active working-copy state.
+
+**What I already checked** (Claude handoff, read-only; no tests run):
+- The prototype hull draft reportedly retains 163,000 kg empty mass, leaves payload capacity/internal ports unchanged, increases external unit ports from 1 to 5, and lists compatible units for landing legs, landing radar, navigation, and power distribution.
+- It adds an `external_equipment_mounts` field that Claude reports is not consumed by current code. Rig ports remain 0 because the solar assembly is modeled as a unit.
+- Claude could not find a solar expansion unit blueprint or a `landing_radar` blueprint.
+- It is unknown whether the 163,000 kg empty mass includes the reported 16,500 kg landing-leg mass.
+- The modules list remains pending the original-IDs decision.
+- The local `find` output enumerating engine, tank, navigation, power, landing-control, landing-gear, and cargo-management source files was not supplied, so the fit review stopped before checking the complete craft configuration.
+- Claude reports robot creation requires `mobility_type`; CAR-300 and SMR-500 operational data lack it. This was inferred from code/data inspection, not reproduced by a test.
+- The identified `charging_ports_module` is not the manifest's `robot_charging_port_mk1`; its reported charge rate is zero in every mode and the file contains a `//` comment, making it invalid JSON. Claude reports the Prototype maps to `BaseCraft`, while robot docking methods are on `Craft::Transport::HeavyLander`. No tests were run.
+
+**What needs a second opinion / next review**:
+1. Verify the actual current local v2.3 manifest, prototype hull blueprint, operational data, and all referenced engine/tank/navigation/power/landing files.
+2. Correct the manifest's landing-leg wording to the owner-confirmed `retractable_landing_leg` ×3 when the local file is reviewed; do not adopt `landing_gear_system`.
+3. Verify whether the 163,000 kg empty mass includes the three landing legs before calculating craft mass.
+4. Verify solar-panel and Solar Expansion Rig blueprint identifiers, masses, packed dimensions, mount compatibility, and the reported four-panel fit. Verify whether landing radar is actually required for this demonstrator before adding it to the manifest.
+5. Complete the manifest mass and packed-dimension fit assessment against the Prototype's actual payload capacity, cargo envelope, and port configuration. Keep mass fit separate from dimensional/port fit.
+6. Preserve the robot `mobility_type`, charging-module identity/JSON/zero-rate, and BaseCraft-vs-HeavyLander docking findings as later data/runtime follow-ups. Determine whether these block the next Rake test, but do not expand the current manifest-fit task into robot/battery redesign or code refactoring.
+
+**Scope boundary**: Current work remains JSON/blueprint inspection and manifest/craft-fit planning. No code refactor, robot redesign, battery redesign, charging redesign, or live deployment is authorized. The wiki page `docs/wiki/engineering/hlt_prototype_demonstration.md` and Phase 02 draft `tasks/drafts/02-json-data-review/2026-12-04-MEDIUM-ARCHITECTURE-HLT-PROTOTYPE-DATA-REVIEW.md` now record the findings and bounded next steps.
+
+
+
+**Addendum 2026-12-09 — proposed unit operational-data template v1.5**: Tracy supplied Claude's proposed `unit_operational_data_v1.5.json`. Treat it as a proposal for review, not an approved replacement or proof that local unit records have been migrated. Its stated direction is a common unit pattern of inputs + power → heat + outputs, with optional additions for heat dissipation, efficiency, power generation, variable output/environmental dependency, operating-mode heat, physical properties, performance, real-world basis, aliases, and battery fields. It retains `resource_management` as a legacy location because current code still reads `resource_management.generated.mining_gcc.rate`; moving that content to `input_resources`/`output_resources` is deferred until code is adjusted. The template changelog says these additions are optional, v1.4 records remain valid, and code changes are deferred. Review the proposal against existing operational-data records and actual readers before approving or applying it. This is separate from the current HLT Prototype manifest mass/dimension pass; do not expand that task into template migration or unit-data repairs.
+
+
+
+**Clarification 2026-12-09 — template-version code compatibility**: The v1.5 proposal is not merely a JSON-format cleanup. Any adopted operational-data template version must be supported by the code that loads, validates, interprets, writes, and uses those records. The JSON-data workstream should compare v1.5 with v1.4 and current records, identify each new/changed field and its intended meaning, inspect current code support, and record a compatibility gap list. If code changes are required, create separate bounded draft code tasks from those findings; do not implement code changes inside the current JSON-only review. Do not assume that optional fields are runtime-supported or that a template version is ready for adoption until compatibility is verified. Also define the intended handling of existing v1.4 records (continued support, migration, or explicit deprecation) before adoption.
+
+**Status**: OPEN — craft fit not completed; local file inventory and mass/dimension reconciliation still required; runtime issues deferred.

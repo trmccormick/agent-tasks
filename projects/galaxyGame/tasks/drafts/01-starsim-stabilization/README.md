@@ -18,6 +18,19 @@ rather than treating them as production-ready or recreating them. That setup rev
 with the updated material files and conventions being developed in the JSON
 workstream; unrelated generator work does not wait for the JSON workstream.
 
+## Playability and progressive-accuracy acceptance
+
+Use the StarSim wiki's [progressive astronomical accuracy and playability principle](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/astronomy/starsim_world_generation_and_population.md#progressive-astronomical-accuracy-and-playability) when reviewing test findings.
+
+The acceptance question is **whether the generated system is good enough to play on**, not whether every generated value is scientifically exact. Classify findings before proposing work:
+
+- Playability defects that break generation, JSON persistence/loading, or gameplay are stabilization candidates.
+- Unrealistic but usable values are generator-tuning findings; they do not automatically block playability.
+- Estimates or incomplete knowledge that can be refined through in-game surveying are part of the intended progressive-accuracy loop.
+- Broader realism improvements that do not affect the current playable path remain future work.
+
+Generator tuning improves future output; surveying can refine existing systems. Do not require wholesale regeneration of existing systems to benefit from improved generation rules, and do not assign survey/knowledge behavior to StarSim itself. Keep physical-body existence separate from what a player or NPC currently knows about it.
+
 ## Contract lane
 
 - **SPEC-01 — Helper + procedural path:** completed.
@@ -46,6 +59,31 @@ The [completed hydrosphere composition schema-consistency task](../../completed/
 is a related reference for both tasks. The completed
 [magnetosphere data-driven generation fix](../../completed/2026-08/2026-08-15-HIGH-FIX-MAGNETOSPHERE-STUB-CALCULATION.md)
 is a pattern reference only, not a design mandate.
+
+## Phase work map
+
+This folder is the planning home for StarSim world-building work. It is a draft/review area; its presence does not authorize dispatch or create an implementation branch.
+
+### Current stabilization sequence
+
+1. **SPEC-04 — hybrid seed preservation:** final human review and readiness gate remain outstanding. SPEC-01, SPEC-02, and SPEC-03 are completed; SPEC-04 is tests-only and remains separate from generator implementation.
+2. **Hydrosphere composition-generation audit:** existing draft in this folder. Reassess procedural, hybrid/seed-completion, and accretion behavior against current source and completed schema findings.
+3. **Hydrosphere `state_distribution` contract audit:** existing read-only draft in this folder. Verify readers, shape/units, and meaning before deciding whether any implementation or documentation change is warranted.
+4. **Generator corrections:** derive bounded fix tasks only from SPEC-04 failures and the two audits. Do not create a broad generator refactor or assume every historical concern is still present.
+5. **Astronomy provider integration:** after required generator corrections, verify the existing SIMBAD/NASA Exoplanet Archive clients against live provider behavior and the actual StarSim consumer path. Coordinate with the independent JSON/material workstream; do not recreate the clients or block unrelated StarSim corrections on material changes.
+
+The first three items are the existing task files in this folder. The later correction and provider-integration tasks are derived work, not yet authorized or dispatch-ready.
+
+### Deferred StarSim world-population follow-up
+
+[StarSim small-body population and materialization audit](2026-12-08-LOW-ARCHITECTURE-STARSIM-SMALL-BODY-POPULATION-AND-MATERIALIZATION-AUDIT.md) has been pulled forward from the open asteroid/data-quality review context into this folder so the work is discoverable. It is **deferred and not part of the current stabilization sequence**.
+
+That later audit distinguishes population definitions (asteroid belt, Kuiper belt, Oort cloud), individual physical-body materialization, and survey/discovery knowledge. It must also compare the existing `ProceduralGenerator`, `AsteroidBeltGenerator`, `OortCloudGenerator`, `SystemBuilderService`, and `SystemGeneratorService#fallback_build` paths. It does not authorize changes to resource-deposit spawning or terrain generation.
+
+### StarSim responsibility boundary
+
+StarSim is world building: generate or complete system/world data, persist generated JSON where applicable, and load saved JSON into the database through `SystemBuilderService`. It is not mission simulation or mission execution. The canonical intent and current source observations are recorded in the GalaxyGame wiki:
+[StarSim World Generation, JSON Loading, and Small-Body Population](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/astronomy/starsim_world_generation_and_population.md).
 
 ## Current scope boundary
 

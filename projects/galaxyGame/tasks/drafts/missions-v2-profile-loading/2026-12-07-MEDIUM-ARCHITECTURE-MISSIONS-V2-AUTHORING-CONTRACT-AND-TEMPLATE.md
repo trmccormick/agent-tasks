@@ -40,7 +40,7 @@ This task exists because recent mission authoring produced inconsistent structur
    - Manifest: supported hardware, resource, capability and execution requirements.
    - Task: reusable operation definition and its supported inputs/effects.
    Verify or correct these descriptions against real code and data; do not simply accept the proposed descriptions as schema.
-3. Resolve the mixed profile style: determine whether inline `phases` are a supported legacy contract, a supported alternative, or invalid for the current V2 file-based flow. Identify migration/backward-compatibility requirements from code and tests.
+3. Confirm the V2 profile is a single JSON file directly under `missions_v2/profiles/`, not a one-file subfolder/package. The current Rake resolves profiles by joining a filename directly to `MISSIONS_V2_PROFILES_PATH`; no recursive folder discovery is present. Classify inline `phases` as legacy compatibility, an alternative, or invalid for the current file-based V2 flow using code and tests.
 4. Clarify the relationship between `missions/tasks_v2` and `missions_v2/tasks`. They must not be merged, treated as synonyms, or redefined without tracing their consumers and intended roles.
 5. Identify which file owns mission sequencing and which component resolves references. Explicitly distinguish declarative mission structure from runtime orchestration and mission-specific Rake setup.
 6. Check naming, metadata/version, path, reference and validation conventions. Do not add version suffixes to filenames where the established convention stores version in JSON metadata.
