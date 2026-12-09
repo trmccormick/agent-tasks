@@ -45,10 +45,11 @@ The advanced-computer operational-data review is the immediate owner-review item
 
 The HLT Prototype Rake test is gated on the required hardware blueprints and
 operational data being complete and reconciled with the manifest. A manifest
-entry or task affinity does not substitute for a real blueprint. Finish the
-equipment naming pass first, then reconcile all affected inventory IDs and
-references. Once the required blueprints are ready, Phase 03 can proceed to the
-integrated Rake test.
+entry or task affinity does not substitute for a real blueprint. Grok and Qwen
+are currently coordinating the equipment naming pass; do not overlap their
+active edits. After the naming decisions settle, reconcile all affected
+inventory IDs and references. Once the required blueprints are ready, Phase 03
+can proceed to the integrated Rake test.
 
 The prototype Rake does **not** require the AI Manager. It is a controlled
 validation harness for the current mission profile and real game entities.
