@@ -103,7 +103,11 @@ current sequence unless a specific defect is shown to affect the active
 five-body path.
 
 This folder is an organization and review area, not a dispatch queue. Every
-task remains a draft until reviewed and explicitly promoted. SPEC-04 and the
+task remains a draft until reviewed and explicitly promoted. The owner selects
+the next StarSim item based on the agreed deployment needs. Agents must not
+pull deferred audits or adjacent tasks forward because they have availability.
+Agent availability can change scheduling only when the owner explicitly
+directs a different bounded piece of work. SPEC-04 and the
 bounded StarSim sequence remain the current StarSim focus; do not add deferred
 work or start overlapping tasks merely because an agent is available. Keep durable
 design decisions in the project’s authoritative documentation; keep task
