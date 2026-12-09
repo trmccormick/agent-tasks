@@ -859,3 +859,22 @@ These are planning notes, not a task list. Do not invent thresholds, warning rul
 5. How should player/settlement naming coexist with catalog, scientific, cultural, and historical names? Recommendation: stable identifiers and additive/contextual names; never replace the underlying identity.
 
 **Status**: OPEN — design options documented for owner consideration; no implementation or task dispatch authorized.
+
+
+### 2026-12-09 — Atmospheric escape implementation and cadence reconciliation
+
+**What was reviewed:** The August 2 atmospheric-loss task, the completed magnetosphere calculation and parent-influence research, current `StarSim::AtmosphereGeneratorService`, `TerraSim::AtmosphereSimulationService`, and the active atmospheric escape and atmosphere-inventory wiki pages.
+
+**Source-backed findings:**
+- The August 2 task's premise that runtime atmospheric loss did not exist is stale. `TerraSim::AtmosphereSimulationService#simulate_atmospheric_loss` already reduces the existing per-gas records and updates aggregate atmospheric mass.
+- Runtime loss is currently a simple heuristic: binary `has_magnetosphere` gate; inverse-square scaling from the first stellar distance when unprotected; fixed gas-name multipliers; default factor for unknown gases. A flagged body effectively skips loss because the returned factor is at the method's skip threshold.
+- The service's `days` argument is unused. The factor is therefore per invocation, while the production cadence and regular invocation of planetary simulation remain unresolved in the TerraSim runtime review.
+- Loss writes use `update_columns`, so the normal percentage/ppm refresh path and immediate pressure update are bypassed. The aggregate mass is recalculated from remaining gas records.
+- StarSim separately applies a generation-time thermal-escape approximation to H₂ and He. The completed parent-magnetosphere work is a static generation heuristic, not orbital-position/time-aware runtime protection.
+- The active wiki now documents these distinctions and separates present-day loss from geological history.
+
+**Options, not decisions:** Retain aggregate species-level loss as the game-scale basis and first establish cadence/accounting. If later justified by gameplay, refine into a small number of mechanism groups; let magnetic environment modify only relevant mechanisms rather than switching all escape off. Keep historical atmosphere evolution separate from current loss rates. Keep upper-atmosphere/exosphere recovery optional and use existing craft/facility inventory paths.
+
+**Owner review still needed:** Confirm the authoritative atmosphere simulation cadence and elapsed-time contract; determine whether immediate percentage/ppm and pressure refresh is required; identify player/AI decisions that materially consume these outcomes; and decide whether any refinement beyond validating the existing heuristic is worthwhile. No rates or technology effectiveness values are proposed.
+
+**Disposition:** Documentation and planning only. Do not reopen the August implementation recipe as a new task. No code, tests, data, or task status changed; no implementation was dispatched.
