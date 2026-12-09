@@ -29,7 +29,7 @@ Use the current local manifest as the working starting point:
 
 `data/json-data/missions_v2/manifests/hlt_prototype_manifest_v2.json`
 
-Current working version: `2.2`. It contains 9 inventory entries representing 10 physical units:
+Latest Claude working artifact found: version `2.3` (confirm against the actual current local JSON before dispatch). It contains 10 inventory entries representing 14 physical units:
 
 - GCC mining/communications satellite Mk1 ×1
 - CAR-300 deployment robot Mk1 ×2
@@ -41,7 +41,7 @@ Current working version: `2.2`. It contains 9 inventory entries representing 10 
 - Planetary umbilical hub ×1
 - Solar Expansion Rig ×1
 
-The next manifest revision must list **four standard solar panels as a separate item (quantity 4)**. The Solar Expansion Rig is mounting framing, not the panels. Verify the existing panel item identifier and blueprint in the actual local data before proposing the manifest entry; do not invent a new ID. The current v2.2 file does not yet include the four panels.
+Version 2.3 lists **four standard Mk1 solar panels as a separate item (quantity 4)** using `solar_panel_mk1`. Verify that identifier and the actual local blueprint, mass, and packed dimensions. The Solar Expansion Rig is mounting framing, not the panels. Confirm whether v2.3 is the current local manifest rather than assuming the Library artifact is the active working copy.
 
 The satellite is deployed before the lunar landing/deployment portion. Keep the initial launch load distinct from the HLT's retained load after satellite release and from equipment deployed on Luna. The intended robot sequence is SMR-500 landing-area survey/site selection first, CAR-300 surface preparation next, then SMR-500 lava-tube exploration and mapping. HRV-400 is excluded.
 
@@ -54,16 +54,18 @@ The baseline power arrangement is recorded in the wiki: RTG through the Planetar
 3. Add the four-panel requirement to the proposed manifest reconciliation as a separate line item from the Solar Expansion Rig. Verify the panel's existing ID, blueprint, unit mass, and packed dimensions. Do not edit the JSON.
 4. For every manifest item, collect the best available **mass and packed/stowed dimensions**, citing the exact local source file and field. Keep blueprint values and operational-data values distinguishable.
 5. Where mass or dimensions are absent or conflict, record the alternatives and mark the item provisional/blocked. Do not select a preferred value without evidence or owner approval.
-6. Inspect the current HLT Prototype craft blueprint and relevant variant/profile for:
+6. Inspect the current HLT Prototype craft blueprint and relevant variant/profile, including the Claude working draft `heavy_lift_transport_prototype_bp.json` if present, for:
    - authoritative payload-mass capacity;
    - cargo bay or payload envelope dimensions;
    - available internal/external mounts and relevant port types/counts;
-   - any stowage or deployment constraints already represented in data.
-7. Do not reuse the old 800 kg profile value as authoritative. Verify the current craft data and clearly identify stale or conflicting capacity values.
-8. Calculate per-item mass subtotals and total carried mass at the initial launch stage. Also show the load after satellite release and the retained/deployed equipment by mission stage. Include the four panels as a distinct line item in the proposed revised-manifest calculation.
-9. Assess physical fit as well as mass: check packed dimensions and required mounts against the craft's actual envelope/ports. Do not treat a payload-mass total alone as proof that equipment fits.
-10. Separate confirmed fit, provisional fit, no-fit, and blocked/unknown results. State exactly which missing or conflicting source values prevent a firm conclusion.
-11. Record robot data discrepancies and other deferred hardware issues as follow-up notes only. Recommend narrowly scoped later tasks where justified; do not fix the underlying data or runtime behavior.
+   - any stowage or deployment constraints already represented in data;
+   - the draft's reported external-unit-port allocation (three landing legs, one landing radar, one solar expansion unit), compatible-unit list, and `external_equipment_mounts` field; distinguish data documentation from fields actually consumed by code.
+7. Obtain the local source-file inventory that Claude could not complete. Run the requested `find` for the engine, tank, navigation, power-distribution, landing-control, landing-gear, retractable-leg, and cargo-management blueprint/operational-data files (excluding old/backup paths), and include the results in the fit report. Do not guess the missing filenames or substitute stale versions.
+8. Do not reuse the old 800 kg profile value as authoritative. Verify the current craft data and clearly identify stale or conflicting capacity values.
+9. Calculate per-item mass subtotals and total carried mass at the initial launch stage. Also show the load after satellite release and the retained/deployed equipment by mission stage. Include the four panels as a distinct line item in the proposed revised-manifest calculation.
+10. Assess physical fit as well as mass: check packed dimensions and required mounts against the craft's actual envelope/ports. Do not treat a payload-mass total alone as proof that equipment fits.
+11. Separate confirmed fit, provisional fit, no-fit, and blocked/unknown results. State exactly which missing or conflicting source values prevent a firm conclusion.
+12. Record robot data discrepancies and other deferred hardware issues as follow-up notes only. Recommend narrowly scoped later tasks where justified; do not fix the underlying data or runtime behavior.
 
 ## Explicit boundaries
 
@@ -71,7 +73,8 @@ The baseline power arrangement is recorded in the wiki: RTG through the Planetar
 - Do not fix CAR-300 or SMR-500 blueprints or operational data. Do not reconcile their battery, recharge, mobility, sensors, interfaces, or runtime behavior.
 - Do not redesign or repair batteries, power generation, power distribution, thermal behavior, electrical budgets, or charging behavior. The RTG/hub/solar arrangement is recorded only to distinguish the equipment and its mounting.
 - Do not implement changes to code, JSON, blueprints, operational data, templates, manifests, Rake tasks, or wiki pages.
-- Do not invent equipment IDs, mass/dimension values, payload limits, or cargo-bay dimensions.
+- Do not invent equipment IDs, mass/dimension values, payload limits, or cargo-bay dimensions. The craft blueprint's reported 163,000 kg empty mass may or may not include the reported 16,500 kg landing-leg mass; leave this unresolved until source data confirms it.
+- Claude's handoff reports no solar expansion unit blueprint and no landing-radar blueprint. Verify those absences in the current local data; do not create either item in this review task.
 - Do not expand the manifest into habitats, full ISRU, tank farms, permanent solar-grid expansion, PSR mining, Venus/Titan harvesting, or depot work.
 - This is the experimental HLT Prototype, not operational HLT Mk1 or the later Mk2/Mk3 programs.
 - A missing value is a valid review finding. Preserve uncertainty rather than forcing a fit decision.
