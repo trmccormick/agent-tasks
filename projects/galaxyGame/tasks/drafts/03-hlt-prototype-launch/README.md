@@ -75,10 +75,11 @@ ambiguous, record the gap and return to the relevant Phase 02 work rather than
 mocking the asset or inventing a temporary definition.
 
 SPEC-04 and the required StarSim foundation work remain the current upstream
-development focus. Phase 03 becomes the next deployment-validation piece once
-the hardware gate is satisfied and the owner selects it. Agent availability may
-adjust which independent task is worked on, but do not overload agents or
-change the deployment dependencies.
+development focus. Phase 03 becomes the next deployment-validation piece only
+after the hardware gate is satisfied and the owner selects it. Agent
+availability alone does not advance Phase 03, authorize parallel work, or
+change the deployment dependencies. A different piece may be selected only
+through an explicit owner direction.
 
 ## First task: demonstrator mission definition
 
