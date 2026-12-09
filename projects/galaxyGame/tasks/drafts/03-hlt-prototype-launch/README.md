@@ -3,27 +3,32 @@
 **Priority:** Next milestone after the parallel StarSim and JSON foundation work  
 **Status:** Draft organization only; mission details and test entry point require review against current wiki and repository state
 
-Collect the planning and implementation tasks needed to prepare and validate the HLT prototype launch.
+Collect the planning and implementation tasks needed to prepare and validate the HLT Prototype launch.
 
 The current mission concept is:
-1. Deploy the crypto-mining/communications satellite.
-2. Land and deploy sample hardware robots.
-3. Evaluate construction of a landing pad as part of the first precursor mission.
+1. Deploy the small Mk1 GCC-mining/communications satellite.
+2. Land the HLT Prototype and deploy the equipment selected in the Phase 02 manifest.
+3. Use the SMR-500 to survey the landing area and select the preferred pad location; use the CAR-300s for surface preparation; then continue SMR-500 exploration/mapping of the lava tube.
+
+The current manifest and the distinction between the Solar Expansion Rig and its separate four-panel payload requirement are defined in the [HLT Prototype Demonstration wiki page](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/hlt_prototype_demonstration.md).
 
 ## Mission-profile test
 
 This milestone must be tied to a Rake task that runs a repeatable test of the complete mission profile and the systems it depends on. The test should exercise the mission as an integrated scenario—not merely test the satellite, landing, or robots independently—and report whether each required stage and its supporting systems behave as expected.
 
-Review the existing Rake task and test conventions before choosing the task name or implementation location. Define the mission profile and its test data against the current wiki and code. Include the landing-pad step only if it is confirmed as part of the selected precursor profile. Keep the test safely within the project's simulation/test workflow; it must not trigger a live deployment or imply launch authorization.
+Review the existing Rake task and test conventions before choosing the task name or implementation location. Define the mission profile and its test data against the current wiki and code. Include the landing-pad step only as initial site preparation/groundwork unless the selected precursor profile explicitly confirms more. Keep the test safely within the project's simulation/test workflow; it must not trigger a live deployment or imply launch authorization.
 
 The Rake task is a validation harness for the HLT mission profile. It should make failures and unmet prerequisites visible so the mission and supporting systems can be corrected before the prototype launch is considered ready. Its task description and output should also document the V2 task architecture: `missions/tasks_v2` is the world-agnostic, reusable task library; `missions_v2/tasks` is the gradual rollout and tuning of task definitions for adjusted mission profiles. The Rake examples should show how reusable operations are selected/configured by mission-specific profiles and then executed, rather than presenting the two directories as competing or interchangeable libraries. Keep the examples grounded in task/profile files that actually exist and are built; label any illustrative or incomplete example clearly.
-The Rake task's description is the mission intent and validation target, not a pre-decided hardware specification. Inspect the existing Rake task, code, JSON templates, current data, and wiki before defining the prototype payload or vehicle. Use the integrated test to expose missing capabilities; do not infer that a capability or a particular hardware design already exists because the task names the desired outcome.
 
-This is the experimental HLT Prototype, not the operational HLT Mk1 or the full Luna precursor run. The prototype scope, data-first preparation sequence, reuse preference, and separation from later HLT programs are defined in the [HLT Prototype Demonstration wiki page](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/hlt_prototype_demonstration.md). The operational HLT Mk1/Mk2/Mk3 roles are documented in the [Propulsion Classes & Heavy-Tug Economy page](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/infrastructure/propulsion_and_heavy_tug_economy.md). Use those pages as the design authority; verify mission-specific capabilities against current code and data before writing execution tasks.
+The Rake task's description is the mission intent and validation target, not a pre-decided hardware specification. Inspect the existing Rake task, code, JSON templates, current data, and wiki before defining execution details. Use the Phase 02 manifest/fit review as the source for selected payload contents and the mass/dimension fit status; do not repeat that item-level review in Phase 03. Use the integrated test to expose missing capabilities; do not infer that a capability or a particular hardware design already exists because the task names the desired outcome.
+
+This is the experimental HLT Prototype, not the operational HLT Mk1 or the full Luna precursor run. The prototype scope, manifest, data-first preparation sequence, reuse preference, and separation from later HLT programs are defined in the [HLT Prototype Demonstration wiki page](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/hlt_prototype_demonstration.md). The operational HLT Mk1/Mk2/Mk3 roles are documented in the [Propulsion Classes & Heavy-Tug Economy page](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/infrastructure/propulsion_and_heavy_tug_economy.md). Use those pages as the design authority; verify mission-specific capabilities against current code and data before writing execution tasks.
 
 ## Data and simulation simplicity
 
 Use the shared equipment, inventory, material, fit, and build conventions in [Unit & Manufacturing Blueprints](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/unit_and_manufacturing_blueprints.md) and [Material Data and Reference Pricing](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/material_data_and_pricing.md). The prototype task must inspect and reuse those existing patterns rather than restating or redefining them. Mission-specific requirements and any genuine deviations must be justified by the current data, code, or prototype demonstration need.
+
+The selected manifest defines the equipment package; Phase 03 owns mission sequence and integrated validation. Robot blueprint/operational-data conflicts, battery behavior, power-system behavior, and other hardware redesign are deferred follow-up work. Record a gap if it blocks a mission stage, but do not turn the mission-definition task into a repair of those systems.
 
 ## Integrated prototype Rake validation
 
@@ -49,8 +54,7 @@ The Rake task is an executable demonstration and diagnostic of the current imple
 
 This folder is not a dispatch queue or authorization to implement or launch. Individual tasks must be reviewed and explicitly approved before dispatch.
 
-
-The readiness review explicitly includes the reachable `missions_v2/tasks` definitions and their profiles/manifests, schemas, loader paths, handlers, and Rake entry points. The goal is to verify that the intended mission files are valid, resolvable, and actually drive the mission stages through the Rake harness—not simply that the files parse or declarations exist. See work package E in [backend-readiness/README.md](backend-readiness/README.md). The review is targeted to the selected HLT Prototype mission and its dependencies; it is not a bulk audit of every historical task file.
+The readiness review explicitly includes the reachable `missions_v2/tasks` definitions and their profiles/manifests, schemas, loader paths, handlers, and Rake entry points. The goal is to verify that the intended mission files are valid, resolvable, and actually drive the mission stages through the Rake harness—not simply that the files parse or declarations exist. The review is targeted to the selected HLT Prototype mission and its dependencies; it is not a bulk audit of every historical task file. See work package E in [backend-readiness/README.md](backend-readiness/README.md).
 
 ## Backend readiness before the next integrated test
 
@@ -58,23 +62,24 @@ The remote code audit has identified backend integration defects and unverified 
 
 Mining and robot work may be independently repairable and tested in parallel. The landing/settlement integration and final readiness check depend on the relevant interfaces being reconciled. Communications remains conditional: add only a minimal local capability if the mission demonstrates that it is required. Do not expand this into a full relay network.
 
-The backend package is a planning container, not a dispatch task. Individual implementation tasks must be created only after the local ignored JSON/data and current mission definitions have been inspected and each remote finding has been reconfirmed against the actual working checkout. The existing mission-definition task below remains relevant, but its integrated Rake validation should consume the backend readiness results rather than being treated as proof that these backend paths already work.
+The backend package is a planning container, not a dispatch task. Individual implementation tasks must be created only after the local ignored JSON/data and current mission definitions have been inspected and each remote finding has been reconfirmed against the actual working checkout. The existing mission-definition task below remains relevant, but its integrated Rake validation should consume the backend readiness results rather than being treated as proof that these backend paths already work. The robot/backend corrections are separate later work and are not part of the current manifest mass/dimension assessment.
 
 ## First task: demonstrator mission definition
 
-Start with [2026-12-05-HIGH-ARCHITECTURE-HLT-PROTOTYPE-DEMONSTRATOR-MISSION-DEFINITION.md](2026-12-05-HIGH-ARCHITECTURE-HLT-PROTOTYPE-DEMONSTRATOR-MISSION-DEFINITION.md). It defines the minimum mission stages, maps existing versus missing capabilities, evaluates communications and deployment support, and derives the bounded follow-up work needed to run the demonstration end-to-end.
+Start with [2026-12-05-HIGH-ARCHITECTURE-HLT-PROTOTYPE-DEMONSTRATOR-MISSION-DEFINITION.md](2026-12-05-HIGH-ARCHITECTURE-HLT-PROTOTYPE-DEMONSTRATOR-MISSION-DEFINITION.md). It defines the minimum mission stages, consumes the Phase 02 manifest/fit result, maps existing capabilities, evaluates communications and deployment support, and derives the bounded follow-up work needed to run the demonstration end-to-end.
 
-Phase 02 owns the detailed asset/data reviews for the HLT Prototype hardware and the new small Mk1 GCC-mining/communications satellite. Phase 03 consumes those findings and owns the integrated mission profile and Rake validation; do not repeat the Phase 02 component/data audits here.
+Phase 02 owns the detailed HLT Prototype equipment manifest and item-level mass/dimension/fit review, plus the asset-specific data review for the new small Mk1 GCC-mining/communications satellite. Phase 03 consumes those findings and owns the integrated mission profile and Rake validation; do not repeat the Phase 02 component/data audits.
 
 ## Out of scope
 
 Phase 03 does **not** include:
 
 - Operational HLT Mk1
-- Robotic Luna precursor missions (beyond this prototype evaluation)
+- Full robotic Luna precursor missions (beyond the selected sample package and its demonstrator roles)
 - PSR ice mining (mining starts at human crew arrival in later Luna work)
 - L1 / near-LEO depot construction
 - Luna hydrolox + mass-driver logistics for depot materials
 - Venus (HLT Mk2) or Titan (HLT Mk3) harvesting
+- Robot, battery, power, thermal, or equipment redesign as part of the mission-definition task
 
-Keep the prototype mission concept confined to GCC-mining/comms satellite, sample robots, and an optional landing-pad evaluation. Do not expand this prototype scope.
+Keep the prototype mission concept confined to the GCC-mining/comms satellite, selected sample robots, and initial landing-site preparation. Do not expand this prototype scope.
