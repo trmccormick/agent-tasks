@@ -40,7 +40,7 @@ references are reconciled only after the relevant names and blueprints settle.
 7. **HLT Prototype equipment manifest and craft-fit review** — establish the intended Phase 03 payload, reconcile inventory IDs after the equipment naming pass, verify the four separate `solar_panel_mk1` entries in the current `hlt_prototype_manifest_v2.json` working artifact, and assess item mass, packed dimensions, payload capacity, cargo envelope, and mounting/port fit. Confirm the owner-approved singular `retractable_landing_leg` ×3 craft hardware separately. Record robot-data conflicts as deferred follow-up; do not redesign robots, batteries, or power systems.
 8. **Mk1 GCC-mining and communications satellite data review** — integrate the approved computer, radiator, mining-unit, mounting-frame, power, communications, and platform data into the small reusable Mk1 platform and its primary/alternate fits.
 
-The advanced-computer operational-data review is the immediate owner-review item. The radiator task follows from the reviewed heat requirement. The computer blueprint follows the approved operational-data record. Mining-unit and mounting-frame reviews inform the satellite integration task.
+The numbered items above capture known asset dependencies and review candidates; they are not a standing dispatch order. The advanced-computer operational-data review, radiator, computer blueprint, mining-unit, mounting-frame, satellite, and manifest items are selected only when the owner determines they are needed next for the deployment. Their technical dependencies still apply, but the list does not authorize starting them automatically or in parallel.
 
 ## Deployment dependency and handoff
 
