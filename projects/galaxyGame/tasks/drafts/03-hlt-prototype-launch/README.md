@@ -1,9 +1,9 @@
 # HLT Prototype Launch
 
-**Priority:** Next milestone after the parallel StarSim and JSON foundation work  
+**Priority:** Prototype validation after required blueprints and equipment data are complete  
 **Status:** Draft organization only; mission details and test entry point require review against current wiki and repository state
 
-Collect the planning and implementation tasks needed to prepare and validate the HLT Prototype launch.
+Collect the planning and implementation tasks needed to prepare and validate the HLT Prototype launch. Phase 03 is not ready to run until its required equipment blueprints and operational data are complete and the manifest references the finalized IDs. The current equipment naming/blueprint pass must settle before the manifest and mission references are reconciled.
 
 The current mission concept is:
 1. Deploy the small Mk1 GCC-mining/communications satellite.
@@ -18,7 +18,7 @@ This milestone must be tied to a Rake task that runs a repeatable test of the co
 
 Review the existing Rake task and test conventions before choosing the task name or implementation location. Define the mission profile and its test data against the current wiki and code. Include the landing-pad step only as initial site preparation/groundwork unless the selected precursor profile explicitly confirms more. Keep the test safely within the project's simulation/test workflow; it must not trigger a live deployment or imply launch authorization.
 
-The Rake task is a validation harness for the HLT mission profile. It should make failures and unmet prerequisites visible so the mission and supporting systems can be corrected before the prototype launch is considered ready. Its task description and output should also document the V2 task architecture: `missions/tasks_v2` is the world-agnostic, reusable task library; `missions_v2/tasks` is the gradual rollout and tuning of task definitions for adjusted mission profiles. The Rake examples should show how reusable operations are selected/configured by mission-specific profiles and then executed, rather than presenting the two directories as competing or interchangeable libraries. Keep the examples grounded in task/profile files that actually exist and are built; label any illustrative or incomplete example clearly.
+The Rake task is a validation harness for the HLT mission profile. It should make failures and unmet prerequisites visible so the mission and supporting systems can be corrected before the prototype launch is considered ready. The Rake test does not require the AI Manager: it runs a controlled, directed prototype scenario using the actual blueprints, inventory, and application execution paths. AI Manager work belongs later, when autonomous selection and management of deployment options are required. Its task description and output should also document the V2 task architecture: `missions/tasks_v2` is the world-agnostic, reusable task library; `missions_v2/tasks` is the gradual rollout and tuning of task definitions for adjusted mission profiles. The Rake examples should show how reusable operations are selected/configured by mission-specific profiles and then executed, rather than presenting the two directories as competing or interchangeable libraries. Keep the examples grounded in task/profile files that actually exist and are built; label any illustrative or incomplete example clearly.
 
 The Rake task's description is the mission intent and validation target, not a pre-decided hardware specification. Inspect the existing Rake task, code, JSON templates, current data, and wiki before defining execution details. Use the Phase 02 manifest/fit review as the source for selected payload contents and the mass/dimension fit status; do not repeat that item-level review in Phase 03. Use the integrated test to expose missing capabilities; do not infer that a capability or a particular hardware design already exists because the task names the desired outcome.
 
@@ -52,7 +52,7 @@ The harness must not report **PASS** solely because JSON parsed, a task/profile 
 
 The Rake task is an executable demonstration and diagnostic of the current implementation, not proof that the blueprint values, operational data, mission design, or implementation are already correct. Report failures, mismatches, missing capabilities, and assumptions clearly. The mission and its data remain subject to review and correction.
 
-This folder is not a dispatch queue or authorization to implement or launch. Individual tasks must be reviewed and explicitly approved before dispatch.
+This folder is not a dispatch queue or authorization to implement or launch. Individual tasks must be reviewed and explicitly approved before dispatch. Its deployment gate is explicit: required blueprints and operational data first; manifest/reference reconciliation second; integrated Rake validation third. Do not start the Rake merely because a manifest exists if its referenced hardware definitions are incomplete.
 
 The readiness review explicitly includes the reachable `missions_v2/tasks` definitions and their profiles/manifests, schemas, loader paths, handlers, and Rake entry points. The goal is to verify that the intended mission files are valid, resolvable, and actually drive the mission stages through the Rake harness—not simply that the files parse or declarations exist. The review is targeted to the selected HLT Prototype mission and its dependencies; it is not a bulk audit of every historical task file. See work package E in [backend-readiness/README.md](backend-readiness/README.md).
 
@@ -63,6 +63,22 @@ The remote code audit has identified backend integration defects and unverified 
 Mining and robot work may be independently repairable and tested in parallel. The landing/settlement integration and final readiness check depend on the relevant interfaces being reconciled. Communications remains conditional: add only a minimal local capability if the mission demonstrates that it is required. Do not expand this into a full relay network.
 
 The backend package is a planning container, not a dispatch task. Individual implementation tasks must be created only after the local ignored JSON/data and current mission definitions have been inspected and each remote finding has been reconfirmed against the actual working checkout. The existing mission-definition task below remains relevant, but its integrated Rake validation should consume the backend readiness results rather than being treated as proof that these backend paths already work. The robot/backend corrections are separate later work and are not part of the current manifest mass/dimension assessment.
+
+## Entry condition for the prototype Rake
+
+Before starting the integrated Rake work, confirm that the required equipment
+blueprints and operational data are present, reviewed, and use the finalized
+IDs from the equipment naming pass. Confirm the manifest references those
+definitions and that the Phase 02 fit review has supplied the required mass,
+dimensions, and mounting/port findings. If a required blueprint is missing or
+ambiguous, record the gap and return to the relevant Phase 02 work rather than
+mocking the asset or inventing a temporary definition.
+
+SPEC-04 and the required StarSim foundation work remain the current upstream
+development focus. Phase 03 becomes the next deployment-validation piece once
+the hardware gate is satisfied and the owner selects it. Agent availability may
+adjust which independent task is worked on, but do not overload agents or
+change the deployment dependencies.
 
 ## First task: demonstrator mission definition
 
