@@ -55,3 +55,8 @@ The advanced-computer operational-data review is the immediate owner-review item
 ## Current Claude session state
 
 Claude reports that `radiator_panel_bp.json` and `radiator_panel_data.json` have been created in a separate working copy. The corrected `advanced_computer_data.json` was delivered in chat but the session transcript explicitly says it was not saved on Tracy's side; its original file was not changed. Establish whether Tracy saved the proposed draft before reviewing it. The local JSON files are not in this task repository; verify their actual contents from the files Tracy supplies.
+
+
+## Proposed unit operational-data template v1.5
+
+Claude's proposed `unit_operational_data_v1.5.json` has been supplied for later review. Treat it as a proposal, not an approved template or evidence that local unit files have been migrated. It formalizes the intended inputs + power → heat + outputs pattern and adds optional operational, thermal, power-generation, physical-property, performance, battery, and real-world-basis fields. It retains `resource_management` for compatibility because current code still reads the legacy mining path; migration to `input_resources` and `output_resources` is deferred until code changes. Review the template against existing data and code readers separately; this does not expand the HLT manifest mass/dimension task into template migration or robot/battery repair.
