@@ -709,3 +709,30 @@ These are planning notes, not a task list. Do not invent thresholds, warning rul
 **What needs review**: Rename the unit identifier to `retractable_landing_leg` in the appropriate blueprint/data references when the naming change is picked up, and ensure the HLT fit specifies quantity 3. Trace references before renaming so the old identifier is not left in use. This is a small deferred naming correction, not a request to change today's mission work.
 
 **Status**: OPEN — document the intended singular item name and quantity; no blueprint or operational JSON changed.
+
+
+### 2026-12-09 — HLT Prototype hull fit, manifest v2.3, and deferred Rake blockers
+
+**What happened**: Review of Claude's 2026-12-08 handoff found additional unfinished Prototype work beyond the robot physical-data conflicts. Claude drafted a working `heavy_lift_transport_prototype_bp.json` from the earlier HLT blueprint, but did not complete the craft fit. The latest located manifest artifact is v2.3: it adds four separate `solar_panel_mk1` entries to the Solar Expansion Rig (four mounts), but its notes refer to three `landing_gear_system` units. That identifier conflicts with the owner's established correction: the craft uses three units of singular `retractable_landing_leg`. The actual current local JSON files still need verification; Library copies and Claude handoff statements are not proof of the active working-copy state.
+
+**What I already checked** (Claude handoff, read-only; no tests run):
+- The prototype hull draft reportedly retains 163,000 kg empty mass, leaves payload capacity/internal ports unchanged, increases external unit ports from 1 to 5, and lists compatible units for landing legs, landing radar, navigation, and power distribution.
+- It adds an `external_equipment_mounts` field that Claude reports is not consumed by current code. Rig ports remain 0 because the solar assembly is modeled as a unit.
+- Claude could not find a solar expansion unit blueprint or a `landing_radar` blueprint.
+- It is unknown whether the 163,000 kg empty mass includes the reported 16,500 kg landing-leg mass.
+- The modules list remains pending the original-IDs decision.
+- The local `find` output enumerating engine, tank, navigation, power, landing-control, landing-gear, and cargo-management source files was not supplied, so the fit review stopped before checking the complete craft configuration.
+- Claude reports robot creation requires `mobility_type`; CAR-300 and SMR-500 operational data lack it. This was inferred from code/data inspection, not reproduced by a test.
+- The identified `charging_ports_module` is not the manifest's `robot_charging_port_mk1`; its reported charge rate is zero in every mode and the file contains a `//` comment, making it invalid JSON. Claude reports the Prototype maps to `BaseCraft`, while robot docking methods are on `Craft::Transport::HeavyLander`. No tests were run.
+
+**What needs a second opinion / next review**:
+1. Verify the actual current local v2.3 manifest, prototype hull blueprint, operational data, and all referenced engine/tank/navigation/power/landing files.
+2. Correct the manifest's landing-leg wording to the owner-confirmed `retractable_landing_leg` ×3 when the local file is reviewed; do not adopt `landing_gear_system`.
+3. Verify whether the 163,000 kg empty mass includes the three landing legs before calculating craft mass.
+4. Verify solar-panel and Solar Expansion Rig blueprint identifiers, masses, packed dimensions, mount compatibility, and the reported four-panel fit. Verify whether landing radar is actually required for this demonstrator before adding it to the manifest.
+5. Complete the manifest mass and packed-dimension fit assessment against the Prototype's actual payload capacity, cargo envelope, and port configuration. Keep mass fit separate from dimensional/port fit.
+6. Preserve the robot `mobility_type`, charging-module identity/JSON/zero-rate, and BaseCraft-vs-HeavyLander docking findings as later data/runtime follow-ups. Determine whether these block the next Rake test, but do not expand the current manifest-fit task into robot/battery redesign or code refactoring.
+
+**Scope boundary**: Current work remains JSON/blueprint inspection and manifest/craft-fit planning. No code refactor, robot redesign, battery redesign, charging redesign, or live deployment is authorized. The wiki page `docs/wiki/engineering/hlt_prototype_demonstration.md` and Phase 02 draft `tasks/drafts/02-json-data-review/2026-12-04-MEDIUM-ARCHITECTURE-HLT-PROTOTYPE-DATA-REVIEW.md` now record the findings and bounded next steps.
+
+**Status**: OPEN — craft fit not completed; local file inventory and mass/dimension reconciliation still required; runtime issues deferred.
