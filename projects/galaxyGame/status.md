@@ -1,14 +1,15 @@
 # Galaxy Game — Project Status & Task Tracking
-**Last Updated:** 2026-12-04 — draft workstreams reorganized; Luna mission/fuel direction reconciled in the wiki
+**Last Updated:** 2026-12-09 — owner-directed deployment progression and work-selection gates reconciled
 
 > **NOTE**: Session narrative belongs in handoff docs, not here. This file is a fast snapshot only. Historical investigations below are not current task assignments; verify their relevance before acting.
 
-### Current Snapshot (2026-12-04)
+### Current Snapshot (2026-12-09)
 
-- **Current development priorities:** 01 StarSim stabilization and 02 JSON data review are parallel workstreams; HLT Mk1 prototype launch follows; Luna and Sol infrastructure planning follows the Mk1 precursor work.
+- **Current development progression:** finish SPEC-04 and the required StarSim stabilization work first; complete the required equipment naming, blueprints, and operational data for the prototype; then run the HLT Prototype Rake after its hardware/manifest/fit gates are met. The Rake does not require the AI Manager. AI Manager work is later, when autonomous buildout selection is required.
 - **Draft organization:** 04 Luna/Sol work is divided into mission/capability mapping, Luna fuel production, and lunar transport/cislunar infrastructure. 05 holds later HLT Mk2 Venus and HLT Mk3 Titan harvesting workstreams.
 - **Luna resource plan:** early N₂ and CH₄ are imported from Earth; PSR ice mining begins with the first human mission; water processing/electrolysis provides H₂/O₂ for later hydrolox; Venus Mk2 later supplies CO₂ and supplemental N₂; Titan Mk3 later supplies hydrocarbons and N₂.
 - **Cislunar milestones:** L1 Depot first, an identical near-LEO Depot second, then L1 shipyards. Related production, robotic lava-tube work, settlement operations, and logistics may proceed concurrently where dependencies permit.
+- **Work selection:** Tracy selects the next piece according to deployment needs. Agent availability changes assignment/timing only when Tracy explicitly directs it; it does not authorize agents to select another draft, create follow-on tasks, or parallelize work. The already-running Grok/Qwen equipment naming pass may finish; do not add overlapping work.
 - **Workflow:** one implementation phase maps to one feature branch; bounded tasks within that phase share the branch. Planning folders do not create branches or authorize dispatch.
 - **Current changes:** planning-only Markdown and wiki documentation updates. No application code, mission JSON, blueprints, operational data, or Rake implementation changed. Existing mission JSON and Rake assumptions that still schedule early Venus/Titan deliveries are recorded for later reconciliation.
 
