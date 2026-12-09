@@ -802,3 +802,32 @@ These are planning notes, not a task list. Do not invent thresholds, warning rul
 3. Confirm the intended persisted/player-visible contract path for local GCC acquisition and the delivery proof required for external imports.
 
 **Status**: OPEN — drafts only; no dispatch or implementation authorized.
+
+
+### 2026-12-09 — TerraSim runtime and task consolidation findings
+
+**What was reviewed**: Active TerraSim and sphere-model wiki pages, shared game-time direction, current TerraSim simulator/jobs, game simulation job and initializer, Game/GameSimulation paths, PlanetUpdateService, Admin simulation controller, and historical TerraSim-related task files. Source inspection only; no application code or tests changed or run.
+
+**Source-backed findings for planning**
+- `TerraSim::Simulator#calc_current` currently accepts no elapsed-time argument, but `GameSimulation#simulate_body` and several Rake/demo callers pass one.
+- `PlanetUpdateService` invokes sphere services with elapsed-time values through a separate sequence that differs from `TerraSim::Simulator`.
+- `GameSimulationJob` is initially enqueued by `config/initializers/game_background.rb`. Its current `Game#advance_by_days` implementation in `app/services/game_service.rb` does not call the defined `process_planets` helper, and the `update_planets` argument is unused.
+- Both `app/models/game.rb` and `app/services/game_service.rb` define a top-level `Game` class. The actual loaded implementation used by the background job needs boot/autoload verification.
+- `TerraSimJob` and `IdleTerraSimJob` exist, but no enqueue/scheduling caller was found in the initial tracked-source search. Deployment-side configuration was not inspected.
+- Admin/controller, Rake, spec, and direct-service paths must remain distinct from normal production simulation. Pre-player pause/resume, acceleration, and manual time jumps are Admin/operator buildout controls, not ordinary player controls.
+
+**Task disposition**
+- Created `tasks/drafts/terrasim/` with thin drafts for (1) production entry-point and elapsed-time reconciliation, (2) biome/terrain classification dataflow, and (3) deferred reference-world calibration/process evaluation.
+- Added `tasks/review/terrasim/README.md` to record the disposition of older material.
+- Rewrote the stale 2026-07-28 biome-dataflow proposal as draft 02. Its stale path/lifecycle instructions and assumption that TerraSim already owns all terrain classification were not carried forward.
+- The old broad biome-placement/terraforming proposal and PlanetBiome bridge proposal are superseded as task plans; their useful questions are covered by current wiki intent and draft 02.
+- Digital Twin schema/service proposals remain separate because Digital Twin is an Admin/developer workspace that uses TerraSim, not part of the environmental engine.
+- Atmospheric transfer/skimmer tasks remain separate operational resource-transfer work. Old manual test instructions and fixed thresholds remain historical only.
+
+**Owner review / later decisions**
+1. Establish the authoritative production simulation entry point and resolve the duplicate `Game` definitions before any runtime change.
+2. Decide how elapsed game time is passed into TerraSim and which sphere orchestration sequence is authoritative.
+3. Confirm whether any deployment-side scheduling exists for the separate TerraSim jobs.
+4. Review the biome/terrain dataflow findings before deciding whether classification ownership or a PlanetBiome bridge needs adjustment.
+
+**Status**: OPEN — planning drafts only; no dispatch, implementation, code changes, or test execution authorized.
