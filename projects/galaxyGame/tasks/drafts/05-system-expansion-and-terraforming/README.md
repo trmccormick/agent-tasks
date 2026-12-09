@@ -5,6 +5,11 @@
 
 Collect work for expansion beyond the initial Solar-System foothold, including Mars, Venus, Titan, additional systems, terraforming, and related large-scale simulation capabilities.
 
+
+## Reusable mission execution capability
+
+- [Missions V2 remote harvesting execution](2026-12-09-HIGH-ENGINEERING-MISSIONS-V2-REMOTE-HARVESTING-EXECUTION.md): reconcile and implement the generic, data-driven harvest-to-cargo-to-receiver operation required by the Venus Mk2 and Titan Mk3 examples. This is a capability task, not a Venus/Titan-specific mission script; it remains a draft and is not dispatched.
+
 ## Later HLT harvesting programs
 
 - [HLT Mk2 — Venus harvesting](hlt-mk2-venus-harvesting/README.md): a later vehicle program, developed after Luna is established and operating. Its intended Luna supply role is to deliver Venus CO₂ for methane synthesis and some supplemental N₂. Venusian N₂ is not assumed to satisfy Luna's full nitrogen requirement.
