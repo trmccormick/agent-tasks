@@ -135,3 +135,19 @@ introduce a competing format. The later StarSim setup/API integration task
 must verify that StarSim reads the updated material files correctly and identify
 any required adapter or data-shape changes. This is a coordination checkpoint,
 not a blanket blocker on generator fixes that do not depend on material data.
+
+
+## Historical task reconciliation — 2026-12-09
+
+Older StarSim-related tasks were reviewed as sources of design options, not treated as automatically obsolete or dispatchable. Their recovered ideas and current dispositions are documented in the active GalaxyGame wiki:
+[StarSim World Generation, JSON Loading, and Small-Body Population](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/astronomy/starsim_world_generation_and_population.md).
+
+Key dispositions:
+
+- `geosphere_initializer_procedural_architecture.md`: retain the useful JSON → derived → unknown precedence and physics-informed property direction. Its claim that the initializer and PlanetarySeedGenerator are dead files is stale; both exist, though no production caller was established. Current generation still has randomized geosphere fields. Do not dispatch the old wiring/migration plan unchanged.
+- `implement_protoplanet_terrain_generation.md` and `implement_small_body_terrain_generation.md`: preserve composition-aware terrain profiles, crater/surface-feature ideas, and mission-data references as future Map Studio/terrain options. Do not fold terrain generation into StarSim stabilization or require terrain maps for every small body.
+- The completed magnetosphere work: implementation is present in ProceduralGenerator. Treat it as a simplified gameplay heuristic, not a fully validated dynamo model; preserve distinct known/induced/remanent/parent-field concepts where supported.
+- Older biosphere tasks: retain historical habitability, water-loss, and life-stage questions. Do not carry forward the strict current-liquid-water-only or Earth-only biosphere rule as universal intent. The wiki recommends separating habitability potential, actual/past life, and player knowledge.
+- `planetary_naming_system_architecture_v2.md`: its stable-identity versus mutable-name idea remains valuable; its rigid naming tiers, one-primary-world rule, and mandatory settlement rename trigger conflict with current wiki intent and are not current requirements.
+
+No historical task was deleted or promoted. Keep these files as review references; any future task must be rewritten against current wiki intent and source evidence.
