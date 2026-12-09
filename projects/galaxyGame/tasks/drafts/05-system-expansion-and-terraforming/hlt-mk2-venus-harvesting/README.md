@@ -1,6 +1,12 @@
 # HLT Mk2 — Venus Harvesting
 
-This is a later vehicle-development workstream. It arrives sometime after the Luna base is inhabited and PSR ice mining has begun; Luna buildup continues during its development and deployment. HLT Mk2 is being developed specifically for Venus harvesting; it is not an HLT Mk1 mission or an early Luna prerequisite.
+This is a later vehicle-development workstream. It arrives sometime after the Luna base is inhabited and PSR ice mining has begun; Luna buildup continues during its development and deployment. HLT Mk2 is being developed specifically for Venus harvesting; it is not an HLT Mk1 mission or an early Luna prerequisite. The Venus program establishes local operating/support infrastructure first, then scales into persistent Venus-system harvesting operations.
+
+## Venus-side operating model
+
+- Establish the local Venus operating and support infrastructure needed for harvesting, cargo handling, routine servicing, and transfer.
+- After that foothold is available, operate persistent harvesters as a Venus-system supply capability rather than repeating full Earth-to-Venus deployment for each delivery.
+- Keep the harvesting loop, receiving/depot functions, and onward logistics as distinct capabilities.
 
 ## Intended Luna resource role
 
