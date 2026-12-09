@@ -20,60 +20,57 @@ This file is the cross-workstream view of the work that is suggested for dispatc
 5. Keep prototype readiness as a downstream integration objective, not the filter for whether other useful work is retained.
 6. Update this file as task reconciliation, owner decisions, and agent results change the recommended order. Do not copy detailed technical intent out of the wiki into this sequence.
 
-## Suggested near-term sequence
+## Current focus — StarSim planetary-generation stabilization
 
-### 0. Reconcile active work and owner-review gates
+**Current development focus:** stabilize StarSim planetary generation because it is a dependency for the related UI work. Dispatch decisions should be based on whether a task unblocks, validates, or fixes that active generation/UI path—not simply on its location in the StarSim folder.
 
-Before assigning overlapping work:
+### First: SPEC-04 review gate
 
-- Confirm the current StarSim implementation/stabilization handoff and identify which generator paths are actively being changed. Do not dispatch a duplicate or conflicting StarSim task.
-- Complete the human review/readiness decision for **SPEC-04 — hybrid seed preservation** before promoting or dispatching it.
-- Establish the actual current local JSON working-copy state for Phase 02. In particular, confirm which Claude-produced computer/radiator artifacts are available for review; the JSON directory is gitignored and cannot be verified from this task repository.
-- Keep the existing owner approval boundary: no Qwen/local-agent handoff for reviewed JSON changes until Tracy has reviewed and approved the relevant diff/status.
+The existing **SPEC-04 — hybrid seed preservation** task remains on the list and must not be dropped. Its current task file is still marked `status: draft`; its Progress / Resume section says the next step is human review of the `backlog/current/` destination correction, followed by a final repository-aware readiness check. The task has not been promoted or dispatched.
 
-These are coordination and approval gates, not a new implementation phase.
+- Incorporate Claude's review from the previous day's work when that review/evidence is available.
+- Reconcile any Claude findings with the current task file and repository state.
+- Complete the outstanding human review and final readiness check.
+- Only then decide whether to promote and dispatch SPEC-04. Do not describe it as completed or dispatched before the repository/task evidence confirms that state.
 
-### 1. Run the two foundation workstreams in parallel
+SPEC-04 is a distinct hybrid-preservation contract task. Keep its existing tests-only scope; do not expand it into the planetary-generator fixes or UI work.
 
-#### Lane A — StarSim stabilization
+### Then: prioritize verified planetary-generation/UI blockers
 
-Follow `01-starsim-stabilization/README.md`:
+After the SPEC-04 gate, or independently where there is no conflict, dispatch the smallest clearly scoped task that addresses a verified issue in the active StarSim planetary-generation path or its UI dependency.
 
-1. **SPEC-04 — hybrid seed preservation:** after the human-review gate, dispatch the tests-only contract task.
-2. **Hydrosphere composition-generation audit:** reassess procedural, hybrid/seed-completion, and accretion paths against current source and the completed schema-consistency findings.
-3. **Hydrosphere `state_distribution` contract audit:** verify readers, data shape, units, and semantic meaning. Keep this investigation-only until evidence and owner decisions justify a change.
-4. **Evidence-derived generator corrections:** create bounded fix tasks only for confirmed defects affecting the current playable generation path. Do not turn historical concerns into a broad refactor.
-5. **Astronomy provider integration:** after necessary generator corrections, verify the existing SIMBAD/NASA Exoplanet Archive clients against live provider behavior and actual StarSim consumers. Include compatibility with the material files/conventions from Lane B.
+- Use current implementation findings, test failures, and the active developer handoff to identify the actual blocker.
+- Create or refine a bounded task for each confirmed correction, with clear files/interfaces, expected behavior, and verification.
+- Avoid broad generator refactors or speculative realism work.
+- If a small, self-contained defect can be fixed safely without conflicting with ongoing StarSim work, it may be dispatched opportunistically rather than waiting for an artificial sequence.
 
-Items 2 and 3 may be investigated in parallel only if they do not conflict over the same files or unresolved semantic decisions. Otherwise sequence them to avoid competing conclusions. Generator corrections follow the relevant findings. Provider/consumer integration follows the required generator work and coordinates with Lane B.
+The immediate objective is a stable, playable planetary-generation path that the UI can consume. The order among generator fixes should follow actual dependencies and shared-file conflicts, not a predetermined numbered chain.
 
-The small-body population/materialization audit remains deferred; it is valid future work, but not part of this stabilization dispatch sequence.
+### StarSim items not currently in the dispatch path
 
-#### Lane B — JSON materials and active-unit blueprint build
+The remaining StarSim drafts are retained as legitimate work candidates, but they are **not automatic next dispatches**:
 
-Follow `02-json-data-review/README.md` and inspect the actual local working copy:
+- **Hydrosphere composition-generation audit:** keep available for later review unless current planetary-generation/UI evidence shows it is part of an active defect.
+- **Hydrosphere `state_distribution` contract audit:** keep available for later review unless a current consumer or generation failure demonstrates that it blocks the active path.
+- **Astronomy provider integration:** defer until a concrete need is established for the current work. Do not assume provider integration is required to stabilize the existing Sol generation/UI path.
+- **Small-body population/materialization audit:** remains deferred future StarSim work.
 
-1. **Review corrected advanced-computer operational data** against the adopted v1.4 template and confirm the reported 35 kW heat value and meaning.
-2. **Review the Mk1 radiator-panel blueprint and operational data** together, using the confirmed computer heat requirement, material ID, BOM mass, and pricing conventions.
-3. **Complete the advanced-computer unit blueprint** after its operational-data record is approved.
-4. **Review and correct existing mining-unit data**, preserving current units and IDs unless evidence demonstrates a conflict.
-5. **Review solar and thruster mounting-frame definitions** and references; assess proposed IDs without applying unapproved renames.
-6. **Complete the focused shared materials/equipment/build-data review** needed to reconcile common conventions and runtime paths without repeating asset-specific audits.
-7. **Review the HLT Prototype equipment manifest and craft fit**, including item mass, packed dimensions, payload/cargo envelope, mounting/port fit, and the separately approved landing-leg hardware.
-8. **Integrate the small Mk1 GCC-mining/communications satellite data and fits** using the approved computer, radiator, mining-unit, mounting-frame, power, communications, and platform definitions.
+The current understanding is that the JSON loader still works for Sol and these other audits do not presently affect the Sol path being stabilized. Do not create or dispatch a JSON-loader repair or pull these audits forward without new evidence that changes that assessment. Preserve the drafts so they can be selected later if priorities or requirements change.
 
-Respect the dependencies in the Phase 02 README: radiator review follows the computer heat review; the computer blueprint follows approval of its operational data; mining-unit and mounting-frame findings feed satellite integration. Independent asset reviews may overlap if they do not edit the same records or depend on the same unresolved convention. Do not treat the proposed operational-data v1.5 template as adopted until its code support and compatibility are verified.
+### Other workstreams and selectable quick fixes
 
-### 2. Prepare and validate the HLT Prototype integration work
+The JSON/material/blueprint workstream remains separately organized. It is not automatically part of the current StarSim dispatch simply because the workstreams were previously described as parallel. Dispatch a Phase 02 task when its own dependency, owner priority, or a concrete downstream need makes it worthwhile.
 
-This is the next milestone after the two foundation workstreams have supplied the required inputs. Follow `03-hlt-prototype-launch/README.md`:
+A dispatch sequence is a **priority guide, not a serial queue**. At any point, Tracy may select a clearly scoped, independently useful fix from another workstream and assign it to an available agent (including Qwen) without waiting for the StarSim chain to finish. Before doing so:
 
-1. Review the **backend-readiness** package and reconfirm each remote finding against the actual local checkout and mission definitions. Derive bounded implementation drafts only from confirmed gaps.
-2. Complete the **demonstrator mission-definition** task using the approved Phase 02 manifest/fit results and current wiki/code.
-3. Resolve the required backend readiness work. Mining and robot corrections may be parallel where their interfaces permit; landing/settlement integration and final readiness depend on the relevant interfaces being reconciled.
-4. Run the integrated Rake mission harness only when its required capabilities and test entry points are ready. It must create/use real persisted game entities and verify observable persisted effects; a report or successful handler return alone is not a pass.
+1. Confirm the task is sufficiently defined and has the required handoff/acceptance criteria.
+2. Check that it does not conflict with active edits or depend on an unresolved decision.
+3. Confirm its priority and expected value against current work.
+4. Dispatch only after the normal owner approval and task-lifecycle steps.
 
-The prototype remains a bounded demonstrator. Do not pull operational HLT Mk1/Luna precursor missions, PSR mining, depot construction, Venus Mk2, or Titan Mk3 work into this milestone.
+### Prototype integration remains downstream
+
+The HLT Prototype is still a later integration milestone, not the sole criterion for dispatch. Prepare it when the required foundation and backend work is ready. Its mission-definition, backend-readiness, manifest, and integrated Rake validation tasks remain in the HLT Prototype workstream. Do not pull those tasks into the current StarSim planetary-generation/UI stabilization unless a real dependency is demonstrated.
 
 ## Later work — retain in the backlog, do not lose it
 
