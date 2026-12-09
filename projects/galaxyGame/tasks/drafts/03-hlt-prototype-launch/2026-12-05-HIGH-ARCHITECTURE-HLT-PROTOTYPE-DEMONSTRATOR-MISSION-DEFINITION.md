@@ -90,6 +90,7 @@ The report should link to existing source files, tests, Rake tasks, wiki pages, 
 - [ ] The new small Mk1 GCC-mining/communications satellite is the intended satellite; the oversized generic satellite is not reused for this demo.
 - [ ] Existing code, data, templates, Rake tasks, and tests are inspected before gaps or new systems are proposed.
 - [ ] Phase 02 asset-specific reviews and the manifest/fit report are referenced and not duplicated.
+- [ ] Stale Phase 0 labels, the old 800 kg profile value, and the unresolved `hlt_prototype_mk1` craft reference are identified for later mission-data reconciliation; none is treated as authoritative before fit review.
 - [ ] The selected manifest and SMR-500/CAR-300 sequence are preserved; robot design discrepancies are documented as deferred work, not repaired here.
 - [ ] Communications needs are evaluated against actual mechanics and deployment geometry; no unnecessary relay is assumed.
 - [ ] The integrated Rake validation is defined to use real persisted game entities and existing game paths.
