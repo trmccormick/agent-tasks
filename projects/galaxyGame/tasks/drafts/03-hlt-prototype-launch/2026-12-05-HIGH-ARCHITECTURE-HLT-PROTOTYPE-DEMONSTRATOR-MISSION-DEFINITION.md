@@ -6,7 +6,7 @@ type: architecture
 system_domain: OTHER
 mvp_alignment: OTHER
 local_worker_safe: true
-last_updated: 2026-12-05
+last_updated: 2026-12-09
 ---
 
 # HLT Prototype demonstrator mission definition
@@ -29,7 +29,7 @@ Use this mission outline as the owner-confirmed target. Do not silently broaden 
 
 1. **Deploy the new small Mk1 GCC-mining/communications satellite.** Its primary demonstration fit combines GCC mining and communications. When deployed appropriately, its communications equipment may also provide relay service. The same small platform should remain reusable for communications-only, survey, and additional GCC-mining missions.
 2. **Land the experimental HLT Prototype craft on Luna.** This is the prototype vehicle, not the operational HLT Mk1.
-3. **Deploy a limited robotic package** for initial lunar surface work. Identify the smallest useful set of sample robots and support equipment needed to demonstrate deployment and operation.
+3. **Deploy the selected limited robotic package and support equipment** from the approved Phase 02 manifest. Preserve the intended sequence: SMR-500 surveys the landing area and identifies the preferred landing-pad location; CAR-300s prepare the site; the SMR-500 then continues into the lava tube to explore and map it.
 4. **Prepare the landing-pad groundwork.** Demonstrate initial site preparation or the relevant precursor work; do not assume the full landing pad must be constructed for this demonstrator.
 5. **Verify that the deployed assets can operate and be tracked** through the actual game systems, including communications/support needs and mission-stage results.
 
@@ -46,8 +46,8 @@ The satellite deployment precedes the lunar landing/deployment portion of the de
    - expected persisted result and observable validation;
    - known failure conditions or unresolved capability gaps.
 4. **Satellite:** consume the Phase 02 Mk1 GCC-mining/communications satellite data review rather than repeating its component-by-component audit. Confirm the selected small platform and primary fit are available or identify their pending decisions. Keep the oversized generic satellite deferred to later Mk2 use; do not resize it or substitute it for the new Mk1.
-5. **Prototype craft and payload:** consume the Phase 02 HLT Prototype hardware/operational-data review. Identify the vehicle, chassis, propulsion, power, computers, payload capacity, landing/deployment equipment, and required fit only to the extent needed to map the mission. Reuse existing assets and distinguish data definitions from working runtime behavior.
-6. **Robotic package:** inspect existing robot types, chassis, tools, power, communications, deployment, control, and operational data. Recommend a minimum useful sample package for the initial surface-work demonstration. Do not design a complete lunar construction fleet or assume every future precursor robot is needed.
+5. **Prototype craft and payload:** consume the Phase 02 HLT Prototype equipment manifest and craft-fit report. Confirm the selected manifest, mass/dimension fit status, satellite-release sequence, retained/deployed equipment, and any blocked fit conclusions. Do not repeat the Phase 02 item-by-item mass and dimension audit. If the report identifies a fit blocker, record its mission consequence and create a bounded follow-up; do not invent a payload value or redesign the craft in this task.
+6. **Robotic package:** use the robots and quantities selected in the approved manifest. Map their mission roles and the intended SMR-500/CAR-300 sequence through existing mission/task conventions. Record any data or runtime gaps that affect execution, but do not repair robot blueprints or operational data, redesign batteries/mobility/sensors, or expand the robot fleet in this mission-definition task.
 7. **Communications and support:** trace the actual communications model and the intended deployment geometry. Determine whether the satellite's relay configuration and placement can maintain the required link to the landed craft and surface robots. Identify any coverage, line-of-sight, range, power, or relay gaps evidenced by code/data. Do not add a separate surface relay or other support asset unless the existing system and mission geometry demonstrate that it is required.
 8. **Landing-site preparation:** identify what existing equipment and operations can demonstrate initial site preparation for a future landing pad. Keep the target to groundwork/precursor activity unless the current wiki explicitly defines more for this demonstration. Do not turn this into a full pad-construction or lunar-infrastructure task.
 9. **Integrated Rake validation:** define how the mission should be exercised as one repeatable scenario using the existing application creation, inventory/lookup, blueprint/variant, craft/unit creation, attachment/deployment, persistence, and operating paths. The eventual test should create real persisted game entities and record their configuration, location, deployment state, and stage outcomes. It must not substitute mock-only entities, merely print a report, or report success after a failed creation/deployment step. Review test isolation and cleanup/reset conventions so repeated runs are safe.
@@ -55,11 +55,12 @@ The satellite deployment precedes the lunar landing/deployment portion of the de
 
 ## Boundaries
 
-- This task owns the **mission-level capability map and integrated demonstration definition**. Phase 02 owns detailed material, blueprint, variant, operational-data, and asset-specific reviews for the HLT Prototype and Mk1 satellite. Do not duplicate those audits.
-- This is not the full Luna precursor mission, an inhabited base, PSR ice mining, a landing-pad completion project, or a lunar industrial buildout.
+- This task owns the **mission-level capability map and integrated demonstration definition**. Phase 02 owns the detailed equipment manifest and item-level mass/dimension/fit review for the HLT Prototype, plus asset-specific data reviews for the HLT Prototype and Mk1 satellite. Do not duplicate those audits.
+- The manifest is a limited Phase 03 demonstration payload, not the full Luna precursor mission, an inhabited base, PSR ice mining, a landing-pad completion project, or a lunar industrial buildout.
 - This is not HLT Mk1. HLT Mk1 is the later operational vehicle for Luna buildup. Venus harvesting belongs to HLT Mk2; Titan harvesting belongs to HLT Mk3.
 - The new small Mk1 satellite is the GCC-mining/communications platform. The existing generic satellite is too large for this prototype requirement and is deferred to Mk2.
 - Do not assume a separate relay satellite, surface relay, dedicated landing-pad vehicle, or additional robot is required until current mechanics and deployment geometry establish the need.
+- Do not turn this mission-definition task into robot, battery, power, thermal, or hardware redesign. Record evidenced discrepancies as deferred work and preserve the current manifest intent.
 - Prefer existing systems and focused tuning over new architecture. Do not overengineer game-scale hardware or reproduce complete real-world engineering.
 - Do not implement code, edit JSON/blueprints, modify the wiki, or change other task files during this investigation.
 - No live launch, deployment, or external action is authorized. The Rake scenario is a controlled simulation/test.
@@ -71,16 +72,16 @@ Create a concise capability-definition report under `projects/galaxyGame/summari
 - the demonstrator mission stages and minimum success criteria;
 - a manifest reconciliation table covering every original phase/hardware item/output/success condition and its disposition across Phase 03, the thinned Phase 04 first precursor, later Luna milestones, or superseded scope;
 - the revised boundary and starting-state assumptions for the first Phase 04 precursor mission after the demonstrator;
-- a stage-by-stage inventory of required craft, satellite, robots, equipment, materials, and support;
+- the selected HLT craft, satellite, robots, equipment, materials, and support inventory, referencing the Phase 02 manifest/fit report rather than repeating its item-level measurements;
 - an existing / pending Phase 02 / tune / build / code-gap matrix;
 - the verified creation, configuration, deployment, communications, operation, and persistence paths;
 - a communications assessment based on actual mechanics and proposed deployment geometry;
-- the minimum robot package and landing-site groundwork recommendation, with evidence;
+- the selected robot roles and stage sequence, with any robot data/runtime discrepancies clearly deferred;
 - the integrated Rake test requirements, including repeatability and cleanup;
 - dependencies, parallel work, and a prioritized list of narrowly scoped follow-up tasks;
 - unresolved questions requiring Tracy's decision.
 
-The report should link to existing source files, tests, Rake tasks, wiki pages, and Phase 02 draft tasks rather than copying their detailed content.
+The report should link to existing source files, tests, Rake tasks, wiki pages, Phase 02 draft tasks, and the Phase 02 manifest/fit report rather than copying their detailed content.
 
 ## Acceptance criteria
 
@@ -88,8 +89,8 @@ The report should link to existing source files, tests, Rake tasks, wiki pages, 
 - [ ] HLT Prototype is clearly distinguished from operational HLT Mk1 and later Mk2/Mk3 programs.
 - [ ] The new small Mk1 GCC-mining/communications satellite is the intended satellite; the oversized generic satellite is not reused for this demo.
 - [ ] Existing code, data, templates, Rake tasks, and tests are inspected before gaps or new systems are proposed.
-- [ ] Phase 02 asset-specific reviews are referenced and not duplicated.
-- [ ] The minimum robot package and landing-site groundwork are evidence-based and bounded.
+- [ ] Phase 02 asset-specific reviews and the manifest/fit report are referenced and not duplicated.
+- [ ] The selected manifest and SMR-500/CAR-300 sequence are preserved; robot design discrepancies are documented as deferred work, not repaired here.
 - [ ] Communications needs are evaluated against actual mechanics and deployment geometry; no unnecessary relay is assumed.
 - [ ] The integrated Rake validation is defined to use real persisted game entities and existing game paths.
 - [ ] Verified facts, proposals, pending work, and owner decisions are clearly separated.
@@ -100,8 +101,8 @@ The report should link to existing source files, tests, Rake tasks, wiki pages, 
 **Can begin with:** Current wiki, code, tests, Rake tasks, and existing data/templates. Initial inventory does not need to wait for all Phase 02 data reviews.
 
 **Coordinates with Phase 02:**
-- `2026-12-04-MEDIUM-ARCHITECTURE-HLT-PROTOTYPE-DATA-REVIEW.md`
-- `2026-12-04-MEDIUM-ARCHITECTURE-MK1-GCC-SATELLITE-DATA-REVIEW.md`
+- `2026-12-04-MEDIUM-ARCHITECTURE-HLT-PROTOTYPE-DATA-REVIEW.md` — manifest and craft-fit assessment.
+- `2026-12-04-MEDIUM-ARCHITECTURE-MK1-GCC-SATELLITE-DATA-REVIEW.md` — satellite data review.
 
 Update the capability map as those reviews establish the final asset/data findings. Do not block unrelated mission-stage investigation on them.
 
@@ -109,6 +110,6 @@ Update the capability map as those reviews establish the final asset/data findin
 
 ## Progress / Resume
 
-- **Done so far:** Mission intent and Phase 02/03 ownership boundaries captured from the owner discussion on 2026-12-05.
+- **Done so far:** Mission intent and Phase 02/03 ownership boundaries captured from the owner discussion on 2026-12-05. The HLT Prototype wiki now records the v2.2 manifest, the separate four-panel requirement, and the deferred robot physical-data conflicts.
 - **Next step:** Human review; after approval, inspect current repository state and produce the capability-definition report.
 - **Status:** Draft; not approved for dispatch.
