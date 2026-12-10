@@ -165,296 +165,32 @@ The report must contain:
 
 ## 🔴 REVIEW GATE — STOP BEFORE COMMITTING (MANDATORY)
 
-You MAY NOT commit, push, or mark any task step as complete until BOTH conditions are met:
+**You MAY NOT commit, push, or mark any task step as "complete" until BOTH of the following conditions are met:**
 
-1. A reviewer has issued a GO disposition for the completed work.
-2. The human has explicitly authorized the particular Git operation. Commit and push require separate authorization; authorization to commit does not imply authorization to push.
+1. **Reviewer has issued a GO disposition** — a reviewer has assessed your work and disposed it as one of: `GO`, `REVISE`, or `STOP`. See REVIEW_AGENT_GUIDE.md for reviewer authority definitions.
+2. **Human authorization** — Requires an explicit human message that authorizes commit (for example, 'commit it') and an explicit human message that authorizes push (for example, 'push it'). Authorization to commit does not imply authorization to push, and authorization to push does not imply authorization to commit.
 
-Complete the investigation and preserve the report first. Then stop for review. If the disposition is REVISE or STOP, do not proceed to commit, push, task completion, or another task. The reviewer does not commit directly.
+Confirming a command in an agent's own approval prompt counts as authorization only after a reviewer GO is on record and the human explicitly authorizes that particular operation; before a GO, a click does not authorize commit or push.
 
-## Problem Statement
+### What This Means In Practice
 
-The current implementation's production entry point and ownership of AI Manager advancement remain unverified. The wiki describes a per-tick Manager entry point, optional system-wide orchestration, and a separate Sidekiq job path, but the complete application boot → game-time advancement → AI Manager decision → delegated work → result-reconciliation chain has not been established.
-
-The investigation must determine what the current checkout actually does, what it does not demonstrate, and where current behavior differs from established intent. It must not fill gaps by selecting a new architecture.
-
-## Files Involved
-
-### Primary source areas — inspect, do not edit
-
-| Source area / known lead | Purpose |
+| You CAN do | You CANNOT do |
 |---|---|
-| `galaxy_game/app/services/ai_manager/manager.rb` | Manager construction and `advance_time` behavior; verify exact current path |
-| `galaxy_game/app/services/ai_manager/service_coordinator.rb` and related coordinator/orchestrator files | Per-settlement mission lifecycle and service-state coordination; verify exact current paths |
-| `galaxy_game/app/services/ai_manager/system_orchestrator.rb` | Inter-settlement orchestration and Manager injection/call sites |
-| `galaxy_game/app/services/ai_manager/shared_context.rb` | Lifetime, state storage, and persistence/restore usage |
-| `galaxy_game/app/jobs/location_operations_coordinator_job.rb` and `location_operations_job.rb` | Separate Sidekiq coordination and delegated operations path |
-| Relevant game-time job, initializer, and scheduling/deployment configuration | Boot, recurring advancement, initial enqueue, and rescheduling |
-| Relevant Admin/pre-player controllers/services | Whether supported Admin operations enter the authoritative simulation path |
+| Implement changes per task instructions | Commit/push/mark-complete without both conditions above |
+| Run tests and verify your changes locally | Assume reviewer GO is sufficient to proceed to commit |
+| Create synthesis and evidence artifacts | Proceed to the next task step if review disposition is REVISE or STOP |
+| Report results and request review | Override a reviewer's REVISE or STOP disposition |
+
+### Review-Gate Workflow
+
+1. **Complete all implementation and verification steps** listed below this section
+2. **Create evidence artifacts** (test output, synthesis reports)
+3. **STOP** — save all evidence in the synthesis/evidence report. In chat, provide only the report path and a concise update stating: *"Implementation and verification are complete. Requesting reviewer assessment."* Do not paste the report or raw command output into chat.
+4. **Wait for reviewer disposition** (GO / REVISE / STOP)
+5. If **REVISE**: address the listed issues, re-test, return to step 3
+6. If **STOP**: do not proceed; await human guidance
+7. If **GO**: wait for an explicit human message that authorizes commit. Push needs a separate, later human message that authorizes push.
+8. Once **both** conditions are satisfied: proceed to Commit Instructions below
+
+> **This checkpoint is NOT optional.** It applies to all implementation tasks regardless of size or perceived risk. The reviewer does not commit directly; only the human authorizes commits.
 
-The table identifies investigation targets, not an exhaustive or pre-verified file list. Add only directly relevant paths discovered during the bounded trace.
-
-### Reference files — read, do not edit
-
-- `docs/wiki/services/ai_manager.md`
-- `docs/wiki/engineering/game_time_and_simulation_loop.md`
-- `docs/wiki/ui/03_admin_and_ai_manager.md`
-- `projects/galaxyGame/README.md`
-- `projects/galaxyGame/SESSION_GUIDANCE.md`
-- `projects/galaxyGame/status.md`
-- `projects/galaxyGame/tasks/drafts/ai-manager/README.md`
-- `projects/galaxyGame/NEEDS_REVIEW.md` — read its append/update rules before any permitted entry.
-
-No application code, schema, JSON, runtime configuration, scheduler, job, or wiki file is to be edited.
-
-## Implementation Steps
-
-No implementation is authorized. Perform these investigation steps in order.
-
-### Step 0 — Move task to active and record repository identity
-
-Follow the Agent Dispatch Interface above. From the agent-tasks repository root:
-
-- Record `git status --short` for the task and relevant project files before changing anything.
-- Verify the source task is tracked.
-- Move it with `git mv` to `projects/galaxyGame/tasks/active/01-manager-runtime-entrypoint-review.md`.
-- Change YAML `status: draft` to `status: active`; keep `resume: false`.
-- Verify the source is absent, the destination is tracked, and exactly one task file exists.
-- Record the commands and outputs in the evidence report.
-
-In the GalaxyGame checkout, record `git rev-parse --show-toplevel`, `git branch --show-current`, `git rev-parse HEAD`, and `git status --short`. Confirm the checkout is `trmccormick/galaxyGame`. Preserve any pre-existing work; do not clean, stash, reset, or overwrite it.
-
-### Step 1 — Establish the current source and intent baseline
-
-Read the linked wiki pages and project guidance. Identify which statements are:
-- established owner intent;
-- current code observations from the dated wiki review;
-- proposed direction or unresolved design questions.
-
-Do not treat a DIRECTION page as a concrete class/job mandate. Record the exact application commit being inspected so later findings are reproducible.
-
-### Step 2 — Trace Manager construction and per-settlement lifecycle
-
-Search the current checkout for:
-
-- all construction sites for `AIManager::Manager`;
-- all direct and indirect invocations of `Manager#advance_time`;
-- all relevant callers, wrappers, callbacks, controllers, services, initializers, and scheduled entry points;
-- object creation and lifetime across successive game-time advances;
-- how the target settlement/entity is selected and whether the path is per-settlement, shared, or otherwise scoped.
-
-Classify each call site as production, Admin/pre-player, test, manual script, or Rake/demo. A spec or manual/Rake call is not a production caller. Trace through the actual caller chain far enough to establish who invokes it and under what conditions. If no production path is found, record the exact commands, directories, configuration categories, and revision searched; state the bounded negative result rather than claiming universal absence.
-
-### Step 3 — Trace game-time and scheduling entry points relevant to AI Manager
-
-Inspect the application boot and game-time advancement path only as far as needed to determine whether it enters AI Manager or schedules work that does.
-
-Inspect relevant:
-- Rails initializers and boot hooks;
-- game clock/tick or coordinated simulation runner;
-- Sidekiq queue and recurring schedule configuration;
-- job enqueue/reschedule callers;
-- checked-in process/deployment/cron configuration available in this checkout;
-- Admin/pre-player controls that request simulation advancement.
-
-Do not infer a missing scheduler from the absence of a Ruby enqueue call. Conversely, a job class or recurring schedule declaration alone does not prove it is activated in the deployed application. Record the evidence and any configuration that could not be inspected.
-
-### Step 4 — Trace the related asynchronous job path
-
-For the AI Manager-related jobs identified by the wiki and source search, trace only the relevant lifecycle:
-
-- initial enqueue or recurring schedule trigger;
-- job execution and downstream jobs/services it invokes;
-- retry, failure, duplicate-execution, and idempotency behavior where visible in source/config;
-- persisted task/mission/job state transitions;
-- how success, failure, partial completion, and resulting state changes are reconciled into authoritative settlement/game state and made visible to subsequent AI decisions.
-
-Do not audit unrelated jobs or redesign the job framework. Preserve the established distinction between lightweight simulation-time checks and substantive asynchronous work.
-
-### Step 5 — Map ownership without choosing an architecture
-
-Provide an evidence-backed owner/status for each responsibility:
-
-1. Per-settlement strategic evaluation.
-2. Recurring simulation-time checks and condition/event evaluation.
-3. Asynchronous substantive work.
-4. Inter-settlement/system-wide coordination.
-5. Job completion, failure, and partial-result reconciliation into authoritative state.
-
-For each, identify the current code owner and caller if verified; otherwise mark it unresolved. Distinguish `Manager`, `ServiceCoordinator`, `ServiceOrchestrator`, and `SystemOrchestrator`. Do not decide whether an orchestrator should be injected, shared, or instantiated per settlement.
-
-### Step 6 — Compare findings with documented intent
-
-Compare actual evidence with the three linked wiki pages. Separate:
-- implementation that matches established intent;
-- implementation that is incomplete or absent relative to established intent;
-- documentation that is stale or contradicted by current code;
-- questions that remain owner decisions because intent is missing or ambiguous.
-
-Do not edit the wiki. If a genuine code/wiki or wiki/wiki conflict is found, append one concise entry at the end of `projects/galaxyGame/NEEDS_REVIEW.md`, following that file's editing rules exactly. Do not reorder, merge, rewrite, or resolve existing entries. Do not add an entry for an ordinary implementation gap or an unverified search result; record those in the report instead. If no genuine conflict exists, do not change NEEDS_REVIEW.md.
-
-### Step 7 — Complete the evidence report and handoff
-
-Produce the lifecycle diagram, call-site table, ownership map, evidence/search record, unresolved questions, and smallest recommended follow-up actions in the required report. Follow-up work may be recommended, but **do not create task files**, promote any draft, or select the next task. The human controls work selection.
-
-## Required Investigation
-
-The final report must answer, with source evidence or an explicit unresolved status:
-
-- What currently constructs `AIManager::Manager` in normal production execution, if anything?
-- What actually invokes `advance_time`, and what is the invocation cadence/trigger?
-- What is the Manager object's lifetime and settlement scope?
-- What is the actual boot → game-time → AI Manager entry path?
-- What separately schedules and executes the location-operation jobs?
-- Where do `SystemOrchestrator` and `ServiceOrchestrator` enter, and who owns their lifetimes?
-- How are delegated job results and failures reconciled into authoritative state?
-- Which paths are production, Admin/pre-player, test, manual, or Rake/demo only?
-- What relevant scheduler/deployment configuration was inspected, and what remains outside the checkout/evidence boundary?
-- Which findings agree with the canonical wiki, and which genuine conflicts require owner review?
-
-## Acceptance Criteria
-
-- [ ] The application repository identity, branch, HEAD commit, and initial worktree state are recorded.
-- [ ] The current Manager constructor and `advance_time` call sites are traced or the exact bounded search coverage and unresolved result are recorded.
-- [ ] Production, Admin/pre-player, test, manual, and Rake/demo paths are explicitly distinguished.
-- [ ] Manager construction, target settlement scope, and object lifetime are traced or explicitly unresolved.
-- [ ] Relevant game-time entry points, initial job enqueue, recurring scheduling, and deployment/scheduler configuration are inspected; negative findings state exactly what was searched.
-- [ ] The relevant location-operation job enqueue/execution/retry/failure/reconciliation path is traced or explicitly unresolved.
-- [ ] The five responsibility areas in Step 5 have evidence-backed owners or explicit unresolved statuses.
-- [ ] The report distinguishes established Sidekiq intent from current implementation and preserves the lightweight-check versus asynchronous-work boundary.
-- [ ] Findings are cited with repository-relative paths and line numbers; search commands and meaningful negative results are recorded.
-- [ ] The three linked wiki pages are compared against current code without treating DIRECTION as a class-level implementation mandate.
-- [ ] Any genuine code/wiki conflict is appended to NEEDS_REVIEW.md under its existing rules; otherwise that file remains unchanged.
-- [ ] One synthesis/evidence report exists at the specified path and contains the lifecycle diagram, call-site table, ownership map, limitations, and recommended next actions.
-- [ ] No application code, schema, JSON, runtime configuration, scheduler, job, or wiki file was changed; no live app, database, or Sidekiq execution occurred.
-- [ ] No follow-up task files were created, no other draft was selected, and no architecture decision or implementation was made.
-
-## Stop Conditions — escalate to the human if
-
-- The checkout is not the intended `trmccormick/galaxyGame` repository or the relevant source/configuration cannot be accessed.
-- A required path or source tree is missing such that the lifecycle cannot be meaningfully inspected.
-- The worktree contains changes that make the target revision ambiguous; preserve them and report the issue rather than cleaning or overwriting anything.
-- Completing the investigation would require starting the app, accessing/mutating the database, invoking Sidekiq, advancing simulation time, or making an architectural choice.
-- A genuine owner decision is needed. In this case, finish the evidence report with the question explicitly unresolved; do not stop merely because the answer is unknown.
-- The task would expand into a general job-system audit or implementation effort.
-
-## Commit Instructions
-
-No commit or push is authorized by this task itself. Any report or permitted NEEDS_REVIEW.md change must first pass the Review Gate. The human must separately authorize commit and push. Use only specific file paths; never stage unrelated or pre-existing changes.
-
-## Documentation
-
-- [x] No GalaxyGame wiki changes authorized.
-- [ ] Append a concise entry to `projects/galaxyGame/NEEDS_REVIEW.md` only if Step 6 identifies a genuine code/wiki or wiki/wiki conflict; otherwise leave it unchanged.
-- Record documentation gaps and proposed wiki corrections in the evidence report only. Do not edit the wiki or create documentation tasks.
-
-## Dependencies
-
-**Blocked by**: none — this is a bounded source/configuration investigation.  
-**Blocks**: none — it informs later human decisions but does not authorize runtime wiring.  
-**Related tasks**: `02-strategy-state-contract.md` (separate investigation; the workstream README allows it to proceed independently; this task does not authorize or dispatch it).
-
-## Workstream / Phase Context
-
-**Workstream folder**: `projects/galaxyGame/tasks/drafts/ai-manager/`  
-**Workstream README**: `projects/galaxyGame/tasks/drafts/ai-manager/README.md`  
-**Feature branch**: N/A — this is a planning/investigation draft, not an implementation phase; the folder does not create a feature branch.  
-**Base/integration branch**: N/A.
-
-The README documents the numbered draft filenames and this project-specific staging location. Preserve that convention while the task remains in this workstream. If approved, the final checker and human follow the documented promotion path; the current README says standalone approved tasks normally move to `tasks/backlog/current/` unless the owner establishes another active location.
-
-## Development and Review Path
-
-**Task type**: read-only architecture/runtime investigation; no application implementation.  
-**Development branch**: N/A for the GalaxyGame application; inspect and record the actual current checkout branch.  
-**Local verification**: static source/configuration inspection and reproducible search commands only.  
-**Development VM review**: N/A; do not start or alter a running environment.  
-**Review confirmation**: human reviews the evidence report and any NEEDS_REVIEW entry.  
-**PR target**: N/A unless the human later authorizes a documentation-only change through the normal workflow.
-
-## Progress / Resume
-
-*Updated by the session whenever it stops before the task is finished (SESSION_CLOSEOUT.md section 2a).*
-
-- **Done so far**: Draft revised against independent Perplexity review; repository/wiki paths and workstream exception checked.
-- **Next step**: Human review and, if approved, authorized dispatch for the bounded investigation.
-- **Last verified fact (with command)**: Agent Dispatch Interface compared line-by-line with TASK_TEMPLATE.md after documented substitutions; exact match (54 lines).
-- **Local-only commits (`git log --oneline origin/main..HEAD`)**: N/A — planning task; record if applicable at execution.
-- **Owning session / window label**: Human-directed planning session.
-
----
-
-## Completion Report
-
-*Filled in by the investigating agent after completion.*
-
-**Completed by**: [agent/session]  
-**Completion date**: YYYY-MM-DD  
-**Test result**: N/A — no code or runtime tests are authorized.  
-**Evidence basis**: Direct static inspection of the identified GalaxyGame checkout; include repository revision and any supplied-only evidence separately.
-
-### What was changed
-- Evidence report: `projects/galaxyGame/summaries/2026-12-09-ARCHITECTURE-AI-MANAGER-RUNTIME-LIFECYCLE.md`.
-- NEEDS_REVIEW.md: state whether one qualifying entry was appended or no change was warranted.
-
-### Issues discovered
-[Verified runtime gaps, documentation conflicts, evidence limits, and unresolved owner decisions.]
-
-### Follow-up tasks needed
-[List the smallest recommended follow-up tasks only. Do not create task files.]
-
-### Lessons learned
-[What the runtime trace establishes for later AI Manager work.]
-
----
-
-## Handoff Summary
-
-HANDOFF SUMMARY: AI Manager runtime lifecycle investigation | source-backed report and any qualifying NEEDS_REVIEW entry | human reviews findings and selects any next work.
-
-
-## 🟡 DRAFT STATUS NOTE (project-specific draft staging)
-
-**This section applies ONLY if status: draft above.**
-
-This task is in draft status and awaiting independent review and the human's final review. It has NOT yet been approved for promotion or dispatch.
-
-**Current State**: `projects/galaxyGame/tasks/drafts/ai-manager/` — the documented project-specific draft staging location  
-**Next Step**: Independent review → human final review → final-pass handoff to the designated checker → checker verifies and promotes on PASS to `tasks/backlog/current/` by default, or to the applicable documented workstream/phase folder  
-**Do NOT dispatch implementation** until the designated checker has completed the authorized final pass and the task is in its approved backlog location with `status: backlog`. Approval does not itself dispatch or move the task to `active/`; it remains in backlog until the human dispatches it.
-
-See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
-
-## 📝 HUMAN DRAFT REVIEW CHECKLIST (before authorizing the final readiness check)
-
-**Applies only while `status: draft`. This records the human's substantive review; it does not direct the human to move the file. The final checker performs the authorized promotion after the human sends the final-pass handoff.**
-
-After review agent has returned assessment:
-
-- [ ] Acceptance Criteria are clear and measurable (no ambiguity)
-- [ ] Task scope is well-bounded (not too broad, not overlapping with active tasks)
-- [ ] Dependencies listed and verified against status.md (all prerequisites exist)
-- [ ] No contradictions in the task specification
-- [ ] Architecture aligns with current codebase patterns (review agent verified)
-- [ ] Review agent disposition is GO (not REVISE or STOP)
-
-**Once satisfied:** Send the revised task to the designated final checker with `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`. That handoff authorizes promotion on PASS. Do not perform a separate manual move or require a second approval after PASS.
-
----
-
-## 🔴 CRITICAL: Task Readiness Checklist (final repository verification before promotion; reconfirm before implementation dispatch)
-
-**The checklist is completed by the designated final checker with repository access after the human's review and final-pass handoff, before the task moves out of drafts. The checker owns this verification record: do not leave a box unchecked merely because the author did not check it. Verify each item against direct evidence; correct safe in-scope defects and re-verify. Human authorization or reviewer GO does not itself prove an item passes. The human's handoff of the revised task for the final pass authorizes promotion if all checks pass; no second approval is required.**
-
-- [ ] Agent Dispatch Interface section above is complete and accurate (no placeholders)
-- [ ] All Step 0-N instructions are clear and actionable (not vague)
-- [ ] A synthesis/evidence report template is provided only if this task's risk or workflow requires one; otherwise mark N/A
-- [ ] No unresolved placeholders remain in any included task-specific steps
-- [ ] All concrete paths claimed as existing files/directories are verified; investigation leads are labeled as unverified
-- [ ] Relevant architecture constraints are linked to the project wiki and any task-specific gotchas are concise
-- [ ] Acceptance criteria are measurable and proportionate to the task
-- [ ] Dependencies and Blocked/Blocks relationships are stated only where they are real; otherwise mark none
-
-**Verification rule:** The designated final checker, using a session with the required repository access, checks each item against the actual task and repository. Mark a box complete when supported by direct evidence, even if the author left it unchecked. If a defect is safely correctable within the task's existing scope, correct it and re-verify before checking the box. If an item genuinely remains failed or unverifiable, leave it unchecked, report the exact gap, and leave the task in `backlog/drafts/` with `status: draft`. If all items pass, promote under the authorization already conveyed by the human's final-pass handoff; do not request another approval.
-
-**Task is NOT READY for promotion or implementation dispatch until all checkboxes are completed.**
