@@ -15,7 +15,11 @@ Wire the existing Galaxy Game UI status and Admin AI Manager views to authoritat
 
 The landing page is the concise public-facing status summary. The Admin AI Manager workspace is the operator's detailed view into what the NPC-run industry is doing. Both must reflect the same underlying simulation and AI Manager activity; neither view may invent activity or become an authority for game state.
 
-This task is about integrating and presenting existing capabilities, not designing a second AI Manager, a parallel event system, or a new logging subsystem.
+This task follows the cross-application architecture: GalaxyGame owns simulation state and operational behavior; its API is the data boundary for the separate UI application; UI JavaScript reads that API and renders the data. The UI must not reach into GalaxyGame's database, duplicate domain logic, or create its own authoritative copy of game state.
+
+The operational feed itself must be built by the main GalaxyGame application, exposed through its API, and consumed by this UI. The feed/API producer and the UI consumer are separate responsibilities and may require separately tracked work in their owning repositories. This UI task does not claim that the feed or API contract already exists.
+
+This task is about integrating and presenting API-provided capabilities, not designing a second AI Manager, a parallel event system, or a new logging subsystem.
 
 ## Owner-confirmed operating intent
 
@@ -45,13 +49,14 @@ Do not create replacement screens or duplicate logs until the existing views and
    - launches, returns, deliveries, imports, exports, and repairs;
    - operational warnings, failures, retries, and completed outcomes;
    - system/economy/expansion status summaries.
-3. Reuse existing authoritative APIs and domain records where available. Do not assume endpoint names, response schemas, event names, or a transport mechanism. Do not read main-game database tables directly from the UI application.
-4. Define the smallest shared UI-facing data contract from verified source data. If the main application does not yet expose required information, record the exact source gap and owning repository in the appropriate review register; do not fabricate an endpoint or substitute UI-generated events.
-5. Connect the landing page to concise, current status and a limited recent-activity subset.
-6. Connect the Admin AI Manager workspace to the full chronological operational activity stream and the existing detailed decision/execution views. The full stream must cover Manager decisions and the resulting NPC/simulation events across operations, not only one mission's log.
-7. Make the relationship between decision, requested action, execution, and authoritative outcome clear. A request or queued job must not be displayed as completed work. Include timestamps and useful links to the related system, unit/asset, task, mission, or operation when the source provides them.
-8. Use the update mechanism supported by the actual API/runtime. Do not assume WebSockets, server-sent events, or polling until the current architecture is inspected. Keep UI refresh cadence separate from simulation/game-time advancement.
-9. Preserve explicit loading, empty, stale, and error states. Clearly distinguish any remaining mock fixtures from live data; remove mock labels only when the data is genuinely live.
+3. Treat the main GalaxyGame API as the only application boundary for live game data. Reuse verified API endpoints and contracts where available; do not assume endpoint names, response schemas, event names, or a transport mechanism. Do not read main-game database tables directly from the UI application.
+4. Verify whether the main application already produces and exposes the required operational feed. The main application owns event capture, persistence/history as appropriate, and API exposure. If any of those capabilities are missing, document the exact gap and owning repository for separate backend work; do not implement a UI-side substitute or silently expand this UI task into backend implementation.
+5. Define the smallest UI-facing contract from verified API responses. Keep the API contract reusable for other UI features that need game data, rather than creating a feed shape tied only to one screen.
+6. Connect the landing page to concise, current status and a limited recent-activity subset returned by the API.
+7. Connect the Admin AI Manager workspace to the full chronological operational activity stream and the existing detailed decision/execution views. The full stream must cover Manager decisions and resulting NPC/simulation events across operations, not only one mission's log.
+8. Make the relationship between decision, requested action, execution, and authoritative outcome clear. A request or queued job must not be displayed as completed work. Include timestamps and useful links to the related system, unit/asset, task, mission, or operation when the API provides them.
+9. Use the update mechanism supported by the actual API/runtime. Do not assume WebSockets, server-sent events, or polling until the current architecture is inspected. Keep UI refresh cadence separate from simulation/game-time advancement.
+10. Preserve explicit loading, empty, stale, and error states. Clearly distinguish any remaining mock fixtures from live data; remove mock labels only when the data is genuinely live.
 
 ## Acceptance criteria
 
@@ -66,7 +71,8 @@ Do not create replacement screens or duplicate logs until the existing views and
 
 ## Boundaries
 
-- UI repository scope: inspect and connect the existing UI to verified main-game API contracts.
+- UI repository scope: inspect and connect the existing UI to verified main-game API contracts. JavaScript is the API consumer; GalaxyGame is the authoritative data producer.
+- The main GalaxyGame application owns operational event production, persistence/history, and API exposure. Missing feed or API capabilities must be identified and assigned to main-game work, not implemented as UI-owned substitutes in this task.
 - Do not implement AI Manager decision-making, NPC orchestration, mission/task effects, economy transactions, or simulation event production in this UI task.
 - Do not add a parallel UI-owned event/logging backend or connect directly to main-game tables.
 - Do not invent endpoint contracts or decide the main game's event architecture from the UI repository.
@@ -76,8 +82,8 @@ Do not create replacement screens or duplicate logs until the existing views and
 
 ## Dependencies and coordination
 
-- The main GalaxyGame runtime must expose authoritative Manager decisions and operational outcomes. The current AI Manager runtime lifecycle investigation and its findings are relevant inputs; verify their latest status before implementation.
-- The main GalaxyGame API contract and authorization boundary must be reviewed before wiring the UI.
+- The main GalaxyGame runtime must produce authoritative Manager decisions and operational outcomes; the main application's API must expose the required data. Runtime/feed production and API exposure are backend responsibilities, separate from this UI consumer task. The current AI Manager runtime lifecycle investigation and its findings are relevant inputs; verify their latest status before implementation.
+- The main GalaxyGame API contract and authorization boundary must be reviewed before wiring the UI. Apply this same API-boundary principle to other UI features that consume game data; do not create feature-specific direct database access paths.
 - Coordinate cross-repository gaps through the relevant NEEDS_REVIEW registers. Keep backend event production/runtime wiring separate from UI consumption.
 - Luna V2 mission/profile and blueprint work remains the current deployment work. This task must not duplicate or interrupt that work; it is a draft integration task for when the live data source is available.
 
