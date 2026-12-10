@@ -3,8 +3,8 @@ status: draft
 resume: false
 priority: HIGH
 type: feature
-system_domain: AI_MANAGER
-mvp_alignment: Luna operational benchmark and observable NPC settlement operation
+system_domain: CONTROLLERS
+mvp_alignment: Luna operational visibility and observable NPC settlement operation
 local_worker_safe: false
 last_updated: 2026-12-10
 ---
@@ -14,32 +14,32 @@ last_updated: 2026-12-10
 **This section is MANDATORY and NON-NEGOTIABLE. Do not edit, abbreviate, paraphrase, or summarize.**
 Agents receive this exact text as the startup contract. Every word matters.
 
-**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `[project_name]`, `[project]`, `[BACKLOG_FOLDER]` and `[FILENAME]` when drafting the task. Use `current` as the default `[BACKLOG_FOLDER]`; use the exact existing workstream/phase folder only when its README defines the sequence. Preserve any documented project-specific layout. At dispatch, the only substitution is `<agent-tasks>`. Change nothing else.
+**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill [project_name], [project], [BACKLOG_FOLDER] and [FILENAME] when drafting the task. Use `current` as the default [BACKLOG_FOLDER]; use the exact existing workstream/phase folder only when its README defines the sequence. Preserve any documented project-specific layout. At dispatch, the only substitution is `<agent-tasks>`. Change nothing else.
 
 ```
 You are **Implementation Agent**.
 
 Project: GalaxyGame
-Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/current/2026-12-10-HIGH-FEATURE-AI-MANAGER-OPERATIONAL-EVENT-FEED-API.md
+Task: <agent-tasks>/projects/galaxyGame/tasks/drafts/ai-manager/2026-12-10-HIGH-FEATURE-AI-MANAGER-OPERATIONAL-EVENT-FEED-API.md
 
 STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
   Run from the agent-tasks repository root.
 
   1. Inspect the source Git state:
-       git status --short -- projects/galaxyGame/tasks/backlog/current/2026-12-10-HIGH-FEATURE-AI-MANAGER-OPERATIONAL-EVENT-FEED-API.md
-       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/current/2026-12-10-HIGH-FEATURE-AI-MANAGER-OPERATIONAL-EVENT-FEED-API.md
+       git status --short -- projects/galaxyGame/tasks/drafts/ai-manager/2026-12-10-HIGH-FEATURE-AI-MANAGER-OPERATIONAL-EVENT-FEED-API.md
+       git ls-files --error-unmatch projects/galaxyGame/tasks/drafts/ai-manager/2026-12-10-HIGH-FEATURE-AI-MANAGER-OPERATIONAL-EVENT-FEED-API.md
      If the source is not tracked, stage the source first:
-       git add projects/galaxyGame/tasks/backlog/current/2026-12-10-HIGH-FEATURE-AI-MANAGER-OPERATIONAL-EVENT-FEED-API.md
+       git add projects/galaxyGame/tasks/drafts/ai-manager/2026-12-10-HIGH-FEATURE-AI-MANAGER-OPERATIONAL-EVENT-FEED-API.md
      Preserve all pre-existing changes; do not discard or overwrite them.
 
   2. Move the task:
-       git mv projects/galaxyGame/tasks/backlog/current/2026-12-10-HIGH-FEATURE-AI-MANAGER-OPERATIONAL-EVENT-FEED-API.md \
+       git mv projects/galaxyGame/tasks/drafts/ai-manager/2026-12-10-HIGH-FEATURE-AI-MANAGER-OPERATIONAL-EVENT-FEED-API.md \
               projects/galaxyGame/tasks/active/2026-12-10-HIGH-FEATURE-AI-MANAGER-OPERATIONAL-EVENT-FEED-API.md
 
   3. Verify the move:
        git status --short
        git ls-files --error-unmatch projects/galaxyGame/tasks/active/2026-12-10-HIGH-FEATURE-AI-MANAGER-OPERATIONAL-EVENT-FEED-API.md
-       test ! -e projects/galaxyGame/tasks/backlog/current/2026-12-10-HIGH-FEATURE-AI-MANAGER-OPERATIONAL-EVENT-FEED-API.md && test -f projects/galaxyGame/tasks/active/2026-12-10-HIGH-FEATURE-AI-MANAGER-OPERATIONAL-EVENT-FEED-API.md
+       test ! -e projects/galaxyGame/tasks/drafts/ai-manager/2026-12-10-HIGH-FEATURE-AI-MANAGER-OPERATIONAL-EVENT-FEED-API.md && test -f projects/galaxyGame/tasks/active/2026-12-10-HIGH-FEATURE-AI-MANAGER-OPERATIONAL-EVENT-FEED-API.md
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
   4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
@@ -74,96 +74,111 @@ Closeout: follow SESSION_CLOSEOUT.md only.
 ```
 
 **IMPORTANT: Do not modify or abbreviate the text above.**
-Copy it exactly as-is when dispatching this task to an agent.
+Copy it exactly as-is when dispatching this task.
 This is the startup contract — every element is required.
 
 Everything else (details, gotchas, acceptance criteria, implementation steps) is in the sections below.
 The dispatch interface above is ONLY the bootstrap instructions.
 
-# Build and expose the authoritative operational event feed
+# Expose the prototype's GalaxyGame status and AI Manager read contract
 
 ## Objective
 
-Provide the backend foundation for observing what the NPC-run industry actually does. GalaxyGame owns simulation state and operational events; its API exposes authorized, stable data to the separate UI. The initial acceptance slice is the Luna settlement operation, while the event model must not be Luna-only: later Venus harvesting, fleet launches/returns, cargo delivery, maintenance/repairs, and expansion should fit the same event and status concepts.
+Implement the first focused, read-only API contract that lets the separate Galaxy Game UI display authoritative GalaxyGame information instead of mock fixtures.
 
-## Context and verified starting points
+The prototype has established four connected views of the same operational picture:
 
-- The AI Manager runtime-entrypoint investigation identified that the production Manager is not yet constructed/integrated into the simulation tick. Do not imply that Manager-generated decisions already exist.
-- The separate UI currently uses `MockAiManagerApi`; its records and actions are illustrative fixtures, not simulation state.
-- The API is the only production data boundary for the separate UI. Do not expose raw game JSON files or let the UI query game tables directly.
-- Universe-wide, NPC/organization, and player-owned data are distinct scopes. Universe state must not be made a property of the logged-in player; player-owned data requires the appropriate authorization.
+1. **Public landing-page status feed** — a concise, current Galaxy Status summary visible on the main landing page.
+2. **Admin AI Manager overview** — current operating context, objectives/conditions, task and mission state, and recent activity.
+3. **Admin decision log** — the decisions that were actually recorded, with rationale/source and links to the operation they concern.
+4. **Admin operational event log** — the complete, time-ordered record of observable operational events, visible to the AI Manager/admin in real time or with a clearly documented refresh interval.
 
-Relevant sources:
-- `projects/galaxyGame/tasks/active/01-manager-runtime-entrypoint-review.md` — latest runtime lifecycle investigation; reconcile its actual current status before starting.
-- `galaxyGame/docs/wiki/services/ai_manager.md` — AI Manager intent and current implementation status.
-- `galaxyGame/docs/wiki/` API, simulation, economy, mission/task, and UI data-source guidance — locate the current authoritative pages before changing them.
-- `trmccormick/galaxy-game-ui`: `docs/wiki/ai-manager-missions-and-tasks.md`, `docs/wiki/data-integration-and-migration.md`, and `docs/wiki/interface-pattern-references.md` describe the consumer boundary.
+GalaxyGame owns all game state and event provenance. The separate UI consumes the API; it must not read GalaxyGame JSON files or game tables directly. This task is about the backend read contract and the real data behind it, not redesigning the prototype UI.
+
+## Existing foundation to reuse
+
+Repository inspection has already identified relevant existing code. Re-verify current branch paths and behavior before implementation; this list is a starting point, not proof that every service is suitable as-is.
+
+- `Lookup::BlueprintLookupService` loads blueprint JSON across components, units, modules, rigs, facilities, items, structures, and crafts. Existing public methods include `find_blueprint`, `all_blueprints`, and `blueprints_by_category`.
+- `Lookup::UnitLookupService` loads operational unit definitions from paths configured through `GalaxyGame::Paths`; methods include `find_unit` and `find_units_by_trait`.
+- Additional lookup services exist for crafts, modules, structures, rigs, items, materials, logistics, star systems, and planetary geological features. The historical inventory is in `docs/reference/asset-generation/ASSET_GENERATION_LOOKUP_ARCHITECTURE_AUDIT.md`; reconcile with live code before relying on it.
+- `Lookup::StarSystemLookupService` loads curated and generated star-system data and has a Ruby seed fallback. Inspect its contract and reuse it where suitable.
+- `CatalogService` aggregates blueprint and operational-data entries and can resolve related definition paths. Determine whether its output or the domain lookup services are the right source for each consumer need; do not duplicate loaders.
+- `GalaxyGame::Paths` centralizes data paths. Existing lookup/cache behavior varies by service and must not be exposed as API behavior.
+- `galaxy_game/config/routes.rb` currently includes an `/api/assets/*path` route and non-versioned solar-system/celestial-body resource routes. Inspect their controllers and response formats before adding overlapping endpoints.
+- The separate UI's `MockAiManagerApi` is a fixture provider, not an authoritative source. Its draft consumer contract and view requirements are described in `projects/galaxy-game-ui/tasks/drafts/2026-12-10-HIGH-FEATURE-CONSUME-GALAXYGAME-STATUS-AND-AI-MANAGER-FEED.md`.
 
 ## Required work
 
-1. Inspect existing event, decision, activity, audit, job, and status models/services. Identify authoritative sources and persisted outcomes; reuse them where appropriate rather than creating a parallel logging subsystem.
-2. Trace the real Luna operational lifecycle that can currently produce observable events. Separate requested/queued, started, progressed, completed, failed, blocked, and verified state transitions. A decision or command is not proof of execution.
-3. Define the smallest stable event contract needed by the UI. Include stable event identity, occurrence/recording time as supported, event type, scope, related system/location/settlement, actor or NPC unit when known, operation/mission/task/asset references when known, outcome/status, and links to authoritative records. Do not invent unavailable fields.
-4. Define and enforce three data scopes: universe-wide, NPC/organization operations, and player-owned/private data. Specify authorization and filtering rules from actual application conventions.
-5. Expose a focused API read surface for (a) current status/summary and (b) a time-ordered operational event history suitable for the Admin log. Include bounded pagination/cursor or equivalent continuation and a documented update mechanism; choose polling, server-sent events, WebSockets, or another transport only after inspecting the existing stack and operational constraints.
-6. Ensure status summaries are derived from authoritative current state and event history, not duplicated fixture counters. Make gaps and stale/unavailable data explicit.
-7. Connect actual existing domain events first. Add event production only where the real operation has no authoritative observable record and the source operation is in scope. Do not fabricate AI Manager decisions or mark an action successful merely because it was enqueued.
-8. If a required event depends on the not-yet-integrated AI Manager runtime, stop at the verified dependency, document the exact missing producer/owner, and leave the feed contract/API work that can be completed independently clearly separated. Do not pull the full Manager runtime implementation into this task.
-9. Add focused tests for event persistence/ordering, scope isolation, authorization, pagination/update behavior, and the distinction between requested and completed outcomes.
-10. Update the canonical GalaxyGame wiki with verified contract, event provenance, API routes, authorization, and remaining producer gaps. Keep the task file as the work order, not a duplicate architecture specification.
+1. Inspect the existing routes, controllers, serializers/responders, authentication/authorization, and targeted tests. Identify any suitable read endpoints already present before adding routes.
+2. Trace the authoritative sources for each of the four UI surfaces. Reuse existing lookup/domain services for static definitions (systems, bodies, blueprints, operational unit/craft definitions); use persisted/runtime state for current status, task/mission progress, decisions, and operational outcomes.
+3. Define a stable, documented read contract for the four surfaces:
+   - Landing status: current universe/system summary and concise recent activity, with freshness/availability metadata.
+   - AI Manager overview: current operating context, active objectives/conditions, task/mission state counts, and recent recorded decisions/events where the underlying records exist.
+   - Decision log: chronological recorded decisions, rationale and authority/source where available, related mission/task/operation references, and actual outcome when known.
+   - Operational event log: chronological event history with stable event identity, occurrence/recording time as supported, event type, scope, related system/location/settlement, actor/unit when known, related operation/mission/task/asset references when known, and truthful status/outcome.
+4. Keep the landing status feed and Admin event log as two views over the appropriate authoritative data—not separate competing event stores. The Admin log must support full history through bounded pagination/cursor or equivalent continuation; the landing page may request a bounded recent summary.
+5. Inspect the current infrastructure and choose a practical update mechanism for the Admin event log. A polling/refresh contract is acceptable if that is what the application supports; use push/streaming only if the existing stack supports it and it is justified. Document actual refresh semantics. Do not label the feed real-time unless the implemented mechanism and observed latency justify that claim.
+6. Preserve distinct data scopes: universe-wide information, NPC/organization operations, and player-owned/private information. Apply existing authorization conventions; do not attach universe state to the logged-in player or expose private player data through the public status feed.
+7. Distinguish decisions/commands/enqueued jobs from work that actually started, completed, failed, became blocked, or was verified. Never report a successful operation merely because a request was accepted.
+8. The production AI Manager runtime is not yet confirmed as integrated into the simulation tick. Do not fabricate manager decisions or activity to fill the UI. Expose only real records; represent unavailable/not-yet-produced information explicitly and document the missing producer/dependency. Do not pull full AI Manager runtime integration into this task.
+9. Update the canonical GalaxyGame wiki page(s) with the verified contract, data provenance, routes, scopes/authorization, update semantics, and known gaps. Keep this task as the work order rather than duplicating the architecture document.
+10. Add focused request/service tests for response shape, authoritative source mapping, chronological ordering and pagination, scope isolation, authorization, freshness/availability, and the distinction between requested and completed outcomes. Validate representative responses against real persisted/source records.
+
+## Boundaries
+
+- Do not modify `missions_v2`, blueprint JSON, operational-data JSON, or mission files. Their current owners/workstreams remain separate.
+- Do not rebuild lookup services or duplicate JSON directory scanning. Make only narrowly required corrections if a proven defect blocks the API contract; record unrelated issues for later.
+- Do not create a parallel generic event/logging subsystem if existing authoritative event, decision, activity, audit, job, or status records can support the requirement.
+- Do not implement the full AI Manager runtime, mission execution engine, NPC workforce scheduler, or economy changes here.
+- No UI repository edits in this backend task.
+- Do not expose raw filesystem paths, arbitrary file reads, internal cache structures, or unrestricted catalog dumps.
+- Stop for owner review if a new player-data permission policy or an unavailable event producer is required.
+
+## Dependencies and related work
+
+- The UI consumer draft is the paired downstream work item; it remains separate and should not be dispatched until the backend contract and real data availability are understood.
+- Reconcile the AI Manager runtime investigation and current project status before claiming that Manager-generated decisions/events exist.
+- Existing lookup services and `CatalogService` are foundations to reuse, not work items to rebuild.
 
 ## Acceptance criteria
 
-- [ ] The source of every exposed event and status field is identified and authoritative.
-- [ ] The event feed distinguishes intent, dispatch, execution, and verified outcome.
-- [ ] Universe, NPC/organization, and player scopes are explicitly represented and correctly authorized.
-- [ ] The API exposes a documented summary/status read and a bounded chronological event-history read.
-- [ ] The update/refresh mechanism is selected from inspected infrastructure and documented; no transport is assumed in advance.
-- [ ] Existing event/domain infrastructure is reused where suitable; no duplicate generic logging subsystem is introduced.
-- [ ] Missing AI Manager runtime producers are reported as dependencies, not replaced with mock events.
-- [ ] Tests verify ordering, pagination, access boundaries, and truthful outcome semantics.
-- [ ] Wiki documentation reflects what is implemented versus still proposed or missing.
+- [ ] The four prototype surfaces have one documented, stable backend read contract.
+- [ ] Landing-page status is backed by authoritative current data and exposes freshness/availability.
+- [ ] Admin overview and decision log use actual persisted/runtime records; absent producers are explicit rather than mocked.
+- [ ] Admin operational history is chronological, paginated/bounded, and traceable to authoritative source records.
+- [ ] Refresh/streaming behavior is implemented and documented truthfully.
+- [ ] Universe, NPC/organization, and player-owned scopes are separated and authorized.
+- [ ] Existing lookup/domain services are reused for static definitions; no duplicate data-loading layer is introduced.
+- [ ] Requested, queued, executing, completed, failed, blocked, and verified states are not conflated.
+- [ ] Focused tests exercise actual response paths and access boundaries.
+- [ ] Canonical wiki documentation distinguishes implemented behavior from missing producers and future work.
 
-## Boundaries and stop conditions
+## Draft review notes
 
-- GalaxyGame is authoritative. The UI must never become a source of game state.
-- Do not implement the full AI Manager runtime, NPC workforce scheduler, mission execution engine, acquisition system, or economy changes as part of this feed task.
-- Do not change `missions_v2`, blueprint, or operational-data files; Claude/Grok and the current mission-data work own those areas.
-- Do not define player-facing authority or permissions beyond existing approved rules; stop for owner review if the API requires a new policy.
-- Do not invent event values, thresholds, timestamps, or outcomes.
-- No UI repository edits in this task.
+This is a draft for independent review and human review only. It is not approved for promotion or dispatch. No implementation, UI changes, or task dispatch are authorized by this draft.
 
-## Dependencies
+Review should pay particular attention to:
+- Whether the four surfaces match the existing prototype and the UI consumer draft.
+- Whether current GalaxyGame records can truthfully populate each field.
+- Whether the event log can be populated before the AI Manager runtime is integrated.
+- Whether the proposed API scope is minimal and avoids overlap with existing solar-system/celestial-body endpoints.
+- Whether the chosen refresh semantics are feasible in the existing Rails deployment.
 
-**Blocked by:** None for inspection and contract definition. Any feed event whose only producer is the unfinished AI Manager runtime remains blocked by that runtime integration and must be explicitly reported.
-**Blocks:** The separate UI task that consumes the live status and operational feed.
-**Related:** AI Manager runtime-entrypoint investigation; Luna settlement operations; current `missions_v2` work.
-
-## Verification
-
-Use targeted tests only, following GalaxyGame Docker/RSpec guardrails. Verify the API response against persisted source records and access scopes. Do not claim real-time behavior unless the chosen update mechanism is exercised and its latency/refresh semantics are documented.
-
-## 🟡 DRAFT STATUS NOTE
-
-This task is a draft awaiting independent review and the human's final review. It is not approved for promotion or dispatch. Do not implement it until the designated review and final-readiness workflow is complete.
-
-## 📝 HUMAN DRAFT REVIEW CHECKLIST
+## Human draft review checklist
 
 - [ ] Acceptance criteria are clear and measurable.
 - [ ] Scope is bounded and does not overlap active work.
-- [ ] Dependencies are verified against current project status.
-- [ ] No contradictions remain.
-- [ ] Architecture aligns with current code and wiki evidence.
+- [ ] Dependencies and existing runtime status are verified.
+- [ ] No unsupported event fields or fabricated producer assumptions remain.
+- [ ] Architecture aligns with current code and canonical wiki.
 - [ ] Independent reviewer disposition is GO.
 
-## 🔴 CRITICAL: Task Readiness Checklist
+## Task readiness checklist
 
-- [ ] Agent Dispatch Interface matches the canonical template and has valid substitutions.
+- [ ] Agent Dispatch Interface matches the canonical template and uses the actual draft source path.
 - [ ] Step 0 and lifecycle paths are clear and actionable.
-- [ ] Evidence/report requirement is proportionate and specified.
+- [ ] Evidence/report requirements are proportionate.
 - [ ] No unresolved task-specific placeholders remain.
-- [ ] Concrete existing paths are verified; investigation leads are labeled.
-- [ ] Relevant architecture constraints are linked to the wiki.
+- [ ] Existing routes, lookup services, and consumers are verified.
 - [ ] Acceptance criteria and dependencies are measurable and accurate.
-
-**The designated final checker must verify every item against the repository before promotion. The task is NOT READY for promotion or dispatch until all applicable checks pass.**
