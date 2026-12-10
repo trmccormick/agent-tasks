@@ -42,13 +42,13 @@ STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
        test ! -e projects/galaxy-game-ui/tasks/drafts/2026-12-10-HIGH-FEATURE-CONSUME-GALAXYGAME-STATUS-AND-AI-MANAGER-FEED.md && test -f projects/galaxy-game-ui/tasks/active/2026-12-10-HIGH-FEATURE-CONSUME-GALAXYGAME-STATUS-AND-AI-MANAGER-FEED.md
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
-  4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
+  4. Open the active task file and change YAML status from draft to active. Verify the updated status.
 
   5. Record Git-state inspection, any staging command, git mv, verification outputs, and YAML status change in the task handoff or evidence record. If this task requires a synthesis report, record the Step 0 evidence there before proceeding.
 
 If the task YAML has `resume: true`, read the Progress / Resume block first, continue from "Next step", and set `resume: false` when moving the file to `active/`. Do not restart the task.
 
-LIFECYCLE: backlog → active → completed
+LIFECYCLE: draft → active → completed
   - Tracked file: git mv.
   - New/untracked file: git add the source first, then git mv the source to the destination.
   - Never use plain mv or cp for task lifecycle moves.
@@ -60,7 +60,7 @@ READ FIRST (after Step 0), in this order:
   1. <agent-tasks>/rules/GUARDRAILS.md
   2. <agent-tasks>/projects/galaxy-game-ui/README.md
   3. <agent-tasks>/projects/galaxy-game-ui/SESSION_GUIDANCE.md (if the project has one)
-  4. If the source folder has a README.md, read it and follow its dispatch/deployment sequence, read that folder's README.md and follow its dispatch/deployment sequence.
+  4. If the source folder has a README.md, read it and follow its dispatch/deployment sequence.
   5. Read the project wiki/design pages linked by this task before acting. They hold durable design intent and technical context.
   6. The task file. It holds what is specific to this task; the files above hold standing rules and project knowledge.
 
@@ -163,4 +163,4 @@ This task is a draft awaiting independent review and the human's final review. I
 - [ ] Relevant architecture constraints are linked to the wiki.
 - [ ] Acceptance criteria and dependencies are measurable and accurate.
 
-**The designated final checker must verify every item against the repository before promotion.**
+**The designated final checker must verify every item against the repository before promotion. The task is NOT READY for promotion or dispatch until all applicable checks pass.**
