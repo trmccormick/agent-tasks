@@ -127,7 +127,7 @@ The source-backed 2026-11-23 review remains relevant: V2 can persist deployed un
 
 ## Dependencies
 
-**Blocked by:** The generic V2 profile/mission-plan loader contract and profile-data correction are separate prerequisites for end-to-end execution through the normal engine path. The effect-coverage investigation may proceed independently, but integration acceptance must identify what is blocked until those drafts are resolved.
+**Blocked by:** The V2 authoring-contract/template task must establish the file contract first. End-to-end execution acceptance also depends on the generic V2 profile-loader task and mission-profile data correction. The effect-coverage investigation may proceed independently, but integration acceptance must identify what remains blocked until those prerequisites are resolved.
 **Blocks:** Reliable execution of the selected Luna V2 task set through the AI Manager.
 **Related:** `tasks/drafts/missions-v2-profile-loading/` — keep profile loading and effect execution separate.
 
