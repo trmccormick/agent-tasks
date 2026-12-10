@@ -20,26 +20,26 @@ Agents receive this exact text as the startup contract. Every word matters.
 You are **Implementation Agent**.
 
 Project: Galaxy Game UI
-Task: <agent-tasks>/projects/galaxy-game-ui/tasks/backlog/drafts/2026-12-10-HIGH-FEATURE-CONSUME-GALAXYGAME-STATUS-AND-AI-MANAGER-FEED.md
+Task: <agent-tasks>/projects/galaxy-game-ui/tasks/drafts/2026-12-10-HIGH-FEATURE-CONSUME-GALAXYGAME-STATUS-AND-AI-MANAGER-FEED.md
 
 STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
   Run from the agent-tasks repository root.
 
   1. Inspect the source Git state:
-       git status --short -- projects/galaxy-game-ui/tasks/backlog/drafts/2026-12-10-HIGH-FEATURE-CONSUME-GALAXYGAME-STATUS-AND-AI-MANAGER-FEED.md
-       git ls-files --error-unmatch projects/galaxy-game-ui/tasks/backlog/drafts/2026-12-10-HIGH-FEATURE-CONSUME-GALAXYGAME-STATUS-AND-AI-MANAGER-FEED.md
+       git status --short -- projects/galaxy-game-ui/tasks/drafts/2026-12-10-HIGH-FEATURE-CONSUME-GALAXYGAME-STATUS-AND-AI-MANAGER-FEED.md
+       git ls-files --error-unmatch projects/galaxy-game-ui/tasks/drafts/2026-12-10-HIGH-FEATURE-CONSUME-GALAXYGAME-STATUS-AND-AI-MANAGER-FEED.md
      If the source is not tracked, stage the source first:
-       git add projects/galaxy-game-ui/tasks/backlog/drafts/2026-12-10-HIGH-FEATURE-CONSUME-GALAXYGAME-STATUS-AND-AI-MANAGER-FEED.md
+       git add projects/galaxy-game-ui/tasks/drafts/2026-12-10-HIGH-FEATURE-CONSUME-GALAXYGAME-STATUS-AND-AI-MANAGER-FEED.md
      Preserve all pre-existing changes; do not discard or overwrite them.
 
   2. Move the task:
-       git mv projects/galaxy-game-ui/tasks/backlog/drafts/2026-12-10-HIGH-FEATURE-CONSUME-GALAXYGAME-STATUS-AND-AI-MANAGER-FEED.md \
+       git mv projects/galaxy-game-ui/tasks/drafts/2026-12-10-HIGH-FEATURE-CONSUME-GALAXYGAME-STATUS-AND-AI-MANAGER-FEED.md \
               projects/galaxy-game-ui/tasks/active/2026-12-10-HIGH-FEATURE-CONSUME-GALAXYGAME-STATUS-AND-AI-MANAGER-FEED.md
 
   3. Verify the move:
        git status --short
        git ls-files --error-unmatch projects/galaxy-game-ui/tasks/active/2026-12-10-HIGH-FEATURE-CONSUME-GALAXYGAME-STATUS-AND-AI-MANAGER-FEED.md
-       test ! -e projects/galaxy-game-ui/tasks/backlog/drafts/2026-12-10-HIGH-FEATURE-CONSUME-GALAXYGAME-STATUS-AND-AI-MANAGER-FEED.md && test -f projects/galaxy-game-ui/tasks/active/2026-12-10-HIGH-FEATURE-CONSUME-GALAXYGAME-STATUS-AND-AI-MANAGER-FEED.md
+       test ! -e projects/galaxy-game-ui/tasks/drafts/2026-12-10-HIGH-FEATURE-CONSUME-GALAXYGAME-STATUS-AND-AI-MANAGER-FEED.md && test -f projects/galaxy-game-ui/tasks/active/2026-12-10-HIGH-FEATURE-CONSUME-GALAXYGAME-STATUS-AND-AI-MANAGER-FEED.md
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
   4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
@@ -60,7 +60,7 @@ READ FIRST (after Step 0), in this order:
   1. <agent-tasks>/rules/GUARDRAILS.md
   2. <agent-tasks>/projects/galaxy-game-ui/README.md
   3. <agent-tasks>/projects/galaxy-game-ui/SESSION_GUIDANCE.md (if the project has one)
-  4. If drafts is not the current folder, read that folder's README.md and follow its dispatch/deployment sequence.
+  4. If the source folder has a README.md, read it and follow its dispatch/deployment sequence, read that folder's README.md and follow its dispatch/deployment sequence.
   5. Read the project wiki/design pages linked by this task before acting. They hold durable design intent and technical context.
   6. The task file. It holds what is specific to this task; the files above hold standing rules and project knowledge.
 
