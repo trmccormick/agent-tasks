@@ -1,5 +1,5 @@
 ---
-status: draft
+status: backlog
 resume: false
 priority: HIGH
 type: bug-fix
@@ -113,14 +113,14 @@ After review agent has returned assessment:
 
 **The checklist is completed by the designated final checker with repository access after the human's review and final-pass handoff, before the task moves out of drafts. The checker owns this verification record: do not leave a box unchecked merely because the author did not check it. Verify each item against direct evidence; correct safe in-scope defects and re-verify. Human authorization or reviewer GO does not itself prove an item passes. The human's handoff of the revised task for the final pass authorizes promotion if all checks pass; no second approval is required.**
 
-- [ ] Agent Dispatch Interface section above is complete and accurate (no placeholders)
-- [ ] All Step 0-N instructions are clear and actionable (not vague)
-- [ ] A synthesis/evidence report template is provided only if this task's risk or workflow requires one; otherwise mark N/A
-- [ ] No unresolved placeholders remain in any included task-specific steps
-- [ ] All concrete paths claimed as existing files/directories are verified; investigation leads are labeled as unverified
-- [ ] Relevant architecture constraints are linked to the project wiki and any task-specific gotchas are concise
-- [ ] Acceptance criteria are measurable and proportionate to the task
-- [ ] Dependencies and Blocked/Blocks relationships are stated only where they are real; otherwise mark none
+- [x] Agent Dispatch Interface section above is complete and accurate (no placeholders)
+- [x] All Step 0-N instructions are clear and actionable (not vague)
+- [x] A synthesis/evidence report template is provided only if this task's risk or workflow requires one; otherwise mark N/A
+- [x] No unresolved placeholders remain in any included task-specific steps
+- [x] All concrete paths claimed as existing files/directories are verified; investigation leads are labeled as unverified
+- [x] Relevant architecture constraints are linked to the project wiki and any task-specific gotchas are concise
+- [x] Acceptance criteria are measurable and proportionate to the task
+- [x] Dependencies and Blocked/Blocks relationships are stated only where they are real; otherwise mark none
 
 **Verification rule:** The designated final checker, using a session with the required repository access, checks each item against the actual task and repository. Mark a box complete when supported by direct evidence, even if the author left it unchecked. If a defect is safely correctable within the task's existing scope, correct it and re-verify before checking the box. If an item genuinely remains failed or unverifiable, leave it unchecked, report the exact gap, and leave the task in `backlog/drafts/` with `status: draft`. If all items pass, promote under the authorization already conveyed by the human's final-pass handoff; do not request another approval.
 
@@ -197,6 +197,7 @@ The completed series establishes the current test-contract conventions and decis
 
 - [System Blueprints & Procedural Generation](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/astronomy/system_blueprints.md) — canonical StarSim generation paths, seed completion intent, and current code-alignment audit.
 - [Generating Star Systems](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/technical/generating_star_systems.md) — operational generation entry points and boundaries; it links back to the canonical system-blueprints page.
+- [StarSim World Generation, JSON Loading, and Small-Body Population](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/astronomy/starsim_world_generation_and_population.md) — progressive astronomical accuracy and playability principle; StarSim responsibility boundary (population vs. materialization vs. survey/discovery knowledge).
 
 The active wiki is the intent source. Use code to establish current implementation behavior; record conflicts with the wiki rather than silently changing design intent. Do not reopen frozen architecture documents.
 
