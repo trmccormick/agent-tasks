@@ -4,6 +4,8 @@
 
 This is the cross-cutting AI Manager workstream. It is separate from settlement phase folders because it covers the reusable decision, planning, execution, acquisition, and coordination systems that operate across phases and locations.
 
+The numbered filenames and `tasks/drafts/ai-manager/` staging location are an established project-specific draft layout for this coordinated workstream. Keep these files here while they are drafts; do not rename or promote them merely to satisfy the generic filename convention. After owner approval and the designated final check, standalone approved tasks normally move to `tasks/backlog/current/` unless the owner establishes a documented active workstream location.
+
 The active design source is `galaxyGame/docs/wiki/services/ai_manager.md`. Read the current implementation notes there before using an older task. Code establishes what currently happens; the wiki establishes owner-confirmed intent. Rake scenarios are evidence and validation harnesses, not the AI Manager's permanent operating script.
 
 ## Current sequence
@@ -15,7 +17,7 @@ The active design source is `galaxyGame/docs/wiki/services/ai_manager.md`. Read 
 | 3 | `03-luna-task-execution.md` | Make the exact Luna-selected V2 task effects produce authoritative, independently verifiable game outcomes. |
 | 4 | `04-acquisition-escalation-review.md` | Reconcile local acquisition, imports, player contracts, and shortage escalation against real persisted and delivered outcomes. |
 
-These items are drafts, not a strict all-or-nothing sequence. The runtime entrypoint review and state-contract work can be investigated in parallel. The Luna executor work coordinates with the separate V2 profile-loader task.
+These items are drafts, not a strict all-or-nothing sequence. The runtime entrypoint review and state-contract work can be investigated in parallel. The Luna executor work coordinates with the separate V2 profile-loading package: authoring contract first, then generic loader and profile-data correction. Effect-coverage investigation may proceed while those prerequisites are being resolved, but end-to-end acceptance depends on them.
 
 ## Deferred work
 
