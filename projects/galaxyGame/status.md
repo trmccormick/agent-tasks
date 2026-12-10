@@ -5,7 +5,8 @@
 
 ### Current Snapshot (2026-12-09)
 
-- **Current development progression:** finish SPEC-04 and the required StarSim stabilization work first; complete the required equipment naming, blueprints, and operational data for the prototype; then run the HLT Prototype Rake after its hardware/manifest/fit gates are met. The Rake does not require the AI Manager. AI Manager work is later, when autonomous buildout selection is required.
+- **Current development progression:** SPEC-04 is now active — implementation underway. After SPEC-04 completes, finish the required StarSim stabilization work; then complete the required equipment naming, blueprints, and operational data for the prototype; then run the HLT Prototype Rake after its hardware/manifest/fit gates are met. The Rake does not require the AI Manager. AI Manager work is later, when autonomous buildout selection is required.
+- **Active task:** `2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md` (promoted from `backlog/current/`, dispatched to implementation agent).
 - **Draft organization:** 04 Luna/Sol work is divided into mission/capability mapping, Luna fuel production, and lunar transport/cislunar infrastructure. 05 holds later HLT Mk2 Venus and HLT Mk3 Titan harvesting workstreams.
 - **Luna resource plan:** early N₂ and CH₄ are imported from Earth; PSR ice mining begins with the first human mission; water processing/electrolysis provides H₂/O₂ for later hydrolox; Venus Mk2 later supplies CO₂ and supplemental N₂; Titan Mk3 later supplies hydrocarbons and N₂.
 - **Cislunar milestones:** L1 Depot first, an identical near-LEO Depot second, then L1 shipyards. Related production, robotic lava-tube work, settlement operations, and logistics may proceed concurrently where dependencies permit.
