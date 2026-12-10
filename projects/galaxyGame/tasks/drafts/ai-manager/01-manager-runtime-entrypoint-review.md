@@ -106,11 +106,11 @@ This is a bounded source/configuration investigation with tightly limited docume
 
 **Relevant Architecture Docs — read before starting:**
 
-- `trmccormick/galaxyGame/docs/wiki/services/ai_manager.md` — canonical AI Manager responsibilities, Manager lifecycle, Sidekiq's intended role, and the 2026-12-09 source-review findings.
-- `trmccormick/galaxyGame/docs/wiki/engineering/game_time_and_simulation_loop.md` — shared game-time and coordinated advancement direction. This page is explicitly DIRECTION, not a required Rails class, job framework, or scheduler design.
-- `trmccormick/galaxyGame/docs/wiki/ui/03_admin_and_ai_manager.md` — Admin/pre-player simulation controls and the AI Manager workspace boundary.
+- **GalaxyGame application repository** (`trmccormick/galaxyGame`): `docs/wiki/services/ai_manager.md` — canonical AI Manager responsibilities, Manager lifecycle, Sidekiq's intended role, and the 2026-12-09 source-review findings.
+- **GalaxyGame application repository** (`trmccormick/galaxyGame`): `docs/wiki/engineering/game_time_and_simulation_loop.md` — shared game-time and coordinated advancement direction. This page is explicitly DIRECTION, not a required Rails class, job framework, or scheduler design.
+- **GalaxyGame application repository** (`trmccormick/galaxyGame`): `docs/wiki/ui/03_admin_and_ai_manager.md` — Admin/pre-player simulation controls and the AI Manager workspace boundary.
 
-The target application repository is **`trmccormick/galaxyGame`**. Inspect the current authorized checkout. Record its actual branch, HEAD commit, and worktree state at the start; do not assume a branch or silently substitute a different checkout.
+The target application repository is **`trmccormick/galaxyGame`**. In this task, paths beginning `galaxy_game/` or `docs/wiki/` are relative to the GalaxyGame application repository root. Paths beginning `projects/galaxyGame/` or `rules/` are relative to the agent-tasks repository root. Inspect the current authorized GalaxyGame checkout. Record its actual branch, HEAD commit, and worktree state at the start; do not assume a branch or silently substitute a different checkout.
 
 ## Critical Information for This Task
 
@@ -130,11 +130,11 @@ The target application repository is **`trmccormick/galaxyGame`**. Inspect the c
 The current wiki identifies these names or paths as investigation leads:
 
 - `AIManager::Manager`, `Manager#advance_time`, `ServiceCoordinator`, `ServiceOrchestrator`, `SystemOrchestrator`, and `SharedContext`.
-- `galaxy_game/app/services/ai_manager/manager.rb` and `galaxy_game/app/services/ai_manager/system_orchestrator.rb`.
+- **GalaxyGame application repository** (`trmccormick/galaxyGame`): `galaxy_game/app/services/ai_manager/manager.rb` and `galaxy_game/app/services/ai_manager/system_orchestrator.rb`.
 - `LocationOperationsCoordinatorJob` and `LocationOperationsJob`, including their enqueue and rescheduling paths.
 - `SafetyNetLogisticsJob` as a separate documented logistics path.
 - `GameSimulationJob` and the relevant game-time initializer/configuration as possible clock/scheduling context.
-- `galaxy_game/config/initializers/zzz_ai_manager.rb` as a documented load-path lead.
+- **GalaxyGame application repository** (`trmccormick/galaxyGame`): `galaxy_game/config/initializers/zzz_ai_manager.rb` as a documented load-path lead.
 
 Treat these as leads from the wiki, not proof that the files, call sites, or behavior remain unchanged in the checkout. Verify exact paths and current contents before relying on them. Also inspect relevant scheduler/deployment configuration (for example, Sidekiq schedule/configuration, initializers, Procfile or deployment process definitions, and any checked-in cron/scheduler configuration that actually exists). Do not invent missing files.
 
@@ -146,7 +146,7 @@ N/A. No credentials, database access, or live service access are required or aut
 
 Create one Markdown evidence report:
 
-`projects/galaxyGame/summaries/2026-12-09-ARCHITECTURE-AI-MANAGER-RUNTIME-LIFECYCLE.md`
+`projects/galaxyGame/summaries/YYYY-MM-DD-ARCHITECTURE-AI-MANAGER-RUNTIME-LIFECYCLE.md` (use the actual investigation date in `YYYY-MM-DD`).
 
 Record the report locally during the investigation. Do not commit or push it without satisfying the Review Gate and receiving the required human authorization.
 
@@ -164,6 +164,8 @@ The report must contain:
 - Follow-up recommendations as a list only. Do not create follow-up task files.
 
 ## 🔴 REVIEW GATE — STOP BEFORE COMMITTING (MANDATORY)
+
+**This task is a read-only investigation: no implementation or tests are authorized. The generic implementation/test rows and implementation-oriented workflow language below do not expand this task's scope; complete only the static investigation and evidence-report requirements above.**
 
 **You MAY NOT commit, push, or mark any task step as "complete" until BOTH of the following conditions are met:**
 
@@ -220,9 +222,12 @@ The table identifies investigation targets, not an exhaustive or pre-verified fi
 
 ### Reference files — read, do not edit
 
+**GalaxyGame application repository** (`trmccormick/galaxyGame`; paths relative to that repository root):
 - `docs/wiki/services/ai_manager.md`
 - `docs/wiki/engineering/game_time_and_simulation_loop.md`
 - `docs/wiki/ui/03_admin_and_ai_manager.md`
+
+**Agent-tasks repository** (`trmccormick/agent-tasks`; paths relative to that repository root):
 - `projects/galaxyGame/README.md`
 - `projects/galaxyGame/SESSION_GUIDANCE.md`
 - `projects/galaxyGame/status.md`
@@ -242,7 +247,7 @@ Follow the Agent Dispatch Interface above. From the agent-tasks repository root:
 - Record `git status --short` for the task and relevant project files before changing anything.
 - Verify the source task is tracked.
 - Move it with `git mv` to `projects/galaxyGame/tasks/active/01-manager-runtime-entrypoint-review.md`.
-- Change YAML `status: draft` to `status: active`; keep `resume: false`.
+- Change YAML `status: backlog` to `status: active`; keep `resume: false`. The draft must first have completed the authorized promotion to its approved backlog location; do not dispatch or run Step 0 while it remains `status: draft`.
 - Verify the source is absent, the destination is tracked, and exactly one task file exists.
 - Record the commands and outputs in the evidence report.
 
@@ -315,7 +320,7 @@ Compare actual evidence with the three linked wiki pages. Separate:
 - documentation that is stale or contradicted by current code;
 - questions that remain owner decisions because intent is missing or ambiguous.
 
-Do not edit the wiki. If a genuine code/wiki or wiki/wiki conflict is found, append one concise entry at the end of `projects/galaxyGame/NEEDS_REVIEW.md`, following that file's editing rules exactly. Do not reorder, merge, rewrite, or resolve existing entries. Do not add an entry for an ordinary implementation gap or an unverified search result; record those in the report instead. If no genuine conflict exists, do not change NEEDS_REVIEW.md.
+Do not edit the wiki. If genuine code/wiki or wiki/wiki conflicts are found, append exactly one concise entry per distinct conflict at the end of `projects/galaxyGame/NEEDS_REVIEW.md`, following that file's editing rules exactly. Do not combine distinct conflicts into one entry, or reorder, merge, rewrite, or resolve existing entries. Do not add an entry for an ordinary implementation gap or an unverified search result; record those in the report instead. If no genuine conflict exists, do not change NEEDS_REVIEW.md.
 
 ### Step 7 — Complete the evidence report and handoff
 
@@ -402,7 +407,7 @@ The README documents the numbered draft filenames and this project-specific stag
 
 - **Done so far**: Draft revised against independent Perplexity review; repository/wiki paths and workstream exception checked.
 - **Next step**: Human review and, if approved, authorized dispatch for the bounded investigation.
-- **Last verified fact (with command)**: Agent Dispatch Interface compared line-by-line with TASK_TEMPLATE.md after documented substitutions; exact match (54 lines).
+- **Last verified fact (with command)**: Agent Dispatch Interface reviewed against `TASK_TEMPLATE.md` after documented substitutions; no byte-for-byte diff has been recorded. The designated final checker must independently verify the complete block.
 - **Local-only commits (`git log --oneline origin/main..HEAD`)**: N/A — planning task; record if applicable at execution.
 - **Owning session / window label**: Human-directed planning session.
 
