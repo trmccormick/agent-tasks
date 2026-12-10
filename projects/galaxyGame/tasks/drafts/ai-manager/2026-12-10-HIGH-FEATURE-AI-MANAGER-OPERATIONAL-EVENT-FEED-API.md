@@ -166,4 +166,4 @@ This task is a draft awaiting independent review and the human's final review. I
 - [ ] Relevant architecture constraints are linked to the wiki.
 - [ ] Acceptance criteria and dependencies are measurable and accurate.
 
-**The designated final checker must verify every item against the repository before promotion.**
+**The designated final checker must verify every item against the repository before promotion. The task is NOT READY for promotion or dispatch until all applicable checks pass.**
