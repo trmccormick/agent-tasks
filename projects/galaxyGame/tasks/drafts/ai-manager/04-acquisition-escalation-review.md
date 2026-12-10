@@ -98,7 +98,7 @@ The current code review found that the local GCC path calls a player-contract me
 4. Trace `ServiceCoordinator#process_resource_requests`: verify when a request is considered available, when acquisition should be ordered, and when it may truthfully be marked fulfilled. The current condition appears to order and fulfill only when local inventory already meets the requested quantity.
 5. For every step, identify the authoritative model/service/job and the persisted state that proves the step occurred.
 6. Reconcile existing Market, Logistics, Contract, MaterialRequest, EscalationService, and EmergencyMissionService implementations before proposing edits.
-7. Check whether current owner-confirmed player-first, GCC/USD, LDC/EAP, and NPC-corporation rules are represented by the actual path.
+7. Check whether owner-confirmed non-competitive, settlement-survival, GCC/USD, LDC/EAP, and NPC-corporation rules are represented by the actual path. Treat player-market participation as a specific policy to verify, not as the AI Manager's governing economic objective.
 8. Separate immediate Luna survival/resupply requirements from later multi-system source optimization.
 9. Produce a concise gap list and thin implementation drafts. Do not implement during this review.
 
@@ -127,7 +127,7 @@ The current code review found that the local GCC path calls a player-contract me
 
 ## Draft review notes
 
-- The current wiki's economy intent is non-competitive and survival-oriented; do not describe the AI Manager as operating a player-first economy.
+- The current wiki's economy intent is non-competitive and settlement-survival-oriented; do not describe the AI Manager as operating a player-first economy.
 - Verify player-market participation, GCC/USD handling, LDC/EAP enforcement, and NPC-corporation behavior against owner-confirmed decisions and live code. Treat the 80/90 EAP band as unresolved/candidate policy until the wiki and dated handoff are reconciled.
 - Separate immediate Luna survival/resupply from later system-wide source optimization.
 
