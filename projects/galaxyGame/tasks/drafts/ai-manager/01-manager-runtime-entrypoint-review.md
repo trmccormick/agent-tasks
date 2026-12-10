@@ -4,9 +4,8 @@ resume: false
 priority: HIGH
 type: architecture
 system_domain: AI_MANAGER
-mvp_alignment: Luna operational benchmark
+mvp_alignment: AI_MANAGER_LUNA_SETTLEMENT
 local_worker_safe: true
-last_updated: 2026-12-09
 ---
 
 ## 🔴 Agent Dispatch Interface (Required — copy this EXACTLY to send to agent)
@@ -79,67 +78,348 @@ This is the startup contract — every element is required.
 
 Everything else (details, gotchas, acceptance criteria, implementation steps) is in the sections below.
 The dispatch interface above is ONLY the bootstrap instructions.
+
+# TASK: Establish the actual AI Manager runtime entry point and orchestration ownership
+**Status**: DRAFT — not approved for backlog promotion or implementation dispatch  
+**Priority**: HIGH  
+**Type**: architecture  
+**Created**: 2026-12-09  
+**Last Updated**: 2026-12-09
+
 ---
 
-# Establish the AI Manager runtime entry point and orchestration ownership
+## Prerequisites — READ FIRST (Sequential Order)
 
-## Objective
+1. `rules/GUARDRAILS.md` — repository-wide execution and authorization rules.
+2. `projects/galaxyGame/README.md` — GalaxyGame domain and project context.
+3. `projects/galaxyGame/SESSION_GUIDANCE.md` — project-specific repository, path, and runtime cautions.
+4. `projects/galaxyGame/status.md` — current deployment progression and work-selection constraints.
+5. `projects/galaxyGame/tasks/drafts/ai-manager/README.md` — this workstream's purpose, sequencing, and draft boundaries.
+6. The linked GalaxyGame wiki pages listed below.
+7. This task.
 
-Determine how the AI Manager is intended to run in the actual application: who creates each Manager, what advances it, how per-settlement work is scheduled, and whether system-wide coordination is part of the same lifecycle or a separate service.
+## Context
 
-The current wiki records a source review finding that `AIManager::Manager#advance_time` exists but a production constructor/tick caller was not found in the tracked application search. `SystemOrchestrator` is optional and was found constructed in specs/manual tooling, not the default Manager path. Sidekiq location jobs form a separate path.
+The canonical AI Manager wiki records `AIManager::Manager#advance_time` as the intended per-game-tick entry point, but the 2026-12-09 source review did not find a production Manager constructor or tick caller. It also records that the default Manager initializer does not inject `SystemOrchestrator`, while location-operation Sidekiq jobs form a separate execution path. The task is to establish the **actual current lifecycle and ownership** from the application checkout, then compare those findings with documented intent.
 
-## Required review
+This is a bounded, read-only planning investigation. It does not authorize runtime wiring, architecture selection, implementation, or expansion of the AI Manager workstream. The current project status keeps AI Manager implementation behind the required deployment progression; this investigation does not change that order.
 
-1. Trace production boot, game-time/tick processing, NPC settlement lifecycle, Sidekiq schedules, job enqueue points, and admin/pre-player simulation entry points.
-2. Search all current production callers of `AIManager::Manager`, `advance_time`, `SystemOrchestrator`, and the location-operation jobs. Include configuration and deployment scheduling, not only Ruby call sites.
-3. Map which component owns:
-   - per-settlement strategic evaluation;
-   - recurring simulation-time checks;
-   - asynchronous substantive work;
-   - system-wide coordination;
-   - job completion/failure reconciliation into authoritative state.
-4. Identify whether `Manager` should be instantiated per settlement, whether a shared/system orchestrator is injected, and how those objects live across ticks. Do not choose an architecture by assumption.
-5. Compare the actual lifecycle with the canonical AI Manager wiki and record any conflict in `projects/galaxyGame/NEEDS_REVIEW.md`.
+**Relevant Architecture Docs — read before starting:**
 
-## Deliverable
+- `trmccormick/galaxyGame/docs/wiki/services/ai_manager.md` — canonical AI Manager responsibilities, Manager lifecycle, Sidekiq's intended role, and the 2026-12-09 source-review findings.
+- `trmccormick/galaxyGame/docs/wiki/engineering/game_time_and_simulation_loop.md` — shared game-time and coordinated advancement direction. This page is explicitly DIRECTION, not a required Rails class, job framework, or scheduler design.
+- `trmccormick/galaxyGame/docs/wiki/ui/03_admin_and_ai_manager.md` — Admin/pre-player simulation controls and the AI Manager workspace boundary.
 
-A concise source-backed lifecycle diagram and call-site table showing verified production entry points, test/manual-only paths, missing links, and the smallest recommended follow-up tasks.
+The target application repository is **`trmccormick/galaxyGame`**. Inspect the current authorized checkout. Record its actual branch, HEAD commit, and worktree state at the start; do not assume a branch or silently substitute a different checkout.
 
-## Boundaries
+## Critical Information for This Task
 
-- Read-only review; no code, schema, scheduler, or job changes.
-- Do not make every operation a Sidekiq job. Preserve the distinction between simulation-time checks and asynchronous work.
-- Do not claim a missing deployment scheduler solely because no Ruby caller was found; inspect the actual configuration available in the checkout.
-- Stop for owner review if the intended Manager lifecycle or ownership of the game tick is unclear.
+### Architecture gotchas
 
-## Acceptance criteria
+1. **Class presence is not production wiring.** Finding a class, initializer require, spec, manual script, or Rake caller does not establish that normal application execution constructs or invokes it.
+2. **Negative search results need bounded evidence.** Do not claim that a production caller or scheduler is absent based only on Ruby call-site search. Inspect the relevant Rails boot path, initializers, Sidekiq configuration, scheduler/deployment configuration available in the checkout, and enqueue paths. Record exactly what was searched.
+3. **Preserve the established Sidekiq intent.** Sidekiq is intended for delegated substantive work that runs asynchronously/concurrently. Lightweight simulation-time checks and event/condition evaluations may belong in game-loop processing. Do not turn every operation into a job or reopen this settled distinction as an architecture choice.
+4. **Do not infer the game-loop implementation from the wiki proposal.** The game-time page describes desired coordinated behavior but does not mandate a particular class, job framework, or scheduling implementation. Inspect code and configuration before mapping ownership.
+5. **Keep the investigation AI Manager-related.** Trace only the game-time, boot, scheduling, and job paths needed to establish how AI Manager is or is not entered and how its relevant work is reconciled. Do not perform a general audit of every job or subsystem.
+6. **Keep coordination concepts distinct.** Distinguish `SystemOrchestrator` (inter-settlement coordination) from `ServiceOrchestrator` (service-state coordination), and distinguish both from `ServiceCoordinator` (mission lifecycle).
+7. **Do not choose an architecture.** Per-settlement versus shared Manager lifetime, orchestrator injection/ownership, and the final division of work remain findings or owner questions. Do not implement or prescribe a design to close an evidence gap.
+8. **No live execution.** This task is static source/configuration inspection only. Do not boot the application, run Rails console/runner, start or invoke Sidekiq, enqueue jobs, advance simulation time, or access/mutate the database. If runtime behavior is needed to settle a question, record it as unresolved and request a separately authorized verification.
 
-- [ ] Production and test/manual call paths are distinguished.
-- [ ] Manager construction, tick invocation, and object lifetime are traced or explicitly unresolved.
-- [ ] Sidekiq job scheduling and result reconciliation are traced.
-- [ ] SystemOrchestrator ownership/injection is documented.
-- [ ] The wiki is updated only with verified findings and approved intent.
-- [ ] Follow-up implementation work is split into thin drafts; no code is changed.
+### Known leads — verify, do not assume
+
+The current wiki identifies these names or paths as investigation leads:
+
+- `AIManager::Manager`, `Manager#advance_time`, `ServiceCoordinator`, `ServiceOrchestrator`, `SystemOrchestrator`, and `SharedContext`.
+- `galaxy_game/app/services/ai_manager/manager.rb` and `galaxy_game/app/services/ai_manager/system_orchestrator.rb`.
+- `LocationOperationsCoordinatorJob` and `LocationOperationsJob`, including their enqueue and rescheduling paths.
+- `SafetyNetLogisticsJob` as a separate documented logistics path.
+- `GameSimulationJob` and the relevant game-time initializer/configuration as possible clock/scheduling context.
+- `galaxy_game/config/initializers/zzz_ai_manager.rb` as a documented load-path lead.
+
+Treat these as leads from the wiki, not proof that the files, call sites, or behavior remain unchanged in the checkout. Verify exact paths and current contents before relying on them. Also inspect relevant scheduler/deployment configuration (for example, Sidekiq schedule/configuration, initializers, Procfile or deployment process definitions, and any checked-in cron/scheduler configuration that actually exists). Do not invent missing files.
+
+### Credentials
+
+N/A. No credentials, database access, or live service access are required or authorized.
+
+## Optional: Status Synthesis / Evidence Report (Required for this task)
+
+Create one Markdown evidence report:
+
+`projects/galaxyGame/summaries/2026-12-09-ARCHITECTURE-AI-MANAGER-RUNTIME-LIFECYCLE.md`
+
+Record the report locally during the investigation. Do not commit or push it without satisfying the Review Gate and receiving the required human authorization.
+
+The report must contain:
+
+- Target application repository, actual branch, HEAD commit, and initial worktree state.
+- Step 0 task-move evidence and YAML status change.
+- Wiki pages and project guidance read, with the exact revision/commit where available.
+- Search commands, inspected directories/configuration categories, and exact negative-search boundaries.
+- Source evidence using repository-relative paths and line numbers.
+- A concise lifecycle diagram and call-site/entry-point table.
+- Verified production paths, test/manual/Rake-only paths, and Admin/pre-player entry points kept distinct.
+- The ownership map and unresolved items described under Required Investigation.
+- Any genuine code/documentation conflict and the corresponding NEEDS_REVIEW entry, if one is warranted.
+- Follow-up recommendations as a list only. Do not create follow-up task files.
+
+## 🔴 REVIEW GATE — STOP BEFORE COMMITTING (MANDATORY)
+
+You MAY NOT commit, push, or mark any task step as complete until BOTH conditions are met:
+
+1. A reviewer has issued a GO disposition for the completed work.
+2. The human has explicitly authorized the particular Git operation. Commit and push require separate authorization; authorization to commit does not imply authorization to push.
+
+Complete the investigation and preserve the report first. Then stop for review. If the disposition is REVISE or STOP, do not proceed to commit, push, task completion, or another task. The reviewer does not commit directly.
+
+## Problem Statement
+
+The current implementation's production entry point and ownership of AI Manager advancement remain unverified. The wiki describes a per-tick Manager entry point, optional system-wide orchestration, and a separate Sidekiq job path, but the complete application boot → game-time advancement → AI Manager decision → delegated work → result-reconciliation chain has not been established.
+
+The investigation must determine what the current checkout actually does, what it does not demonstrate, and where current behavior differs from established intent. It must not fill gaps by selecting a new architecture.
+
+## Files Involved
+
+### Primary source areas — inspect, do not edit
+
+| Source area / known lead | Purpose |
+|---|---|
+| `galaxy_game/app/services/ai_manager/manager.rb` | Manager construction and `advance_time` behavior; verify exact current path |
+| `galaxy_game/app/services/ai_manager/service_coordinator.rb` and related coordinator/orchestrator files | Per-settlement mission lifecycle and service-state coordination; verify exact current paths |
+| `galaxy_game/app/services/ai_manager/system_orchestrator.rb` | Inter-settlement orchestration and Manager injection/call sites |
+| `galaxy_game/app/services/ai_manager/shared_context.rb` | Lifetime, state storage, and persistence/restore usage |
+| `galaxy_game/app/jobs/location_operations_coordinator_job.rb` and `location_operations_job.rb` | Separate Sidekiq coordination and delegated operations path |
+| Relevant game-time job, initializer, and scheduling/deployment configuration | Boot, recurring advancement, initial enqueue, and rescheduling |
+| Relevant Admin/pre-player controllers/services | Whether supported Admin operations enter the authoritative simulation path |
+
+The table identifies investigation targets, not an exhaustive or pre-verified file list. Add only directly relevant paths discovered during the bounded trace.
+
+### Reference files — read, do not edit
+
+- `docs/wiki/services/ai_manager.md`
+- `docs/wiki/engineering/game_time_and_simulation_loop.md`
+- `docs/wiki/ui/03_admin_and_ai_manager.md`
+- `projects/galaxyGame/README.md`
+- `projects/galaxyGame/SESSION_GUIDANCE.md`
+- `projects/galaxyGame/status.md`
+- `projects/galaxyGame/tasks/drafts/ai-manager/README.md`
+- `projects/galaxyGame/NEEDS_REVIEW.md` — read its append/update rules before any permitted entry.
+
+No application code, schema, JSON, runtime configuration, scheduler, job, or wiki file is to be edited.
+
+## Implementation Steps
+
+No implementation is authorized. Perform these investigation steps in order.
+
+### Step 0 — Move task to active and record repository identity
+
+Follow the Agent Dispatch Interface above. From the agent-tasks repository root:
+
+- Record `git status --short` for the task and relevant project files before changing anything.
+- Verify the source task is tracked.
+- Move it with `git mv` to `projects/galaxyGame/tasks/active/01-manager-runtime-entrypoint-review.md`.
+- Change YAML `status: draft` to `status: active`; keep `resume: false`.
+- Verify the source is absent, the destination is tracked, and exactly one task file exists.
+- Record the commands and outputs in the evidence report.
+
+In the GalaxyGame checkout, record `git rev-parse --show-toplevel`, `git branch --show-current`, `git rev-parse HEAD`, and `git status --short`. Confirm the checkout is `trmccormick/galaxyGame`. Preserve any pre-existing work; do not clean, stash, reset, or overwrite it.
+
+### Step 1 — Establish the current source and intent baseline
+
+Read the linked wiki pages and project guidance. Identify which statements are:
+- established owner intent;
+- current code observations from the dated wiki review;
+- proposed direction or unresolved design questions.
+
+Do not treat a DIRECTION page as a concrete class/job mandate. Record the exact application commit being inspected so later findings are reproducible.
+
+### Step 2 — Trace Manager construction and per-settlement lifecycle
+
+Search the current checkout for:
+
+- all construction sites for `AIManager::Manager`;
+- all direct and indirect invocations of `Manager#advance_time`;
+- all relevant callers, wrappers, callbacks, controllers, services, initializers, and scheduled entry points;
+- object creation and lifetime across successive game-time advances;
+- how the target settlement/entity is selected and whether the path is per-settlement, shared, or otherwise scoped.
+
+Classify each call site as production, Admin/pre-player, test, manual script, or Rake/demo. A spec or manual/Rake call is not a production caller. Trace through the actual caller chain far enough to establish who invokes it and under what conditions. If no production path is found, record the exact commands, directories, configuration categories, and revision searched; state the bounded negative result rather than claiming universal absence.
+
+### Step 3 — Trace game-time and scheduling entry points relevant to AI Manager
+
+Inspect the application boot and game-time advancement path only as far as needed to determine whether it enters AI Manager or schedules work that does.
+
+Inspect relevant:
+- Rails initializers and boot hooks;
+- game clock/tick or coordinated simulation runner;
+- Sidekiq queue and recurring schedule configuration;
+- job enqueue/reschedule callers;
+- checked-in process/deployment/cron configuration available in this checkout;
+- Admin/pre-player controls that request simulation advancement.
+
+Do not infer a missing scheduler from the absence of a Ruby enqueue call. Conversely, a job class or recurring schedule declaration alone does not prove it is activated in the deployed application. Record the evidence and any configuration that could not be inspected.
+
+### Step 4 — Trace the related asynchronous job path
+
+For the AI Manager-related jobs identified by the wiki and source search, trace only the relevant lifecycle:
+
+- initial enqueue or recurring schedule trigger;
+- job execution and downstream jobs/services it invokes;
+- retry, failure, duplicate-execution, and idempotency behavior where visible in source/config;
+- persisted task/mission/job state transitions;
+- how success, failure, partial completion, and resulting state changes are reconciled into authoritative settlement/game state and made visible to subsequent AI decisions.
+
+Do not audit unrelated jobs or redesign the job framework. Preserve the established distinction between lightweight simulation-time checks and substantive asynchronous work.
+
+### Step 5 — Map ownership without choosing an architecture
+
+Provide an evidence-backed owner/status for each responsibility:
+
+1. Per-settlement strategic evaluation.
+2. Recurring simulation-time checks and condition/event evaluation.
+3. Asynchronous substantive work.
+4. Inter-settlement/system-wide coordination.
+5. Job completion, failure, and partial-result reconciliation into authoritative state.
+
+For each, identify the current code owner and caller if verified; otherwise mark it unresolved. Distinguish `Manager`, `ServiceCoordinator`, `ServiceOrchestrator`, and `SystemOrchestrator`. Do not decide whether an orchestrator should be injected, shared, or instantiated per settlement.
+
+### Step 6 — Compare findings with documented intent
+
+Compare actual evidence with the three linked wiki pages. Separate:
+- implementation that matches established intent;
+- implementation that is incomplete or absent relative to established intent;
+- documentation that is stale or contradicted by current code;
+- questions that remain owner decisions because intent is missing or ambiguous.
+
+Do not edit the wiki. If a genuine code/wiki or wiki/wiki conflict is found, append one concise entry at the end of `projects/galaxyGame/NEEDS_REVIEW.md`, following that file's editing rules exactly. Do not reorder, merge, rewrite, or resolve existing entries. Do not add an entry for an ordinary implementation gap or an unverified search result; record those in the report instead. If no genuine conflict exists, do not change NEEDS_REVIEW.md.
+
+### Step 7 — Complete the evidence report and handoff
+
+Produce the lifecycle diagram, call-site table, ownership map, evidence/search record, unresolved questions, and smallest recommended follow-up actions in the required report. Follow-up work may be recommended, but **do not create task files**, promote any draft, or select the next task. The human controls work selection.
+
+## Required Investigation
+
+The final report must answer, with source evidence or an explicit unresolved status:
+
+- What currently constructs `AIManager::Manager` in normal production execution, if anything?
+- What actually invokes `advance_time`, and what is the invocation cadence/trigger?
+- What is the Manager object's lifetime and settlement scope?
+- What is the actual boot → game-time → AI Manager entry path?
+- What separately schedules and executes the location-operation jobs?
+- Where do `SystemOrchestrator` and `ServiceOrchestrator` enter, and who owns their lifetimes?
+- How are delegated job results and failures reconciled into authoritative state?
+- Which paths are production, Admin/pre-player, test, manual, or Rake/demo only?
+- What relevant scheduler/deployment configuration was inspected, and what remains outside the checkout/evidence boundary?
+- Which findings agree with the canonical wiki, and which genuine conflicts require owner review?
+
+## Acceptance Criteria
+
+- [ ] The application repository identity, branch, HEAD commit, and initial worktree state are recorded.
+- [ ] The current Manager constructor and `advance_time` call sites are traced or the exact bounded search coverage and unresolved result are recorded.
+- [ ] Production, Admin/pre-player, test, manual, and Rake/demo paths are explicitly distinguished.
+- [ ] Manager construction, target settlement scope, and object lifetime are traced or explicitly unresolved.
+- [ ] Relevant game-time entry points, initial job enqueue, recurring scheduling, and deployment/scheduler configuration are inspected; negative findings state exactly what was searched.
+- [ ] The relevant location-operation job enqueue/execution/retry/failure/reconciliation path is traced or explicitly unresolved.
+- [ ] The five responsibility areas in Step 5 have evidence-backed owners or explicit unresolved statuses.
+- [ ] The report distinguishes established Sidekiq intent from current implementation and preserves the lightweight-check versus asynchronous-work boundary.
+- [ ] Findings are cited with repository-relative paths and line numbers; search commands and meaningful negative results are recorded.
+- [ ] The three linked wiki pages are compared against current code without treating DIRECTION as a class-level implementation mandate.
+- [ ] Any genuine code/wiki conflict is appended to NEEDS_REVIEW.md under its existing rules; otherwise that file remains unchanged.
+- [ ] One synthesis/evidence report exists at the specified path and contains the lifecycle diagram, call-site table, ownership map, limitations, and recommended next actions.
+- [ ] No application code, schema, JSON, runtime configuration, scheduler, job, or wiki file was changed; no live app, database, or Sidekiq execution occurred.
+- [ ] No follow-up task files were created, no other draft was selected, and no architecture decision or implementation was made.
+
+## Stop Conditions — escalate to the human if
+
+- The checkout is not the intended `trmccormick/galaxyGame` repository or the relevant source/configuration cannot be accessed.
+- A required path or source tree is missing such that the lifecycle cannot be meaningfully inspected.
+- The worktree contains changes that make the target revision ambiguous; preserve them and report the issue rather than cleaning or overwriting anything.
+- Completing the investigation would require starting the app, accessing/mutating the database, invoking Sidekiq, advancing simulation time, or making an architectural choice.
+- A genuine owner decision is needed. In this case, finish the evidence report with the question explicitly unresolved; do not stop merely because the answer is unknown.
+- The task would expand into a general job-system audit or implementation effort.
+
+## Commit Instructions
+
+No commit or push is authorized by this task itself. Any report or permitted NEEDS_REVIEW.md change must first pass the Review Gate. The human must separately authorize commit and push. Use only specific file paths; never stage unrelated or pre-existing changes.
+
+## Documentation
+
+- [x] No GalaxyGame wiki changes authorized.
+- [ ] Append a concise entry to `projects/galaxyGame/NEEDS_REVIEW.md` only if Step 6 identifies a genuine code/wiki or wiki/wiki conflict; otherwise leave it unchanged.
+- Record documentation gaps and proposed wiki corrections in the evidence report only. Do not edit the wiki or create documentation tasks.
 
 ## Dependencies
 
-**Blocked by:** None. This is a read-only lifecycle investigation.
-**Blocks:** Any decision to wire or consolidate the production AI Manager lifecycle.
-**Related:** Draft 02 may be investigated in parallel; this task does not authorize implementation.
+**Blocked by**: none — this is a bounded source/configuration investigation.  
+**Blocks**: none — it informs later human decisions but does not authorize runtime wiring.  
+**Related tasks**: `02-strategy-state-contract.md` (separate investigation; the workstream README allows it to proceed independently; this task does not authorize or dispatch it).
 
-## Draft review notes
+## Workstream / Phase Context
 
-- This task is a source-backed investigation only. Its output should identify verified entry points and unresolved deployment/runtime questions, not prescribe a new scheduler or force all work into Sidekiq.
+**Workstream folder**: `projects/galaxyGame/tasks/drafts/ai-manager/`  
+**Workstream README**: `projects/galaxyGame/tasks/drafts/ai-manager/README.md`  
+**Feature branch**: N/A — this is a planning/investigation draft, not an implementation phase; the folder does not create a feature branch.  
+**Base/integration branch**: N/A.
+
+The README documents the numbered draft filenames and this project-specific staging location. Preserve that convention while the task remains in this workstream. If approved, the final checker and human follow the documented promotion path; the current README says standalone approved tasks normally move to `tasks/backlog/current/` unless the owner establishes another active location.
+
+## Development and Review Path
+
+**Task type**: read-only architecture/runtime investigation; no application implementation.  
+**Development branch**: N/A for the GalaxyGame application; inspect and record the actual current checkout branch.  
+**Local verification**: static source/configuration inspection and reproducible search commands only.  
+**Development VM review**: N/A; do not start or alter a running environment.  
+**Review confirmation**: human reviews the evidence report and any NEEDS_REVIEW entry.  
+**PR target**: N/A unless the human later authorizes a documentation-only change through the normal workflow.
+
+## Progress / Resume
+
+*Updated by the session whenever it stops before the task is finished (SESSION_CLOSEOUT.md section 2a).*
+
+- **Done so far**: Draft revised against independent Perplexity review; repository/wiki paths and workstream exception checked.
+- **Next step**: Human review and, if approved, authorized dispatch for the bounded investigation.
+- **Last verified fact (with command)**: Agent Dispatch Interface compared line-by-line with TASK_TEMPLATE.md after documented substitutions; exact match (54 lines).
+- **Local-only commits (`git log --oneline origin/main..HEAD`)**: N/A — planning task; record if applicable at execution.
+- **Owning session / window label**: Human-directed planning session.
+
+---
+
+## Completion Report
+
+*Filled in by the investigating agent after completion.*
+
+**Completed by**: [agent/session]  
+**Completion date**: YYYY-MM-DD  
+**Test result**: N/A — no code or runtime tests are authorized.  
+**Evidence basis**: Direct static inspection of the identified GalaxyGame checkout; include repository revision and any supplied-only evidence separately.
+
+### What was changed
+- Evidence report: `projects/galaxyGame/summaries/2026-12-09-ARCHITECTURE-AI-MANAGER-RUNTIME-LIFECYCLE.md`.
+- NEEDS_REVIEW.md: state whether one qualifying entry was appended or no change was warranted.
+
+### Issues discovered
+[Verified runtime gaps, documentation conflicts, evidence limits, and unresolved owner decisions.]
+
+### Follow-up tasks needed
+[List the smallest recommended follow-up tasks only. Do not create task files.]
+
+### Lessons learned
+[What the runtime trace establishes for later AI Manager work.]
+
+---
+
+## Handoff Summary
+
+HANDOFF SUMMARY: AI Manager runtime lifecycle investigation | source-backed report and any qualifying NEEDS_REVIEW entry | human reviews findings and selects any next work.
 
 
-## 🟡 DRAFT STATUS NOTE (for tasks in tasks/backlog/drafts/)
+## 🟡 DRAFT STATUS NOTE (project-specific draft staging)
 
 **This section applies ONLY if status: draft above.**
 
 This task is in draft status and awaiting independent review and the human's final review. It has NOT yet been approved for promotion or dispatch.
 
-**Current State**: In `tasks/backlog/drafts/` (committed only when the human directs)  
+**Current State**: `projects/galaxyGame/tasks/drafts/ai-manager/` — the documented project-specific draft staging location  
 **Next Step**: Independent review → human final review → final-pass handoff to the designated checker → checker verifies and promotes on PASS to `tasks/backlog/current/` by default, or to the applicable documented workstream/phase folder  
 **Do NOT dispatch implementation** until the designated checker has completed the authorized final pass and the task is in its approved backlog location with `status: backlog`. Approval does not itself dispatch or move the task to `active/`; it remains in backlog until the human dispatches it.
 
