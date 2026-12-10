@@ -1113,3 +1113,23 @@ Adds to the open questions above; no template or guardrail change is authorized 
 
 **Status**: OPEN. Tracy clarified that the exposure was likely caused by an agent and that the project's established standard is a gitignored local environment folder loaded by Docker Compose; the newly assembled setup should be brought back into line with that standard. Review and propose the code/configuration and agent-workflow safeguards before implementation. No credential rotation, file cleanup, history rewrite, or application configuration change has yet been performed.
 
+
+---
+
+### 2026-12-10 — Container image has json 3.2.0 with Rails 7.0.10: `to_json` raises `unknown keyword: quirks_mode`
+
+**What happened**: During StarSim SPEC-04 on the 2018 Mac (LIB-DCL-TRACYMK), `procedural_generator_spec.rb` ran 51 examples with 7 failures, before and after the SPEC-04 edit (identical). The documented Part 1 baseline recorded on the M4 was 51 examples with 0 failures.
+
+**Observed in**: `web` container: rails 7.0.10, activesupport 7.0.10, json 3.2.0. All seven fail in spec setup (spec lines 137 and 787) with `ArgumentError: unknown keyword: quirks_mode` from `JSON.generate` when `template_data.to_json` is called.
+
+**What I already checked**: the same failures before and after the SPEC-04 edit; the SPEC-04 contract examples are unaffected because they call `JSON.generate` directly.
+
+**What needs a second opinion**:
+1. Is json 3.x intended in this image? Rails 7.0 may not support it. Should Gemfile.lock pin json below 3?
+2. Do the M4 and 2018 Mac images differ in json version? (`bundle list | grep json` in each)
+3. Could `.to_json` calls in application code be affected in this container?
+
+**Priority**: MEDIUM.
+
+**Status**: OPEN. No Gemfile or image change is authorized by this entry.
+
