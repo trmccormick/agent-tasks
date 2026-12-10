@@ -90,6 +90,8 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 ## Prerequisites — READ FIRST (Sequential Order)
 
+**All paths in this section are relative to the agent-tasks repository root** (`trmccormick/agent-tasks`), except the GalaxyGame wiki paths explicitly identified in Context, which are relative to the GalaxyGame application repository root (`trmccormick/galaxyGame`).
+
 1. `rules/GUARDRAILS.md` — repository-wide execution and authorization rules.
 2. `projects/galaxyGame/README.md` — GalaxyGame domain and project context.
 3. `projects/galaxyGame/SESSION_GUIDANCE.md` — project-specific repository, path, and runtime cautions.
@@ -210,11 +212,11 @@ The investigation must determine what the current checkout actually does, what i
 
 | Source area / known lead | Purpose |
 |---|---|
-| `galaxy_game/app/services/ai_manager/manager.rb` | Manager construction and `advance_time` behavior; verify exact current path |
-| `galaxy_game/app/services/ai_manager/service_coordinator.rb` and related coordinator/orchestrator files | Per-settlement mission lifecycle and service-state coordination; verify exact current paths |
-| `galaxy_game/app/services/ai_manager/system_orchestrator.rb` | Inter-settlement orchestration and Manager injection/call sites |
-| `galaxy_game/app/services/ai_manager/shared_context.rb` | Lifetime, state storage, and persistence/restore usage |
-| `galaxy_game/app/jobs/location_operations_coordinator_job.rb` and `location_operations_job.rb` | Separate Sidekiq coordination and delegated operations path |
+| **GalaxyGame application repository** (`trmccormick/galaxyGame`): `galaxy_game/app/services/ai_manager/manager.rb` | Manager construction and `advance_time` behavior; verify exact current path |
+| **GalaxyGame application repository** (`trmccormick/galaxyGame`): `galaxy_game/app/services/ai_manager/service_coordinator.rb` and related coordinator/orchestrator files | Per-settlement mission lifecycle and service-state coordination; verify exact current paths |
+| **GalaxyGame application repository** (`trmccormick/galaxyGame`): `galaxy_game/app/services/ai_manager/system_orchestrator.rb` | Inter-settlement orchestration and Manager injection/call sites |
+| **GalaxyGame application repository** (`trmccormick/galaxyGame`): `galaxy_game/app/services/ai_manager/shared_context.rb` | Lifetime, state storage, and persistence/restore usage |
+| **GalaxyGame application repository** (`trmccormick/galaxyGame`): `galaxy_game/app/jobs/location_operations_coordinator_job.rb` and `location_operations_job.rb` | Separate Sidekiq coordination and delegated operations path |
 | Relevant game-time job, initializer, and scheduling/deployment configuration | Boot, recurring advancement, initial enqueue, and rescheduling |
 | Relevant Admin/pre-player controllers/services | Whether supported Admin operations enter the authoritative simulation path |
 
@@ -423,7 +425,7 @@ The README documents the numbered draft filenames and this project-specific stag
 **Evidence basis**: Direct static inspection of the identified GalaxyGame checkout; include repository revision and any supplied-only evidence separately.
 
 ### What was changed
-- Evidence report: `projects/galaxyGame/summaries/2026-12-09-ARCHITECTURE-AI-MANAGER-RUNTIME-LIFECYCLE.md`.
+- Evidence report: `projects/galaxyGame/summaries/YYYY-MM-DD-ARCHITECTURE-AI-MANAGER-RUNTIME-LIFECYCLE.md` (actual investigation date).
 - NEEDS_REVIEW.md: state whether one qualifying entry was appended or no change was warranted.
 
 ### Issues discovered
