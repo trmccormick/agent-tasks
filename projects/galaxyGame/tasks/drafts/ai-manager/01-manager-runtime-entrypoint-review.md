@@ -14,32 +14,32 @@ last_updated: 2026-12-09
 **This section is MANDATORY and NON-NEGOTIABLE. Do not edit, abbreviate, paraphrase, or summarize.**
 Agents receive this exact text as the startup contract. Every word matters.
 
-**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `GalaxyGame`, `galaxyGame`, `current` and `01-manager-runtime-entrypoint-review.md` when drafting the task. Use `current` as the default `current`; use the exact existing workstream/phase folder only when its README defines the sequence. Preserve any documented project-specific layout. At dispatch, the only substitution is `<agent-tasks>`. Change nothing else.
+**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `[project_name]`, `[project]`, `[BACKLOG_FOLDER]` and `[FILENAME]` when drafting the task. Use `current` as the default `[BACKLOG_FOLDER]`; use the exact existing workstream/phase folder only when its README defines the sequence. Preserve any documented project-specific layout. At dispatch, the only substitution is `<agent-tasks>`. Change nothing else.
 
 ```
 You are **Implementation Agent**.
 
 Project: GalaxyGame
-Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/current/01-manager-runtime-entrypoint-review.md.md
+Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/current/01-manager-runtime-entrypoint-review.md
 
 STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
   Run from the agent-tasks repository root.
 
   1. Inspect the source Git state:
-       git status --short -- projects/galaxyGame/tasks/backlog/current/01-manager-runtime-entrypoint-review.md.md
-       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/current/01-manager-runtime-entrypoint-review.md.md
+       git status --short -- projects/galaxyGame/tasks/backlog/current/01-manager-runtime-entrypoint-review.md
+       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/current/01-manager-runtime-entrypoint-review.md
      If the source is not tracked, stage the source first:
-       git add projects/galaxyGame/tasks/backlog/current/01-manager-runtime-entrypoint-review.md.md
+       git add projects/galaxyGame/tasks/backlog/current/01-manager-runtime-entrypoint-review.md
      Preserve all pre-existing changes; do not discard or overwrite them.
 
   2. Move the task:
-       git mv projects/galaxyGame/tasks/backlog/current/01-manager-runtime-entrypoint-review.md.md \
-              projects/galaxyGame/tasks/active/01-manager-runtime-entrypoint-review.md.md
+       git mv projects/galaxyGame/tasks/backlog/current/01-manager-runtime-entrypoint-review.md \
+              projects/galaxyGame/tasks/active/01-manager-runtime-entrypoint-review.md
 
   3. Verify the move:
        git status --short
-       git ls-files --error-unmatch projects/galaxyGame/tasks/active/01-manager-runtime-entrypoint-review.md.md
-       test ! -e projects/galaxyGame/tasks/backlog/current/01-manager-runtime-entrypoint-review.md.md && test -f projects/galaxyGame/tasks/active/01-manager-runtime-entrypoint-review.md.md
+       git ls-files --error-unmatch projects/galaxyGame/tasks/active/01-manager-runtime-entrypoint-review.md
+       test ! -e projects/galaxyGame/tasks/backlog/current/01-manager-runtime-entrypoint-review.md && test -f projects/galaxyGame/tasks/active/01-manager-runtime-entrypoint-review.md
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
   4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
@@ -53,7 +53,7 @@ LIFECYCLE: backlog → active → completed
   - New/untracked file: git add the source first, then git mv the source to the destination.
   - Never use plain mv or cp for task lifecycle moves.
   - Never leave stale copies in the source folder.
-  - Verify with: find agent-tasks/projects/galaxyGame/tasks -name "01-manager-runtime-entrypoint-review.md.md"
+  - Verify with: find agent-tasks/projects/galaxyGame/tasks -name "01-manager-runtime-entrypoint-review.md"
     Exactly ONE result should exist. Record this output in the synthesis/evidence report.
 
 READ FIRST (after Step 0), in this order:
