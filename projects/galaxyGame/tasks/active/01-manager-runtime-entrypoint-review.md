@@ -419,29 +419,42 @@ The README documents the numbered draft filenames and this project-specific stag
 
 *Filled in by the investigating agent after completion.*
 
-**Completed by**: [agent/session]  
-**Completion date**: YYYY-MM-DD  
+**Completed by**: Implementation Agent (Qwen3)  
+**Completion date**: 2026-12-10  
 **Test result**: N/A — no code or runtime tests are authorized.  
-**Evidence basis**: Direct static inspection of the identified GalaxyGame checkout; include repository revision and any supplied-only evidence separately.
+**Evidence basis**: Direct static inspection of GalaxyGame checkout at `trmccormick/galaxyGame`, branch `main`, HEAD `e340824f30c9dff365481288a89724c03773d18e`. All searches bounded to tracked source in the working tree; deployment configuration outside the checkout is noted as outside boundary.
 
 ### What was changed
-- Evidence report: `projects/galaxyGame/summaries/YYYY-MM-DD-ARCHITECTURE-AI-MANAGER-RUNTIME-LIFECYCLE.md` (actual investigation date).
-- NEEDS_REVIEW.md: state whether one qualifying entry was appended or no change was warranted.
+- Evidence report: `projects/galaxyGame/summaries/2026-12-09-ARCHITECTURE-AI-MANAGER-RUNTIME-LIFECYCLE.md`
+- NEEDS_REVIEW.md: Two qualifying entries appended (Conflict 1: Manager as governor with zero production construction; Conflict 2: coordinated simulation vs resource-consumption-only tick). Conflict 3 retained in evidence report only.
 
 ### Issues discovered
-[Verified runtime gaps, documentation conflicts, evidence limits, and unresolved owner decisions.]
+1. **AIManager::Manager has zero production instance construction.** The class is fully implemented (74 service files) but never instantiated outside specs and test scripts. The only production entry into the Manager class is the class method `fulfill_material_request` (manager.rb:264), called from material request escalation paths, which delegates to Manufacturing and does not invoke strategic evaluation or advance_time.
+2. **The only active production tick path** is GameSimulationJob -> Game#advance_by_days -> settlement resource consumption. AI Manager strategic decision-making does NOT participate in this chain. The tick path has no hidden hook that reaches AI Manager code — confirmed by exhaustive grep of app/ for any cross-reference between Game/Simulation and AIManager classes.
+3. **SystemOrchestrator, ServiceOrchestrator, ServiceCoordinator** all have zero or dead-chain construction in production. SystemOrchestrator: 0 callers. ServiceOrchestrator: constructed only inside Manager (dead chain). ServiceCoordinator: 3 app/ matches (Manager, SettlementManager, TaskExecutionEngineV2) — all dead chains since Manager never constructed.
+4. **LocationOperationsCoordinatorJob** has no initial enqueue source in the repository; may be triggered by external scheduler not in tracked source.
+5. **SafetyNetLogisticsJob** has a live production caller (expansion_manager_service.rb:131) but is conditional on expansion events, not game tick.
+6. **Admin Dashboard** is read-only — no simulation control actions exist in the current controller.
 
 ### Follow-up tasks needed
-[List the smallest recommended follow-up tasks only. Do not create task files.]
+1. Verify whether LocationOperationsCoordinatorJob initial enqueue exists in deployment configuration (sidekiq-cron.yml, docker-compose environment, or external process).
+2. Determine whether the absence of AIManager::Manager.new in production is intentional (future work) or an implementation gap requiring a wiring initializer.
+3. Assess whether GameSimulationJob's 1-minute interval produces meaningful days_to_simulate values given the current seconds_per_game_day setting.
+4. Confirm whether Admin simulation controls are implemented in an uncommitted branch or remain future work.
+5. Establish the authoritative coordinated simulation path that integrates AI Manager strategic evaluation with the recurring GameSimulationJob tick.
+6. Owner decision: Should SystemOrchestrator be injected into Manager at construction time, or resolved via a service locator/inversion mechanism?
 
 ### Lessons learned
-[What the runtime trace establishes for later AI Manager work.]
+- Class presence does not establish production wiring; zero instance constructions for a fully-implemented class is a genuine gap that the wiki itself has started to acknowledge.
+- The GameSimulationJob tick path (initializer -> self-scheduling loop -> Game model) is a complete, verifiable chain that operates entirely outside AI Manager.
+- Sidekiq job classes can exist with no initial enqueue source in tracked source — deployment configuration must be inspected separately.
+- ServiceOrchestrator and ServiceCoordinator construction inside Manager creates dead chains when Manager itself has no production caller; self-construction by other services (TaskExecutionEngineV2) produces uncoordinated instances.
 
 ---
 
 ## Handoff Summary
 
-HANDOFF SUMMARY: AI Manager runtime lifecycle investigation | source-backed report and any qualifying NEEDS_REVIEW entry | human reviews findings and selects any next work.
+HANDOFF SUMMARY: AI Manager runtime lifecycle investigation | source-backed report at `projects/galaxyGame/summaries/2026-12-09-ARCHITECTURE-AI-MANAGER-RUNTIME-LIFECYCLE.md` and two NEEDS_REVIEW entries appended | Investigation complete, stopped cleanly at Review Gate with reviewer GO. Human reviews findings, selects any next work. No follow-up task files created. No application code, configuration, or wiki files changed.
 
 
 ## 🟡 DRAFT STATUS NOTE (project-specific draft staging)
