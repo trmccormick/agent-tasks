@@ -1,0 +1,93 @@
+---
+title: "Connect AI Manager Status and Operations Activity to Live Game Data"
+status: draft
+priority: HIGH
+type: integration
+project: galaxy-game-ui
+created: 2026-12-10
+---
+
+# Connect AI Manager Status and Operations Activity to Live Game Data
+
+## Objective
+
+Wire the existing Galaxy Game UI status and Admin AI Manager views to authoritative operational data from the main GalaxyGame application.
+
+The landing page is the concise public-facing status summary. The Admin AI Manager workspace is the operator's detailed view into what the NPC-run industry is doing. Both must reflect the same underlying simulation and AI Manager activity; neither view may invent activity or become an authority for game state.
+
+This task is about integrating and presenting existing capabilities, not designing a second AI Manager, a parallel event system, or a new logging subsystem.
+
+## Owner-confirmed operating intent
+
+The AI Manager operates NPC-controlled industry, not merely a strategy selector. Its responsibilities include building and staffing NPC operations, processing NPC units, making and executing decisions, managing settlements and their economies, handling imports/exports and logistics, operating harvesting fleets, arranging launches and returns, coordinating maintenance and repairs, and expanding operations as the simulation develops.
+
+Luna is the immediate operational target. The UI integration should first make the Luna operating cycle observable, while preserving the same presentation and data approach for later operations such as Venus harvesting, fleet operations, and expansion.
+
+## Existing UI to preserve and connect
+
+Inspect and reuse the current implementation in the galaxy-game-ui repository, including at minimum:
+
+- Landing page Galaxy Status cards and Recent AI Activity.
+- Admin AI Manager Operations Overview.
+- Admin AI Manager Decision Log.
+- Task Workbench and its execution/activity views.
+- Mission monitor, mission detail, chronological activity log, and run history.
+
+Do not create replacement screens or duplicate logs until the existing views and navigation have been reconciled against the current code.
+
+## Required investigation and integration
+
+1. Inspect the current UI controllers, views, routes, JavaScript, service adapters, fixtures, and existing status/decision/activity representations. Identify which screens share data and where mock data is currently supplied.
+2. Inspect the main GalaxyGame API and authoritative runtime/event sources. Identify which records represent:
+   - Manager decisions and rationale;
+   - NPC/unit assignments and work;
+   - task and mission execution progress;
+   - launches, returns, deliveries, imports, exports, and repairs;
+   - operational warnings, failures, retries, and completed outcomes;
+   - system/economy/expansion status summaries.
+3. Reuse existing authoritative APIs and domain records where available. Do not assume endpoint names, response schemas, event names, or a transport mechanism. Do not read main-game database tables directly from the UI application.
+4. Define the smallest shared UI-facing data contract from verified source data. If the main application does not yet expose required information, record the exact source gap and owning repository in the appropriate review register; do not fabricate an endpoint or substitute UI-generated events.
+5. Connect the landing page to concise, current status and a limited recent-activity subset.
+6. Connect the Admin AI Manager workspace to the full chronological operational activity stream and the existing detailed decision/execution views. The full stream must cover Manager decisions and the resulting NPC/simulation events across operations, not only one mission's log.
+7. Make the relationship between decision, requested action, execution, and authoritative outcome clear. A request or queued job must not be displayed as completed work. Include timestamps and useful links to the related system, unit/asset, task, mission, or operation when the source provides them.
+8. Use the update mechanism supported by the actual API/runtime. Do not assume WebSockets, server-sent events, or polling until the current architecture is inspected. Keep UI refresh cadence separate from simulation/game-time advancement.
+9. Preserve explicit loading, empty, stale, and error states. Clearly distinguish any remaining mock fixtures from live data; remove mock labels only when the data is genuinely live.
+
+## Acceptance criteria
+
+- Landing-page status and recent activity are sourced from the main game's authoritative API, not hardcoded fixtures.
+- Admin AI Manager can inspect the full available operational activity stream across the selected operating scope, with newest/oldest navigation or appropriate bounded history behavior.
+- Decision, execution, and outcome are distinguishable; pending or failed work is never presented as successful.
+- Existing Overview, Decision Log, Workbench, and Mission Monitor views are reused and linked coherently rather than duplicated.
+- Luna's live operating activity can be followed from a Manager decision through NPC/task execution to a verified state change or an explicit failure/block.
+- The same event/data contract can represent later Venus harvesting, fleet launches/returns, deliveries, repairs, and expansion without a Venus-only or Luna-only UI implementation.
+- API failures, unavailable event sources, stale data, empty history, and authorization failures are represented honestly.
+- Verification uses real API responses or a controlled integration test against the main app; fixture-only screenshots do not satisfy live integration acceptance.
+
+## Boundaries
+
+- UI repository scope: inspect and connect the existing UI to verified main-game API contracts.
+- Do not implement AI Manager decision-making, NPC orchestration, mission/task effects, economy transactions, or simulation event production in this UI task.
+- Do not add a parallel UI-owned event/logging backend or connect directly to main-game tables.
+- Do not invent endpoint contracts or decide the main game's event architecture from the UI repository.
+- Do not redesign the Admin AI Manager workspace or landing page absent a demonstrated gap in the existing views.
+- Do not expand this into player-facing AI Manager work.
+- Do not commit, push, or dispatch implementation without the required owner approval.
+
+## Dependencies and coordination
+
+- The main GalaxyGame runtime must expose authoritative Manager decisions and operational outcomes. The current AI Manager runtime lifecycle investigation and its findings are relevant inputs; verify their latest status before implementation.
+- The main GalaxyGame API contract and authorization boundary must be reviewed before wiring the UI.
+- Coordinate cross-repository gaps through the relevant NEEDS_REVIEW registers. Keep backend event production/runtime wiring separate from UI consumption.
+- Luna V2 mission/profile and blueprint work remains the current deployment work. This task must not duplicate or interrupt that work; it is a draft integration task for when the live data source is available.
+
+## Required handoff
+
+Report:
+- existing views and components reused;
+- exact authoritative API/source fields consumed;
+- event/update transport and refresh behavior, with evidence;
+- mock data removed or retained and why;
+- unavailable source fields/endpoints recorded for the main-game owner;
+- integration test evidence for a Luna decision-to-outcome sequence;
+- any remaining gaps before the landing and Admin views can be called live.
