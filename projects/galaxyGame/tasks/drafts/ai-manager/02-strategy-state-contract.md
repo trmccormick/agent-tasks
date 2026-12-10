@@ -79,7 +79,6 @@ This is the startup contract — every element is required.
 
 Everything else (details, gotchas, acceptance criteria, implementation steps) is in the sections below.
 The dispatch interface above is ONLY the bootstrap instructions.
-
 ---
 
 # Align the AI Manager decision-state contract
