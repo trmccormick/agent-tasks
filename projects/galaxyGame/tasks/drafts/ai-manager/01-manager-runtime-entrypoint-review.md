@@ -102,7 +102,7 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 The canonical AI Manager wiki records `AIManager::Manager#advance_time` as the intended per-game-tick entry point, but the 2026-12-09 source review did not find a production Manager constructor or tick caller. It also records that the default Manager initializer does not inject `SystemOrchestrator`, while location-operation Sidekiq jobs form a separate execution path. The task is to establish the **actual current lifecycle and ownership** from the application checkout, then compare those findings with documented intent.
 
-This is a bounded, read-only planning investigation. It does not authorize runtime wiring, architecture selection, implementation, or expansion of the AI Manager workstream. The current project status keeps AI Manager implementation behind the required deployment progression; this investigation does not change that order.
+This is a bounded source/configuration investigation with tightly limited documentation outputs. It does not authorize runtime wiring, architecture selection, application implementation, or expansion of the AI Manager workstream. The current project status keeps AI Manager implementation behind the required deployment progression; this investigation does not change that order.
 
 **Relevant Architecture Docs — read before starting:**
 
