@@ -45,3 +45,7 @@ C2 (Catalog Data Wiring) is already completed and archived under tasks/completed
 ## Deferred catalog index image resolution
 
 The 2026-10-13 index-image task is preserved at review/deferred-cleanup/2026-10-13-HIGH-BUGFIX-CATALOG-INDEX-IMAGE-RESOLUTION.md. Its Phase 1 synthesis correctly stopped: the current index derives a PNG path from the blueprint-relative JSON path rather than resolving the B2 catalog_render representation. Do not implement until deterministic blueprint-to-asset identity, runtime metadata availability, primary render selection, and image-serving containment are approved. Do not use filename inference, files.first, or RH-400-specific mapping.
+
+## Deferred catalog identity contract
+
+The 2026-10-16 architecture research task is preserved at review/deferred-cleanup/2026-10-16-HIGH-ARCHITECTURE-CATALOG-BLUEPRINT-ASSET-IDENTITY.md. B2 treats blueprint_id and AssetRegistry asset_id as distinct identities. Current code references a missing find_asset_by_blueprint_id method and has only an RH-400-specific fallback. No general mapping contract is approved. Revisit after the gameplay/UI/asset capability work is prioritized; define ownership, storage, uniqueness, and missing/ambiguous behavior before implementing catalog index/detail image resolution. Never infer the mapping from filenames or naming similarity.
