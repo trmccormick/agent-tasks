@@ -78,6 +78,10 @@ the work order or authorize additional concurrent tasks.
 - Prefer existing blueprint, variant, operational-data, lookup, build, and assembly patterns. Do not introduce bespoke schema or simulation architecture merely to represent an item or fit.
 - A draft JSON record is not an approved design merely because it has been written.
 
+## Robot blueprint review references
+
+- [CAR-300 physical-property discrepancy — reference for Claude](./REFERENCE-CAR300-PHYSICAL-PROPERTY-MISMATCH-FOR-ROBOT-BLUEPRINT-REVIEW.md) preserves the historical blueprint/operational-data mismatch and the December 9 handoff context. It is reference-only, not a dispatchable task. Claude should consult it during the already-planned CAR-300 / SMR-500 blueprint review, inspect the current local JSON, and determine whether the operational-data physical-properties block is stale duplication. Do not create a parallel task or assume the historical values are authoritative.
+
 ## Current Claude session state
 
 Claude reports that `radiator_panel_bp.json` and `radiator_panel_data.json` have been created in a separate working copy. The corrected `advanced_computer_data.json` was delivered in chat but the session transcript explicitly says it was not saved on Tracy's side; its original file was not changed. Establish whether Tracy saved the proposed draft before reviewing it. The local JSON files are not in this task repository; verify their actual contents from the files Tracy supplies.
