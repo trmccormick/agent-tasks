@@ -33,3 +33,7 @@ Do not dispatch the old D2 as a verification-only task. Once the gameplay/UI/ass
 ## Deferred surface asset work
 
 The legacy D3 verification task is preserved at review/deferred-cleanup/2026-08-31-HIGH-DOCUMENTATION-ASSET-UI-D3-verify-surface-asset-integration.md. It is blocked by C5, which remains an uncompleted task in review/asset-ui. B3 defines the intended separation: transparent surface sprites are distinct from catalog renders, and the renderer composes terrain/background. The existence of a concept sheet or sprite test does not prove integration. Revisit C5/D3 only after gameplay/UI/asset capability definition establishes this as a priority; D3 must follow an actual C5 implementation and inspect the resulting runtime path.
+
+## Deferred surface renderer implementation — C5
+
+The legacy C5 implementation task is preserved at review/deferred-cleanup/2026-08-31-MEDIUM-FEATURE-ASSET-UI-C5-implement-surface-asset-integration.md. The current SurfaceView still loads a fixed 16-image `/assets/unit_sprites/sprite_NN.png` set, leaves `KNOWN_ASSETS` empty, uses `sprite_index` from the unit grid, and defaults unit rendering off because the legacy sprites are placeholder-quality. It does not consume the B3 pre-computed surface manifest. D3 verification remains blocked until C5 is implemented. Revisit only after the gameplay/UI/asset capability-definition work is prioritized; do not enable or re-crop the legacy sprite set as a workaround.
