@@ -17,7 +17,7 @@ The first shell-printing implementation was intentionally narrow: print a protec
 ## Canonical references
 
 - Wiki: [Regolith Construction and Printed Enclosures](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/infrastructure/regolith_construction_and_printed_enclosures.md)
-- Preliminary history/code findings: [2026-12-11 recovery synthesis](../../../../summaries/2026-12-11-PRELIMINARY-REGOLITH-CONSTRUCTION-SYSTEM-RECOVERY.md)
+- Preliminary history/code findings: [2026-12-11 recovery synthesis](../../../summaries/2026-12-11-PRELIMINARY-REGOLITH-CONSTRUCTION-SYSTEM-RECOVERY.md)
 - Read-only review: [Intent recovery and readiness review](2026-12-11-HIGH-ARCHITECTURE-REGOLITH-CONSTRUCTION-SYSTEM-RECOVERY-AND-READINESS-REVIEW.md)
 
 ## Workflow
