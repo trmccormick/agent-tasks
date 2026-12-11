@@ -46,7 +46,7 @@ Read and classify, at minimum:
 - `summaries/2026-07-05-V2-DESIGN-REVIEW-FEEDBACK-FOR-GEMINI.md`, if present
 - `tasks/completed/2026-07/2026-07-06-HIGH-PROFILES-V2-CANONICAL-IMPLEMENTATION.md`, if present
 - `summaries/2026-07-07-HANDOFF-V2-MISSION-SYSTEM-TASK-CLEANUP.md`, if present
-- Current `SESSION_GUIDANCE.md), the existing package README and all three existing draft tasks.
+- Current `SESSION_GUIDANCE.md`, the existing package README and all three existing draft tasks.
 
 For each prior work item, record: original intent, actual files changed, claimed tests/Rake results, deferred steps, follow-up items, and whether current code still contains the result. Distinguish completed implementation from design intent and from test evidence. Do not reopen completed work simply because its original task is old.
 
@@ -157,7 +157,7 @@ This audit is the first evidence-gathering step for the `missions-v2-profile-loa
 
 - `2026-12-07-MEDIUM-ARCHITECTURE-MISSIONS-V2-AUTHORING-CONTRACT-AND-TEMPLATE.md`
 - `2026-12-07-MEDIUM-FEATURE-TASK-EXECUTION-ENGINE-V2-PROFILE-LOADER.md`
-- `2026-12-07-MEDIUM-ARCHITECTURE-MISSIONS-V2-PROFILE-DATA-CORRECTION.md)
+- `2026-12-07-MEDIUM-ARCHITECTURE-MISSIONS-V2-PROFILE-DATA-CORRECTION.md
 
 It also harvests the TaskExecutionEngineV2 portion of the HLT Prototype backend-readiness package; it does not replace the mining, robot, landing or overall prototype acceptance work.
 
