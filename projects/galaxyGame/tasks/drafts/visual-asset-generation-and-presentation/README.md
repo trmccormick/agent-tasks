@@ -37,3 +37,7 @@ The June 17 image-assets document has been moved to references/2026-06-17-LEGACY
 ## Generic surface-improvement overlays — reference only
 
 The July 13 proposal is preserved at references/2026-07-13-LEGACY-GENERIC-TERRAIN-IMPROVEMENTS.md. Its overlay inventory, tile sizing/stacking, Layer 3.5, faction tinting, asset paths, and terrain_data.improvements schema are not approved contracts. Reconcile any future design against Map Studio and the current settlement/structure/facility/unit hierarchy. Surface overlays present authoritative data; they do not create a second gameplay-object model or implement mechanics. No sprites are being generated from this reference now.
+
+## Historical Icon Bible proposal
+
+The July 19 Icon Bible is preserved at references/2026-07-19-LEGACY-ICON-BIBLE-PROPOSAL.md. Its color/shape rules, lighting, material library, tech-level appearance, manufacturing-origin treatments, animation/damage rules, L0–L5 complexity, and prompt template are not approved current standards. The companion global Asset Registry proposal is superseded. Use the RH-400 comprehensive reference and completed blueprints as current inputs; do not generate assets from the old prompt templates while the visual workstream is paused.
