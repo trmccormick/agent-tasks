@@ -1,19 +1,15 @@
-# Design Folder — UI/Rendering Tasks
+# Design Review Folder — Legacy Holding Area
 
-**Purpose**: Tasks related to UI design, rendering quality, visual systems, and canvas-based presentation. These tasks fall outside the phase5-9+ MVP structure because they are predominantly visual/UX concerns rather than simulation prerequisites.
+**Status: CLEARED — 2026-12-11**
 
-**Current Tasks** (1):
-- `2026-04-17-ADVANCED-CLAUDE-INVESTIGATE-TERRAIN-QUALITY.md` — GeoTIFF terrain loading and quality assessment (low priority, functional but cosmetic improvements needed)
+This folder no longer contains active review tasks. Its former entries were individually reviewed against the current GalaxyGame wiki and draft workstreams, then migrated to the appropriate destination:
 
-**Scope**:
-- Canvas rendering optimizations
-- UI/UX improvements (admin monitor, mapping interfaces)
-- Visual fidelity and aesthetic polish
-- Map and terrain display systems
+- **Current visual asset/UI candidates and historical references:** tasks/drafts/visual-asset-generation-and-presentation/
+- **Unresolved future design questions and deferred engineering candidates:** tasks/review/deferred-cleanup/
+- **Completed, superseded, or obsolete source tasks:** tasks/review/superseded/
 
-**Not in Scope**:
-- Simulation logic
-- Data processing for lunar operations
-- MVP prerequisites (Luna precursor, ISRU, deployment)
+The live wiki is the durable source of design intent. Historical task files are retained only where they provide useful provenance; they are not a second authority and should not be dispatched from their archived locations.
 
-**Status**: Parking area for backlog. Tasks here are not prioritized until all phase5-9+ work is complete.
+**Sequencing rule:** work follows the current deployment need and required capability, not arbitrary phase numbers. Do not restore this folder as a general backlog. New work should be captured in the relevant wiki page first, then a thin task draft should be created only when the owner has prioritized an actionable next step.
+
+No application code, JSON, blueprints, operational data, generated images, or UI assets were changed during this review.
