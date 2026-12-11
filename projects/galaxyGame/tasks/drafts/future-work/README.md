@@ -78,6 +78,10 @@ The group consolidates the survey-driven characterization audit and the optional
 
 The Phobos/Deimos outpost draft remains downstream. Do not assign fixed compositions or finalize extraction/processing manifests before survey findings can inform AI Manager planning.
 
+## Financial ledger and currency preparation
+
+The [financial-ledger workstream](financial-ledger/README.md) contains a focused future task to reconcile the in-situ savings conversion in `VirtualLedgerService` with the configured 1:1 USD/GCC peg. This is independent of the current HLT Prototype deployment gate and may be assigned as small background preparation when the owner selects it. It does not authorize a broader exchange-rate or Virtual Ledger redesign.
+
 ## Other StarSim-adjacent future work
 
 ### Wormhole generation and network systems
