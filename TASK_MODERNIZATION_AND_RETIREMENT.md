@@ -42,14 +42,18 @@ Reviewers assess the draft task(s) for intent preservation, scope, clarity, depe
 
 The `superseded/` directory is a transition and audit record, not a permanent archive of every historical task.
 
+- **GalaxyGame working retention standard:** review ordinary completed task files and ordinary session/research summaries after 180 days (six months). Conduct a lightweight housekeeping review quarterly. This is a review threshold, not an automatic deletion date.
+- Preserve architectural decisions, durable design intent, verified technical findings still relevant to the project, and material rationale in canonical wiki pages or concise decision records. These durable records do not expire on the six-month schedule.
+- **Legacy knowledge-harvesting exception:** records created before the wiki became the authoritative knowledge source must not be bulk-deleted or retired solely because they are old. Inventory and review them for missing requirements, decisions, technical discoveries, constraints, unresolved issues, and lessons. Harvest useful information into the wiki before deciding whether the source record can be retired.
+- A completed task or summary may be removed from the working tree only after its useful information and required completion evidence are preserved elsewhere, or after review establishes that it has no continuing value.
 - Keep a superseded task while it is needed to explain successor work, preserve a material decision/rationale, support an active review, or resolve an outstanding dependency.
-- At each scheduled backlog/maintenance review, identify superseded tasks whose successor tasks have been reviewed and whose rationale is already preserved in canonical documentation or a concise modernization record.
+- At each scheduled maintenance review, identify superseded tasks whose successor tasks have been reviewed and whose rationale is already preserved in canonical documentation or a concise modernization record.
 - Once no active workflow or historical need depends on the old task, remove it from the working task repository. Preserve only the useful information: core intent, reason for supersession, successor links, and decisions that are not already documented elsewhere.
 - Do not retain duplicate technical specifications merely for completeness. Canonical wiki pages and concise decision/history records are the long-term sources; obsolete task bodies are disposable.
 - Do not delete a task that is still referenced by an active task, unresolved review, open dependency, or project decision without first repairing those references.
-- Cleanup is a deliberate maintenance action by the human/planning owner, not an executor's incidental cleanup. Record what was removed in the relevant maintenance summary or status history.
+- Cleanup is a deliberate maintenance action by the human/planning owner, not an executor's incidental cleanup. Inventory first, propose bounded batches, obtain human approval, and record what was retired in the maintenance log.
 
-No fixed age threshold is imposed here. Age alone is not sufficient: use relevance and dependency status. The human may establish project-specific retention windows or cleanup cadence as the backlog grows.
+Age alone is never sufficient grounds for deletion. The 180-day threshold triggers review, not automatic removal.
 
 ## Required links and traceability
 
