@@ -6,7 +6,7 @@ These folders organize draft workstreams and legacy backlog material for review 
 - **Market Local Production** (`market-local-production/`) — reconcile local-production eligibility and NPC valuation with complete feedstock supply, imported-input landed costs, installed process capability, and regional inventory/logistics effects.
 
 - **TransitEngine Orbital Data** (`transit-engine-orbital-data/`) — repair JSONB orbital-key normalization, period-field reconciliation, and dynamic transfer-duration calculation without weakening topology checks or inventing transit values.
-- **Visual Asset Generation and Presentation** (`visual-asset-generation-and-presentation/`) — reconcile visual generation, asset delivery, and Catalog/Blueprint presentation; includes the focused catalog-image containment security sequence.
+- **Visual Asset Generation and Presentation** (`visual-asset-generation-and-presentation/`) — paused visual/UI workstream for visual generation, asset delivery, and Catalog/Blueprint presentation; actual generation follows completed blueprints and relevant StarSim data.
 
 
 ## Development workflow
