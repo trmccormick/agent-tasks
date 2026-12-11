@@ -1,5 +1,5 @@
 ---
-status: backlog
+status: review
 priority: HIGH
 type: refactor
 system_domain: CONTROLLERS | UNITS | OTHER
@@ -377,3 +377,20 @@ HANDOFF SUMMARY: transit_engine.rb refactored | transit specs passing | backlog 
 ## Current review addendum — 2026-12-06
 
 This task is **stale and not dispatchable as written**. The current `Mission::TransitEngine` has a Phase 1 topology-containment guard, and the current spec has dedicated topology characterization tests. The Dec 6 suite reports six failures in this spec area, whereas this task describes an older eight-failure baseline and a hardcoded-vs-dynamic mismatch. Do not follow the old instructions to revise numeric assertions until the exact six current failed examples and exception messages are captured from the local full-suite log. Re-triage the failures into topology, dynamic orbital-data characterization, and legacy helper/fallback expectations. Do not alter the transfer model or remove fixtures to force legacy route-table values. The read-only code findings are in [the Dec 6 RSpec triage report](../../summaries/2026-12-06-RSPEC-FAILURE-INVENTORY-TRIAGE.md).
+
+
+## Current review disposition — 2026-12-11 (HOLD / local failure evidence required)
+
+This task is stale and must not be dispatched or implemented as written.
+
+- The original task describes an older eight-example failure baseline and assumes the failures are caused by hardcoded transit-day assertions conflicting with dynamic orbital calculations.
+- The Dec 6 full-suite inventory reports six failures in `mission/transit_engine_spec.rb`, but the supplied evidence contains only the failed-file/count summary—not the six example descriptions, exception messages, backtraces, or random seed.
+- The current read-only code review recorded in [the Dec 6 RSpec failure inventory](../../summaries/2026-12-06-RSPEC-FAILURE-INVENTORY-TRIAGE.md) found that `calculate_transfer_window` applies a topology-containment guard before orbital-data lookup, dynamic calculation, fallback, or route-table behavior. The current spec already has topology characterization examples and deliberately avoids a numeric assertion for the dynamic Earth→Venus case.
+- Some legacy fixed-value helper/downstream assertions remain, but their presence does not establish that they are the six failing examples.
+- The relevant current wiki does not yet contain a durable TransitEngine contract page. The celestial-systems wiki describes system/body structure and wormhole connectivity, not the transfer-window calculation contract. Do not promote the old task's proposed numeric expectations into canonical design.
+
+**Required next evidence:** obtain the exact six failed example descriptions and their exception/backtrace output from the matching local test run, including the random seed and commit/environment context. Then classify each failure as (a) topology contract, (b) dynamic orbital-data characterization, or (c) legacy route-table/helper/fallback expectation. Confirm whether the affected behavior blocks actual mission transit before proposing implementation work.
+
+**Guardrails:** Do not modify the physical transfer model, delete orbital fixtures, force route-table fallback, or replace expected values with guessed Hohmann numbers merely to green the specs. Do not run the full suite as an agent action; the existing triage report says the overnight full-suite run is human-owned. Once the exact failures are available, create or update only the smallest focused draft justified by the runtime evidence.
+
+No application code or specs were changed during this review. This item remains in `review/current` because the required local failure evidence is not present in the remote repository snapshot.
