@@ -9,7 +9,7 @@ The first shell-printing implementation was intentionally narrow: print a protec
 ## Current status
 
 - **Owner intent migration:** already present in the GalaxyGame wiki.
-- **Historical task recovery:** preliminary findings recorded; read-only review remains.
+- **Historical task recovery:** consolidated into the wiki and one recovery synthesis; six fragmented June/August task and summary files retired from the working tree.
 - **Implementation audit:** one draft review task; not dispatched.
 - **Code/data changes:** none authorized or made.
 - **Implementation tasks:** none created. Do not derive them until the review identifies the actual gaps.
@@ -28,4 +28,4 @@ The first shell-printing implementation was intentionally narrow: print a protec
 4. Decide what is truly reusable and what remains tank-specific.
 5. Only after owner review, derive the smallest implementation tasks that support the deployment sequence.
 
-Completed task reports remain historical records. Keep this folder thin: wiki for durable intent, synthesis for evidence/recovery, and one review task as a pointer to the investigation. The folder is not a dispatch queue.
+Do not keep superseded task copies merely for history; Git history retains prior revisions. Keep this folder thin: wiki for durable intent, one synthesis for recovered evidence, and one review task for the remaining investigation. Do not split findings into additional tasks unless the review establishes a genuinely separate next action. This folder is not a dispatch queue.
