@@ -66,3 +66,16 @@ Keep comparisons narrow and change one factor at a time. Gemini's response is ex
 - [Catalog, Blueprint & Visual Asset Architecture](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/ui/06_catalog_blueprint_and_visual_assets.md)
 
 **Default state: low priority, paused, occasional owner-and-ChatGPT work; Gemini optional; no dispatch.**
+
+
+### Additional experiment — catalog-to-component extraction (ChatGPT → Gemini)
+
+A second optional comparison is distinct from the direct component-fidelity test above:
+
+1. ChatGPT generates the RH-400 five-view catalog from the exact blueprint and Visual Bible, then the owner approves it as the parent visual anchor.
+2. Gemini receives that catalog image, the exact blueprint JSON, and relevant Visual Bible excerpts directly (it has no Git access).
+3. Gemini identifies and generates a small set of individual components from the catalog, beginning with the RH-400 track assembly.
+4. Compare each part to the parent catalog and blueprint for geometry, proportions, counts, spacing, tread/link pattern, wheel/hub arrangement, mounts, and visible interfaces. Record what is faithful, reinterpreted, omitted, or impossible to verify.
+5. Keep this catalog-first extraction approach separate from direct component generation so the two approaches can be compared. Treat outputs as experimental, not approved assets.
+
+This tests whether a finished, owner-approved catalog image gives Gemini a stronger identity anchor for component extraction. It does not assume that a rendered image alone reveals hidden engineering or supports a true mechanical disassembly.
