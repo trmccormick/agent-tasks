@@ -6,6 +6,6 @@ This folder holds the narrow security correction for the existing catalog image-
 
 1. **A — core real-path containment**: this draft. Resolve the catalog root and requested target, require a strict descendant regular file, and reject invalid targets with the existing 404 behavior.
 2. **B — symlink regression coverage**: current draft at 2026-12-11-HIGH-TEST-CATALOG-IMAGE-SYMLINK-CONTAINMENT.md; it depends on A's implemented real-path containment and is test-focused.
-3. **C — HTTP verification**: legacy task remains in review/old-drafts pending review. It must establish authentication and request normalization behavior in a controlled environment after A/B; it is not dispatch authorization.
+3. **C — HTTP verification**: current report-only draft at 2026-12-11-HIGH-VERIFY-CATALOG-IMAGE-HTTP-BOUNDARY.md. It depends on A's implemented containment; it can run independently of B's additional symlink regression tests. It is not dispatch authorization.
 
 No task in this folder authorizes implementation or dispatch by itself. Owner approval is required.
