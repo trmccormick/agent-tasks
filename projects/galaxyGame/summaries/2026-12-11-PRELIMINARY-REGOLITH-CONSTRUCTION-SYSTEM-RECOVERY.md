@@ -29,6 +29,24 @@ The broader direction under investigation includes configurable construction thi
 
 Searches also found related Luna/worldhouse and regolith-production drafts. Those concern site preparation, panels/I-beams, segment covering, and settlement expansion; they should not automatically be folded into the tank-shell workflow.
 
+## Consolidation and retirement
+
+The useful content from the six focused June/August task and synthesis files has been migrated into the GalaxyGame wiki and this recovery synthesis. Those six fragmented files have now been removed from the active repository tree; their prior revisions remain recoverable through Git history.
+
+The consolidated historical record is:
+
+- **June tank status tracking:** simple, additive `operational_data['shell']` marker at the mission deployment stage (`intact`, `2.0 cm)); intentionally no continuous degradation simulation and no gas-type branching.
+- **August construction-time thickness:** pressure-band thickness plus binary magnetosphere adjustment, minimum 100 mm, stored in `ConstructionJob.target_thickness_mm`; historical dependency expected a more continuous magnetosphere-strength model, but current service inspection found the boolean input.
+- **August service/spec corrections:** target association uses `ConstructionJob.target_unit`; material composition is carried through calculation, availability, consumption, and job metadata. These fixes did not implement thickness-scaled geometry/material quantities.
+- **April job architecture:** shell/seal printing belongs to geometry-driven `ConstructionJob` work rather than ordinary inventory manufacturing.
+
+The ongoing source of truth is now deliberately small:
+1. GalaxyGame wiki page — durable owner-confirmed intent and recovered history.
+2. This synthesis — consolidated historical evidence and preliminary code observations.
+3. One draft review task — the remaining read-only investigation.
+
+Do not recreate separate tasks or summaries for the already-completed June/August work. Add a new task only if the consolidated review identifies a distinct, necessary next action.
+
 ## Preliminary current-code findings
 
 These are source observations from the current default branch, not runtime-verified outcomes.
