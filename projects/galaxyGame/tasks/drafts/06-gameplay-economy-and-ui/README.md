@@ -37,3 +37,7 @@ The legacy D3 verification task is preserved at review/deferred-cleanup/2026-08-
 ## Deferred surface renderer implementation — C5
 
 The legacy C5 implementation task is preserved at review/deferred-cleanup/2026-08-31-MEDIUM-FEATURE-ASSET-UI-C5-implement-surface-asset-integration.md. The current SurfaceView still loads a fixed 16-image `/assets/unit_sprites/sprite_NN.png` set, leaves `KNOWN_ASSETS` empty, uses `sprite_index` from the unit grid, and defaults unit rendering off because the legacy sprites are placeholder-quality. It does not consume the B3 pre-computed surface manifest. D3 verification remains blocked until C5 is implemented. Revisit only after the gameplay/UI/asset capability-definition work is prioritized; do not enable or re-crop the legacy sprite set as a workaround.
+
+## Completed catalog data wiring
+
+C2 (Catalog Data Wiring) is already completed and archived under tasks/completed/2026-10 with its 2026-10-10 synthesis report. Its durable rule remains: Components use Blueprint + Visual only; Units/Structures/Vehicles may include Operational Data. Do not recreate C2 as a draft. The remaining I-beam issue is the separate controller/view identity-resolution gap recorded in NEEDS_REVIEW.md.
