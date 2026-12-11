@@ -11,3 +11,9 @@ Keep this work distinct from foundational StarSim and JSON corrections unless a 
 ## First task: capability definition
 
 Before implementation tasks are drafted, define the phase's required gameplay, economy, market, settlement-interaction, view, UI, and asset capabilities; inventory existing code/data and the prototype boundary; identify dependencies and missing contracts; and derive bounded implementation and validation tasks. Keep independent workstreams concurrent where possible.
+
+## Deferred legacy item — asset-generation pipeline validation
+
+The legacy task `review/deferred-cleanup/2026-09-06-HIGH-FEATURE-ASSET-GENERATION-STANDALONE-EXECUTION.md` preserves a real future validation need: run the three existing asset-generation specs in a supported host-side environment and demonstrate a complete prompt generated from current RH-400 source files. The current tooling README documents a Ruby API call and an RSpec command, but the repository review has not verified either by execution; the tooling directory has no Gemfile or dedicated prompt-generation launcher. The separate RH-400 diagnostic scripts are not PromptCompiler launchers.
+
+**Do not dispatch this item as part of the current build sequence.** It belongs after the gameplay/UI/asset capability-definition review establishes when the visual pipeline is needed. At that point, reconcile the legacy RH-400 paths and IDs against current blueprint, operational-data, visual-definition, and render-template files before writing a thin, current task. Do not create a duplicate draft now.
