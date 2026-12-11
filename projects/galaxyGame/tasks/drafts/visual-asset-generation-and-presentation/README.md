@@ -27,3 +27,9 @@ https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/ui/06_catalog_blue
 ## Catalog image containment security sequence
 
 The nested catalog-image-containment folder holds three owner-review drafts for the existing catalog image endpoint: A (core real-path containment and regular-file validation), B (symlink regression coverage after A), and C (authentication-first HTTP verification after A; independent of B). This is a serving-security concern within Catalog/Blueprint presentation, not a new image-generation architecture. It does not authorize dispatch or implementation. Keep it separate from the terrain/biome asset-path investigation and the AssetRegistry spec-isolation task.
+
+## Legacy image-asset guide and current sequencing
+
+The June 17 image-assets document has been moved to references/2026-06-17-LEGACY-IMAGE-ASSET-STYLE-AND-INVENTORY-REFERENCE.md. It preserves historical prompt examples, style proposals, component lists, and local asset inventory notes, but none of its saved/generated statuses or detailed manufacturing-origin rules should be treated as current authority without checking the current blueprint and owner-confirmed design.
+
+**Current sequencing:** visual/sprite work is paused, not stale. Complete blueprints and relevant StarSim data first; visual generation consumes those authoritative inputs. The RH-400 prototype sample leads and drives Catalog/Blueprint UI design, so a complete asset library is not a prerequisite for shaping those views. Keep this folder as a planning/review area, not a dispatch queue.
