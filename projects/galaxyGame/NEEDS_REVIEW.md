@@ -933,3 +933,7 @@ These are planning notes, not a task list. Do not invent thresholds, warning rul
 **Impact**: Blueprint and mission-task work may encode port names, directions, and hub connections that the current engine does not faithfully register or route. Resolve the contract before treating bus-dependent blueprint/task definitions as executable.
 
 **Status**: OPEN — source-level discrepancy identified; historical implementation and current runtime behavior require independent reconciliation before implementation.
+
+## Catalog image path containment — draft created 2026-12-11
+
+The current Admin::CatalogController#catalog_image action still uses a lexical string-prefix check after joining the request path beneath JSON_DATA/images/catalog. This does not prove canonical real-path containment. A focused HIGH security draft now exists at tasks/drafts/catalog-image-containment/2026-12-11-HIGH-SECURITY-CATALOG-IMAGE-REALPATH-CONTAINMENT.md. It is limited to strict real-path containment, regular-file validation, and isolated controller specs; it does not change routes, authentication, URL behavior, render selection, or asset manifests. The October A task was archived as superseded by this current-path draft. B (symlink regression coverage) and C (HTTP/authentication verification) remain in review/old-drafts and require separate review before their dependencies are updated or they are promoted. No implementation or dispatch is authorized.
