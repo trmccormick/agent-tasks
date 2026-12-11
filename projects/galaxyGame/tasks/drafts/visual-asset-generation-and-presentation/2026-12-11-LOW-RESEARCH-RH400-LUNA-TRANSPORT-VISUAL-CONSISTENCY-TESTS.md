@@ -4,7 +4,6 @@ priority: LOW
 type: research
 system_domain: visual-assets
 mvp_alignment: future
-local_worker_safe: true
 ---
 
 # Controlled RH-400 and Luna Transport Visual-Consistency Tests
@@ -13,9 +12,9 @@ local_worker_safe: true
 
 **Draft only — paused, not dispatched.**
 
-This is low-priority future work. Revisit when the owner has capacity and when Claude/Grok are not needed for more pressing GalaxyGame work. Their availability does not automatically authorize dispatch. This task is independent of the current deployment sequence and must not block StarSim, JSON, HLT Prototype, mission, or runtime work.
+This is low-priority future work for the owner and ChatGPT to work through together. It is not a Claude or Grok assignment and must not be routed to either agent. It is independent of the current deployment sequence and must not block StarSim, JSON, HLT Prototype, mission, or runtime work.
 
-The owner may select this task as bounded background work when higher-priority agent assignments do not need the available capacity. Keep it in this visual-asset workstream; do not promote it to an active queue without owner direction and the normal review process.
+Gemini may be used optionally as an image-generation/prompt-comparison participant. Gemini has no Git access, so it must be given the complete relevant materials directly for each review or generation exercise. Do not ask Gemini to inspect the repository, wiki links, or Git history as though it can access them. The owner and ChatGPT remain responsible for gathering and supplying the exact materials, interpreting Gemini's output, and updating project documentation.
 
 ## Context
 
@@ -111,7 +110,7 @@ Do not generate the four assets as a single contact sheet. Do not add optional e
 
 ### Test D — compare prompt/reference approaches
 
-Use the existing Gemini experiments and frozen prompts as historical evidence. Compare only a small number of controlled variations, changing one factor at a time (for example: blueprint-only versus blueprint plus approved catalog anchor, or the current reusable prompt versus a narrowly clarified component-fidelity instruction).
+Use the existing Gemini experiments and frozen prompts as historical evidence. If the owner chooses to involve Gemini, provide it with the complete prompt, relevant Visual Bible excerpts, exact blueprint JSON, approved catalog image(s), and any approved logo/component references needed for that specific test. Gemini cannot access Git; do not rely on repository URLs or assume it has the project's documentation. Compare only a small number of controlled variations, changing one factor at a time (for example: blueprint-only versus blueprint plus approved catalog anchor, or the current reusable prompt versus a narrowly clarified component-fidelity instruction).
 
 Keep the craft, target view, and reference inputs fixed within each comparison. Preserve the prompt and outputs for each run so the result can be interpreted. Distinguish observed repeatability from a single successful image; do not claim that a prompt guarantees deterministic or pixel-identical results.
 
@@ -141,7 +140,8 @@ Keep generated test images and comparison notes in the designated asset experime
 - Do not expand to other craft until both validation objects provide useful evidence.
 - Do not treat one successful generation as proof of reproducibility.
 - Do not run or implement the development-time PromptCompiler as a prerequisite for the manual blueprint-to-image workflow.
-- Do not dispatch this task or treat its presence as a priority change. Owner selection is required.
+- Do not assign this task to Claude or Grok. It is an owner-and-ChatGPT workstream; Gemini participation is optional and requires supplying all source materials directly.
+- Do not treat this draft's presence as a priority change. Owner selection is required.
 
 ## Acceptance criteria
 
@@ -161,7 +161,7 @@ Keep generated test images and comparison notes in the designated asset experime
 
 **Blocks:** None. This task is optional future work and does not block the development/deployment sequence.
 
-**Related:** GalaxyGame Visual Bible; Catalog/Blueprint architecture; RH-400 reference package; preserved Gemini prompt experiments; visual-asset-generation-and-presentation workstream README.
+**Related:** GalaxyGame Visual Bible; Catalog/Blueprint architecture; RH-400 reference package; preserved Gemini prompt experiments; visual-asset-generation-and-presentation workstream README. Gemini has no Git access; any Gemini test packet must include the exact source materials rather than repository references alone.
 
 ## Completion handoff
 
