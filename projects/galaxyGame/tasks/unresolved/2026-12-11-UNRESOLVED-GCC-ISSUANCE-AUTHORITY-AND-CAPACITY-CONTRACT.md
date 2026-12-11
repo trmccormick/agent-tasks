@@ -20,6 +20,7 @@ Open questions:
 - Is LDC the sole initial issuer, and what exact authorization evidence must the runtime enforce?
 - Are future compute facilities eligible only through explicit LDC authorization, or is that merely a proposal?
 - How are pre-seeded reserves distinguished from newly issued GCC, transfers, virtual-ledger obligations, and other account movements?
+- Which account is the canonical recipient for an issuance event: the satellite's `account`, its owner's GCC account, the LDC GCC account, or conditional routing? Verify whether the first two resolve to the same persisted account in the actual owner/delegation model. Issuer authority and recipient routing are separate decisions.
 
 Do not implement an LDC-only authorization guard or rewrite active currency terminology until the owner confirms the policy.
 
