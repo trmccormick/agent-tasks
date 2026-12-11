@@ -6,6 +6,8 @@
 This package is deliberately limited to existing backend behavior. It does not authorize a broader satellite redesign, a new robot architecture, a full communications network, or changes to local JSON/blueprint data. The actual local data and mission-profile files must be inspected before any data edits are proposed.
 
 ## Why this package exists
+**Supersedes:** the September 14 legacy task `2026-09-14-HIGH-FEATURE-GCC-MINING-SATELLITE-FITTING-DRIVEN-OUTPUT-GAMELOOP-INTEGRATION.md` for current implementation planning. That task targeted the older generic/crypto-mining satellite and proposed a satellite-only game-loop change. The current HLT Prototype uses the new small GCC-mining/communications Mk1 platform. Preserve its fit-driven output principle through [Small Satellite Platforms](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/small_satellite_platforms.md); do not carry over its old craft IDs, fixed-rate assumptions, or implementation approach.
+
 
 A read-only audit of the current remote application code found integration defects and unverified behavior in the satellite mining and robot deployment paths. The existing Luna Rake validation checks declarations and modeled outputs; it does not prove that the HLT Prototype can complete a persisted, operational mission.
 
@@ -16,6 +18,8 @@ The audit findings below are leads for targeted verification and correction. Whe
 ### A. GCC mining operation and satellite scheduling
 
 **Known code paths:** `CryptocurrencyMining`, `BaseSatellite#process_tick`, `MineGccJob`, and `SatelliteMiningSchedulerJob`.
+
+Preserve the established fit-driven mining rule: installed compatible computer units supply mining capacity, and modules/rigs affect performance only through supported effects. Do not treat a static craft-level base rate as the sole production source, change issuance economics, or retune the Mk1 fit in this backend-correction work. The implementation audit must trace the actual unit/rig calculation separately from the execution-trigger and accounting defects below.
 
 Investigate and correct only the existing mining path needed for the prototype:
 
