@@ -86,6 +86,13 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 Implement the first focused, read-only API contract that lets the separate Galaxy Game UI display authoritative GalaxyGame information instead of mock fixtures.
 
+## Draft priority note (2026-12-10)
+
+Keep this task **draft**. It is a secondary parallel candidate only after the prototype / Luna Rake path has produced real, verifiable domain outcomes and the relevant authoritative event sources are available. It must not pull AI Manager strategic/runtime implementation ahead of the working Luna Rake baseline.
+
+Preserve the existing producer boundary: do not invent or synthesize AI Manager decisions or operational events. Expose only records that actually exist; report missing event/decision producers as explicit dependencies for owner review rather than filling the feed with assumed activity.
+
+
 The prototype has established four connected views of the same operational picture:
 
 1. **Public landing-page status feed** — a concise, current Galaxy Status summary visible on the main landing page.
