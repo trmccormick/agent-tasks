@@ -7,6 +7,8 @@ mvp_alignment: SPEC_HEALTH | OTHER
 local_worker_safe: true
 ---
 
+> **REVIEW HOLD — NOT DISPATCHABLE.** The September task instructions are stale. See the 2026-12-11 review disposition at the end; exact current local failure traces are required before any implementation task can be defined.
+
 ## 🔴 CRITICAL: Task Readiness Checklist (Human — before dispatching)
 
 **STOP. Do not send this task to an agent until ALL boxes are checked.**
