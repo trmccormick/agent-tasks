@@ -941,3 +941,7 @@ The current Admin::CatalogController#catalog_image action still uses a lexical s
 ## Catalog image containment — symlink follow-up drafted 2026-12-11
 
 The reviewed October B task is now a focused draft at tasks/drafts/catalog-image-containment/2026-12-11-HIGH-TEST-CATALOG-IMAGE-SYMLINK-CONTAINMENT.md. It depends on the new A real-path containment draft and is test-focused: outside-root symlink, dangling symlink, and valid file beneath a symlinked configured root. It must not reimplement A. The October B file is archived under review/superseded/. C (HTTP/authentication verification) remains in review/old-drafts pending review. No tests were run and no application code changed.
+
+## Catalog image containment — HTTP verification draft 2026-12-11
+
+The October C task has been rewritten as a current-path report-only draft at tasks/drafts/catalog-image-containment/2026-12-11-HIGH-VERIFY-CATALOG-IMAGE-HTTP-BOUNDARY.md. It depends on A's implemented containment but is independent of B's extra symlink tests. It first checks /admin without credentials and stops immediately if authentication is absent; authenticated checks require a human-supplied shell environment cookie and must never retain cookie values or non-image response bodies. The October C file is archived under review/superseded/. No HTTP requests were made and no code was changed.
