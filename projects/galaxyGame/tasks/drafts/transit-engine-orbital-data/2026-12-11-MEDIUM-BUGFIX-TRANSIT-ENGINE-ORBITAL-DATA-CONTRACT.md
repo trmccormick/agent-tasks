@@ -34,7 +34,7 @@ The December 6 full-suite run is the latest full-suite baseline: **4,963 example
 | 169 — `days_remaining` on arrival day | Expected 0; got -146 |
 
 The current GitHub source snapshot shows:
-- `orbital_data` reads `body.orbital_elements` and calls `transform_keys` to normalize key spelling.
+- `orbital_data` reads `body.orbital_elements` and calls `transform_keys` to normalize key spelling, but the block returns downcased strings and never symbolizes them.
 - `transform_keys` preserves string keys. JSONB hashes returned by ActiveRecord use string keys, while calculation helpers such as `orbit_radius_km` access symbol keys (for example `:semi_major_axis`). The key lookup therefore resolves to nil/zero.
 - When both radii resolve to zero, `compute_transit_days_dynamic` calls `fallback_transit_days`, which returns zero when both orbital hashes are present but both radii are zero. The zero-day result propagates into the arrival date and downstream helper failures.
 - The December 6 SQL log shows populated string-keyed JSONB orbital data for Earth, Venus, and Mars, including numeric `semi_major_axis` values. The fallback warnings printed later in the TransitEngine spec run belong to explicit fallback-characterization examples, not the six failures.
