@@ -13,7 +13,9 @@ It is a planning and review area, not a dispatch queue. Tasks remain drafts unti
 - Keep surface sprites, biome tiles, terrain tiles, catalog renders, and inventory icons distinct where their contracts differ.
 - Do not dispatch work from this folder without explicit approval.
 
-## Current draft priorities
+## Existing draft candidates — PAUSED, NOT DISPATCHED
+
+The following candidates remain valid but are not active work or a dispatch order. The visual/UI workstream is paused while the required blueprints and relevant StarSim data are completed. Revisit these candidates only when the owner resumes this workstream:
 
 1. Reconcile terrain and biome renderer asset URLs, filesystem roots, and RSpec expectations. The Dec 6 full-suite run exposed a large cluster of asset-integrity failures; code inspection found conflicting path conventions.
 2. Review AssetRegistry artifact-path tests for filesystem isolation. The current tests write into Rails data directories without ensuring those directories exist, which may make results depend on local untracked data setup.
@@ -26,7 +28,7 @@ https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/ui/06_catalog_blue
 
 ## Catalog image containment security sequence
 
-The nested catalog-image-containment folder holds three owner-review drafts for the existing catalog image endpoint: A (core real-path containment and regular-file validation), B (symlink regression coverage after A), and C (authentication-first HTTP verification after A; independent of B). This is a serving-security concern within Catalog/Blueprint presentation, not a new image-generation architecture. It does not authorize dispatch or implementation. Keep it separate from the terrain/biome asset-path investigation and the AssetRegistry spec-isolation task.
+The nested catalog-image-containment folder holds three owner-review drafts for the existing catalog image endpoint: A (core real-path containment and regular-file validation), B (symlink regression coverage after A), and C (authentication-first HTTP verification after A; independent of B). This is a separate asset-delivery/controller security concern within Catalog/Blueprint presentation, not a new image-generation architecture or a current simulation/backend workstream. It does not authorize dispatch or implementation. Keep it separate from the terrain/biome asset-path investigation and the AssetRegistry spec-isolation task.
 
 ## Legacy image-asset guide and current sequencing
 
