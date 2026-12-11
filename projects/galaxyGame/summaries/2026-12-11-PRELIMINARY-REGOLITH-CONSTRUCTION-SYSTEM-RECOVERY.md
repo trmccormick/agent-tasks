@@ -25,7 +25,7 @@ The broader direction under investigation includes configurable construction thi
 | Shell thickness / construction-time shielding task (2026-08-03; completed folder) | Introduced pressure-band thickness logic, a magnetosphere adjustment, and a minimum thickness floor. | Implemented in current service in broadly this form; numerical model is coarse game logic, not a validated radiation model. |
 | Shell thickness synthesis (2026-08-06) | Recorded the intended thickness adjustment and test work. | Historical synthesis; its “ready to implement” status conflicts with later completed-folder placement and current code. |
 | Shell service test-failure task (2026-08-06; completed folder) and synthesis (2026-08-09) | Addressed skipped service tests and checked target-unit/material-composition data flow. | Current service specs now contain active examples; verify current test execution independently. |
-| May 2026 Job-unification tasks | Proposed merging construction work into `Job`, then cancelled after architectural review. | Do not revive. `ConstructionJob` remains distinct from timer-based manufacturing `Job`. |
+| May 27–28 legacy-job migration | Migrated small manufacturing/processing jobs to `Job` while explicitly retaining `ConstructionJob` as the permanent progress-tracked model for surface construction; shell/seal printing were assigned to `ConstructionJob`, not `Job`. | Completed architectural distinction; do not conflate or merge the two job models. |
 
 Searches also found related Luna/worldhouse and regolith-production drafts. Those concern site preparation, panels/I-beams, segment covering, and settlement expansion; they should not automatically be folded into the tank-shell workflow.
 
