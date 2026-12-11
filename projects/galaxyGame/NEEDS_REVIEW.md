@@ -913,3 +913,23 @@ These are planning notes, not a task list. Do not invent thresholds, warning rul
 **What I already checked**: `config/initializers/game_background.rb` schedules GameSimulationJob at boot (excluded in test/Rails::Console). `game_simulation_job.rb:26-40` traces the self-scheduling loop and Game instantiation. `game.rb:42` shows advance_by_days calls process_settlements/process_units/process_planets — none invoke AIManager. Admin controller has no simulation actions. No indirect path found in any inspected directory.
 **What needs a second opinion**: Is the missing AI Manager integration in the tick path intentional (DIRECTION page not yet implemented) or an implementation gap? The wiki describes coordinated processing including AI Manager; code does not connect them. This is a genuine code/wiki conflict between DIRECTION intent and current implementation.
 **Status**: OPEN — requires owner decision on whether to wire AI Manager into the coordinated simulation path or update the DIRECTION page to reflect that integration is not yet implemented.
+
+### 2026-12-10 — V2 bus-topology registration: historical completion vs current engine behavior
+
+**What happened**: The current `TaskExecutionEngineV2` source contains `register_to_bus_from_effect` and `register_bus_routing_rules`, but the present handler does not appear to establish the complete behavior recorded in the July 1–2 Hub Bus Routing task. The current handler stores registrations in the hub's `operational_data['bus_routing_table']`, hardcodes registered port direction to `in`, does not invoke `register_bus_routing_rules`, and can skip ports with no recognized capacity while still returning success. A missing settlement also returns success. These observations create a potential regression or incomplete-integration risk for blueprint/task work that assumes functional bus registration and routing. They are source observations, not yet a reproduced test failure.
+
+**What I already checked**:
+- The June 24 LegacyPortAdapter task and July 1 blocker/synthesis records distinguish the adapter from the missing engine action. The adapter was implemented as a compatibility bridge for legacy port schemas; it was not itself the completed replacement bus system.
+- The July 1 Hub Bus Routing task records completion on 2026-07-02: an engine action, a gas-separator task migration, six targeted specs, 19 examples with 0 failures, and a 13/13 Luna Rake result. Its handoff says the action called `register_bus_routing_rules`.
+- Current remote `task_execution_engine_v2.rb` has both methods, but the current `register_to_bus_from_effect` body does not call the routing-rule method and records every registration with `direction: 'in'`.
+- The current blueprint/mission-data work is in progress locally. No blueprint, operational-data, or mission JSON was changed or treated as reviewed in this check.
+
+**What needs a second opinion**:
+1. Compare the July 2 completion commit/task and its targeted specs with the current engine implementation. Determine whether this is a later regression, an incomplete original implementation, or a mismatch between the historical task's intended behavior and current design.
+2. Trace the actual consumer of `bus_routing_table` and prove whether power, gas, and data are routed through it during a real operation. Registration metadata alone is not evidence of a functioning bus.
+3. Reconcile the current handler's accepted port names/schema projections with the actual blueprint port definitions and task effects once the in-progress local blueprint work is stable. Identify which current mission/blueprint operations depend on this behavior.
+4. Establish the smallest safe correction and test/Rake evidence required. Do not redesign the bus, reimplement LegacyPortAdapter, or migrate blueprint/task JSON without a separate approved task.
+
+**Impact**: Blueprint and mission-task work may encode port names, directions, and hub connections that the current engine does not faithfully register or route. Resolve the contract before treating bus-dependent blueprint/task definitions as executable.
+
+**Status**: OPEN — source-level discrepancy identified; historical implementation and current runtime behavior require independent reconciliation before implementation.
