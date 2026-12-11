@@ -61,7 +61,7 @@ Keep comparisons narrow and change one factor at a time. Gemini's response is ex
 
 ## Related material
 
-- [Controlled RH-400 and Luna Transport Visual-Consistency Tests](2026-12-11-LOW-RESEARCH-RH400-LUNA-TRANSPORT-VISUAL-CONSISTENCY-TESTS.md)
+- [Controlled RH-400 and Luna Transport Visual-Consistency Tests](../2026-12-11-LOW-RESEARCH-RH400-LUNA-TRANSPORT-VISUAL-CONSISTENCY-TESTS.md)
 - [GalaxyGame Visual Bible & Blueprint-Driven Image Production](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/technical/visual_asset_generation_and_image_bible.md)
 - [Catalog, Blueprint & Visual Asset Architecture](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/ui/06_catalog_blueprint_and_visual_assets.md)
 
