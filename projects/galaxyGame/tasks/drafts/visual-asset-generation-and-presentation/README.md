@@ -22,3 +22,8 @@ It is a planning and review area, not a dispatch queue. Tasks remain drafts unti
 
 See the active UI and visual-assets wiki page:
 https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/ui/06_catalog_blueprint_and_visual_assets.md
+
+
+## Catalog image containment security sequence
+
+The nested catalog-image-containment folder holds three owner-review drafts for the existing catalog image endpoint: A (core real-path containment and regular-file validation), B (symlink regression coverage after A), and C (authentication-first HTTP verification after A; independent of B). This is a serving-security concern within Catalog/Blueprint presentation, not a new image-generation architecture. It does not authorize dispatch or implementation. Keep it separate from the terrain/biome asset-path investigation and the AssetRegistry spec-isolation task.
