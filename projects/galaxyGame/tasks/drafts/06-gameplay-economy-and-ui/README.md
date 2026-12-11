@@ -41,3 +41,7 @@ The legacy C5 implementation task is preserved at review/deferred-cleanup/2026-0
 ## Completed catalog data wiring
 
 C2 (Catalog Data Wiring) is already completed and archived under tasks/completed/2026-10 with its 2026-10-10 synthesis report. Its durable rule remains: Components use Blueprint + Visual only; Units/Structures/Vehicles may include Operational Data. Do not recreate C2 as a draft. The remaining I-beam issue is the separate controller/view identity-resolution gap recorded in NEEDS_REVIEW.md.
+
+## Deferred catalog index image resolution
+
+The 2026-10-13 index-image task is preserved at review/deferred-cleanup/2026-10-13-HIGH-BUGFIX-CATALOG-INDEX-IMAGE-RESOLUTION.md. Its Phase 1 synthesis correctly stopped: the current index derives a PNG path from the blueprint-relative JSON path rather than resolving the B2 catalog_render representation. Do not implement until deterministic blueprint-to-asset identity, runtime metadata availability, primary render selection, and image-serving containment are approved. Do not use filename inference, files.first, or RH-400-specific mapping.
