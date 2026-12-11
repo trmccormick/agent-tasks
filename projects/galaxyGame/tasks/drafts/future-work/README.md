@@ -82,6 +82,10 @@ The Phobos/Deimos outpost draft remains downstream. Do not assign fixed composit
 
 The [financial-ledger workstream](financial-ledger/README.md) contains a focused future task to reconcile the in-situ savings conversion in `VirtualLedgerService` with the configured 1:1 USD/GCC peg. This is independent of the current HLT Prototype deployment gate and may be assigned as small background preparation when the owner selects it. It does not authorize a broader exchange-rate or Virtual Ledger redesign.
 
+### Exchange-rate architecture — deferred
+
+The 2026-09-14 in-memory-versus-database reconciliation candidate has been reviewed and its verified implementation boundary migrated to the canonical [Markets, EAP, and GCC/USD Peg](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/markets/markets_eap_and_peg.md) wiki page. The two mechanisms remain independent; current code does not establish the old task's claim that the database model supplies Bond repayment conversion. Do not create a unification or synchronization task now. Reopen this architecture only when additional currencies, non-1:1 rates, or live cross-currency settlement become an active requirement; then audit actual consumers and decide rate ownership, missing-pair behavior, inverse rates, and administration/provenance before implementation.
+
 ## Other StarSim-adjacent future work
 
 ### Wormhole generation and network systems
