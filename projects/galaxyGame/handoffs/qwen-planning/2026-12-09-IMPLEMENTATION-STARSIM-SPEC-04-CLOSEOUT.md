@@ -1,8 +1,11 @@
+---
 # Implementation Closeout — StarSim Spec Part 4: Hybrid Seed Preservation Examples
 
 **Date**: 2026-12-09 (implementation); closed out 2026-12-10
 **Agent**: qwen-planning (Implementation)
 **Task**: `projects/galaxyGame/tasks/completed/2026-12/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md`
+
+---
 
 ---
 
