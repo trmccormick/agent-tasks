@@ -6,6 +6,7 @@ These folders organize draft workstreams and legacy backlog material for review 
 - **Market Local Production** (`market-local-production/`) — reconcile local-production eligibility and NPC valuation with complete feedstock supply, imported-input landed costs, installed process capability, and regional inventory/logistics effects.
 
 - **TransitEngine Orbital Data** (`transit-engine-orbital-data/`) — repair JSONB orbital-key normalization, period-field reconciliation, and dynamic transfer-duration calculation without weakening topology checks or inventing transit values.
+- **Catalog Image Containment** (`catalog-image-containment/`) — narrowly harden the existing catalog image action against traversal and sibling-prefix paths; separate from identity mapping and image-manifest design.
 
 ## Development workflow
 
