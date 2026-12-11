@@ -61,7 +61,7 @@ The existing Visual Bible was updated to require component close-ups to remain f
 
 A bounded follow-up test is recorded in [2026-12-11-LOW-RESEARCH-RH400-LUNA-TRANSPORT-VISUAL-CONSISTENCY-TESTS.md](2026-12-11-LOW-RESEARCH-RH400-LUNA-TRANSPORT-VISUAL-CONSISTENCY-TESTS.md). It uses RH-400 and Luna Transport as validation objects, tests the four core assets individually, and starts component-detail validation with the known RH-400 track mismatch before attempting a comparable Luna Transport feature. It preserves the existing Gemini experiments and requires controlled prompt comparisons and evidence recording.
 
-**Scheduling:** low priority, draft only, paused, not dispatched, and not a dependency for the current deployment sequence. Revisit only when the owner selects it and Claude/Grok are not needed for more pressing work. Agent availability alone does not authorize dispatch.
+**Ownership and scheduling:** low priority, draft only, paused, and not a dependency for the current deployment sequence. This is for the owner and ChatGPT to work through together, not a Claude/Grok assignment. Gemini may optionally be used for prompt/image-generation comparisons, but it has no Git access; the owner and ChatGPT must supply the complete prompt, relevant documentation excerpts, blueprint JSON, and approved reference images directly for each test. Revisit only when the owner chooses to resume it.
 
 ## Legacy unit-sprite generation proposal
 
