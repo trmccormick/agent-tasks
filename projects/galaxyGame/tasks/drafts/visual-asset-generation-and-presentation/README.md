@@ -40,9 +40,11 @@ The June 17 image-assets document has been moved to references/2026-06-17-LEGACY
 
 The July 13 proposal is preserved at references/2026-07-13-LEGACY-GENERIC-TERRAIN-IMPROVEMENTS.md. Its overlay inventory, tile sizing/stacking, Layer 3.5, faction tinting, asset paths, and terrain_data.improvements schema are not approved contracts. Reconcile any future design against Map Studio and the current settlement/structure/facility/unit hierarchy. Surface overlays present authoritative data; they do not create a second gameplay-object model or implement mechanics. No sprites are being generated from this reference now.
 
-## Historical Icon Bible proposal
+## Image Bible and prompt-development work — intentionally paused, to resume
 
-The July 19 Icon Bible is preserved at references/2026-07-19-LEGACY-ICON-BIBLE-PROPOSAL.md. Its color/shape rules, lighting, material library, tech-level appearance, manufacturing-origin treatments, animation/damage rules, L0–L5 complexity, and prompt template are not approved current standards. The companion global Asset Registry proposal is superseded. Use the RH-400 comprehensive reference and completed blueprints as current inputs; do not generate assets from the old prompt templates while the visual workstream is paused.
+The Image Bible / Visual Bible and asset prompts are active owner-directed work, not abandoned or superseded. The owner and ChatGPT developed the prompts and Bible together and used Gemini generation tests to evaluate consistency across generated assets. This work was intentionally paused while StarSim, deployment, and blueprint/operational-data priorities were addressed.
+
+Resume this work after the relevant blueprints and applicable operational-data / StarSim inputs are updated. Continue refining the existing Bible and prompts through controlled Gemini consistency tests, then validate repeatable prompt generation against authoritative object data. Preserve the existing experiments and working material. Treat individual rules as experimental or established according to their actual review status; do not assume every proposed detail is locked, but do not classify the Bible or prompt work as obsolete. The separate July global Asset Registry proposal remains superseded and should not be conflated with the Image Bible.
 
 ## Legacy unit-sprite generation proposal
 
