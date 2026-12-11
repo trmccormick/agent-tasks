@@ -68,14 +68,14 @@ Keep comparisons narrow and change one factor at a time. Gemini's response is ex
 **Default state: low priority, paused, occasional owner-and-ChatGPT work; Gemini optional; no dispatch.**
 
 
-### Additional experiment — catalog-to-component extraction (ChatGPT → Gemini)
+### Additional experiment — component extraction from the existing RH-400 catalog (Gemini)
 
-A second optional comparison is distinct from the direct component-fidelity test above:
+The approved RH-400 five-view catalog image already exists; do not regenerate it for this test. The experiment is to prepare a separate, carefully scoped Gemini prompt for each individual component image to be extracted from that source.
 
-1. ChatGPT generates the RH-400 five-view catalog from the exact blueprint and Visual Bible, then the owner approves it as the parent visual anchor.
-2. Gemini receives that catalog image, the exact blueprint JSON, and relevant Visual Bible excerpts directly (it has no Git access).
-3. Gemini identifies and generates a small set of individual components from the catalog, beginning with the RH-400 track assembly.
-4. Compare each part to the parent catalog and blueprint for geometry, proportions, counts, spacing, tread/link pattern, wheel/hub arrangement, mounts, and visible interfaces. Record what is faithful, reinterpreted, omitted, or impossible to verify.
-5. Keep this catalog-first extraction approach separate from direct component generation so the two approaches can be compared. Treat outputs as experimental, not approved assets.
+- Provide Gemini with the existing approved five-view catalog image, the exact RH-400 blueprint JSON, and relevant Visual Bible excerpts directly. Gemini has no Git access.
+- Start with the RH-400 track assembly as the known fidelity test. Define each requested component image, view/framing, and canonical filename separately.
+- Each prompt must require fidelity to the source component's visible geometry, proportions, counts, spacing, tread/link pattern, wheel/hub arrangement, attachment points, materials, and finish where visible or blueprint-supported. Do not redesign it or invent hidden construction.
+- Generate each component as a separate image, not a contact sheet. Compare it against the same component in the parent catalog and the blueprint; record faithful details, drift, omissions, and unresolved information.
+- Keep this separate from direct component generation by ChatGPT. The question is whether prompt-guided Gemini extraction from the existing approved catalog can produce faithful individual component images.
 
-This tests whether a finished, owner-approved catalog image gives Gemini a stronger identity anchor for component extraction. It does not assume that a rendered image alone reveals hidden engineering or supports a true mechanical disassembly.
+This is an experiment in source-image interpretation and prompt quality, not a claim that a rendered catalog reveals a complete engineering disassembly. Gemini's outputs remain experimental until owner-approved.
