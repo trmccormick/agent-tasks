@@ -3,6 +3,7 @@
 These folders organize draft workstreams and legacy backlog material for review against the current project wiki and verified repository state. They are not dispatch queues or a fixed schedule. Folder numbering is organizational, not a claim that all game development or in-game activity is sequential.
 
 - **Facility Operational Data** (`facility-operational-data/`) — operational profiles for reusable generic facility shells, beginning with the fabrication plant; uses existing units and keeps physical shell blueprints separate from facility purpose.
+- **Market Local Production** (`market-local-production/`) — reconcile local-production eligibility and NPC valuation with complete feedstock supply, imported-input landed costs, installed process capability, and regional inventory/logistics effects.
 
 ## Development workflow
 
