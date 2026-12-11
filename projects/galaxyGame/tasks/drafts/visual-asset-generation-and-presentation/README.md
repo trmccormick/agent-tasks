@@ -41,3 +41,7 @@ The July 13 proposal is preserved at references/2026-07-13-LEGACY-GENERIC-TERRAI
 ## Historical Icon Bible proposal
 
 The July 19 Icon Bible is preserved at references/2026-07-19-LEGACY-ICON-BIBLE-PROPOSAL.md. Its color/shape rules, lighting, material library, tech-level appearance, manufacturing-origin treatments, animation/damage rules, L0–L5 complexity, and prompt template are not approved current standards. The companion global Asset Registry proposal is superseded. Use the RH-400 comprehensive reference and completed blueprints as current inputs; do not generate assets from the old prompt templates while the visual workstream is paused.
+
+## Legacy unit-sprite generation proposal
+
+The July 19 proposal is preserved at references/2026-07-19-LEGACY-UNIT-SPRITE-GENERATION-PROPOSAL.md. Its fixed 16-sprite map, 256px outputs, direct sprite_00–sprite_15 replacement, and Icon Bible/Asset Registry dependencies are not current contracts. The surface renderer should consume the B3 manifest keyed by unit identity. Existing legacy sprites remain placeholders; do not re-crop, replace, or enable them as production assets. Revisit only after current blueprints, operational data, and relevant StarSim inputs are complete.
