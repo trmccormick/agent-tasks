@@ -44,6 +44,8 @@ At the end of the closeout proposal, add one "Housekeeping slice" row group:
 
 ## Session log
 
+| 2026-12-10 | H3 | Updated shared retention policy and planning closeout guidance: 180-day review threshold, quarterly cadence, legacy knowledge harvesting before retirement, and explicit human approval for bounded cleanup batches. No historical task or summary files were deleted or moved. | `ddcb7e4`, `6d56c58`, `fb932cd` |
+
 | Date | Item | What was done | Commit |
 |---|---|---|---|
 | 2026-10-18 | (tracker created) | Inventory of both repos and the home folder; 15 workflow output files moved from `~` to `~/agent-out/2026-10-archive/` | |
