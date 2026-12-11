@@ -249,3 +249,17 @@ docker exec web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec 
 ## Current review addendum — 2026-12-06
 
 This task remains **review-only and not dispatchable as written**. The three direct spec failures still arise from indexing `pricing.lunar_production` when it is absent, but current `MaterialGeneratorService` loads the static material through `Lookup::MaterialLookupService` and deep-merges it over `material_v1.4.json`; it does not invoke the separate LLM/migration generator. Current `Market::NpcPriceCalculator` still reads `pricing.lunar_production.cost_per_kg` and checks `available`, so the pricing path is not simply dead code. However, the inspected consumer does not establish `facility_required` as a consumed contract. Do not add pricing data solely to satisfy the spec or delete the pricing behavior as unused. Inspect local ignored methane/material/template data and settle the authoritative schema first; move the market behavior test to a market spec if retained. See [the Dec 6 RSpec triage report](../../summaries/2026-12-06-RSPEC-FAILURE-INVENTORY-TRIAGE.md).
+
+## Current review disposition — 2026-12-11 (HOLD / owner decision required)
+
+This remains in `review/current`; do not dispatch or implement it yet.
+
+- The three `pricing.lunar_production` examples are misplaced material-schema assertions under `spec/services/ai_manager/`; they do not test Sabatier reactor behavior.
+- `facility_required` has no application-code consumer found.
+- `MaterialGeneratorService.generate_material` loads static material data through `Lookup::MaterialLookupService` and deep-merges the material template.
+- The market calculator still reads `pricing.lunar_production.cost_per_kg` as an optional override. More importantly, `can_produce_locally?` returns false when the `lunar_production` block or its `available` flag is absent, before checking actual celestial-body capability and installed extraction equipment. That can suppress local-production pricing and route the material through import pricing.
+- The canonical market wiki defines local valuation from actual extraction/processing, equipment, maintenance, feedstock, and operating costs; it does not establish `pricing.lunar_production` as the required material schema.
+
+**Owner decision needed:** Should local-production eligibility be determined from actual resource availability and installed production capability without requiring a material-level `pricing.lunar_production.available` flag?
+
+Until that is decided, do not add pricing data to methane, remove the optional calculator override, or rewrite the spec. The code-behavior conflict is recorded in `docs/wiki/NEEDS_REVIEW.md`. No code, spec, or material JSON was changed during this review.
