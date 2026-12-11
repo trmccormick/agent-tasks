@@ -1,6 +1,32 @@
 # GalaxyGame Future Work Inventory
 
-**Status:** Identified future work; not current priorities and not dispatch-ready.
+**Status:** Decided work or capabilities whose implementation is deferred; not current priorities and not dispatch-ready.
+
+## Classification boundary
+
+Use this inventory only for items whose underlying need or capability has been
+accepted. The implementation may be deferred because of sequencing,
+dependencies, or current priorities, but the decision that the work belongs in
+the project has already been made.
+
+Keep the categories distinct:
+
+- **Drafts** contain scoped, actionable work being prepared or refined.
+- **Unresolved** retains options, proposals, and design questions that are
+  intentionally still open. These are not approved requirements and should not
+  be presented as future implementation commitments.
+- **Future work** records accepted needs or capabilities that are not ready or
+  scheduled for implementation and do not yet belong in an active draft
+  workstream.
+
+During each legacy-task review, check the selected task against both the
+current wiki (for accepted design intent and open decisions) and the relevant
+current code (for what actually exists, is called, and remains missing).
+Classify the result from that evidence: migrate durable intent to the wiki,
+place optional or undecided ideas in Unresolved, and retain in Future Work only
+when the need has been decided. Create or update a draft only for bounded,
+actionable work that is actually needed.
+
 
 This folder holds concerns that have been identified during planning but are
 not needed for the current development focus. It keeps the active draft
