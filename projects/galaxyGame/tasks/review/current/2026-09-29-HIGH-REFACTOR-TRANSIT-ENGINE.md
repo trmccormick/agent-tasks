@@ -7,7 +7,7 @@ mvp_alignment: SPEC_HEALTH | OTHER
 local_worker_safe: true
 ---
 
-> **REVIEW HOLD — NOT DISPATCHABLE.** The September task instructions are stale. See the 2026-12-11 review disposition at the end; exact current local failure traces are required before any implementation task can be defined.
+> **REVIEW HOLD — NOT DISPATCHABLE.** The December 6 full-suite log has now supplied the six exact TransitEngine failures. The old task's root-cause diagnosis is not supported by that log; see the updated review disposition below before defining any implementation work.
 
 ## 🔴 CRITICAL: Task Readiness Checklist (Human — before dispatching)
 
@@ -381,18 +381,35 @@ HANDOFF SUMMARY: transit_engine.rb refactored | transit specs passing | backlog 
 This task is **stale and not dispatchable as written**. The current `Mission::TransitEngine` has a Phase 1 topology-containment guard, and the current spec has dedicated topology characterization tests. The Dec 6 suite reports six failures in this spec area, whereas this task describes an older eight-failure baseline and a hardcoded-vs-dynamic mismatch. Do not follow the old instructions to revise numeric assertions until the exact six current failed examples and exception messages are captured from the local full-suite log. Re-triage the failures into topology, dynamic orbital-data characterization, and legacy helper/fallback expectations. Do not alter the transfer model or remove fixtures to force legacy route-table values. The read-only code findings are in [the Dec 6 RSpec triage report](../../summaries/2026-12-06-RSPEC-FAILURE-INVENTORY-TRIAGE.md).
 
 
-## Current review disposition — 2026-12-11 (HOLD / local failure evidence required)
+## Current review disposition — 2026-12-11 (HOLD / Dec 6 failures reviewed; cause not yet established)
 
-This task is stale and must not be dispatched or implemented as written.
+The December 6 full-suite log has now been supplied and inspected. It is the latest full-suite baseline; **do not request or trigger another full-suite run for this review**.
 
-- The original task describes an older eight-example failure baseline and assumes the failures are caused by hardcoded transit-day assertions conflicting with dynamic orbital calculations.
-- The Dec 6 full-suite inventory reports six failures in `mission/transit_engine_spec.rb`, but the supplied evidence contains only the failed-file/count summary—not the six example descriptions, exception messages, backtraces, or random seed.
-- The current read-only code review recorded in [the Dec 6 RSpec failure inventory](../../summaries/2026-12-06-RSPEC-FAILURE-INVENTORY-TRIAGE.md) found that `calculate_transfer_window` applies a topology-containment guard before orbital-data lookup, dynamic calculation, fallback, or route-table behavior. The current spec already has topology characterization examples and deliberately avoids a numeric assertion for the dynamic Earth→Venus case.
-- Some legacy fixed-value helper/downstream assertions remain, but their presence does not establish that they are the six failing examples.
-- The relevant current wiki does not yet contain a durable TransitEngine contract page. The celestial-systems wiki describes system/body structure and wormhole connectivity, not the transfer-window calculation contract. Do not promote the old task's proposed numeric expectations into canonical design.
+The run completed 4,963 examples with 146 failures and 53 pending in 21 minutes 27 seconds. The six TransitEngine failures are:
 
-**Required next evidence:** obtain the exact six failed example descriptions and their exception/backtrace output from the matching local test run, including the random seed and commit/environment context. Then classify each failure as (a) topology contract, (b) dynamic orbital-data characterization, or (c) legacy route-table/helper/fallback expectation. Confirm whether the affected behavior blocks actual mission transit before proposing implementation work.
+| Spec line | Example | Observed failure |
+|---|---|---|
+| 66 | `calculate_transfer_window` — Earth→Venus | Expected arrival 10 Jun 2030; got 15 Jan 2030 |
+| 84 | `calculate_transfer_window` — Earth→Mars | Expected 259 transit days; got 0 |
+| 124 | `schedule_departure` — transit record structure | Expected arrival 10 Jun 2030; got 15 Jan 2030 |
+| 148 | `has_arrived?` — before arrival | Expected false; got true |
+| 164 | `days_remaining` — before arrival | Expected positive; got -100 |
+| 169 | `days_remaining` — on arrival day | Expected 0; got -146 |
 
-**Guardrails:** Do not modify the physical transfer model, delete orbital fixtures, force route-table fallback, or replace expected values with guessed Hohmann numbers merely to green the specs. Do not run the full suite as an agent action; the existing triage report says the overnight full-suite run is human-owned. Once the exact failures are available, create or update only the smallest focused draft justified by the runtime evidence.
+The same TransitEngine spec run emitted warnings that orbital data was unavailable for Earth→Venus and Earth→Mars and that the engine was using its fallback transit-days estimate rather than a real phase-angle calculation. This is important: the two failed transfer-window examples are not evidence of the old task's asserted dynamic-Hohmann-vs-hardcoded-constant mismatch. They point to the fallback path returning an unexpected duration (including zero for Earth→Mars), with the incorrect duration/date then propagating into departure and arrival helper assertions. Treat this as a strong lead, not a proven root cause, until the exact current code path and fixtures are inspected.
 
-No application code or specs were changed during this review. This item remains in `review/current` because the required local failure evidence is not present in the remote repository snapshot.
+The original September task is therefore still stale and must not be dispatched as written:
+- Its eight-failure baseline is obsolete.
+- Its assumption that the failures occur because ambient orbital data selects the dynamic calculation is contradicted by the fallback warnings in the supplied run log.
+- Do not replace assertions with newly calculated Hohmann values or change the physical transfer model to make these examples pass.
+- Do not treat the expected 146/259-day values as an approved universal transit contract merely because the old specs assert them.
+
+**Evidence metadata:** the supplied log records the December 6 run and the suite summary. A search of the log found no `Randomized with seed` line; it also does not establish the exact Git commit/branch or Docker image identity. Do not invent those details. The log shows the runtime loading curated/generated star-system and asset data from `/home/galaxy_game`, including some unrelated malformed JSON warnings; keep those separate from the six TransitEngine failures.
+
+**Next review step (targeted, not a full-suite rerun):**
+1. Compare the exact TransitEngine implementation and spec/factory state corresponding to the December 6 working tree, especially the fallback route lookup and the Earth/Venus and Earth/Mars identifiers.
+2. Trace why fallback produces the observed durations and confirm whether the helper specs are downstream consequences of the same bad transit record.
+3. Reconcile the intended transfer-window contract with the current wiki and actual mission use before deciding whether the defect is implementation, fixture/data, or stale assertion.
+4. Only then create a small implementation draft if a real runtime blocker is established.
+
+Do not modify the transfer model, delete orbital fixtures, force a different calculation path, or guess expected durations. No application code or specs were changed during this review. The task remains in `review/current` pending code/version correlation and contract review; the missing-failure-output hold is cleared.
