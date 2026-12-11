@@ -44,10 +44,11 @@ Do not remove the base-rate field, change the fallback, or merge the two calcula
 
 ### 3. Time and power basis
 
-The source uses a `0.18` conversion in direct mining boosts, with a comment describing it as an assumed per-operation conversion. The historical review package reported that it converted an hourly rate to a per-operation deposit amount, but it also cautioned that it was not proven to be the shared simulation tick duration. The active Game Time wiki leaves subsystem processing cadence, exact numeric rates, and the relationship between game-time progression and processing cadence open.
+The source uses a `0.18` conversion in direct mining boosts, with a comment describing it as an assumed per-operation conversion. The historical review package reported that it converted an hourly rate to a per-operation deposit amount, but it also cautioned that it was not proven to be the shared simulation tick duration. The active Game Time wiki leaves subsystem processing cadence, exact numeric rates, and the relationship between game-time progression and processing cadence open. Owner clarification (2026-12-11): a 24-hour *game-time day* is the intended accounting window for reconciling mining, battery charge/discharge, and robot activity. It is not a real-world hour. This does not settle the simulation tick duration or any wall-clock conversion.
 
 Open questions:
 - What time unit does each hardware capacity value represent?
+- How should the simulation advance game time, and what tick duration (if any) should it use? Keep this distinct from the 24-hour game-day accounting window.
 - How is potential hourly capacity converted into actual issuance over an elapsed game-time interval?
 - What power/battery conditions limit actual issuance, and is battery behavior continuous, event-based, or tied to the shared game-time interval?
 
