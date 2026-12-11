@@ -22,7 +22,7 @@ The initial shell-printing implementation was deliberately built for an early ne
 ## Read first
 
 1. [Regolith Construction and Printed Enclosures wiki](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/infrastructure/regolith_construction_and_printed_enclosures.md) — durable owner-confirmed direction.
-2. [Preliminary recovery synthesis](../../../../summaries/2026-12-11-PRELIMINARY-REGOLITH-CONSTRUCTION-SYSTEM-RECOVERY.md) — initial historical map and source-code observations.
+2. [Preliminary recovery synthesis](../../../summaries/2026-12-11-PRELIMINARY-REGOLITH-CONSTRUCTION-SYSTEM-RECOVERY.md) — initial historical map and source-code observations.
 3. The current source files and historical records listed below. Re-fetch the current default branch; do not rely on line numbers or completion claims from old reports.
 
 ## Review boundaries
