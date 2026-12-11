@@ -8,16 +8,20 @@ The numbered filenames and `tasks/drafts/ai-manager/` staging location are an es
 
 The active design source is `galaxyGame/docs/wiki/services/ai_manager.md`. Read the current implementation notes there before using an older task. Code establishes what currently happens; the wiki establishes owner-confirmed intent. Rake scenarios are evidence and validation harnesses, not the AI Manager's permanent operating script.
 
-## Current sequence
+## Current priority and sequence
 
-| Order | Draft | Purpose |
+**Owner direction (2026-12-10): the prototype / HLT Rake readiness path is primary.** The immediate work is to complete the blueprints, operational data, and mission JSON needed for the prototype, then prove verifiable domain outcomes through the Luna/HLT Rake. The AI Manager strategic and production-runtime workstream is parked until a working Luna Rake baseline exists.
+
+| Draft | Current disposition | Purpose / constraint |
 |---|---|---|
-| 1 | `01-manager-runtime-entrypoint-review.md` | Establish the actual production lifecycle and ownership of Manager ticks, Sidekiq jobs, and system coordination before wiring anything. |
-| 2 | `02-strategy-state-contract.md` | Align the live StateAnalyzer output with the StrategySelector/MissionScorer inputs and verify decisions against real state. |
-| 3 | `03-luna-task-execution.md` | Make the exact Luna-selected V2 task effects produce authoritative, independently verifiable game outcomes. |
-| 4 | `04-acquisition-escalation-review.md` | Reconcile local acquisition, imports, player contracts, and shortage escalation against real persisted and delivered outcomes. |
+| `01-manager-runtime-entrypoint-review.md` | **Complete** — read-only runtime-entrypoint review; no Manager wiring authorized by its completion. | Established the runtime/orchestration questions and evidence boundary. Retain as completed review material. |
+| `02-strategy-state-contract.md` | **Parked** | Do not advance StrategySelector/StateAnalyzer integration ahead of the working Luna Rake baseline. |
+| `03-luna-task-execution.md` | **Parked as AI Manager implementation** | Its domain-outcome requirements inform Rake/EngineV2 hardening, but do not pull Manager runtime integration forward. Revisit after the Rake baseline and required V2 loading prerequisites are established. |
+| `04-acquisition-escalation-review.md` | **Parked** | Revisit only after local acquisition and operational outcomes can be assessed against the stable Rake/domain path. |
 
-These items are drafts, not a strict all-or-nothing sequence. The runtime entrypoint review and state-contract work can be investigated in parallel. The Luna executor work coordinates with the separate V2 profile-loading package: authoring contract first, then generic loader and profile-data correction. Effect-coverage investigation may proceed while those prerequisites are being resolved, but end-to-end acceptance depends on them.
+The next parallel code-work priority is **TaskExecutionEngineV2 and Rake/domain-path hardening**, not Manager wiring. Keep the generic V2 profile-loading work separate from mission-specific Rake setup and effect execution. Verify persisted domain outcomes rather than treating task dispatch, registration metadata, logs, or successful return values as proof that an operation occurred.
+
+The operational event-feed API draft is a secondary parallel candidate only after real domain outcomes and authoritative event producers exist; it must not become a way to manufacture AI Manager activity while the runtime remains parked.
 
 ## Deferred work
 
@@ -47,3 +51,6 @@ The generic V2 profile → mission plan → phase → task loading work remains 
 - Preserve the Luna Rake as a benchmark; do not make its fixed sequence the generic AI Manager strategy.
 - Keep unresolved design decisions explicit. No invented thresholds, resource values, or production wiring.
 - Do not dispatch or change status from `draft` without owner approval.
+- Keep AI Manager strategic/runtime implementation parked until the Luna Rake demonstrates a working baseline with verifiable domain outcomes.
+- Parallel implementation should strengthen TaskExecutionEngineV2 and the Rake/domain path; do not advance Manager runtime wiring to fill the gap.
+- Do not invent Manager decisions or operational events. If a required producer does not exist, report it as an explicit dependency.
