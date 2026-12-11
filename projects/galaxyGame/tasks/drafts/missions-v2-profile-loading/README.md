@@ -28,11 +28,16 @@ The intended profile layout is one JSON file directly under `missions_v2/profile
 
 ## Work sequence and dependencies
 
-- **Task 1 — Authoring contract/template:** first. Establish the source-backed contract and update the active wiki/template guidance.
-- **Task 2 — Engine loader:** depends on Task 1's confirmed contract. Implement generic loading/resolution and focused tests.
-- **Task 3 — Mission data correction:** depends on Task 1. Can proceed alongside Task 2 after the contract is approved, but validate against the engine's actual supported loader contract before declaring files runnable.
+The package now starts with a read-only reconciliation task so Qwen can harvest historical engine work and inspect the current code while Claude is unavailable. It does not authorize implementation.
 
-Task 2 and Task 3 must coordinate their findings; neither should invent a competing schema. The data correction task must not be used to conceal loader defects, and the engine task must not silently rewrite mission content.
+- **Task 0 — TaskExecutionEngineV2/Rake readiness audit:** first, read-only and Qwen-ready. Reconcile historical tasks and summaries with current engine code, specs and Rake entry points. Include the LegacyPortAdapter / `register_to_bus` discrepancy recorded in `NEEDS_REVIEW.md`. Deliver a capability map, execution traceability matrix and evidence-based task split. Stop for owner review.
+- **Task 1 — Authoring contract/template:** establish the source-backed contract and update active wiki/template guidance. Use the audit findings to avoid documenting unsupported engine behavior as if it already works.
+- **Task 2 — Engine loader:** depends on Task 1's confirmed contract. Implement only generic loading/resolution and focused tests.
+- **Task 3 — Mission data correction:** depends on Task 1. Can proceed alongside Task 2 after the contract is approved, but validate against the engine's actual supported loader contract before declaring files runnable. Do not edit the owner's in-progress local blueprint/operational data.
+
+After the audit and owner review, create or refine only the additional small implementation tasks supported by the evidence. Likely boundaries to assess are plan dependency execution, parameter interpolation, asset reservation/locking, bus registration/routing correctness, selected effect-handler correctness, and the Luna Rake integration/acceptance harness. These are not automatically approved tasks and must not be bundled into one engine rewrite.
+
+Task 2 and Task 3 must coordinate their findings; neither should invent a competing schema. The data correction task must not be used to conceal loader defects, and the engine task must not silently rewrite mission content. The Rake acceptance work comes after the generic loader and only the required handlers are stable; the Rake must prove actual persisted effects, not merely successful parsing or printed declarations.
 
 ## Boundaries
 
