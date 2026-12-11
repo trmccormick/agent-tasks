@@ -114,19 +114,20 @@ Use the existing Gemini experiments and frozen prompts as historical evidence. I
 
 Keep the craft, target view, and reference inputs fixed within each comparison. Preserve the prompt and outputs for each run so the result can be interpreted. Distinguish observed repeatability from a single successful image; do not claim that a prompt guarantees deterministic or pixel-identical results.
 
-### Test E — catalog-to-component extraction comparison (ChatGPT → Gemini)
+### Test E — component extraction from the existing RH-400 catalog (Gemini)
 
-This is a separate optional experiment from Test C. Test C asks for a targeted component close-up anchored directly to the approved catalog and blueprint. Test E deliberately reverses the sequence to evaluate whether a model can derive a coherent component breakdown from a completed parent-craft catalog image.
+The approved RH-400 five-view catalog image already exists. Do not regenerate the catalog for this experiment. The task is to prepare clear, separate Gemini prompts for the individual component images that should be derived from that existing source.
 
-1. ChatGPT first generates the RH-400 five-view catalog sheet from the exact approved RH-400 blueprint JSON and the current Visual Bible. Review it against the blueprint and approved RH-400 reference; use only an owner-approved catalog image as the input to the next stage.
-2. Give Gemini the exact approved catalog image, the relevant blueprint JSON, and the necessary Visual Bible excerpts. Because Gemini has no Git access, include the complete source materials and instructions directly rather than relying on links.
-3. Ask Gemini to identify and generate a small, explicitly scoped set of individual component images represented in the catalog. Start with the RH-400 track assembly because it is the known fidelity failure. Do not ask Gemini to invent or expose hidden construction that the catalog and blueprint do not establish.
-4. Compare each generated component to the same component as represented in the parent catalog and to any relevant blueprint details. Evaluate identity and geometry (including count, spacing, proportions, tread/link pattern, wheel/hub arrangement, mounts, and interfaces where visible or specified), not merely whether the result looks mechanically plausible.
-5. Record what Gemini correctly extracted, what it reinterpreted or omitted, what could not be verified from the available views, and whether any apparent mismatch comes from the source catalog, blueprint ambiguity, or Gemini's interpretation.
-6. Keep this experiment distinct from Test C's direct component-generation approach so the two methods can be compared fairly. Do not treat Gemini's generated component images as approved assets without owner review.
+1. Use the existing approved RH-400 five-view catalog as the parent visual reference. Confirm the exact image file/version and provide it directly to Gemini. Include the relevant blueprint JSON and only the Visual Bible excerpts needed to explain fidelity and presentation rules.
+2. Define a small list of component images to request. Start with the RH-400 track assembly because it is the known fidelity failure. Each requested image must have its own prompt, target component, intended view/framing, and canonical output filename.
+3. Write each prompt so Gemini isolates the specified component as it appears on the RH-400 in the source catalog. It must preserve visible geometry, proportions, count, spacing, tread/link pattern, wheel/hub arrangement, attachment points, materials, and finish where those details are visible or supported by the blueprint. It must not redesign the component or invent hidden construction.
+4. Ask Gemini to generate each component image separately, not as a combined contact sheet. Do not ask for components or details that cannot be identified in the catalog or supported by the blueprint.
+5. Compare every generated image against the same component in the parent catalog and relevant blueprint details. Record what Gemini faithfully extracted, reinterpreted, omitted, or could not establish from the available source.
+6. Keep this test distinct from direct component generation by ChatGPT. The experiment is specifically about whether carefully scoped Gemini prompts can extract faithful individual component images from an already-approved catalog source.
+7. Gemini has no Git access. Supply the actual image, exact blueprint JSON, prompts, and relevant documentation excerpts directly; repository links alone are insufficient. Treat all outputs as experimental until owner-approved.
 
-The purpose is to test whether a catalog-first handoff supports more faithful component extraction, and to measure where visual evidence is insufficient. It is experimental; no assumption is made that Gemini can perform true engineering disassembly from a rendered image alone.
- 
+The experiment tests prompt quality and source-image interpretation, not whether Gemini can infer a true engineering disassembly from a rendered image.
+
 ## Evidence to record
 
 For each run, record:
