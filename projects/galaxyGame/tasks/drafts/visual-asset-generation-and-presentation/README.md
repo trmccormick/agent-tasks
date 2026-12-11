@@ -43,13 +43,25 @@ The June 17 image-assets document has been moved to references/2026-06-17-LEGACY
 
 The July 13 proposal is preserved at references/2026-07-13-LEGACY-GENERIC-TERRAIN-IMPROVEMENTS.md. Its overlay inventory, tile sizing/stacking, Layer 3.5, faction tinting, asset paths, and terrain_data.improvements schema are not approved contracts. Reconcile any future design against Map Studio and the current settlement/structure/facility/unit hierarchy. Surface overlays present authoritative data; they do not create a second gameplay-object model or implement mechanics. No sprites are being generated from this reference now.
 
-## Image Bible and prompt-development work — documentation review resumed 2026-12-12
+## Image Bible and prompt-development work — documentation review resumed 2026-12-11
 
 The Image Bible / Visual Bible and asset prompts are active owner-directed work, not abandoned or superseded. The owner and ChatGPT developed the prompts and Bible together and used controlled Gemini generation tests to compare consistency across generated assets. This work was paused while StarSim, deployment, and blueprint/operational-data priorities were addressed; the owner has now resumed review of the production workflow and wiki.
 
 The GalaxyGame wiki's [Visual Bible & Blueprint-Driven Image Production](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/technical/visual_asset_generation_and_image_bible.md) page is the concise production entry point. The owner supplies a blueprint JSON and uses the short reusable prompt there; the assistant reads the linked standards and generates the complete applicable package as individual saveable images. The catalog is one five-view sheet (two large upper views and three smaller lower views); the other deliverables remain separate images. The RH-400 comprehensive package remains the reference example.
 
 Preserve the Gemini comparison runs and frozen prompts as experimental evidence. Continue refining the existing Bible and prompts only through controlled comparisons where needed; distinguish validated findings from experimental guidance and unimplemented pipeline concepts. Do not turn the simple owner workflow into a requirement to run the development-time PromptCompiler. The separate July global Asset Registry proposal remains superseded and should not be conflated with the Image Bible.
+
+
+
+## Low-priority RH-400 / Luna Transport consistency test — draft, paused
+
+The owner-directed 2026-12-11 review exposed a component-level identity drift: a generated RH-400 track close-up did not match the track assembly in the approved five-view catalog. The generated part was plausible but represented different track-link geometry, wheel arrangement/scale, hub treatment, and side protection. The owner also clarified that physical craft identifiers and approved corporate/manufacturer logos are legitimate object markings, distinct from presentation text; corporate logos are versioned, and approved legacy marks may remain on older craft.
+
+The existing Visual Bible was updated to require component close-ups to remain faithful to the approved parent catalog and blueprint, and to preserve approved identity markings/logo versions without inventing branding. The core asset package and optional/future deliverables are also recorded there.
+
+A bounded follow-up test is recorded in [2026-12-11-LOW-RESEARCH-RH400-LUNA-TRANSPORT-VISUAL-CONSISTENCY-TESTS.md](2026-12-11-LOW-RESEARCH-RH400-LUNA-TRANSPORT-VISUAL-CONSISTENCY-TESTS.md). It uses RH-400 and Luna Transport as validation objects, tests the four core assets individually, and starts component-detail validation with the known RH-400 track mismatch before attempting a comparable Luna Transport feature. It preserves the existing Gemini experiments and requires controlled prompt comparisons and evidence recording.
+
+**Scheduling:** low priority, draft only, paused, not dispatched, and not a dependency for the current deployment sequence. Revisit only when the owner selects it and Claude/Grok are not needed for more pressing work. Agent availability alone does not authorize dispatch.
 
 ## Legacy unit-sprite generation proposal
 
