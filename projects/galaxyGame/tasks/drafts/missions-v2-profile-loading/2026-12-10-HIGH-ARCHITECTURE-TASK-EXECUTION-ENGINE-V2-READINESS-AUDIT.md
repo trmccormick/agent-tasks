@@ -37,6 +37,17 @@ Historical records are inconsistent with current source in at least one importan
 - The July 1 Hub Bus Routing task records `register_to_bus` completion on July 2, including a migrated gas-separator task, six targeted specs, 19 examples with 0 failures, and a 13/13 Luna Rake result.
 - Current remote `TaskExecutionEngineV2` source contains `register_to_bus_from_effect` and `register_bus_routing_rules`, but the current registration method appears not to call the routing-rule method, hardcodes registration direction to `in`, and can return success after skipping unsupported/no-capacity ports. This may be a later regression, incomplete behavior, or a contract mismatch. Do not assume which without tracing history, tests and consumers.
 
+## Superseded September 10 mission-integration task — historical findings only
+
+The retired review task `2026-09-10-HIGH-ARCHITECTURE-MISSIONS-V2-PHASE-LIBRARY-INTEGRATION.md` recorded four findings. Preserve them as leads for the Rake/history audit, not as current implementation requirements:
+
+1. **Hardcoded phase order:** it reported that `luna_mission.rake` indexed phases from a then-current nine-phase combined precursor plan but executed only the older four IDs (`power_comms`, `isru_deployment`, `gas_processing`, `robot_logistics`). The current tracked Rake still contains that hardcoded order. The active wiki now records this as a legacy-harness defect; do not solve it by restoring the old plan or adding a Rake-owned topological scheduler.
+2. **Reference typo:** it reported a missing `_launch` suffix in the `venus_harvest_launch` phase reference. Recheck only if that combined legacy plan or its files are still relevant; the current mission sequence is split into Landing 1, Landing 2, and First Human Mission, and the combined plan is explicitly legacy/composite.
+3. **Four old phase files / 17 tasks:** it described four older phase files as orphaned and requested a separate archiving decision. Do not delete or archive based on that old count; establish whether the files exist in the current local data set and whether any active mission guide/profile still uses them.
+4. **Ignored plan metadata:** it proposed topologically sorting the plan's `dependencies` in the Rake. The current architecture assigns mission resolution and execution to the public EngineV2 interface; the Rake is only a test harness. Determine where dependency scheduling belongs from the confirmed authoring contract and actual engine path.
+
+The old task also assumed a broad `missions/tasks_v2` library and used obsolete `app/data` paths. The current wiki and this package explicitly distinguish `missions/tasks_v2` from `missions_v2/tasks`; do not merge them or rely on the old path checks. The current combined Luna plan is not the authority for the split mission sequence.
+
 ## Required review
 
 ### 1. Harvest and reconcile historical work
