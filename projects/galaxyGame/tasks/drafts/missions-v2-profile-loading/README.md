@@ -6,6 +6,8 @@
 
 Recent V2 mission work exposed a mismatch between the intended file-based mission structure, the profile/template guidance, and what `TaskExecutionEngineV2` currently loads. The Luna mission Rake contains a working example of some V2 profile/plan/phase resolution, but also contains mission-specific setup and hardcoded behavior that must not become generic engine behavior.
 
+This workstream is also foundational to the AI Manager. The Manager is responsible for strategic choices and task direction; EngineV2 is the execution foundation that must carry those assignments through reusable mission/task definitions into domain services and deployed units. Those systems must produce persisted, observable outcomes and trustworthy operational feedback. The Manager's limited current wiring is therefore partly a downstream dependency: it needs a reliable engine and real domain capabilities to invoke and observe. This package establishes and verifies that foundation; it does not implement Manager strategy or runtime wiring.
+
 This package separates the correction into three bounded tasks:
 
 1. **Confirm and clarify the canonical V2 authoring contract.** Inspect the actual templates, current Luna files, engine, Rake, and wiki; then clarify the template/wiki so agents know what belongs in each file.
@@ -30,14 +32,14 @@ The intended profile layout is one JSON file directly under `missions_v2/profile
 
 The package now starts with a read-only reconciliation task so Qwen can harvest historical engine work and inspect the current code while Claude is unavailable. It does not authorize implementation.
 
-- **Task 0 — TaskExecutionEngineV2/Rake readiness audit:** first, read-only and Qwen-ready. Reconcile historical tasks and summaries with current engine code, specs and Rake entry points. Include the LegacyPortAdapter / `register_to_bus` discrepancy recorded in `NEEDS_REVIEW.md`. Deliver a capability map, execution traceability matrix and evidence-based task split. Stop for owner review.
+- **Task 0 — TaskExecutionEngineV2/Rake readiness audit:** first, read-only and Qwen candidate. Reconcile historical tasks and summaries with current engine code, specs and Rake entry points. Include the LegacyPortAdapter / `register_to_bus` discrepancy recorded in `NEEDS_REVIEW.md`. Deliver a capability map, execution traceability matrix, AI Manager dependency map, and evidence-based task split. Stop for owner review.
 - **Task 1 — Authoring contract/template:** establish the source-backed contract and update active wiki/template guidance. Use the audit findings to avoid documenting unsupported engine behavior as if it already works.
 - **Task 2 — Engine loader:** depends on Task 1's confirmed contract. Implement only generic loading/resolution and focused tests.
 - **Task 3 — Mission data correction:** depends on Task 1. Can proceed alongside Task 2 after the contract is approved, but validate against the engine's actual supported loader contract before declaring files runnable. Do not edit the owner's in-progress local blueprint/operational data.
 
 After the audit and owner review, create or refine only the additional small implementation tasks supported by the evidence. Likely boundaries to assess are plan dependency execution, parameter interpolation, asset reservation/locking, bus registration/routing correctness, selected effect-handler correctness, and the Luna Rake integration/acceptance harness. These are not automatically approved tasks and must not be bundled into one engine rewrite.
 
-Task 2 and Task 3 must coordinate their findings; neither should invent a competing schema. The data correction task must not be used to conceal loader defects, and the engine task must not silently rewrite mission content. The Rake acceptance work comes after the generic loader and only the required handlers are stable; the Rake must prove actual persisted effects, not merely successful parsing or printed declarations.
+Task 2 and Task 3 must coordinate their findings; neither should invent a competing schema. The data correction task must not be used to conceal loader defects, and the engine task must not silently rewrite mission content. The Rake acceptance work comes after the generic loader and only the required handlers are stable; the Rake must prove actual persisted effects, not merely successful parsing or printed declarations. This is the prototype execution baseline that later AI Manager work can rely on; it is not a permanent Rake-driven operating model.
 
 ## Boundaries
 
@@ -45,7 +47,7 @@ Task 2 and Task 3 must coordinate their findings; neither should invent a compet
 - Do not bulk-rewrite every historical file under `missions_v2`; begin with the current active profiles/plans/phases/manifests and the mission examples relevant to current work.
 - Do not confuse the broad reusable `missions/tasks_v2` library with the mission-facing `missions_v2/tasks` collection. Establish the intended relationship from the active wiki and actual consumers.
 - Do not copy the Luna Rake's inventory seeding, settlement bootstrap, fixed phase ordering, special path fallbacks, outcome verification, or other mission-specific setup wholesale into the generic engine.
-- Do not broaden this into implementing placeholder effect handlers or all end-to-end AI Manager operations. Those are separate execution-capability concerns.
+- Do not broaden this into implementing placeholder effect handlers or all end-to-end AI Manager operations. Identify execution blockers that prevent the Manager from using those capabilities, but leave implementation to separately approved, deployment-driven tasks.
 - Do not lock blueprint-dependent quantities, masses, costs, crew/equipment counts, schedules, or other mission values while Claude's blueprint work remains in progress.
 - Keep task files thin and point to the active wiki for durable design decisions.
 - Do not commit raw JSON data files; follow the current local-data workflow and preserve ignored/uncommitted files.
