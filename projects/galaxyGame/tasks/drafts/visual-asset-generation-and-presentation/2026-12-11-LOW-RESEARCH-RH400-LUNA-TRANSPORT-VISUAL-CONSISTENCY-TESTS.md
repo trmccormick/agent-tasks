@@ -25,7 +25,7 @@ On 2026-12-11, the owner revisited image generation using two established craft 
 - **RH-400 Regolith Harvester** — used to test the five-view catalog sheet, engineering blueprint, inventory icon, game sprite, and optional component/feature imagery.
 - **Luna Transport** — used to compare the catalog presentation and component/feature treatment against a second craft with a different form and role.
 
-The exercises confirmed useful presentation rules but also exposed a repeatability problem: images generated as parts or feature close-ups can look plausible while depicting different hardware from the approved parent catalog image.
+The exercises confirmed useful presentation rules and exposed a repeatability problem: independently generated feature close-ups can look plausible while depicting different hardware from the approved parent catalog. A later Gemini experiment using original RH-400 source files produced promising isolated-vehicle, operational-variant, exploded-assembly, and track-assembly examples; these remain preliminary pending validation.
 
 The GalaxyGame wiki is the authority for the production rules. Read these pages before testing:
 
@@ -114,20 +114,27 @@ Use the existing Gemini experiments and frozen prompts as historical evidence. I
 
 Keep the craft, target view, and reference inputs fixed within each comparison. Preserve the prompt and outputs for each run so the result can be interpreted. Distinguish observed repeatability from a single successful image; do not claim that a prompt guarantees deterministic or pixel-identical results.
 
-### Test E — component extraction from the existing RH-400 catalog (Gemini)
+### Test E — Gemini extraction from original RH-400 source files
 
-The approved RH-400 five-view catalog and comprehensive concept sheet already exist. Do not regenerate either source for this experiment. The task is to prepare clear, separate Gemini prompts for the individual component images that should be derived from that existing source.
+Initial owner-led experiments on 2026-12-11 produced promising results when Gemini was asked to extract or derive individual visual assets from the original RH-400 source material. The examples reviewed included:
 
-1. Use both existing RH-400 visual references: the approved five-view catalog image and the comprehensive RH-400 concept sheet (`docs/wiki/images/rh400_comprehensive_visual_asset_reference.png`). Do not regenerate either source for this experiment. Confirm the exact image files/versions and provide both directly to Gemini. The five-view catalog is the primary anchor for the current approved craft appearance and component placement; the concept sheet supplies the broader visual-asset concept and additional views/representations. Include the relevant blueprint JSON and only the Visual Bible excerpts needed to explain fidelity and presentation rules. Where references appear to differ, do not silently reconcile them: use the blueprint for technical facts and ask the owner to resolve any conflict in approved visual identity.
-2. Define a small list of component images to request. Start with the RH-400 track assembly because it is the known fidelity failure. Each requested image must have its own prompt, target component, intended view/framing, and canonical output filename.
-3. Write each prompt so Gemini isolates the specified component as it appears on the RH-400 in the source catalog. It must preserve visible geometry, proportions, count, spacing, tread/link pattern, wheel/hub arrangement, attachment points, materials, and finish where those details are visible or supported by the blueprint. It must not redesign the component or invent hidden construction.
-4. Ask Gemini to generate each component image separately, not as a combined contact sheet. Do not ask for components or details that cannot be identified in the catalog or supported by the blueprint.
-5. Compare every generated image against the same component in the parent catalog and relevant blueprint details. Record what Gemini faithfully extracted, reinterpreted, omitted, or could not establish from the available source.
-6. Keep this test distinct from direct component generation by ChatGPT. The experiment is specifically about whether carefully scoped Gemini prompts can extract faithful individual component images from an already-approved catalog source.
-7. Gemini has no Git access. Supply the actual image, exact blueprint JSON, prompts, and relevant documentation excerpts directly; repository links alone are insufficient. Treat all outputs as experimental until owner-approved.
+- An isolated RH-400 vehicle render on a transparent background.
+- Operational variants showing dust/regolith interaction around the vehicle and working bucket.
+- An exploded assembly view separating major vehicle assemblies.
+- A standalone tracked-drive/track assembly image.
 
-The experiment tests prompt quality and source-image interpretation, not whether Gemini can infer a true engineering disassembly from a rendered image.
+These are preliminary examples, not yet validated production assets. Preserve the experiment as evidence that source-file-based extraction is worth testing further; do not claim that every detail is accurate or that the process is repeatable based on these examples alone.
 
+1. Identify the exact original RH-400 source files used in the successful Gemini experiments, including the approved five-view catalog, comprehensive concept sheet (docs/wiki/images/rh400_comprehensive_visual_asset_reference.png), blueprint JSON, and any additional original component/source images. Record their exact paths and versions. Do not regenerate the established catalog or concept sheet for this test.
+2. Prepare a self-contained Gemini packet using the original source files directly, the exact blueprint JSON, and only the relevant Visual Bible excerpts. Gemini has no Git access; provide the actual materials, not repository links alone.
+3. Define each requested output separately. For each image, state the target asset, what source file(s) establish its identity, the intended view/framing/background, what must remain unchanged, and its canonical output filename. Start with the already explored track assembly, then consider the bucket/blade, lift arms/hydraulics, and major body/drive assemblies only where the source files support them.
+4. Ask Gemini to produce one standalone image per requested asset, not a combined contact sheet. Keep optional operational variants (dust/regolith) and exploded assembly views as distinct output types; do not confuse them with isolated component images.
+5. Preserve identity: no redesign, substitutions, guessed hidden construction, or invented mechanical detail. Use the blueprint for engineering facts and the approved catalog/concept references for the established visual identity. If references conflict or do not resolve a detail, record the uncertainty rather than silently inventing an answer.
+6. Compare each result against the exact source region/view and blueprint. Record faithful details, changes, omissions, uncertain areas, and whether the image is useful for its intended role. For the track assembly, explicitly check link/tread pattern, wheel count and placement, wheel/hub/end-wheel geometry, proportions, side protection, and mounting relationship.
+7. Record both the actual downloaded filename and the canonical filename expected in the asset folder. Use the object-folder convention: for example, under catalog/rh400/, use descriptive role names such as track_assembly_detail.png, exploded_assembly.png, or operational_dust_variant.png; do not repeat rh400 in each filename. Do not rely on Gemini's generated filename being correct or descriptive.
+8. Keep this source-file extraction experiment distinct from generating a component independently from text or from the catalog alone. The goal is to learn which original references and prompt instructions yield the most faithful result.
+
+Do not approve outputs automatically. They remain experimental until owner review and blueprint/reference validation.
 ## Evidence to record
 
 For each run, record:
@@ -167,7 +174,7 @@ Keep generated test images and comparison notes in the designated asset experime
 - [ ] The RH-400 track close-up is compared against the actual parent track assembly and either passes or documents the unresolved failure precisely.
 - [ ] A second component-detail test on Luna Transport is attempted only after the RH-400 test provides a usable method.
 - [ ] Prompt comparisons are controlled, preserved, and clearly labeled as validated or experimental.
-- [ ] The optional ChatGPT-catalog-to-Gemini-component experiment is kept separate from direct component generation and evaluated against the parent catalog and blueprint.
+- [ ] The Gemini source-file extraction experiment records the original inputs, individual prompts, actual/canonical filenames, and fidelity observations for each output.
 - [ ] Findings and any proposed Visual Bible adjustments are presented to the owner; no production asset, code, or JSON is changed without separate approval.
 
 ## Dependencies
