@@ -68,15 +68,27 @@ Keep comparisons narrow and change one factor at a time. Gemini's response is ex
 **Default state: low priority, paused, occasional owner-and-ChatGPT work; Gemini optional; no dispatch.**
 
 
-### Additional experiment — component extraction from the existing RH-400 catalog (Gemini)
+### Gemini extraction experiments using original RH-400 source files
 
-The approved RH-400 five-view catalog and comprehensive concept sheet already exist; do not regenerate either for this test. The experiment is to prepare a separate, carefully scoped Gemini prompt for each individual component image, using both existing references.
+Initial experiments reviewed on 2026-12-11 look promising. Gemini produced examples derived from the original RH-400 source material:
 
-- Provide Gemini with the existing approved five-view catalog image and the comprehensive concept sheet (`docs/wiki/images/rh400_comprehensive_visual_asset_reference.png`), plus the exact RH-400 blueprint JSON and relevant Visual Bible excerpts directly. Gemini has no Git access.
-- Treat the five-view catalog as the primary anchor for the current approved craft appearance and component placement. Use the concept sheet for broader visual context and the asset family it illustrates.
-- Start with the RH-400 track assembly as the known fidelity test. Define each requested component image, view/framing, and canonical filename separately.
-- Each prompt must require fidelity to the source component's visible geometry, proportions, counts, spacing, tread/link pattern, wheel/hub arrangement, attachment points, materials, and finish where visible or blueprint-supported. Do not redesign it or invent hidden construction.
-- Generate each component as a separate image, not a contact sheet. Compare it against the same component in the parent catalog, concept sheet, and blueprint; record faithful details, drift, omissions, and unresolved information.
-- Keep this separate from direct component generation by ChatGPT. The question is whether prompt-guided Gemini extraction from the existing approved catalog can produce faithful individual component images.
+- An isolated vehicle render on a transparent background.
+- Operational variants with dust/regolith interaction.
+- An exploded assembly view separating major vehicle assemblies.
+- A standalone track/drive assembly image.
 
-This is an experiment in source-image interpretation and prompt quality, not a claim that a rendered catalog reveals a complete engineering disassembly. Gemini's outputs remain experimental until owner-approved.
+Treat these as promising experimental outputs, not approved assets or proof of repeatability. The important next step is to identify and preserve the exact original files supplied to Gemini and write a separate prompt for each intended output.
+
+For each requested image:
+
+- Supply the relevant original source image(s), the exact RH-400 blueprint JSON, and relevant Visual Bible excerpts directly. Gemini has no Git access.
+- Use the approved five-view catalog as the current visual-identity anchor and the comprehensive concept sheet (docs/wiki/images/rh400_comprehensive_visual_asset_reference.png) for broader package context. Include any original component/source image that resolves detail better than those overview references.
+- State exactly what image Gemini should create, which source establishes the component's identity, the required view/framing/background, what must not change, and the canonical output filename.
+- Request one standalone image at a time. Keep isolated components, exploded assemblies, and operational dust/regolith variants as distinct asset types.
+- Do not allow redesign or guessed hidden construction. Check geometry, proportions, counts, spacing, tread/link pattern, wheel/hub arrangement, mounting/interfaces, materials, and finish where visible or blueprint-supported.
+- Compare the output to its source and blueprint. Record what matches, what drifted, what was omitted, and what cannot be verified.
+- Record Gemini's actual download filename separately from the canonical destination filename. Under an object folder such as catalog/rh400/, use descriptive names such as track_assembly_detail.png, exploded_assembly.png, and operational_dust_variant.png; do not repeat the object ID in each filename.
+
+Start with the track assembly because it has already exposed fidelity problems in an earlier close-up. Then consider the bucket/blade, lift arms/hydraulics, and major body/drive assemblies where the source material supports them. Do not turn this into a broad asset-generation batch without owner approval.
+
+The question is whether carefully scoped prompts plus the right original source files let Gemini derive useful, faithful assets from the established RH-400 design. These examples are preliminary evidence only; owner review and blueprint validation are still required.
