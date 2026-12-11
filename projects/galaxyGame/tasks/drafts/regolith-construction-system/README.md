@@ -9,7 +9,7 @@ The first shell-printing implementation was intentionally narrow: print a protec
 ## Current status
 
 - **Owner intent migration:** already present in the GalaxyGame wiki.
-- **Historical task recovery:** consolidated into the wiki and one recovery synthesis; six fragmented June/August task and summary files in agent-tasks, plus two April implementation tasks and three cancelled May planning tasks in GalaxyGame, retired from the working trees after their useful content was migrated.
+- **Historical task recovery:** consolidated into the wiki and one recovery synthesis; six fragmented June/August task and summary files in agent-tasks, plus nine superseded or obsolete shell/construction-job tasks in GalaxyGame, retired from the working trees after their useful content was migrated.
 - **Implementation audit:** one draft review task; not dispatched.
 - **Code/data changes:** none authorized or made.
 - **Implementation tasks:** none created. Do not derive them until the review identifies the actual gaps.
