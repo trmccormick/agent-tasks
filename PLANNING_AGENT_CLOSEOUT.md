@@ -81,20 +81,19 @@ Every planning session MUST create a formal handoff file so the next session (pl
 
 **Do NOT rely on status.md alone.** The handoff file is the detailed record; status.md is the fast summary for humans.
 
-## 7. Housekeeping slice (one per session, if applicable) — OPTIONAL
+## 7. Housekeeping slice (planning-owner maintenance)
 
-**When to do this**: After creating the handoff file (section 6), **if the project has a `HOUSEKEEPING.md` file**, pick one small slice of work.
+**Cadence:** Conduct a lightweight housekeeping review quarterly for projects with a `HOUSEKEEPING.md` tracker. Housekeeping should fit around deployment work and must not displace the project's current priority. A session may perform one small, approved slice when appropriate; this is planning-owner work, not a session-agent closeout duty.
 
-1. **Read the housekeeping file** (e.g., `projects/<project>/HOUSEKEEPING.md`). Pick the first item with `status: todo` and no open dependencies.
-2. **Do its read-only first step** (no changes, no deletions). Propose at most 10 files in the normal proposal table.
-3. **Wait for approval.** Act only on approved items.
-4. **Record the slice:**
-   - Update the housekeeping file: set item to `in progress` or `done`, add a row to the Session log
-   - Stage only the approved paths; follow Rule 26 and wait for explicit human commit/push authorization
-   - Add a "Housekeeping Slice" section to the session handoff (section 6 above) documenting what was worked on
-5. **Stop there.** Even if more items are ready, next session picks up the next one.
+1. **Read the project's housekeeping file** and identify the next item with `status: todo` and no open dependencies.
+2. **Inventory before changing anything.** Start read-only. For cleanup, prepare a bounded proposal of no more than 10 files, with each file's purpose, age, references/dependencies, knowledge value, proposed disposition, and reason.
+3. **Apply the legacy knowledge-harvesting safeguard.** Pre-wiki tasks and summaries are potential sources of missing requirements, decisions, technical findings, constraints, and lessons. Do not bulk-delete or retire them based on age. Review and harvest useful information into canonical wiki pages before proposing retirement.
+4. **Apply retention by review, not automatic expiry.** Ordinary completed tasks and ordinary summaries enter review after 180 days (six months). Durable architecture, decisions, and still-relevant technical knowledge remain in canonical documentation.
+5. **Wait for explicit human approval** of the specific proposed moves/deletions. Approval of the policy or inventory does not authorize an unlisted cleanup. If unsure, leave the file untouched and ask.
+6. **Record the slice** in the housekeeping tracker and session log, including exact paths, disposition, reason, references repaired, and verification. Update item status and add a concise handoff.
+7. **Stop after the approved slice.** Do not continue into additional files or directories in the same batch.
 
-**Purpose:** Prevents big-bang cleanups and recurring issues (file duplication, stale temp files, etc.) from accumulating. Each session handles one small slice.
+**Purpose:** Prevent accumulation without losing valuable project knowledge, disrupting active work, or turning cleanup into a big-bang project.
 
-**File format:** See `projects/galaxy_game/HOUSEKEEPING.md` or `projects/<project>/HOUSEKEEPING.md` for structure and conventions.
+**File format:** See `projects/<project>/HOUSEKEEPING.md` for the project's tracker and current retention rules.
 
