@@ -963,3 +963,24 @@ The Icon Bible is unfinished visual-language proposal material and has been move
 ## July 19 unit-sprite generation task review — 2026-12-11
 
 The old task has been moved into tasks/drafts/visual-asset-generation-and-presentation/references/ as a historical proposal. Its fixed 16-sprite mapping, 256px outputs, direct replacement of sprite_00–sprite_15, and dependency on the superseded Icon Bible/Asset Registry are not current. The current surface direction is B3's manifest keyed by unit identity; the existing legacy sprites remain placeholders and must not be re-cropped or enabled as production assets. Actual sprite generation waits for completed blueprints, operational data, relevant StarSim inputs, and a ready manifest consumer. No images or code were changed.
+
+## Review closeout — 2026-12-11 (asset-ui and design groups)
+
+The targeted review groups are now cleared:
+
+- tasks/review/tasks-that-were-in-active-needs-review/ — empty after portal consolidation disposition.
+- tasks/review/asset-ui/ — empty after C2 duplicate cleanup and disposition of D1/D2/D3/C5, catalog index resolution, identity research, and C3b.
+- tasks/review/design/ — empty except this README/holding-area note after task-by-task review.
+
+**Current visual/UI workstream:** tasks/drafts/visual-asset-generation-and-presentation/ is the maintained planning area and is explicitly paused, not stale. Completed blueprints and relevant StarSim data come first; the RH-400 prototype sample leads Catalog/Blueprint UI design. Historical image/style/icon/sprite/terrain-overlay material is kept under references/ and is not a current specification. The nested catalog-image-containment A/B/C drafts address the separate catalog asset-serving security concern; they remain drafts only and have not been dispatched.
+
+**Important unresolved findings:**
+- Catalog image serving still uses a lexical path-prefix check; the new A draft proposes strict real-path containment. B adds symlink coverage after A; C is authentication-first HTTP reporting after A. No HTTP requests or code changes were made.
+- AssetRegistry's current Rails service/catalog call path conflicts with B1's development-time-only boundary; D1 is deferred.
+- The I-beam Component contract is present at the service level, but the generic blueprint-to-asset lookup is missing at the controller/view boundary; D2 is deferred and the C4 task history is ambiguous.
+- SurfaceView still uses placeholder legacy sprites and does not consume the B3 manifest; C5/D3 remain deferred.
+- Catalog index image resolution remains blocked on identity mapping, runtime metadata, canonical representation selection, and safe serving.
+
+Other design outcomes and open questions are recorded in the corresponding wiki pages and review/deferred-cleanup or review/superseded archives. No application code, RSpec suite, JSON, blueprints, operational data, or generated image assets were changed in this review. No task was promoted to backlog/current or dispatched.
+
+The separate tasks/review/old-drafts/ archive was not broadly scanned as part of this targeted pass.
