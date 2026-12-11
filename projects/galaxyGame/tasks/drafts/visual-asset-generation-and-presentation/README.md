@@ -33,3 +33,7 @@ The nested catalog-image-containment folder holds three owner-review drafts for 
 The June 17 image-assets document has been moved to references/2026-06-17-LEGACY-IMAGE-ASSET-STYLE-AND-INVENTORY-REFERENCE.md. It preserves historical prompt examples, style proposals, component lists, and local asset inventory notes, but none of its saved/generated statuses or detailed manufacturing-origin rules should be treated as current authority without checking the current blueprint and owner-confirmed design.
 
 **Current sequencing:** visual/sprite work is paused, not stale. Complete blueprints and relevant StarSim data first; visual generation consumes those authoritative inputs. The RH-400 prototype sample leads and drives Catalog/Blueprint UI design, so a complete asset library is not a prerequisite for shaping those views. Keep this folder as a planning/review area, not a dispatch queue.
+
+## Generic surface-improvement overlays — reference only
+
+The July 13 proposal is preserved at references/2026-07-13-LEGACY-GENERIC-TERRAIN-IMPROVEMENTS.md. Its overlay inventory, tile sizing/stacking, Layer 3.5, faction tinting, asset paths, and terrain_data.improvements schema are not approved contracts. Reconcile any future design against Map Studio and the current settlement/structure/facility/unit hierarchy. Surface overlays present authoritative data; they do not create a second gameplay-object model or implement mechanics. No sprites are being generated from this reference now.
