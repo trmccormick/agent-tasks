@@ -381,7 +381,7 @@ HANDOFF SUMMARY: transit_engine.rb refactored | transit specs passing | backlog 
 This task is **stale and not dispatchable as written**. The current `Mission::TransitEngine` has a Phase 1 topology-containment guard, and the current spec has dedicated topology characterization tests. The Dec 6 suite reports six failures in this spec area, whereas this task describes an older eight-failure baseline and a hardcoded-vs-dynamic mismatch. Do not follow the old instructions to revise numeric assertions until the exact six current failed examples and exception messages are captured from the local full-suite log. Re-triage the failures into topology, dynamic orbital-data characterization, and legacy helper/fallback expectations. Do not alter the transfer model or remove fixtures to force legacy route-table values. The read-only code findings are in [the Dec 6 RSpec triage report](../../summaries/2026-12-06-RSPEC-FAILURE-INVENTORY-TRIAGE.md).
 
 
-## Current review disposition — 2026-12-11 (HOLD / Dec 6 failures reviewed; orbital-data cause to verify)
+## Current review disposition — 2026-12-11 (REVIEWED / focused fix identified; version correlation remains)
 
 The December 6 full-suite log has now been supplied and inspected. It is the latest full-suite baseline; **do not request or trigger another full-suite run for this review**.
 
@@ -396,26 +396,12 @@ The run completed 4,963 examples with 146 failures and 53 pending in 21 minutes 
 | 164 | `days_remaining` — before arrival | Expected positive; got -100 |
 | 169 | `days_remaining` — on arrival day | Expected 0; got -146 |
 
-The six failures occur in the main transfer-window and downstream transit-record examples. The fallback warnings visible later in the same spec run belong to subsequent fallback-characterization examples; they are **not evidence that the six failing examples used `fallback_transfer_window`**.
+**Root cause identified in the current GitHub source snapshot:** `orbital_data` reads the JSONB `orbital_elements` hash and calls `transform_keys` to normalize key spelling, but `transform_keys` preserves the original key type. The JSONB values in the December 6 log are string-keyed (for Earth, Venus, and Mars they contain populated numeric `"semi_major_axis"` values), so the returned hash still has string keys. Downstream helpers such as `orbit_radius_km`, `propagated_mean_anomaly`, and `compute_synodic_period` read symbol keys (for example `:semi_major_axis`), so the values resolve as nil/zero. With both radii resolving to zero, `compute_transit_days_dynamic` delegates to `fallback_transit_days`, which returns zero for two present orbital hashes with zero radii. The incorrect zero-day transit then propagates into the arrival date and helper failures.
 
-The current service and spec on the GitHub snapshot provide a more specific lead:
-- `calculate_transfer_window` uses `orbital_data` when both bodies have non-empty `orbital_elements`; otherwise it uses `fallback_transfer_window`.
-- The dynamic path calls `compute_transit_days_dynamic`. If either resolved orbital radius is zero, that method calls `fallback_transit_days`.
-- `fallback_transit_days` returns zero when both supplied orbital hashes exist but both `semi_major_axis` values resolve to zero.
-- This is consistent with the observed zero-day transfer durations and the downstream arrival/helper failures. It suggests the seeded Earth/Venus/Mars orbital hashes may be non-empty but lack usable `semi_major_axis` values or use a key/shape the service does not normalize. The log does not expose the actual hashes, so this remains a hypothesis to verify, not a confirmed diagnosis.
+This explains the six failures without changing the transfer model or rewriting the expected transit durations. The fallback warnings printed later in the spec run belong to explicit fallback-characterization examples; they are not the source of these six failures. The old September task's general hardcoded-vs-dynamic diagnosis was incomplete and its eight-failure instructions remain stale.
 
-The original September task is stale and must not be dispatched as written:
-- Its eight-failure baseline is obsolete.
-- Its generic claim that ambient orbital data merely changes the expected duration is insufficient; the observed zero-day results require checking the actual orbital hash shape and the zero-radius fallback branch.
-- Do not replace assertions with newly calculated Hohmann values or change the physical transfer model to make these examples pass.
-- Do not assume the fallback warnings later in the run explain the six failures.
+**Version caveat:** the supplied log does not establish its Git commit/branch or Docker image identity. The key-type defect is directly visible in the current GitHub source snapshot and is consistent with the December 6 JSONB values and observed results, but correlate the local December 6 implementation with that snapshot before dispatching a code fix.
 
-**Evidence metadata:** the supplied log records the December 6 run and suite summary. A search found no `Randomized with seed` line; the log also does not establish the exact Git commit/branch or Docker image identity. Do not invent those details. The log shows runtime data loading from `/home/galaxy_game`, including unrelated malformed JSON warnings; keep those separate from the six TransitEngine failures.
+**Focused follow-up:** create a small draft to normalize `orbital_data` keys consistently (symbolize after name normalization, or make all consumers consistently accept string keys), and add narrow regression coverage proving that populated string-keyed JSONB orbital data produces nonzero usable radii and preserves the existing transfer calculation path. Keep the tests based on actual orbital inputs; do not hardcode newly invented durations or weaken topology checks. Do not rerun the full suite as part of this review.
 
-**Next review step (targeted, not a full-suite rerun):**
-1. Correlate the December 6 working-tree version of the service/spec with the current GitHub snapshot.
-2. Inspect the exact `orbital_elements` hashes returned for `EARTH-01`, `VENUS-01`, and `MARS-01` in that run, including key names and `semi_major_axis` values.
-3. Trace the dynamic zero-radius branch and confirm whether it explains the zero transit duration and all downstream helper failures.
-4. Reconcile the intended transfer-window contract with actual mission use before deciding whether the defect is source data, fixture/seed data, key normalization, or implementation behavior.
-
-Do not modify the transfer model, delete orbital fixtures, force a different calculation path, or guess expected durations. No application code or specs were changed during this review. The task remains in `review/current` pending code-version correlation and orbital-data verification; the missing-failure-output hold is cleared.
+No application code or specs were changed during this review. The stale September task should be retired in favor of the focused draft; the missing-failure-output hold is cleared.
