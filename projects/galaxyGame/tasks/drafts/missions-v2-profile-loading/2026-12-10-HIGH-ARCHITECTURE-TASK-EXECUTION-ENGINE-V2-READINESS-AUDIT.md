@@ -23,6 +23,10 @@ Establish what the existing TaskExecutionEngineV2 can actually load and execute 
 
 The output must let the owner split the remaining work into small, independently verifiable implementation tasks. The target is not a general engine rewrite. It is a trustworthy path from the current mission/profile definitions through the real engine and Rake harness to persisted, observable simulation outcomes.
 
+This is also foundational work for the AI Manager. The Manager is the strategic decision-maker: it evaluates authoritative world state, chooses objectives, and determines what work should be done, where, when, and under which constraints. TaskExecutionEngineV2 is the execution layer that must turn an authorized task assignment into real work. Mission/task definitions describe reusable operations; domain services and deployed units perform them; persisted domain state and genuine operational events provide the evidence the Manager can observe afterward. The Manager's limited current connection to executable work must not be mistaken for a reason to build a parallel executor or to wire strategic runtime behavior ahead of this foundation.
+
+The audit must therefore map the execution contract and its gaps as dependencies of eventual AI Manager operation, while remaining strictly a read-only EngineV2/Rake audit. It does not audit or implement the Manager's strategic decision logic, runtime wiring, or event-feed UI/API.
+
 ## Why this audit comes first
 
 The existing `missions-v2-profile-loading` package already contains three coordinated drafts: the V2 authoring contract, generic engine profile loading, and profile-data correction. The HLT Prototype backend-readiness package also contains a broad engine/Rake traceability requirement. This audit consolidates the engine-specific evidence so those packages do not create competing or overlapping work.
@@ -123,7 +127,8 @@ Create one dated findings report under `projects/galaxyGame/summaries/` with:
 4. **Bus-topology findings** — separate adapter compatibility, registration metadata, routing-rule creation, routing consumption and actual flow.
 5. **Rake comparison** — what is generic engine behavior and what remains mission-specific harness behavior.
 6. **Recommended task split** — small bounded tasks with prerequisites, files likely involved, independent acceptance evidence and explicit non-goals.
-7. **Owner decisions/questions** — only questions that cannot be answered from code, tests, history or active wiki.
+7. **AI Manager dependency map** — identify which execution, domain-outcome, and feedback capabilities the Manager will need, which already exist, and which remain blocked or unverified. Keep strategic decision logic and Manager runtime wiring out of scope.
+8. **Owner decisions/questions** — only questions that cannot be answered from code, tests, history or active wiki.
 
 Each claim must cite exact repository paths and line ranges or exact test names. Report tests as not run unless actually executed. Do not use a historical test result as evidence that the current branch passes.
 
@@ -148,7 +153,7 @@ Do not combine all of these into one implementation task. Do not create every su
 - Do not treat `register_to_bus` as either complete or broken solely from its method name or historical status; compare current implementation, tests, history and actual consumers.
 - Do not move Luna-specific setup into the generic engine.
 - Do not merge `missions/tasks_v2` and `missions_v2/tasks`; establish their distinct roles.
-- Do not broaden the work into AI Manager strategic runtime wiring or unrelated game-loop construction.
+- Do not implement AI Manager strategic runtime wiring or unrelated game-loop construction. Explicitly identify EngineV2 capabilities and authoritative domain outcomes that the AI Manager will depend on; this architectural dependency is in scope for the findings, but Manager implementation is not.
 - Preserve the current deployment priority: get the required Luna/HLT Prototype path to a real, observable, repeatable simulation.
 
 ## Dependencies and handoff
