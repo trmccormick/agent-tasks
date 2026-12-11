@@ -22,7 +22,10 @@ The following candidates remain valid but are not active work or a dispatch orde
 
 ## Authority
 
-See the active UI and visual-assets wiki page:
+See the production entry point and reusable owner prompt:
+https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/technical/visual_asset_generation_and_image_bible.md
+
+See the Player-facing Catalog/Blueprint and RH-400 reference page:
 https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/ui/06_catalog_blueprint_and_visual_assets.md
 
 
@@ -40,11 +43,13 @@ The June 17 image-assets document has been moved to references/2026-06-17-LEGACY
 
 The July 13 proposal is preserved at references/2026-07-13-LEGACY-GENERIC-TERRAIN-IMPROVEMENTS.md. Its overlay inventory, tile sizing/stacking, Layer 3.5, faction tinting, asset paths, and terrain_data.improvements schema are not approved contracts. Reconcile any future design against Map Studio and the current settlement/structure/facility/unit hierarchy. Surface overlays present authoritative data; they do not create a second gameplay-object model or implement mechanics. No sprites are being generated from this reference now.
 
-## Image Bible and prompt-development work — intentionally paused, to resume
+## Image Bible and prompt-development work — documentation review resumed 2026-12-12
 
-The Image Bible / Visual Bible and asset prompts are active owner-directed work, not abandoned or superseded. The owner and ChatGPT developed the prompts and Bible together and used Gemini generation tests to evaluate consistency across generated assets. This work was intentionally paused while StarSim, deployment, and blueprint/operational-data priorities were addressed.
+The Image Bible / Visual Bible and asset prompts are active owner-directed work, not abandoned or superseded. The owner and ChatGPT developed the prompts and Bible together and used controlled Gemini generation tests to compare consistency across generated assets. This work was paused while StarSim, deployment, and blueprint/operational-data priorities were addressed; the owner has now resumed review of the production workflow and wiki.
 
-Resume this work after the relevant blueprints and applicable operational-data / StarSim inputs are updated. Continue refining the existing Bible and prompts through controlled Gemini consistency tests, then validate repeatable prompt generation against authoritative object data. Preserve the existing experiments and working material. Treat individual rules as experimental or established according to their actual review status; do not assume every proposed detail is locked, but do not classify the Bible or prompt work as obsolete. The separate July global Asset Registry proposal remains superseded and should not be conflated with the Image Bible.
+The GalaxyGame wiki's [Visual Bible & Blueprint-Driven Image Production](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/technical/visual_asset_generation_and_image_bible.md) page is the concise production entry point. The owner supplies a blueprint JSON and uses the short reusable prompt there; the assistant reads the linked standards and generates the complete applicable package as individual saveable images. The catalog is one five-view sheet (two large upper views and three smaller lower views); the other deliverables remain separate images. The RH-400 comprehensive package remains the reference example.
+
+Preserve the Gemini comparison runs and frozen prompts as experimental evidence. Continue refining the existing Bible and prompts only through controlled comparisons where needed; distinguish validated findings from experimental guidance and unimplemented pipeline concepts. Do not turn the simple owner workflow into a requirement to run the development-time PromptCompiler. The separate July global Asset Registry proposal remains superseded and should not be conflated with the Image Bible.
 
 ## Legacy unit-sprite generation proposal
 
