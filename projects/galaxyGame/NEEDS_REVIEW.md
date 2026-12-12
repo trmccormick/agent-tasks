@@ -1075,3 +1075,41 @@ Task review: keep the battery-unit task, UnitModuleAssemblyService inventory/sto
 
 **Data note:** `Units::Robot` validates top-level `mobility_type`. CAR-300 and SMR-500 data have it; RH-100 data still has it under `operational_properties` (data fix pending on the JSON side).
 
+
+### 2026-12-12 — Claude addendum: HLT Prototype flight profile, tank sizing and launch/orbit code (open owner decision d)
+
+**What happened**: While reviewing a Grok tank-sizing proposal for the Prototype, the review found that the Prototype's starting point (Earth orbit vs lunar orbit) is not stated in the repo and that the game has no launch, propellant or orbit-insertion simulation. This adds a fourth owner decision to the three in the 2026-12-12 entry above. No code, Rake, JSON or manifest was changed.
+
+**Evidence labels**: VERIFIED = read in the galaxyGame clone at HEAD 00b614f (2026-12-11). REPORTED = stated by the owner or in a pasted excerpt. CALCULATED = my arithmetic, not run in the game. ASSUMPTION = recalled real-world value, needs a source before it goes into any JSON. PROPOSED = recommendation. Note: file/line references in the earlier 2026-12-12 entry were taken at commit e340824; HEAD has moved, so lines may have shifted.
+
+**Owner intent (REPORTED, 2026-12-12)**
+- The Prototype is launched from Florida (Cape Canaveral) and does not return to Earth. The owner assumes it is in lunar orbit before landing, but says sources conflict on this. Satellite deployment is the only other planned job. Details are still being worked out.
+- Grok proposed keeping the standard `lox_tank` + `methane_tank` (~50/55 m3, ~80 t propellant) and writing "one-way / base-support demo, ~80 t class" into `real_basis`.
+
+**Tank arithmetic (CALCULATED; Isp about 360 s and the delta-v values are ASSUMPTIONS, need sources)**
+- Mass before fuel: 163 t empty + 50 t payload = 213 t (handoff values).
+- 80 t of propellant gives about 1.1 km/s. A lunar landing from low lunar orbit alone is about 1.9 km/s, needing about 150 t.
+- Starting in low Earth orbit with own engines (about 5.9 km/s) needs about 920 t, the same order as the ~1,200 t already flagged for the Prototype tanks.
+- The 80 t tanks fit neither case. Not returning removes ascent and return, not the outbound or landing burns.
+
+**Code findings (VERIFIED, read from code, not run)**
+- `lib/tasks/luna_mission.rake` L146-202: creates a generic `heavy_lift_transport` HeavyLander at Cape Canaveral, loads manifest cargo, then copies the items straight into the LUNA-01 settlement inventory. The craft never moves; no fuel, orbit or trip is modeled; the Prototype is not used. Cape Canaveral exists as a seeded settlement (owner paste of the seed).
+- `lib/tasks/gcc_mining_sat.rake`: the satellite is built already at a "Planetary Orbit" location (L88-96), `satellite.deploy('orbital', celestial_body: earth)` is called (L213), and the "launch" is a USD payment to AstroLift (L216-219).
+- `Craft::Satellite::BaseSatellite#deploy` (base_satellite.rb L49-55) and `Craft::BaseCraft#deploy` (base_craft.rb L279) only validate a location string and set `current_location` / `deployed: true` (and `orbiting_celestial_body`). No propellant use, release from a carrier craft, or orbit insertion. `BaseCraft#fuel_capacity` (L284) reads tank capacity only.
+- One other caller of `satellite.deploy('orbital', ...)` was seen in an admin controller (celestial_bodies_controller.rb L1055-1063) by search only.
+- Not checked: every other Rake task and service. The search was keyword-based (orbit, launch, propellant, insertion, deploy), so "no code found" is not proof that none exists.
+
+**Related design notes (REPORTED from the Grok excerpt; PROPOSED where marked)**
+- Early Luna cannot make methane (needs polar-ice hydrogen plus Mk2/Venus CO2), so early Mk1 carries its return propellant from Earth.
+- Owner idea: Prototype tanks hold early LOX/volatiles so the TEU and PVE have storage; later Mk1 docks, takes the gases and frees the Prototype tanks.
+- PROPOSED: each tank holds one contents type (oxygen must not share a tank with methane or other hydrocarbons; mixed regolith volatiles need their own low-pressure tank). A fluid path through the umbilical port is an ASSUMPTION; no code for it was found.
+- The TEU/PVE need real power from the craft's wings and battery; the ~100 W RTG is night keep-alive only.
+
+**Owner decision (d) — Prototype flight profile**
+1. Starts in lunar orbit; tanks sized for landing plus margin (about 150 t at current mass); Earth-to-Moon leg is documented back-story only.
+2. Starts in low Earth orbit with its own engines; tanks sized for the full leg (about 920 t) and a flight/propellant model is needed.
+3. Another vehicle delivers it to lunar orbit (handoff); tanks as option 1; the handoff vehicle becomes a separate design item.
+Also decide how the satellite is released (state flip as in the GCC Rake, or a real release step from the craft). Recommendation (PROPOSED): record option 1 as an unconfirmed working assumption so data work can continue, and do not edit tank files or write the "~80 t class" real_basis until (d) is decided.
+
+**Status**: OPEN — draft only; owner decision (d) pending. No code, Rake, JSON, template or manifest change is authorized.
+
