@@ -11,7 +11,8 @@ The JSON data directory is gitignored and lives in the local working environment
 
 The active GalaxyGame wiki is authoritative for design intent and shared conventions. Keep this README as a workstream index; individual tasks should contain only their asset-specific inspection steps, dependencies, and acceptance criteria.
 
-- [Unit & Manufacturing Blueprints](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/unit_and_manufacturing_blueprints.md) — inventory, blueprint/operational-data roles, recommended fits, BOMs, and existing build/assembly patterns.
+- [Unit & Manufacturing Blueprints](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/unit_and_manufacturing_blueprints.md) — equipment data, recommended fits, BOMs, and build conventions.
+- [Inventory Items and Active-Unit Lifecycle](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/inventory_items_and_active_unit_lifecycle.md) — inventory consumption, active-unit creation, installation, and runtime boundaries.
 - [Material Data and Reference Pricing](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/material_data_and_pricing.md) — material template direction, provenance, reference-price hierarchy, 2024 baseline where possible, and BOM/mass consistency.
 - [HLT Prototype Demonstration](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/hlt_prototype_demonstration.md) — prototype-only scope, latest Claude working manifest artifact v2.3 (confirm active local copy), separate Solar Expansion Rig/panel items, mass/dimension fit review, and deferred robot-data issues.
 - [Small Satellite Platforms](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/small_satellite_platforms.md) — small Mk1 GCC-mining/communications platform and alternate configurations.
