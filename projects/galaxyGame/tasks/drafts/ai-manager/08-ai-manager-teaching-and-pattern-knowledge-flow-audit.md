@@ -8,13 +8,12 @@ mvp_alignment: AI_MANAGER_LUNA_SETTLEMENT
 local_worker_safe: true
 ---
 
-
 ## 🔴 Agent Dispatch Interface (Required — copy this EXACTLY to send to agent)
 
 **This section is MANDATORY and NON-NEGOTIABLE. Do not edit, abbreviate, paraphrase, or summarize.**
 Agents receive this exact text as the startup contract. Every word matters.
 
-**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `GalaxyGame`, `galaxyGame`, `current` and `08-ai-manager-teaching-and-pattern-knowledge-flow-audit` when drafting the task. Use `current` as the default `current`; use the exact existing workstream/phase folder only when its README defines the sequence. Preserve any documented project-specific layout. At dispatch, the only substitution is `<agent-tasks>`. Change nothing else.
+**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `[project_name]`, `[project]`, `[BACKLOG_FOLDER]` and `[FILENAME]` when drafting the task. Use `current` as the default `[BACKLOG_FOLDER]`; use the exact existing workstream/phase folder only when its README defines the sequence. Preserve any documented project-specific layout. At dispatch, the only substitution is `<agent-tasks>`. Change nothing else.
 
 ```
 You are **Implementation Agent**.
@@ -83,8 +82,6 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 ---
 
-# TASK: Audit AI Manager teaching and pattern knowledge flow
-
 ## 🟡 DRAFT STATUS NOTE
 
 This task is in draft status in the established `tasks/drafts/ai-manager/` workstream and awaits independent review and human final review. It has NOT been approved for promotion or dispatch.
@@ -100,6 +97,7 @@ This task is in draft status in the established `tasks/drafts/ai-manager/` works
 - [ ] Source presence, invocation, persisted decisions, evaluated outcomes, and successful operations remain distinct.
 - [ ] Agent Dispatch Interface matches the canonical template and has no unresolved placeholders.
 
+# TASK: Audit AI Manager teaching and pattern knowledge flow
 
 ## Prerequisites — READ FIRST
 
