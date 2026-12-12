@@ -26,9 +26,9 @@ Closeout: follow `SESSION_CLOSEOUT.md` only.
 
 This task is in draft status and awaiting independent review and the human's final review. It has NOT yet been approved for promotion or dispatch.
 
-**Current State**: In `tasks/backlog/drafts/` (committed only when the human directs)  
-**Next Step**: Independent review → human final review → final-pass handoff to the designated checker → checker verifies and promotes on PASS to `tasks/backlog/current/` by default, or to the applicable documented workstream/phase folder  
-**Do NOT dispatch implementation** until the designated checker has completed the authorized final pass and the task is in its approved backlog location with `status: backlog`. Approval does not itself dispatch or move the task to `active/`; it remains in backlog until the human dispatches it.
+**Current State**: In `projects/galaxyGame/tasks/drafts/missions-v2-profile-loading/` as part of a draft planning package; commit only when the human directs.  
+**Next Step**: Independent review → human review of the task and package → follow the package's documented lifecycle and the designated final-check procedure before any promotion.  
+**Do NOT dispatch or promote this task yet.** The package README explicitly identifies this as a planning-only draft package; owner review must establish the next authorized step.
 
 See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
 
