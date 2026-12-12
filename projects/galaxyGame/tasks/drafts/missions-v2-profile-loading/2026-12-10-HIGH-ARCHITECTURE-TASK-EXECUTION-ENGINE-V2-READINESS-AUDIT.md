@@ -3,7 +3,7 @@ status: draft
 resume: false
 priority: HIGH
 type: architecture
-system_domain: ai-manager / task-execution
+system_domain: OTHER
 mvp_alignment: Luna prototype deployment and repeatable Rake validation
 local_worker_safe: true
 last_updated: 2026-12-10
@@ -16,6 +16,36 @@ last_updated: 2026-12-10
 **DRAFT — read-only Qwen candidate; not yet promoted or dispatched.**
 
 This is a bounded source/history audit. Do not modify application code, specs, wiki, mission JSON, blueprints, operational data, task files outside this package, or Rake tasks. Produce evidence and a dependency map, then stop for owner review.
+
+Closeout: follow `SESSION_CLOSEOUT.md` only.
+
+
+## 🟡 DRAFT STATUS NOTE (for tasks in tasks/backlog/drafts/)
+
+**This section applies ONLY if status: draft above.**
+
+This task is in draft status and awaiting independent review and the human's final review. It has NOT yet been approved for promotion or dispatch.
+
+**Current State**: In `tasks/backlog/drafts/` (committed only when the human directs)  
+**Next Step**: Independent review → human final review → final-pass handoff to the designated checker → checker verifies and promotes on PASS to `tasks/backlog/current/` by default, or to the applicable documented workstream/phase folder  
+**Do NOT dispatch implementation** until the designated checker has completed the authorized final pass and the task is in its approved backlog location with `status: backlog`. Approval does not itself dispatch or move the task to `active/`; it remains in backlog until the human dispatches it.
+
+See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
+
+## 📝 HUMAN DRAFT REVIEW CHECKLIST (before authorizing the final readiness check)
+
+**Applies only while `status: draft`. This records the human's substantive review; it does not direct the human to move the file. The final checker performs the authorized promotion after the human sends the final-pass handoff.**
+
+After review agent has returned assessment:
+
+- [ ] Acceptance Criteria are clear and measurable (no ambiguity)
+- [ ] Task scope is well-bounded (not too broad, not overlapping with active tasks)
+- [ ] Dependencies listed and verified against status.md (all prerequisites exist)
+- [ ] No contradictions in the task specification
+- [ ] Architecture aligns with current codebase patterns (review agent verified)
+- [ ] Review agent disposition is GO (not REVISE or STOP)
+
+**Once satisfied:** Send the revised task to the designated final checker with `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`. That handoff authorizes promotion on PASS. Do not perform a separate manual move or require a second approval after PASS.
 
 ## Objective
 
