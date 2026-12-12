@@ -8,7 +8,6 @@ mvp_alignment: AI_MANAGER_LUNA_SETTLEMENT
 local_worker_safe: true
 ---
 
-# TASK: Audit OperationalManager decision invocation and performance feedback
 
 ## 🔴 Agent Dispatch Interface (Required — copy this EXACTLY to send to agent)
 
@@ -83,6 +82,8 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 
 ---
+
+# TASK: Audit OperationalManager decision invocation and performance feedback
 
 ## 🟡 DRAFT STATUS NOTE
 
