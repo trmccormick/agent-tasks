@@ -984,3 +984,35 @@ The targeted review groups are now cleared:
 Other design outcomes and open questions are recorded in the corresponding wiki pages and review/deferred-cleanup or review/superseded archives. No application code, RSpec suite, JSON, blueprints, operational data, or generated image assets were changed in this review. No task was promoted to backlog/current or dispatched.
 
 The separate tasks/review/old-drafts/ archive was not broadly scanned as part of this targeted pass.
+
+### 2026-12-11 — HLT Prototype power, batteries, robots and template alignment: decisions, data issues and code follow-ups
+
+**What happened**: A Claude review and data-draft session (JSON only; owner-saved drafts live on the owner's side, not in git) revised the Prototype power plan, the demonstrator robots and the unit/module/battery conventions. It supersedes parts of "2026-12-09 — HLT Prototype hardware: hull ports, robot data, charging and code follow-ups" (panel scale, robot batteries, `mobility_type`, charging port). Code items are recorded only; none is authorized. The code task is drafted at `tasks/drafts/02-json-data-review/2026-12-11-MEDIUM-ROBOT-AND-CRAFT-BATTERY-UNIT-SUPPORT.md`.
+
+**Owner decisions recorded (2026-12-09 to 2026-12-11)**
+- Prototype keeps the Mk1-class body (Option A): 50 t payload limit, 1,000 m3 cargo, 6 engines, first-generation tank sizing; 3 landing legs (Mk1 should have 4); umbilical port expected on all HLTs.
+- Power: the craft carries its own primary solar (proposed 4 deployable wings of about 35 kW, `craft_solar_wing_mk1`) plus a battery unit; the cargo solar frame and 4 compact panels are additional power. The RTG (MMRTG class, about 100 W) is surface cargo on the hub and only keeps the craft and equipment alive at night; no activity at night.
+- Charging port should be generic (robots and RH craft), hosted as 2 module ports on the hub.
+- Batteries are generic, separate units with life and damage metadata (cycle life, cycles used, condition), including on robots (standard design).
+- A communication device is a module (small device inside a craft); only a very large transmitter would be a unit containing one. The Mk1 radio is drafted as a module.
+- SMR-500 moves on legs, about 90-minute tube sorties; RH-100 is a small bulldozer (about 60 kW, loader and rare minerals removed). RH-200 to RH-400 remain unreviewed Grok drafts.
+- Every data value should carry its source (`real_basis` in unit templates, notes elsewhere).
+
+**Data issues found (draft fixes exist on the owner's side)**
+- `compact_solar_panel` changed from 150 kW to about 3 kW (real basis); the Prototype's 130 kW listed draw has no stated basis, and its power 130 / heat 210 disagree with the heat-equals-power rule.
+- RTG: two blueprints and a conflicting 5 kW operational file; canonical Mk1 about 100 W was set on the owner's side. Hub and charging port ids differ between files and the manifest (`planetary_umbilical_hub_mk1`, `robot_charging_port_bp` / `robot_charging_port` / `robot_charging_port_mk1`). Two hub data files exist (`structures` and `units`).
+- Charging port blueprint is on an older layout than `base_module_blueprint` v1.2; hub blueprint was v1.0 against `unit_blueprint` v1.5; compact panel data still has `base_cost_eap` and `usd_import_fee` (removed from the template in v1.4).
+- `battery_cells` is 0.5 kg for 9.25 Wh (18.5 Wh/kg), about ten times heavier than real cells; pack recipes using it do not close.
+- Old `communication_module` duplicates `communication_module_mk2`. `satellite_battery_mk1` has no wear fields. The craft data template has no night or keep-alive field; `unit_operational_data` has `operational_modes` that could hold it.
+- The wiki has no written definition of unit versus module versus rig; owner intent is size and port based.
+- Mk2 and Mk3 hulls still need an umbilical port check; Mk1 needs 1 umbilical port and 4 or more external ports.
+
+**Code observations (read from code, not run; not authorized)**
+- `Units::Robot` keeps its battery in `operational_data['battery']` (`BatteryManagement`) and has no way to use an installed battery unit; a missing block defaults to 100 kWh capacity. `mobility_type` is read at the top level of operational data; `battery_drain` knows only `wheels` and `legs`.
+- Only `BaseSatellite#process_tick` was seen reading a battery unit (matched by `unit_type == 'satellite_battery'`); it adds kW to charge with no time factor. `Units::Battery` falls back to 50 kW charge and 75 kW discharge.
+- The loop steps in game days (`advance_by_days`); a 90-minute trip is below one step, so robot output must be per game day (trips per day, survey area, duty cycle). The 2026-12-10 entry says the tick calls `process_units`; the `game_service.rb` read here calls `process_settlements`, `process_manufacturing_jobs` and `process_free_crafts`. Verify which is current.
+- Whether a unit can hold module ports (for hub charging module ports) is unverified. Units attach to a craft or settlement (polymorphic), so panels attaching to a frame may need a check.
+
+**What needs a second opinion**: Confirm each code observation in the local workspace; decide the battery standard (units everywhere, per the draft task); decide time handling for power and battery in the day-stepped loop; reconcile the charging port, RTG and hub ids and duplicate files; decide the template home for night keep-alive and survey rate; whether the Prototype's 163 t empty mass includes engines, tanks, legs, 4 wings (about 6 t) and a 750 kg battery.
+
+**Status**: OPEN — draft only; no code, live data, manifest or Rake change authorized. Demonstrator work continues by JSON data and templates; code items wait for the drafted battery task.
