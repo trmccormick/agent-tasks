@@ -15,6 +15,10 @@ last_updated: 2026-12-12
 
 **DRAFT ONLY — NOT DISPATCHABLE.** Read-only repository and data-path review. This task does not authorize application-code, Rake, test, JSON/blueprint, wiki, or task-file changes; it does not authorize running the demonstrator Rake or any live deployment. The owner will review findings and approve bounded implementation tasks separately.
 
+## Current status
+
+This draft was initially written as a broad read-only readiness audit. That broad review has now been consolidated in [the 2026-12-12 HLT deployment and operations synthesis](../../../summaries/2026-12-12-SYNTHESIS-HLT-PROTOTYPE-DEPLOYMENT-AND-OPERATIONS-SEQUENCE.md), using the existing Claude/Qwen reviews and narrow source checks. **Do not dispatch this task as written or repeat the broad audit.** The synthesis is the current handoff. Any future agent work should be a narrow, owner-approved implementation review or a targeted verification of a specific changed path.
+
 ## Objective
 
 Determine what must be in place before the HLT Prototype Rake can honestly create, deploy, and verify the satellite, HLT, settlement, robots, and supporting equipment through the real GalaxyGame application paths.
