@@ -1044,3 +1044,34 @@ Task review: keep the battery-unit task, UnitModuleAssemblyService inventory/sto
 **Expected output**: A concise Claude findings report with file/line evidence, an execution-path trace, a clear distinction between verified behavior and assumptions, the smallest dependency-ordered blocker list, and explicit owner decisions. Update this entry only after the review is complete.
 
 **Status**: OPEN — awaiting Claude's independent read-only review.
+
+### 2026-12-12 — Claude response: inventory-to-active-unit lifecycle and HLT demonstrator readiness
+
+**Status**: ANSWERED (read-only review complete; no code, Rake, specs, JSON or templates changed; no tests run). Owner decisions pending (see below).
+
+**Evidence labels:** VERIFIED = read in `galaxygame` clone at commit e340824. CALCULATED = reasoned from Ruby/Rails behavior, not run. PROPOSED = recommendation.
+
+**Q1 Rake path (VERIFIED).** `lib/tasks/missions_v2_demonstrator.rake`:
+- L45 builds `TaskExecutionEngineV2.new(mission_id)` before Earth/Luna/settlement exist (L52-109); the engine resolves its settlement at construction (engine L18), so it cannot see the Rake's settlement.
+- No manifest/phases are passed, so no mission tasks load.
+- L215 calls `execute_next_task`, which exists only in V1 (`task_execution_engine.rb:62`). NoMethodError is rescued at L218; output still reads "Executed 0 tasks" and "Mission Complete!".
+- L146-166 create `Units::BaseUnit` straight from the manifest (no inventory, never `Units::Robot`).
+- L176-181 store cargo with `metadata['hardware_type']`; V2 reads `metadata['unit_type']` (engine L395).
+- L192-198 copy cargo to the settlement by name only; metadata is dropped.
+
+**Q2 Deploy paths (VERIFIED).** Five, not four. Additional: `Craft::Transport::HeavyLander.deploy_units` (`heavy_lander.rb:28-72`). It is the only path that decrements inventory in a transaction, uses `UnitLookupService` data, and creates `Units::Robot`. Defects: matches items by `where(name: unit_type)` (so the `'CAR-%'` call at L115 cannot match); L65 `assign_task(:deploy_from_craft, location:)` vs `Robot#assign_task(task)` (robot.rb:30) is an arity mismatch (CALCULATED: ArgumentError); no caller of `handle_deploy_effect` and no spec found. `deploy_unit_from_effect` (engine L368-439) consumes correctly but builds from blueprint `physical_properties`; `BaseUnit#load_unit_info` only merges lookup data when `operational_data` is blank (base_unit.rb:451), which it never is here. `Manufacturing::UnitDeployment.deploy` references `UnitBlueprint`/`Unit` (likely dead); `deploy_from_inventory` has no callers.
+
+**Q3 Robot dispatch (VERIFIED + CALCULATED).** `BaseUnit` disables STI (base_unit.rb:10), so records reload as `BaseUnit`. Live loop: `GameSimulationJob` L25 -> `Game#advance_by_days` (game.rb:42) -> `process_units` (L104) -> `BaseUnit#operate` (base_unit.rb:159, resource inputs/outputs only). `GameService` and `GameSimulation` do not tick units (resolves the earlier discrepancy). Nothing calls `Robot#execute_current_task`. Minimum link: real STI `type` or `becomes(Units::Robot)` in `process_units`, plus a robot tick (task + battery).
+
+**Q4 Smallest honest Rake (PROPOSED).** Build settlement first, then engine for that body; deploy through one effect with lookup data and correct class; key cargo by `unit_type` and preserve metadata on transfer; add one robot-task action (or tick the robot from the Rake); exit non-zero on any failed effect (engine L362 currently returns true for unknown actions). See draft task `2026-12-12-MEDIUM-DEMONSTRATOR-DEPLOY-PATH-AND-ROBOT-DISPATCH.md`.
+
+**Q5 Evidence.** `task_execution_engine_v2_spec.rb`: first 30 lines read show imports/resource tasks, no deploy examples (file not read in full). No spec references `missions_v2` or `demonstrator`. `HeavyLander.deploy_units` has only a factory. `robot_spec.rb` exists, not run.
+
+**Q6 EscalationService (VERIFIED).** Direct `Units::Robot.create!` at L358 (HRV-400) and L380 (smelter, generic `unit_type: "robot"`, hand-built data). Owner decision needed. Recommendation: imports land in inventory and deploy via the canonical path; documented exception until then.
+
+**Q7 Order.** Hard blockers: (1) choose canonical path, (2) operational data and class on deploy, (3) metadata contract and transfer, (4) robot dispatch plus tick, (5) battery contract (existing task), (6) Rake rewrite with failure propagation. Follow-ups: Escalation, retire `UnitDeployment`, `fit!` does not decrement, assembly spec fixture.
+
+**Owner decisions:** (a) canonical path (recommend V2 `deploy_unit_from_effect`, fixed; retire or delegate `HeavyLander.deploy_units` and `UnitDeployment`); (b) STI column vs `becomes`; (c) Escalation exception yes/no.
+
+**Data note:** `Units::Robot` validates top-level `mobility_type`. CAR-300 and SMR-500 data have it; RH-100 data still has it under `operational_properties` (data fix pending on the JSON side).
+
