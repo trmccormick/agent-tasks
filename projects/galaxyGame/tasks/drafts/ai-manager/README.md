@@ -18,6 +18,8 @@ The active design source is `galaxyGame/docs/wiki/services/ai_manager.md`. Read 
 | `02-strategy-state-contract.md` | **Parked** | Do not advance StrategySelector/StateAnalyzer integration ahead of the working Luna Rake baseline. |
 | `03-luna-task-execution.md` | **Parked as AI Manager implementation** | Its domain-outcome requirements inform Rake/EngineV2 hardening, but do not pull Manager runtime integration forward. Revisit after the Rake baseline and required V2 loading prerequisites are established. |
 | `04-acquisition-escalation-review.md` | **Parked** | Revisit only after local acquisition and operational outcomes can be assessed against the stable Rake/domain path. |
+| `07-operational-manager-decision-performance-audit.md` | **Draft — read-only investigation** | Trace the older OperationalManager decision callers, performance-file provenance, and decision/outcome feedback. Does not authorize runtime wiring. |
+| `08-ai-manager-teaching-and-pattern-knowledge-flow-audit.md` | **Draft — read-only investigation** | Trace teaching/extraction Rake tasks, knowledge-file writers/readers, and actual runtime consumers. Does not authorize training-system redesign. |
 
 The next parallel code-work priority is **TaskExecutionEngineV2 and Rake/domain-path hardening**, not Manager wiring. Keep the generic V2 profile-loading work separate from mission-specific Rake setup and effect execution. Verify persisted domain outcomes rather than treating task dispatch, registration metadata, logs, or successful return values as proof that an operation occurred.
 
@@ -41,6 +43,10 @@ The generic V2 profile → mission plan → phase → task loading work remains 
 - The 2026-05-18 autonomous-expansion, foothold-establishment, readiness-scorer, and system-discovery tasks were not copied unchanged. The resource-first `FootholdPlanner` and `MissionPlannerService.for_body` now exist; remaining integration must be assessed against the current code and wiki.
 - The old task-library verification task was superseded by the current V2 profile-loader draft and draft 03.
 - The old AI Manager service inventory task is historical; a later service-inventory task is recorded completed.
+
+## Additional investigation scope (2026-12-12)
+
+The active `01-manager-runtime-entrypoint-review.md` concerns the newer `AIManager::Manager` instance lifecycle and its game-time entry point. It must not be treated as a complete audit of every historical AI Manager path. Drafts 07 and 08 investigate the older `OperationalManager` decision/performance path and the separate teaching/knowledge-artifact pipeline. They are read-only documentation investigations and do not change the established priority: Luna Rake/domain-path readiness remains ahead of AI Manager runtime implementation.
 
 ## Guardrails
 
