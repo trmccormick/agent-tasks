@@ -74,12 +74,7 @@ dimensions, and mounting/port findings. If a required blueprint is missing or
 ambiguous, record the gap and return to the relevant Phase 02 work rather than
 mocking the asset or inventing a temporary definition.
 
-SPEC-04 and the required StarSim foundation work remain the current upstream
-development focus. Phase 03 becomes the next deployment-validation piece only
-after the hardware gate is satisfied and the owner selects it. Agent
-availability alone does not advance Phase 03, authorize parallel work, or
-change the deployment dependencies. A different piece may be selected only
-through an explicit owner direction.
+**Current owner direction (2026-12-12): HLT Prototype deployment and operations are now the active priority.** The StarSim SPEC-04 review is complete and is not the current blocker for this workstream. Use the existing HLT, Claude, Qwen, and Rake reviews rather than restarting the broad mission-definition audit. The immediate gate is to reconcile the known deployment blockers and owner decisions before attempting another integrated Rake run. Agent availability alone does not authorize dispatch or change dependencies.
 
 ## First task: demonstrator mission definition
 
@@ -113,3 +108,19 @@ The next draft reviews are dependency ordered:
 3. [Space Operations live API and spatial data readiness](https://github.com/trmccormick/agent-tasks/blob/main/projects/galaxy-game-ui/tasks/hold_for_review/2026-12-12-HIGH-SPACE-OPERATIONS-LIVE-API-AND-SPATIAL-DATA-READINESS.md) — separate UI-repository review of the API data needed for orbital, surface, and event views.
 
 All three are drafts only. They authorize no implementation, Rake execution, promotion, or dispatch. The existing deploy-path/robot-dispatch draft remains related evidence and should be reconciled rather than duplicated. The two-depot example and broader Mission V2 generalization remain later work.
+
+
+## Existing review synthesis and current next steps (2026-12-12)
+
+The existing source reviews have been consolidated in [HLT Prototype deployment and operations synthesis](../../summaries/2026-12-12-SYNTHESIS-HLT-PROTOTYPE-DEPLOYMENT-AND-OPERATIONS-SEQUENCE.md). Do not dispatch the new pre-Rake readiness draft as another broad audit. The synthesis records the known current blockers and distinguishes the named HLT Rake from the Luna mission and GCC satellite subsystem harnesses.
+
+Current dependency order:
+
+1. Owner resolves the HLT flight/start condition, satellite delivery/release arrangement, and which initial conditions the controlled Rake may seed versus which transitions it must execute.
+2. Owner resolves the canonical inventory-to-active-unit deployment path and robot runtime class dispatch choices recorded in the existing deploy-path/robot-dispatch draft.
+3. Implement and validate that selected deployment path and one real sample robot task; reconcile the active game-loop caller before claiming task execution.
+4. Make the HLT demonstrator Rake an honest, repeatable harness that fails on unmet prerequisites and verifies persisted state at every stage.
+5. Establish satellite operating and communications behavior, then the report/AI Manager feedback loop.
+6. Expose verified state/events through the GalaxyGame API and connect galaxy-game-ui orbital, surface, and event-scroller views.
+
+The new communications/AI Manager and UI API readiness drafts are separate later work packages. The two-depot example and broader Mission V2 generalization remain deferred until the HLT prototype is working. No task in this folder is automatically approved for dispatch.
