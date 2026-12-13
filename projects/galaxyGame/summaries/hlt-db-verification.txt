@@ -1,0 +1,17 @@
+ table_name  
+-------------
+ game_states
+(1 row)
+
+   column_name   |          data_type          | is_nullable |             column_default              
+-----------------+-----------------------------+-------------+-----------------------------------------
+ id              | bigint                      | NO          | nextval('game_states_id_seq'::regclass)
+ year            | integer                     | YES         | 
+ day             | integer                     | YES         | 
+ running         | boolean                     | YES         | false
+ speed           | integer                     | YES         | 3
+ last_updated_at | timestamp without time zone | YES         | 
+ created_at      | timestamp without time zone | NO          | 
+ updated_at      | timestamp without time zone | NO          | 
+(8 rows)
+

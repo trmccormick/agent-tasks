@@ -1,0 +1,248 @@
+=== SETTLEMENT::BASESETTLEMENT FACTORY FAILURE INVESTIGATION ===
+Date: 2026-12-13
+Status: READ-ONLY DIAGNOSTIC COMPLETE
+
+---
+## FAILURE SUMMARY
+
+Both failing examples in settlement_deployment_location_retention_spec.rb fail at the same point:
+
+Example 1: "retains the settlement location after deployment and unit creation"
+  Line: 44
+  Error: ArgumentError during Settlement::BaseSettlement.create!
+
+Example 2: "does not re-parent the location when a unit is created with the same celestial body"
+  Line: 74
+  Error: ArgumentError (identical to Example 1)
+
+---
+## ROOT CAUSE: RAILS 8.1 INCOMPATIBLE ALIAS_ATTRIBUTE
+
+### Error Message
+```
+ArgumentError: Settlement::BaseSettlement model aliases `base_units`, but `base_units` 
+is not an attribute. Use `alias_method :units, :base_units` or define the method manually.
+```
+
+### Error Origin
+- **Framework**: activerecord-8.1.4.1
+- **File**: /usr/local/bundle/gems/activerecord-8.1.4.1/lib/active_record/attribute_methods.rb
+- **Line**: 91 (alias_attribute_method_definition)
+- **Call stack**: Model instantiation → init_internals → define_attribute_methods → generate_alias_attributes → alias_attribute_method_definition
+
+### When Error Occurs
+During model instantiation, before ANY factory code runs:
+1. Spec calls: create(:base_settlement, ...)
+2. FactoryBot invokes: Settlement::BaseSettlement.new
+3. Rails calls: init_internals during __init__
+4. Rails evaluates: alias_attribute :units, :base_units
+5. Rails checks: "Is 'base_units' a database column?"
+6. Answer: NO — it's a has_many association
+7. Result: ArgumentError thrown
+8. Test FAILS before any test logic executes
+
+### Proof That Error Is at Model Load Time
+Direct instantiation test:
+```
+Settlement::BaseSettlement.new
+# → Error: ArgumentError (same as spec failure)
+# Occurs in native Rails code, not test code
+```
+
+---
+## THE PROBLEMATIC DECLARATION
+
+**File**: [galaxy_game/app/models/settlement/base_settlement.rb](galaxy_game/app/models/settlement/base_settlement.rb#L29-L30)
+**Lines**: 29-30
+
+```ruby
+has_many :base_units, class_name: 'Units::BaseUnit', as: :attachable
+alias_attribute :units, :base_units  # ← PROBLEM
+```
+
+### What This Code Does
+- Line 29: Declares a polymorphic has_many association (relationship, not column)
+- Line 30: Attempts to create an alias so `settlement.units` → `settlement.base_units`
+
+### Why Rails 8.1 Rejects It
+`alias_attribute` is for aliasing **database columns and attributes**, not associations.
+
+| Rails Version | Behavior |
+|---|---|
+| **Rails 7.x** | Lenient — allows alias_attribute on associations |
+| **Rails 8.1.4.1** | **Strict** — rejects alias_attribute if target is not a column |
+
+### The Correct Approach for Associations
+Use `alias_method` instead:
+```ruby
+alias_method :units, :base_units  # ✓ Works with associations
+```
+
+---
+## EVIDENCE: `base_units` IS PURELY AN ASSOCIATION
+
+**Migration definition** (20240915001053_create_base_settlements.rb):
+- Columns: name, current_population, settlement_type, colony_id, accounts_id, owner (polymorphic), length, diameter, usable_area, timestamps
+- NO `base_units` column exists
+
+**Units::BaseUnit model** (inverse of the association):
+```ruby
+belongs_to :attachable, polymorphic: true, optional: true  # ← Inverse of has_many :base_units
+```
+
+**Database schema**: No `base_units` column in base_settlements table
+
+**Conclusion**: `base_units` is **exclusively** a has_many relationship, never a database attribute.
+
+---
+## REDUNDANT DECLARATION FOUND
+
+The `has_many :base_units` is declared in TWO places:
+
+1. **In HasUnitStorage concern** (included via):
+   ```ruby
+   has_many :base_units, 
+            class_name: 'Units::BaseUnit',
+            as: :attachable,
+            dependent: :destroy
+   ```
+
+2. **In BaseSettlement model itself** (line 29):
+   ```ruby
+   has_many :base_units, class_name: 'Units::BaseUnit', as: :attachable
+   ```
+
+Both are identical. Rails keeps only one, but it's redundant.
+
+---
+## SETTLEMENT LOCATION RETENTION TEST LOGIC: NEVER REACHED
+
+The spec's actual test logic (settlement location retention) is completely bypassed:
+
+```
+Spec execution timeline:
+  
+  ✓ Line 7: create(:celestial_body) — works
+  ✓ Line 8-11: create(:celestial_location) — works
+  ✓ Line 12: create(:player) — works
+  ✓ Line 44: create(:base_settlement) — FAILS here
+  
+  ✗ TEST NEVER PROGRESSES PAST LINE 44
+  ✗ No settlement is created
+  ✗ No units are deployed
+  ✗ No location retention behavior is tested
+  ✗ The retention logic (lines 48-61) is unreachable
+```
+
+Both examples fail identically for this reason.
+
+---
+## RAILS VERSION RELATIONSHIP
+
+This is a **Rails 8.1-specific issue**:
+
+- **Introduced in**: This code was added Jan 31, 2026 (commit eeec07d97...) and worked fine in Rails 7.x
+- **Failed in**: Rails 8.1.4.1 (strict attribute validation)
+- **Root cause**: Rails 8.1 added stricter validation for alias_attribute; associations are no longer accepted
+- **Status**: Not pre-existing; directly caused by Rails upgrade to 8.1
+
+---
+## SETTLEMENT::BASESETTLEMENT ASSOCIATIONS (COMPLETE)
+
+**File**: [galaxy_game/app/models/settlement/base_settlement.rb](galaxy_game/app/models/settlement/base_settlement.rb#L15-L35)
+
+```ruby
+has_one :marketplace, ...
+has_one :location, as: :locationable, class_name: 'Location::CelestialLocation', ...
+has_many :docked_crafts, ...
+has_many :base_units, class_name: 'Units::BaseUnit', as: :attachable  # ← Association
+alias_attribute :units, :base_units  # ← BROKEN ALIAS
+has_many :orbital_construction_projects, ...
+has_many :jobs, ...
+has_many :construction_jobs, ...
+```
+
+**Other aliases in model** (line 142):
+```ruby
+alias_method :total_capacity, :population_capacity  # ✓ Valid — method to method
+```
+
+---
+## FACTORY INVOLVEMENT
+
+**base_settlement factory** ([galaxy_game/spec/factories/settlement/base_settlement.rb](galaxy_game/spec/factories/settlement/base_settlement.rb)):
+
+```ruby
+factory :base_settlement, class: 'Settlement::BaseSettlement' do
+  sequence(:name) { |n| "Settlement #{n}" }
+  settlement_type { :outpost }
+  current_population { 100 }
+  
+  association :owner, factory: :player
+  association :location, factory: :celestial_location
+  
+  # ... callbacks stubbed out ...
+end
+```
+
+**Factory status**: Never executed. Error occurs before factory code runs.
+
+---
+## BOTH FAILURES SHARE IDENTICAL ROOT CAUSE
+
+| Aspect | Example 1 | Example 2 |
+|--------|---|---|
+| **Error** | ArgumentError (alias_attribute) | ArgumentError (alias_attribute) |
+| **Failure point** | Line 44: create(:base_settlement) | Line 74: create(:base_settlement) |
+| **Root cause** | alias_attribute :units, :base_units | alias_attribute :units, :base_units |
+| **Model class** | Settlement::BaseSettlement | Settlement::BaseSettlement |
+| **When error occurs** | Model instantiation (line 29-30) | Model instantiation (line 29-30) |
+| **Settlement location logic reached?** | NO | NO |
+
+---
+## RECOMMENDED CORRECTION
+
+**Smallest fix**: Replace line 30 in [galaxy_game/app/models/settlement/base_settlement.rb](galaxy_game/app/models/settlement/base_settlement.rb):
+
+Change from:
+```ruby
+alias_attribute :units, :base_units
+```
+
+To:
+```ruby
+alias_method :units, :base_units
+```
+
+**Rationale**: 
+- `alias_method` works with associations
+- `alias_attribute` only works with database columns
+- Rails 8.1 enforces this distinction
+
+**Impact**:
+- Fixes model instantiation
+- Allows factory to run
+- Allows test to reach settlement location retention logic
+- No data migration needed
+- Backward compatible
+
+---
+## FILE MODIFICATION CHECK
+
+✓ Read-only investigation complete
+✓ No files modified
+✓ No Rails commands executed (beyond inspection)
+✓ All findings based on source code and runtime diagnostics
+✓ Working tree preserved
+
+---
+## CONCLUSION
+
+**Verified root cause**: Rails 8.1 compatibility issue with alias_attribute
+**Reproduced failure**: Yes — both examples fail during Settlement::BaseSettlement.new
+**Suspected cause**: Correctly identified by error message itself
+**Pre-existing**: NO — this is a Rails 8.1 regression; worked in Rails 7.x
+**Test logic reached**: NO — error occurs before test execution
+**Recommended fix**: Change alias_attribute to alias_method on line 30 of base_settlement.rb
+
+This requires separate approval before implementation.
