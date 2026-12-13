@@ -1113,3 +1113,54 @@ Also decide how the satellite is released (state flip as in the GCC Rake, or a r
 
 **Status**: OPEN — draft only; owner decision (d) pending. No code, Rake, JSON, template or manifest change is authorized.
 
+### 2026-12-12 — Claude addendum: multi-purpose cryogenic storage tank Mk1 review and draft fixes (replaces the earlier version of this entry)
+
+**What happened**: The owner attached `multi_purpose_cryogenic_storage_bp.json` (blueprint v1.3) and `multi_purpose_cryogenic_storage_data.json` (operational data v1.2), then the `unit_blueprint` v1.5 and `unit_operational_data` v1.6 templates. Owner intent (REPORTED): an early design; a gas shipping and storage unit; N2 shipped from Earth in these tanks, reused as the lava-tube tank farm, with one tank near the landing pads and a connection that eventually moves gas from the pad to processing in the tube. Two draft JSON files accompany this entry. Nothing was written to a repo.
+
+**Labels**: VERIFIED = read in files or the galaxyGame clone (HEAD 24bc606), not run. CALCULATED = my arithmetic, checked in Python. REPORTED = owner statement. PROPOSED = recommendation. ASSUMPTION = value from memory or carried over, no source.
+
+**Sources**: Engineering ToolBox, Cryogenic Fluids and Liquefied Gas Properties (engineeringtoolbox.com/cryogenic-fluids-d_492.html): boiling points and liquid densities for N2, O2, H2, He, CH4 (converted from F and lb/ft3). CERN PDG, liquid argon (pdg.web.cern.ch/2020/AtomicNuclearProperties/HTML/liquid_argon.html): 87.30 K at 1 atm. Project rules: handoff 2026-12-12 ("All electrical power becomes heat"); NEEDS_REVIEW lines 526, 539, 577, 1004; template `real_basis` requirement.
+
+## Operational data draft (v1.6 layout)
+| Change | Why | Label |
+|---|---|---|
+| `storage` moved to top level; `capacity_kg` -> `capacity`; `current_level: 0` added | v1.6 template has top-level `storage {capacity, current_level}`; code reads `operational_data['storage']['capacity']` (`base_unit.rb` L234, `base_craft.rb` L286, `orbital_depot.rb` L127) and nothing reads `capacity_kg` | VERIFIED |
+| `storage.type`: `multi` -> `gas` | `compatible_storage?` (`base_unit.rb` L292-318) only accepts `liquid`, `gas`, `general`; `multi` makes `store_resource` reject everything. Specs use `storage.type` with `general`. Matches the stated gas-storage intent. Data workaround, not a design decision | VERIFIED / PROPOSED |
+| `waste_heat_kw` 25 -> `heat_generation_kw` 30 | v1.6 key name; all electrical power becomes heat (power is 30 kW) | VERIFIED |
+| Removed `base_cost_eap`, `usd_import_fee` | Removed from the template in v1.4 | VERIFIED |
+| Added `CH4` to gas list and liquid temperatures (-161 C) | Description and generic NPC manifests use these tanks for CH4; -161.2 C per source | VERIFIED |
+| Removed liquid `He` (-269 C) | Boils at 4.2 K; file minimum is 20 K. Alternative: lower minimum to about 4 K | CALCULATED |
+| Added `real_basis` | Required for Mk1 by v1.6; sourced references, assumptions and open items listed | VERIFIED |
+| Metadata set to version 1.6, `unit_operational_data_v1.6` | File now follows the v1.6 layout; please confirm that omitting the facility-only blocks is acceptable | ASSUMPTION |
+| Kept N2 -196, O2 -183, H2 -253, Ar -186 | Match sources within rounding (Ar 87.30 K = -185.85 C) | VERIFIED |
+
+Kept but not in the template: `storage.modes`, `storage.temperature_range_k`, `storage.operational_modes` (gas pressure 1-300 bar, compatible materials, liquid temperatures), `maintenance_materials`. No code reads the first three (grep). They carry design content with no template home.
+
+## Blueprint draft (still v1.3 label)
+Removed three `//` comments (they made the file invalid JSON); moved `capacity.storage_kg` to `storage_properties.capacity` (v1.5 layout; nothing in `app` or `lib` reads `storage_kg`); `requires_cooling: true`; `stored_material` and `phase` empty; added `real_basis`. All other values identical to the original (checked by parsing). It is not labeled v1.5 because required v1.5 content is missing.
+
+## Not changed (needs a design value or owner decision)
+1. **Mixed volatiles (owner decision).** The v1.5 blueprint template has one `stored_material` per tank, which points to one gas per tank. The unimplemented `Units::Storage` stubs mention an `allow_mixed_gases` flag. Today a `gas` tank accepts any gas-state material into one aggregate `current_level`, with no separation or incompatibility check (O2 and CH4 could share a tank).
+2. **Physical properties** (dimensions, empty mass, volume), **ports**, `item_produced`, `hazard_level`: no sourced values. Not invented.
+3. **Tank rating.** 50,000 kg is about 61.9 m3 of liquid N2 (CALCULATED, 807.5 kg/m3). The same mass of H2 needs 714.3 m3 (11.5x), O2 43.8 m3, CH4 118.0 m3.
+4. **Pressure versus steel (CALCULATED, rough).** A thin-wall sphere holding 61.9 m3 at 300 bar needs about 88 t of steel (ASSUMPTION: 250 MPa allowable stress, 7,900 kg/m3), about 59 times the 1,500 kg in the blueprint. Either the 300 bar maximum or the steel amount is off, or the tank is not meant to hold gas at that pressure.
+5. **Currency.** Blueprint uses USD and `repair_cost`; the v1.5 template uses GCC and `repair_cost_gcc`. Intended currency is an owner decision.
+6. **IDs.** Blueprint `multi_purpose_cryogenic_storage_tank_mk1` vs operational `multi_purpose_cryogenic_storage_mk1` (5 repo references plus `_mk1_data`); Mk2/Mk3 use `..._tank_mk2_bp`; some use `cryo`. For the ID-renames task; no winner chosen.
+7. **`unit_type`.** File says `storage`; `UnitDeployment` runs cryo init only for `cryogenic_storage` and reads `storage.temperature_k`, which does not exist here; `BaseCraft#fuel_capacity` looks for `<fuel>_tank`.
+
+## Code and template findings (for a code task; not data)
+- `Units::Storage` is all `NotImplementedError` stubs (`can_accept_gas?`, `add_gas`, `stored_gases`, `empty?`, `current_level`, `capacity`). Whether `unit_type: storage` instantiates it was not checked.
+- No cryogenic liquid storage for gases except a special case for `lox_tank` and oxygen; `liquid` requires a liquid at room temperature.
+- `storage.type` is required by code and used in specs but missing from the v1.6 template.
+- `UnitDeployment` (L56-64) iterates `operational_data['ports']` as an array of `{name, type}`; the v1.6 template defines `ports` as `{internal, external}` counts. Iterating a hash yields key/value pairs, so `port_config['name']` would raise (CALCULATED from reading, not run).
+- No code found that moves gas between tanks (pad to tube). Keyword search only.
+
+## Owner decisions
+1. One gas per tank, or a mixed fill (`allow_mixed_gases`)? Currently unanswered.
+2. Liquid He: drop it (draft) or lower the minimum to about 4 K?
+3. Tank rating: keep one mass figure for N2, or a volume or per-gas rating?
+4. Which tank holds early mixed regolith volatiles on the Prototype and in the tube farm: this tank, a lox tank, or a new type?
+5. Intended currency for blueprint costs (USD or GCC).
+
+**Status**: OPEN. Draft files only; commit and push are Tracy's. Next data step once the decisions above are made: physical properties, ports and the remaining v1.5 fields.
+
