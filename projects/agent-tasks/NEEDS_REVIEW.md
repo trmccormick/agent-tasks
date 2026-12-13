@@ -1133,3 +1133,34 @@ Adds to the open questions above; no template or guardrail change is authorized 
 
 **Status**: OPEN. No Gemfile or image change is authorized by this entry.
 
+---
+
+### 2026-12-13 — Enforce main-only branch policy and clean up existing branches
+
+**What happened**: The `agent-tasks` repository is a documentation/task-tracking repository, not an application-development repository. Its work is tracked directly on `main`; feature, draft, review, or other working branches should never be created. An unauthorized branch was created during the HLT handoff preparation. A fresh branch listing also shows two other non-main branches. The repository currently has these refs:
+- `main`
+- `draft/hlt-prototype-manager-handoff-review` — created without Tracy's authorization during the 2026-12-13 HLT review work.
+- `tasks/modernize-multi-system-resource-coordination`
+- `workflow/legacy-task-modernization-retirement`
+
+**Observed in**: `trmccormick/agent-tasks`, branch-policy correction and repository review, 2026-12-13.
+
+**What I already checked**:
+- **VERIFIED**: GitHub branch listing returned exactly the four branch names above.
+- **VERIFIED**: The default-branch review file is `projects/agent-tasks/NEEDS_REVIEW.md` on `main`.
+- **VERIFIED**: The unauthorized HLT branch was created in this session; no merge or pull request to `main` was made.
+- **NOT YET CHECKED**: Whether either of the two pre-existing non-main branches contains unique work that should be preserved on `main`, whether any of their work is already present on `main`, and whether the HLT branch contains useful changes that should be transferred.
+
+**What needs a second opinion (Qwen cleanup task)**:
+1. Have Qwen inspect each non-main branch against current `main`, including its commits and file-level diffs. Identify the purpose, origin if evident, unique useful changes, duplicate/already-integrated changes, obsolete work, and any conflicts. Do not assume that branch names accurately describe their current contents.
+2. Reconcile useful work onto `main` only. Preserve useful content by applying the smallest appropriate changes directly to `main`; do not merge blindly, overwrite newer `main` content, or discard unique work. Prepare a clear proposed disposition for each branch and pause for Tracy's approval before any destructive branch deletion or uncertain integration.
+3. Once all useful work is safely on `main` (or explicitly rejected by Tracy), remove every non-main branch. The required final repository state is exactly one branch: `main`.
+4. Verify the final branch listing contains only `main`, confirm the retained work is present on `main`, and report any branch that could not be deleted or any work that could not safely be reconciled.
+5. Add or update the smallest authoritative repository guidance needed to prevent recurrence: `agent-tasks` work is performed directly on `main`; never create branches, feature branches, draft branches, review branches, or pull requests for this repository. Check existing guidance before editing and avoid duplicating the rule across multiple documents.
+
+**Hard constraints**: This repository is not an application repository and must remain main-only. Do not create another branch to perform this cleanup. Do not force-push, rewrite history, or delete a branch containing unreconciled work. No GalaxyGame application code or wiki changes are in scope.
+
+**Priority**: HIGH — repository policy violation and outstanding branch hygiene; prevents further work from being split across unintended refs.
+
+**Status**: OPEN. Tracy explicitly clarified that `agent-tasks` must have no branches other than `main`. This entry authorizes Qwen to inspect and prepare the reconciliation; obtain Tracy's approval before destructive deletion or uncertain integration. The unauthorized branch has not been deleted, and the other non-main branches have not yet been reviewed or removed.
+
