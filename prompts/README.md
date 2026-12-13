@@ -8,6 +8,22 @@ Agents and planning coordinators fill in `[BRACKETS]` while preserving structure
 
 ## Available Templates
 
+### Planning & Orchestration
+
+**`PREMIUM_AGENT_SUBAGENT_ORCHESTRATION_START.md`** — Generic fresh-session startup prompt for a capable premium agent (such as Haiku or another hosted coding agent) that can launch and coordinate subagents.
+
+Use when:
+- Starting a new planning/orchestration session
+- The lead agent can delegate work to local or hosted subagents
+- You want actual delegation, session tracking, evidence-based integration, and controlled premium usage
+- The assignment needs a clear authorization boundary and task brief
+
+Before dispatch:
+- Confirm the local repository paths for the machine/session
+- Fill in the target repository and task brief
+- Specify whether the work is read-only, planning, implementation, or review
+- State explicit acceptance criteria and stop conditions
+
 ### Implementation & Dispatch
 
 **`QWEN_IMPLEMENTATION_DISPATCH.md`** — For dispatching implementation or revision tasks to Qwen.
@@ -70,6 +86,6 @@ When a new prompt pattern emerges:
 - **Minimal required fields**: Only `[BRACKETS]` that change task-to-task
 - **Standard sections**: Preserve order and naming across all templates
 - **Evidence-based**: Include references to repo paths, commit hashes, specific sections
-- **No local paths**: All paths GitHub-compatible (web agents can't use `/Users/...`)
+- **Path-aware**: Use exact local paths for local agents; use repository URLs and GitHub-relative paths for web-only agents
 - **Clear disposition options**: Go/Revise/Stop (or equivalent); no ambiguous middle ground
 
