@@ -1164,3 +1164,51 @@ Removed three `//` comments (they made the file invalid JSON); moved `capacity.s
 
 **Status**: OPEN. Draft files only; commit and push are Tracy's. Next data step once the decisions above are made: physical properties, ports and the remaining v1.5 fields.
 
+### Addendum 2026-12-13 - Tank family, power and harvester findings (Claude review/planning)
+
+Labels: VERIFIED (read in a file) / REPORTED / CALCULATED / ASSUMPTION / PROPOSED. Nothing was written to either repo. All drafts are in the JSON working copy only.
+
+**Working rule agreed with Tracy:** real-world examples guide the numbers, the game only needs plausible and simplified values. Tracy is not an engineer, so agents choose the engineering values, label them ASSUMPTION or PROPOSED, and give the source.
+
+#### 1. Decisions taken in this session (owner direction)
+- Gas storage near the landing pads: an inflatable tank farm. Imported Venus gas and TEU/PVE output go to a mixed inflatable gas storage. Fuel cryo tanks hold one fluid each (LOX, CH4, H2) to refuel craft near the pad.
+- The multi-purpose cryogenic tank ships N2 and later forms the lava-tube tank farm.
+- The multi-purpose tank becomes a family: Mk1, Mk2 (HLT Mk2 Venus harvester), Mk3 (HLT Mk3 Titan harvester). Mk2 and Mk3 store the harvested gas mixed, with each constituent's mass tracked separately (matches wiki: logistics/skimmer_and_mixed_volatiles.md).
+- Mk2 and Mk3 may use cryocoolers, as long as the extra electrical power and the heat it produces are accounted for.
+- Venus harvester moves to HLT Mk2 and Titan harvester to HLT Mk3.
+- Luna needs the Venus harvester (CO2 for lunar methane). Titan is optional (N2 and hydrocarbons to reduce Earth N2 imports).
+
+#### 2. Drafts delivered (scratchpad)
+- `multi_purpose_cryogenic_storage_tank_mk2_data_DRAFT.json` and `_bp_DRAFT.json`: boil-off 0.05 %/day (PROPOSED), power 30.5 kW, mixed fill, CO and CO2 added as gas-phase.
+- `multi_purpose_cryogenic_storage_tank_mk3_data_DRAFT.json` and `_bp_DRAFT.json`: boil-off 0.01 %/day (PROPOSED), power 31 kW, two cryocoolers (one redundant).
+- `compact_solar_panel_mk2_data_DRAFT.json` and `_bp_DRAFT.json`: 30 % cells, 4.1 kW, 41 kg (CALCULATED from NASA small-spacecraft power chapter, ROSA 100 W/kg).
+- `deployable_solar_wing_mk1_data_DRAFT.json` and `_bp_DRAFT.json`: 21 x 4 m, 34.3 kW, 343 kg, single power feed. Size guided by the reported Starship HLS wings.
+- Earlier: Mk1 tank drafts (`..._mk1_data_DRAFT.json`, `..._bp_DRAFT.json`), unchanged.
+
+#### 3. Calculated results
+- Venus to Luna about 146 days (Hohmann), Titan to Luna about 6 years (about 2,200 days). Loss: Mk2 at 0.15 %/day loses about 20 %; Mk3 at 0.07 %/day loses about 78 % over 6 years (CALCULATED).
+- A 6-year trip needs about 0.005 to 0.013 %/day for 10 to 25 % loss, so Titan only works with cryocoolers (zero-boil-off class). NASA cryocooler studies (Meyer NTRS 20230000361; Sheehy NAC 2016) support this as near-term technology (REPORTED).
+- Mk2 Venus harvester load: 1,470 kW process + 122 kW for four tanks = about 1,592 kW, all of it heat. CO2 splitting alone needs about 650 kW at minimum (CALCULATED, enthalpy from memory).
+- With the real-basis Mk2 panel: about 187 panels, 7.7 t at Venus (CALCULATED). With the wing: about 23 wings at Venus, about 43 near Earth or Luna.
+- Hull-mounted panels on the HLT Mk2 could give about 100 kW at 1 AU (rough, CALCULATED): enough for cryocoolers and housekeeping in transit, not for harvesting.
+- The Prototype's listed 130 kW draw (earlier entry: no stated basis) matches 4 wings (137 kW). The 4-panel frame gives only about 12 kW. PROPOSED: the Prototype carries 4 wings.
+
+#### 4. Findings to fix (data)
+1. `pre_player_era_logistics_pipeline.md` L91: Earth-Venus leg 584 h (about 24 days) is labelled a Hohmann placeholder. A real Hohmann leg is about 146 days. It hides the boil-off problem. (CALCULATED)
+2. `heavy_lift_transport_harvester_venus_data.json`: waste_heat 822 kW against 1,470 kW power; project rule says heat equals power. Should be 1,470 (plus tanks). Neither harvester file names its hull.
+3. `heavy_lift_transport_harvester_titan_data.json`: `gas_handling_policy` has no `policy_mode` (Venus has it).
+4. Both harvester fits use plain `lox_tank` and `methane_tank` while the Mk2/Mk3 hulls list `_mk2`/`_mk3` ids. Boil-off notes still say 0.15 % and 0.07 %.
+5. `heavy_lift_transport_mk3_bp.json`: no `cooling_ports` and no `cooling_system` (Mk2 has both), although Mk3 is the advanced-cooling hull.
+6. Mk2 variants still use the old uncorrected `solar_panel` (500 kW / 35 m2) and `compact_solar_panel` (150 kW / 10 m2), about 33 times too strong per kg (from the 2026-12-06 review).
+7. `compact_solar_panel_mk1_bp.json`: `volume_m3` 0.4 against 5 x 2 x 0.08 = 0.8 m3 (CALCULATED); empty reference URLs. `solar_expansion_frame_mk1.json`: empty URL, value 8000 with no currency, frame mass sized as 20 % of 4 x 150 kg panels, and only compact_solar_panel_mk1 is listed as compatible.
+8. Inflatable tanks: `inflatable_cryo_tank_bp.json` is not valid JSON (two // comments, lines 29 and 34); its -196 C minimum cannot hold liquid H2 (-252.9 C); 50,000 kg methane needs 118 m3 against a 96 m3 envelope. `inflatable_pressure_tank_bp.json` lists 30,000 kg in 45 m3 at 10 bar (about 667 kg/m3, impossible as gas). `inflatable_gas_storage_bp.json` lists methane, oxygen and hydrogen as compatible together with CO2 and N2 (mixed fuel and oxidizer), uses a third ports format, and holds only about 0.9 t CO2 or 0.6 t N2 at 10 bar (CALCULATED).
+9. PROPOSED: `inflatable_gas_storage` is the mixed-gas buffer (fits the owner's wording), limited to CO2, N2 and inert or process gases; `inflatable_pressure_tank` is retired or merged into it. A pad hydrogen cryo tank is still missing.
+
+#### 5. Open
+- Need a cryocooler unit (no blueprint exists) and a radiator sizing for the Mk2 hull (about 1,700 to 3,500 m2 for 1.6 MW, CALCULATED, 300 K assumed).
+- Mk2 hull needs a large single-feed power solution or more ports (23 to 43 wings).
+- Liquefaction power per kg is not sourced.
+- Lunar night: arrays give nothing for about 14 days; the Prototype's night keep-alive is still undecided.
+- Owner decisions (a) deploy path, (b) robot dispatch, (c) EscalationService, (d) Prototype flight profile remain open from the 2026-12-12 addendum.
+
+
