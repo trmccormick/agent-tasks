@@ -1211,4 +1211,70 @@ Labels: VERIFIED (read in a file) / REPORTED / CALCULATED / ASSUMPTION / PROPOSE
 - Lunar night: arrays give nothing for about 14 days; the Prototype's night keep-alive is still undecided.
 - Owner decisions (a) deploy path, (b) robot dispatch, (c) EscalationService, (d) Prototype flight profile remain open from the 2026-12-12 addendum.
 
+### 2026-12-13 — HLT Prototype missions_v2 bootstrap → AI Manager handoff
+
+**Status**: OPEN — research complete; implementation not started  
+**Branch baseline**: `upgrade/rails-8.2` (WIP; Gemfile `rails ~> 8.1.4`) + parallel `main` domain patterns  
+**Summary file**: `agent-tasks` / artifacts — `2026-12-13-HLT-PROTOTYPE-MISSION-V2-BOOTSTRAP-CAPABILITY-REVIEW.md`  
+**Scaffold Rake**: `missions_v2:hlt_prototype_bootstrap` (scaffold only; see annotated rake file)
+
+#### Intent (owner)
+
+Establish the HLT Prototype demonstrator as a **tracked craft path** from Cape Canaveral through sat release and Luna landing, seed settlement inventory, run **missions_v2 / TaskExecutionEngineV2** deploy tasks, then **hand control to AIManager::Manager** (`advance_time`) for unit dispatch and base-ops monitoring. Bootstrap Rake is a **test instrument** and must **exit** after handoff — it must not become the AI Manager’s permanent script.
+
+#### Scope in
+
+- Cape-origin craft create and cargo load  
+- Simplified but logged flight spine (status/location)  
+- GCC/comms sat as **separate** orbital craft  
+- Inventory seed with `metadata['unit_type']`  
+- Explicit V2 deploy tasks + fail-hard verification  
+- Bounded Manager handoff (N × `advance_time`) then Rake exit  
+
+#### Scope out
+
+- Full Δv / high-fidelity burns  
+- Operational HLT Mk1, robotic precursors, PSR ice mining  
+- L1 / near-LEO depot construction  
+- Venus (Mk2) / Titan (Mk3) harvesting  
+- Claiming V2 is integrated into AI training  
+
+#### EXISTS (code — do not re-invent)
+
+| Piece | Notes |
+|-------|--------|
+| Cape seed | EARTH-01 + Cape Canaveral location + Spaceport settlement |
+| `TaskExecutionEngineV2` | `new(target_body, manifest_hash_or_path)`; effects include `deploy_unit`, connect, set_state, … |
+| Deploy inventory key | Prefer `metadata['unit_type']` (luna_mission pattern); do not rely on `hardware_type` alone |
+| `AIManager::Manager` | `new(target_entity:, system_orchestrator: nil)`; **`advance_time`** is the handoff surface |
+| Sat orbital deploy pieces | Factory + `deploy('orbital')` patterns (compose; no dedicated carrier-release service) |
+| Reference Rake | `luna_mission:execute` — best structural reference |
+
+#### BUILD-OUT / OPEN (blockers for honest complete path)
+
+1. **Tracked craft lifecycle** — create only at Cape; documented states (`grounded_cape` → `in_transit` → `lunar_orbit` → `landing`/`landed`); never spawn already on Luna.  
+2. **Manifest ↔ BP/OD lock** — every deployable cargo id resolves on disk; mass under payload where known.  
+3. **Inventory transfer** — craft → Luna settlement with `unit_type` preserved.  
+4. **Sat release composition** — remove from HLT cargo; create/deploy separate orbital craft.  
+5. **Explicit tasks_v2 surface list** — prototype-only deploy/connect; abort on failed effect; post-verify units.  
+6. **Settlement binding** — find/create **named** Luna settlement before V2; avoid relying on V2 temporary base alone.  
+7. **Manager handoff contract** — bootstrap flag; N × `advance_time`; summary; Rake exit.  
+8. **Residual (non-blocking for first Rake)** — inventory→Robot STI consistency; FittingService vs deploy_unit consume path; Game vs GameSimulation dual-class; full tank/propellant OD.
+
+#### Acceptance criteria (when implementation is claimed done)
+
+- [ ] HLT never created already on Luna  
+- [ ] Sat exists as separate orbital craft after release  
+- [ ] Deploy path uses inventory + `unit_type`; verification fails the Rake on miss  
+- [ ] No false “Complete” when effects fail  
+- [ ] Manager `advance_time` runs at least once after deploy  
+- [ ] Rake exits; does not loop as the operating brain  
+
+#### Related
+
+- Inventory / active-unit lifecycle wiki + prior NEEDS_REVIEW (2026-12-11 addendum)  
+- Phase 03 HLT Prototype out-of-scope (drafts README)  
+- Owner-confirmed progression (precursors enable only; PSR at human arrival; Mk2 timing OPEN)
+
+**Action**: Owner dispatches implementation only after JSON lock (manifest/tasks) and branch boot/seed verify on `upgrade/rails-8.2` (or chosen runtime). Prefer scaffold Rake with BUILD markers over silent partial success.
 
