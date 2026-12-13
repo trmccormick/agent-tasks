@@ -1,0 +1,114 @@
+# HLT Prototype — bootstrap and AI Manager handoff
+
+**Status:** Draft review package — independent review requested; not approved for implementation dispatch.  
+**Parent workstream:** [03 HLT Prototype Launch](../README.md)
+
+## Purpose
+
+Pull the existing HLT Prototype deployment, Mission V2, AI Manager, and communications findings into one focused architecture review. The goal is to establish the smallest honest end-to-end path from the Cape Canaveral scenario to a functioning Luna operation, with the AI Manager taking operational responsibility after landing.
+
+This package is deliberately a review layer over existing work. It is not a replacement for the parent HLT mission definition, the deployment-readiness review, the communications/operational-loop review, or the general AI Manager workstream.
+
+## Owner intent to preserve
+
+The HLT Prototype remains one integrated demonstrator:
+
+1. Start with the HLT Prototype as a tracked craft at Cape Canaveral.
+2. Load the approved prototype manifest and represent the outbound flight using the currently supported/simplified simulation path, with honest state and location evidence.
+3. Deploy the GCC-mining/communications satellite as a separate orbital craft.
+4. Land the HLT Prototype on Luna and initialize/bind the intended settlement.
+5. Make the landed cargo available through the settlement inventory using the correct metadata and existing inventory conventions.
+6. **The AI Manager takes operational responsibility after landing and settlement initialization. It must direct equipment deployment and subsequent robot operations.** Do not assume that the Rake or a pre-Manager V2 script deploys all equipment before the Manager takes control.
+7. The Manager-led operation must produce observable persisted outcomes: deployed equipment, robot assignments, executed work, and follow-up state/reporting.
+8. The bootstrap Rake is a finite setup/validation instrument. It must not become the permanent operating brain and must exit after establishing and verifying the handoff.
+
+The precise relationship between `AIManager::Manager`, `TaskExecutionEngineV2`, mission profiles/tasks, the simulation runtime, and the communications path is the central subject of review—not a settled design.
+
+## Two connected responsibility areas
+
+### A. Bootstrap and mission setup
+
+Owns the bounded scenario setup needed to reach a valid landed state:
+
+- validate required Earth/Cape/Luna prerequisites;
+- create and track the HLT at Cape rather than spawning it already on Luna;
+- represent the selected flight legs and satellite release without claiming unsupported physics;
+- land the HLT and establish the named Luna settlement;
+- transfer/seed the approved payload into settlement inventory with required metadata;
+- establish the handoff boundary and evidence.
+
+This area must reuse the existing craft, inventory, location, settlement, and satellite paths. It must not silently perform Manager-owned surface deployment.
+
+### B. AI Manager-led deployment and operations
+
+Owns the work after landing and settlement initialization:
+
+- take responsibility for deploying the approved equipment from settlement inventory;
+- select/configure mission-specific tasks using the actual Mission V2/profile architecture where appropriate;
+- invoke the supported deployment/effect path and verify real persisted units and connections;
+- direct the initial robot work and prove that robot tasks actually execute;
+- consume operational reports and use them to make/record decisions and follow-up assignments;
+- continue through the real application simulation/runtime after the finite bootstrap Rake exits.
+
+The review must determine whether Manager calls or coordinates `TaskExecutionEngineV2`, whether an adapter or orchestration layer is missing, and what actually owns Manager ticks in normal runtime. Do not infer these relationships from class presence or a smoke call to `advance_time`.
+
+## Existing work to reuse — do not duplicate
+
+- [Parent HLT Prototype README](../README.md) — mission intent, manifest boundary, integrated validation expectations.
+- [HLT Prototype demonstrator mission definition](../2026-12-05-HIGH-ARCHITECTURE-HLT-PROTOTYPE-DEMONSTRATOR-MISSION-DEFINITION.md) — mission-level capability map and accepted scenario boundaries.
+- [Pre-Rake deployment readiness](../2026-12-12-HIGH-HLT-PROTOTYPE-PRE-RAKE-DEPLOYMENT-READINESS.md) — broad deployment audit already consolidated; **do not redispatch or repeat it as a broad audit**.
+- [Communications and AI Manager loop readiness](../2026-12-12-HIGH-HLT-PROTOTYPE-OPERATIONAL-LOOP-READINESS.md) — source-to-destination reporting/command loop; consume and reconcile its scope rather than repeat it.
+- [2026-12-12 deployment and operations synthesis](../../../../summaries/2026-12-12-SYNTHESIS-HLT-PROTOTYPE-DEPLOYMENT-AND-OPERATIONS-SEQUENCE.md) — prior cross-agent evidence and dependency ordering.
+- [2026-12-13 Mission V2 bootstrap capability review](../../../../summaries/2026-12-13-HLT-PROTOTYPE-MISSION-V2-BOOTSTRAP-CAPABILITY-REVIEW.md) — Grok's latest code-path findings and proposed bootstrap sequence. Treat proposed ordering and architecture as review input, not owner-approved design.
+- [Inventory-to-unit deployment and robot-dispatch review](../../../../summaries/2026-12-12-INVENTORY-TO-UNIT-DEPLOYMENT-PATH-AND-ROBOT-DISPATCH.md) — known inventory/deployment/runtime constraints.
+- [AI Manager workstream README](../../ai-manager/README.md) and its task drafts — broader Manager priorities and parked work. This package asks for the minimum HLT-required operational role; it does **not** authorize unpausing general strategy, teaching, or global Manager integration work.
+
+## Key correction to the earlier bootstrap proposal
+
+The earlier proposal placed explicit V2 equipment deployment before Manager handoff. The owner has clarified that the AI Manager is needed after landing to deploy the equipment and run the bots. Therefore, **“V2 deploy everything, then Manager takes over” is not an accepted sequence**.
+
+Reviewers must establish whether V2 is the Manager's execution engine, a lower-level service Manager invokes, or a separate path that requires an adapter. The Manager's authority over equipment deployment and robot operations is the owner intent; the implementation mechanism remains to be verified and recommended.
+
+## Open questions for independent review
+
+1. **Takeover boundary:** What exact persisted conditions mark the moment after landing when the named settlement is initialized and the AI Manager should assume responsibility?
+2. **Deployment authority:** Should `AIManager::Manager` select and dispatch equipment deployment through `TaskExecutionEngineV2`? If so, what are the actual callable interfaces and missing links? If not, what existing service is the correct execution path?
+3. **Mission V2 selection:** Which mission profile/task inputs are scenario configuration, which are selected by Manager, and how do the reusable `missions/tasks_v2` operations relate to the rollout/tuning definitions under `missions_v2/tasks`? Verify the actual files and loader behavior before describing examples.
+4. **Runtime continuity:** What production application runtime owns Manager ticks after the finite bootstrap Rake exits? Identify the concrete caller, scheduler/job, simulation loop, or orchestration lifecycle. A few `advance_time` calls inside Rake prove only a smoke test, not persistent operation.
+5. **Robot execution:** What real runtime path dispatches robot tasks and invokes their task handlers? Distinguish task assignment, `BaseUnit#operate`, robot task execution, and persisted task effects.
+6. **Communications boundary:** Which parts of initial deployment can be directed locally after landing, and which later report/decision/command stages must traverse the GCC satellite path to Earth? Preserve the intended delay/store-forward model; do not assume instantaneous remote control.
+7. **Rake boundary:** What may the finite Rake seed or validate, and what must happen through normal application services/runtime so the same entities continue operating after Rake exits?
+8. **Minimum acceptance:** What is the smallest real deployment plus robot operation that proves Manager control without expanding into global AI strategy, teaching integration, or a complete simulation-clock redesign?
+9. **Priority reconciliation:** The general AI Manager README parks broad Manager runtime integration until the Luna Rake/domain baseline exists. What minimum HLT-specific Manager capability is nevertheless required by the owner's clarified mission intent, and how can it be bounded without reopening the entire AI Manager workstream?
+
+## Review sequence
+
+1. Grok reviews the code-path claims and the proposed boundary, especially Manager takeover, V2 orchestration, and runtime continuity.
+2. Claude and/or Qwen independently challenge the call-path evidence, identify omitted existing work, and suggest a smaller dependency order.
+3. Reconcile disagreements in this README or the review task. Keep owner decisions explicit.
+4. Only after the independent review should the package go through the normal human task review/final-check process. Do not promote or dispatch implementation work from this draft.
+
+## Guardrails
+
+- Read-only architecture review. No application code, Rake, tests, JSON/blueprints, wiki, API/UI, or task-file implementation changes.
+- Do not run the HLT bootstrap or claim end-to-end runtime behavior was exercised.
+- Do not commit implementation changes or alter mission data.
+- Do not repeat the broad pre-Rake audit or the full communications-loop audit.
+- Do not assume the earlier proposed “V2 deploy before Manager” sequence is approved.
+- Do not make the Rake a permanent simulation loop.
+- Do not treat a successful Manager constructor or one `advance_time` call as proof of ongoing Manager operation.
+- Do not reopen global StrategySelector, teaching/pattern knowledge, or AI training integration unless a specific dependency is proven.
+- No commit/push to the main branch is authorized by this package.
+
+## Expected result
+
+A concise, source-backed recommendation that identifies:
+
+- the verified post-landing takeover point;
+- the actual Manager → task selection → deployment → robot execution call path, or each missing link;
+- the actual runtime owner of Manager ticks after Rake exit, or the precise absence of one;
+- the finite Rake/application-service boundary;
+- a dependency-ordered set of genuinely new bounded tasks, reusing existing drafts wherever possible;
+- unresolved owner decisions and explicit non-goals.
+
+This package is a review input, not implementation authorization.

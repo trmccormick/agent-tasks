@@ -124,3 +124,10 @@ Current dependency order:
 6. Expose verified state/events through the GalaxyGame API and connect galaxy-game-ui orbital, surface, and event-scroller views.
 
 The new communications/AI Manager and UI API readiness drafts are separate later work packages. The two-depot example and broader Mission V2 generalization remain deferred until the HLT prototype is working. No task in this folder is automatically approved for dispatch.
+
+
+## Owner clarification — AI Manager takeover after Luna landing (2026-12-13)
+
+The earlier dependency summary above treated the AI Manager loop as a later stage after the surface equipment had already been deployed. Tracy has clarified that the AI Manager is required **after HLT landing and settlement initialization to direct equipment deployment and run the robots**. Therefore, do not assume that a standalone `TaskExecutionEngineV2` deployment pass completes all equipment deployment before Manager takeover.
+
+The exact Manager → V2/deployment → robot execution relationship, and the production runtime that continues Manager ticks after the finite bootstrap Rake exits, are not yet established. They are being reconciled in the [bootstrap and Manager handoff review package](bootstrap-and-manager-handoff/README.md). The package is a read-only review input; it does not authorize implementation or unpark the broader AI Manager strategy/teaching workstream.
