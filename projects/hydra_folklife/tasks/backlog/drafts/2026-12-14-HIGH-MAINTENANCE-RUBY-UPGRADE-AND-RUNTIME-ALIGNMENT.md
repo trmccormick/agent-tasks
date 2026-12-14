@@ -291,7 +291,7 @@ Before removing a service, inspect both Compose files and their full effective c
 
 ## Subagent Delegation Requirements
 
-The implementation agent MUST use available local Ollama subagents for bounded, read-only independent checks where useful. The primary implementation agent retains responsibility for edits, Docker builds, service startup, and data-affecting actions. If local Ollama delegation is unavailable, record the actual limitation and do not claim delegation.
+The implementation agent MUST delegate suitable bounded, read-only independent checks to local Ollama subagents when those subagents are actually available in the execution environment. The primary implementation agent retains responsibility for edits, Docker builds, service startup, and data-affecting actions. If no suitable local Ollama subagent is available, or a proposed check is not suitable for delegation, record the actual limitation or reason and do not claim delegation.
 
 ### Required delegation 1: Pre-change baseline and overlap check
 **Assignment**: Before edits, independently capture `git status --short`, `git rev-parse HEAD`, and status/diff for each of the six target paths. Identify pre-existing changes. A globally clean tree is not required. If any target file already has modifications, or unrelated state prevents reliable attribution, stop and report; do not overwrite or reset anything.
@@ -375,7 +375,7 @@ On the existing Fedora 6.4 / Solr 9.5 stack, record:
 - One Blacklight search route/query/result.
 - Solr core STATUS response from `/solr/admin/cores?action=STATUS` and startup-log evidence for core initialization/load errors.
 
-Repeat these exact read-only checks after the upgrade. If no known object or suitable search is available, stop and ask for direction; do not invent identifiers, data, or fixtures. Do not perform a write/index round trip unless the human explicitly authorizes a throwaway-object test; otherwise record write/index compatibility as untested.
+Repeat these exact read-only checks after the upgrade. If no known object or suitable search is available for the pre-change baseline, stop before making edits and ask the human to identify a safe target or authorize an alternate read-only baseline. Do not invent identifiers, data, or fixtures. In that case, Criterion 18 remains blocked/unverified; do not treat the missing baseline as a pass. Do not perform a write/index round trip unless the human explicitly authorizes a throwaway-object test; otherwise record write/index compatibility as untested.
 
 ### Test 1 — Docker development image build
 ```bash
@@ -444,7 +444,7 @@ Derive the Fedora REST URL and authentication requirements from Folklife's actua
 ```bash
 curl -f http://localhost:3002/
 ```
-Compare the application response and exact Fedora object retrieval, Solr query/result count, and Blacklight route/query/result captured in Test 0. Report differences. Re-check Solr core STATUS and inspect startup logs for core initialization/load errors. If an existing document-processing, PDF/derivative, or CSV/export path is available, exercise one representative existing path and record the result; do not create fixtures or new test frameworks. A passing HTTP route alone is insufficient. Use existing data/routes only. Do not write/index an object unless the human authorized a throwaway round trip; otherwise record that behavior as untested.
+Compare the application response and exact Fedora object retrieval, Solr query/result count, and Blacklight route/query/result captured in Test 0. Report differences. Re-check Solr core STATUS and inspect startup logs for core initialization/load errors. If an existing document-processing, PDF/derivative, or CSV/export path is available and safe to exercise with existing data, run one representative path and record the result. If none exists or none can be safely exercised, document the searches/paths checked and why no safe path was available; do not create fixtures or new test frameworks. A passing HTTP route alone is insufficient. Use existing data/routes only. Do not write/index an object unless the human authorized a throwaway round trip; otherwise record that behavior as untested.
 
 ### Test 11 — Verify Memcached is absent from effective configuration and runtime
 Capture full `docker-compose -f <file> config` and `config --services` output for both Compose files before and after edits. Search effective configuration for `memcache`, `memcached`, `depends_on`, `links`, host environment references, and `dalli`; record `docker ps -a` to identify any old/orphaned Memcached container. Search application/config/scripts/env and dependency manifests. Verify application startup configuration; an empty log grep alone is not proof of non-use. Do not delete an orphan container without human approval.
@@ -466,11 +466,11 @@ Capture full `docker-compose -f <file> config` and `config --services` output fo
 | 11 | Application and the same representative Fedora retrieval, Solr query, and Blacklight search work relative to the pre-change baseline; Solr core initializes | Test 0/Test 10 baseline comparison plus core STATUS and startup logs |
 | 12 | All pre-existing working-tree changes are preserved and no target-file overlap was overwritten | Recorded pre-change status/diffs compared with final state |
 | 13 | No commits or pushes made | Before/after `git rev-parse HEAD` is identical; working changes remain uncommitted |
-| 14 | Ruby 3.4 bundled-gem usage is checked and any added dependency is justified | Rails version, requires/usage scan for `base64`, `bigdecimal`, `csv`, `drb`, `mutex_m`, `observer`, `getoptlong`, and one existing document-processing/CSV/derivative path if available |
+| 14 | Ruby 3.4 bundled-gem usage is checked and any added dependency is justified | Rails version and requires/usage scan for `base64`, `bigdecimal`, `csv`, `drb`, `mutex_m`, `observer`, and `getoptlong`; exercise one existing document-processing/CSV/derivative path when one exists and can be run safely. If none is available, record the paths searched and why none was safe; do not create fixtures. The bundled-gem usage analysis remains mandatory. |
 | 15 | ImageMagick policy is applied and effective in the built image | ImageMagick version, policy-file path, `identify -list policy`, PDF coder availability, and disk limit evidence |
 | 16 | Existing Fedora, Solr, and Postgres data is protected before upgraded services start | Verified backup/snapshot evidence or explicit human disposable-data waiver |
 | 17 | Repository-wide old-version references are accounted for | Recorded search results for `3.3.5`, `6.4.0`, `9.5.0`, and `fedora6`; out-of-scope edits require approval |
-| 18 | The same read-only functional checks are compared before and after the upgrade | Baseline and post-change Fedora object, Solr query/result count, and Blacklight route/query/result evidence |
+| 18 | The same read-only functional checks are compared before and after the upgrade | Baseline and post-change Fedora object, Solr query/result count, and Blacklight route/query/result evidence. If a valid baseline target cannot be identified, stop before edits and leave this criterion blocked/unverified pending human direction; do not invent targets or treat the criterion as passed. |
 
 ## Data and Environment Safeguards
 
@@ -545,19 +545,19 @@ This task follows the staged external-review sequence. Each reviewer receives th
 |---|---|---|
 | Copilot — initial technical review | GO WITH REQUIRED CHANGES | Required findings were incorporated into the revised draft. |
 | Perplexity — second technical review | REVISE | The original review identified 17 findings. The draft was revised to address its actionable findings, including baseline checks, data safeguards, runtime verification, lockfile controls, and review/dispatch boundaries. |
-| Gemini — third technical review | Pending | Review this current draft revision after the human pulls it. Do not treat earlier review results as applying automatically to this revision. |
+| Gemini — third technical review | REVISE | The review identified dispatch-path/status, Ollama delegation, readiness-checklist, template-order/type, and test-fallback concerns. Direct comparison with `TASK_TEMPLATE.md` at the reviewed commit confirms the dispatch block's `backlog/current/` source, `backlog` → `active` transition, and `find agent-tasks/...` command match the canonical block; these are intentional because dispatch occurs only after promotion. The draft checklists correctly remain unchecked until the designated final checker performs repository verification. The task was revised for clearer Ollama availability language and explicit safe-unavailable outcomes for Criteria 14 and 18. The `maintenance` value is listed in the template's filename-type convention but omitted from its frontmatter example enum; this is a shared-template inconsistency, not a reason to misclassify this maintenance task. |
 
 **Review boundary:** These are draft-specification reviews only. Reviewers must follow the shared review guide and their agent-specific instructions, use GO / REVISE / STOP, distinguish evidence from assumptions, and must not execute the task, edit repository files, dispatch agents, commit, push, promote, or authorize implementation. A reviewer disposition does not replace human review or the designated final readiness check.
 
-**Current handoff:** Gemini review is next. The human will provide the exact commit hash for the pulled revision with the review request. Keep this task in `tasks/backlog/drafts/` with `status: draft` until the normal review and readiness workflow is complete.
+**Current handoff:** Gemini's third-stage review returned REVISE. The draft has been updated for the actionable Ollama-delegation and test-fallback clarifications. Request a focused Gemini re-review against the new exact commit, concentrating on those changes and the reconciliation recorded above. Keep this task in `tasks/backlog/drafts/` with `status: draft` until the normal review and readiness workflow is complete.
 
 ## Progress / Resume
 
 Update this block at session closeout if work stops before completion.
 
 - **Done so far**: Draft specification only; no Folklife implementation has been authorized or performed.
-- **Next step**: Human pulls this updated draft and sends its exact commit to Gemini for the third technical review; then reconcile Gemini findings, conduct human review, and use the designated final readiness check.
-- **Last verified fact (with command)**: This draft was updated on the agent-tasks default branch to record the Copilot → Perplexity → Gemini review sequence and the next Gemini handoff. Private Folklife repository facts remain unverified.
+- **Next step**: Human provides the new exact commit to Gemini for a focused re-review of the Ollama and test-fallback clarifications; then conduct human review and use the designated final readiness check.
+- **Last verified fact (with command)**: The task was fetched from `agent-tasks` at the Gemini-reviewed revision and compared with `TASK_TEMPLATE.md` at that same commit. The dispatch block matches the canonical substitutions and lifecycle; the Ollama wording and acceptance-test fallback clarifications were updated. Private Folklife repository facts remain unverified.
 - **Local-only commits**: N/A — no Folklife repository changes.
 - **Owning session / window label**: planning/revision session.
 
