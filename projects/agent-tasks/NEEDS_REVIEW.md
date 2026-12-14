@@ -1164,3 +1164,41 @@ Adds to the open questions above; no template or guardrail change is authorized 
 
 **Status**: OPEN. Tracy explicitly clarified that `agent-tasks` must have no branches other than `main`. This entry authorizes Qwen to inspect and prepare the reconciliation; obtain Tracy's approval before destructive deletion or uncertain integration. The unauthorized branch has not been deleted, and the other non-main branches have not yet been reviewed or removed.
 
+
+
+---
+
+### 2026-12-13 — Review and tune approved-task dispatch, branch execution, and merge workflow
+
+**Intent record**: `projects/agent-tasks/summaries/2026-12-13-INTENT-APPROVED-TASK-DISPATCH-BRANCH-REVIEW-MERGE.md`
+
+**Purpose**: Review the recorded end-to-end intent against the current task lifecycle, templates, governance, review routing, and actual agent execution capabilities. Recommend the smallest coherent workflow adjustments; do not implement policy changes as part of this review.
+
+**Intended flow**:
+1. Create a task and complete its required review/approval.
+2. Promote the approved task to the project's `tasks/backlog/current/`. This is the approved dispatch queue, not the active-work directory.
+3. A model-independent planning agent (Qwen, Haiku, or another capable agent) selects an approved task, checks readiness, decomposes it into action items, identifies dependencies, and dispatches suitable bounded work to subagents. Independent work may run concurrently when the execution environment supports it safely.
+4. For application-repository work, the planner creates a dedicated branch from current `main`, coordinates implementation on that branch, integrates subagent contributions, and verifies the result. Do not apply this branch workflow to the `agent-tasks` repository itself; its separate main-only branch rule remains in force.
+5. When implementation is complete, the planner adds a review handoff to the project's `NEEDS_REVIEW.md` or another designated review-routing location. Include task/branch/PR references, acceptance criteria, summary, verification evidence, limitations, and review questions.
+6. An independent reviewer (selected from suitable available web-aware/premium or specialist agents) reviews the branch. If changes are requested, findings return to the planning agent for correction, re-verification, and resubmission. The implementer must not self-approve.
+7. Independent review approval does not authorize merging. The user explicitly approves the merge to `main`.
+8. After the authorized merge is verified, the planner performs formal task closeout and moves the task to `tasks/completed/YYYY-MM/` with status/evidence updated.
+
+**Questions for review**:
+- Do current lifecycle states and locations represent task approval, dispatch, active execution, independent review, merge approval, and closeout clearly?
+- What precisely moves an approved task from `backlog/current/` to `active/`?
+- Should review handoffs live in project `NEEDS_REVIEW.md`, a dedicated review queue, or an existing mechanism?
+- What reviewer handoff fields and review outcomes are required?
+- How are requested changes routed back to the planner and tracked through repeated review?
+- How are branch ownership, concurrent subagent edits, integration, and abandoned work handled?
+- Which operations are authorized automatically by task approval, and which require separate human approval?
+- Can Qwen and Haiku use the same task contract and orchestration protocol?
+- Which capabilities (concurrency, retries, recovery, branch/PR operations) are actually supported and verified rather than assumed?
+
+**Authority boundaries**: Human approval is required both before task promotion/dispatch and before merge to `main`. Planning agents own dispatch, coordination, integration, verification, review routing, and lifecycle closeout within the approved scope. Independent reviewers may approve or request changes but cannot authorize the merge. Subagents do not control task lifecycle or approval gates.
+
+**Constraints**: Intent/review only. Do not edit templates, governance, lifecycle rules, session-closeout guidance, application code, branch protections, or agent infrastructure. Do not authorize automatic merging or direct-to-main application changes. Preserve existing project-specific branch rules.
+
+**Priority**: HIGH — this defines the intended operating model for a model-independent approved-task execution and review workflow.
+
+**Status**: OPEN — review and tune against current repository behavior before implementation. No workflow policy changes are authorized by this entry.
