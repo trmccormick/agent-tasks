@@ -142,7 +142,7 @@ Draft location for this project: `projects/galaxyGame/tasks/drafts/rails-8.1-com
 
 **Assigned To**: [TBD]
 **Why This Agent**: Narrow syntax fix — any local worker capable of file edits and Ruby syntax checking.
-**Supervision Level**: Autonomous OK (one-line edit per file; diff is trivially reviewable)
+**Supervision Level**: Watched carefully (first dispatch of this task; narrowly scoped implementation with reviewer and human commit gates)
 
 ## Prerequisites — READ FIRST (Sequential Order)
 
@@ -198,45 +198,77 @@ Commit `6f7491cf` removed the final `end` (closing `module Claims`) from both fi
 **Historical verification (confirmed):** The git diff for `6f7491cf` shows each file lost its closing `end` for `module Claims`. Before the commit, each file ended with `  end\nend\`; after, only `  end\` remains.
 
 ## Files Involved
-- `galaxy_game/app/models/claims/claim_denial.rb`
-- `galaxy_game/app/models/claims/claim_payout.rb`
+
+### Primary Files — you will edit these
+
+| File | Purpose | Key Method/Section |
+|---|---|---|
+| `galaxy_game/app/models/claims/claim_denial.rb` | Claims denial model; restore the closing module delimiter | End of file |
+| `galaxy_game/app/models/claims/claim_payout.rb` | Claims payout model; restore the closing module delimiter | End of file |
+
+### Reference Files — read but do not edit
+
+| File | Why You Need It |
+|---|---|
+| `projects/galaxyGame/summaries/2026-12-13-REVIEW-RAILS-8.1-COMPATIBILITY.md` | Records the Rails 8.1 compatibility findings that identify these syntax errors |
+| `projects/galaxyGame/tasks/drafts/rails-8.1-compatibility/README.md` | Defines the workstream sequence and shared scope boundaries |
+
+### Migration (if needed)
+
+- [x] No migration needed
+
+No schema or data changes are in scope.
 
 ## Implementation Steps
-1. Inspect the current end of each file to confirm the missing closing `end`:
+
+### Step 0 — Task lifecycle (mandatory first step)
+
+Complete the Step 0 instructions in the Agent Dispatch Interface above before implementation. That dispatch block is authoritative for verifying the approved backlog source, moving the task to `active/` with `git mv`, updating YAML status, and recording the evidence. Do not repeat or substitute a second lifecycle procedure here.
+
+### Step 1 — Confirm the source condition
+
+Inspect the current end of each file to confirm the missing closing `end`:
 
        tail -3 galaxy_game/app/models/claims/claim_denial.rb | cat -A
        tail -3 galaxy_game/app/models/claims/claim_payout.rb | cat -A
      Each should show the class `end` without a following module `end`.
 
-2. Append exactly one `end` (closing `module Claims`) with a trailing newline to each file:
+### Step 2 — Restore the module delimiters
+
+Append exactly one `end` (closing `module Claims`) with a trailing newline to each file:
 
        echo '' >> galaxy_game/app/models/claims/claim_denial.rb
        echo 'end' >> galaxy_game/app/models/claims/claim_denial.rb
        echo '' >> galaxy_game/app/models/claims/claim_payout.rb
        echo 'end' >> galaxy_game/app/models/claims/claim_payout.rb
 
-3. Verify syntax:
+### Step 3 — Verify syntax:
 
        docker exec web ruby -c galaxy_game/app/models/claims/claim_denial.rb
        docker exec web ruby -c galaxy_game/app/models/claims/claim_payout.rb
      Both must report `Syntax OK`.
 
-4. Verify the constants load (non-database-inspecting):
+### Step 4 — Verify the constants load (non-database-inspecting):
 
        docker exec web bash -c 'unset DATABASE_URL && RAILS_ENV=test bin/rails runner "puts Claims::ClaimDenial.name; puts Claims::ClaimPayout.name"'
      Must print both class names without error. Do **not** use `p ModelClass` or any command that triggers model inspection or database introspection.
 
-## Architecture Gotchas
+## Critical Information for This Task
+
+### Architecture Gotchas
 - **None.** This is a one-line syntax fix per file. No architectural decisions involved.
 
 ## Documentation
 - No documentation changes required for this task.
 
 ## Development and Review Path
-1. Implement steps above.
-2. Run syntax check (Step 3) — both must pass.
-3. Run constant-load check (Step 4) — both names must print.
-4. Stop condition: if the historical diff or current source does not support the reported missing-`end` correction, stop and report the discrepancy instead of making a speculative edit.
+
+1. Complete the task lifecycle Step 0 above.
+2. Implement Steps 1–2.
+3. Run syntax check (Step 3) — both must pass.
+4. Run constant-load check (Step 4) — both names must print.
+5. No RSpec command is specified: this is a Ruby parse/load correction, and the two direct checks above are the task's targeted verification. Do not add unrelated test or cleanup scope.
+6. Stop condition: if the historical diff or current source does not support the reported missing-`end` correction, stop and report the discrepancy instead of making a speculative edit.
 
 ## Acceptance Criteria
 - [ ] Both source files have valid Ruby syntax (`ruby -c` reports `Syntax OK`)
