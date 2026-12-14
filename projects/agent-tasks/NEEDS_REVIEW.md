@@ -1202,3 +1202,6 @@ Adds to the open questions above; no template or guardrail change is authorized 
 **Priority**: HIGH — this defines the intended operating model for a model-independent approved-task execution and review workflow.
 
 **Status**: OPEN — review and tune against current repository behavior before implementation. No workflow policy changes are authorized by this entry.
+
+
+**Initial capability-test evidence added 2026-12-13**: Qwen reports that Explore was dispatched twice for the directory-convention investigation, but both large outputs (~9 KB) were written to transient files and were not directly readable by the planning session. Qwen then performed sequential independent verification and reported 112 Markdown files under `tasks/drafts/` and 1 under `tasks/backlog/drafts/`, identifying the documented-versus-used path discrepancy. The report was saved locally as `~/scratch/qwen_test2.md` (5,367 bytes, 105 lines, per Qwen). This provides initial evidence of dispatch, independent verification, and synthesis, but does not establish successful raw-result handoff, concurrency, implementation-task decomposition, branch execution, review routing, or end-to-end completion. Treat the findings as reported pending independent repository review.
