@@ -13,7 +13,7 @@ local_worker_safe: false
 **This section is MANDATORY and NON-NEGOTIABLE. Do not edit, abbreviate, paraphrase, or summarize.**
 Agents receive this exact text as the startup contract. Every word matters.
 
-**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `Hydra Folklife`, `hydra_folklife`, `current` and `2026-12-14-HIGH-MAINTENANCE-RUBY-UPGRADE-AND-RUNTIME-ALIGNMENT` when drafting the task. Use `current` as the default `current`; use the exact existing workstream/phase folder only when its README defines the sequence. Preserve any documented project-specific layout. At dispatch, the only substitution is `<agent-tasks>`. Change nothing else.
+**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `[project_name]`, `[project]`, `[BACKLOG_FOLDER]` and `[FILENAME]` when drafting the task. Use `current` as the default `[BACKLOG_FOLDER]`; use the exact existing workstream/phase folder only when its README defines the sequence. Preserve any documented project-specific layout. At dispatch, the only substitution is `<agent-tasks>`. Change nothing else.
 
 ```
 You are **Implementation Agent**.
@@ -59,7 +59,7 @@ READ FIRST (after Step 0), in this order:
   1. <agent-tasks>/rules/GUARDRAILS.md
   2. <agent-tasks>/projects/hydra_folklife/README.md
   3. <agent-tasks>/projects/hydra_folklife/SESSION_GUIDANCE.md (if the project has one)
-  4. If current is not current, read that folder's README.md and follow its dispatch/deployment sequence.
+  4. If the task is later placed in a documented workstream/phase folder rather than current, read that folder's README.md and follow its dispatch/deployment sequence.
   5. Read the project wiki/design pages linked by this task before acting. They hold durable design intent and technical context.
   6. The task file. It holds what is specific to this task; the files above hold standing rules and project knowledge.
 
@@ -128,6 +128,42 @@ After review agent has returned assessment:
 
 **Task is NOT READY for promotion or implementation dispatch until all checkboxes are completed.**
 
+# TASK: Hydra Folklife Ruby 3.4 and Local Runtime Alignment
+**Status**: DRAFT
+**Priority**: HIGH
+**Type**: maintenance
+**Created**: 2026-12-14
+**Last Updated**: 2026-12-14
+
+## Prerequisites — READ FIRST
+
+1. `rules/GUARDRAILS.md` in the agent-tasks repository.
+2. `projects/hydra_folklife/README.md`.
+3. `projects/hydra_folklife/SESSION_GUIDANCE.md`, if present; verify at dispatch.
+4. The supporting read-only investigation identified below.
+5. This task's scope, gotchas, data safeguards, and acceptance criteria.
+
+## Context
+
+Hydra Folklife is a legacy Hydra collection application being maintained for operational reliability while its data is prepared for migration to WVU Knapsack (Hyku). This task aligns its **local Docker test environment** with Ruby and service versions reported as deployed, without changing production VMs, application architecture, features, or data models.
+
+**Relevant project context and evidence**
+- `projects/hydra_folklife/README.md` — project workspace and scope entry point.
+- `projects/hydra_folklife/tasks/backlog/current/2026-12-14-READ-ONLY-HYDRA-RUNTIME-SETUP-COMPARISON.md` — dated comparison and investigation leads; claims must be re-verified in the private repository.
+- The project README currently identifies no Folklife-specific architecture/wiki page. Read any applicable existing wiki/design page discovered in the private repository. Do not invent or create architecture documentation as part of this task.
+
+## Architecture Gotchas
+
+- This is temporary legacy-application maintenance pending migration to Knapsack, not a modernization program.
+- Fedora 7 production compatibility is already established. Do not reopen Fedora 6-to-7 compatibility research or modify production VM configuration.
+- `docker-compose.*.local.yml` files are local test configurations, not production deployment manifests.
+- Preserve document-processing support: ImageMagick, Ghostscript, FFmpeg, pdftk, and qpdf. Verify the effective ImageMagick policy in the new image; do not silently skip it.
+- Existing Fedora, Solr, and Postgres volumes may contain valuable local data. Do not start upgraded services against those volumes until a verified backup/snapshot or explicit human disposable-data waiver is recorded.
+- Solr index compatibility is not assumed across versions. Never point Solr 9.8 at the only copy of a Solr 9.5 index.
+- No schema, Solr configset, application feature, infrastructure, or production change is authorized. If any is required, stop for human scope approval.
+- `fiddle` and `benchmark` are distinct libraries. Do not substitute one for the other or change either without independent evidence.
+- Keep the six-file implementation boundary. Repo-wide searches are read-only discovery; findings outside the boundary are reported, not silently edited.
+
 ## Objective
 
 Upgrade Hydra Folklife's local Docker testing environment to Ruby 3.4.13 and align service versions with the already-deployed production stack (fcrepo 7-tomcat10, Solr 9.8.0). This brings Folklife's local development/testing parity with PEC, WVCP, and Strother without modifying production VMs or introducing architectural changes.
@@ -148,7 +184,7 @@ Read that file first for the full comparison evidence. This task implements the 
 ## Agent Assignment (Human-filled, not seen by agents)
 
 **Assigned To**: [to be assigned]  
-**Why This Agent**: Local Ollama agent with read/write access to Folklife working copy  
+**Why This Agent**: Human-selected agent/session with verified access to the private Folklife repository, Docker environment, and required local data  
 **Supervision Level**: watched carefully  
 
 ---
@@ -164,7 +200,7 @@ Read that file first for the full comparison evidence. This task implements the 
 | 5 | `docker-compose.dev.local.yml` | fcrepo image, Solr version, remove memcached service |
 | 6 | `docker-compose.prod.local.yml` | fcrepo image, Solr version, remove memcached service |
 
-**No other files need changes.** If inspection reveals a file does not need changing, document why and exclude it.
+**The implementation boundary is these six files.** Do not assume all six require edits. If inspection reveals a file does not need changing, document why and exclude it. If another file must change, stop and request human scope approval.
 
 ---
 
@@ -179,8 +215,10 @@ Read that file first for the full comparison evidence. This task implements the 
 Folklife's existing packages must be preserved. Add PEC's additional packages to the existing list.
 
 - **Current** (line 7): `build-essential libpq-dev nodejs vim cron imagemagick ghostscript ffmpeg pdftk qpdf`
-- **Add**: `curl gnupg2 libyaml-dev pkg-config libxml2-dev libxslt-dev libffi-dev zlib1g-dev liblzma-dev libgmp-dev git`
-- **Result**: `build-essential libpq-dev nodejs vim cron imagemagick ghostscript ffmpeg pdftk qpdf curl gnupg2 libyaml-dev pkg-config libxml2-dev libxslt-dev libffi-dev zlib1g-dev liblzma-dev libgmp-dev git`
+- **Add when required by actual Ruby build or existing Dockerfile commands**: `libyaml-dev pkg-config libxml2-dev libxslt-dev libffi-dev zlib1g-dev liblzma-dev libgmp-dev git`.
+- **Optional only when an existing build step needs them**: `curl gnupg2`.
+- **Add explicitly**: `libjemalloc2`, because Change C requires a deterministic lookup of the package-owned library.
+- Preserve the complete existing package list, including ImageMagick, Ghostscript, FFmpeg, pdftk, and qpdf. Do not replace it with a peer's list.
 
 Rationale: Folklife's existing packages (ImageMagick, Ghostscript, FFmpeg, pdftk, qpdf) support the collection's document processing pipeline. PEC uses a different layout (separate imagemagick/ghostscript install after ADD), but Folklife's combined approach is valid and must not be changed without evidence of a problem.
 
@@ -190,17 +228,17 @@ Rationale: Folklife's existing packages (ImageMagick, Ghostscript, FFmpeg, pdftk
 - Create a stable symlink at `/usr/local/lib/libjemalloc.so.2` pointing to the verified package-owned library, and set `LD_PRELOAD` to that absolute symlink path for the application container.
 - Do not claim `/usr/local/lib` is automatically searched by the dynamic linker; the absolute `LD_PRELOAD` path makes the configured target explicit.
 - Avoid adding a profile script unless testing demonstrates that the application launch path needs it; Docker `ENV` should cover container processes.
+- Install `libjemalloc2` explicitly and use its package file list (for example, `dpkg -L libjemalloc2`) to locate the exact library; do not use an unrestricted filesystem search.
+- Place `LD_PRELOAD` Docker `ENV` after build-time dependency installation/compilation so it does not affect Bundler or native-gem build steps. Confirm the symlink points to the package-owned file.
+- Verify the actual Rails/web process with `/proc/<PID>/maps` and, where permissions permit, `/proc/<PID>/environ`. Record whether cron-launched jobs are used; Docker `ENV` may not reach an independently managed cron daemon/job. Verify separately if cron processing is in scope, or record the limitation.
 - Verify the lookup and symlink on the actual target image architecture. Preserve all other existing Dockerfile behavior.
 
-#### Change D — ImageMagick policy guard
-- **Current**: Unconditional `sed` commands on `/etc/ImageMagick-6/policy.xml`
-- **Replace with**: Conditional guard:
-  ```dockerfile
-  RUN if [ -f /etc/ImageMagick-6/policy.xml ]; then \
-      sed -i -E 's/name="disk" value=".+"/name="disk" value="4GiB"/g' /etc/ImageMagick-6/policy.xml && \
-      sed -i 's/policy domain="coder" rights="none" pattern="PDF"/policy domain="coder" rights="read|write" pattern="PDF"/' /etc/ImageMagick-6/policy.xml; \
-      fi
-  ```
+#### Change D — ImageMagick policy handling
+- Determine the actual ImageMagick major version, package, policy-file path, and Debian base release in the built Ruby 3.4.13 image; do not assume the ImageMagick 6 path.
+- Apply the existing intended PDF coder and disk-limit policy changes to the policy file actually installed (ImageMagick 6 or 7).
+- The Docker build must fail clearly if ImageMagick is installed but its policy file cannot be located, or if expected policy entries cannot be updated. Do not silently skip the policy adjustment.
+- Verify the effective result inside the built image with `identify -list policy` (or the installed ImageMagick 7 equivalent). Record effective PDF coder rights and disk resource limit, and confirm the PDF coder is available.
+- Do not pin a Debian suite or change the base distribution without human approval. If the Ruby image base differs from the established runtime in a way that changes document processing, stop and report.
 
 #### Do NOT add Yarn
 Neither Folklife nor PEC uses JS bundling (importmap line is commented out). Adding Yarn would be unnecessary.
@@ -210,19 +248,25 @@ Neither Folklife nor PEC uses JS bundling (importmap line is commented out). Add
 | Line | Current | Proposed |
 |------|---------|----------|
 | 3 | `ruby '3.3.5'` | `ruby '3.4.13'` |
-| 22 | `gem 'fiddle' # no longer be part of the default gems starting from Ruby 3.4.0` | `gem 'benchmark' # no longer be part of the default gems starting from Ruby 3.4.0` |
+| 22 | Existing `fiddle` declaration | No change unless independently justified; assess `fiddle` and `benchmark` separately |
 | 52 | `gem 'active-fedora', git: 'https://github.com/samvera/active_fedora.git', branch: 'fedora6-cjcolvar-rebase'` | `gem 'active-fedora', git: 'https://github.com/wvulibraries/active_fedora.git', ref: '9b5352009407a6254b9e3db408d2c9554efeaf55'` |
 | 54 | `gem 'blacklight'` | `gem 'blacklight', '~> 7.39.0'` |
 
 **Rationale and verification requirements:**
-- **Ruby version**: The investigation reports Folklife on 3.3.5 and peers on 3.4.13; Haiku must verify current declarations in the private repository.
+- **Ruby version**: The investigation reports Folklife on 3.3.5 and peers on 3.4.13; the implementation agent must verify current declarations in the private repository.
 - **fiddle / benchmark**: These are different libraries and must not be treated as substitutes. The absence of `require 'fiddle'` in application code does not rule out transitive use. Remove `fiddle` only if no direct or transitive requirement remains. Add `benchmark` only if Ruby 3.4 application or dependency behavior requires it. If neither change is justified, leave the Gemfile entries unchanged and report the scope adjustment before editing.
 - **active-fedora**: Verify the upstream branch state and that the specified WVU fork revision exists, is accessible, and resolves against Folklife's dependency graph. Peer usage is supporting evidence, not proof of Folklife compatibility.
 - **blacklight pin**: Verify the proposed constraint against current peer versions and Folklife's resolved Rails/dependency graph before applying it.
 
 ### File 4: `hydra/Gemfile.lock`
 
-Update with `bundle install` inside the Docker container after justified Gemfile edits. Do not run an unrestricted `bundle update` or intentionally refresh unrelated dependencies. Preserve existing locked versions wherever the changed constraints permit. Review the complete lockfile diff and explain every material direct or transitive version/source change. Confirm the lockfile is tracked before editing; if it is not tracked or its ownership is unclear, stop and report rather than silently changing scope.
+Before editing, confirm the lockfile is tracked and record current `PLATFORMS`, `RUBY VERSION`, `BUNDLED WITH`, ActiveFedora GIT revision/source, and Blacklight version. If it is not tracked or ownership is unclear, stop.
+
+Generate the lockfile only after justified Gemfile edits and in a Ruby 3.4.13 container matching the application image's OS family and target architecture. Use a one-off container with the application Gemfile/lockfile mounted and **no Fedora, Solr, or Postgres data volumes**; record `uname -m`. Do not generate the production lockfile on the macOS host. Run constrained `bundle install`; do not run unrestricted `bundle update`.
+
+Preserve every existing platform entry; do not remove `x86_64-linux` or add an architecture-specific platform unless actual build/deployment targets require it. Explain platform additions and retain all prior supported platforms. Explain any `RUBY VERSION` or `BUNDLED WITH` change.
+
+Allowed lockfile changes are limited to Ruby/Bundler metadata required by Ruby 3.4.13; the ActiveFedora Git source/revision if independently approved; the Blacklight version/constraint only if the pin is necessary; and direct/transitive dependency changes strictly required by those changes. Review the complete diff and stop if unrelated dependency churn occurs.
 
 ### Files 5 & 6: `docker-compose.dev.local.yml` and `docker-compose.prod.local.yml`
 
@@ -232,14 +276,14 @@ Update with `bundle install` inside the Docker container after justified Gemfile
 | Solr image | `solr:9.5.0` | `solr:9.8.0` |
 | memcached service | Full service block (bitnami/memcached, container_name: memcached) | **Remove entire service block** |
 
-**Memcached removal evidence reported by the investigation (Haiku must independently verify):**
+**Memcached removal evidence reported by the investigation (the implementation agent must independently verify):**
 - No `dalli` gem in Gemfile or Gemfile.lock
 - No memcache config in initializers, environment config, or YAML
 - Production cache-store setting reportedly commented out; development reportedly uses `:memory_store`
 - Session storage reportedly uses cookie-based `:cookie_store`
 - No MEMCACHE/MEMCACHED environment variables reported
 
-Before removing a service, inspect both Compose files and their effective service configurations, all application code/configuration, startup scripts, environment files, and direct/indirect dependencies. Remove only service blocks that actually exist and have no remaining consumer. Capture before/after `docker-compose -f <file> config --services` output for each Compose file. If any dependency or reference is found, stop and report rather than removing it.
+Before removing a service, inspect both Compose files and their full effective configuration (`docker-compose -f <file> config`), including `depends_on`, `links`, networks, environment, and service host references. Search application code/configuration, startup scripts, environment files, and direct/indirect dependencies for `memcache`, `memcached`, `MEMCACHE`, `MEMCACHED`, and `dalli`. Capture before/after full config and service lists. Record `docker ps -a` before the change to identify any existing Memcached container/orphan. Remove only service blocks that actually exist and have no remaining consumer. If any dependency/reference exists, stop and report. Compare the Folklife fcrepo service block with a working peer's Fedora 7 service block; record differences in environment, mounts, and healthcheck, and do not change beyond the six-file boundary without approval.
 
 **Preserved as-is:** Container names (`folklife`, `db`, `fcrepo`, `solr`), network name (`br-hydra-fl`), port assignments, fcrepo healthcheck (no auth — Folklife's local Fedora may not require it).
 
@@ -247,16 +291,13 @@ Before removing a service, inspect both Compose files and their effective servic
 
 ## Subagent Delegation Requirements
 
-The implementation agent MUST delegate bounded investigation to a local Ollama subagent for independent verification before making changes:
+The implementation agent MUST use available local Ollama subagents for bounded, read-only independent checks where useful. The primary implementation agent retains responsibility for edits, Docker builds, service startup, and data-affecting actions. If local Ollama delegation is unavailable, record the actual limitation and do not claim delegation.
 
 ### Required delegation 1: Pre-change baseline and overlap check
 **Assignment**: Before edits, independently capture `git status --short`, `git rev-parse HEAD`, and status/diff for each of the six target paths. Identify pre-existing changes. A globally clean tree is not required. If any target file already has modifications, or unrelated state prevents reliable attribution, stop and report; do not overwrite or reset anything.
 
-### Required delegation 2: Post-change independent verification
-**Assignment**: Verify that no application code references memcached/dalli (re-check broader patterns), confirm the ActiveFedora fork ref resolves, verify the lockfile diff is limited and consistent, inspect the actual Rails process mappings for jemalloc, and verify the representative Fedora/Solr/Blacklight checks. Record exact commands and findings.
-
-### Required delegation 3: Docker build smoke test
-**Assignment**: Run `docker-compose -f docker-compose.dev.local.yml build web` and verify it completes without errors. Report any build failures with full error output.
+### Required delegation 2: Independent source and evidence review
+**Assignment**: Read-only review of the broader memcached/dalli reference search, ActiveFedora fork resolution evidence, lockfile diff, actual Rails-process jemalloc mapping evidence, and Fedora/Solr/Blacklight test evidence. Do not edit files, build images, start/stop containers, or access/mutate application data.
 
 **Record actual invocations:** Document which subagent was invoked, the assignment given, completion status, and useful findings. If delegation fails, report why and note what was completed without it.
 
@@ -265,7 +306,7 @@ The implementation agent MUST delegate bounded investigation to a local Ollama s
 ## Before-and-After Working-Tree Check
 
 ### Before changes
-1. Run `git status --short` and `git rev-parse HEAD` from `/Users/tam0013/Documents/git/hydra_folklife/`.
+1. Run `git status --short` and `git rev-parse HEAD` from `<hydra_folklife-repository-root>/`.
 2. Record complete status output, HEAD SHA, and per-target-file status/diff.
 3. Preserve all pre-existing changes. A globally clean tree is not required.
 4. Stop if any target file already has changes, if a pre-existing change overlaps the task, or if reliable before/after attribution is impossible. Do not reset, stash, discard, or overwrite user changes.
@@ -278,31 +319,275 @@ The implementation agent MUST delegate bounded investigation to a local Ollama s
 
 ---
 
+## Implementation Steps
+
+Perform these steps in order after the task has passed review, been promoted, and been dispatched.
+
+### Step 1 — Establish repository and version baseline (read-only)
+- Record `git status --short`, `git rev-parse HEAD`, and status/diff for each of the six target files. Preserve all pre-existing changes. Stop if any target has pre-existing modifications or attribution is unreliable.
+- Confirm `hydra/Gemfile.lock` is tracked.
+- Search the entire Folklife repository for `3.3.5`, `6.4.0`, `9.5.0`, and `fedora6`. Record every hit and explain why it remains unchanged; request scope approval if a non-target file must change.
+- Record actual Ruby, Rails, Fedora, Solr, ImageMagick, and Bundler versions/configuration currently used by the local test stack.
+
+### Step 2 — Capture pre-change functional baseline (read-only)
+- On the existing Fedora 6.4 / Solr 9.5 stack, record one known Fedora object retrieval, one representative Solr query and result count, and one Blacklight search route/query/result.
+- Record exact object identifier, query, route, HTTP status, and result evidence so the same checks can be repeated after the upgrade.
+- Record Solr core status at `/solr/admin/cores?action=STATUS` and inspect startup logs for core initialization/load errors.
+- If no known object or suitable search is available, stop and ask for direction; do not invent identifiers, data, or fixtures.
+- Do not perform write/index testing unless the human explicitly authorizes a throwaway-object round trip. Otherwise record write/index compatibility as an untested risk.
+
+### Step 3 — Protect local data before any upgraded service starts
+- Identify actual named volumes and bind mounts used by Fedora, Solr, and Postgres from effective Compose configuration.
+- Before the first start of upgraded images against existing data, create and verify a restorable backup/snapshot of all three data stores, or obtain an explicit human statement that local data is disposable and may be recreated.
+- Preserve the pre-upgrade Solr index separately; do not assume Solr 9.8 data can be reopened by Solr 9.5.
+- If backup/snapshot cannot be completed or verified and no human waiver exists, stop. Do not run upgraded services against the only copy of existing data.
+
+### Step 4 — Verify proposed changes before editing
+- Verify actual Dockerfile base distribution and ImageMagick version/policy location.
+- Verify ActiveFedora fork commit availability and compare the proposed revision with the currently locked upstream revision; document relevant ancestry/diff and compatibility evidence.
+- Record current locked Blacklight version and explain whether the proposed pin is necessary. No pin change is acceptable if the current resolved version is already suitable.
+- Record Rails version. Check Ruby 3.4 bundled-gem behavior for `base64`, `bigdecimal`, `csv`, `drb`, `mutex_m`, `observer`, and `getoptlong`. Search application and relevant dependency code for requires/usage; identify existing document-processing, CSV/export, derivative, or scheduled paths that should be exercised. Add a Gemfile dependency only when an actual app/dependency path requires it.
+- Assess `fiddle` and `benchmark` independently. Make no change to either unless justified.
+
+### Step 5 — Edit only justified in-scope files
+Apply only changes described above, retaining existing behavior and package support. Any additional file requirement, schema/configset change, or unapproved data operation is a stop-and-escalate condition.
+
+### Step 6 — Generate and review the lockfile
+Follow the constrained container/platform sequence in File 4. Record architecture, platform list before/after, Ruby/Bundler metadata, source/revision changes, and complete material dependency diff.
+
+### Step 7 — Validate image builds and effective Compose configuration
+Build the development web image and validate both local Compose files without starting the production-local stack. Confirm resolved Fedora/Solr image tags and digests. Verify effective ImageMagick policy and package-owned jemalloc path in the built image.
+
+### Step 8 — Start only the protected development stack and run post-change checks
+Proceed only after Step 3 data protection is satisfied. Run the tests below, compare the three functional checks with the pre-change baseline, and record differences. Do not run destructive cleanup commands.
+
+### Step 9 — Close out without committing
+Record before/after status, diffs, test evidence, subagent use, unresolved risks, and remaining human decisions. Leave the Folklife working tree uncommitted and do not push.
+
 ## Local Integration Test Sequence
 
 All commands use Folklife's actual container names and compose file paths.
+
+### Test 0: Pre-change functional baseline (must be captured before edits)
+Use the existing local Fedora 6.4 / Solr 9.5 stack. Record a known Fedora object retrieval, Solr query/result count, and Blacklight search route/query/result. Capture Solr core STATUS and startup-log core-load status. Repeat the same object/query/route checks after the upgrade.
 
 ### Test 1: Docker build
 ```bash
 cd /Users/tam0013/Documents/git/hydra_folklife
 docker-compose -f docker-compose.dev.local.yml build web
 ```
-**Expected:** Build completes without errors. Ruby image is 3.4.13. JEMALLOC resolves.
+**Expected:** Build completes without errors. Record base OS, Ruby 3.4.13, ImageMagick version/policy location, libjemalloc2 package path, and image ID/digest. Verify effective ImageMagick policy. Confirm the Fedora `7-tomcat10` tag exists and record its resolved digest; record Solr image digest too.
 
-### Test 2: Start services
+### Test 2: Validate both local Compose configurations and production-local build without starting it
+Run `docker-compose -f docker-compose.dev.local.yml config -q` and `docker-compose -f docker-compose.prod.local.yml config -q`. If the production-local configuration defines a `web` build service, run `docker-compose -f docker-compose.prod.local.yml build web`; do not start that stack. Record effective service lists and image references.
+
+### Test 3: Start development services (only after verified backup or explicit disposable-data waiver)
+Before running `up -d`, attach verified Fedora, Solr, and Postgres backup/snapshot evidence to the handoff, or record the human's explicit disposable-data waiver. Do not proceed without one.
+
 ```bash
 docker-compose -f docker-compose.dev.local.yml up -d
 ```
 **Expected:** All four containers (`folklife`, `db`, `fcrepo`, `solr`) start. No memcached container. Healthchecks pass for fcrepo and solr.
 
-### Test 3: Verify Ruby version
+### Test 4: Verify Ruby version
 ```bash
 docker exec folklife ruby --version
 ```
 **Expected:** `ruby 3.4.13`
 
-### Test 4: Verify JEMALLOC is mapped into the running application process
-First identify the actual Rails/web-server process; do not assume PID 1 is Ruby:
+### Test 5: Verify JEMALLOC is mapped into the running application process
+First verify package ownership and symlink target:
+```bash
+docker exec folklife dpkg -L libjemalloc2 | grep '/libjemalloc.so.2
+```bash
+docker exec folklife ps -eo pid,args
+```
+Then substitute the verified application Ruby PID and inspect its maps and environment:
+```bash
+docker exec folklife sh -lc 'grep -i jemalloc /proc/<RUBY_PID>/maps'
+docker exec folklife sh -lc "tr '\\000' '\\n' < /proc/<RUBY_PID>/environ | grep LD_PRELOAD"
+```
+If cron-launched jobs are used, separately verify whether they receive jemalloc; otherwise record that cron behavior was not tested.
+**Expected:** The actual long-running Rails/web-server Ruby process has a mapped `libjemalloc.so.2` entry. Record PID, command line, and mapped library path. A separate `ruby -e` process or `ldconfig -p` output alone does not pass this test.
+
+### Test 6: Verify gem resolution
+```bash
+docker exec folklife bash -c 'cd /home/hydra && bundle check'
+```
+**Expected:** "The Gemfile's dependencies are satisfied" (no missing gems)
+
+### Test 7: Verify ActiveFedora resolves to wvulibraries fork
+```bash
+docker exec folklife bash -c 'cd /home/hydra && bundle info active-fedora'
+```
+**Expected:** Shows `wvulibraries/active_fedora` at ref `9b5352009407a6254b9e3db408d2c9554efeaf55`
+
+### Test 8: Verify Rails boots without mutating the database
+```bash
+docker exec folklife bash -c 'cd /home/hydra && bundle exec rails runner "puts Rails.version"'
+```
+**Expected:** Rails boots and prints the verified Rails version. Do not run `db:migrate`, schema dump, or any database/schema mutation as a boot test.
+
+### Test 9: Verify Folklife connectivity to Fedora 7
+Derive the Fedora REST URL and authentication requirements from Folklife's actual application configuration and effective Compose configuration; do not assume `/fcrepo` is the REST root or that anonymous access is enabled. Run the request with configured credentials, record the exact URL (redact secrets) and HTTP status, and verify a representative authenticated REST response. A 401/redirect is not automatically a Fedora failure; interpret it against the configured endpoint/auth contract.
+
+### Test 10: Application and representative regression checks
+```bash
+curl -f http://localhost:3002/
+```
+**Expected:** Compare the application response and exact Fedora object retrieval, Solr query/result count, and Blacklight route/query/result captured in Test 0. Report differences. Re-check Solr core STATUS and inspect startup logs for core initialization/load errors. A passing HTTP route alone is insufficient. Use existing data/routes only. If no suitable known object exists, record the gap and stop rather than inventing identifiers or fixtures. Do not write/index an object unless the human authorized a throwaway round trip; otherwise record that behavior as untested.
+
+### Test 11: Verify Memcached is absent from effective configuration and runtime
+Capture full `docker-compose -f <file> config` and `config --services` output for both Compose files before and after edits. Search effective configuration for `memcache`, `memcached`, `depends_on`, `links`, host environment references, and `dalli`; record `docker ps -a` to identify any old/orphaned Memcached container. Search application/config/scripts/env and dependency manifests. Verify app startup configuration; an empty log grep alone is not proof of non-use. Do not delete an orphan container without human approval.
+
+---
+
+## Acceptance Criteria
+
+| # | Criterion | How Verified |
+|---|-----------|-------------|
+| 1 | No new changes outside the six target files relative to the recorded baseline; all pre-existing changes are preserved | Before/after `git status --short`, per-target diffs, and `git diff --name-only` compared with baseline |
+| 2 | Ruby version is 3.4.13 in Dockerfile, Dockerfile.dev, and Gemfile | File content inspection |
+| 3 | Folklife's existing system packages preserved (ImageMagick, Ghostscript, FFmpeg, pdftk, qpdf) | `grep` for each package name in Dockerfile apt-get line |
+| 4 | JEMALLOC is mapped into the actual long-running Rails/web-server Ruby process | Test 4: `/proc/<PID>/maps` shows jemalloc mapped into the verified application process |
+| 5 | ActiveFedora resolves to the verified WVU fork commit | `Gemfile.lock` GIT remote/revision plus independent confirmation that the exact commit is fetchable from the fork; `bundle info` is supplemental only |
+| 6 | Blacklight is constrained only if necessary and the resolved version is recorded | Current lock version, peer comparison, Gemfile constraint, and lockfile resolution; document no-change if already suitable |
+| 7 | Fedora container uses intended `7-tomcat10` image and reports Fedora 7 at runtime | `docker inspect` image reference/image ID/digest plus authoritative runtime version endpoint/file; healthcheck alone is insufficient |
+| 8 | Solr container runs 9.8.0 and its core loads successfully | `docker inspect` image reference/image ID/digest plus Solr system-info endpoint, core STATUS response, and startup logs |
+| 9 | No Memcached service remains in either effective Compose configuration, and the application operates without it | Test 10: both `config --services` outputs plus pre/post reference checks and application logs |
+| 10 | Tracked Gemfile.lock is consistent with justified Gemfile changes, retains supported platforms, and has no unrelated dependency churn | Complete lockfile diff, before/after PLATFORMS/RUBY VERSION/BUNDLED WITH, container architecture, and explanation of material version/source changes |
+| 11 | Application and the same representative Fedora retrieval, Solr query, and Blacklight search work relative to the recorded pre-change baseline; Solr core initializes | Test 0/Test 10 baseline comparison plus core STATUS and startup logs |
+| 12 | All pre-existing working-tree changes are preserved and no target-file overlap was overwritten | Recorded pre-change status/diffs compared with final state |
+| 13 | No commits or pushes made | Before/after `git rev-parse HEAD` is identical; working changes remain uncommitted |
+| 14 | Ruby 3.4 bundled-gem usage is checked and any added dependency is justified | Rails version, requires/usage scan for `base64`, `bigdecimal`, `csv`, `drb`, `mutex_m`, `observer`, `getoptlong`, and relevant existing path check |
+| 15 | ImageMagick policy is applied and effective in the built image | ImageMagick version, policy-file path, `identify -list policy`, PDF coder availability, and disk limit evidence |
+| 16 | Existing Fedora, Solr, and Postgres data is protected before upgraded services start | Verified backup/snapshot evidence or explicit human disposable-data waiver |
+| 17 | Repository-wide old-version references are accounted for | Recorded search results for `3.3.5`, `6.4.0`, `9.5.0`, and `fedora6`; out-of-scope edits require approval |
+| 18 | The same read-only functional checks are compared before and after the upgrade | Baseline and post-change Fedora object, Solr query/result count, and Blacklight route/query/result evidence |
+
+---
+
+## Data and Environment Safeguards
+
+- The first start of upgraded Fedora/Solr images against existing data is gated by a verified backup/snapshot or explicit human waiver that local data is disposable. This gate is mandatory, not advisory.
+- Do not run `rails db:migrate`, `db:schema:dump`, `db:structure:dump`, or any database/schema mutation as a boot test. No schema change is authorized.
+
+- Do not run `docker-compose down -v`, `docker volume rm`, prune commands, or any operation that deletes or reinitializes existing Fedora/Solr/Postgres volumes.
+- Preserve existing local repository data. If an image upgrade requires a migration, volume reset, data conversion, or other potentially destructive action, stop and request separate human direction.
+- `docker-compose.prod.local.yml` is a local testing configuration only; it is not production VM deployment configuration.
+- Never modify production VMs, production services, or production data as part of this task.
+
+## Stop Conditions
+
+Stop and report if a required human data-protection decision is missing; a backup cannot be verified; a baseline check cannot be captured; any target file has pre-existing edits; a required change falls outside the six-file scope; the lockfile is not tracked or cannot be safely updated; the ActiveFedora revision cannot be verified; dependency resolution requires broad unrelated upgrades; bundled-gem/document-processing compatibility cannot be assessed; Memcached has an actual consumer; ImageMagick policy cannot be applied and verified; existing data may be affected; runtime tests require destructive actions; or the required local environment is unavailable.
+
+
+Stop without making further changes and report evidence if a target file has pre-existing edits; a required change falls outside the six-file scope; the lockfile is not tracked or cannot be safely updated; the ActiveFedora revision cannot be verified; dependency resolution requires broad unrelated upgrades; Memcached has an actual consumer; existing data may be affected; the Docker build or runtime tests require destructive actions; or the required local environment is unavailable.
+
+## What Is Explicitly NOT Changed
+
+| Item | Reason |
+|------|--------|
+| Yarn / JS bundling | Neither repo uses it; adding it is unnecessary |
+| Port assignments | Production port mapping; do not change |
+| Network name (`br-hydra-fl`) | Collection-specific identifier; must stay unique |
+| Container names | Folklife-specific naming convention |
+| fcrepo healthcheck (no auth) | Folklife's local Fedora may not require auth; leave as-is |
+| `fcrepo_wrapper` / `solr_wrapper` in Gemfile dev/test group | Folklife's local dev CLI tooling; needed for development workflow |
+| Production VM deployment | This task is local testing environment only |
+| Schema or solr9-setup changes | Do not assume schema compatibility solely from version numbers; retain existing schema/configuration and validate representative searches. Any schema/configuration change is outside this task and requires separate approval |
+
+---
+
+## 🔴 REVIEW GATE — STOP BEFORE COMMITTING (MANDATORY)
+
+Implementation and verification may proceed only after this draft has passed independent review, human review, and the designated final readiness check/promotion.
+1. Complete authorized implementation and verification steps and preserve evidence.
+2. Request reviewer assessment with the evidence package. The reviewer issues GO, REVISE, or STOP.
+3. If REVISE, address listed issues, re-test, and request another assessment. If STOP, cease work and await human direction.
+4. Even after reviewer GO, do not commit, push, or mark the task complete without separate explicit human authorization for the specific action. Authorization to commit does not imply authorization to push.
+5. Leave all Folklife changes uncommitted and unpushed for human inspection.
+
+## Commit Instructions
+
+**No commit or push is authorized by this task.** Leave all Folklife changes uncommitted. A later human instruction must explicitly authorize a commit; push requires a separate explicit instruction. Reviewer GO is not commit/push authorization. Do not stage or commit application changes as part of closeout.
+
+Task lifecycle movement in `agent-tasks` is governed by the Agent Dispatch Interface and `SESSION_CLOSEOUT.md`. Do not independently move this task to `completed/`; completion movement/status changes require the project workflow's review and human authorization chain.
+
+## Documentation
+
+- No project wiki/architecture document is currently identified by the project README. Read any applicable existing design page discovered in the private repository.
+- Do not create or expand architecture documentation as part of this bounded maintenance task.
+- Record newly discovered documentation gaps or version-reference inconsistencies in the handoff only; a separate documentation task requires human approval.
+
+## Workstream / Phase Context
+
+- **Phase folder**: none — standalone maintenance task.
+- **Phase README**: none.
+- **Feature branch**: N/A; preserve the currently checked-out Folklife branch and do not create/switch branches without human authorization.
+- **Base/integration branch**: N/A for this uncommitted local validation task.
+
+## Development and Review Path
+
+- **Task type**: standalone local runtime maintenance.
+- **Development branch**: preserve the currently checked-out branch; do not switch branches.
+- **Local verification**: development Compose stack and tests in this task.
+- **Development VM review**: none; no shared VM or production environment changes are authorized.
+- **Review confirmation**: independent reviewer assesses evidence; human inspects uncommitted working tree and runtime results.
+- **PR target**: none in this task; no commit or push.
+
+## Progress / Resume
+
+Update this block at session closeout if work stops before completion.
+
+- **Done so far**: Draft specification only; no Folklife implementation has been authorized or performed.
+- **Next step**: Complete independent technical review of this revised draft, then human review and designated final readiness check.
+- **Last verified fact (with command)**: Task, TASK_TEMPLATE.md, REVIEW_AGENT_GUIDE.md, and project README were read at agent-tasks revision `e84097711b3ac355ad791fc353596d588d208711`; private Folklife repository facts remain unverified.
+- **Local-only commits**: N/A — no Folklife repository changes.
+- **Owning session / window label**: planning/revision session.
+
+## Completion Report
+
+To be filled by the implementation agent after authorized work and verification.
+
+- **Completed by / date**:
+- **Final test results**:
+- **Evidence basis**: direct verification, supplied evidence, or reported result (identify source).
+- **Files changed**: list each approved path actually changed and explain any excluded path.
+- **Data protection**: verified backup/snapshot or human disposable-data waiver reference.
+- **Pre/post baseline comparison**: Fedora object, Solr query/result count, Blacklight route/query/result.
+- **Image/runtime evidence**: Ruby, Rails, Fedora, Solr, ImageMagick policy, jemalloc process mapping, image digests.
+- **Dependency evidence**: ActiveFedora revision/diff, Blacklight resolution, Ruby bundled-gem assessment, lockfile platforms and material diff.
+- **Subagent delegation**: exact subagent identity, assignment, invocation/result status, and findings; or precise reason unavailable.
+- **Issues / follow-up / untested risks**:
+- **Authorization state**: no commit/push unless separate human authorizations are documented.
+
+## Handoff Summary
+
+At closeout provide one concise evidence-based line covering files changed, baseline comparison, data-protection status, test status, untested risks, and next required human/reviewer action. Do not claim completion if any mandatory check is blocked or unverified.
+
+## Dependencies
+
+- **Prerequisite**: Read-only investigation `2026-12-14-READ-ONLY-HYDRA-RUNTIME-SETUP-COMPARISON.md` is available in `backlog/current/`; its claims still require direct verification.
+- **Blocked by**: Human review/approval of this draft and designated final readiness check/promotion. After dispatch, first upgraded-stack startup is separately blocked by verified data backup/snapshot or explicit human disposable-data waiver.
+- **Blocks**: none known.
+- **Related tasks**: `2026-12-14-READ-ONLY-HYDRA-RUNTIME-SETUP-COMPARISON.md`.
+
+---
+
+## Closeout Requirements
+
+1. Record the before-and-after working-tree state (git status, git diff --stat)
+2. Record all test results (pass/fail/blocked for every test, with exact evidence)
+3. Record subagent invocations: which was used, assignment given, completion status, findings
+4. Leave all changes uncommitted in the Folklife working tree for human inspection
+5. Save a closeout summary to `projects/hydra_folklife/summaries/YYYY-MM-DD-IMPLEMENTATION-RUBY-UPGRADE.md` only if the project workflow requires one; otherwise provide the concise evidence-based handoff required by the dispatch interface
+
+---
+
+docker exec folklife readlink -f /usr/local/libjemalloc.so.2
+```
+Then identify the actual Rails/web-server process; do not assume PID 1 is Ruby:
 ```bash
 docker exec folklife ps -eo pid,args
 ```
@@ -312,37 +597,34 @@ docker exec folklife sh -lc 'grep -i jemalloc /proc/<RUBY_PID>/maps'
 ```
 **Expected:** The actual long-running Rails/web-server Ruby process has a mapped `libjemalloc.so.2` entry. Record PID, command line, and mapped library path. A separate `ruby -e` process or `ldconfig -p` output alone does not pass this test.
 
-### Test 5: Verify gem resolution
+### Test 6: Verify gem resolution
 ```bash
 docker exec folklife bash -c 'cd /home/hydra && bundle check'
 ```
 **Expected:** "The Gemfile's dependencies are satisfied" (no missing gems)
 
-### Test 6: Verify active-fedora resolves to wvulibraries fork
+### Test 7: Verify ActiveFedora resolves to wvulibraries fork
 ```bash
 docker exec folklife bash -c 'cd /home/hydra && bundle info active-fedora'
 ```
 **Expected:** Shows `wvulibraries/active_fedora` at ref `9b5352009407a6254b9e3db408d2c9554efeaf55`
 
-### Test 7: Verify Rails boots
+### Test 8: Verify Rails boots without mutating the database
 ```bash
-docker exec folklife bash -c 'cd /home/hydra && bundle exec rails db:migrate RAILS_ENV=test'
+docker exec folklife bash -c 'cd /home/hydra && bundle exec rails runner "puts Rails.version"'
 ```
-**Expected:** Migration completes without errors. Rails boots successfully.
+**Expected:** Rails boots and prints the verified Rails version. Do not run `db:migrate`, schema dump, or any database/schema mutation as a boot test.
 
-### Test 8: Verify Folklife connectivity to Fedora 7
-```bash
-curl -f http://localhost:8080/fcrepo
-```
-**Expected:** HTTP 200 response (Fedora 7 root endpoint)
+### Test 9: Verify Folklife connectivity to Fedora 7
+Derive the Fedora REST URL and authentication requirements from Folklife's actual application configuration and effective Compose configuration; do not assume `/fcrepo` is the REST root or that anonymous access is enabled. Run the request with configured credentials, record the exact URL (redact secrets) and HTTP status, and verify a representative authenticated REST response. A 401/redirect is not automatically a Fedora failure; interpret it against the configured endpoint/auth contract.
 
-### Test 9: Application and representative regression checks
+### Test 10: Application and representative regression checks
 ```bash
 curl -f http://localhost:3002/
 ```
-**Expected:** HTTP 200 response. In addition, identify an existing known Fedora object and verify retrieval through the application/client; execute a representative Solr query against the configured core; and load/submit the existing Blacklight search interface and verify expected results. Use existing test data and documented application routes—do not invent identifiers or introduce new fixtures/frameworks. Record the object identifier, query, route, and outcomes. If no suitable known object exists in the local dataset, document the limitation and request direction rather than claiming the check passed.
+**Expected:** Compare the application response and exact Fedora object retrieval, Solr query/result count, and Blacklight route/query/result captured in Test 0. Report differences. Re-check Solr core STATUS and inspect startup logs for core initialization/load errors. A passing HTTP route alone is insufficient. Use existing data/routes only. If no suitable known object exists, record the gap and stop rather than inventing identifiers or fixtures. Do not write/index an object unless the human authorized a throwaway round trip; otherwise record that behavior as untested.
 
-### Test 10: Verify Memcached is absent from effective configuration and runtime
+### Test 11: Verify Memcached is absent from effective configuration and runtime
 ```bash
 docker-compose -f docker-compose.dev.local.yml config --services
 docker-compose -f docker-compose.prod.local.yml config --services
@@ -356,17 +638,17 @@ docker logs folklife 2>&1 | grep -Ei 'memcache|dalli' | head -5
 
 | # | Criterion | How Verified |
 |---|-----------|-------------|
-| 1 | Exactly the expected files modified (6 or fewer if inspection justifies) | `git status --short` shows only target files |
+| 1 | Exactly the expected files modified (6 or fewer if inspection justifies) | Before/after `git status --short`, per-target diffs, and `git diff --name-only` compared with baseline |
 | 2 | Ruby version is 3.4.13 in Dockerfile, Dockerfile.dev, and Gemfile | File content inspection |
 | 3 | Folklife's existing system packages preserved (ImageMagick, Ghostscript, FFmpeg, pdftk, qpdf) | `grep` for each package name in Dockerfile apt-get line |
 | 4 | JEMALLOC is mapped into the actual long-running Rails/web-server Ruby process | Test 4: `/proc/<PID>/maps` shows jemalloc mapped into the verified application process |
-| 5 | active-fedora resolves to wvulibraries fork (not samvera upstream) | Test 6: `bundle info active-fedora` output |
+| 5 | active-fedora resolves to wvulibraries fork (not samvera upstream) | Gemfile.lock GIT remote/revision plus exact fork commit fetchability; `bundle info` is supplemental only |
 | 6 | blacklight is pinned to ~> 7.39.0 in Gemfile and resolved in lockfile | File content + `bundle info blacklight` output |
-| 7 | fcrepo container runs version 7-tomcat10 | Healthcheck passes or `docker exec fcrepo cat /usr/local/fcrepo/version.properties` |
-| 8 | Solr container runs version 9.8.0 | Healthcheck passes or `docker exec solr solr status` |
+| 7 | fcrepo container runs version 7-tomcat10 | `docker inspect` image reference/image ID/digest plus authoritative runtime version endpoint/file; healthcheck alone is insufficient |
+| 8 | Solr container runs version 9.8.0 | `docker inspect` image reference/image ID/digest plus Solr system-info endpoint, core STATUS response, and startup logs |
 | 9 | No Memcached service remains in either effective Compose configuration, and the application operates without it | Test 10: both `config --services` outputs plus pre/post reference checks and application logs |
 | 10 | Tracked Gemfile.lock is consistent with justified Gemfile changes, without unrelated dependency churn | Test 5 plus complete lockfile diff review and explanation of material version/source changes |
-| 11 | Application starts and representative Fedora retrieval, Solr query, and Blacklight search continue to work | Test 9: HTTP response plus recorded functional results |
+| 11 | Application starts and representative Fedora retrieval, Solr query, and Blacklight search continue to work | Test 0/Test 10 baseline comparison plus core STATUS and startup logs |
 | 12 | No new changes outside the approved scope; pre-existing changes are preserved | Before/after status and per-target baseline comparison |
 | 13 | No commits or pushes made | Before/after `git rev-parse HEAD` is identical; working changes remain uncommitted |
 
