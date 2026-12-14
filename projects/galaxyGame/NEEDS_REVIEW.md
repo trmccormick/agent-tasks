@@ -1278,6 +1278,8 @@ Establish the HLT Prototype demonstrator as a **tracked craft path** from Cape C
 
 **Action**: Owner dispatches implementation only after JSON lock (manifest/tasks) and branch boot/seed verify on `upgrade/rails-8.2` (or chosen runtime). Prefer scaffold Rake with BUILD markers over silent partial success.
 
+**Addendum 2026-12-13 — owner sequence correction**: The earlier wording above ("run missions_v2 / TaskExecutionEngineV2 deploy tasks, then hand control to AIManager::Manager") must not be read as a standalone V2 deployment pass before Manager takeover. Tracy clarified that after HLT landing and named-settlement initialization, the AI Manager takes operational responsibility for directing equipment deployment from settlement inventory and subsequent robot operations. The bootstrap Rake is finite setup/validation and exits. Whether Manager invokes or coordinates TaskExecutionEngineV2, what service bridges the path, and what production runtime continues Manager ticks remain open architecture questions. See the focused draft package at `tasks/drafts/03-hlt-prototype-launch/bootstrap-and-manager-handoff/README.md`. The Grok capability summary remains source-backed review input for the bootstrap mechanics, not authority to override this owner sequence.
+
 ### Addendum 2026-12-13 (b) - Changes after the first 2026-12-13 addendum (Claude review/planning)
 
 Labels: VERIFIED (read in a file) / REPORTED / CALCULATED / ASSUMPTION / PROPOSED. Nothing was written to either repo. This addendum corrects and extends the "Tank family, power and harvester findings" entry above it.
