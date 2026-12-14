@@ -19,26 +19,26 @@ Agents receive this exact text as the startup contract. Every word matters.
 You are **Implementation Agent**.
 
 Project: GalaxyGame
-Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/2026-12-13-CRITICAL-BUG-FIX-RESTORE-CLAIMS-MODEL-SYNTAX.md
+Task: <agent-tasks>/projects/galaxyGame/tasks/drafts/rails-8.1-compatibility/2026-12-13-CRITICAL-BUG-FIX-RESTORE-CLAIMS-MODEL-SYNTAX.md
 
 STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
   Run from the agent-tasks repository root.
 
   1. Inspect the source Git state:
-       git status --short -- projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/2026-12-13-CRITICAL-BUG-FIX-RESTORE-CLAIMS-MODEL-SYNTAX.md
-       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/2026-12-13-CRITICAL-BUG-FIX-RESTORE-CLAIMS-MODEL-SYNTAX.md
+       git status --short -- projects/galaxyGame/tasks/drafts/rails-8.1-compatibility/2026-12-13-CRITICAL-BUG-FIX-RESTORE-CLAIMS-MODEL-SYNTAX.md
+       git ls-files --error-unmatch projects/galaxyGame/tasks/drafts/rails-8.1-compatibility/2026-12-13-CRITICAL-BUG-FIX-RESTORE-CLAIMS-MODEL-SYNTAX.md
      If the source is not tracked, stage the source first:
-       git add projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/2026-12-13-CRITICAL-BUG-FIX-RESTORE-CLAIMS-MODEL-SYNTAX.md
+       git add projects/galaxyGame/tasks/drafts/rails-8.1-compatibility/2026-12-13-CRITICAL-BUG-FIX-RESTORE-CLAIMS-MODEL-SYNTAX.md
      Preserve all pre-existing changes; do not discard or overwrite them.
 
   2. Move the task:
-       git mv projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/2026-12-13-CRITICAL-BUG-FIX-RESTORE-CLAIMS-MODEL-SYNTAX.md \
+       git mv projects/galaxyGame/tasks/drafts/rails-8.1-compatibility/2026-12-13-CRITICAL-BUG-FIX-RESTORE-CLAIMS-MODEL-SYNTAX.md \
               projects/galaxyGame/tasks/active/2026-12-13-CRITICAL-BUG-FIX-RESTORE-CLAIMS-MODEL-SYNTAX.md
 
   3. Verify the move:
        git status --short
        git ls-files --error-unmatch projects/galaxyGame/tasks/active/2026-12-13-CRITICAL-BUG-FIX-RESTORE-CLAIMS-MODEL-SYNTAX.md
-       test ! -e projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/2026-12-13-CRITICAL-BUG-FIX-RESTORE-CLAIMS-MODEL-SYNTAX.md && test -f projects/galaxyGame/tasks/active/2026-12-13-CRITICAL-BUG-FIX-RESTORE-CLAIMS-MODEL-SYNTAX.md
+       test ! -e projects/galaxyGame/tasks/drafts/rails-8.1-compatibility/2026-12-13-CRITICAL-BUG-FIX-RESTORE-CLAIMS-MODEL-SYNTAX.md && test -f projects/galaxyGame/tasks/active/2026-12-13-CRITICAL-BUG-FIX-RESTORE-CLAIMS-MODEL-SYNTAX.md
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
   4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
@@ -87,8 +87,8 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 This task is in draft status and awaiting independent review and the human's final review. It has NOT yet been approved for promotion or dispatch.
 
-**Current State**: In `tasks/backlog/drafts/` (committed only when the human directs)  
-**Next Step**: Independent review → human final review → final-pass handoff to the designated checker → checker verifies and promotes on PASS to `tasks/backlog/current/` by default, or to the applicable documented workstream/phase folder  
+**Current State**: In `tasks/drafts/rails-8.1-compatibility/` (committed only when the human directs)  
+**Next Step**: Independent review → human final review → final-pass handoff to the designated checker → checker verifies and promotes on PASS to `tasks/backlog/rails-8.1-compatibility/` by default, or to the applicable documented workstream/phase folder  
 **Do NOT dispatch implementation** until the designated checker has completed the authorized final pass and the task is in its approved backlog location with `status: backlog`. Approval does not itself dispatch or move the task to `active/`; it remains in backlog until the human dispatches it.
 
 See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
@@ -123,7 +123,7 @@ After review agent has returned assessment:
 - [ ] Acceptance criteria are measurable and proportionate to the task
 - [ ] Dependencies and Blocked/Blocks relationships are stated only where they are real; otherwise mark none
 
-**Verification rule:** The designated final checker, using a session with the required repository access, checks each item against the actual task and repository. Mark a box complete when supported by direct evidence, even if the author left it unchecked. If a defect is safely correctable within the task's existing scope, correct it and re-verify before checking the box. If an item genuinely remains failed or unverifiable, leave it unchecked, report the exact gap, and leave the task in `backlog/drafts/` with `status: draft`. If all items pass, promote under the authorization already conveyed by the human's final-pass handoff; do not request another approval.
+**Verification rule:** The designated final checker, using a session with the required repository access, checks each item against the actual task and repository. Mark a box complete when supported by direct evidence, even if the author left it unchecked. If a defect is safely correctable within the task's existing scope, correct it and re-verify before checking the box. If an item genuinely remains failed or unverifiable, leave it unchecked, report the exact gap, and leave the task in `tasks/drafts/rails-8.1-compatibility/` with `status: draft`. If all items pass, promote under the authorization already conveyed by the human's final-pass handoff; do not request another approval.
 
 **Task is NOT READY for promotion or implementation dispatch until all checkboxes are completed.**
 
@@ -132,15 +132,29 @@ Draft location for this project: `projects/galaxyGame/tasks/drafts/rails-8.1-com
 ---
 
 # TASK: Restore claims model syntax
-**Status**: BACKLOG
+**Status**: DRAFT
 **Priority**: CRITICAL
 **Type**: bug-fix
 **Created**: 2026-12-13
 **Last Updated**: 2026-12-13
 
+## Agent Assignment (Human-filled, not seen by agents)
+
+**Assigned To**: [TBD]
+**Why This Agent**: Narrow syntax fix — any local worker capable of file edits and Ruby syntax checking.
+**Supervision Level**: Autonomous OK (one-line edit per file; diff is trivially reviewable)
+
+## Prerequisites — READ FIRST (Sequential Order)
+
+1. **Workflow**: `<agent-tasks>/README.md` (EXECUTOR Role section)
+2. **Project Guide**: `<agent-tasks>/projects/galaxyGame/README.md`
+3. **This Task File**: Everything below
+
+> Agent MUST read in this order. Do not skip.
+
 ## Context
 Rails 8.1 compatibility work (Rails 8.1.4.1, not 8.2) on GalaxyGame branch `upgrade/rails-8.2`, reviewed at `6f7491cf`. The branch name is a label only.
-Evidence: `projects/galaxyGame/summaries/2026-12-13-REVIEW-RAILS-8.1-COMPATIBILITY.md`. Sequence and shared boundaries: `projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/README.md`.
+Evidence: `projects/galaxyGame/summaries/2026-12-13-REVIEW-RAILS-8.1-COMPATIBILITY.md`. Sequence and shared boundaries: `projects/galaxyGame/tasks/drafts/rails-8.1-compatibility/README.md`.
 
 ## 🔴 REVIEW GATE — STOP BEFORE COMMITTING (MANDATORY)
 
@@ -181,41 +195,74 @@ Commit `6f7491cf` removed the final `end` (closing `module Claims`) from both fi
     Claims::ClaimDenial: SyntaxError: .../claims/claim_denial.rb:10: syntax errors found
     Claims::ClaimPayout: SyntaxError: .../claims/claim_payout.rb:10: syntax errors found
 
+**Historical verification (confirmed):** The git diff for `6f7491cf` shows each file lost its closing `end` for `module Claims`. Before the commit, each file ended with `  end\nend\`; after, only `  end\` remains.
+
 ## Files Involved
 - `galaxy_game/app/models/claims/claim_denial.rb`
 - `galaxy_game/app/models/claims/claim_payout.rb`
 
 ## Implementation Steps
-1. Append the missing `end` to each file. Change nothing else.
-2. Verify:
+1. Inspect the current end of each file to confirm the missing closing `end`:
 
-       docker exec web ruby -c app/models/claims/claim_denial.rb
-       docker exec web ruby -c app/models/claims/claim_payout.rb
-       docker exec web bash -c 'unset DATABASE_URL && RAILS_ENV=test bin/rails runner "p Claims::ClaimDenial; p Claims::ClaimPayout"'
+       tail -3 galaxy_game/app/models/claims/claim_denial.rb | cat -A
+       tail -3 galaxy_game/app/models/claims/claim_payout.rb | cat -A
+     Each should show the class `end` without a following module `end`.
 
-Instantiating these classes is **not** part of this task. It should still fail until the serialization task, and see its table-name dependency.
+2. Append exactly one `end` (closing `module Claims`) with a trailing newline to each file:
+
+       echo '' >> galaxy_game/app/models/claims/claim_denial.rb
+       echo 'end' >> galaxy_game/app/models/claims/claim_denial.rb
+       echo '' >> galaxy_game/app/models/claims/claim_payout.rb
+       echo 'end' >> galaxy_game/app/models/claims/claim_payout.rb
+
+3. Verify syntax:
+
+       docker exec web ruby -c galaxy_game/app/models/claims/claim_denial.rb
+       docker exec web ruby -c galaxy_game/app/models/claims/claim_payout.rb
+     Both must report `Syntax OK`.
+
+4. Verify the constants load (non-database-inspecting):
+
+       docker exec web bash -c 'unset DATABASE_URL && RAILS_ENV=test bin/rails runner "puts Claims::ClaimDenial.name; puts Claims::ClaimPayout.name"'
+     Must print both class names without error. Do **not** use `p ModelClass` or any command that triggers model inspection or database introspection.
+
+## Architecture Gotchas
+- **None.** This is a one-line syntax fix per file. No architectural decisions involved.
+
+## Documentation
+- No documentation changes required for this task.
+
+## Development and Review Path
+1. Implement steps above.
+2. Run syntax check (Step 3) — both must pass.
+3. Run constant-load check (Step 4) — both names must print.
+4. Stop condition: if the historical diff or current source does not support the reported missing-`end` correction, stop and report the discrepancy instead of making a speculative edit.
 
 ## Acceptance Criteria
-- [ ] Both files report `Syntax OK`
-- [ ] Both classes load under `Claims`
-- [ ] The diff is one added `end` per file
+- [ ] Both source files have valid Ruby syntax (`ruby -c` reports `Syntax OK`)
+- [ ] Both expected class constants can be referenced successfully using the prescribed non-database-inspecting check (Step 4)
+- [ ] The diff contains only the necessary syntax additions (one insertion, zero deletions per file, if inspection confirms this is the actual correction)
+- [ ] The command exits successfully and prints both class names
 
 ## Stop Conditions
-- A migration, data rewrite or design decision turns out to be needed.
+- If the historical diff or current source does not support the reported missing-`end` correction — stop and report the discrepancy.
 - The fix needs files outside this task's list.
-- The same failure persists after two attempts.
+- A migration, data rewrite or design decision turns out to be needed.
 
 ## Commit Instructions
 Only after the review gate above. Host git only, specific files only, never `git add .`. No new branches or pull requests.
 
 ## Dependencies
 **Blocked by**: none
-**Blocks**: 2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION
+**Blocks**: 2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION (claims files only)
 **Related tasks**: none
 
+## Synthesis Requirement
+N/A — this is a one-line syntax fix per file. No pre-implementation synthesis required.
+
 ## Workstream / Phase Context
-**Phase folder**: `projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/`
-**Phase README**: `projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/README.md`
+**Phase folder**: `projects/galaxyGame/tasks/drafts/rails-8.1-compatibility/`
+**Phase README**: `projects/galaxyGame/tasks/drafts/rails-8.1-compatibility/README.md`
 **Feature branch**: `upgrade/rails-8.2` (existing)
 **Base/integration branch**: `main`
 

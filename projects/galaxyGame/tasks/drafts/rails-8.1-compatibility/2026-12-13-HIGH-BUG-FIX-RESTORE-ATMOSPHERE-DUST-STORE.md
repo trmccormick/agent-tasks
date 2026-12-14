@@ -81,14 +81,14 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 ---
 
-## 🟡 DRAFT STATUS NOTE (for tasks in tasks/backlog/drafts/)
+## 🟡 DRAFT STATUS NOTE (for tasks in tasks/drafts/)
 
 **This section applies ONLY if status: draft above.**
 
 This task is in draft status and awaiting independent review and the human's final review. It has NOT yet been approved for promotion or dispatch.
 
-**Current State**: In `tasks/backlog/drafts/` (committed only when the human directs)  
-**Next Step**: Independent review → human final review → final-pass handoff to the designated checker → checker verifies and promotes on PASS to `tasks/backlog/current/` by default, or to the applicable documented workstream/phase folder  
+**Current State**: In `tasks/drafts/rails-8.1-compatibility/` (committed only when the human directs)  
+**Next Step**: Independent review → human final review → final-pass handoff to the designated checker → checker verifies and promotes on PASS to `tasks/backlog/rails-8.1-compatibility/` by default, or to the applicable documented workstream/phase folder  
 **Do NOT dispatch implementation** until the designated checker has completed the authorized final pass and the task is in its approved backlog location with `status: backlog`. Approval does not itself dispatch or move the task to `active/`; it remains in backlog until the human dispatches it.
 
 See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
@@ -123,7 +123,7 @@ After review agent has returned assessment:
 - [ ] Acceptance criteria are measurable and proportionate to the task
 - [ ] Dependencies and Blocked/Blocks relationships are stated only where they are real; otherwise mark none
 
-**Verification rule:** The designated final checker, using a session with the required repository access, checks each item against the actual task and repository. Mark a box complete when supported by direct evidence, even if the author left it unchecked. If a defect is safely correctable within the task's existing scope, correct it and re-verify before checking the box. If an item genuinely remains failed or unverifiable, leave it unchecked, report the exact gap, and leave the task in `backlog/drafts/` with `status: draft`. If all items pass, promote under the authorization already conveyed by the human's final-pass handoff; do not request another approval.
+**Verification rule:** The designated final checker, using a session with the required repository access, checks each item against the actual task and repository. Mark a box complete when supported by direct evidence, even if the author left it unchecked. If a defect is safely correctable within the task's existing scope, correct it and re-verify before checking the box. If an item genuinely remains failed or unverifiable, leave it unchecked, report the exact gap, and leave the task in `tasks/drafts/rails-8.1-compatibility/` with `status: draft`. If all items pass, promote under the authorization already conveyed by the human's final-pass handoff; do not request another approval.
 
 **Task is NOT READY for promotion or implementation dispatch until all checkboxes are completed.**
 
@@ -131,8 +131,7 @@ Draft location for this project: `projects/galaxyGame/tasks/drafts/rails-8.1-com
 
 ---
 
-# TASK: Restore Atmosphere dust store compatibility
-**Status**: BACKLOG
+# TASK: Fix Atmosphere dust to use Rails 8.1 native JSON columns
 **Priority**: HIGH
 **Type**: bug-fix
 **Created**: 2026-12-13
@@ -183,31 +182,160 @@ Confirming a command in an agent's own approval prompt counts as authorization o
 
 Inferred, not executed: `dust['concentration']` then returns the text `"concentration"`, giving `0.0` through `.to_f`. The other 33 rows were not inspected.
 
+## Development Data Context
+GalaxyGame is an actively developed game, not an established production application whose historical development data must be preserved indefinitely. Source JSON and blueprints are maintained separately and can be adjusted with Claude. Generated database records and experimental development data are reproducible.
+
+Therefore:
+- Do **not** preserve obsolete YAML serialization behavior for backward compatibility.
+- Implement the correct Rails 8.1 native JSON data contract.
+- Adjust source JSON/blueprints when their format needs to change.
+- Regenerate or clean disposable development data when necessary.
+- Do **not** assume a migration is required simply because old development records use an obsolete format.
+
+## Technical Analysis
+
+### Column type
+The `dust` column on the `atmospheres` table is a native `json` column (confirmed in schema). Rails 8.1 automatically maps native JSON columns to Ruby hashes — no explicit `attribute :dust, :json` declaration is needed. Adding one would be redundant.
+
+### Current model code
+```ruby
+store_accessor :dust, :concentration, :particle_size
+```
+
+This line must be removed. It serializes to YAML strings (obsolete) and breaks on Rails 8.1.
+
+### The correct Rails 8.1 approach
+Remove the `store_accessor :dust, :concentration, :particle_size` line entirely. Rails 8.1 handles native JSON columns automatically — `atmosphere.dust` will return a Ruby `Hash` (or `nil`) without any declaration.
+
+If individual accessor methods are desired for convenience (recommended, since game code likely uses them):
+
+```ruby
+# Remove: store_accessor :dust, :concentration, :particle_size
+
+def concentration
+  dust&.[]('concentration')
+end
+
+def concentration=(value)
+  self.dust ||= {}
+  dust['concentration'] = value
+end
+
+def particle_size
+  dust&.[]('particle_size')
+end
+
+def particle_size=(value)
+  self.dust ||= {}
+  dust['particle_size'] = value
+end
+```
+
+**Key points:**
+- JSON object keys are always strings in Ruby. Use string keys exclusively — no dual symbol/string writes.
+- No explicit `attribute :dust, :json` declaration is needed; Rails handles it from the schema.
+- The accessor methods provide the same convenience interface that `store_accessor` previously provided.
+
+### Canonical data contract
+
+From the existing application behavior (`store_accessor :dust, :concentration, :particle_size`) and development database evidence (YAML strings with `concentration` and `particle_size` keys), the intended structure is:
+
+```json
+{
+  "concentration": <numeric>,
+  "particle_size": <string>
+}
+```
+
+Two string-keyed entries. No other keys are referenced in the application codebase. This is the contract to implement — not a new design, just the correct Rails 8.1 realization of what already existed.
+
+### Source JSON / blueprint implications
+
+If source JSON/blueprints currently use a YAML string for `dust`, they need to be updated to native JSON objects:
+
+**Before (obsolete):**
+```yaml
+dust: "---\nconcentration: 0.1\nparticle_size: fine\n"
+```
+
+**After (correct):**
+```json
+"dust": {
+  "concentration": 0.1,
+  "particle_size": "fine"
+}
+```
+
+Document the expected change for a separate authorized data update. Do not modify source JSON or blueprints during this task.
+
+If the intended source JSON format is unclear, identify the uncertainty rather than inventing a contract.
+
 ## Files Involved
 - `galaxy_game/app/models/celestial_bodies/spheres/atmosphere.rb` (**not** `app/models/atmosphere.rb`)
 - `galaxy_game/spec/models/celestial_bodies/spheres/atmosphere_spec.rb`
 
 ## Implementation Steps
-1. Replace `store_accessor :dust, :concentration, :particle_size` with the original:
+1. Inspect the actual `dust` column type in schema.rb and confirm it is native `json`.
 
-       store :dust, accessors: [:concentration, :particle_size]
+2. Remove the `store_accessor :dust, :concentration, :particle_size` line from `Atmosphere`. Rails 8.1 automatically maps native JSON columns to Ruby hashes — no explicit type declaration is needed.
 
-2. Add specs for both stored formats. Set the raw column with SQL so the model does not re-encode it: a JSON string containing YAML, and a JSON object. Each must read back as a hash, including `concentration` and `particle_size`.
-3. Run:
+3. Add individual accessor methods for convenience (since game code likely uses them):
+
+       def concentration
+         dust&.[]('concentration')
+       end
+
+       def concentration=(value)
+         self.dust ||= {}
+         dust['concentration'] = value
+       end
+
+       def particle_size
+         dust&.[]('particle_size')
+       end
+
+       def particle_size=(value)
+         self.dust ||= {}
+         dust['particle_size'] = value
+       end
+
+   Use string keys exclusively — no dual symbol/string writes. JSON object keys are always strings in Ruby.
+
+4. Inspect how `dust`, `concentration`, and `particle_size` are read and written throughout the application:
+   - Search all callers of `atmosphere.dust`, `.concentration`, `.particle_size`
+   - Identify any code that expects a YAML string (e.g., `YAML.load(atmosphere.dust)`)
+   - Identify any code that writes to `dust` expecting YAML serialization
+   - Document each finding
+
+5. Inspect source JSON/blueprints for the `dust` field format:
+   - If they use YAML strings, document the expected change to native JSON objects
+   - If the intended format is unclear, document the uncertainty
+
+6. Add specs that verify:
+   - Setting `dust` as a Ruby hash and saving loads it back correctly
+   - Reading `concentration` and `particle_size` returns the expected values (not `nil` or `0.0`)
+   - Writing through individual accessors persists correctly
+   - Setting raw JSON via SQL (JSON object) reads as a hash with string keys
+
+7. Run:
 
        docker exec web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec spec/models/celestial_bodies/spheres/atmosphere_spec.rb 2>&1 | tail -20'
 
-4. Read-only check of development rows:
+8. Read-only check of development rows:
 
        docker exec web bin/rails runner 'p CelestialBodies::Spheres::Atmosphere.find_each.map { |a| a.dust.class.name }.tally'
 
-No saves against development data. Not in scope: the `self.dust ||= {}` removal in `AtmosphereConcern`.
+   If any rows still contain YAML strings, document them for cleanup (regenerate or remove disposable development data). Do not write to development data.
+
+No migration or bulk rewrite.
 
 ## Acceptance Criteria
-- [ ] YAML-string rows read back as hashes
-- [ ] JSON-object rows read back as hashes (not yet verified on 8.1; stop if they do not)
-- [ ] `concentration` and `particle_size` read and write as before
+- [ ] `dust` column is accessed as a native JSON hash (not YAML string)
+- [ ] `concentration` and `particle_size` read and write correctly through the model
+- [ ] Source JSON/blueprint format documented (updated if needed, or uncertainty noted)
+- [ ] Specs verify hash access, individual key access, and round-trip persistence
 - [ ] No migration or bulk rewrite
+- [ ] Development data incompatibilities documented for cleanup (not fixed here)
 
 ## Stop Conditions
 - A migration, data rewrite or design decision turns out to be needed.

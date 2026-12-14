@@ -8,7 +8,7 @@
 1. `2026-12-13-CRITICAL-BUG-FIX-RESTORE-CLAIMS-MODEL-SYNTAX.md`
 2. `2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION.md` (claims files depend on 1)
 3. `2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md` (independent)
-4. `2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md` (independent; ends at an owner decision)
+4. `2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md` (independent; ends at investigation and recommendation only — any resulting implementation requires a separate authorized task)
 
 One at a time.
 

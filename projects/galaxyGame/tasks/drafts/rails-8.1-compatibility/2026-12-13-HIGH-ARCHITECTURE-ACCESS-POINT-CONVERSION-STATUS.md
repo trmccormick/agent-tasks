@@ -19,26 +19,26 @@ Agents receive this exact text as the startup contract. Every word matters.
 You are **Implementation Agent**.
 
 Project: GalaxyGame
-Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md
+Task: <agent-tasks>/projects/galaxyGame/tasks/drafts/rails-8.1-compatibility/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md
 
 STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
   Run from the agent-tasks repository root.
 
   1. Inspect the source Git state:
-       git status --short -- projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md
-       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md
+       git status --short -- projects/galaxyGame/tasks/drafts/rails-8.1-compatibility/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md
+       git ls-files --error-unmatch projects/galaxyGame/tasks/drafts/rails-8.1-compatibility/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md
      If the source is not tracked, stage the source first:
-       git add projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md
+       git add projects/galaxyGame/tasks/drafts/rails-8.1-compatibility/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md
      Preserve all pre-existing changes; do not discard or overwrite them.
 
   2. Move the task:
-       git mv projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md \
+       git mv projects/galaxyGame/tasks/drafts/rails-8.1-compatibility/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md \
               projects/galaxyGame/tasks/active/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md
 
   3. Verify the move:
        git status --short
        git ls-files --error-unmatch projects/galaxyGame/tasks/active/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md
-       test ! -e projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md && test -f projects/galaxyGame/tasks/active/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md
+       test ! -e projects/galaxyGame/tasks/drafts/rails-8.1-compatibility/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md && test -f projects/galaxyGame/tasks/active/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
   4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
@@ -81,14 +81,14 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 ---
 
-## 🟡 DRAFT STATUS NOTE (for tasks in tasks/backlog/drafts/)
+## 🟡 DRAFT STATUS NOTE (for tasks in tasks/drafts/)
 
 **This section applies ONLY if status: draft above.**
 
 This task is in draft status and awaiting independent review and the human's final review. It has NOT yet been approved for promotion or dispatch.
 
-**Current State**: In `tasks/backlog/drafts/` (committed only when the human directs)  
-**Next Step**: Independent review → human final review → final-pass handoff to the designated checker → checker verifies and promotes on PASS to `tasks/backlog/current/` by default, or to the applicable documented workstream/phase folder  
+**Current State**: In `tasks/drafts/rails-8.1-compatibility/` (committed only when the human directs)  
+**Next Step**: Independent review → human final review → final-pass handoff to the designated checker → checker verifies and promotes on PASS to `tasks/backlog/rails-8.1-compatibility/` by default, or to the applicable documented workstream/phase folder  
 **Do NOT dispatch implementation** until the designated checker has completed the authorized final pass and the task is in its approved backlog location with `status: backlog`. Approval does not itself dispatch or move the task to `active/`; it remains in backlog until the human dispatches it.
 
 See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
@@ -123,7 +123,7 @@ After review agent has returned assessment:
 - [ ] Acceptance criteria are measurable and proportionate to the task
 - [ ] Dependencies and Blocked/Blocks relationships are stated only where they are real; otherwise mark none
 
-**Verification rule:** The designated final checker, using a session with the required repository access, checks each item against the actual task and repository. Mark a box complete when supported by direct evidence, even if the author left it unchecked. If a defect is safely correctable within the task's existing scope, correct it and re-verify before checking the box. If an item genuinely remains failed or unverifiable, leave it unchecked, report the exact gap, and leave the task in `backlog/drafts/` with `status: draft`. If all items pass, promote under the authorization already conveyed by the human's final-pass handoff; do not request another approval.
+**Verification rule:** The designated final checker, using a session with the required repository access, checks each item against the actual task and repository. Mark a box complete when supported by direct evidence, even if the author left it unchecked. If a defect is safely correctable within the task's existing scope, correct it and re-verify before checking the box. If an item genuinely remains failed or unverifiable, leave it unchecked, report the exact gap, and leave the task in `tasks/drafts/rails-8.1-compatibility/` with `status: draft`. If all items pass, promote under the authorization already conveyed by the human's final-pass handoff; do not request another approval.
 
 **Task is NOT READY for promotion or implementation dispatch until all checkboxes are completed.**
 
@@ -132,7 +132,7 @@ Draft location for this project: `projects/galaxyGame/tasks/drafts/rails-8.1-com
 ---
 
 # TASK: Investigate AccessPoint conversion_status and recommend a fix
-**Status**: BACKLOG
+**Priority**: HIGH
 **Priority**: HIGH
 **Type**: architecture
 **Created**: 2026-12-13
@@ -197,12 +197,39 @@ Confirming a command in an agent's own approval prompt counts as authorization o
 3. Was a column or migration ever present or planned?
 4. Which callers depend on persistence? A non-persisted `attribute` will not make the `where` query work.
 
+## Critical Architectural Note — Persisted vs Non-Persisted Status
+
+**The existing code in `production_manager.rb` (near line 309) uses a SQL WHERE clause:**
+
+```ruby
+where(conversion_status: 'uncovered')
+```
+
+This is a **database query**, not an in-memory filter. It requires the column to exist in the database.
+
+**If Tracy chooses a non-persisted approach (`attribute :conversion_status, :integer`):**
+
+- The `enum` will define in-memory value mappings (0 = uncovered, 1 = sealed, etc.)
+- Individual object methods will work: `access_point.conversion_status`, `access_point.uncovered?`, `access_point.sealed!`
+- **The SQL query `where(conversion_status: 'uncovered')` will NOT work.** It will raise an error because there is no database column to query.
+- All callers of the `where` query must be updated to use in-memory filtering (e.g., `.select { |ap| ap.uncovered? }`) or a real column must be added.
+
+**If Tracy chooses a persisted approach (real database column):**
+
+- The SQL query works as-is
+- Existing rows need a default value (what should `conversion_status` be for pre-existing access points?)
+- A migration is required
+
+**This is the core architectural decision.** The task does not implement either option — it documents the consequences and leaves the choice to Tracy.
+
 ## Deliverable
 Report in `projects/galaxyGame/summaries/` with evidence, then one recommendation:
 - **Persisted:** a real column (describe type, default, existing-row handling), or
 - **Non-persisted:** `attribute :conversion_status, :integer` ahead of the enum, with the caller problems listed.
 
 End with a line `Decision (Tracy): pending`.
+
+**Important: This task ends at investigation and recommendation only.** Any resulting implementation requires a separate authorized task. Do not implement either option in this task.
 
 ## Acceptance Criteria
 - [ ] All four questions answered with file, commit or command evidence, or marked unresolved

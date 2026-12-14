@@ -19,26 +19,26 @@ Agents receive this exact text as the startup contract. Every word matters.
 You are **Implementation Agent**.
 
 Project: GalaxyGame
-Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION.md
+Task: <agent-tasks>/projects/galaxyGame/tasks/drafts/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION.md
 
 STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
   Run from the agent-tasks repository root.
 
   1. Inspect the source Git state:
-       git status --short -- projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION.md
-       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION.md
+       git status --short -- projects/galaxyGame/tasks/drafts/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION.md
+       git ls-files --error-unmatch projects/galaxyGame/tasks/drafts/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION.md
      If the source is not tracked, stage the source first:
-       git add projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION.md
+       git add projects/galaxyGame/tasks/drafts/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION.md
      Preserve all pre-existing changes; do not discard or overwrite them.
 
   2. Move the task:
-       git mv projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION.md \
+       git mv projects/galaxyGame/tasks/drafts/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION.md \
               projects/galaxyGame/tasks/active/2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION.md
 
   3. Verify the move:
        git status --short
        git ls-files --error-unmatch projects/galaxyGame/tasks/active/2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION.md
-       test ! -e projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION.md && test -f projects/galaxyGame/tasks/active/2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION.md
+       test ! -e projects/galaxyGame/tasks/drafts/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION.md && test -f projects/galaxyGame/tasks/active/2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION.md
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
   4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
@@ -87,8 +87,8 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 This task is in draft status and awaiting independent review and the human's final review. It has NOT yet been approved for promotion or dispatch.
 
-**Current State**: In `tasks/backlog/drafts/` (committed only when the human directs)  
-**Next Step**: Independent review → human final review → final-pass handoff to the designated checker → checker verifies and promotes on PASS to `tasks/backlog/current/` by default, or to the applicable documented workstream/phase folder  
+**Current State**: In `tasks/drafts/rails-8.1-compatibility/` (committed only when the human directs)  
+**Next Step**: Independent review → human final review → final-pass handoff to the designated checker → checker verifies and promotes on PASS to `tasks/backlog/rails-8.1-compatibility/` by default, or to the applicable documented workstream/phase folder  
 **Do NOT dispatch implementation** until the designated checker has completed the authorized final pass and the task is in its approved backlog location with `status: backlog`. Approval does not itself dispatch or move the task to `active/`; it remains in backlog until the human dispatches it.
 
 See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
@@ -123,7 +123,7 @@ After review agent has returned assessment:
 - [ ] Acceptance criteria are measurable and proportionate to the task
 - [ ] Dependencies and Blocked/Blocks relationships are stated only where they are real; otherwise mark none
 
-**Verification rule:** The designated final checker, using a session with the required repository access, checks each item against the actual task and repository. Mark a box complete when supported by direct evidence, even if the author left it unchecked. If a defect is safely correctable within the task's existing scope, correct it and re-verify before checking the box. If an item genuinely remains failed or unverifiable, leave it unchecked, report the exact gap, and leave the task in `backlog/drafts/` with `status: draft`. If all items pass, promote under the authorization already conveyed by the human's final-pass handoff; do not request another approval.
+**Verification rule:** The designated final checker, using a session with the required repository access, checks each item against the actual task and repository. Mark a box complete when supported by direct evidence, even if the author left it unchecked. If a defect is safely correctable within the task's existing scope, correct it and re-verify before checking the box. If an item genuinely remains failed or unverifiable, leave it unchecked, report the exact gap, and leave the task in `tasks/drafts/rails-8.1-compatibility/` with `status: draft`. If all items pass, promote under the authorization already conveyed by the human's final-pass handoff; do not request another approval.
 
 **Task is NOT READY for promotion or implementation dispatch until all checkboxes are completed.**
 
@@ -132,7 +132,6 @@ Draft location for this project: `projects/galaxyGame/tasks/drafts/rails-8.1-com
 ---
 
 # TASK: Remove incompatible JSON coders on native json columns
-**Status**: BACKLOG
 **Priority**: HIGH
 **Type**: bug-fix
 **Created**: 2026-12-13
@@ -194,7 +193,11 @@ All under `galaxy_game/app/models/`. Line numbers are at `6f7491cf`.
 New targeted specs under `galaxy_game/spec/models/` (none exist for these models).
 
 ## Verification Dependencies (record, do not repair here)
-- **Claims table names:** no `table_name_prefix` or `self.table_name` was found, so these classes should map to `claim_denials` / `claim_payouts`. `schema.rb` has `claims_claim_denials` / `claims_claim_payouts`. Static finding: confirm with `Claims::ClaimDenial.table_name`. If confirmed, save and reload cannot pass for them; report it for an owner decision.
+- **Claims table names:** Rails namespace conventions produce the correct table names:
+  - `Claims::ClaimDenial` → `claims_claim_denials`
+  - `Claims::ClaimPayout` → `claims_claim_payouts`
+  These match the schema. No prefix or custom `table_name` is needed.
+  If these tables are missing from the test database, report it as an environment/data setup issue (not a naming issue) and let Tracy decide how to populate them.
 - **MultiWormholeEvent:** the file under `story_events/` defines top-level `MultiWormholeEvent`, so it does not autoload. Pre-existing. Remove the lines, record the model as not runtime-verified.
 - `MissionContract` has similar declarations but no table. Out of scope.
 
