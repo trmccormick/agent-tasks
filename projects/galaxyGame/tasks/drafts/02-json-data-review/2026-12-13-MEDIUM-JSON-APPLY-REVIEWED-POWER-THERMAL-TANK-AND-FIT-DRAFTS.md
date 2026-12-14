@@ -6,7 +6,7 @@ type: refactor
 system_domain: OTHER
 mvp_alignment: OTHER
 local_worker_safe: true
-last_updated: 2026-12-13
+last_updated: 2026-12-14
 ---
 
 # Apply the reviewed 2026-12-13 power, thermal, tank and fit drafts to the JSON data
@@ -17,7 +17,7 @@ last_updated: 2026-12-13
 
 ## Objective
 
-Claude's review session of 2026-12-13 produced JSON drafts, all saved with a `_DRAFT` suffix and labelled in their own `real_basis` blocks. Copy the approved ones into the live data as normal files. **Copy values exactly; do not edit, round or "improve" any value.** The only changes allowed are the file name (drop `_DRAFT`), the target folder, and the path inside `operational_data_reference.file` if the folder differs.
+Claude's review sessions of 2026-12-13 and 2026-12-14 produced JSON drafts, all saved with a `_DRAFT` suffix and labelled in their own `real_basis` blocks. Tracy has them in her Downloads folder (not yet in the JSON data folder). The file list, final names and target folders are in `summaries/DRAFT_PLACEMENT_MANIFEST_2026-12-14.md`; use it as the placement list. Copy the approved ones into the live data as normal files. **Copy values exactly; do not edit, round or "improve" any value.** The only changes allowed are the file name (drop `_DRAFT`), the target folder, and the path inside `operational_data_reference.file` if the folder differs.
 
 ## Owner decisions needed first (Tracy)
 
@@ -25,12 +25,16 @@ Claude's review session of 2026-12-13 produced JSON drafts, all saved with a `_D
 2. `hull_solar_band_mk1` stays in the Prototype fit (yes or no), and the Prototype sustained power of 30 kW with new field `peak_power_kw` 130.
 3. Fission unit allowed on the Titan harvester (replaces the RTG).
 4. `craft_solar_wing_mk1`: replace the existing blueprint, keep it, or merge (see Step 3).
+5. The old `inflatable_cryo_tank` id appears in the NPC manifest: keep it as an alias for the LOX tank, or retire it and update the manifest to the three new ids (`inflatable_lox_tank`, `inflatable_methane_tank`, `inflatable_hydrogen_tank`).
 
 ## Step 1 — Back up and inventory
 
 1. Copy `blueprints/units`, `operational_data/units` and the craft operational-data folder to a dated backup outside the data folder.
-2. List every `*_DRAFT.json` modified on 2026-12-13 or delivered by Claude, with its `id`.
-3. For each draft, report whether a live file with the same `id` already exists, and where.
+2. Find the drafts in Tracy's Downloads folder (and any `_DRAFT.json` already placed in the data folders). If the same file name appears more than once, use the newest by date and list the older copies as ignored.
+   - Four blueprints already in `blueprints/units/power` are out of date (they point at `units/energy/`): `compact_solar_panel_mk2_bp`, `craft_solar_wing_mk1_bp`, `hull_solar_band_mk1_bp`, `fission_power_unit_mk1_bp`. Replace them with the newest versions.
+   - `deployable_solar_wing_mk1_bp_DRAFT.json` in `power` is stale (renamed to `craft_solar_wing_mk1`); move it to `_to_delete/`.
+3. List each draft with its `id`.
+4. For each draft, report whether a live file with the same `id` already exists, and where.
 
 ## Step 2 — Where each draft goes
 
@@ -43,6 +47,7 @@ Place by id. If the folder cannot be determined, stop and ask.
 | `compact_solar_panel_mk2`, `fission_power_unit_mk1`, `hull_solar_band_mk1` (if approved) | `blueprints/units/power` | `operational_data/units/power` |
 | `cryocooler_mk1`, `deployable_radiator_array_mk1` | `blueprints/units/thermal` | `operational_data/units/thermal` |
 | `craft_solar_wing_mk1` | `blueprints/units/power` (existing file: see Step 3) | `operational_data/units/power` |
+| `inflatable_pressure_tank`, `inflatable_lox_tank`, `inflatable_methane_tank`, `inflatable_hydrogen_tank` | `blueprints/units/storage` (the pressure tank replaces the live file) | `operational_data/units/storage` |
 | `heavy_lift_transport_harvester_venus`, `..._titan`, `heavy_lift_transport_prototype` | — | the craft operational-data folder; replace the live file with the same `id` after a backup |
 
 Note: the `thermal` folder is not scanned by `UnitLookupService` (read at `24bc606`; the Rails 8 branch may differ). That is a known code finding and not part of this task; place the files anyway.
@@ -58,9 +63,13 @@ Note: the `thermal` folder is not scanned by `UnitLookupService` (read at `24bc6
 - `heavy_lift_transport_mk2_bp.json` and `..._mk3_bp.json`: add to `compatible_units`: `craft_solar_wing_mk1`, `battery_pack_l_mk1`, `deployable_radiator_array_mk1`, `cryocooler_mk1`; Mk3 also `fission_power_unit_mk1`.
 - No other hull value changes.
 
+## Retire (move aside, do not delete)
+
+- `inflatable_cryo_tank_bp.json` (split into LOX, methane and hydrogen tanks; apply owner decision 5 for the id) and `inflatable_gas_storage_bp.json` (replaced by `inflatable_pressure_tank`). Move both to `_to_delete/` next to their folder.
+
 ## Do not touch
 
-- Any value inside a draft; the Mk1 satellite, battery and radiator files; the inflatable tank blueprints (separate fixes, not drafted); wiki and code.
+- Any value inside a draft; the Mk1 satellite, battery and radiator files; wiki and code.
 
 ## Verify (report the results)
 
