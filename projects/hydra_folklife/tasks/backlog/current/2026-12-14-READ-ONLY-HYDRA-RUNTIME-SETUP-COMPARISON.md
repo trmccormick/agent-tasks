@@ -8,7 +8,7 @@
 
 ## Objective
 
-Determine which recent Hydra-PEC Ruby, runtime, dependency, and container-setup changes are relevant to Hydra Folklife. Use Hydra-WVCP and Hydra Strother as additional comparisons where their local repositories are available.
+Determine which already-completed Hydra-PEC, Hydra-WVCP, and Hydra Strother setup changes Hydra Folklife still needs, using the working repositories as evidence. The scope is the **local development/testing environment**: Docker Compose, Dockerfiles, Ruby, gems, patches, and supporting setup/configuration files. Produce a concrete recommendation and validation plan; do not re-open settled production infrastructure decisions.
 
 ## Application identity
 
@@ -23,9 +23,20 @@ The application URLs identify the deployed collections; do not assume they are t
 
 1. Complete the normal planning-session startup using the established planning-start files in the local `agent-tasks` repository before acting on this task.
 2. Inspect the local working copies of Folklife, PEC, WVCP, and Strother where available. Record each repository's exact path, remote URL, branch, HEAD SHA, and working-tree state before inspection.
-3. Compare relevant Ruby version declarations, Docker base images and runtime configuration, Gemfiles, lockfile presence/tracking/ignore rules, Bundler configuration, and relevant Compose or CI configuration.
-4. Identify which recent PEC setup changes are already present in Folklife, which may be applicable, and which should not be copied. Use WVCP and Strother to identify shared patterns and collection-specific differences.
-5. Produce a concise evidence-based comparison and a proposed minimal list of Folklife files a separate implementation task would change. Include risks and verification steps.
+3. Compare the complete **local development/testing setup** across the available repositories. Inspect, as applicable:
+   - Docker Compose files, services, image tags, networking, volumes, environment variables, and service configuration.
+   - Dockerfiles and development Dockerfiles, base images, build/runtime configuration, and entrypoints.
+   - Ruby version declarations and runtime setup.
+   - Gemfiles, lockfiles, Bundler configuration, dependency changes, and compatibility patches.
+   - Local Fedora and Solr container versions/configuration and application connection settings.
+   - Other setup scripts, initialization/configuration files, and patching adjustments required to make the updated local stack work.
+4. Use the completed implementations and relevant Git history in PEC, WVCP, and Strother to understand what changed. Compare those changes with Folklife and classify each as already present, needed, conditionally applicable, or collection-specific/do not carry over. Do not simply copy one peer repository wholesale.
+5. Treat production infrastructure as an established constraint:
+   - Fedora 7 replaced Fedora 6 as a drop-in replacement in the updated environment.
+   - Updated Fedora and Solr versions are already deployed on the VMs and working with the production sites.
+   - Production compatibility is already established and is **not** a question for this investigation. Do not spend time revalidating Fedora 7 compatibility, reconsidering Fedora 6, or reopening the production service-version decision.
+   - The Fedora and Solr work in scope here concerns the **local Docker-based setup used for development and testing**: determine whether Folklife's local Compose/configuration needs to be brought into line with the already-working versions and settings.
+6. Produce an evidence-based recommendation for Folklife: what needs changing, why, and which exact files are involved. Include risks, prerequisites, and a practical local validation sequence for a subsequent authorized implementation.
 
 ## Subagent use
 
@@ -46,9 +57,10 @@ Record the actual subagent identity, invocation, assignment, completion/failure,
 Return a concise report containing:
 
 - Repository identity and initial state for each available working copy.
-- A comparison of the relevant setup surfaces, with exact file/line or other direct evidence.
-- Recommended, conditional, and do-not-carry-over changes for Folklife.
-- Exact proposed Folklife target-file list, risks, and verification steps.
+- A comparison of the complete local setup surfaces, with exact file/line or other direct evidence.
+- Recommended, conditional, already-present, and do-not-carry-over changes for Folklife.
+- Explicit confirmation that production Fedora/Solr compatibility and the Fedora 7 decision were treated as settled constraints, not re-investigated.
+- Exact proposed Folklife target-file list, risks, prerequisites, and a concrete local validation sequence for a subsequent authorized implementation.
 - Actual subagent execution log and limitations.
 - A conclusion on whether the findings are sufficient to draft a separate implementation task.
 
