@@ -1337,3 +1337,22 @@ Addendum (b) says the Prototype's solar frame and compact panels are "installed 
 - The Prototype's hull dimensions are not in the data, so the 100 m2 band patch remains a guess.
 - This addendum changes no data file; it corrects the description of when the install happens.
 
+
+
+### 2026-12-13 — Agent orchestration, subagent capability, and session closeout
+
+**What happened**: Closing the AI Manager runtime entrypoint investigation exposed a stale lifecycle state: the investigation had been completed and committed, but its task remained under `tasks/active/` with `status: active` despite having no running agent session. The task was corrected and pushed in agent-tasks commit `8cf27300`, moving it to `tasks/completed/2026-12/` and setting `status: completed`. This reinforces that `active` should represent work currently owned by an identifiable agent with an ongoing session, not simply work that has not yet been filed away. It also raises an open question about whether Qwen can act as a local planning/orchestration agent by dispatching and supervising Ollama subagents rather than doing all work itself.
+
+**What I already checked**: The lifecycle correction was verified against the task's completion report, evidence report, existing `NEEDS_REVIEW.md` findings, and Git state before it was committed and pushed. The correction changed only the task file's location and YAML status. No investigation has yet established whether the current local Ollama runner exposes reliable subagent discovery, dispatch, parallel execution, result collection, failure recovery, or session monitoring to Qwen.
+
+**What needs a second opinion**:
+1. **Session closeout** — Should `SESSION_CLOSEOUT.md` require the planning agent to verify that every task left in `active/` has an identifiable owner and an ongoing session, and to reconcile completed investigations into the correct waiting or completed state before declaring the session closed?
+2. **Qwen orchestration capability** — Can the current local Ollama/agent-runner setup let Qwen discover and dispatch subagents, run independent bounded assignments concurrently, collect evidence-backed reports, monitor progress, detect weak or incomplete results, and recover from stalled or failed assignments?
+3. **Role boundaries** — If Qwen can orchestrate, which planning, synthesis, and verification responsibilities can it reliably own; which bounded tasks are suitable for local subagents; and when should premium agents such as Haiku or Claude be used for complex planning or independent review?
+4. **Operational proof** — What is the actual dispatch mechanism and what evidence demonstrates that subagents were used, rather than Qwen performing the work sequentially and presenting it as delegation?
+
+**Proposed experiment**: Before changing permanent workflow documentation or agent architecture, run a bounded, read-only test. Give Qwen one planning assignment containing two independent investigations. Require Qwen to delegate each to a local subagent, collect both reports with evidence and limitations, assess their quality, and produce one synthesized handoff that identifies completed work, unresolved questions, failures, and actual agents used. Record whether execution was genuinely parallel or delegated, sequential, or unavailable. Do not claim delegation unless the runner/session evidence supports it.
+
+**Scope and constraints**: This is a review and capability-validation item only. It does not authorize application changes, agent-runner changes, task lifecycle changes, or edits to `SESSION_CLOSEOUT.md`. Haiku remains a premium planning/orchestration option; Claude and ChatGPT can review and help define durable workflow documentation. Qwen's suitability as a local planner remains unproven until the experiment is run.
+
+**Status**: OPEN — schedule for review on 2026-12-14. No permanent workflow changes authorized.
