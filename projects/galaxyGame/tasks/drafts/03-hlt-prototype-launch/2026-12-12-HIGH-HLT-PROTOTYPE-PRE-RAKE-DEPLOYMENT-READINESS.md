@@ -6,7 +6,7 @@ type: architecture
 system_domain: OTHER
 mvp_alignment: OTHER
 local_worker_safe: true
-last_updated: 2026-12-12
+last_updated: 2026-12-13
 ---
 
 # HLT Prototype pre-Rake deployment readiness
@@ -18,6 +18,12 @@ last_updated: 2026-12-12
 ## Current status
 
 This draft was initially written as a broad read-only readiness audit. That broad review has now been consolidated in [the 2026-12-12 HLT deployment and operations synthesis](../../../summaries/2026-12-12-SYNTHESIS-HLT-PROTOTYPE-DEPLOYMENT-AND-OPERATIONS-SEQUENCE.md), using the existing Claude/Qwen reviews and narrow source checks. **Do not dispatch this task as written or repeat the broad audit.** The synthesis is the current handoff. Any future agent work should be a narrow, owner-approved implementation review or a targeted verification of a specific changed path.
+
+## Owner sequence clarification (2026-12-13)
+
+This draft's original stage 4/5 framing treats surface equipment deployment and initial robot operation as prerequisites completed before the AI Manager loop. That ordering is superseded by the owner clarification: after HLT landing and named-settlement initialization, the AI Manager takes operational responsibility for directing equipment deployment from settlement inventory and subsequent robot operations. Do not assume a standalone V2 deployment pass before Manager takeover.
+
+This broad pre-Rake audit has already been consolidated in the 2026-12-12 deployment/operations synthesis and is **not dispatchable as written**. The finite bootstrap Rake may establish the tracked craft scenario, landing, settlement, and inventory handoff, then exit. Manager/deployment/robot runtime questions belong to the focused [bootstrap and Manager handoff review](bootstrap-and-manager-handoff/README.md). Preserve this file as historical readiness context; do not redispatch or repeat its broad audit.
 
 ## Objective
 
