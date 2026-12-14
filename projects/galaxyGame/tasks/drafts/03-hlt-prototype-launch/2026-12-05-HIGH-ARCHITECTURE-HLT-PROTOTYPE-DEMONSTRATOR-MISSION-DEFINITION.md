@@ -114,3 +114,10 @@ Update the capability map as those reviews establish the final asset/data findin
 - **Done so far:** Mission intent and Phase 02/03 ownership boundaries captured from the owner discussion on 2026-12-05. The HLT Prototype wiki now records the v2.2 manifest, the separate four-panel requirement, and the deferred robot physical-data conflicts.
 - **Next step:** Human review; after approval, inspect current repository state and produce the capability-definition report.
 - **Status:** Draft; not approved for dispatch.
+
+
+## Owner clarification — AI Manager takeover after landing (2026-12-13)
+
+The owner-required sequence is now explicit: once the HLT Prototype has landed and the named Luna settlement is initialized, the AI Manager takes operational responsibility for directing deployment of the approved equipment from settlement inventory and subsequent robot operations. Do not treat a standalone `TaskExecutionEngineV2` deployment pass before Manager takeover as the accepted sequence. The technical relationship between Manager, Mission V2/profile/task definitions, deployment services, robot execution, and the normal simulation runtime remains to be verified in the [bootstrap and Manager handoff review package](bootstrap-and-manager-handoff/README.md).
+
+The mission Rake is a finite setup/validation instrument: it may establish the tracked Cape-origin craft scenario, supported flight/landing representation, named settlement, and inventory handoff, then exit. It must not become the permanent operating brain. The satellite-mediated report/decision/command feedback loop is a distinct acceptance concern; do not assume the Manager's location or the local-versus-remote execution boundary before the architecture review establishes it.
