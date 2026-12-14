@@ -1318,3 +1318,22 @@ Labels: VERIFIED (read in a file) / REPORTED / CALCULATED / ASSUMPTION / PROPOSE
 - Mk2 Venus needs 20 battery packs but the hull has 8 unit ports: a larger battery unit or more ports is needed.
 - Liquefaction power per kg is unsourced.
 - Owner decisions from the 2026-12-12 addendum, (a) to (d), remain open.
+
+### Addendum 2026-12-13 (c) - Prototype power under Manager-directed deployment (Claude review/planning)
+
+Labels: VERIFIED (read in a file) / CALCULATED / PROPOSED. Nothing was written to either repo. This addendum corrects one line of addendum (b), section 2.
+
+#### Correction
+Addendum (b) says the Prototype's solar frame and compact panels are "installed by robots (mission cargo)". Under the owner sequence recorded on 2026-12-13 (bootstrap Rake exits after landing, named-settlement initialization and inventory handoff; the AI Manager then directs deployment of the approved equipment from settlement inventory and the robot work), the robots install the frame and panels **under Manager direction after landing**, not as part of a pre-deployment pass. (VERIFIED in the 03-hlt-prototype-launch draft updates of 2026-12-13.)
+
+#### What this means for the Prototype power data (PROPOSED)
+- Between landing and the first completed frame install the craft has no robot-installed power. It runs on `battery_pack_l_mk1` (150 kWh) and, if fitted, the always-on `hull_solar_band_mk1` (about 15 kW, rated).
+- After the install the frame adds about 12 kW (4 panels x 3 kW; CALCULATED). The sustained load of 30 kW in the Prototype draft is therefore only met once both the frame and the hull band produce (about 27 kW; CALCULATED), so the hull band is part of the case for keeping the sustained load near 30 kW.
+- The 150 kWh battery covers the 130 kW landing and setup peak for about 1.1 h (CALCULATED). Whether the Manager's first deployment steps fit inside that window depends on the Manager's task timing and is not modelled in the data.
+- The night keep-alive (0.1 kW, RTG-class, hibernate) is unchanged.
+
+#### Open
+- Whether the hull band stays in the Prototype fit is still an owner decision (hull-mounted solar was described as an option, not a requirement).
+- The Prototype's hull dimensions are not in the data, so the 100 m2 band patch remains a guess.
+- This addendum changes no data file; it corrects the description of when the install happens.
+
