@@ -97,3 +97,16 @@ The actual ability to dispatch subagents, run independent work concurrently, pre
 ## Current conclusion
 
 The desired system is an approved-task queue feeding a model-independent planning agent. The planner dispatches and coordinates branch-based implementation, submits completed work for independent review, handles requested corrections, and then waits for explicit human merge approval. Formal task closeout follows verified merge. The existing workflow must be reviewed and tuned to support this intent without introducing a parallel or unnecessarily complex process.
+
+
+## Initial orchestration-test evidence (2026-12-13)
+
+Qwen's second read-only subagent verification test produced a saved report at `~/scratch/qwen_test2.md` (5,367 bytes, 105 lines, according to Qwen). The report states:
+
+- Explore was dispatched twice for the directory/documentation investigation. Both large results (reported as approximately 9 KB) were written to transient files and were not directly readable by the planning session.
+- Qwen then performed independent terminal verification sequentially; no concurrency was attempted.
+- The reported recursive Markdown counts were 112 files under `tasks/drafts/` and 1 file under `tasks/backlog/drafts/`.
+- Qwen identified a discrepancy between the template's `backlog/drafts/` convention and GalaxyGame's substantial `tasks/drafts/` tree, while noting both locations contain files and appear to be used.
+- Qwen reports it independently verified the findings and synthesized the discrepancy.
+
+**Interpretation for workflow review**: This is evidence of subagent dispatch, independent main-session verification, and synthesis, but not proof that the subagent's large raw result was successfully handed back. The transient-output limitation and sequential-only execution remain open tooling questions. The test did not establish concurrent dispatch, task decomposition from an approved implementation task, branch-based execution, review routing, retry/correction loops, or end-to-end task completion. Treat Qwen's counts and conclusions as reported test evidence pending independent repository review; do not treat this experiment as validation of the full orchestration workflow.
