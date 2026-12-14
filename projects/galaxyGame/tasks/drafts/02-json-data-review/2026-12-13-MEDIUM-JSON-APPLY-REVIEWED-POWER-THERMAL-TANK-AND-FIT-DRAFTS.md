@@ -25,7 +25,7 @@ Claude's review sessions of 2026-12-13 and 2026-12-14 produced JSON drafts, all 
 2. `hull_solar_band_mk1` stays in the Prototype fit (yes or no), and the Prototype sustained power of 30 kW with new field `peak_power_kw` 130.
 3. Fission unit allowed on the Titan harvester (replaces the RTG).
 4. `craft_solar_wing_mk1`: replace the existing blueprint, keep it, or merge (see Step 3).
-5. The old `inflatable_cryo_tank` id appears in the NPC manifest: keep it as an alias for the LOX tank, or retire it and update the manifest to the three new ids (`inflatable_lox_tank`, `inflatable_methane_tank`, `inflatable_hydrogen_tank`).
+5. DECIDED 2026-12-14: `inflatable_cryo_tank` stays as the generic LOX-or-methane tank (replace the live file with the updated draft). Only `inflatable_hydrogen_tank` is new. The earlier LOX and methane tank drafts are dropped (kept in `superseded/`, do not place).
 
 ## Step 1 — Back up and inventory
 
@@ -47,7 +47,7 @@ Place by id. If the folder cannot be determined, stop and ask.
 | `compact_solar_panel_mk2`, `fission_power_unit_mk1`, `hull_solar_band_mk1` (if approved) | `blueprints/units/power` | `operational_data/units/power` |
 | `cryocooler_mk1`, `deployable_radiator_array_mk1` | `blueprints/units/thermal` | `operational_data/units/thermal` |
 | `craft_solar_wing_mk1` | `blueprints/units/power` (existing file: see Step 3) | `operational_data/units/power` |
-| `inflatable_pressure_tank`, `inflatable_lox_tank`, `inflatable_methane_tank`, `inflatable_hydrogen_tank` | `blueprints/units/storage` (the pressure tank replaces the live file) | `operational_data/units/storage` |
+| `inflatable_cryo_tank`, `inflatable_pressure_tank`, `inflatable_hydrogen_tank` | `blueprints/units/storage` (the cryo and pressure tanks replace the live files) | `operational_data/units/storage` |
 | `heavy_lift_transport_harvester_venus`, `..._titan`, `heavy_lift_transport_prototype` | — | the craft operational-data folder; replace the live file with the same `id` after a backup |
 
 Note: the `thermal` folder is not scanned by `UnitLookupService` (read at `24bc606`; the Rails 8 branch may differ). That is a known code finding and not part of this task; place the files anyway.
@@ -65,7 +65,7 @@ Note: the `thermal` folder is not scanned by `UnitLookupService` (read at `24bc6
 
 ## Retire (move aside, do not delete)
 
-- `inflatable_cryo_tank_bp.json` (split into LOX, methane and hydrogen tanks; apply owner decision 5 for the id) and `inflatable_gas_storage_bp.json` (replaced by `inflatable_pressure_tank`). Move both to `_to_delete/` next to their folder.
+- `inflatable_gas_storage_bp.json` (replaced by `inflatable_pressure_tank`). Move it to `_to_delete/` next to its folder. `inflatable_cryo_tank` is NOT retired; it is updated (JSON comments removed).
 
 ## Do not touch
 
