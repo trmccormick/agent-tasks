@@ -32,6 +32,7 @@ Claude's review sessions of 2026-12-13 and 2026-12-14 produced JSON drafts, all 
 1. Copy `blueprints/units`, `operational_data/units` and the craft operational-data folder to a dated backup outside the data folder.
 2. Find the drafts in Tracy's Downloads folder (and any `_DRAFT.json` already placed in the data folders). If the same file name appears more than once, use the newest by date and list the older copies as ignored.
    - Four blueprints already in `blueprints/units/power` are out of date (they point at `units/energy/`): `compact_solar_panel_mk2_bp`, `craft_solar_wing_mk1_bp`, `hull_solar_band_mk1_bp`, `fission_power_unit_mk1_bp`. Replace them with the newest versions.
+   - Superseded, do NOT place: `inflatable_lox_tank_*_DRAFT.json` and `inflatable_methane_tank_*_DRAFT.json` (bp and data). Tracy may still have them in Downloads. Move them to `_to_delete/` in Downloads and list them as ignored. The generic `inflatable_cryo_tank` covers LOX and methane.
    - `deployable_solar_wing_mk1_bp_DRAFT.json` in `power` is stale (renamed to `craft_solar_wing_mk1`); move it to `_to_delete/`.
 3. List each draft with its `id`.
 4. For each draft, report whether a live file with the same `id` already exists, and where.
