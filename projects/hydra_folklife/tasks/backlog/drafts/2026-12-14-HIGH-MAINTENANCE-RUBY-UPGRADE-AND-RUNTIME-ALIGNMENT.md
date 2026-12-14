@@ -150,7 +150,7 @@ Hydra Folklife is a legacy Hydra collection application being maintained for ope
 **Relevant project context and evidence**
 - `projects/hydra_folklife/README.md` — project workspace and scope entry point.
 - `projects/hydra_folklife/tasks/backlog/current/2026-12-14-READ-ONLY-HYDRA-RUNTIME-SETUP-COMPARISON.md` — dated comparison and investigation leads; claims must be re-verified in the private repository.
-- The project README currently identifies no Folklife-specific architecture/wiki page. Read any applicable existing wiki/design page discovered in the private repository. Do not invent or create architecture documentation as part of this task.
+- The project README currently identifies no Folklife-specific architecture/wiki page, and no `SESSION_GUIDANCE.md` was present at the inspected agent-tasks revision. Verify whether either exists at dispatch. Read any applicable existing wiki/design page discovered in the private repository. Do not invent or create architecture documentation as part of this task.
 
 ## Architecture Gotchas
 
@@ -249,14 +249,14 @@ Neither Folklife nor PEC uses JS bundling (importmap line is commented out). Add
 |------|---------|----------|
 | 3 | `ruby '3.3.5'` | `ruby '3.4.13'` |
 | 22 | Existing `fiddle` declaration | No change unless independently justified; assess `fiddle` and `benchmark` separately |
-| 52 | `gem 'active-fedora', git: 'https://github.com/samvera/active_fedora.git', branch: 'fedora6-cjcolvar-rebase'` | `gem 'active-fedora', git: 'https://github.com/wvulibraries/active_fedora.git', ref: '9b5352009407a6254b9e3db408d2c9554efeaf55'` |
-| 54 | `gem 'blacklight'` | `gem 'blacklight', '~> 7.39.0'` |
+| 52 | Current upstream branch source | Proposed WVU fork and commit only if exact revision is fetchable, its diff/ancestry is reviewed, and compatibility is demonstrated; otherwise stop for human direction |
+| 54 | `gem 'blacklight'` | Add `~> 7.39.0` only if the current locked version/peer comparison shows the constraint is necessary; otherwise leave unchanged |
 
 **Rationale and verification requirements:**
 - **Ruby version**: The investigation reports Folklife on 3.3.5 and peers on 3.4.13; the implementation agent must verify current declarations in the private repository.
 - **fiddle / benchmark**: These are different libraries and must not be treated as substitutes. The absence of `require 'fiddle'` in application code does not rule out transitive use. Remove `fiddle` only if no direct or transitive requirement remains. Add `benchmark` only if Ruby 3.4 application or dependency behavior requires it. If neither change is justified, leave the Gemfile entries unchanged and report the scope adjustment before editing.
-- **active-fedora**: Verify the upstream branch state and that the specified WVU fork revision exists, is accessible, and resolves against Folklife's dependency graph. Peer usage is supporting evidence, not proof of Folklife compatibility.
-- **blacklight pin**: Verify the proposed constraint against current peer versions and Folklife's resolved Rails/dependency graph before applying it.
+- **active-fedora**: Record the currently locked upstream revision, verify the specified WVU fork commit is fetchable, compare ancestry and relevant diff, and verify it resolves against Folklife's dependency graph. Peer usage is supporting evidence, not proof of Folklife compatibility. Do not switch sources if the commit or compatibility cannot be established; stop for human direction.
+- **blacklight pin**: Record the current locked version and peer versions. Apply `~> 7.39.0` only if it is needed and compatible with Folklife's resolved Rails/dependency graph. If the locked version is already suitable, make no Gemfile constraint change.
 
 ### File 4: `hydra/Gemfile.lock`
 
@@ -274,7 +274,7 @@ Allowed lockfile changes are limited to Ruby/Bundler metadata required by Ruby 3
 |---------|---------|----------|
 | fcrepo image | `fcrepo/fcrepo:6.4.0` | `fcrepo/fcrepo:7-tomcat10` |
 | Solr image | `solr:9.5.0` | `solr:9.8.0` |
-| memcached service | Full service block (bitnami/memcached, container_name: memcached) | **Remove entire service block** |
+| memcached service | Any service block actually present and proven unused | Remove only the unused block(s) that actually exist; preserve if a consumer is found |
 
 **Memcached removal evidence reported by the investigation (the implementation agent must independently verify):**
 - No `dalli` gem in Gemfile or Gemfile.lock
@@ -306,7 +306,7 @@ The implementation agent MUST use available local Ollama subagents for bounded, 
 ## Before-and-After Working-Tree Check
 
 ### Before changes
-1. Run `git status --short` and `git rev-parse HEAD` from `<hydra_folklife-repository-root>/`.
+1. Run `git status --short` and `git rev-parse HEAD` from the root of the checked-out `hydra_folklife` repository.
 2. Record complete status output, HEAD SHA, and per-target-file status/diff.
 3. Preserve all pre-existing changes. A globally clean tree is not required.
 4. Stop if any target file already has changes, if a pre-existing change overlaps the task, or if reliable before/after attribution is impossible. Do not reset, stash, discard, or overwrite user changes.
@@ -485,7 +485,6 @@ Capture full `docker-compose -f <file> config` and `config --services` output fo
 
 Stop and report if a required human data-protection decision is missing; a backup cannot be verified; a baseline check cannot be captured; any target file has pre-existing edits; a required change falls outside the six-file scope; the lockfile is not tracked or cannot be safely updated; the ActiveFedora revision cannot be verified; dependency resolution requires broad unrelated upgrades; bundled-gem/document-processing compatibility cannot be assessed; Memcached has an actual consumer; ImageMagick policy cannot be applied and verified; existing data may be affected; runtime tests require destructive actions; or the required local environment is unavailable.
 
-## What Is Explicitly NOT Changed
 ## What Is Explicitly NOT Changed
 
 | Item | Reason |
