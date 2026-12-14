@@ -1278,3 +1278,41 @@ Establish the HLT Prototype demonstrator as a **tracked craft path** from Cape C
 
 **Action**: Owner dispatches implementation only after JSON lock (manifest/tasks) and branch boot/seed verify on `upgrade/rails-8.2` (or chosen runtime). Prefer scaffold Rake with BUILD markers over silent partial success.
 
+### Addendum 2026-12-13 (b) - Changes after the first 2026-12-13 addendum (Claude review/planning)
+
+Labels: VERIFIED (read in a file) / REPORTED / CALCULATED / ASSUMPTION / PROPOSED. Nothing was written to either repo. This addendum corrects and extends the "Tank family, power and harvester findings" entry above it.
+
+#### 1. Corrections to the first 2026-12-13 addendum
+- **Tank power (replaces section 2 and 3 values):** the Mk2 and Mk3 multi-purpose tanks now draw only their cryocoolers: Mk2 0.5 kW (one `cryocooler_mk1`), Mk3 1.0 kW (two). The carried-over 30 kW baseline had no source and four tanks at 30 kW would exceed a 40 kW reactor. Pumping and compression are charged to the harvester load. Heat equals power (project rule). (PROPOSED)
+- **Wing id:** the wing draft is `craft_solar_wing_mk1`, matching the placeholder already in the Prototype fit. A blueprint `craft_solar_wing_mk1_bp.json` (2026-12-10) already exists in the `power` folder; the draft would replace it. Compare before accepting (existing file not yet seen).
+- **Radiator array:** resized from 800 kW (1,600 m2, 8 t) to 250 kW (500 m2, 2.5 t). The earlier size assumed continuous 1.5 MW; the harvesters actually dip, run on batteries, then recharge in orbit.
+
+#### 2. Operating concept (owner direction, 2026-12-13)
+- Hull blueprints are chassis data (dimensions, ports). Fits and mission-driven equipment belong in the variant operational data (`recommended_fit`).
+- Hull-mounted solar is an option only for craft that never enter an atmosphere (the Prototype). Craft that enter atmospheres (Venus Mk2, Titan Mk3) use stowable wings and radiators, protected during entry.
+- Harvesters dip into the atmosphere, harvest on batteries, return to orbit and recharge; several dips happen while waiting for the launch window. Harvest is incremental, so some onboard gas processing is possible between dips. The Prototype lands once and stays on Luna; its solar frame and compact panels are installed by robots (mission cargo).
+
+#### 3. Drafts delivered since the first addendum (scratchpad)
+- `heavy_lift_transport_harvester_venus_data_DRAFT.json`: hull `heavy_lift_transport_mk2`; 4 `craft_solar_wing_mk1`; 20 `battery_pack_l_mk1` (3,000 kWh); 1 `deployable_radiator_array_mk1`; waste heat 1,470 kW; `harvest_cycle` block (2 h dip, ASSUMPTION).
+- `heavy_lift_transport_harvester_titan_data_DRAFT.json`: hull `heavy_lift_transport_mk3`; no solar; `fission_power_unit_mk1` replaces the RTG; 4 `battery_pack_l_mk1`; 1 radiator array; `policy_mode` added; `harvest_cycle` block.
+- `heavy_lift_transport_prototype_data_DRAFT.json`: wings removed; optional `hull_solar_band_mk1`; sustained power 30 kW (waste heat 30 kW), new field `peak_power_kw` 130 for landing and setup, covered by `battery_pack_l_mk1` (150 kWh, about 1.1 h at 130 kW, CALCULATED).
+- New units (blueprint and data each): `craft_solar_wing_mk1` (21 x 4 m, 34.3 kW, 343 kg), `compact_solar_panel_mk2` (4.1 kW, 41 kg), `hull_solar_band_mk1` (about 15 kW, 1,330 kg), `fission_power_unit_mk1` (40 kW, about 10 t), `cryocooler_mk1` (0.5 kW, about 61 W of cooling at 90 K), `deployable_radiator_array_mk1`.
+
+#### 4. Numbers and sources
+- Fission unit sized after NASA's 40 kWe Fission Surface Power design: about 250 kWth, about 10 t (NTRS 20220004670) (REPORTED). Radiator basis is the owner's `radiator_panel_mk1`: 501 W/m2, 5 kg/m2 (VERIFIED); a plain T^4 calculation at 350 K and emissivity 0.9 gives about 766 W/m2, so 501 is conservative (CALCULATED).
+- Titan at 40 kW runs the 235 kW harvester about 17 % of the time (about 170 kg/h average); four 50 t tanks fill in about 49 days (CALCULATED). Venus recharge of 2,940 kWh takes about 11 h on four wings (CALCULATED).
+- `nuclear_micro_reactor_v1` (NMR-25): 25,000 kW in 22 t is about 1,140 W/kg against about 4 W/kg for the NASA design; waste heat of about 34.5 MW would need about 69,000 m2 of radiators at 501 W/m2. It is a settlement-scale unit, not a craft unit. It has no `real_basis`.
+
+#### 5. Folder structure findings
+- Unit folders `energy` and `power` overlapped. PROPOSED rule: `power` = generate or control; `energy` = store. Duplicate files: `solar_panel_mk1_bp.json` (both folders), `power_controller_bp.json` (two versions), RTG twice (`radioisotope_thermoelectric_generator_mk1` and `rtg_power_unit`). Cleanup task: `tasks/drafts/02-json-data-review/2026-12-13-MEDIUM-JSON-ENERGY-POWER-FOLDER-CLEANUP.md`.
+- A `thermal` folder exists (only `radiator_panel_mk1`), but `UnitLookupService` has no thermal path (`game_data_paths.rb`, read at `24bc606`; the Rails 8 branch may differ). Cryocooler and radiator drafts use `thermal`.
+
+#### 6. Wiki and data errors still to fix
+- `pre_player_era_logistics_pipeline.md` L91: Earth-Venus leg 584 h. A real Hohmann leg is about 146 days; the 584 is probably the 584-day synodic period with the wrong unit.
+- `heavy_lift_transport_mk3_bp.json`: no `cooling_ports` or `cooling_system` (Mk2 has both); compatible units do not list the reactor, battery or radiator.
+- Inflatable tank blueprints (cryo, gas storage, pressure): see the first 2026-12-13 addendum, section 4, item 8 and 9.
+
+#### 7. Open
+- Mk2 Venus needs 20 battery packs but the hull has 8 unit ports: a larger battery unit or more ports is needed.
+- Liquefaction power per kg is unsourced.
+- Owner decisions from the 2026-12-12 addendum, (a) to (d), remain open.
