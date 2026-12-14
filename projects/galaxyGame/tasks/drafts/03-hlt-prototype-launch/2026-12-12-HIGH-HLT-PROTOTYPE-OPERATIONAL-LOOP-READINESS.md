@@ -6,7 +6,7 @@ type: architecture
 system_domain: OTHER
 mvp_alignment: OTHER
 local_worker_safe: true
-last_updated: 2026-12-12
+last_updated: 2026-12-13
 ---
 
 # HLT Prototype communications and AI Manager loop readiness
@@ -17,21 +17,30 @@ last_updated: 2026-12-12
 
 ## Objective
 
-Define the minimum operational feedback loop the HLT Prototype must demonstrate after the satellite, Luna base, robots, and supporting equipment have been deployed.
+Define the minimum satellite-mediated operational feedback loop for the HLT Prototype, while preserving the owner-required post-landing responsibility boundary.
 
-The goal is to verify that a functioning Luna base can report its status through the lunar-orbit GCC communications satellite to Earth, that the Earth-side AI Manager can consume those reports and manage robot work, and that subsequent results can be observed. This is not a request to redesign AI Manager or build a complete communications network.
+After the HLT lands and the named Luna settlement is initialized, the AI Manager takes operational responsibility for directing deployment of approved equipment from settlement inventory and subsequent robot operations. Do not assume a standalone `TaskExecutionEngineV2` deployment pass completes all equipment before Manager takeover. The Manager-to-deployment path and the production runtime that continues Manager ticks after the finite bootstrap Rake exits are being reconciled in the [bootstrap and Manager handoff review package](bootstrap-and-manager-handoff/README.md).
+
+This task focuses on the distinct reporting/communications/decision/command feedback loop: how operational state and robot results are reported, transmitted through the GCC satellite path, received and consumed by the AI Manager, and used to direct follow-up work. Verify whether the Manager context is Earth-side, Luna-side, or otherwise distributed; do not assume direct access to Luna-local state or instantaneous remote control. This is not a request to redesign AI Manager or build a complete communications network.
 
 Design authority: [HLT Prototype Demonstration](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/hlt_prototype_demonstration.md), [Player View Architecture](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/ui/02_player_view_architecture.md), and [Space and Surface Operations](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/player/space_and_surface_operations.md).
 
-## Expected feedback loop
+## Responsibility boundary and expected feedback loop
 
-1. Luna base and deployed robots produce real operational state.
+The post-landing sequence has two connected responsibilities:
+
+1. **Manager-led deployment and initial operations:** after settlement initialization and inventory handoff, the AI Manager directs deployment of the approved equipment and initial robot work through the verified application path. This is an owner requirement; the precise Manager/V2/service orchestration and runtime ownership are not assumed by this task.
+2. **Satellite-mediated operational feedback:** operational state and results are reported and communicated through the supported GCC satellite path. The report/command path must respect modeled delay and store-forward behavior.
+
+Trace the feedback stages as distinct events, without assuming the Manager's execution location:
+
+1. Luna base and deployed/operating robots produce real persisted operational state.
 2. The base creates a status report from that state.
 3. The report is queued/prepared and transmitted over the satellite communications path.
-4. Earth receives the report after the modeled communication delay/store-forward process.
-5. The AI Manager reads and processes the received report.
+4. The intended receiving endpoint receives the report after the modeled communication delay/store-forward process.
+5. The AI Manager reads and processes the received report through the supported context/runtime.
 6. The AI Manager assesses the base and robot state and records an operational decision.
-7. A task assignment or instruction is sent to the relevant base/robot through the supported command path.
+7. A task assignment or instruction is delivered through the supported command path, respecting the same communications boundary where applicable.
 8. The robot executes work and records progress, completion, or failure.
 9. The base produces a subsequent report reflecting the outcome.
 
@@ -42,7 +51,7 @@ Report generation, transmission, receipt, AI Manager consumption, command delive
 - Trace the existing within-system communications model, satellite radio/relay capabilities, message queues, routing, delay, store-forward behavior, and any current report/telemetry concepts.
 - Verify how a Luna base or settlement can identify its operational state and the status of its robots, equipment, power, inventory, and tasks.
 - Inspect existing AI Manager entry points and services. Determine which existing manager/operational-manager paths can consume reports, make decisions, assign work, and record outcomes. Distinguish production call paths from Rake/teaching/test-only paths.
-- Determine whether the AI Manager runs in an Earth-side context, what information it can access, and how command/assignment delivery is represented. Do not assume a remote manager can read local Luna records directly without a communication step.
+- Determine where the AI Manager runs for the post-landing deployment responsibility and for the later report-driven feedback loop. These may be different contexts or stages; verify actual runtime and communications boundaries. Do not assume Earth-side execution, direct access to Luna-local records, or instantaneous command delivery.
 - Trace robot task assignment, task execution, battery use, and persisted outcomes. Identify the smallest sample task suitable for the demonstrator using existing robot capabilities.
 - Identify the minimum report fields needed for source, destination, asset/base identity, event/report identity, creation time, transmission/receipt/processing times, delivery state, operational observations, and report freshness. Treat this as a proposed information checklist, not an approved schema.
 - Establish what logs currently prove and what structured events are missing. Recommend a traceable event chain without inventing event producers or duplicating state.
@@ -53,7 +62,7 @@ Report generation, transmission, receipt, AI Manager consumption, command delive
 
 The report should define the minimum verifiable loop, including:
 
-- a real base status report generated from persisted simulation state;
+- evidence that post-landing Manager responsibility begins after settlement initialization and directs approved equipment deployment from inventory (cross-reference the bootstrap/Manager handoff review for the orchestration mechanism);\n- a real base status report generated from persisted simulation state;
 - an observable transmission through the satellite path;
 - a distinct Earth receipt event;
 - evidence that the AI Manager consumed the received report;
@@ -66,7 +75,7 @@ Identify which steps are already supported, which are only partially implemented
 
 ## Boundaries
 
-- This task assumes deployment readiness is being handled separately. Do not repeat the HLT launch/orbit/landing or inventory-to-active-unit audit; cross-reference its findings.
+- This task does not repeat the HLT launch/orbit/landing or inventory-to-active-unit audit; cross-reference those findings. It must, however, preserve the owner-required fact that Manager takes responsibility for equipment deployment after landing and settlement initialization. Do not assume the Rake or a pre-Manager V2 pass deploys all equipment.
 - Do not implement a new report bus, message broker, AI Manager framework, robot task queue, or full relay network.
 - Do not broaden the scope to a continuous strategic governor or global simulation-clock redesign.
 - Do not change AI Manager strategy, policy, autonomy authority, or player command permissions.
