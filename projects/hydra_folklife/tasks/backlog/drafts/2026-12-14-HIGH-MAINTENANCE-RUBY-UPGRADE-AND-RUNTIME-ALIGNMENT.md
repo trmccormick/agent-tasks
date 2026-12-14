@@ -159,8 +159,8 @@ Read that file first for the full comparison evidence. This task implements the 
 |---|---------------------|-------------|
 | 1 | `Dockerfile` | Ruby image, system packages, JEMALLOC fix, ImageMagick guard |
 | 2 | `Dockerfile.dev` | Same as #1 |
-| 3 | `hydra/Gemfile` | Ruby version, fiddle→benchmark, active-fedora fork, blacklight pin |
-| 4 | `hydra/Gemfile.lock` | Regenerate via bundle install inside Docker after Gemfile changes |
+| 3 | `hydra/Gemfile` | Ruby version, independently justified `fiddle`/`benchmark` dependency changes if needed, ActiveFedora fork, Blacklight pin |
+| 4 | `hydra/Gemfile.lock` | Update via constrained `bundle install`; preserve unrelated locked dependencies and explain material diff |
 | 5 | `docker-compose.dev.local.yml` | fcrepo image, Solr version, remove memcached service |
 | 6 | `docker-compose.prod.local.yml` | fcrepo image, Solr version, remove memcached service |
 
@@ -346,7 +346,7 @@ curl -f http://localhost:3002/
 ```bash
 docker-compose -f docker-compose.dev.local.yml config --services
 docker-compose -f docker-compose.prod.local.yml config --services
-docker logs folklife 2>&1 | grep -i 'memcache\\|dalli' | head -5
+docker logs folklife 2>&1 | grep -Ei 'memcache|dalli' | head -5
 ```
 **Expected:** Neither effective service list contains a Memcached service, and application logs show no Memcached/dalli errors. Retain pre-change reference/configuration search evidence as well.
 
