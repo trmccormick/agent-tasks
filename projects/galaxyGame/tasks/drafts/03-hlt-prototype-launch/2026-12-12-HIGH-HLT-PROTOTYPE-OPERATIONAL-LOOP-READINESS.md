@@ -62,7 +62,8 @@ Report generation, transmission, receipt, AI Manager consumption, command delive
 
 The report should define the minimum verifiable loop, including:
 
-- evidence that post-landing Manager responsibility begins after settlement initialization and directs approved equipment deployment from inventory (cross-reference the bootstrap/Manager handoff review for the orchestration mechanism);\n- a real base status report generated from persisted simulation state;
+- evidence that post-landing Manager responsibility begins after settlement initialization and directs approved equipment deployment from inventory (cross-reference the bootstrap/Manager handoff review for the orchestration mechanism);
+- a real base status report generated from persisted simulation state;
 - an observable transmission through the satellite path;
 - a distinct receipt event at the verified receiving endpoint (Earth-side only if the architecture confirms that location);
 - evidence that the AI Manager consumed the received report;
