@@ -444,7 +444,7 @@ Derive the Fedora REST URL and authentication requirements from Folklife's actua
 ```bash
 curl -f http://localhost:3002/
 ```
-Compare the application response and exact Fedora object retrieval, Solr query/result count, and Blacklight route/query/result captured in Test 0. Report differences. Re-check Solr core STATUS and inspect startup logs for core initialization/load errors. A passing HTTP route alone is insufficient. Use existing data/routes only. Do not write/index an object unless the human authorized a throwaway round trip; otherwise record that behavior as untested.
+Compare the application response and exact Fedora object retrieval, Solr query/result count, and Blacklight route/query/result captured in Test 0. Report differences. Re-check Solr core STATUS and inspect startup logs for core initialization/load errors. If an existing document-processing, PDF/derivative, or CSV/export path is available, exercise one representative existing path and record the result; do not create fixtures or new test frameworks. A passing HTTP route alone is insufficient. Use existing data/routes only. Do not write/index an object unless the human authorized a throwaway round trip; otherwise record that behavior as untested.
 
 ### Test 11 — Verify Memcached is absent from effective configuration and runtime
 Capture full `docker-compose -f <file> config` and `config --services` output for both Compose files before and after edits. Search effective configuration for `memcache`, `memcached`, `depends_on`, `links`, host environment references, and `dalli`; record `docker ps -a` to identify any old/orphaned Memcached container. Search application/config/scripts/env and dependency manifests. Verify application startup configuration; an empty log grep alone is not proof of non-use. Do not delete an orphan container without human approval.
@@ -466,7 +466,7 @@ Capture full `docker-compose -f <file> config` and `config --services` output fo
 | 11 | Application and the same representative Fedora retrieval, Solr query, and Blacklight search work relative to the pre-change baseline; Solr core initializes | Test 0/Test 10 baseline comparison plus core STATUS and startup logs |
 | 12 | All pre-existing working-tree changes are preserved and no target-file overlap was overwritten | Recorded pre-change status/diffs compared with final state |
 | 13 | No commits or pushes made | Before/after `git rev-parse HEAD` is identical; working changes remain uncommitted |
-| 14 | Ruby 3.4 bundled-gem usage is checked and any added dependency is justified | Rails version, requires/usage scan for `base64`, `bigdecimal`, `csv`, `drb`, `mutex_m`, `observer`, `getoptlong`, and relevant existing path check |
+| 14 | Ruby 3.4 bundled-gem usage is checked and any added dependency is justified | Rails version, requires/usage scan for `base64`, `bigdecimal`, `csv`, `drb`, `mutex_m`, `observer`, `getoptlong`, and one existing document-processing/CSV/derivative path if available |
 | 15 | ImageMagick policy is applied and effective in the built image | ImageMagick version, policy-file path, `identify -list policy`, PDF coder availability, and disk limit evidence |
 | 16 | Existing Fedora, Solr, and Postgres data is protected before upgraded services start | Verified backup/snapshot evidence or explicit human disposable-data waiver |
 | 17 | Repository-wide old-version references are accounted for | Recorded search results for `3.3.5`, `6.4.0`, `9.5.0`, and `fedora6`; out-of-scope edits require approval |
