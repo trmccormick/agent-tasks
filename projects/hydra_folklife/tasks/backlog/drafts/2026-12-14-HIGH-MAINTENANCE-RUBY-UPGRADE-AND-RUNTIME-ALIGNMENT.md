@@ -537,13 +537,27 @@ Task lifecycle movement in `agent-tasks` is governed by the Agent Dispatch Inter
 - **Review confirmation**: independent reviewer assesses evidence; human inspects uncommitted working tree and runtime results.
 - **PR target**: none in this task; no commit or push.
 
+## Independent Draft Review History
+
+This task follows the staged external-review sequence. Each reviewer receives the current draft revision; the task is updated between review stages. The shared `TASK_TEMPLATE.md` and `REVIEW_AGENT_GUIDE.md` are maintained as standing references in the relevant review workspace and should not be repeatedly re-uploaded when already available there.
+
+| Stage | Review outcome | Disposition / follow-up |
+|---|---|---|
+| Copilot — initial technical review | GO WITH REQUIRED CHANGES | Required findings were incorporated into the revised draft. |
+| Perplexity — second technical review | REVISE | The original review identified 17 findings. The draft was revised to address its actionable findings, including baseline checks, data safeguards, runtime verification, lockfile controls, and review/dispatch boundaries. |
+| Gemini — third technical review | Pending | Review this current draft revision after the human pulls it. Do not treat earlier review results as applying automatically to this revision. |
+
+**Review boundary:** These are draft-specification reviews only. Reviewers must follow the shared review guide and their agent-specific instructions, use GO / REVISE / STOP, distinguish evidence from assumptions, and must not execute the task, edit repository files, dispatch agents, commit, push, promote, or authorize implementation. A reviewer disposition does not replace human review or the designated final readiness check.
+
+**Current handoff:** Gemini review is next. The human will provide the exact commit hash for the pulled revision with the review request. Keep this task in `tasks/backlog/drafts/` with `status: draft` until the normal review and readiness workflow is complete.
+
 ## Progress / Resume
 
 Update this block at session closeout if work stops before completion.
 
 - **Done so far**: Draft specification only; no Folklife implementation has been authorized or performed.
-- **Next step**: Complete independent technical review of this revised draft, then human review and designated final readiness check.
-- **Last verified fact (with command)**: Task, TASK_TEMPLATE.md, REVIEW_AGENT_GUIDE.md, and project README were read at agent-tasks revision `e84097711b3ac355ad791fc353596d588d208711`; private Folklife repository facts remain unverified.
+- **Next step**: Human pulls this updated draft and sends its exact commit to Gemini for the third technical review; then reconcile Gemini findings, conduct human review, and use the designated final readiness check.
+- **Last verified fact (with command)**: This draft was updated on the agent-tasks default branch to record the Copilot → Perplexity → Gemini review sequence and the next Gemini handoff. Private Folklife repository facts remain unverified.
 - **Local-only commits**: N/A — no Folklife repository changes.
 - **Owning session / window label**: planning/revision session.
 
