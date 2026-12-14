@@ -1,5 +1,5 @@
 ---
-status: backlog
+status: completed
 resume: false
 priority: CRITICAL
 type: bug-fix
@@ -304,11 +304,11 @@ N/A — this is a one-line syntax fix per file. No pre-implementation synthesis 
 
 *Updated by the session whenever it stops before the task is finished (SESSION_CLOSEOUT.md section 2a).*
 
-- **Done so far:**
-- **Next step:**
-- **Last verified fact (with command):**
-- **Local-only commits (`git log --oneline origin/main..HEAD`):**
-- **Owning session / window label:**
+- **Done so far:** Task completed. The missing `end` was already fixed in commit `0f779b37` (`fix(rails-8.1): complete serialize migration for JSON columns (claims models)`). Both files verified: syntax OK, constants load correctly.
+- **Next step:** Close out task — move to completed/ in agent-tasks repo.
+- **Last verified fact (with command):** `docker exec web ruby -c /home/galaxy_game/app/models/claims/claim_denial.rb` → Syntax OK; `docker exec web bash -c 'unset DATABASE_URL && RAILS_ENV=test bin/rails runner "puts Claims::ClaimDenial.name; puts Claims::ClaimPayout.name"'` → both names printed.
+- **Local-only commits (`git log --oneline origin/main..HEAD`):** See agent-tasks repo for task lifecycle commit.
+- **Owning session / window label:** 2026-12-13 CRITICAL BUG FIX — Restore Claims Model Syntax
 
 ---
 
