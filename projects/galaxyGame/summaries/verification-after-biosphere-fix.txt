@@ -1,0 +1,54 @@
+[1;34mINFO [0m 2026-12-13T03:58:05.191Z pid=14077 tid=bul: Sidekiq 8.1.8 connecting to Redis with options {size: 10, pool_name: "internal", url: "redis://redis:6379/1"}
+
+SettlementDeploymentService — location retention regression
+  retains the settlement location after deployment and unit creation (FAILED - 1)
+  does not re-parent the location when a unit is created with the same celestial body (FAILED - 2)
+
+Failures:
+
+  1) SettlementDeploymentService — location retention regression retains the settlement location after deployment and unit creation
+     Failure/Error:
+       create(:celestial_location,
+              celestial_body: celestial_body,
+              name: 'Mare Tranquillitatis',
+              coordinates: '-0.68763, 23.47297')
+
+     ActiveRecord::RecordInvalid:
+       Validation failed: Coordinates must be in format '00.00°N/S 00.00°E/W'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/evaluation.rb:15:in 'FactoryBot::Evaluation#create'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/strategy/create.rb:14:in 'block in FactoryBot::Strategy::Create#result'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/strategy/create.rb:11:in 'FactoryBot::Strategy::Create#result'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/factory.rb:53:in 'FactoryBot::Factory#run'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/factory_runner.rb:31:in 'block in FactoryBot::FactoryRunner#run'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/factory_runner.rb:30:in 'FactoryBot::FactoryRunner#run'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/strategy_syntax_method_registrar.rb:28:in 'block in FactoryBot::Syntax::Methods#define_singular_strategy_method'
+     # ./spec/services/settlement_deployment_location_retention_spec.rb:9:in 'block (2 levels) in <top (required)>'
+     # ./spec/services/settlement_deployment_location_retention_spec.rb:47:in 'block (2 levels) in <top (required)>'
+
+  2) SettlementDeploymentService — location retention regression does not re-parent the location when a unit is created with the same celestial body
+     Failure/Error:
+       create(:celestial_location,
+              celestial_body: celestial_body,
+              name: 'Mare Tranquillitatis',
+              coordinates: '-0.68763, 23.47297')
+
+     ActiveRecord::RecordInvalid:
+       Validation failed: Coordinates must be in format '00.00°N/S 00.00°E/W'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/evaluation.rb:15:in 'FactoryBot::Evaluation#create'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/strategy/create.rb:14:in 'block in FactoryBot::Strategy::Create#result'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/strategy/create.rb:11:in 'FactoryBot::Strategy::Create#result'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/factory.rb:53:in 'FactoryBot::Factory#run'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/factory_runner.rb:31:in 'block in FactoryBot::FactoryRunner#run'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/factory_runner.rb:30:in 'FactoryBot::FactoryRunner#run'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/strategy_syntax_method_registrar.rb:28:in 'block in FactoryBot::Syntax::Methods#define_singular_strategy_method'
+     # ./spec/services/settlement_deployment_location_retention_spec.rb:9:in 'block (2 levels) in <top (required)>'
+     # ./spec/services/settlement_deployment_location_retention_spec.rb:77:in 'block (2 levels) in <top (required)>'
+
+Finished in 7.66 seconds (files took 18.96 seconds to load)
+2 examples, 2 failures
+
+Failed examples:
+
+rspec ./spec/services/settlement_deployment_location_retention_spec.rb:42 # SettlementDeploymentService — location retention regression retains the settlement location after deployment and unit creation
+rspec ./spec/services/settlement_deployment_location_retention_spec.rb:73 # SettlementDeploymentService — location retention regression does not re-parent the location when a unit is created with the same celestial body
+

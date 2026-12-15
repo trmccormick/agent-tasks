@@ -1,0 +1,142 @@
+# ACDA Draft Work Plan and Sequence
+
+**Last updated:** 2026-12-03  
+**Project:** ACDA Portal — `wvulibraries/hydra_acda_portal_public`  
+**Application branch for immediate maintenance:** `develop`  
+**Task state:** All files in this directory are drafts. Nothing here is approved for dispatch until Tracy explicitly approves it.
+
+This README is the sequencing authority for the draft tasks in this directory. Read it with the project `status.md` and `NEEDS_REVIEW.md`. The wiki remains the source for project purpose, domain rules, architecture intent, and decisions; task files should stay focused on executable work.
+
+## Staffing and ownership
+
+Praneeth Byna's last day was Monday, 2026-11-30. Tracy is currently the sole developer responsible for backend, infrastructure, dependency, integration, migration, and release work. Two frontend developers are available for some related work.
+
+Plan accordingly:
+- Keep backend and infrastructure work sequential and small enough for one developer to review and integrate safely.
+- Delegate only bounded frontend tasks with clear pages/components, expected behavior, responsive/accessibility requirements, and visual acceptance criteria.
+- Suitable frontend work may include search/browse presentation, responsive layout, thumbnail display, accessibility, and isolated CSS/JavaScript/view changes.
+- Do not assign Ruby/Rails upgrades, Docker/CI, database changes, Bulkrax, background-job integration, Solr indexing, data migration, or release/deployment decisions to frontend developers.
+- Do not assume the frontend developers are full-time on ACDA or available concurrently; confirm capacity before assigning work.
+- Tracy retains integration, architecture, data integrity, security, and release approval.
+
+## Required sequence
+
+### 1. Ruby runtime rollout — owner-reported complete (2026-12-03)
+
+The owner confirms DevOps applied the ACDA Ruby `3.3.14` runtime update to both development and production VMs. Do not dispatch a task to repeat the runtime change. The intended tracked files were `Dockerfile`, `Dockerfile.dev`, and `hydra/Gemfile`; capture exact deployed commit/image identifiers from DevOps if needed for a future audit.
+
+The ignored `hydra/Gemfile.lock` remains a separate open issue. Do not force-add it or assume that a successful VM rollout resolves clean-clone build reproducibility. ACDA uses PostgreSQL, not MySQL; do not apply Library Directory's MySQL update to this project.
+
+### 2. Audit and update dependencies on the existing Rails 7 baseline
+
+The Ruby runtime rollout is complete according to the owner. Proceed with baseline/dependency review only after confirming the deployed `develop` commit and the actual dependency-resolution source; keep the ignored lockfile policy as a separate decision.
+- Establish the actual Rails version and dependency state on `develop`.
+- Review direct and transitive gems for security advisories, supported versions, and Rails 7 compatibility.
+- Separate urgent security fixes from routine upgrades and incompatible modernization changes.
+- Review CI and Docker dependency-resolution behavior.
+- Investigate the ignored lockfile policy before changing it; see the matching open item in `NEEDS_REVIEW.md`.
+- Update and test dependencies in controlled groups. Do not combine this with a Rails major-version upgrade.
+
+Draft task: [Rails 7 gem security and compatibility audit](2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md).
+
+### 3. Re-establish the modernization branch baseline
+
+Only after immediate runtime/dependency maintenance is stable:
+- Re-fetch current remote branch tips.
+- Compare `develop`, `main`, and `feature/postgres-migration` using current SHAs.
+- Review commits and file changes since the prior review.
+- Identify which migration work is complete, partial, stale, or superseded.
+- Do not merge, rebase, force-push, or reconcile branches until Tracy approves a specific plan.
+
+Draft: [Reconcile PostgreSQL migration branch](2026-11-30-HIGH-RECONCILE-POSTGRESQL-MIGRATION-BRANCH-WITH-MAIN.md).
+
+### 4. Validate the ActiveRecord and Bulkrax foundation
+
+Once branch state is confirmed, work through the migration-dependent tasks in this order:
+1. ActiveRecord model and Bulkrax factory tests.
+2. Identifier assignment and uniqueness/integrity.
+3. Bulkrax non-Hyrax upgrade and ACDA-specific import/export validation.
+4. Downstream import processing, job triggers, retries, and failure handling.
+5. Legacy URL, preview, thumbnail, and media-processing behavior.
+6. Solr access-control synchronization.
+7. PostgreSQL/ActiveStorage migration integrity and cutover readiness.
+
+These tasks depend on the actual migration branch and code state. Reconfirm each objective against the code before dispatch; the draft priority labels do not override this sequence.
+
+### 5. Delegate bounded frontend work when a concrete need is verified
+
+The public portal UX documentation draft is not itself an implementation task. After reviewing the current UI and any outstanding handoff notes, create or revise a narrowly scoped frontend task only where there is a confirmed user-facing need. Potential areas include:
+- Search and browse result presentation.
+- Responsive behavior and accessibility.
+- Thumbnail and media presentation.
+- Isolated view, CSS, or JavaScript improvements.
+
+Keep frontend tasks independent of the backend migration where possible. Do not assign speculative redesign or framework migration work.
+
+### 6. Complete documentation and architecture review
+
+Documentation drafts can proceed when they support current work and do not block maintenance. Verify facts against code and primary sources; record unresolved questions in `NEEDS_REVIEW.md`. Do not run a parallel rewrite of all wiki pages.
+
+The preferred direction is a standalone Blacklight discovery application. Spotlight is conditional only if a demonstrated need for curated exhibit authoring emerges. Keep this settled direction intact in documentation.
+
+### 7. Defer Rails 8 and production cutover planning
+
+Rails 8 evaluation is later work, after the current Rails 7 baseline and the PostgreSQL/ActiveRecord modernization state are understood. Do not fold Rails 8 into the current gem maintenance task.
+
+Production data migration, cutover, and deployment require separate validation and explicit approval. No draft in this directory authorizes production operations.
+
+## Draft inventory and disposition
+
+| Draft | Planned position | Notes |
+|---|---|---|
+| `2026-11-30-HIGH-RECONCILE-POSTGRESQL-MIGRATION-BRANCH-WITH-MAIN.md` | Sequence 3 | Recheck remote SHAs before acting |
+| `2026-11-30-HIGH-ACTIVERECORD-MODEL-AND-BULKRAX-FACTORY-TESTS.md` | Sequence 4.1 | Depends on confirmed migration branch |
+| `2026-11-30-HIGH-IDENTIFIER-ASSIGNMENT-AND-UNIQUENESS.md` | Sequence 4.2 | Verify against current model and import path |
+| `2026-11-30-HIGH-BULKRAX-NON-HYRAX-UPGRADE-AND-VALIDATION.md` | Sequence 4.3 | Required regardless of architecture research |
+| `2026-12-03-HIGH-POST-IMPORT-JOB-RELIABILITY.md` | Sequence 4.4 | Verify import-triggered jobs, retries, and failure handling |
+| `2026-11-30-HIGH-RESTORE-LEGACY-URL-PREVIEW-AND-THUMBNAIL-BEHAVIOR.md` | Sequence 4.5 | Confirm current media pipeline first |
+| `2026-11-30-HIGH-SOLR-ACCESS-CONTROL-INDEX-SYNCHRONIZATION.md` | Sequence 4.6 | Verify model callbacks/indexing behavior |
+| `2026-11-30-HIGH-POSTGRESQL-MIGRATION-INTEGRITY-AND-CUTOVER-READINESS.md` | Sequence 4.7 | No cutover without explicit approval |
+| `2026-11-30-HIGH-ARCHITECTURE-OPTIONS-BULKRAX-BLACKLIGHT-SEEKLIGHT.md` | Sequence 6 / revise | Narrow to maintenance options; retain standalone Blacklight, Spotlight conditional, Seeklight only if confirmed |
+| `2026-11-30-HIGH-DOCUMENTATION-ARCHITECTURE-AND-MODERNIZATION-HISTORY.md` | Sequence 6 | Verify current branch facts and history |
+| `2026-11-30-HIGH-DOCUMENTATION-PARTNER-CSV-INGESTION-AND-ASSET-PROCESSING.md` | Sequence 6 | Document full pipeline, not just Bulkrax |
+| `2026-11-30-MEDIUM-DOCUMENTATION-MAP-PUBLIC-PORTAL-USER-EXPERIENCE.md` | Sequence 5/6 | Documentation only; not a frontend implementation task |
+| `2026-11-30-MEDIUM-DOCUMENTATION-VERIFY-PROJECT-HISTORY-AND-EDUCATIONAL-MISSION.md` | Sequence 6 | Lower priority than runtime and dependency work |
+| `2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md` | Sequence 2 | Next maintenance candidate; verify deployed Ruby baseline and lockfile/dependency-resolution behavior first |\n| `2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md` | Sequence 0 / separate UI track | Pre-existing visible overlap; investigate actual cause before fixing; not assumed to be a Rails/Propshaft regression |
+
+## Approved task placement
+
+The drafts directory is `tasks/backlog/drafts/`; tasks here remain unapproved and are not dispatchable. After an independent review returns GO and Tracy explicitly approves the move, place a standalone approved task in `tasks/backlog/current/` and change its YAML status from `draft` to `backlog`.
+
+Do not create an ACDA phase/workstream folder just to categorize an individual task. If future ACDA work genuinely requires several related tasks to be dispatched and deployed in a defined sequence, first establish a workstream folder with a `README.md` defining its purpose, scope, prerequisites/dependencies, dispatch order, and deployment/release sequence or checkpoints. Until then, `current/` is the approved default.
+
+The shared rules in `../../../../../rules/GUARDRAILS.md` Rule 12 and the repository-level `../../../../../TASK_TEMPLATE.md` govern the common lifecycle; this README supplies ACDA's project-specific ordering and staffing constraints.
+
+## Task lifecycle and safety
+
+- All files in this directory remain `draft` until Tracy approves them.
+- Activate at most one backend/infrastructure task at a time.
+- Use the established task lifecycle and move task files with Git rather than copying them.
+- Before dispatch, verify task assumptions against the current application branch and update the task if code has changed.
+- Keep local development-only changes separate from approved runtime/dependency changes.
+- Preserve unresolved decisions in `NEEDS_REVIEW.md`; do not silently resolve historical conflicts.
+- No production deployment, destructive data operation, branch rewrite, or migration cutover without explicit approval.
+
+
+## 2026-12-03 runtime rollout reconciliation
+
+The Ruby 3.3.14 update is no longer a pending implementation/deployment step. Owner confirmation says DevOps applied it to both ACDA VMs. The next active planning priority is the Rails 7 gem audit. The lockfile ignore/build-context question remains open, and ACDA's PostgreSQL architecture remains separate from Library Directory's MySQL maintenance.
+
+
+### 0. Pre-existing public record-page UI defect — document and investigate
+
+Before assigning unrelated modernization work, retain the owner-reported record-page overlap as a separately tracked UI issue. The supplied screenshot shows record metadata (notably Contributing Institution) extending underneath the right-hand Chicago citation panel.
+
+Draft: [Record-page citation layout overlap](2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md).
+
+This is a pre-existing issue, not a confirmed Rails/Propshaft regression. Reproduce it and inspect the actual view/grid/CSS before choosing a fix. It may be suitable for bounded frontend work after capacity is confirmed. Keep it separate from dependency, database, and deployment work.
+
+
+## 2026-12-04 draft review reconciliation
+
+The original record-page citation overlap draft received a Stage 1 `REVISE` disposition for missing required task-template sections and ambiguity around reported prior work. It was replaced with `2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md`, which restores the required dispatch interface, draft governance sections, readiness checklist, review/commit gates, stop conditions, dependencies, progress/resume, completion report, and handoff summary. The ChicagoCitationService sanitization change is explicitly labeled as reported prior work, not the unresolved layout fix. The revised task remains a draft and requires an independent re-review; it has not been approved for dispatch.

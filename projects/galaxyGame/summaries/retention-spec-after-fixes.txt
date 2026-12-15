@@ -1,0 +1,66 @@
+[1;34mINFO [0m 2026-12-13T14:26:00.853Z pid=14415 tid=aj3: Sidekiq 8.1.8 connecting to Redis with options {size: 10, pool_name: "internal", url: "redis://redis:6379/1"}
+
+SettlementDeploymentService — location retention regression
+  retains the settlement location after deployment and unit creation (FAILED - 1)
+  does not re-parent the location when a unit is created with the same celestial body (FAILED - 2)
+
+Failures:
+
+  1) SettlementDeploymentService — location retention regression retains the settlement location after deployment and unit creation
+     Failure/Error:
+       settlement = create(:base_settlement,
+                           name: 'Test Outpost',
+                           settlement_type: :outpost,
+                           location: location,
+                           owner: player)
+
+     ArgumentError:
+       Settlement::BaseSettlement model aliases `base_units`, but `base_units` is not an attribute. Use `alias_method :units, :base_units` or define the method manually.
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/decorator/new_constructor.rb:9:in 'FactoryBot::Decorator::NewConstructor#new'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/decorator.rb:14:in 'FactoryBot::Decorator#send'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/decorator.rb:10:in 'FactoryBot::Decorator#method_missing'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/configuration.rb:23:in 'block in FactoryBot::Configuration#initialize'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/attribute_assigner.rb:55:in 'BasicObject#instance_exec'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/attribute_assigner.rb:55:in 'FactoryBot::AttributeAssigner#build_class_instance'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/attribute_assigner.rb:14:in 'FactoryBot::AttributeAssigner#object'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/evaluation.rb:10:in 'FactoryBot::Evaluation#object'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/strategy/create.rb:11:in 'FactoryBot::Strategy::Create#result'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/factory.rb:53:in 'FactoryBot::Factory#run'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/factory_runner.rb:31:in 'block in FactoryBot::FactoryRunner#run'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/factory_runner.rb:30:in 'FactoryBot::FactoryRunner#run'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/strategy_syntax_method_registrar.rb:28:in 'block in FactoryBot::Syntax::Methods#define_singular_strategy_method'
+     # ./spec/services/settlement_deployment_location_retention_spec.rb:44:in 'block (2 levels) in <top (required)>'
+
+  2) SettlementDeploymentService — location retention regression does not re-parent the location when a unit is created with the same celestial body
+     Failure/Error:
+       settlement = create(:base_settlement,
+                           name: 'Test Outpost 2',
+                           settlement_type: :outpost,
+                           location: location,
+                           owner: player)
+
+     ArgumentError:
+       Settlement::BaseSettlement model aliases `base_units`, but `base_units` is not an attribute. Use `alias_method :units, :base_units` or define the method manually.
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/decorator/new_constructor.rb:9:in 'FactoryBot::Decorator::NewConstructor#new'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/decorator.rb:14:in 'FactoryBot::Decorator#send'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/decorator.rb:10:in 'FactoryBot::Decorator#method_missing'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/configuration.rb:23:in 'block in FactoryBot::Configuration#initialize'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/attribute_assigner.rb:55:in 'BasicObject#instance_exec'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/attribute_assigner.rb:55:in 'FactoryBot::AttributeAssigner#build_class_instance'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/attribute_assigner.rb:14:in 'FactoryBot::AttributeAssigner#object'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/evaluation.rb:10:in 'FactoryBot::Evaluation#object'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/strategy/create.rb:11:in 'FactoryBot::Strategy::Create#result'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/factory.rb:53:in 'FactoryBot::Factory#run'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/factory_runner.rb:31:in 'block in FactoryBot::FactoryRunner#run'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/factory_runner.rb:30:in 'FactoryBot::FactoryRunner#run'
+     # /usr/local/bundle/gems/factory_bot-6.7.0/lib/factory_bot/strategy_syntax_method_registrar.rb:28:in 'block in FactoryBot::Syntax::Methods#define_singular_strategy_method'
+     # ./spec/services/settlement_deployment_location_retention_spec.rb:74:in 'block (2 levels) in <top (required)>'
+
+Finished in 2.42 seconds (files took 19.71 seconds to load)
+2 examples, 2 failures
+
+Failed examples:
+
+rspec ./spec/services/settlement_deployment_location_retention_spec.rb:42 # SettlementDeploymentService — location retention regression retains the settlement location after deployment and unit creation
+rspec ./spec/services/settlement_deployment_location_retention_spec.rb:73 # SettlementDeploymentService — location retention regression does not re-parent the location when a unit is created with the same celestial body
+
