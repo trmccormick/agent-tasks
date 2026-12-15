@@ -3,24 +3,30 @@
 **Status:** Draft organization; tasks are not dispatched.
 
 This phase separates the StarSim output-contract tests from the procedural-
-generation quality work. SPEC-04 and the required StarSim stabilization are
-the current foundation priority. The owner has separately selected the
-equipment naming pass already underway; that existing assignment may finish
-without opening additional JSON/blueprint tasks. Do not infer permission for
-more parallel work from agent availability. The owner selects the next piece
-according to deployment needs.
+generation quality work. SPEC-04 review and task closeout are complete; the
+task is recorded under `tasks/completed/2026-12/`. This does not make every
+remaining StarSim audit or stabilization idea active. HLT Prototype
+deployment/operations is the current owner-directed priority, and SPEC-04 is
+not its blocker. The owner has separately selected the equipment naming pass
+already underway; that existing assignment may finish without opening
+additional JSON/blueprint tasks. Do not infer permission for more parallel
+work from agent availability. The owner selects the next piece according to
+deployment needs.
 
 ## Intent and sequence
 
-**SPEC-04 is the final API/output-contract task. After its human-review gate,
-complete the required StarSim stabilization work before moving the deployment
-sequence on to the prototype Rake.** Do not automatically continue or expand
-the JSON/blueprint workstream in parallel. The already-selected equipment
-naming pass is an existing assignment; any additional Phase 02 work requires
-the owner's explicit selection. Claude is expected to coordinate the
-StarSim work with Qwen executing the assigned task when available. Once the
-generator corrections are settled, review and adjust StarSim setup to use the
-existing Astronomy provider clients. Their isolated specs exist, but live-provider
+**SPEC-04 was the final API/output-contract task in this series; its review is
+complete and its task file is recorded as completed under
+`tasks/completed/2026-12/`.** The task's implementation closeout is recorded in
+the live completed task; this documentation update does not independently
+verify test execution or generator behavior. SPEC-04 is not a prerequisite or
+current blocker for HLT Prototype deployment/operations. Do not automatically
+continue or expand the JSON/blueprint workstream in parallel. The
+already-selected equipment naming pass is an existing assignment; any
+additional Phase 02 work requires the owner's explicit selection. Any further
+StarSim work is selected separately according to deployment need. Once
+selected generator corrections are settled, review and adjust StarSim setup
+to use the existing Astronomy provider clients. Their isolated specs exist, but live-provider
 compatibility and consumer integration remain unverified; validate the clients
 rather than treating them as production-ready or recreating them. That setup review must also check compatibility
 with the updated material files and conventions being developed in the JSON
@@ -44,8 +50,9 @@ Generator tuning improves future output; surveying can refine existing systems. 
 - **SPEC-01 — Helper + procedural path:** completed.
 - **SPEC-02 — Template path:** completed.
 - **SPEC-03 — Hybrid identifiers:** completed.
-- **SPEC-04 — Hybrid preservation:** draft, next; human review gate required
-  before promotion or dispatch.
+- **SPEC-04 — Hybrid preservation:** completed; review and task closeout are
+  recorded. The live task is at
+  `tasks/completed/2026-12/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md`.
 
 SPEC-01..04 are the output-contract/API-facing test series. Keep their scope
 separate from the generator-quality tasks. SPEC-04 remains tests-only and its
@@ -79,7 +86,7 @@ they are not an autonomous dispatch queue. The owner selects the next StarSim
 piece. Do not start the next listed audit or derived task automatically just
 because the preceding item is complete or an agent becomes available.
 
-1. **SPEC-04 — hybrid seed preservation:** final human review and readiness gate remain outstanding. SPEC-01, SPEC-02, and SPEC-03 are completed; SPEC-04 is tests-only and remains separate from generator implementation.
+1. **SPEC-04 — hybrid seed preservation:** completed; its review and task closeout are recorded in the completed task file. SPEC-01 through SPEC-04 are the output-contract/API-facing test series and remain separate from generator-quality work.
 2. **Hydrosphere composition-generation audit:** existing draft in this folder. Reassess procedural, hybrid/seed-completion, and accretion behavior against current source and completed schema findings.
 3. **Hydrosphere `state_distribution` contract audit:** existing read-only draft in this folder. Verify readers, shape/units, and meaning before deciding whether any implementation or documentation change is warranted.
 4. **Generator corrections:** derive bounded fix tasks only from SPEC-04 failures and the two audits. Do not create a broad generator refactor or assume every historical concern is still present.
@@ -113,9 +120,9 @@ task remains a draft until reviewed and explicitly promoted. The owner selects
 the next StarSim item based on the agreed deployment needs. Agents must not
 pull deferred audits or adjacent tasks forward because they have availability.
 Agent availability can change scheduling only when the owner explicitly
-directs a different bounded piece of work. SPEC-04 and the
-bounded StarSim sequence remain the current StarSim focus; do not add deferred
-work or start overlapping tasks merely because an agent is available. Keep durable
+directs a different bounded piece of work. SPEC-04 review/closeout is complete
+and is not the current HLT blocker. Do not add deferred work or start
+overlapping tasks merely because an agent is available. Keep durable
 design decisions in the project’s authoritative documentation; keep task
 files bounded to their specific work.
 
@@ -125,8 +132,9 @@ files bounded to their specific work.
 Current StarSim implementation/stabilization work is underway. Coordinate against that work and do not dispatch overlapping changes to the same generator paths or shared files. The existing generator drafts remain the planning record; reconcile their scope with the current implementation handoff before any further dispatch.
 
 The existing generator drafts are retained, unexecuted work—not an automatic
-dispatch queue. After SPEC-04 passes its final human-review gate, the owner
-selects the next StarSim item from the agreed deployment need:
+dispatch queue. SPEC-04's review and task closeout are complete; any further
+StarSim item is selected by the owner according to deployment need and is not
+a prerequisite to the active HLT Prototype work:
 
 1. Reassess the hydrosphere composition-generation audit using the completed
    composition-schema findings as reference. Keep the investigation/decision
