@@ -86,7 +86,38 @@ After each substantive review round:
 
 Do not turn every reviewer preference into a global rule. Separate established requirements, evidence-backed recommendations, and proposed changes awaiting human agreement.
 
-## 6. Relationship to operational documentation
+## 6. First-round reviewer skills and session configurations
+
+The first independent technical-review round uses reviewer-specific preparation in addition to the shared review prompt. These are part of the review system and should be maintained and evaluated alongside the written workflow.
+
+### Perplexity — Project reference configuration
+
+- Perplexity's first-round role is the first independent, non-repository-aware technical/specification review in the applicable project sequence.
+- Its reviewer setup uses the configured Perplexity Project and its reference files. Treat this as a Project-level configuration, not as proof that a standalone `SKILL.md` is installed.
+- The Project references should support assessment of template fit, task completeness and clarity, scope, acceptance criteria, dependencies, technical assumptions, feasibility, documentation contradictions, and ambiguity.
+- Before each review, confirm the existing Perplexity session can access the current task package and its configured reference materials. Reusing an existing session does not prove that its references or attachments are current.
+- Record upload, context-length, or other session limitations as an inability to complete the review, not as a technical disposition.
+
+### Gemini — `draft-task-review` Skill
+
+- Gemini's role is an independent technical/specification review after mandatory findings from the preceding reviewer have been incorporated.
+- The reusable Skill is named `draft-task-review` and has a `SKILL.md` entry point with bundled references, including `TASK_TEMPLATE.md` and `REVIEW_AGENT_GUIDE.md`.
+- Those bundled references are procedural aids. They may be stale and must never silently replace the current root template or current project guide required in the review package.
+- The Skill's preflight must verify that the exact Gemini session can load the Skill and mandatory references. It must report what was loaded and pause if required material is unavailable or cannot be reconciled with the current shared source.
+- Initial testing demonstrated the value of this safeguard: the Skill paused rather than treating its dated bundled copies as verified current project artifacts.
+
+### Shared skill/configuration safeguards
+
+1. Skill or Project configuration access is a preflight check, separate from the actual task review.
+2. Check the exact session being used. Do not infer installed skills, Project references, or permissions from the provider/model name or another session.
+3. Identify each reviewer-specific setup by its actual name and type: installed Skill, Project reference configuration, or ordinary prompt/template. Do not call all of them Skills.
+4. Record the skill/configuration version or reference state when available, and note whether mandatory references were loaded.
+5. Always supply or directly access the current task, root `TASK_TEMPLATE.md`, and current project guide as required by the shared review procedure. Bundled copies are not substitutes.
+6. Continue testing these first-round setups against real review assignments. Record observed failures, successful safeguards, and needed changes here; update the corresponding skill/configuration and operational prompt only when the evidence supports a change.
+
+**Repository-location note:** The Perplexity Project configuration and Gemini Skill bundle were not present as files in the `agent-tasks` main-branch tree when this section was added. This wiki records their names and operational roles without inventing repository links or implying those external/session-managed resources are versioned here. The shared supplied-package prompt remains [`prompts/templates/TASK_COMPLIANCE_REVIEW.md`](../../prompts/templates/TASK_COMPLIANCE_REVIEW.md), and its skill preflight requirements are also reflected in [`docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md`](../reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md).
+
+## 7. Relationship to operational documentation
 
 - `rules/GUARDRAILS.md` — cross-project execution and authority constraints.
 - `REVIEW_AGENT_GUIDE.md` — reviewer responsibilities, evidence standards, and review authority.
