@@ -138,8 +138,11 @@ Draft location for this project: `projects/galaxyGame/tasks/drafts/rails-8.1-com
 **Last Updated**: 2026-12-13
 
 ## Context
-Rails 8.1 compatibility work (Rails 8.1.4.1, not 8.2) on GalaxyGame branch `upgrade/rails-8.2`, reviewed at `6f7491cf`. The branch name is a label only.
-Evidence: `projects/galaxyGame/summaries/2026-12-13-REVIEW-RAILS-8.1-COMPATIBILITY.md`. Sequence and shared boundaries: `projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/README.md`.
+Rails 8.1 compatibility work only (branch Gemfile: Rails `~> 8.1.4`, Ruby `3.4.13`) on GalaxyGame branch `upgrade/rails-8.2`. The branch name is a label only; no Rails 8.2 compatibility is claimed.
+
+The December 13 runtime review was performed at `6f7491cf`; it is historical evidence, not a fresh runtime verification of the current tip. The current branch tip was verified as `0f779b372dfa20432cdb0c0f87aefa13e66fbf8d` on 2026-12-14. Static inspection at that tip confirms all 13 declarations listed below remain present. Runtime behavior and targeted specs must be re-verified against the current branch before this task can be considered complete.
+
+Evidence: `projects/galaxyGame/summaries/2026-12-13-REVIEW-RAILS-8.1-COMPATIBILITY.md`. Current sequence and shared boundaries: `projects/galaxyGame/tasks/drafts/rails-8.1-compatibility/README.md`.
 
 ## 🔴 REVIEW GATE — STOP BEFORE COMMITTING (MANDATORY)
 
@@ -180,7 +183,7 @@ Confirming a command in an agent's own approval prompt counts as authorization o
 Runtime: confirmed for `PlayerContract` and `InsurancePolicy` (first failing column reported). The other 7 declarations were not reached; failure there is inferred. All 13 columns were confirmed as `json`. From the 7.0.10 source this predates the upgrade.
 
 ## Files Involved
-All under `galaxy_game/app/models/`. Line numbers are at `6f7491cf`.
+All under `galaxy_game/app/models/`. The following line numbers were rechecked at branch tip `0f779b37` on 2026-12-14.
 
 | File | Lines | Attributes |
 |---|---|---|
@@ -224,13 +227,14 @@ New targeted specs under `galaxy_game/spec/models/` (none exist for these models
 Only after the review gate above. Host git only, specific files only, never `git add .`. No new branches or pull requests.
 
 ## Dependencies
-**Blocked by**: 2026-12-13-CRITICAL-BUG-FIX-RESTORE-CLAIMS-MODEL-SYNTAX (claims files only)
+**Prerequisite satisfied**: `2026-12-13-CRITICAL-BUG-FIX-RESTORE-CLAIMS-MODEL-SYNTAX` is completed. Its fix is present in branch commit `0f779b37`; the claims files now parse. Do not treat this task as blocked by Task 1.
+**Blocked by**: none
 **Blocks**: none
-**Related tasks**: 2026-12-13-CRITICAL-BUG-FIX-RESTORE-CLAIMS-MODEL-SYNTAX
+**Related tasks**: `2026-12-13-CRITICAL-BUG-FIX-RESTORE-CLAIMS-MODEL-SYNTAX` (completed prerequisite)
 
 ## Workstream / Phase Context
-**Phase folder**: `projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/`
-**Phase README**: `projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/README.md`
+**Workstream folder**: `projects/galaxyGame/tasks/drafts/rails-8.1-compatibility/`
+**Workstream README**: `projects/galaxyGame/tasks/drafts/rails-8.1-compatibility/README.md`
 **Feature branch**: `upgrade/rails-8.2` (existing)
 **Base/integration branch**: `main`
 
