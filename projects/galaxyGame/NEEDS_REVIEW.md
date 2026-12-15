@@ -1358,3 +1358,15 @@ Addendum (b) says the Prototype's solar frame and compact panels are "installed 
 **Scope and constraints**: This is a review and capability-validation item only. It does not authorize application changes, agent-runner changes, task lifecycle changes, or edits to `SESSION_CLOSEOUT.md`. Haiku remains a premium planning/orchestration option; Claude and ChatGPT can review and help define durable workflow documentation. Qwen's suitability as a local planner remains unproven until the experiment is run.
 
 **Status**: OPEN — schedule for review on 2026-12-14. No permanent workflow changes authorized.
+
+## Addendum 2026-12-14 (Claude review): EAP code does not yet match the wiki
+
+Status: FINDING, read-only; extends the 2026-12-05 entry "Market bootstrap / EAP pricing notes" (parked, LOW). Code read at `galaxygame` main `24bc606` (may be stale on the Rails 8 branch), not run. Nothing was changed.
+
+**Already settled (no new decision):** `docs/wiki/markets/markets_eap_and_peg.md` (last changed 2026-12-11) states the plan: Earth-side value from blueprint or catalog price, then BOM rollup, then mass-based last resort; EAP = that value + route transport; the refining factor must be removed from EAP. The 12-05 entry records the same order.
+
+**Not yet in code (VERIFIED by reading):** `Tier1PriceModeler#calculate_eap` still applies a refining factor and has no BOM or mass path; `MissionPlannerService` (about L717) applies one too; three launch costs disagree (1,320 USD/kg, 544.22 USD/kg, config about 100 GCC/kg to Luna, and only the config feeds EAP); `determine_category` never returns `specialized`; `in_situ_refueling_available?` is always false.
+
+**Task:** none found in `tasks/review` or `tasks/backlog/drafts` implements this (searched for Tier1PriceModeler, calculate_eap, refining factor, BOM rollup). Draft written: `2026-12-14-MEDIUM-REFACTOR-EAP-EARTH-PRICE-BOM-AND-TRANSPORT-ALIGNMENT.md`.
+
+**Why it matters now:** methane and N2 delivered from the Venus and Titan harvesters are valued at EAP. With current config, methane EAP at Luna is about 101.5 GCC/kg (CALCULATED: 1.5 spot + 100 transport). The Mk2 and Mk3 tank boil-off targets hold under any of the three launch costs.
