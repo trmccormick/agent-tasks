@@ -1205,3 +1205,34 @@ Adds to the open questions above; no template or guardrail change is authorized 
 
 
 **Initial capability-test evidence added 2026-12-13**: Qwen reports that Explore was dispatched twice for the directory-convention investigation, but both large outputs (~9 KB) were written to transient files and were not directly readable by the planning session. Qwen then performed sequential independent verification and reported 112 Markdown files under `tasks/drafts/` and 1 under `tasks/backlog/drafts/`, identifying the documented-versus-used path discrepancy. The report was saved locally as `~/scratch/qwen_test2.md` (5,367 bytes, 105 lines, per Qwen). This provides initial evidence of dispatch, independent verification, and synthesis, but does not establish successful raw-result handoff, concurrency, implementation-task decomposition, branch execution, review routing, or end-to-end completion. Treat the findings as reported pending independent repository review.
+
+---
+
+### 2026-12-14 — Persistent cross-repository agent access in VS Code
+
+**What happened**: Agents frequently request permission to access another repository when their current VS Code workspace is open in a different repository. For example, an agent working in a project repository needs to read or update coordination files in `agent-tasks`, resulting in repeated folder-access prompts. This interrupts task deployment and coordination across projects.
+
+The previous approach used a symlink at `galaxyGame/docs/new_agent/` pointing to the `agent-tasks` repository. That indirection appeared to confuse agents about repository boundaries and file ownership. Recent experience suggests that opening VS Code directly in `agent-tasks` works better for planning, review, and task-lifecycle work, but agents still need reliable access to application repositories when dispatched work requires them.
+
+**Observed in**: Cross-repository agent workflow, including GalaxyGame planning and final-readiness review. This affects all projects using `agent-tasks` and may affect local and premium agents operating through VS Code.
+
+**What I already checked**:
+- **VERIFIED**: `agent-tasks` is the shared coordination repository for all projects.
+- **VERIFIED**: `projects/agent-tasks/README.md` currently documents `galaxyGame/docs/new_agent/` as a symlink to the canonical repository and instructs agents to use the canonical `agent-tasks` path.
+- **OBSERVED**: Opening VS Code directly in `agent-tasks` worked for the recent Qwen planning-session final-readiness check.
+- **REPORTED**: Repeated permission prompts occur when an agent needs to access a repository folder outside its current workspace.
+- **NOT YET VERIFIED**: Whether the repeated prompts originate from VS Code workspace trust, a specific agent extension/model host, filesystem permissions, or a combination of these.
+
+**What needs a second opinion**:
+1. Can VS Code and its supported agent environments be configured to grant persistent access to the local `agent-tasks` repository without repeated folder-access approvals?
+2. Would a multi-root VS Code workspace containing `agent-tasks` and the active application repository provide a reliable solution?
+3. Can local Ollama agents, GitHub premium agents, Claude, and other supported agents use the same repository-access convention?
+4. Which permissions are controlled by VS Code workspace trust, the agent extension, the model host, or filesystem permissions?
+5. Should `agent-tasks` be the default coordination workspace for planning, task review, dispatch, and promotion, with application repositories added when needed?
+6. Should the existing `docs/new_agent/` symlink convention be retired after a replacement is verified?
+7. How can persistent file access be provided without granting blanket authority to execute arbitrary commands, commit, push, or modify unrelated repositories?
+
+**Priority**: HIGH — repeated access prompts interrupt the shared agent deployment workflow across projects.
+
+**Status**: OPEN. Review the actual VS Code and agent permission mechanisms and recommend the smallest model-independent access convention. Do not change agent permissions, remove the existing symlink, or rewrite workflow guidance until the proposed approach has been reviewed and approved.
+
