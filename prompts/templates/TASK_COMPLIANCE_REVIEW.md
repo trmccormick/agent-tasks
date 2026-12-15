@@ -30,13 +30,22 @@ REVIEWER AND ASSIGNMENT
 APPLICATION REPOSITORY CONTEXT — PROVIDED, NOT VERIFIED
 The repository names, branch, paths, and any source-state descriptions above are coordinator-supplied context. You do not have repository access in this review. Do not try to retrieve files by commit hash, browse GitHub, or imply that you inspected the live repository. Do not claim to have verified branch contents, code, paths, tests, runtime behavior, or current Git state.
 
+SESSION SKILL PREFLIGHT — SEPARATE FROM REVIEW PACKAGE
+- Assigned skill: [EXACT SKILL NAME / NONE]
+- Preflight status: [COMPLETED IN THIS SESSION / NOT COMPLETED]
+- Before review, check this exact session's installed skills and load the assigned skill's instructions and mandatory bundled references. Report exactly what was loaded. Do not infer access from provider/model name, another session, or an earlier check.
+- If an assigned skill or mandatory reference is unavailable, STOP and tell the coordinator.
+- A pre-dispatch status check confirms skill access only; it is not the task review.
+
+**Critical distinction:** Skill-bundled references are procedural resources for using the skill. They are not automatically the current project files required below. A bundled `TASK_TEMPLATE.md` or review guide does not satisfy a requirement for the current root template or current project guide. Verify each required artifact independently.
+
 REVIEW PACKAGE — THREE ATTACHED FILES
-The coordinator has attached:
+The required current review artifacts are:
 1. The complete draft task under review.
 2. The applicable root TASK_TEMPLATE.md.
-3. The applicable project guide: [PROJECT GUIDE PATH].
+3. The applicable current project guide: [PROJECT GUIDE PATH].
 
-These three attachments are the complete required review package. Read all three. If any is missing, unreadable, or incomplete, stop and ask the coordinator for it. Do not substitute a filename, URL, commit hash, earlier conversation, or memory for the actual attachment.
+For this supplied-package-only assignment, the coordinator must actually attach all three. Verify each attachment individually. If any is missing, unreadable, or incomplete, STOP and ask for it. Do not claim a file was attached because the prompt names it, because a skill bundle contains a file with the same name, or because it appeared in a prior status check/conversation. Do not substitute a filename, URL, commit hash, memory, or bundled skill reference for a missing current artifact.
 
 The attachments were taken from one identified source revision for coordinator-side consistency. Optional provenance note for the coordinator only: [PACKAGE REVISION OR "NOT RECORDED"]. This is not a retrieval instruction and does not expand your access.
 
@@ -124,7 +133,9 @@ Be specific and concise. Cite section headings or quote short identifying phrase
 ## Coordinator checklist
 
 - [ ] Confirm the project guide's approved reviewer sequence and whether this reviewer is eligible for this project.
-- [ ] Confirm the reviewer session is actually supplied-package-only; do not infer access from the product or model name.
+- [ ] Confirm the actual access profile and assigned skill(s) for this exact reviewer session; do not infer them from product/model name or another session.
+- [ ] If a skill is assigned, complete its preflight and verify mandatory bundled references are readable.
+- [ ] Treat skill-bundled references as procedural resources, not substitutes for current task/template/project-guide artifacts.
 - [ ] Attach exactly the complete draft task, root TASK_TEMPLATE.md, and applicable project guide.
 - [ ] For a later round, include the prior review report and a finding-by-finding revision summary in the prompt; verify the revised task is the attachment.
 - [ ] Fill every bracketed field and remove unused alternatives.
