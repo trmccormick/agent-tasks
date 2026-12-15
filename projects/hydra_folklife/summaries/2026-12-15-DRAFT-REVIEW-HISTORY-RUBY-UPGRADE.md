@@ -4,8 +4,8 @@
 **Project repository:** `trmccormick/agent-tasks`  
 **Review record created:** 2026-12-15  
 **Task blob SHA at reconciliation start:** `10aa21dd092fe15ef1fcc068bea59a7a82df3780`  
-**Final reconciled task blob SHA:** `6391c73f8c1cf2fa5e6d023fca0f4a7f539d94ad`  
-**Final task update commit:** `d69be8855d30ff4ce6175fddd2f7e59f17934023`  
+**Final reconciled task blob SHA:** `494dd7235a3357dd42aa7e4f8a02686ab89b22d1`  
+**Final task update commit:** `d713a46550eeed36e6cdae35c941591899e12dcf`  
 **Implementation status:** Draft only; no Folklife application changes, promotion, or dispatch authorized.
 
 ## Revision identity and evidence boundary
