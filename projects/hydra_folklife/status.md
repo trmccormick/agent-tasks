@@ -14,7 +14,7 @@ Hydra Folklife is a legacy WVU Hydra Head being maintained temporarily while col
 
 - **Active implementation task:** None verified in `tasks/active/`.
 - **Current priority:** Complete the review/readiness process for the narrowly scoped Ruby/runtime alignment draft; do not dispatch implementation until the required human approval and final-readiness gate are complete.
-- **Draft task:** `tasks/backlog/drafts/2026-12-14-HIGH-MAINTENANCE-RUBY-UPGRADE-AND-RUNTIME-ALIGNMENT.md` — status remains `draft`; no Folklife implementation is authorized by its existence.
+- **Ruby/runtime alignment task:** The 2026-12-15 review-history record identifies `tasks/backlog/drafts/2026-12-14-HIGH-MAINTENANCE-RUBY-UPGRADE-AND-RUNTIME-ALIGNMENT.md` as `draft`. However, that exact task path returned NOT_FOUND when checked during creation of this status file. Treat the review-history record as historical evidence only; locate and verify the current task file and revision before any further review, promotion, or dispatch.
 - **Read-only runtime comparison:** Reported complete and now recorded under `tasks/completed/`. Its original direct placement in `backlog/current/` was a workflow error; the retrospective correction is documented rather than claiming an `active/` transition that did not occur.
 - **Application repositories:** No Folklife application changes, commits, pushes, or deployments were made as part of the read-only comparison or its lifecycle reconciliation.
 
@@ -42,7 +42,7 @@ The closeout records that Qwen reported completing the read-only comparison with
 
 ## Next action
 
-Resume the Ruby/runtime alignment draft's final review/readiness workflow. Confirm the current task revision and review record, complete the human review and designated repository-aware final check, and only then seek explicit approval before promotion or implementation dispatch.
+First reconcile the Ruby/runtime alignment task's current location and revision against its review-history record; the recorded draft path was not retrievable during this status update. Once the canonical task file is located, resume its required human review and designated repository-aware final-readiness workflow. Do not promote or dispatch until explicit approval.
 
 ## Project records
 
