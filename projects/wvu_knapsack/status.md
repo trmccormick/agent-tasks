@@ -1,5 +1,5 @@
 # WVU Libraries Knapsack — Project Status & Task Tracking
-**Last Updated:** 2026-11-05 — ✅ GEM VERSION DRIFT FIXED; v7.1.3 running; underlying Solr collection mismatch in 7.2.0 identified (code bug, not data); snapshot taken; testing strategy clarified
+**Last Updated:** 2026-12-15 — Planning handoff recorded at `handoffs/chatgpt-free-web/2026-12-15-planning-CLOSEOUT.md`; prior 2026-11-05 status is historical and requires reconciliation against parent, submodule, Notch8, and deployed state.
 
 ---
 
