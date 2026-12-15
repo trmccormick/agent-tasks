@@ -20,7 +20,8 @@
 5. **Draft paths remain in place during review.** The task stays in `tasks/backlog/drafts/` with `status: draft` through all review rounds and the human final-pass handoff. Do not demand premature path rewrites. The designated final checker updates every path reference to the approved post-promotion location as part of promotion.
 6. **Follow project-specific review order.** The project guide may define a sequential reviewer workflow. Do not send a later-round review until all mandatory findings from the preceding round have been incorporated into the draft and verified.
 7. **Reviewers are read-only**, whatever their session permits.
-8. **Pick the ACCESS PROFILE by what the session can do**, not by model name. If the agent turns out to have less access than expected, it says so and uses Block B.
+8. **Route local agents to local checkouts first.** All pulled/cloned repositories are under `~/Documents/git/` on every laptop. A local agent should inspect the exact local checkout directly; do not use an attachment-only prompt just because the repository is private. External reviewers without private-repository access use Block B.
+9. **Pick the ACCESS PROFILE by the actual session environment.** Do not infer local filesystem access from a model name. If the expected local checkout is missing/unreadable, report the exact path and use Block B only if the human chooses that fallback.
 
 ## Access profiles (confirm per session; never infer from model name)
 
@@ -29,7 +30,7 @@
 | Repository-read | Can open specified GitHub paths and inspect named branch/commit | Block A |
 | Repository-read/write | Can read and write GitHub; review remains strictly read-only | Block A + write lock |
 | Supplied-package-only | Cannot access repository in this session | Block B |
-| Local workspace | Can inspect a local checkout | Adapt Block A; record exact checkout, branch, commit, and working-tree state |
+| Local workspace | Local agent running in the user's development environment | Use Block C; inspect the checkout under `~/Documents/git/` and record resolved path, branch, commit, and working-tree state |
 
 These are access profiles, not model categories. Ollama models, web agents, and GitHub Copilot models may fit different profiles in different sessions. Copilot offers multiple models; premium availability is controlled by Tracy. Never assume a particular model is available.
 
@@ -156,6 +157,19 @@ Use Block A, then append:
 
 ```text
 WRITE LOCK: Your session may allow writing to the repository. You are not authorized to. Do not create, edit, commit, push, open pull requests, or move any file, including the draft under review and any review artifact. Returning the report as chat text is the only permitted output. If you believe a change is needed, state it as a recommended correction in the report.
+```
+
+### Block C — local checkout session
+
+```text
+ACCESS: You are running as a local agent in the user's development environment. The user's Git repositories are cloned/pulled under ~/Documents/git/ on every laptop.
+- Resolve the current home directory and inspect the exact local checkout: ~/Documents/git/agent-tasks/ and ~/Documents/git/[PROJECT_REPOSITORY]/. Do not hard-code an absolute home path from another laptop.
+- Read the draft task, root TASK_TEMPLATE.md, and applicable project guide directly from the current local agent-tasks checkout. Read relevant project files directly from the corresponding local application checkout when the review requires them.
+- Before reviewing, report the resolved absolute checkout paths, current branch, HEAD commit, and git status --short for each checkout. Identify any uncommitted changes that affect the files being reviewed.
+- Treat the current local files as primary evidence. Do not ask the coordinator to attach files that are already available in the checkout.
+- Do not assume the checkout matches origin or another machine. State whether you checked remotes/fetch state; do not fetch, pull, switch branches, or modify files unless separately authorized.
+- If an expected checkout or required file is genuinely missing/unreadable, report the exact path and stop that repository-dependent portion. Do not silently fall back to stale attachments.
+- Review remains read-only: do not edit, create, move, commit, push, or dispatch.
 ```
 
 ### Block B — supplied-package-only session

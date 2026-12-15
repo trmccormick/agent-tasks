@@ -24,8 +24,9 @@ The human has already reviewed this task and is now sending it to you for the fi
 DO NOT ask the human to approve the move again after a successful check. Do not treat this as a new review round or implementation dispatch.
 
 ASSIGNMENT
-- Agent-tasks repository and local checkout: [AGENT_TASKS_CHECKOUT]
-- Project repository and local checkout: [PROJECT_CHECKOUT]
+- Shared local repository root on every laptop: `~/Documents/git/`
+- Agent-tasks repository and local checkout: [RESOLVED_ABSOLUTE_PATH_UNDER_DOCUMENTS_GIT/agent-tasks]
+- Project repository and local checkout: [RESOLVED_ABSOLUTE_PATH_UNDER_DOCUMENTS_GIT/PROJECT_REPOSITORY]
 - Project name: [PROJECT]
 - Draft task path: [EXACT_DRAFT_TASK_PATH]
 - Intended destination: [EXACT_DESTINATION — normally the project's tasks/backlog/current/]
@@ -36,6 +37,7 @@ ASSIGNMENT
 FINAL-PASS PROCEDURE
 
 1. Establish the evidence
+   - All local Git checkouts are under `~/Documents/git/` on every laptop. Resolve the current machine's home directory and verify the supplied absolute paths point to those checkouts; do not assume an absolute path from another laptop.
    - Confirm both checkout locations, branches, current commits, and working-tree state.
    - Confirm the exact task exists at the stated draft path and has YAML status: draft.
    - Read the task in full, TASK_TEMPLATE.md, rules/GUARDRAILS.md, PLANNING_AGENT_SESSION_START.md, and the relevant project README/SESSION_GUIDANCE/status.md.

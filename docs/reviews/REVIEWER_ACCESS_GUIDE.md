@@ -8,6 +8,19 @@ Choose the access profile from the capabilities available in the specific sessio
 
 Access to repository files and ability to execute commands are separate capabilities. A reviewer may be able to read GitHub without a terminal, or run commands in a local checkout without being able to inspect GitHub. Record both independently when relevant.
 
+## Local checkout convention
+
+For local agents running on the user's laptops, use the local checkout as the primary source. All repositories pulled/cloned for this workflow are kept under `~/Documents/git/` on every laptop.
+
+- Resolve the current home directory and use `~/Documents/git/<repository-name>/`; examples include `~/Documents/git/agent-tasks/` and `~/Documents/git/<application-repository>/`.
+- Give the local agent exact paths to the task, template, project guide, and any relevant project files beneath those checkouts.
+- Do not hard-code one laptop's absolute home path. Expand `~` on the current machine and report the resolved absolute path.
+- Inspect branch, HEAD commit, and working-tree status before review. State whether findings came from committed files or uncommitted local changes; do not imply synchronization with origin unless checked.
+- Assume a local review agent can inspect the local repositories when it is running in the user's local development environment. If it cannot, report the exact failed path and explain the limitation before switching to supplied files.
+- Do not send local agents an attachment-only prompt merely because the repository is private. Private-repository restrictions apply to external reviewers without authenticated access, not to local agents with the checkout.
+
+External/web reviewers who cannot access the private repository use the supplied-files profile and must receive the required attachments. Keep those two prompt paths distinct.
+
 ## Access profiles
 
 | Actual session access | How the reviewer works | Evidence boundary |
