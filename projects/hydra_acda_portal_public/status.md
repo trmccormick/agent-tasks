@@ -1,5 +1,5 @@
 # ACDA Portal — Project Status & Task Tracking
-**Last Updated:** 2026-12-15 — Planning handoff recorded at `handoffs/chatgpt-free-web/2026-12-15-planning-CLOSEOUT.md`; prior 2026-12-03 status is historical and branch/deployment details require re-verification.
+**Last Updated:** 2026-12-15 — Critical Dependabot security follow-up draft recorded; see `tasks/backlog/drafts/2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md`. Alert details have not yet been inspected.
 **Repository:** https://github.com/wvulibraries/hydra_acda_portal_public  
 **Current maintenance branch:** `develop`  
 **Modernization branch under separate review:** `feature/postgres-migration`
@@ -307,3 +307,13 @@ A template-compliant draft records the observed behavior, evidence boundary, inv
 - `tasks/backlog/drafts/2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md`
 
 The screenshot establishes the visible overlap but not its technical cause. Reproduction and inspection of the actual record-page markup, Bootstrap layout, and CSS are required before selecting a fix. Keep this issue separate from dependency maintenance and PostgreSQL/ActiveRecord modernization. No application code or production deployment was changed as part of documenting it. The initial draft received a Stage 1 REVISE disposition and was replaced with a template-compliant revision on 2026-12-04; the revised draft still requires independent re-review.
+
+
+## Critical Dependabot security follow-up — 2026-12-15
+
+GitHub's push output after `407f71d..5fcaa8e` on `main` reported **two high-severity Dependabot vulnerabilities** on the repository default branch. The alerts have not yet been inspected; affected packages, advisory IDs, dependency paths, and fixed versions are unknown. The push notification does not establish that the latest commit introduced either finding.
+
+A critical-priority draft was created at:
+`tasks/backlog/drafts/2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md`
+
+The task remains a draft for later review and scheduling. No remediation, dependency changes, or deployment have been started. Keep this alert-specific work distinct from the broader Rails 7 dependency audit while coordinating to avoid duplicated inventory.
