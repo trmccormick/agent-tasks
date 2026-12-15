@@ -81,14 +81,14 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 ---
 
-## 🟡 DRAFT STATUS NOTE (for tasks in tasks/drafts/)
+## 🟡 DRAFT STATUS NOTE (for tasks in tasks/backlog/drafts/)
 
 **This section applies ONLY if status: draft above.**
 
 This task is in draft status and awaiting independent review and the human's final review. It has NOT yet been approved for promotion or dispatch.
 
 **Current State**: In `tasks/backlog/drafts/rails-8.1-compatibility/` (committed only when the human directs)  
-**Next Step**: Independent review → human final review → final-pass handoff to the designated checker → checker verifies and promotes on PASS to `tasks/backlog/rails-8.1-compatibility/` by default, or to the applicable documented workstream/phase folder  
+**Next Step**: Independent review → human final review → final-pass handoff to the designated checker → checker verifies and promotes on PASS to `tasks/backlog/drafts/rails-8.1-compatibility/` by default, or to the applicable documented workstream/phase folder  
 **Do NOT dispatch implementation** until the designated checker has completed the authorized final pass and the task is in its approved backlog location with `status: backlog`. Approval does not itself dispatch or move the task to `active/`; it remains in backlog until the human dispatches it.
 
 See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
@@ -127,7 +127,7 @@ After review agent has returned assessment:
 
 **Task is NOT READY for promotion or implementation dispatch until all checkboxes are completed.**
 
-Draft location for this project: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/`. Promotion target: `projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/`.
+Draft location for this project: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/`. Promotion target: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/`.
 
 ---
 
@@ -140,7 +140,7 @@ Draft location for this project: `projects/galaxyGame/tasks/backlog/drafts/rails
 
 ## Context
 Rails 8.1 compatibility work (Rails 8.1.4.1, not 8.2) on GalaxyGame branch `upgrade/rails-8.2`, reviewed at `6f7491cf`. The branch name is a label only.
-Evidence: `projects/galaxyGame/summaries/2026-12-13-REVIEW-RAILS-8.1-COMPATIBILITY.md`. Sequence and shared boundaries: `projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/README.md`.
+Evidence: `projects/galaxyGame/summaries/2026-12-13-REVIEW-RAILS-8.1-COMPATIBILITY.md`. Sequence and shared boundaries: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/README.md`.
 
 ## 🔴 REVIEW GATE — STOP BEFORE COMMITTING (MANDATORY)
 
@@ -251,8 +251,8 @@ Only after the review gate above. Host git only, specific files only, never `git
 **Related tasks**: none
 
 ## Workstream / Phase Context
-**Phase folder**: `projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/`
-**Phase README**: `projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/README.md`
+**Phase folder**: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/`
+**Phase README**: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/README.md`
 **Feature branch**: `upgrade/rails-8.2` (existing)
 **Base/integration branch**: `main`
 
