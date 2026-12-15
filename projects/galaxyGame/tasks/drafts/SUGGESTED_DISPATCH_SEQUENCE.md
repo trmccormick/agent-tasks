@@ -1,7 +1,7 @@
 # Suggested Dispatch Sequence
 
 **Status:** Owner-controlled planning record — not an autonomous dispatch queue  
-**Last reconciled:** 2026-12-09
+**Last reconciled:** 2026-12-14
 
 This document records the current owner-directed development progression. It does not authorize task promotion, dispatch, or implementation. The owner chooses the next piece of work according to the needs of the deployment sequence.
 
@@ -17,14 +17,11 @@ This document records the current owner-directed development progression. It doe
 
 ## Current owner-directed progression
 
-### 1. Finish SPEC-04 and the required StarSim work
+### 1. HLT Prototype deployment and operations — active priority
 
-SPEC-04's human review/readiness gate remains the first StarSim checkpoint. After that gate, finish the required StarSim stabilization work already defined in `01-starsim-stabilization/README.md`.
+The owner-directed active priority is the HLT Prototype deployment/operations path. Continue the selected mission, profile, equipment, blueprint, operational-data, and manifest work needed to make the prototype deployable. This is the current priority; it does not mean the prototype Rake is ready to run.
 
-- Keep SPEC-04 within its tests-only hybrid-preservation scope.
-- Keep StarSim work focused on the selected stabilization needs and the existing implementation.
-- Do not pull deferred terrain, small-body population, wormhole, or unrelated work outside the selected StarSim scope into the active work without a demonstrated deployment dependency and owner direction.
-- The intended current coordination is Claude working on the selected StarSim scope with Qwen executing the assigned task when available. This is an assignment arrangement, not authorization for extra tasks.
+SPEC-04 review and task closeout are complete. The live task is recorded at `projects/galaxyGame/tasks/completed/2026-12/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md`. It is not the current HLT blocker. Any requested Claude final review is a separate optional closeout, not a gate on HLT deployment. Further StarSim work remains owner-selected and must not be inferred from this sequence.
 
 ### 2. Complete the required equipment blueprints and data
 
@@ -35,9 +32,9 @@ The prototype requires real, usable equipment blueprints and operational data be
 - Reconcile manifest identifiers and mission references after the relevant naming decisions and blueprint definitions are settled.
 - Do not start every item in the Phase 02 README or treat the full JSON review list as an automatically parallel work queue. The owner selects the next required item.
 
-### 3. Run the HLT Prototype Rake after the hardware gate
+### 3. Run the HLT Prototype Rake only after the hardware and mission gates
 
-The Phase 03 Rake is the directed integrated validation of the prototype mission. Its entry conditions are:
+The Phase 03 Rake is the directed integrated validation of the prototype mission. It is not asserted ready by this planning update. Its entry conditions remain:
 
 - required equipment blueprints and operational data are complete and reviewed;
 - the manifest references the finalized item identifiers;
