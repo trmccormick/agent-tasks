@@ -81,14 +81,14 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 ---
 
-## 🟡 DRAFT STATUS NOTE (for tasks in tasks/drafts/)
+## 🟡 DRAFT STATUS NOTE (for tasks in tasks/backlog/drafts/)
 
 **This section applies ONLY if status: draft above.**
 
 This task is in draft status and awaiting independent review and the human's final review. It has NOT yet been approved for promotion or dispatch.
 
 **Current State**: In `tasks/backlog/drafts/rails-8.1-compatibility/` (committed only when the human directs)  
-**Next Step**: Independent review → human final review → final-pass handoff to the designated checker → checker verifies and promotes on PASS to `tasks/backlog/rails-8.1-compatibility/` by default, or to the applicable documented workstream/phase folder  
+**Next Step**: Independent review → human final review → final-pass handoff to the designated checker → checker verifies and promotes on PASS to `tasks/backlog/drafts/rails-8.1-compatibility/` by default, or to the applicable documented workstream/phase folder  
 **Do NOT dispatch implementation** until the designated checker has completed the authorized final pass and the task is in its approved backlog location with `status: backlog`. Approval does not itself dispatch or move the task to `active/`; it remains in backlog until the human dispatches it.
 
 See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
