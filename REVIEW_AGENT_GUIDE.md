@@ -47,19 +47,21 @@ Planning, research, implementation, technical/specification review, Git-aware re
 
 ### Review Package (Required Before Review)
 
-Every draft review uses a **three-file package**. The three required artifacts must be available to you. If you have repository access, read them directly from the specified GitHub paths and commit; uploads are not required. If you do not have repository access, they must be attached or pasted:
+Every draft review uses a **three-file package**. The three required artifacts must be available to you. For a project with a maintained project guide, the package is:
 
 1. The complete draft task under review.
-2. `TASK_TEMPLATE.md`.
-3. This `REVIEW_AGENT_GUIDE.md`.
+2. The applicable `agent-tasks/TASK_TEMPLATE.md`.
+3. The applicable project guide (for GalaxyGame, `projects/galaxyGame/SESSION_GUIDANCE.md`).
 
-The request names the commit the copies came from, and the reviewer states that commit in the disposition. If any of these three artifacts is missing, ask for it. Do not review from memory or from a linked copy that cannot be confirmed.
+If a project has no applicable guide, use this `REVIEW_AGENT_GUIDE.md` as the third artifact instead. If you have repository access, read the required files directly from the specified GitHub paths and commit; uploads are not required. If you do not have repository access, they must be attached or pasted. The review prompt must carry the review procedure, evidence rules, and required report structure so the reviewer does not need a fourth uploaded file.
+
+The request names the agent-tasks commit the copies came from, and the reviewer states that commit in the disposition. If any required artifact is missing, ask for it. Do not review from memory or from a linked copy that cannot be confirmed.
 
 **No fourth reviewer-template upload is required.** The former external reviewer template at `docs/TASK_REVIEWER_TEMPLATE.md` contains useful prompt and report guidance, but its requirements are incorporated into this guide. Reviewers must use this guide's current procedure and GO/REVISE/STOP dispositions; do not require the separate template as an attachment or treat its older PASS-style verdicts as authoritative.
 
 #### Context to include in the review prompt (not additional uploads)
 
-The person dispatching the review should put the following concise context directly in the prompt when applicable:
+The person dispatching the review should put the following concise context directly in the prompt when applicable. The project guide is the third package artifact; do not routinely add a fourth project README or workstream README. Summarize any additional workstream-specific context in the prompt, or include a narrowly scoped supporting excerpt only when materially necessary:
 
 - **Task identification**: draft filename and path, agent-tasks repository, main application repository, and branch under review.
 - **Review objective**: one or two sentences explaining what the task proposes to do and why it was created.
