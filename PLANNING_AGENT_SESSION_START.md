@@ -46,6 +46,16 @@ Agents are described along **two independent dimensions**. Confusing them causes
 
 ---
 
+## Optional — Investigation subagents
+
+If this planning session will dispatch **read-only investigation subagents**, also read:
+
+`rules/SUBAGENT_POLICY.md` (provisional)
+
+Do not load that file for ordinary planning, drafting, or review work that does not use subagents.
+
+---
+
 ## Step 1 — Confirm your role and project
 
 You are assigned planning, coordination, review, research, or another bounded responsibility. The human will tell you the project and requested outcome. Responsibilities may overlap in one session when its actual capabilities, access, context, and authorization support it; use separate sessions when independence, context isolation, access, or capacity makes that materially better.

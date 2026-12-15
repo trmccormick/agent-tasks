@@ -78,6 +78,18 @@ Read the following in order (using the project name from Step 0a):
 
 If this is a **continuation of the existing session**, STEP 0 is already complete. Do not repeat startup reading. Continue from the current approved objective and the work already reviewed.
 
+---
+
+## Optional — Investigation subagents
+
+If this planning session will dispatch **read-only investigation subagents**, also read:
+
+`<agent-tasks>/rules/SUBAGENT_POLICY.md` (provisional)
+
+Do not load that file for ordinary planning, drafting, or review work that does not use subagents.
+
+---
+
 ## Step 1 — Confirm role and summarize startup reading
 
 You are a **local planning agent** or **local review agent**. 
