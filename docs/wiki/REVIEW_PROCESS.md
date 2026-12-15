@@ -70,6 +70,8 @@ These are patterns to actively check for and update as more reviews provide evid
 - **Workflow instructions drift:** task, template, review guide, and guardrails describe different paths, statuses, or approval authority.
 - **Evidence-free PASS claims:** a reviewer marks a check as passing without stating what was inspected.
 - **Premature advancement:** a reviewer GO is mistaken for human approval to promote or dispatch a task.
+- **Re-litigating a human-validated project choice:** a task or reviewer treats an already-created, pre-tested branch/configuration as a new candidate requiring approval because the supplied review package omits project history. Record the human-confirmed decision and its provenance in the task; have the repository-aware checker verify that the live peer repositories and target lockfile still use the same remote/ref/revision. Do not repeat completed creator validation or add a second approval gate. If live repository evidence conflicts with the reported choice, preserve both observations and stop for reconciliation.
+- **Non-convergent review rotation:** repeated full reviews keep generating new low-severity or optional findings after the governing workflow's re-check limit. Stop at the limit and ask the human to choose the direct lane or another explicit route; do not silently continue the rotation. Subsequent direct review should focus on the unresolved mandatory findings and repository-specific verification.
 
 These are review prompts, not assumptions that every task has each defect.
 
