@@ -52,9 +52,11 @@ Use when:
 
 Before dispatch:
 - Read the applicable project guide and follow its reviewer sequence and project-specific restrictions
-- Attach the three required files from one identified agent-tasks revision
+- Verify any skill assigned to the exact reviewer session and its mandatory bundled references before dispatch; a status check is not the review
+- Attach the three required current files from one identified agent-tasks revision (skill-bundled copies do not replace them)
 - Put repository and branch details in the prompt as coordinator-supplied context, not as instructions to fetch files
 - Paste the completed prompt into the reviewer chat; do not use commit hashes as a substitute for attachments
+- Verify each required attachment is actually present and readable; never describe a file as attached just because the prompt names it
 
 **Project-specific restriction:** GalaxyGame currently reserves Copilot for WVU/Samvera work. Its project guide controls that boundary; the generic template's reviewer list does not override it.
 
