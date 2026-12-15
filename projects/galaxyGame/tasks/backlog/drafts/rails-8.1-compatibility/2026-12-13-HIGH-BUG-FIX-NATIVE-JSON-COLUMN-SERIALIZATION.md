@@ -135,12 +135,12 @@ Draft location for this project: `projects/galaxyGame/tasks/backlog/drafts/rails
 **Priority**: HIGH
 **Type**: bug-fix
 **Created**: 2026-12-13
-**Last Updated**: 2026-12-13
+**Last Updated**: 2026-12-14
 
 ## Context
 Rails 8.1 compatibility work only (branch Gemfile: Rails `~> 8.1.4`, Ruby `3.4.13`) on GalaxyGame branch `upgrade/rails-8.2`. The branch name is a label only; no Rails 8.2 compatibility is claimed.
 
-The December 13 runtime review was performed at `6f7491cf`; it is historical evidence, not a fresh runtime verification of the current tip. The current branch tip was verified as `0f779b372dfa20432cdb0c0f87aefa13e66fbf8d` on 2026-12-14. Static inspection at that tip confirms all 13 declarations listed below remain present. Runtime behavior and targeted specs must be re-verified against the current branch before this task can be considered complete.
+The December 13 runtime review was performed at `6f7491cf`; it is historical evidence, not a fresh runtime verification of the current tip. The last recorded branch tip was `0f779b372dfa20432cdb0c0f87aefa13e66fbf8d` on 2026-12-14. Static inspection at that revision confirmed all 13 declarations listed below remained present. This is a dated reference only: re-read the live branch tip and repeat the declaration inventory at implementation dispatch. Do not treat this hash or its line numbers as current evidence without re-verification. Runtime behavior and targeted specs must be re-verified against the current branch before this task can be considered complete.
 
 Evidence: `projects/galaxyGame/summaries/2026-12-13-REVIEW-RAILS-8.1-COMPATIBILITY.md`. Current sequence and shared boundaries: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/README.md`.
 
