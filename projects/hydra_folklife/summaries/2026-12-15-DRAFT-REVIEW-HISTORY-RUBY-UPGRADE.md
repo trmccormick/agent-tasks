@@ -1,0 +1,68 @@
+# Hydra Folklife Ruby Upgrade — Draft Review Record
+
+**Task:** `projects/hydra_folklife/tasks/backlog/drafts/2026-12-14-HIGH-MAINTENANCE-RUBY-UPGRADE-AND-RUNTIME-ALIGNMENT.md`  
+**Project repository:** `trmccormick/agent-tasks`  
+**Review record created:** 2026-12-15  
+**Task blob SHA at reconciliation:** `10aa21dd092fe15ef1fcc068bea59a7a82df3780`  
+**Implementation status:** Draft only; no Folklife application changes, promotion, or dispatch authorized.
+
+## Revision identity and evidence boundary
+
+The 2026-12-15 Perplexity report identified its reviewed revision as unknown and did not provide the package commit. Its supplied file content corresponds broadly to the current task, but the exact package commit cannot be independently established from that report. The task blob SHA above identifies the repository version used for this reconciliation, not a claim that Perplexity verified that SHA.
+
+## Earlier review history
+
+## Independent Draft Review History
+
+This task follows the staged external-review sequence. Each reviewer receives the current draft revision; the task is updated between review stages. The shared `TASK_TEMPLATE.md` and `REVIEW_AGENT_GUIDE.md` are maintained as standing references in the relevant review workspace and should not be repeatedly re-uploaded when already available there.
+
+| Stage | Review outcome | Disposition / follow-up |
+|---|---|---|
+| Copilot — initial technical review | GO WITH REQUIRED CHANGES | Required findings were incorporated into the revised draft. |
+| Perplexity — second technical review | REVISE | The original review identified 17 findings. The draft was revised to address its actionable findings, including baseline checks, data safeguards, runtime verification, lockfile controls, and review/dispatch boundaries. |
+| Gemini — third technical review | REVISE | The review identified dispatch-path/status, Ollama delegation, readiness-checklist, template-order/type, and test-fallback concerns. Direct comparison with `TASK_TEMPLATE.md` at the reviewed commit confirms the dispatch block's `backlog/current/` source, `backlog` → `active` transition, and `find agent-tasks/...` command match the canonical block; these are intentional because dispatch occurs only after promotion. The draft checklists correctly remain unchecked until the designated final checker performs repository verification. The task was revised for clearer Ollama availability language and explicit safe-unavailable outcomes for Criteria 14 and 18. The `maintenance` value is listed in the template's filename-type convention but omitted from its frontmatter example enum; this is a shared-template inconsistency, not a reason to misclassify this maintenance task. |
+| Copilot — current rotation, first review of revision `5fe1c986943aa6c64171f1d530589109aca7aaee` | REVISE (provisional) | The task-only review could not access the saved Skill instructions, shared review guide/template, project guidance, or private application repository, and could not verify the requested commit directly. Reconciliation: the stale Gemini-next handoff/Progress references are valid and are corrected below. The ActiveFedora and Memcached findings are not accepted as contradictions: their verification/consumer conditions are explicit stop gates, while the acceptance criteria define the successful completion state. The build/backup concern is not a demonstrated sequencing defect: image/config validation precedes service startup, and the data-protection gate explicitly precedes upgraded services accessing existing volumes. Repository-dependent facts remain assigned to later direct verification. |
+| Perplexity — attempted second-stage review of revision `15f71e2d5931cec423e1e7bccbcdd26aa9b6b715` | Unable to complete — no disposition | Perplexity Free-plan constraints prevented reliable delivery/review of the complete task: the daily upload allowance and task text-length limit made the full task impractical to paste, while the complete task still required an upload. This is an access/capacity limitation, not a technical REVISE or GO. The review proceeded to Gemini; Perplexity's stage remains recorded as incomplete. |
+| Copilot — latest technical review of the pre-update draft (file blob SHA `6e7fa987e82a064eaa907caa93c6f3bcb09392f4`) | REVISE | Five mandatory corrections are incorporated in this revision: explicit human approval of an exact ActiveFedora fork URL/SHA before source changes; separation of required runtime objectives from conditional dependency changes; consistent Memcached no-consumer/removal and BLOCKED behavior; operational per-store backup/integrity/recovery evidence with explicit acceptance of any restore-test gap; and environment-adaptive Compose/shell/utility/endpoint/HTTP verification. |
+| Gemini — third-stage technical review of revision `15f71e2d5931cec423e1e7bccbcdd26aa9b6b715` | REVISE | Gemini re-raised template concerns about `type: maintenance`, section order, and unchecked readiness boxes. Reconciliation: `maintenance` is explicitly permitted by the template's filename convention but omitted from its type examples, so this is a shared-template inconsistency rather than a reason to misclassify the task; the review guide requires the readiness checklist section to be present, while the task assigns completion of its boxes to the final checker; neither the guide nor template makes section order a mandatory GO condition. The actionable workflow correction is to replace the stale all-three-reviewers-GO rule with the human-defined one-GO threshold and accurately record the incomplete Perplexity stage. Gemini's REVISE is recorded; the rotation now repeats with Copilot on the next revision. |
+| Copilot — next technical review of revision `b1546da4c39d7e6ee641447156f25fc13f168563` | REVISE | Two moderate findings: primary-agent reconciliation was not explicit when delegated baseline findings disagreed; delegation outcomes did not adequately distinguish unavailable, failed dispatch, inaccessible response, completed-but-unverified, and completed-verified evidence. Both were incorporated with explicit discrepancy-resolution and evidence-state rules. Acceptance checks were also refined for jemalloc mapping proof, functional-test criterion overlap, and the Test 8 shell assumption. |
+
+**Review boundary:** These are draft-specification reviews only. Reviewers must follow the shared review guide and their agent-specific instructions, use GO / REVISE / STOP, distinguish evidence from assumptions, and must not execute the task, edit repository files, dispatch agents, commit, push, promote, or authorize implementation. A reviewer disposition does not replace human review or the designated final readiness check.
+
+**Current handoff:** Copilot reviewed revision `b1546da4c39d7e6ee641447156f25fc13f168563` and returned REVISE with two moderate evidence-handling findings: require primary-agent reconciliation of consequential discrepancies in delegated findings, and distinguish unavailable/failed/inaccessible/unverified subagent outcomes from completed verified checks. Both findings have been incorporated. The revision also tightens acceptance evidence: jemalloc process mapping is proven by `/proc/<PID>/maps` with environment as corroboration; duplicated functional-regression criteria 11 and 18 now have distinct roles; and Test 8 no longer assumes Bash. The earlier five Copilot corrections remain in place. The next reviewer is Copilot, restarting the Copilot → Perplexity → Gemini rotation after REVISE. Continue until one reviewer returns GO on the current revision; that GO completes the technical-review gate and permits handoff to Haiku. It does not itself promote the task or authorize implementation. Keep this task in tasks/backlog/drafts/ with status: draft pending the separate human/final-readiness workflow.
+
+
+## Progress / Resume
+
+Update this block at session closeout if work stops before completion.
+
+- **Done so far**: Draft specification only; no Folklife implementation has been authorized or performed. Copilot's two latest REVISE findings and the associated acceptance-criteria refinements have been incorporated.
+- **Next step**: Submit the revised current draft to Copilot, then continue Copilot → Perplexity → Gemini in rotation. If Perplexity cannot complete a full review because of its Free-plan upload/text limits, record the limitation and no disposition, then proceed to Gemini. Any REVISE requires reconciliation and restarts the rotation with Copilot. One GO from any reviewer on the current revision is sufficient to pass the technical-review gate and hand the task to Haiku; unanimous or three-reviewer GO is not required. The GO does not itself promote the task or authorize implementation; retain the separate human review and final-readiness process.
+- **Last verified fact (with command)**: The immediately preceding verified draft revision was blob SHA `9c240d8a8fa6ddad05d821e09cea3dd877dc1ca2`; the final revision incorporating this closeout's progress-pointer correction was re-fetched from `main` and verified. Copilot's two latest REVISE findings and the acceptance-criteria refinements are incorporated. Private Folklife repository/runtime facts remain unverified.
+- **Local-only commits**: N/A — no Folklife repository changes.
+- **Owning session / window label**: planning/revision session.
+
+## Perplexity — 2026-12-15 review
+
+**Disposition: REVISE.** The reviewer inspected the supplied draft and supplied `TASK_TEMPLATE.md`, partially inspected its Project guide, and did not inspect the live agent-tasks or private Folklife repositories. The report raised F1–F14. Its repository-specific observations were explicitly unverified.
+
+### Reconciliation decisions
+
+- **F1 — READ FIRST item 4:** Restore the exact canonical template wording. Any template defect will be addressed separately, not silently paraphrased in this task.
+- **F2 — ActiveFedora:** The reviewer lacked material project history. The human has now confirmed that the WVU ActiveFedora branch/fork was created by the human, tested with its creator before merge, and is the same established branch used by the other WVU Hydra repositories. Treat that as the approved project decision and historical validation. Do not repeat candidate discovery or request another approval. The implementation agent only needs to verify the exact remote/ref and immutable revision already used in peer repositories, then confirm the Folklife lockfile resolves to that same established source/revision. If the live peer configuration does not match the recorded lead, stop and report the discrepancy rather than inventing a replacement.
+- **F3 — document processing:** Restrict the regression exercise to read-only application paths, or run tools against a temporary copy with all output under `/tmp`. No derivative/index/database/Fedora write is permitted without separate human authorization.
+- **F4 — review history:** Move this history out of the dispatchable task into this record. Keep only a pointer in the task and one current next-step instruction.
+- **F5 — review-cycle limit:** Stop the open-ended external reviewer rotation. The human has selected the direct lane: after this revision and human review, use the designated repository-aware final checker for the final readiness pass. Do not restart Copilot/Perplexity/Gemini rotation.
+- **F6 — destructive Compose commands:** Explicitly prohibit destructive volume/container cleanup across both Compose spellings and relevant flags.
+- **F7 — search and architecture:** Narrow old-version searches to relevant configuration/infrastructure sources, exclude lockfiles/vendor noise, and define the target build architecture as the production architecture while preserving all existing lockfile platforms.
+- **F8 — secrets:** Redact credentials and secret values before recording effective Compose configuration.
+- **F9 — Fedora version evidence:** Accept the immutable image digest plus Fedora server artifact version extracted from the running image, or an authoritative runtime endpoint. If neither can be obtained, report BLOCKED/UNVERIFIED; do not invent an endpoint.
+- **F10 — data protection proportionality:** Require verified protection for Fedora and Solr because those services are upgraded. Inventory Postgres and explicitly confirm it is not upgraded, migrated, reset, or written by this task; a Postgres backup/restore test is not a hard prerequisite unless the planned work would touch it.
+- **F11 — revision identity:** This record preserves the uncertainty in Perplexity's package identity and records the repository blob used for reconciliation.
+- **F12 — delegation:** Clarify that `local_worker_safe: false` applies to primary execution; any local-worker delegation is read-only corroboration.
+- **F13 — housekeeping:** Restore the canonical Review Gate, replace the assignment placeholder, correct stale pointers, and map implementation steps to tests.
+- **F14 — template inconsistency:** Defer the shared maintenance-type example inconsistency to a separate template maintenance change; do not alter the task's valid `type: maintenance`.
+
+## Current disposition and route
+
+The Perplexity REVISE is recorded as a historical draft-review disposition. The external review rotation is closed under the human-selected direct-lane decision. This record does not authorize promotion, dispatch, implementation, commit, or push. The task remains in `tasks/backlog/drafts/` with `status: draft`. After human review of the reconciled draft, the designated repository-aware final checker may perform the existing final-readiness procedure.
