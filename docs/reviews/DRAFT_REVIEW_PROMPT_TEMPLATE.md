@@ -17,6 +17,8 @@
    All three must come from the same commit. Repository-capable reviewers can read them at the GitHub paths; do not upload files they can already access. Do not add the general review workflow or report template to a draft-review package by default; they are not part of the required three-file draft-review evidence set.
 3. **The prompt is pasted into chat, never uploaded.** It does not count toward the three-file limit.
 4. **Approval target is `backlog/`**, not `active/`. Moving to `active/` happens at dispatch, Step 0 of the Agent Dispatch Interface.
+5. **Draft paths remain in place during review.** The task stays in `tasks/backlog/drafts/` with `status: draft` through all review rounds and the human final-pass handoff. Do not demand premature path rewrites. The designated final checker updates every path reference to the approved post-promotion location as part of promotion.
+6. **Follow project-specific review order.** The project guide may define a sequential reviewer workflow. Do not send a later-round review until all mandatory findings from the preceding round have been incorporated into the draft and verified.
 5. **Reviewers are read-only**, whatever their session permits.
 6. **Pick the ACCESS PROFILE by what the session can do**, not by model name. If the agent turns out to have less access than expected, it says so and uses Block B.
 
@@ -50,6 +52,7 @@ Tier A and B use the same package. The only difference is how much the reviewer 
 - [ ] Every `[PLACEHOLDER]` below is filled. Check: `grep -nE '\[[A-Z_]+\]' <prompt file>` returns nothing.
 - [ ] Exactly one access profile kept, matching the actual session.
 - [ ] Established decisions are separated from open questions.
+- [ ] If this is a later review round, the prior review report is available and all mandatory findings are incorporated in the draft; the revised task revision/commit is identified.
 
 ---
 
@@ -67,6 +70,9 @@ ASSIGNMENT
 - Agent-tasks repository: trmccormick/agent-tasks
 - Project: [PROJECT]; main application repo and branch: [APP_REPO_AND_BRANCH]
 - Package commit (all three attached files come from it): [PACKAGE_COMMIT]
+- Review stage / sequence position: [ROUND_AND_REVIEWER_ROLE]
+- Prior review report and disposition (if later round): [PRIOR_REVIEW_REPORT_OR_NONE]
+- Mandatory prior findings incorporated before this review (if later round): [REVISION_SUMMARY_OR_NONE]
 - Decision requested: is this draft ready for Tracy's consideration for promotion from drafts/ to backlog/?
 
 PACKAGE (available directly at the named repository paths/commit, in a local checkout, or attached as files/a ZIP; do not review from memory or from an unverified link)
@@ -77,6 +83,11 @@ If any of the three is missing, ask for it and stop. Follow REVIEW_AGENT_GUIDE.m
 
 5. Template compliance (mandatory): Read TASK_TEMPLATE.md and compare every required section against the draft. Verify: all YAML fields (resume, system_domain, mvp_alignment, local_worker_safe), DRAFT STATUS NOTE, DRAFT REVIEW CHECKLIST, full Agent Dispatch Interface block (not abbreviated), Task Readiness Checklist. Flag any missing sections as REVISE requirements. Do not GO if the template is non-compliant.
 6. Review package (mandatory): The task file, TASK_TEMPLATE.md and REVIEW_AGENT_GUIDE.md must be available from the named repository paths/commit, the identified local checkout, or the supplied package. All three must come from the same agent-tasks commit. If any is unavailable, ask for it.
+
+REVIEW ROUND CONTROL
+- Follow the project's documented reviewer sequence. This assignment is [ROUND_AND_REVIEWER_ROLE].
+- If this is Round 2 or later, verify the supplied revision summary against the updated task. Confirm each mandatory finding from the preceding report has been addressed in the draft before assessing new issues. If a mandatory finding is still unresolved, identify it explicitly and do not treat the prior round as completed.
+- The task must remain in `tasks/backlog/drafts/` with `status: draft` throughout review. Draft-location paths in the dispatch block are expected and are not a review defect. Do not ask for promotion-path rewrites before the final checker handoff. The designated final checker updates all path references during authorized promotion.
 
 CONTEXT
 - Objective: [OBJECTIVE: one or two sentences, what the task does and why it exists]
@@ -135,7 +146,7 @@ ACCESS: You have no repository access in this session. Your evidence is limited 
 
 ## Re-review variant (after REVISE)
 
-Per the guide, the planning agent fixes every listed item in place in `drafts/`, and the reviewer re-checks only the listed items. Use the same package method (refresh the revised task, same template and guide; update the manifest/commit if using a ZIP) and replace ASSIGNMENT and the Phase instructions with:
+Per the guide, the planning agent fixes every mandatory item in place in `drafts/` before the next reviewer is dispatched. The coordinator verifies the revised draft and records the new revision/commit. The next reviewer receives the updated draft plus the prior report and a concise revision summary, then re-checks the mandatory items before assessing the task further. Do not advance to the next reviewer while mandatory findings remain unaddressed. Use the same package method (refresh the revised task, same template and guide; update the manifest/commit if using a ZIP) and replace ASSIGNMENT and the Phase instructions with:
 
 ```text
 RE-REVIEW: Round [1 or 2]. Previous disposition: REVISE on [DATE], package commit [OLD_COMMIT]. Revised draft is from [NEW_COMMIT].
@@ -148,5 +159,5 @@ For each: FIXED / NOT FIXED / NEW PROBLEM, with quoted evidence. Do not reopen a
 ## After the review
 
 - The reviewer returns the report in chat. The human or planning agent saves it to `projects/<project>/summaries/YYYY-MM-DD-REVIEW-<topic>.md`.
-- Reviewer GO is not promotion authorization. After reviewing the consolidated findings and revised task, Tracy sends it to the designated final checker using `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`. That handoff authorizes the checker to promote on PASS; the checker performs the `drafts/` → `backlog/` move. No second approval is required.
+- Reviewer GO is not promotion authorization. The task remains in `drafts/` through all independent reviews and the human's final-pass handoff. During authorized promotion, the designated final checker updates the dispatch Task path, all Step 0 and verification paths, status note, footer, and any other references to the approved post-promotion location. After reviewing the consolidated findings and revised task, Tracy sends it to the designated final checker using `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`. That handoff authorizes the checker to promote on PASS; the checker performs the `drafts/` → `backlog/` move. No second approval is required.
 - Never use `git add .` or `git add -A` when committing the saved report.
