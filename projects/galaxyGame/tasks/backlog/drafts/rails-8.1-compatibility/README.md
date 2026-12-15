@@ -18,6 +18,12 @@ One task at a time. The owner selects and authorizes each dispatch.
 3. **Atmosphere dust JSON behavior.** `2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md`. Do not dispatch until its technical direction is reconciled. The December 13 review recommends restoring the original `store :dust, accessors: [...]` declaration, while the current draft proposes removing `store_accessor :dust` and using native JSON plus explicit Ruby accessors. The current branch still contains `store_accessor :dust, :concentration, :particle_size`. A focused Rails 8.1 review must settle the correct behavior and account for the observed string-encoded YAML rows before implementation.
 4. **AccessPoint conversion status investigation.** `2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md`. Read-only investigation and recommendation only. It ends with Tracy's decision; any implementation requires a separate authorized task.
 
+## Draft review sequence
+
+For each task in this workstream, follow GalaxyGame's review sequence in `projects/galaxyGame/SESSION_GUIDANCE.md`: Perplexity first, then revise the draft in place and verify every mandatory Perplexity finding is addressed, then Gemini. Do not send the Gemini package until the revised task and finding-by-finding revision summary are ready. The task remains in `tasks/backlog/drafts/rails-8.1-compatibility/` with `status: draft` throughout those reviews and the human final review.
+
+The Qwen final-pass handoff occurs only after the independent reviews and human review. During authorized promotion, Qwen updates all dispatch/task path references to the approved post-promotion destination before moving the file. Draft-location paths are expected during review and are not a reason to rewrite the draft prematurely.
+
 ## Shared execution boundary
 
 - Work against the existing `upgrade/rails-8.2` branch, but make and verify Rails 8.1 claims only.
