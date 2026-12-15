@@ -42,18 +42,23 @@ Fill in:
 
 ### Review & Compliance
 
-**`COPILOT_TASK_COMPLIANCE_REVIEW.md`** — For initial task compliance review (WVU/Samvera projects).
+**`templates/TASK_COMPLIANCE_REVIEW.md`** — Standard supplied-package draft-task review prompt for non-Git-aware sessions. Supported reviewers include Microsoft 365 Copilot, Perplexity, and Gemini; actual eligibility and review order come from the applicable project guide.
 
 Use when:
-- M365 Copilot is doing the first compliance pass on draft tasks
-- Review scope is template conformance, structure, clarity
-- Task files are ready in GitHub (commit reference provided)
+- The reviewer cannot read the source repository in the current session
+- The coordinator will attach the complete draft task, root `TASK_TEMPLATE.md`, and applicable project guide
+- The review must distinguish supplied evidence from repository/runtime facts that remain unverified
+- A later review round must verify that prior mandatory findings were incorporated into the actual revised draft
 
-Fill in:
-- Task file(s) being reviewed
-- GitHub commit hash for the review package
-- Repository path
-- Reviewer name and date (Copilot fills in during response)
+Before dispatch:
+- Read the applicable project guide and follow its reviewer sequence and project-specific restrictions
+- Attach the three required files from one identified agent-tasks revision
+- Put repository and branch details in the prompt as coordinator-supplied context, not as instructions to fetch files
+- Paste the completed prompt into the reviewer chat; do not use commit hashes as a substitute for attachments
+
+**Project-specific restriction:** GalaxyGame currently reserves Copilot for WVU/Samvera work. Its project guide controls that boundary; the generic template's reviewer list does not override it.
+
+**`COPILOT_TASK_COMPLIANCE_REVIEW.md`** — Legacy/other workflow-specific Copilot prompt. Use only where the applicable project workflow still directs it; do not confuse it with the supplied-package template above.
 
 ---
 
