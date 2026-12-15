@@ -88,6 +88,17 @@ Why this matters:
 
 ---
 
+## Shared Workflow Knowledge Base
+
+The repository's `docs/wiki/` is part of the normal shared documentation. It records durable knowledge about how the multi-project workspace operates, including the review process, recurring problems, evidence/access lessons, and workflow improvements discovered through real use.
+
+- **Wiki index**: `docs/wiki/README.md`
+- **Review process and lessons**: `docs/wiki/REVIEW_PROCESS.md`
+
+Use the wiki to preserve cross-project lessons and explain why procedures exist. Keep operational instructions, checklists, and copy/paste prompts in their existing authoritative locations (such as `REVIEW_AGENT_GUIDE.md` and `docs/reviews/`). When a lesson changes required behavior, update the applicable operational guide or template and link it from the wiki; do not create competing instructions or duplicate full procedures. After each substantive review round, capture reusable findings in the wiki. Keep task-specific findings and dispositions in that task's review history.
+
+---
+
 ## Where to Find Agent Guidance
 
 ### ⭐ Shared Agent Workspace (All Projects)
