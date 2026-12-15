@@ -66,3 +66,19 @@ These are Claude's reported review findings, not claims that the corrections hav
 2. Inspect the original Qwen report and any available OllamaExecutor logs; identify what should be preserved to make delegation auditable.
 3. Independently check the five proposal corrections above against the current maintenance draft and identify any remaining contradictions or omissions.
 4. Keep the assessment limited to the experiment, evidence quality, and proposal readiness. Do not implement changes, edit application repositories, commit, push, or promote tasks.
+
+
+## Retrospective task-lifecycle reconciliation (2026-12-15)
+
+The source read-only comparison task was created directly in
+`tasks/backlog/current/` and did not pass through the documented draft/review
+and active lifecycle. The investigation was reported complete and informed
+the follow-on Ruby/runtime alignment draft, but the full comparison report
+and raw OllamaExecutor transcript were not preserved in this summary. The
+coordinator has now moved the task record to `tasks/completed/` as an
+explicitly documented lifecycle correction; this must not be read as evidence
+of an earlier `active/` transition or review/promotion.
+
+See
+`projects/hydra_folklife/summaries/2026-12-15-READ-ONLY-HYDRA-RUNTIME-COMPARISON-CLOSEOUT.md`
+for the retrospective evidence record, limitations, and exact commit history.
