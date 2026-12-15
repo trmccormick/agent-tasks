@@ -296,10 +296,38 @@ The implementation agent MUST delegate suitable bounded, read-only independent c
 ### Required delegation 1: Pre-change baseline and overlap check
 **Assignment**: Before edits, independently capture `git status --short`, `git rev-parse HEAD`, and status/diff for each of the six target paths. Identify pre-existing changes. A globally clean tree is not required. If any target file already has modifications, or unrelated state prevents reliable attribution, stop and report; do not overwrite or reset anything.
 
+**Evidence authority and discrepancy reconciliation**
+
+Delegated findings are independent corroborating evidence, not authoritative verification or permission to proceed. The primary implementation agent MUST independently inspect and verify every delegated finding that affects the repository baseline, target-file scope, data protection, dependency decisions, or acceptance criteria.
+
+For this delegation, compare the subagent's reported `git status --short`, `git rev-parse HEAD`, and six target-file status/diffs with the primary agent's own captured results.
+
+If any discrepancy exists:
+- Identify the exact conflicting observation and affected file or repository state.
+- Re-run the relevant read-only check directly in the primary agent's session.
+- Preserve both reported results and record the reconciliation and final verified state.
+- Do not edit, overwrite, stage, or proceed past the affected safety gate until the discrepancy is resolved.
+
+If the discrepancy cannot be resolved, stop and report the affected check as BLOCKED. A subagent's conclusion must never override contradictory primary-agent evidence.
+
 ### Required delegation 2: Independent source and evidence review
 **Assignment**: Read-only review of the broader memcached/dalli reference search, ActiveFedora fork resolution evidence, lockfile diff, actual Rails-process jemalloc mapping evidence, and Fedora/Solr/Blacklight test evidence. Do not edit files, build images, start/stop containers, or access/mutate application data.
 
-**Record actual invocations:** Document which subagent was invoked, the assignment given, completion status, and useful findings. If delegation fails, report why and note what was completed without it.
+**Delegation outcome and evidence-state handling**
+
+For each required delegation, record one actual outcome:
+
+- **UNAVAILABLE:** No suitable local Ollama subagent was available in the execution environment.
+- **DISPATCH FAILED:** A suitable subagent was available, but the invocation or dispatch did not complete successfully.
+- **RESPONSE INACCESSIBLE:** The subagent was invoked, but its response or required evidence could not be retrieved or inspected.
+- **COMPLETED — UNVERIFIED:** A response was received, but its findings have not yet been independently checked by the primary agent.
+- **COMPLETED — VERIFIED:** A response was received and the relevant findings were independently checked and reconciled by the primary agent.
+
+A dispatch failure or inaccessible response is not a completed check. A response containing unverified findings cannot satisfy a required verification or acceptance criterion.
+
+When delegation does not produce usable evidence, the primary agent remains responsible for completing the check directly using available read-only methods. If direct verification is not possible, record the check as BLOCKED or UNVERIFIED, identify the missing evidence, and stop wherever that check is a prerequisite or safety gate. Do not claim that delegation or verification succeeded merely because an invocation was attempted.
+
+For each delegation, record the subagent identity, exact assignment, invocation outcome, response availability, verification outcome, and any discrepancy or limitation.
 
 ---
 
@@ -418,9 +446,8 @@ Use the available POSIX shell; do not require Bash. Run bundle check from /home/
 Record the current ActiveFedora lockfile source/revision and complete the read-only WVU fork candidate investigation described above. Present the exact candidate URL/SHA, fetchability, ancestry/diff, and compatibility evidence for human approval. Until the human approves that exact URL and SHA, do not change the Gemfile source or lockfile; retain the existing source and record the proposed switch as blocked. If approved, verify the lockfile records the exact approved remote and SHA and independently confirm that SHA is fetchable. Record the resolved Blacklight version and explain whether a new Gemfile constraint was needed. bundle info is supplemental evidence, not proof of the source revision.
 
 ### Test 8 — Verify Rails boots without mutating the database
-```bash
-docker exec folklife bash -c 'cd /home/hydra && bundle exec rails runner "puts Rails.version"'
-```
+Use the detected available shell inside the container, preferring POSIX `sh`. Execute `bundle exec rails runner "puts Rails.version"` from `/home/hydra` without running database migrations or schema mutations. Do not assume Bash is installed. If no suitable shell or execution method is available, record the limitation and leave the Rails boot verification BLOCKED/UNVERIFIED.
+
 **Expected:** Rails boots and prints the verified Rails version. Do not run `db:migrate`, schema dumps, or any database/schema mutation as a boot test.
 
 ### Test 9 — Verify Folklife connectivity to Fedora 7
@@ -436,24 +463,24 @@ Capture full effective Compose configuration and service lists for both Compose 
 
 | # | Criterion | How Verified |
 |---|-----------|-------------|
-| 1 | No new changes outside the six target files relative to the recorded baseline; all pre-existing changes are preserved | Before/after `git status --short`, per-target diffs, and `git diff --name-only` compared with baseline |
+| 1 | No task-attributable changes outside the six target files; any target file not changed is accounted for | Before/after `git status --short` and `git diff --name-only`, compared with the recorded baseline; explain excluded target files |
 | 2 | Ruby version is 3.4.13 in Dockerfile, Dockerfile.dev, and Gemfile | File content inspection and runtime `ruby --version` |
 | 3 | Existing document-processing packages are preserved | Dockerfile package list includes ImageMagick, Ghostscript, FFmpeg, pdftk, and qpdf |
-| 4 | JEMALLOC is mapped into the actual long-running Rails/web-server process | Test 5: `/proc/<PID>/maps` and `/proc/<PID>/environ` evidence |
+| 4 | JEMALLOC is mapped into the actual long-running Rails/web-server process | Test 5: `/proc/<PID>/maps` must show `libjemalloc.so.2` mapped into the process. Record `/proc/<PID>/environ` when readable as corroborating evidence of the expected `LD_PRELOAD` configuration; environment configuration alone does not prove mapping. If process mapping cannot be inspected, leave the criterion BLOCKED/UNVERIFIED. |
 | 5 | ActiveFedora source remains unchanged unless the human approves the exact candidate WVU fork URL and immutable SHA; if approved, the lockfile resolves to that exact approved revision | Read-only candidate report with exact URL/SHA, fetchability, ancestry/diff, and compatibility evidence; explicit human approval; then lockfile remote/revision and independent fetchability verification. Without approval, unchanged source is the required outcome and the proposed switch remains blocked. |
 | 6 | Blacklight is constrained only if necessary and the resolved version is recorded | Current lock version, peer comparison, Gemfile constraint, and lockfile resolution; document no-change if already suitable |
 | 7 | Fedora container uses intended `7-tomcat10` image and reports Fedora 7 at runtime | `docker inspect` image reference/image ID/digest plus authoritative runtime version endpoint/file; healthcheck alone is insufficient |
 | 8 | Solr container runs 9.8.0 and its core loads successfully | `docker inspect` image reference/image ID/digest plus Solr system-info endpoint, core STATUS response, and startup logs |
 | 9 | Memcached is removed only when investigation finds no consumer/reference; if any consumer exists, preserve it and leave this criterion BLOCKED pending human decision | Test 11: before/after effective configs and service lists, application/config/dependency searches, startup configuration, and runtime/orphan evidence |
 | 10 | Tracked Gemfile.lock is consistent with justified Gemfile changes, retains supported platforms, and has no unrelated dependency churn | Complete lockfile diff, before/after PLATFORMS/RUBY VERSION/BUNDLED WITH, container architecture, and explanation of material changes |
-| 11 | Application and the same representative Fedora retrieval, Solr query, and Blacklight search work relative to the pre-change baseline; Solr core initializes | Test 0/Test 10 baseline comparison plus core STATUS and startup logs |
+| 11 | Application and the same representative Fedora retrieval, Solr query, and Blacklight search work relative to the pre-change baseline; Solr core initializes | Test 0/Test 10 exact baseline-to-post-change comparison, including object identifier, query/result count, route/query/result, core STATUS, and startup logs. This is the single functional-regression acceptance criterion; Criterion 18 covers completeness of the evidence record. |
 | 12 | All pre-existing working-tree changes are preserved and no target-file overlap was overwritten | Recorded pre-change status/diffs compared with final state |
 | 13 | No commits or pushes made | Before/after `git rev-parse HEAD` is identical; working changes remain uncommitted |
 | 14 | Ruby 3.4 bundled-gem usage is checked and any added dependency is justified | Rails version and requires/usage scan for `base64`, `bigdecimal`, `csv`, `drb`, `mutex_m`, `observer`, and `getoptlong`; exercise one existing document-processing/CSV/derivative path when one exists and can be run safely. If none is available, record the paths searched and why none was safe; do not create fixtures. The bundled-gem usage analysis remains mandatory. |
 | 15 | ImageMagick policy is applied and effective in the built image | ImageMagick version, policy-file path, `identify -list policy`, PDF coder availability, and disk limit evidence |
 | 16 | Existing Fedora, Solr, and Postgres data is protected before upgraded services start, with recoverability demonstrated or any verification gap explicitly accepted by the human | Per-store volume/bind-mount inventory, backup method/location, consistency procedure, artifact ID/time, integrity verification, restore procedure/rollback point, isolated restore test where safe, or explicit human acceptance of documented residual risk/disposable-data waiver |
 | 17 | Repository-wide old-version references are accounted for | Recorded search results for `3.3.5`, `6.4.0`, `9.5.0`, and `fedora6`; out-of-scope edits require approval |
-| 18 | The same read-only functional checks are compared before and after the upgrade | Baseline and post-change Fedora object, Solr query/result count, and Blacklight route/query/result evidence. If a valid baseline target cannot be identified, stop before edits and leave this criterion blocked/unverified pending human direction; do not invent targets or treat the criterion as passed. |
+| 18 | All required baseline and post-change functional evidence is recorded, with no invented targets or fixtures | Confirm the evidence record contains the exact pre-change and post-change Fedora object retrieval, Solr query/result count, Blacklight route/query/result, HTTP status, and Solr core initialization evidence. If a valid baseline target cannot be identified, stop before edits and leave functional verification BLOCKED/UNVERIFIED pending human direction; do not invent targets or treat missing evidence as a pass. |
 
 ## Data and Environment Safeguards
 
