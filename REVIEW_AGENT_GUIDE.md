@@ -78,6 +78,14 @@ For each concern, explain why it matters and propose a precise correction. Separ
 - **Optional improvements**: useful refinements that do not block approval.
 - **Human decisions**: unresolved scope, authority, architecture, or workflow choices that the reviewer must not decide unilaterally.
 
+### Draft-path lifecycle during review (important clarification)
+
+A task remains in `projects/<project>/tasks/backlog/drafts/` with `status: draft` throughout independent review and the human's final-pass handoff. Its dispatch block may therefore contain the draft-location path while it is being reviewed. **Do not treat that draft-location path as a template failure or require the reviewer or task author to rewrite it before the review rounds.**
+
+After the human sends the revised task to the designated final checker with the final-pass prompt, that checker verifies readiness and performs the authorized promotion. As part of that promotion, the checker must update every path that changes with the move—including the dispatch block's Task path, Step 0 source/destination commands, verification commands, status note, footer, and any other task-specific path references—to the approved post-promotion location. The checker then verifies the source is absent, the destination is tracked, and no stale copy remains. If promotion does not occur, the task and its draft paths remain in `drafts/`.
+
+Reviewers still assess whether the eventual destination is correct: `backlog/current/` by default, or an existing documented workstream/phase folder approved by the human. This lifecycle clarification does not waive any other exact-template or readiness requirement.
+
 ### Phase A — Template Conformance (Mandatory for GO)
 
 Read TASK_TEMPLATE.md and compare every required section against the draft task file. **A template FAIL means the disposition cannot be GO. Record it, continue into Phase B in the same pass, and issue REVISE with one punch-list covering both phases.**
