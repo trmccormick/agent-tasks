@@ -164,6 +164,20 @@ REPORTED (Tracy, 2026-10-31). A preference, not a fixed assignment, like section
 
 ---
 
-## 10. Keeping this file current
+## 10. GalaxyGame draft-review sequence
+
+For GalaxyGame task drafts, use this standing review sequence unless the human explicitly changes it:
+
+1. **Perplexity — first independent, non-Git-aware technical/specification review.** Supply the task, the matching `agent-tasks/TASK_TEMPLATE.md`, and `agent-tasks/REVIEW_AGENT_GUIDE.md` from one identified agent-tasks commit. Include the applicable GalaxyGame project/workstream context in the prompt or optional supporting package. Perplexity must distinguish supplied evidence from live repository verification.
+2. **Revise the draft before Gemini.** The planning agent updates the same task file in `tasks/backlog/drafts/` to address every mandatory Perplexity finding. Do not merely summarize the findings in chat or defer the corrections to Qwen's final pass. Recheck the edited task against the Perplexity report, inspect cross-section consistency, and record the new task blob/commit and a finding-by-finding revision summary. Optional improvements may be deferred with a reason; human decisions must be resolved by the human or explicitly carried forward.
+3. **Gemini — second independent review.** Only after the draft has been updated and the mandatory Perplexity findings have been verified as addressed, provide Gemini the revised task, the same canonical template and review guide from one identified commit, plus the Perplexity report and revision summary. Gemini checks the revisions and performs its independent technical/specification review. If Gemini identifies mandatory changes, revise the draft in place and return it for the required re-check; do not promote it.
+4. **Human final review and Qwen final-pass handoff.** After the independent rounds and required revisions, the human reviews the consolidated findings and revised task. The human sends the task to Qwen with the final-pass prompt. Qwen verifies readiness, checks the readiness boxes, and promotes only on PASS.
+5. **Repository-aware coverage.** Claude, ChatGPT, and Grok provide repository-aware final review coverage as selected by the human, using actual repository access and recording the branch/commit inspected. They do not replace the Perplexity-then-Gemini sequence unless the human explicitly changes the workflow.
+
+**Project boundary:** Copilot is reserved for WVU/Samvera work. Do not recommend, dispatch, or use Copilot for GalaxyGame reviews or implementation.
+
+**Draft lifecycle:** The task remains in `tasks/backlog/drafts/` with `status: draft` through Perplexity, all draft revisions, Gemini, and the human final review/handoff. Draft-location paths in the dispatch block are expected during this period. Qwen updates every affected path reference to the approved destination as part of the authorized promotion; no reviewer should require premature path rewrites.
+
+## 11. Keeping this file current
 
 This file holds stable guidance only. Dated state (suite counts, active queues, what was last built) belongs in `status.md` and handoffs, never here. The planning agent proposes changes to this file; the human approves them.
