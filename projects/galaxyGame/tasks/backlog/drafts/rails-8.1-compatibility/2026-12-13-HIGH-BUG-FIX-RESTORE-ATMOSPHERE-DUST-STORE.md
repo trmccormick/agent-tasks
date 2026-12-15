@@ -19,26 +19,26 @@ Agents receive this exact text as the startup contract. Every word matters.
 You are **Implementation Agent**.
 
 Project: GalaxyGame
-Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md
+Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md
 
 STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
   Run from the agent-tasks repository root.
 
   1. Inspect the source Git state:
-       git status --short -- projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md
-       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md
+       git status --short -- projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md
+       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md
      If the source is not tracked, stage the source first:
-       git add projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md
+       git add projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md
      Preserve all pre-existing changes; do not discard or overwrite them.
 
   2. Move the task:
-       git mv projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md \
+       git mv projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md \
               projects/galaxyGame/tasks/active/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md
 
   3. Verify the move:
        git status --short
        git ls-files --error-unmatch projects/galaxyGame/tasks/active/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md
-       test ! -e projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md && test -f projects/galaxyGame/tasks/active/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md
+       test ! -e projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md && test -f projects/galaxyGame/tasks/active/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
   4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
@@ -87,7 +87,7 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 This task is in draft status and awaiting independent review and the human's final review. It has NOT yet been approved for promotion or dispatch.
 
-**Current State**: In `tasks/drafts/rails-8.1-compatibility/` (committed only when the human directs)  
+**Current State**: In `tasks/backlog/drafts/rails-8.1-compatibility/` (committed only when the human directs)  
 **Next Step**: Independent review → human final review → final-pass handoff to the designated checker → checker verifies and promotes on PASS to `tasks/backlog/rails-8.1-compatibility/` by default, or to the applicable documented workstream/phase folder  
 **Do NOT dispatch implementation** until the designated checker has completed the authorized final pass and the task is in its approved backlog location with `status: backlog`. Approval does not itself dispatch or move the task to `active/`; it remains in backlog until the human dispatches it.
 
@@ -123,11 +123,11 @@ After review agent has returned assessment:
 - [ ] Acceptance criteria are measurable and proportionate to the task
 - [ ] Dependencies and Blocked/Blocks relationships are stated only where they are real; otherwise mark none
 
-**Verification rule:** The designated final checker, using a session with the required repository access, checks each item against the actual task and repository. Mark a box complete when supported by direct evidence, even if the author left it unchecked. If a defect is safely correctable within the task's existing scope, correct it and re-verify before checking the box. If an item genuinely remains failed or unverifiable, leave it unchecked, report the exact gap, and leave the task in `tasks/drafts/rails-8.1-compatibility/` with `status: draft`. If all items pass, promote under the authorization already conveyed by the human's final-pass handoff; do not request another approval.
+**Verification rule:** The designated final checker, using a session with the required repository access, checks each item against the actual task and repository. Mark a box complete when supported by direct evidence, even if the author left it unchecked. If a defect is safely correctable within the task's existing scope, correct it and re-verify before checking the box. If an item genuinely remains failed or unverifiable, leave it unchecked, report the exact gap, and leave the task in `tasks/backlog/drafts/rails-8.1-compatibility/` with `status: draft`. If all items pass, promote under the authorization already conveyed by the human's final-pass handoff; do not request another approval.
 
 **Task is NOT READY for promotion or implementation dispatch until all checkboxes are completed.**
 
-Draft location for this project: `projects/galaxyGame/tasks/drafts/rails-8.1-compatibility/`. Promotion target: `projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/`.
+Draft location for this project: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/`. Promotion target: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/`.
 
 ---
 
@@ -139,7 +139,7 @@ Draft location for this project: `projects/galaxyGame/tasks/drafts/rails-8.1-com
 
 ## Context
 Rails 8.1 compatibility work (Rails 8.1.4.1, not 8.2) on GalaxyGame branch `upgrade/rails-8.2`, reviewed at `6f7491cf`. The branch name is a label only.
-Evidence: `projects/galaxyGame/summaries/2026-12-13-REVIEW-RAILS-8.1-COMPATIBILITY.md`. Sequence and shared boundaries: `projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/README.md`.
+Evidence: `projects/galaxyGame/summaries/2026-12-13-REVIEW-RAILS-8.1-COMPATIBILITY.md`. Sequence and shared boundaries: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/README.md`.
 
 ## 🔴 REVIEW GATE — STOP BEFORE COMMITTING (MANDATORY)
 
@@ -351,8 +351,8 @@ Only after the review gate above. Host git only, specific files only, never `git
 **Related tasks**: none
 
 ## Workstream / Phase Context
-**Phase folder**: `projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/`
-**Phase README**: `projects/galaxyGame/tasks/backlog/rails-8.1-compatibility/README.md`
+**Phase folder**: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/`
+**Phase README**: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/README.md`
 **Feature branch**: `upgrade/rails-8.2` (existing)
 **Base/integration branch**: `main`
 
