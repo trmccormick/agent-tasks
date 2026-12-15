@@ -87,9 +87,9 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 This task is in draft status and awaiting independent review and the human's final review. It has NOT yet been approved for promotion or dispatch.
 
-**Current State**: In `tasks/backlog/drafts/rails-8.1-compatibility/` (committed only when the human directs)  
-**Next Step**: Independent review → human final review → final-pass handoff to the designated checker → checker verifies and promotes on PASS to `tasks/backlog/current/` by default, or to the applicable documented workstream/phase folder  
-**Do NOT dispatch implementation** until the designated checker has completed the authorized final pass and the task is in its approved backlog location with `status: backlog`. Approval does not itself dispatch or move the task to `active/`; it remains in backlog until the human dispatches it.
+**Current State**: In `tasks/backlog/drafts/rails-8.1-compatibility/` (committed only when the human directs). The draft-location paths in the dispatch block remain valid while the task is under review.  
+**Next Step**: Perplexity review → incorporate and verify all mandatory revisions in this draft → Gemini review of the revised draft → human final review → final-pass handoff to Qwen/designated checker → checker verifies readiness, updates every path reference to the approved post-promotion location, and promotes on PASS to `tasks/backlog/current/` by default, or to an explicitly approved documented workstream folder.  
+**Do NOT dispatch implementation** until the designated checker has completed the authorized final pass and the task is in its approved backlog location with `status: backlog`. During promotion, the checker must update the Task path, every Step 0 source/destination command, status note, footer, and any other path reference that changes when the task leaves `drafts/`. Approval does not itself dispatch or move the task to `active/`; it remains in backlog until the human dispatches it.
 
 See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
 
@@ -178,54 +178,87 @@ Confirming a command in an agent's own approval prompt counts as authorization o
 ---
 
 ## Problem Statement
-`serialize ..., coder: JSON` on a native `json` column raises `ActiveRecord::AttributeMethods::Serialization::ColumnNotSerializableError` when attribute types resolve. Boot and class loading do not catch it.
+The 13 declarations listed below use `serialize ..., coder: JSON` on columns reported as native `json`. Rails raises `ActiveRecord::AttributeMethods::Serialization::ColumnNotSerializableError` when the attribute types resolve because the native column type already handles serialization.
 
-Runtime: confirmed for `PlayerContract` and `InsurancePolicy` (first failing column reported). The other 7 declarations were not reached; failure there is inferred. All 13 columns were confirmed as `json`. From the 7.0.10 source this predates the upgrade.
+Runtime failure was confirmed for `PlayerContract` and `InsurancePolicy` during the December 13 review at `6f7491cf`. That is historical evidence, not current-tip runtime verification. The other declarations were not reached in that run. Static inspection at the previously recorded branch tip found all 13 declarations, but the implementation agent must re-read the branch tip and verify every declaration before editing.
+
+**Expected technical direction:** remove the redundant JSON coder declarations from native JSON columns, retaining the database column types and intended application data shapes. Do not assume every declaration is a simple `coder: JSON` declaration: inspect the exact options and consumers first. If any declaration has additional options or behavior that would change when removed, stop and report rather than silently changing semantics.
 
 ## Files Involved
-All under `galaxy_game/app/models/`. The following line numbers were rechecked at branch tip `0f779b37` on 2026-12-14.
+All paths are relative to the GalaxyGame application repository, under `galaxy_game/app/models/`. The line numbers below are historical navigation aids only; verify the actual declarations at the current branch tip.
 
-| File | Lines | Attributes |
-|---|---|---|
+| File | Previously recorded lines | Attributes |
+|---|---:|---|
 | `player_contract.rb` | 16, 17, 18, 22 | requirements, reward, collateral, security_terms |
 | `insurance_policy.rb` | 17, 18 | risk_factors, underwriting_data |
 | `claims/claim_denial.rb` | 7 | loss_details |
 | `claims/claim_payout.rb` | 7 | loss_details |
-| `story_events/multi_wormhole_event.rb` | 16-20 | system_assessments, strategic_decisions, stabilization_results, learning_patterns, event_characteristics |
+| `story_events/multi_wormhole_event.rb` | 16–20 | system_assessments, strategic_decisions, stabilization_results, learning_patterns, event_characteristics |
 
-New targeted specs under `galaxy_game/spec/models/` (none exist for these models).
+Expected total: 13 declarations across five model files. Add targeted specs under `galaxy_game/spec/models/`; inspect the current spec tree before choosing filenames so existing specs are extended rather than duplicated.
 
 ## Verification Dependencies (record, do not repair here)
-- **Claims table names:** Rails namespace conventions produce the correct table names:
-  - `Claims::ClaimDenial` → `claims_claim_denials`
-  - `Claims::ClaimPayout` → `claims_claim_payouts`
-  These match the schema. No prefix or custom `table_name` is needed.
-  If these tables are missing from the test database, report it as an environment/data setup issue (not a naming issue) and let Tracy decide how to populate them.
-- **MultiWormholeEvent:** the file under `story_events/` defines top-level `MultiWormholeEvent`, so it does not autoload. Pre-existing. Remove the lines, record the model as not runtime-verified.
-- `MissionContract` has similar declarations but no table. Out of scope.
+- **Database adapter and column types:** verify the active test database adapter and schema definitions. The earlier report said all 13 columns were `json`, but the implementation agent must confirm this on the current branch/test database. If the adapter is not PostgreSQL, identify and use the equivalent read-only JSON-type inspection; do not run PostgreSQL-only SQL blindly.
+- **Claims tables:** Rails namespace conventions are reported to produce `claims_claim_denials` and `claims_claim_payouts`, matching the schema. Verify the schema and test database. If either table is absent, record the exact evidence as an environment/schema setup issue; do not invent or add a migration in this task.
+- **MultiWormholeEvent:** the file under `story_events/` reportedly defines top-level `MultiWormholeEvent`, so it may not autoload under Zeitwerk. Verify the current file and loader behavior. This pre-existing naming mismatch is out of scope; do not rename the class, move the file, or change autoload configuration here.
+- `MissionContract` has similar declarations but no table and remains out of scope.
 
 ## Implementation Steps
-1. Remove only the 13 lines listed. Keep column types. No migration, no data conversion.
-2. For each verifiable model add a spec: instantiate, save a nested hash, `reload`, compare (keys come back as strings).
-3. Run each new spec:
+1. **Revalidate current repository state before editing.**
+   - Confirm the GalaxyGame checkout, branch, current HEAD, and working-tree state.
+   - Confirm Rails and Ruby versions from the current branch's Gemfile/lockfile.
+   - Re-run a focused search for all 13 declarations and record each verbatim declaration, including every option and coder argument. Confirm the exact count is 13 and identify any difference from the table above.
+   - Inspect schema definitions for column type, default, and null constraint for all 13 columns.
+   - Search application code, validations, callbacks, factories, and specs for consumers of these attributes. Record any use that assumes a non-nil value, a particular Ruby type, symbolized keys, or a default value.
+   - If a declaration includes options beyond the plain JSON coder, if schema/default/consumer behavior would change, or if the current declaration inventory differs, stop and report the exact evidence before editing.
 
-       docker exec web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec SPEC_PATH 2>&1 | tail -20'
+2. **Perform a read-only existing-row data pre-check before changing model declarations.**
+   - For each of the 13 columns, inspect existing non-null stored values using the active adapter's JSON type functions. On PostgreSQL, count rows for which `json_typeof(column) = 'string'` (or the adapter-equivalent expression for the actual column type). Record table, column, total non-null rows, and string-typed row count.
+   - A string-typed JSON value may indicate double-encoded data and would be returned as a Ruby String rather than the expected Hash/Array after removing the coder. If any string-typed rows exist, stop and report the affected table/column/count. Do not convert data or write to the database.
+   - If the adapter cannot support a safe read-only type check, stop and report the limitation rather than assuming the data is clean.
+
+3. **Remove only the 13 verified redundant declarations.**
+   - Preserve native column types, defaults, null constraints, validations, callbacks, and application-level behavior.
+   - Do not add migrations, data conversions, namespace/autoload fixes, or unrelated cleanup.
+   - The resulting diff must show exactly 13 removed `serialize ..., coder: JSON` declaration lines and no other model-code changes. Record the verbatim removed declarations and the zero-context diff evidence. If any additional code change appears necessary, stop for human direction.
+
+4. **Add focused model specs.**
+   - Inspect the existing spec layout and factories first. Create or extend these focused specs as appropriate: `spec/models/player_contract_spec.rb`, `spec/models/insurance_policy_spec.rb`, `spec/models/claims/claim_denial_spec.rb`, `spec/models/claims/claim_payout_spec.rb`, and `spec/models/story_events/multi_wormhole_event_spec.rb`.
+   - For each model/attribute that can be loaded and persisted in the test environment, cover save/reload of the intended nested Hash shape and verify the returned keys have the expected string-key behavior.
+   - Cover nil and empty-value behavior in accordance with each column's actual null constraint and database default. Cover empty Hash (`{}`) and empty Array (`[]`) where those values are valid for the attribute. Cover symbol-keyed input and verify the documented read-back shape. Cover Array-valued data only for columns whose intended schema/application contract permits arrays.
+   - Assert the model's resolved attribute type can be accessed without `ColumnNotSerializableError`. Include a stored-type assertion or equivalent persistence check demonstrating that the value remains a JSON object/array rather than a JSON string.
+   - Respect required validations and associations. Record whether factories/tables exist; do not weaken validations or create schema changes merely to make a spec pass.
+   - For `MultiWormholeEvent`, attempt a narrowly scoped explicit load only if that can be done without changing production autoload configuration. If it cannot be loaded safely, record the exact load error and mark runtime coverage as not verified. The declaration-removal diff is still required; the Zeitwerk naming mismatch is not to be fixed here. "Blocked" means the exact verification could not run and is reported; it is not a passing test result.
+
+5. **Run only the named targeted specs** using the GalaxyGame Docker/test procedure in `projects/galaxyGame/SESSION_GUIDANCE.md`. Confirm the command and working-directory assumptions against that guide before execution. Do not pipe test output through `tail` in a way that hides the exit code or failure summary. Capture the complete command, exit status, example count, failure count, and relevant failure output in the evidence record. Do not run the full suite unless separately authorized.
+
+6. **Record evidence and stop for review.**
+   - Record the current app repository branch and HEAD used for implementation, the declaration inventory, schema/default/null findings, consumer search, read-only data pre-check results, exact diff, spec paths, and full targeted test results.
+   - Keep Rails compatibility work separate from HLT changes already present on the branch.
+   - Do not commit or push unless separately authorized under the review gate below.
 
 ## Acceptance Criteria
-- [ ] 13 declarations removed, nothing else changed in the models
-- [ ] `PlayerContract` and `InsurancePolicy` instantiate, and hashes survive save and reload
-- [ ] Claims and `MultiWormholeEvent` either pass the same checks or are recorded as blocked, with the exact error
-- [ ] Targeted specs: 0 failures
-- [ ] No migrations or data changes
+- [ ] Current branch, HEAD, working-tree state, Rails/Ruby versions, and all 13 declarations are re-verified and recorded.
+- [ ] Verbatim declarations/options, schema types/defaults/null constraints, and application consumers are inspected; no unreviewed behavior-changing option is removed.
+- [ ] Read-only existing-row inspection is completed for all 13 columns; no string-typed JSON values are present. Any such value is a stop condition, not an invitation to convert data.
+- [ ] Exactly 13 redundant declarations are removed; the diff contains no unrelated model-code changes.
+- [ ] Focused specs verify intended Hash persistence/reload, string-key behavior, nil/empty semantics, valid Array cases, native JSON stored types, and attribute-type resolution as applicable to each model/column.
+- [ ] Claims model specs pass where the test schema/factories permit; any setup blocker is recorded with exact evidence and is not represented as a pass.
+- [ ] MultiWormholeEvent's declaration removal is verified; runtime coverage is either passing or explicitly reported as not verified with the exact load error. No Zeitwerk repair is included.
+- [ ] All runnable targeted specs are named and run with full example/failure counts and exit status recorded; zero failures for the runnable targeted specs.
+- [ ] No migrations, data conversions, database writes outside test setup, or unrelated changes are made.
 
 ## Stop Conditions
-- A migration, data rewrite or design decision turns out to be needed.
-- The fix needs files outside this task's list.
-- The same failure persists after two attempts.
+- Any declaration has additional options or behavior that may alter defaults, nil handling, key conversion, or type constraints when removed.
+- Any existing row contains a string-typed JSON value, or a safe read-only stored-type check cannot be performed.
+- Column types/defaults/null constraints or application consumers contradict the expected native JSON behavior.
+- A migration, data rewrite, namespace/autoload fix, or code change outside the listed declarations/specs appears necessary.
+- The declaration inventory is not exactly the expected 13 without a human-approved scope adjustment.
+- The same targeted failure persists after two focused attempts; record the exact error and stop.
 
 ## Commit Instructions
-Only after the review gate above. Host git only, specific files only, never `git add .`. No new branches or pull requests.
-
+Only after the implementation review gate above and explicit human authorization. Target repository: `trmccormick/galaxyGame`, existing branch: `upgrade/rails-8.2` (Rails 8.1 compatibility scope only). Use host Git only, stage only the specific approved files, never `git add .`, and do not create branches or pull requests. Agent-tasks task-file commits are a separate repository operation and require their own explicit human authorization.
+ 
 ## Dependencies
 **Prerequisite satisfied**: `2026-12-13-CRITICAL-BUG-FIX-RESTORE-CLAIMS-MODEL-SYNTAX` is completed. Its fix is present in branch commit `0f779b37`; the claims files now parse. Do not treat this task as blocked by Task 1.
 **Blocked by**: none
@@ -233,8 +266,9 @@ Only after the review gate above. Host git only, specific files only, never `git
 **Related tasks**: `2026-12-13-CRITICAL-BUG-FIX-RESTORE-CLAIMS-MODEL-SYNTAX` (completed prerequisite)
 
 ## Workstream / Phase Context
-**Workstream folder**: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/`
-**Workstream README**: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/README.md`
+**Workstream folder while under review**: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/`
+**Workstream README while under review**: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/README.md`
+**Promotion destination**: `projects/galaxyGame/tasks/backlog/current/` by default. Qwen/designated final checker updates all path references during the authorized promotion; do not pre-move or pre-rewrite the draft paths.
 **Feature branch**: `upgrade/rails-8.2` (existing)
 **Base/integration branch**: `main`
 
