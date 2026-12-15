@@ -1,5 +1,7 @@
 # JSON Materials and Active-Unit Blueprint Build Review
 
+> **Status note 2026-12-13 (Claude review): STALE.** The 8-item sequence predates the dual-role satellite, the basic computer and the `thermal` folder. Rewrite after the tasks above are sorted.
+
 **Priority:** Required blueprint foundation before the prototype Rake; work proceeds when selected by the owner, without overloading or conflicting with SPEC-04/StarSim  
 **Status:** Draft task organization; individual work items require Tracy's approval before dispatch
 

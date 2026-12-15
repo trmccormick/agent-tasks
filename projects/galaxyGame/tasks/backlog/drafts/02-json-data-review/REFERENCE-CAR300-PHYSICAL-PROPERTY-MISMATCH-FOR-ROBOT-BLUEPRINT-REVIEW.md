@@ -9,6 +9,8 @@ created: 2026-12-11
 
 # Reference: CAR-300 Physical-Property Discrepancy
 
+> **Status note 2026-12-13 (Claude review): KEEP.** The CAR-300 mass conflict (4,500 kg blueprint against 1,200 kg operational data) is still open (REPORTED).
+
 **Purpose:** Preserve a previously reported CAR-300 blueprint/operational-data discrepancy for Claude's already-planned robot blueprint review. This is reference material, not a new task or an instruction to edit files now.
 
 ## Historical report

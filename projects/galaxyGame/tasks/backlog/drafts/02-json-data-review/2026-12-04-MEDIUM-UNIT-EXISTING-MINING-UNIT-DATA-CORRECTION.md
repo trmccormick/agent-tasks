@@ -11,6 +11,8 @@ last_updated: 2026-12-04
 
 # Review and correct existing mining-unit data
 
+> **Status note 2026-12-13 (Claude review): STILL OPEN.** No mining-unit files seen. Scope change: the satellite is now a dual-role GCC mining and communications satellite (Tracy, 2026-12-12). Needs the current mining-unit blueprint and operational data files.
+
 ## Agent Dispatch Interface
 
 **DRAFT ONLY — NOT DISPATCHABLE.** Review existing assets first. Tracy must approve the correction plan before any JSON is changed or sent to Qwen.

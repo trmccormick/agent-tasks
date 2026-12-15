@@ -11,6 +11,8 @@ last_updated: 2026-12-05
 
 # Review corrected advanced-computer operational data
 
+> **Status note 2026-12-13 (Claude review): PARKED.** The Mk1 satellite now uses `basic_computer_mk1` (3.4 kW) with `radiator_panel_mk1`, whose description says it was resized from the 35 kW draft sized for `advanced_computer` (VERIFIED, radiator blueprint). The advanced computer is no longer on the Prototype or Mk1 satellite path. Keep as reference for a later, larger computer. Not dispatchable until the owner needs it again.
+
 ## Agent Dispatch Interface
 
 **DRAFT ONLY — NOT DISPATCHABLE.** This is an owner-review task for Tracy and the data-design agent. Do not send changes to Qwen until Tracy approves the reviewed data. JSON data only; no code changes.

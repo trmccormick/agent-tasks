@@ -11,6 +11,8 @@ last_updated: 2026-12-11
 
 # Installed battery-unit support for robots and craft
 
+> **Status note 2026-12-13 (Claude review): JSON SIDE DONE, CODE OPEN.** The prerequisite "drafts not yet supplied" is met: `battery_pack_l_mk1`, `battery_pack_m_mk1`, `car300_battery_mk1`, `craft_battery_mk1` and `rh100_battery_mk1` blueprints exist in the `energy` folder (VERIFIED, listing 2026-12-13). `battery_pack_l_mk1` is 150 kWh (per the Prototype file). Hold the code review for the Rails 8 branch.
+
 ## Agent Dispatch Interface
 
 **DRAFT ONLY — NOT DISPATCHABLE.** Tracy must review and approve before dispatch. This is a focused design/review task; it does not authorize implementation.

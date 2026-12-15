@@ -11,6 +11,8 @@ last_updated: 2026-12-04
 
 # Mk1 GCC-mining and communications satellite data review
 
+> **Status note 2026-12-13 (Claude review): PARTLY DONE.** `solar_panel_mk1` and `satellite_battery_mk1` exist (VERIFIED, folder listings); `basic_computer_mk1` and `radiator_panel_mk1` are drafted (REPORTED/VERIFIED). The satellite is now dual-role GCC mining and communications; the old id `crypto_mining_satellite` is superseded by `gcc_mining_comms_satellite_mk1`. Four owner decisions from the 2026-12-06 review remain open (approve the pairs, array margin, `energy` folder, battery capacity).
+
 ## Agent Dispatch Interface
 
 **DRAFT ONLY — NOT DISPATCHABLE.** Suggested first-pass research agent: Qwen. Tracy must review and approve before dispatch. Research and recommendations only; no implementation is authorized.

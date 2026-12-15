@@ -11,6 +11,8 @@ last_updated: 2026-12-04
 
 # Mk1 radiator-panel blueprint and operational data
 
+> **Status note 2026-12-13 (Claude review): MOSTLY DONE.** `radiator_panel_mk1_bp.json` exists in the `thermal` folder (v1.4, 3.4 kW, 34 kg aluminum alloy, sized for `basic_computer_mk1`) (VERIFIED). The 35 kW `radiator_panel` draft is kept as the larger unit. Leftovers: `item_produced.id` is `radiator_panel` (blueprint id is `radiator_panel_mk1`); dimensions, production data and cost are empty; the operational data file was not seen. Close after Tracy checks the data file.
+
 ## Agent Dispatch Interface
 
 **DRAFT ONLY — NOT DISPATCHABLE.** This is one bounded task covering the radiator's blueprint and operational-data files together. Tracy must review and approve the resulting pair before any implementation handoff. JSON data only; no code changes.

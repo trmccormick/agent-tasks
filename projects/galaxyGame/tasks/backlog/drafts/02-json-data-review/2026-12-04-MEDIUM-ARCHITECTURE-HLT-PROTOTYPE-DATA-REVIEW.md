@@ -11,6 +11,10 @@ last_updated: 2026-12-09
 
 # HLT Prototype equipment manifest and craft-fit review
 
+> **Status note 2026-12-13 (Claude review): PARTLY DONE, NEEDS UPDATE.** `heavy_lift_transport_prototype_data.json` was revised 2026-12-10 and 2026-12-11 (v1.8; mass convention set) (VERIFIED). PROPOSED drafts from 2026-12-13 (not yet applied): the four `craft_solar_wing_mk1` leave the Prototype fit (wings are for HLT Mk1 and Mk2); the frame and compact panels stay mission cargo; an optional `hull_solar_band_mk1` (about 15 kW) is added; sustained power 130 kW becomes 30 kW with `peak_power_kw` 130 for landing, backed by `battery_pack_l_mk1` (150 kWh). Re-run the mass and fit check once these are accepted.
+>
+> **Update 2026-12-14 (owner plan):** night power comes from a surface power unit carried as mission cargo and connected to the craft by robots after landing (an RTG, about 0.1 kW, or a Kilopower-class small fission unit, 1 to 10 kW, still to be chosen); it is not a fit unit. The hull solar band plus the battery cover landing; the solar expansion frame, compact panels and robot charging support the 4 robots / RH-100 in rotating shifts. Robot charging load against the 30 kW sustained figure is not yet checked (robot data not seen). See `heavy_lift_transport_prototype_data_DRAFT.json` changelog.
+
 ## Agent Dispatch Interface
 
 **DRAFT ONLY — NOT DISPATCHABLE.** Tracy must review and approve before dispatch. This is a bounded planning and data-inspection task. It does not authorize JSON, blueprint, operational-data, code, or mission changes.

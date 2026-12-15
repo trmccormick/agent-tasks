@@ -11,6 +11,8 @@ last_updated: 2026-12-04
 
 # Shared materials, equipment, and build-data review
 
+> **Status note 2026-12-13 (Claude review): SUPERSEDED.** The README says not to repeat the broad audit, and the 2026-12-12 synthesis says not to send Qwen another broad repository review. Lifecycle and path findings are in the inventory/active-unit wiki page and the 2026-12-12 NEEDS_REVIEW entries; templates v1.5 (blueprint) and v1.6 (operational data) are the current conventions. Candidate for closing.
+
 ## Agent Dispatch Interface
 
 **DRAFT ONLY — NOT DISPATCHABLE.** Suggested first-pass research agent: Qwen. Tracy must review and approve before dispatch. Research only; no implementation is authorized.

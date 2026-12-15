@@ -11,6 +11,8 @@ last_updated: 2026-12-11
 
 # Code touchpoints for the HLT Prototype id renames
 
+> **Status note 2026-12-13 (Claude review): HOLD.** Line numbers were read at an older commit; the Rails 8 branch may have moved them. Re-check after it merges. New ids to add to the search: `craft_solar_wing_mk1`, `hull_solar_band_mk1`, `fission_power_unit_mk1`, `cryocooler_mk1`, `deployable_radiator_array_mk1`, `multi_purpose_cryogenic_storage_tank_mk2` and `_mk3`.
+
 ## Agent Dispatch Interface
 
 **DRAFT ONLY — NOT DISPATCHABLE.** Tracy must review and approve before dispatch. The game is in development (not live); the JSON data is being renamed first and this task brings the code and specs in line.

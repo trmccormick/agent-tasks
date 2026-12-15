@@ -11,6 +11,8 @@ last_updated: 2026-12-04
 
 # Advanced-computer unit blueprint
 
+> **Status note 2026-12-13 (Claude review): PARKED.** Depends on the advanced-computer operational-data review, which is parked (see that task). No work needed for the Prototype or Mk1 satellite.
+
 ## Agent Dispatch Interface
 
 **DRAFT ONLY — NOT DISPATCHABLE.** This is a follow-on data task. Tracy must approve the corrected operational data and the radiator work before this task is finalized for dispatch. JSON data only; no code changes.

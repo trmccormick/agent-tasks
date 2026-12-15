@@ -11,6 +11,8 @@ last_updated: 2026-12-04
 
 # Review solar and thruster mounting-frame definitions
 
+> **Status note 2026-12-13 (Claude review): SOLAR HALF DONE.** The solar item is now `solar_expansion_frame_mk1` (passive frame for four panels, 120 kg, installed by CAR-300) (VERIFIED, 2026-12-10). It replaces the rig concept and does not use the proposed id `solar_mounting_frame`. It lists only `compact_solar_panel_mk1` as compatible. Thruster mounting frame: no evidence seen; still open.
+
 ## Agent Dispatch Interface
 
 **DRAFT ONLY — NOT DISPATCHABLE.** Review and reference audit only until Tracy approves the proposed naming and any ID changes.
