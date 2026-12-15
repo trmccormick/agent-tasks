@@ -51,6 +51,8 @@ Tier A and B use the same package. The only difference is how much the reviewer 
 - [ ] The draft task, `TASK_TEMPLATE.md`, and applicable project guide are available from the same `[PACKAGE_COMMIT]` (directly in GitHub/local checkout or in the supplied package).
 - [ ] Every `[PLACEHOLDER]` below is filled. Check: `grep -nE '\[[A-Z_]+\]' <prompt file>` returns nothing.
 - [ ] Exactly one access profile kept, matching the actual session.
+- [ ] Assigned skill preflight completed in this exact session; bundled skill references are not counted among the three current review artifacts.
+- [ ] Confirmed all three required current artifacts are actually readable through the selected access method.
 - [ ] Established decisions are separated from open questions.
 - [ ] If this is a later review round, the prior review report is available and all mandatory findings are incorporated in the draft; the revised task revision/commit is identified.
 
@@ -75,11 +77,19 @@ ASSIGNMENT
 - Mandatory prior findings incorporated before this review (if later round): [REVISION_SUMMARY_OR_NONE]
 - Decision requested: is this draft ready for Tracy's consideration for promotion from drafts/ to backlog/?
 
+SESSION SKILL PREFLIGHT — NOT PART OF THE REVIEW PACKAGE
+- Assigned skill for this exact session: [EXACT SKILL NAME / NONE]
+- Preflight status: [COMPLETED IN THIS SESSION / NOT COMPLETED]
+- Before reviewing, confirm this session can load the assigned skill and all mandatory bundled references. Report exactly what was loaded. Never infer access from provider/model name, another session, or an earlier status check.
+- If an assigned skill or mandatory reference is unavailable, STOP and report it to the coordinator.
+- A pre-dispatch status check verifies skill access only; it is not the review.
+- Skill-bundled references are procedural resources. They do not count as, or substitute for, the current task, root TASK_TEMPLATE.md, or current project guide required below. Verify each independently.
+
 PACKAGE (available directly at the named repository paths/commit, in a local checkout, or attached as files/a ZIP; do not review from memory or from an unverified link)
 1. [TASK_FILE]
 2. TASK_TEMPLATE.md
 3. [PROJECT_GUIDE_PATH]
-If any of the three is missing, ask for it and stop. The review procedure and required report format are specified below. Disposition is GO, REVISE or STOP only. State the package commit in the report. Do not request a fourth guide upload.
+If any of the three current artifacts is missing, unreadable, or incomplete in the actual session, ask for it and STOP. A bundled skill reference with the same filename does not satisfy this requirement. Do not claim an artifact was attached merely because the prompt lists it. The review procedure and required report format are specified below. Disposition is GO, REVISE or STOP only. State the package commit in the report. Do not request a fourth guide upload.
 
 REVIEW REQUIREMENTS
 A. Template compliance (mandatory): Read TASK_TEMPLATE.md and compare every required section against the draft. Verify YAML fields (status, resume, priority, type, system_domain, mvp_alignment, local_worker_safe), DRAFT STATUS NOTE, HUMAN DRAFT REVIEW CHECKLIST, the full Agent Dispatch Interface, Task Readiness Checklist, review gate, and task-specific required sections. Flag missing or materially altered requirements as REVISE. Do not GO if the template is non-compliant.
