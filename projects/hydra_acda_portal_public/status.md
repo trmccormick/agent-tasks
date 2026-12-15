@@ -1,5 +1,5 @@
 # ACDA Portal — Project Status & Task Tracking
-**Last Updated:** 2026-12-03 (citation layout task drafted and submitted for independent review)  
+**Last Updated:** 2026-12-15 — Planning handoff recorded at `handoffs/chatgpt-free-web/2026-12-15-planning-CLOSEOUT.md`; prior 2026-12-03 status is historical and branch/deployment details require re-verification.
 **Repository:** https://github.com/wvulibraries/hydra_acda_portal_public  
 **Current maintenance branch:** `develop`  
 **Modernization branch under separate review:** `feature/postgres-migration`
