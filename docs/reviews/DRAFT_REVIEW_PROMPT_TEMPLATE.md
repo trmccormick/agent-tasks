@@ -12,15 +12,15 @@
 2. **Same three-file evidence set for every reviewer**, read from GitHub when the session has repository access or attached/pasted when it does not:
    1. the draft task
    2. `TASK_TEMPLATE.md`
-   3. `REVIEW_AGENT_GUIDE.md`
+   3. The applicable project guide (for GalaxyGame: `projects/galaxyGame/SESSION_GUIDANCE.md`)
 
-   All three must come from the same commit. Repository-capable reviewers can read them at the GitHub paths; do not upload files they can already access. Do not add the general review workflow or report template to a draft-review package by default; they are not part of the required three-file draft-review evidence set.
+   All three must come from the same agent-tasks commit. Repository-capable reviewers can read them at the GitHub paths; do not upload files they can already access. The review procedure, evidence rules, and report format are included in the prompt below, so `REVIEW_AGENT_GUIDE.md` is not a fourth upload. Do not add the general review workflow or report template to a draft-review package by default.
 3. **The prompt is pasted into chat, never uploaded.** It does not count toward the three-file limit.
 4. **Approval target is `backlog/`**, not `active/`. Moving to `active/` happens at dispatch, Step 0 of the Agent Dispatch Interface.
 5. **Draft paths remain in place during review.** The task stays in `tasks/backlog/drafts/` with `status: draft` through all review rounds and the human final-pass handoff. Do not demand premature path rewrites. The designated final checker updates every path reference to the approved post-promotion location as part of promotion.
 6. **Follow project-specific review order.** The project guide may define a sequential reviewer workflow. Do not send a later-round review until all mandatory findings from the preceding round have been incorporated into the draft and verified.
-5. **Reviewers are read-only**, whatever their session permits.
-6. **Pick the ACCESS PROFILE by what the session can do**, not by model name. If the agent turns out to have less access than expected, it says so and uses Block B.
+7. **Reviewers are read-only**, whatever their session permits.
+8. **Pick the ACCESS PROFILE by what the session can do**, not by model name. If the agent turns out to have less access than expected, it says so and uses Block B.
 
 ## Access profiles (confirm per session; never infer from model name)
 
@@ -48,7 +48,7 @@ Tier A and B use the same package. The only difference is how much the reviewer 
 ## Pre-send checklist (human or planning agent)
 
 - [ ] Exactly one draft task is under review.
-- [ ] The draft task, `TASK_TEMPLATE.md`, and `REVIEW_AGENT_GUIDE.md` are available from the same `[PACKAGE_COMMIT]` (directly in GitHub/local checkout or in the supplied package).
+- [ ] The draft task, `TASK_TEMPLATE.md`, and applicable project guide are available from the same `[PACKAGE_COMMIT]` (directly in GitHub/local checkout or in the supplied package).
 - [ ] Every `[PLACEHOLDER]` below is filled. Check: `grep -nE '\[[A-Z_]+\]' <prompt file>` returns nothing.
 - [ ] Exactly one access profile kept, matching the actual session.
 - [ ] Established decisions are separated from open questions.
@@ -69,7 +69,7 @@ ASSIGNMENT
 - Draft under review: [TASK_FILE] (path in repo: [TASK_PATH])
 - Agent-tasks repository: trmccormick/agent-tasks
 - Project: [PROJECT]; main application repo and branch: [APP_REPO_AND_BRANCH]
-- Package commit (all three attached files come from it): [PACKAGE_COMMIT]
+- Package commit (all three artifacts come from it): [PACKAGE_COMMIT]
 - Review stage / sequence position: [ROUND_AND_REVIEWER_ROLE]
 - Prior review report and disposition (if later round): [PRIOR_REVIEW_REPORT_OR_NONE]
 - Mandatory prior findings incorporated before this review (if later round): [REVISION_SUMMARY_OR_NONE]
@@ -78,11 +78,14 @@ ASSIGNMENT
 PACKAGE (available directly at the named repository paths/commit, in a local checkout, or attached as files/a ZIP; do not review from memory or from an unverified link)
 1. [TASK_FILE]
 2. TASK_TEMPLATE.md
-3. REVIEW_AGENT_GUIDE.md
-If any of the three is missing, ask for it and stop. Follow REVIEW_AGENT_GUIDE.md section "Reviewing Draft Tasks for Scope Approval" exactly: Phase A (template conformance), Phase B (content), and the required ten-section report format. Disposition is GO, REVISE or STOP only. State the package commit in the report.
+3. [PROJECT_GUIDE_PATH]
+If any of the three is missing, ask for it and stop. The review procedure and required report format are specified below. Disposition is GO, REVISE or STOP only. State the package commit in the report. Do not request a fourth guide upload.
 
-5. Template compliance (mandatory): Read TASK_TEMPLATE.md and compare every required section against the draft. Verify: all YAML fields (resume, system_domain, mvp_alignment, local_worker_safe), DRAFT STATUS NOTE, DRAFT REVIEW CHECKLIST, full Agent Dispatch Interface block (not abbreviated), Task Readiness Checklist. Flag any missing sections as REVISE requirements. Do not GO if the template is non-compliant.
-6. Review package (mandatory): The task file, TASK_TEMPLATE.md and REVIEW_AGENT_GUIDE.md must be available from the named repository paths/commit, the identified local checkout, or the supplied package. All three must come from the same agent-tasks commit. If any is unavailable, ask for it.
+REVIEW REQUIREMENTS
+A. Template compliance (mandatory): Read TASK_TEMPLATE.md and compare every required section against the draft. Verify YAML fields (status, resume, priority, type, system_domain, mvp_alignment, local_worker_safe), DRAFT STATUS NOTE, HUMAN DRAFT REVIEW CHECKLIST, the full Agent Dispatch Interface, Task Readiness Checklist, review gate, and task-specific required sections. Flag missing or materially altered requirements as REVISE. Do not GO if the template is non-compliant.
+B. Agent Dispatch Interface: compare the entire block line by line with the canonical template after authorized project/path substitutions. Draft-location paths are expected while status is draft and are NOT a defect. The final checker updates all path references during authorized promotion. Do not require path rewrites during review.
+C. Content: assess technical correctness, bounded scope, dependencies, architecture alignment, contradictions, paths where accessible, testing strategy, gotchas, evidence capture, review gates, stop conditions, and closeout. Separate facts, supplied evidence, dated claims, assumptions, and human decisions.
+D. Required package: the task, TASK_TEMPLATE.md, and project guide must come from the same agent-tasks commit. If one is unavailable, ask for it and stop.
 
 REVIEW ROUND CONTROL
 - Follow the project's documented reviewer sequence. This assignment is [ROUND_AND_REVIEWER_ROLE].
@@ -107,7 +110,20 @@ EVIDENCE RULES
 Label every claim: Direct verification (you checked it this session), Supplied evidence (given to you), or Dated claim (from status.md or a handoff, with its date). Never describe supplied evidence as independently verified. Do not guess paths, method names or line numbers; list anything you could not check under Evidence Boundary.
 
 RETURN
-The complete report in this chat, in the REVIEW_AGENT_GUIDE.md format. Do not say you saved a file.
+Return the complete report in chat using these sections:
+1. Task Identification (task/path, project repo/branch, review date, reviewer, package commit, review stage)
+2. Disposition: GO | REVISE | STOP, with rationale
+3. Evidence Boundary (directly inspected, supplied, dated, unavailable)
+4. Phase A — Template Conformance (PASS/FAIL with evidence)
+5. Phase B — Content Assessment (area-by-area findings)
+6. Findings (severity, task section, evidence, why it matters, precise correction)
+7. Strengths
+8. Acceptance Criteria Assessment
+9. Scope and Workflow Assessment
+10. Recommended Changes, separated into mandatory corrections, optional improvements, and human decisions
+11. Final Recommendation
+
+Do not say you saved a file. GO recommends readiness for human consideration only; it does not promote the task or authorize implementation.
 ```
 
 ---
