@@ -29,6 +29,7 @@
 # For NEW TASKS: Place in projects/[project]/tasks/backlog/drafts/ with status: draft.
 # For PROMOTION: After the human reviews the revised task, sending it to the designated final checker with the final-pass prompt authorizes promotion on PASS. The checker verifies readiness and paths, then performs git mv to tasks/backlog/current/ by default; no second approval is required. Prefer a checker other than the creator/reviewers when practical; Qwen is eligible, not mandatory.
 # If it belongs to a documented sequence, use that existing workstream/phase folder instead.
+# Draft-path lifecycle: while a task is status: draft, its Task path and Step 0 paths may still identify its actual location under tasks/backlog/drafts/. Do not move it or rewrite those paths during independent review. After the human sends the revised task to the designated final checker with the final-pass prompt, the checker updates every path reference (Task path, Step 0 source/destination and verification commands, draft status note, footer, and workstream context) to the approved post-promotion backlog location, verifies the edits, then performs git mv and changes status to backlog. Reviewers must not treat draft-location paths as a defect or require premature path rewrites.
 # Such a folder requires README.md defining purpose, scope, prerequisites, dispatch order,
 # and deployment/release sequence/checkpoints. Do not create a folder for one standalone task.
 # Preserve an established project-specific layout when its README/SESSION_GUIDANCE documents it.
