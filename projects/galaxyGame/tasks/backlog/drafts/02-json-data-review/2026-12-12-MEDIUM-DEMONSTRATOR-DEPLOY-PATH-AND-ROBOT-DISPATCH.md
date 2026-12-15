@@ -1,5 +1,7 @@
 # DRAFT: Demonstrator deploy path, robot dispatch and honest Rake
 
+> **Status note 2026-12-13 (Claude review): NO CHANGE.** Owner decisions (a), (b), (c) are still unanswered. Claude added decision (d), the Prototype flight profile, in NEEDS_REVIEW (2026-12-12 addendum). Code may be stale because of the Rails 8 branch.
+
 **Date:** 2026-12-12
 **Priority:** MEDIUM
 **Status:** DRAFT (not for dispatch until owner decisions below are made)
