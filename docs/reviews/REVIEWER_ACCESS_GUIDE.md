@@ -21,15 +21,15 @@ The task creator normally stays out of follow-up reviews, regardless of access p
 
 ## Required evidence for draft-task reviews
 
-The draft-task review process retains its existing three-artifact minimum:
+The draft-task review package contains exactly three files:
 
 1. The complete draft task under review.
-2. The root `TASK_TEMPLATE.md`.
-3. The root `REVIEW_AGENT_GUIDE.md`.
+2. The applicable root `TASK_TEMPLATE.md`.
+3. The applicable project guide. For GalaxyGame, use `projects/galaxyGame/SESSION_GUIDANCE.md`.
 
-All three must come from the same `agent-tasks` commit. Repository-capable reviewers may read them directly. Reviewers without repository access need the three files supplied. The prompt is pasted into the chat; it is not one of the three artifacts.
+All three must come from the same `agent-tasks` commit. Repository-capable reviewers may read them directly. Reviewers without repository access receive those three files. The review prompt is pasted into chat and contains the review procedure, evidence rules, and required report format; it is not an uploaded file and does not count toward the three-file package.
 
-Do not add `REVIEW_AGENT_WORKFLOW.md`, the report template, project READMEs, status files, handoffs, or code excerpts to every package by default. Add a supporting item only when it is needed to assess a material claim or dependency and the reviewer cannot retrieve it directly. Keep each extra item relevant and identify its source and revision.
+Do not substitute `REVIEW_AGENT_GUIDE.md` for the project guide when the project has one. Do not add `REVIEW_AGENT_WORKFLOW.md`, the report template, project README, workstream README, status files, handoffs, or code excerpts to every package by default. Summarize relevant workstream context in the prompt. Add a fourth supporting item only when it is materially necessary and cannot be summarized accurately in the prompt; identify its source and revision and explain why it is needed.
 
 This three-file rule is specific to draft-task reviews. For implementation-completion reviews, follow the assigned implementation-review procedure and provide the evidence that procedure requires; do not assume the draft package is sufficient.
 
@@ -39,7 +39,7 @@ A ZIP is an optional delivery method for a reviewer that cannot read the reposit
 
 A lean ZIP should contain:
 
-- The three required draft-review artifacts from the same `agent-tasks` commit.
+- Exactly the three required draft-review artifacts from the same `agent-tasks` commit (draft task, `TASK_TEMPLATE.md`, and project guide).
 - A short `PACKAGE-README.md` or manifest recording:
   - Task name and repository path.
   - Source repository and exact commit SHA for the three required artifacts.
