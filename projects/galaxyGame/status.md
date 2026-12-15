@@ -1,5 +1,5 @@
 # Galaxy Game — Project Status & Task Tracking
-**Last Updated:** 2026-12-09 — owner-directed deployment progression and work-selection gates reconciled
+**Last Updated:** 2026-12-15 — Planning handoff recorded at `handoffs/chatgpt-free-web/2026-12-15-planning-CLOSEOUT.md`; Qwen was reported still running at session close, and its actual task/worktree state must be checked before any lifecycle change.
 
 > **NOTE**: Session narrative belongs in handoff docs, not here. This file is a fast snapshot only. Historical investigations below are not current task assignments; verify their relevance before acting.
 
