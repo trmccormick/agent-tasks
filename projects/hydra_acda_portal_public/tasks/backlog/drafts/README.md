@@ -102,7 +102,8 @@ Production data migration, cutover, and deployment require separate validation a
 | `2026-11-30-HIGH-DOCUMENTATION-PARTNER-CSV-INGESTION-AND-ASSET-PROCESSING.md` | Sequence 6 | Document full pipeline, not just Bulkrax |
 | `2026-11-30-MEDIUM-DOCUMENTATION-MAP-PUBLIC-PORTAL-USER-EXPERIENCE.md` | Sequence 5/6 | Documentation only; not a frontend implementation task |
 | `2026-11-30-MEDIUM-DOCUMENTATION-VERIFY-PROJECT-HISTORY-AND-EDUCATIONAL-MISSION.md` | Sequence 6 | Lower priority than runtime and dependency work |
-| `2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md` | Sequence 2 | Next maintenance candidate; verify deployed Ruby baseline and lockfile/dependency-resolution behavior first |\n| `2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md` | Sequence 0 / separate UI track | Pre-existing visible overlap; investigate actual cause before fixing; not assumed to be a Rails/Propshaft regression |
+| `2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md` | Sequence 2 | Next maintenance candidate; verify deployed Ruby baseline and lockfile/dependency-resolution behavior first |
+| `2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md` | Critical security follow-up | Investigate and remediate the two high-severity Dependabot alerts reported on `main`; alert details remain unverified |\n| `2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md` | Sequence 0 / separate UI track | Pre-existing visible overlap; investigate actual cause before fixing; not assumed to be a Rails/Propshaft regression |
 
 ## Approved task placement
 
