@@ -13,8 +13,8 @@ Hydra Folklife is a legacy WVU Hydra Head being maintained temporarily while col
 ## Current snapshot
 
 - **Active implementation task:** None verified in `tasks/active/`.
-- **Current priority:** Complete the review/readiness process for the narrowly scoped Ruby/runtime alignment draft; do not dispatch implementation until the required human approval and final-readiness gate are complete.
-- **Ruby/runtime alignment task:** The 2026-12-15 review-history record identifies `tasks/backlog/drafts/2026-12-14-HIGH-MAINTENANCE-RUBY-UPGRADE-AND-RUNTIME-ALIGNMENT.md` as `draft`. However, that exact task path returned NOT_FOUND when checked during creation of this status file. Treat the review-history record as historical evidence only; locate and verify the current task file and revision before any further review, promotion, or dispatch.
+- **Current priority:** Reconcile the Ruby/runtime task's lifecycle metadata and final-readiness evidence before any dispatch. Do not treat its location in `backlog/current/` as sufficient proof that it is ready to dispatch.
+- **Ruby/runtime alignment task:** The current file is `tasks/backlog/current/2026-12-14-HIGH-MAINTENANCE-RUBY-UPGRADE-AND-RUNTIME-ALIGNMENT.md` (blob `494dd7235a3357dd42aa7e4f8a02686ab89b22d1`). Commit `41c68d1becd22fad3ccb4c5f0437451edb366f75` renamed it from `backlog/drafts/` to `backlog/current/` with a commit message claiming final readiness was verified. However, the file still has YAML `status: draft`, retains draft-only instructions, and all eight final-readiness checklist boxes are unchecked. The review-history summary still describes the task as a draft in the old path and says no promotion occurred. These records conflict; promotion/readiness is not independently substantiated by the task contents. Do not dispatch.
 - **Read-only runtime comparison:** Reported complete and now recorded under `tasks/completed/`. Its original direct placement in `backlog/current/` was a workflow error; the retrospective correction is documented rather than claiming an `active/` transition that did not occur.
 - **Application repositories:** No Folklife application changes, commits, pushes, or deployments were made as part of the read-only comparison or its lifecycle reconciliation.
 
@@ -42,7 +42,7 @@ The closeout records that Qwen reported completing the read-only comparison with
 
 ## Next action
 
-First reconcile the Ruby/runtime alignment task's current location and revision against its review-history record; the recorded draft path was not retrievable during this status update. Once the canonical task file is located, resume its required human review and designated repository-aware final-readiness workflow. Do not promote or dispatch until explicit approval.
+Reconcile the task's contradictory state: confirm whether a designated repository-aware final checker actually completed and recorded the readiness pass associated with commit `41c68d1`. If evidence exists, correct the task's stale frontmatter, draft-only sections, checklist, and review-history references consistently. If it does not, restore the task to the canonical draft location and resume the authorized final-readiness process. Do not dispatch implementation until the lifecycle state and readiness evidence agree.
 
 ## Project records
 
