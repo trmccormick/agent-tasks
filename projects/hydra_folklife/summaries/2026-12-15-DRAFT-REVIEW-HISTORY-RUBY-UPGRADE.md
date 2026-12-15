@@ -3,7 +3,9 @@
 **Task:** `projects/hydra_folklife/tasks/backlog/drafts/2026-12-14-HIGH-MAINTENANCE-RUBY-UPGRADE-AND-RUNTIME-ALIGNMENT.md`  
 **Project repository:** `trmccormick/agent-tasks`  
 **Review record created:** 2026-12-15  
-**Task blob SHA at reconciliation:** `10aa21dd092fe15ef1fcc068bea59a7a82df3780`  
+**Task blob SHA at reconciliation start:** `10aa21dd092fe15ef1fcc068bea59a7a82df3780`  
+**Final reconciled task blob SHA:** `6391c73f8c1cf2fa5e6d023fca0f4a7f539d94ad`  
+**Final task update commit:** `d69be8855d30ff4ce6175fddd2f7e59f17934023`  
 **Implementation status:** Draft only; no Folklife application changes, promotion, or dispatch authorized.
 
 ## Revision identity and evidence boundary
@@ -49,7 +51,7 @@ Update this block at session closeout if work stops before completion.
 ### Reconciliation decisions
 
 - **F1 — READ FIRST item 4:** Restore the exact canonical template wording. Any template defect will be addressed separately, not silently paraphrased in this task.
-- **F2 — ActiveFedora:** The reviewer lacked material project history. The human has now confirmed that the WVU ActiveFedora branch/fork was created by the human, tested with its creator before merge, and is the same established branch used by the other WVU Hydra repositories. Treat that as the approved project decision and historical validation. Do not repeat candidate discovery or request another approval. The implementation agent only needs to verify the exact remote/ref and immutable revision already used in peer repositories, then confirm the Folklife lockfile resolves to that same established source/revision. If the live peer configuration does not match the recorded lead, stop and report the discrepancy rather than inventing a replacement.
+- **F2 — ActiveFedora:** The reviewer lacked material project history. The human has now confirmed that the WVU ActiveFedora branch/fork was created by them, tested with its creator before merge, and is the same established branch used by the other WVU Hydra repositories. Treat that as the approved project decision and historical validation. Prior task/review material cites `wvulibraries/active_fedora` at commit `9b5352009407a6254b9e3db408d2c9554efeaf55` as a historical locator only; compare it with the current peer-repository configuration rather than assuming it is still the branch tip. Do not repeat candidate discovery or request another approval. The implementation agent only needs to verify the exact remote/ref and immutable revision already used in peer repositories, then confirm the Folklife lockfile resolves to that same established source/revision. If the live peer configuration does not match the reported lead, stop and report the discrepancy rather than inventing a replacement.
 - **F3 — document processing:** Restrict the regression exercise to read-only application paths, or run tools against a temporary copy with all output under `/tmp`. No derivative/index/database/Fedora write is permitted without separate human authorization.
 - **F4 — review history:** Move this history out of the dispatchable task into this record. Keep only a pointer in the task and one current next-step instruction.
 - **F5 — review-cycle limit:** Stop the open-ended external reviewer rotation. The human has selected the direct lane: after this revision and human review, use the designated repository-aware final checker for the final readiness pass. Do not restart Copilot/Perplexity/Gemini rotation.
