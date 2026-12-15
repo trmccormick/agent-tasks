@@ -1,5 +1,5 @@
 # Agent-Tasks — Project Status & Task Tracking
-**Last Updated:** 2026-12-04 — Agent-tasks workflow audit and documentation adjustments completed. Current direction: wiki-first for durable project knowledge, thin actionable tasks, backlog until explicit dispatch, and flexible agent selection based on actual capability/access. Retention policy remains OPEN in `projects/agent-tasks/NEEDS_REVIEW.md`; no retention periods or cleanup actions approved.
+**Last Updated:** 2026-12-15 — Planning closeout handoff recorded; see `handoffs/chatgpt-free-web/2026-12-15-planning-CLOSEOUT.md`. Existing workflow/retention status remains as last verified 2026-12-04; recheck before relying on it.
 
 
 ---
