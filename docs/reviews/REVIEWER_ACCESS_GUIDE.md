@@ -32,38 +32,9 @@ External/web reviewers who cannot access the private repository use the supplied
 
 The task creator normally stays out of follow-up reviews, regardless of access profile. The creator may revise the draft in response to findings, but does not count as an independent reviewer. If no suitable alternative is available, ask the human before using the creator in a review role and disclose the overlap. Reviewers remain read-only for the review assignment.
 
-## Required evidence for draft-task reviews
+## Draft-review package and transport
 
-The draft-task review package contains exactly three files:
-
-1. The complete draft task under review.
-2. The applicable root `TASK_TEMPLATE.md`.
-3. The applicable project guide. For GalaxyGame, use `projects/galaxyGame/SESSION_GUIDANCE.md`.
-
-All three must come from the same `agent-tasks` commit. Repository-capable reviewers may read them directly. Reviewers without repository access receive those three files. The review prompt is pasted into chat and contains the review procedure, evidence rules, and required report format; it is not an uploaded file and does not count toward the three-file package.
-
-Do not substitute `REVIEW_AGENT_GUIDE.md` for the project guide when the project has one. Do not add `REVIEW_AGENT_WORKFLOW.md`, the report template, project README, workstream README, status files, handoffs, or code excerpts to every package by default. Summarize relevant workstream context in the prompt. Add a fourth supporting item only when it is materially necessary and cannot be summarized accurately in the prompt; identify its source and revision and explain why it is needed.
-
-This three-file rule is specific to draft-task reviews. For implementation-completion reviews, follow the assigned implementation-review procedure and provide the evidence that procedure requires; do not assume the draft package is sufficient.
-
-## Optional ZIP packaging
-
-A ZIP is an optional delivery method for a reviewer that cannot read the repository in the current session, or when a single package is more practical than several individual uploads. It does not change the review process, grant repository access, or raise the evidence level.
-
-A lean ZIP should contain:
-
-- Exactly the three required draft-review artifacts from the same `agent-tasks` commit (draft task, `TASK_TEMPLATE.md`, and project guide).
-- A short `PACKAGE-README.md` or manifest recording:
-  - Task name and repository path.
-  - Source repository and exact commit SHA for the three required artifacts.
-  - A list of every included file.
-  - For each optional supporting file: its source repository/path, commit or dated revision when available, and why it is included.
-  - Any known omissions or evidence limitations.
-- Only the optional supporting documents or excerpts necessary for the assigned review.
-
-Do not routinely include the full project wiki, a repository snapshot, broad handoff history, or large code samples. If a particular path, method, or code dependency must be assessed, include only the smallest relevant evidence when direct repository access is unavailable. If that evidence is not supplied, the reviewer must identify it as unverified and name the exact check needed from a repository-capable session.
-
-The dispatch prompt is pasted separately into the reviewer chat. When using a ZIP, select the supplied-package-only access block even if the reviewer can browse the web generally. General web browsing is not a substitute for the source repository or the package commit.
+Do not define or duplicate package contents here. Follow `DRAFT_REVIEW_PROMPT_TEMPLATE.md` for the required current artifacts, prior-round reports and revision summary, three-upload fallback, and optional ZIP manifest/contents. This guide selects the access profile only; the canonical prompt template defines what evidence must be supplied and how.
 
 ## How to record the evidence boundary
 
