@@ -1,6 +1,6 @@
 # Review Documentation
 
-This folder contains the supporting procedures and dispatch materials for review work. The root `REVIEW_AGENT_GUIDE.md` remains the governing authority for reviewer independence, draft-task review requirements, evidence standards, dispositions, and human approval.
+This folder contains the supporting procedures and dispatch materials for review work. The root `REVIEW_AGENT_GUIDE.md` governs reviewer independence, evidence standards, dispositions, and human approval. `DRAFT_REVIEW_PROMPT_TEMPLATE.md` is the single authority for draft-review package contents, supporting review history, transport options, and dispatch prompt.
 
 ## Documents
 
@@ -15,6 +15,6 @@ This folder contains the supporting procedures and dispatch materials for review
 
 - The root `REVIEW_AGENT_GUIDE.md` is authoritative. This folder does not replace or duplicate its review rules.
 - `TASK_TEMPLATE.md` remains at the repository root because task creators use it directly and frequently.
-- Draft-task reviews retain the existing three-file evidence minimum and GO / REVISE / STOP dispositions. The prompt is pasted into chat, not uploaded.
-- ZIP is an optional transport for supplied-package-only reviewers, not a mandatory step or a new review workflow.
+- Use `DRAFT_REVIEW_PROMPT_TEMPLATE.md` for the three required current artifacts and any supplemental prior-round review history; it also defines the three-upload fallback and optional ZIP transport.
+- Use `REVIEWER_ACCESS_GUIDE.md` only to select the actual session's access profile.
 - Existing human approval, task lifecycle, dispatch, and commit/push gates are unchanged.
