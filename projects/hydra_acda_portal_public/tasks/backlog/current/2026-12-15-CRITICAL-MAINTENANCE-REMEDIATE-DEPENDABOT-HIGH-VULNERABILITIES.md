@@ -403,6 +403,10 @@ Do not run commit or push merely because the task is CRITICAL or a reviewer retu
 **Review confirmation**: verify patched dependency versions in the authoritative dependency graph, relevant application/build checks, and GitHub alert state on the branch GitHub evaluates.  
 **PR target**: TBD — human decision after verifying default branch and desired synchronization path; do not infer from historical guidance.
 
+## Shared branching and PR workflow
+
+Follow the agent-tasks [Git Branching and Integration Workflows wiki](https://github.com/trmccormick/agent-tasks/blob/main/docs/wiki/GIT_BRANCHING_AND_INTEGRATION.md) for the reusable process covering source/base branch verification, task-branch creation, pull-request review and integration, critical hotfix exceptions, and safe propagation across divergent branches. This wiki is workflow guidance, not authorization to choose or synchronize ACDA branches. The task-specific branch, alert-clearing target, PR target, propagation route, and approvals remain subject to the evidence and explicit human decisions required above. In particular, do not infer that this task may bypass normal PR review or integrate directly to `main` merely because it is a critical-security task.
+
 ## Documentation
 
 - [ ] No project architecture documentation change is currently authorized.
