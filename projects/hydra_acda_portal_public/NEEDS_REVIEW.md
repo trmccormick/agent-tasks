@@ -346,3 +346,17 @@ Applied the task-specific branch plan to both outstanding ACDA maintenance tasks
 The ACDA drafts README now points to this task-specific branch requirement. The canonical `rules/GUARDRAILS.md` Rule 12 already contains the general per-task feature-branch rule; no change to the global rule was necessary.
 
 No application repository was modified. No application branch was created, pushed, merged, or deployed. The December 3 task remains a draft; the December 15 task remains in approved backlog and awaits human dispatch. Recheck the live application branch tips and working-tree state before either task begins implementation.
+
+
+## 2026-12-16 — Corrected ACDA development-VM branch and PR workflow
+
+The owner clarified the intended application workflow: ACDA's development VM runs `develop`. Every ACDA task branches from the live `develop` tip, implements and performs targeted local checks on its own task-specific feature branch, then opens a PR targeting `develop` when ready for shared development-VM testing. The PR/testing handoff does not authorize updating the shared VM, merging, or deploying.
+
+This correction supersedes the earlier December 16 note that named `main` as the December 15 Dependabot task's feature-branch base. The two task plans are now:
+
+- **December 3 Rails 7 gem audit (draft):** base/PR target `develop`; feature branch `task/2026-12-03-rails7-gem-security-audit`.
+- **December 15 Dependabot remediation (current):** base/PR target `develop`; feature branch `task/2026-12-15-dependabot-high-vulnerabilities`. Dependabot alert evaluation/clearing on `main` remains a separate investigation and human decision; it does not change the development branch base or authorize integration to `main`.
+
+Updated `rules/GUARDRAILS.md` Rule 12 and `TASK_TEMPLATE.md` so future implementation tasks identify the development VM and its actual integration branch, branch from that live branch, and open a PR to it when ready for testing. This establishes the standard workflow for future repository/task updates; it does not automatically rewrite every existing repository task or deploy any feature branch.
+
+Before either ACDA task creates its feature branch, the agent must verify that the live development VM is running `develop`, verify the live branch tip, and preserve the existing ACDA working tree. No application branch was created and no application code or shared VM was changed.
