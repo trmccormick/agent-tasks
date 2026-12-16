@@ -17,7 +17,7 @@ For a draft task:
 1. The task remains in the canonical `tasks/backlog/drafts/` location throughout independent review and revision.
 2. The human selects reviewers and the sequence appropriate to the task, risk, and available capabilities. Do not assume a fixed model roster or that a reviewer has access simply because of its product or model name.
 3. Each reviewer must identify the exact task revision reviewed and the evidence actually available.
-4. A `REVISE` disposition sends the task back for correction. Update the task in place, record the findings and disposition, and restart the review sequence as required by the governing workflow.
+4. A `REVISE` disposition sends the task back for correction. Update the task in place and record the findings and disposition. The reviewer re-checks only the listed mandatory corrections; once they pass, resume the project-specific sequence at the point its guide specifies. Do not automatically restart every earlier review stage unless the project guide explicitly requires that. A second failed targeted re-check is a `STOP` for human decision, as defined by the root review guide.
 5. A `GO` satisfies the technical-review gate only as defined by the current workflow. It is not itself authorization to promote, dispatch, implement, commit, push, or deploy.
 6. The human-controlled final readiness and promotion process remains separate from independent technical review.
 
@@ -50,7 +50,7 @@ A supplied file is not proof that the reviewer independently inspected the live 
 
 ### Package completeness and revision identity
 
-When a reviewer relies on a supplied package, make sure the required task, template, and review guidance are available and identify the commit/revision they came from. Do not silently mix files from different revisions or review from memory when required source material is missing.
+Follow `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md` for the required current artifacts, supplemental prior-round reports, revision summaries, and supplied-package transport. Do not duplicate package rules here or silently mix files from different revisions.
 
 ### Distinguish access and completion states
 
@@ -140,22 +140,19 @@ Do not copy Copilot's exclusions wholesale into every agent skill. The useful ch
 - **Repository-aware final checker/local agents:** preserve their separate responsibility for live repository, Git, path, and implementation-evidence checks. Copilot's technical-only lane is complementary, not a replacement for those checks.
 - **Shared prompt practice:** state the reviewer's exact role, what evidence it can inspect, what it must not claim, required disposition/report structure, and read-only boundary in each dispatch. Require explicit labels for direct verification, supplied evidence, and unverified implementation-time questions. Keep one reviewer from being asked to certify facts outside its access or assigned remit.
 
-### December 15, 2026 — Gemini supplied-package review prompt failure
+### Reusable lessons from the December 15, 2026 Gemini/ACDA review
 
-The ACDA Dependabot task's third-stage Gemini review exposed a prompt-construction failure. The first prompt required Gemini, an external supplied-package-only reviewer, to verify a private Git commit and current repository references it could not access, and asked it to reconcile Copilot and Perplexity findings without supplying those reports. Gemini correctly returned STOP for those unmet prompt prerequisites; that STOP described the review package/access mismatch, not a defect in the task specification.
+The ACDA review exposed a package/access mismatch and a later overcorrection. Preserve the lessons without treating the incident narrative as standing procedure:
 
-A follow-up prompt then overcorrected by telling Gemini to use bundled Skill copies as fallbacks and by omitting the current root template, current ACDA project guide, and the two prior review reports. Gemini returned GO against its bundled references, but that did not satisfy the shared three-current-file package rule or enable a complete reconciliation of the earlier reviews. Treat that GO as a useful substantive assessment of the supplied draft, not as proof that every required review-package input was present.
+1. Select access instructions from the actual reviewer session. Do not require a supplied-package-only reviewer to verify private Git, branches, commits, alerts, or runtime state.
+2. Supply the three current artifacts from one identified agent-tasks revision; bundled Skill copies are not substitutes.
+3. When reconciliation is requested, provide every preceding report and a finding-by-finding revision summary. If only three uploads are accepted, paste the history into chat or include it in a ZIP.
+4. A missing required current artifact is a package/preflight blocker; lack of live Git access alone is not.
+5. Keep package completeness, task disposition, and implementation-time repository verification separate.
+6. Preserve the draft path through review; the final checker updates paths during authorized promotion.
+7. Apply the template's actual requirements rather than treating harmless heading differences as automatic defects.
 
-**Reusable corrections:**
-
-1. Select the access profile from the actual Gemini session. For the external supplied-package-only session, do not require live Git, private GitHub, branch, commit, alert, or runtime verification. A supplied commit SHA is identification context unless the reviewer can actually verify it.
-2. Attach the complete draft, current root `TASK_TEMPLATE.md`, and current project guide from the same agent-tasks commit. The Skill's bundled `TASK_TEMPLATE.md` and `REVIEW_AGENT_GUIDE.md` are procedural aids, not substitutes for those current review artifacts.
-3. For a third-stage Copilot → Perplexity → Gemini review, include both preceding reports and a concise revision summary. If a report is missing, Gemini may review the draft independently but must explicitly limit its reconciliation claims; do not ask it to evaluate evidence it was not given.
-4. A missing required current artifact is a package/preflight blocker; inability to access live Git is not. Keep package completeness, task disposition, and implementation-time repository verification as separate questions.
-5. Keep the draft's `backlog/drafts/` path during independent reviews. The final checker updates the dispatch `Task:` path and all other location references during authorized promotion. Do not ask the reviewer to rewrite a draft path prematurely.
-6. Treat exact heading differences according to the template's actual requirements. Missing required content or a mandatory exact heading is a conformance defect; a different heading that contains the required substance is an optional consistency note, not automatically a blocker.
-
-The shared prompt template and access guide were updated to encode these safeguards. The Gemini Skill itself is session-managed and is not versioned in this repository; when its instructions need changing, update the Skill in its host environment as well, then keep this repository's dispatch procedure aligned.
+The incident chronology and original prompt failures are preserved in [the December 15 Gemini/ACDA review workflow incident summary](../../projects/agent-tasks/summaries/2026-12-15-REVIEW-WORKFLOW-GEMINI-ACDA-PACKAGE-INCIDENT.md). The canonical package procedure is maintained in `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md`.
 
 ### Shared skill/configuration safeguards
 
@@ -163,10 +160,10 @@ The shared prompt template and access guide were updated to encode these safegua
 2. Check the exact session being used. Do not infer installed skills, Project references, or permissions from the provider/model name or another session.
 3. Identify each reviewer-specific setup by its actual name and type: installed Skill, Project reference configuration, or ordinary prompt/template. Do not call all of them Skills.
 4. Record the skill/configuration version or reference state when available, and note whether mandatory references were loaded.
-5. Always supply or directly access the current task, root `TASK_TEMPLATE.md`, and current project guide as required by the shared review procedure. Bundled copies are not substitutes.
+5. Use the canonical draft-review prompt template for current artifacts and supplied-package preparation. Skill-bundled copies remain procedural aids, never substitutes for current source files.
 6. Continue testing these first-round setups against real review assignments. Record observed failures, successful safeguards, and needed changes here; update the corresponding skill/configuration and operational prompt only when the evidence supports a change.
 
-**Repository-location note:** The Perplexity Project configuration and Gemini Skill bundle were not present as files in the `agent-tasks` main-branch tree when this section was added. This wiki records their names and operational roles without inventing repository links or implying those external/session-managed resources are versioned here. The shared supplied-package prompt remains [`prompts/templates/TASK_COMPLIANCE_REVIEW.md`](../../prompts/templates/TASK_COMPLIANCE_REVIEW.md), and its skill preflight requirements are also reflected in [`docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md`](../reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md).
+**Repository-location note:** The Perplexity Project configuration and Gemini Skill bundle were not present as files in the `agent-tasks` main-branch tree when this section was added. This wiki records their names and operational roles without inventing repository links or implying those external/session-managed resources are versioned here. The canonical supplied-package and general draft-review prompt is [`docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md`](../reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md). The former `prompts/templates/TASK_COMPLIANCE_REVIEW.md` is retained only as a superseded compatibility pointer.
 
 ## 7. Relationship to operational documentation
 
