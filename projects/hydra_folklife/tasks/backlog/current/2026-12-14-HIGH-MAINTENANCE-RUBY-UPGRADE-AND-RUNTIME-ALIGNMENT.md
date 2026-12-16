@@ -298,7 +298,7 @@ The implementation agent MUST delegate suitable bounded, read-only independent c
 
 **Evidence authority and discrepancy reconciliation**
 
-Delegated findings are independent corroborating evidence, not authoritative verification or permission to proceed. The primary implementation agent MUST independently inspect and verify every delegated finding that affects the repository baseline, target-file scope, data protection, dependency decisions, or acceptance criteria.
+Delegated findings are independent corroborating evidence, not authoritative verification or permission to proceed. The primary implementation agent MUST independently inspect and verify every delegated finding that affects the repository baseline, target-file scope, local-data disposition/runtime restrictions, dependency decisions, or acceptance criteria.
 
 For this delegation, compare the subagent's reported `git status --short`, `git rev-parse HEAD`, and six target-file status/diffs with the primary agent's own captured results.
 
@@ -386,8 +386,8 @@ Follow the constrained container/platform sequence in File 4. Record architectur
 ### Step 7 — Validate image builds and effective Compose configuration
 Build the development web image and validate both local Compose files without starting the production-local stack. Confirm resolved Fedora/Solr image tags and digests. Verify effective ImageMagick policy and package-owned jemalloc path in the built image.
 
-### Step 8 — Start only the protected development stack and run post-change checks
-Proceed only after Step 3 data protection is satisfied. Run Tests 3–11 in order, compare the three functional checks with the pre-change baseline, and record differences. Step/Test map: Step 1 → Test 0 preparation and Criteria 1, 12, 17; Step 2 → Test 0 and Criteria 11, 18; Step 3 → Test 3 and Criterion 16; Steps 4–6 → Tests 4, 6, 7, 8 and Criteria 2, 5, 6, 10, 14; Step 7 → Tests 1–2 and Criteria 3, 7, 8, 15; Step 8 → Tests 3–11 and Criteria 4, 7–11, 14–16, 18; Step 9 → Criteria 1, 12, 13, 18 and closeout evidence. Tests 1–2 are pre-start build/configuration checks; Test 0 is the pre-edit baseline. Do not run destructive cleanup commands.
+### Step 8 — Run permitted post-change checks without disturbing the existing stack
+Run build/configuration checks and any runtime tests only in the isolated disposable environment permitted by Step 3. If isolation is not proven, mark runtime checks BLOCKED and do not start or alter services. Compare the three functional checks with the pre-change baseline where safely available, and record differences. Step/Test map: Step 1 → Test 0 preparation and Criteria 1, 12, 17; Step 2 → Test 0 and Criteria 11, 18; Step 3 → Test 3 and Criterion 16; Steps 4–6 → Tests 4, 6, 7, 8 and Criteria 2, 5, 6, 10, 14; Step 7 → Tests 1–2 and Criteria 3, 7, 8, 15; Step 8 → only the safe/isolated portion of Tests 3–11 and Criteria 4, 7–11, 14–16, 18; Step 9 → Criteria 1, 12, 13, 18 and closeout evidence. Tests 1–2 are build/configuration checks; Test 0 is the pre-edit baseline. Do not run destructive cleanup commands against the existing stack.
 
 ### Step 9 — Close out without committing
 Record before/after status, diffs, test evidence, subagent use, unresolved risks, and remaining human decisions. Leave the Folklife working tree uncommitted and do not push.
@@ -563,15 +563,13 @@ Before editing application files, inspect the current branch, HEAD, local/remote
 
 - **Phase folder**: none — standalone maintenance task.
 - **Phase README**: none.
-- **Starting/base branch**: `rails7-upgrade` (required; verify that this exact branch exists in the Folklife repository before changing application files).
-- **Task feature branch**: `maintenance/ruby-3.4-runtime-alignment` (create this branch from `rails7-upgrade`; verify its starting commit matches the base branch).
-- **Integration/PR target**: `rails7-upgrade`; no commit, push, merge, or PR is authorized by this task.
+- Branch setup is defined in the required Git Branch Setup section above.
 
 ## Development and Review Path
 
 - **Task type**: standalone local runtime maintenance.
 - **Development branch**: `maintenance/ruby-3.4-runtime-alignment`, created from `rails7-upgrade` before implementation; do not work directly on the base branch.
-- **Local verification**: development Compose stack and tests in this task.
+- **Local verification**: non-disruptive build/configuration checks plus runtime tests only in a proven isolated disposable Compose environment; do not touch the existing development stack.
 - **Development VM review**: none; no shared VM or production environment changes are authorized.
 - **Review confirmation**: independent reviewer assesses evidence; human inspects uncommitted working tree and runtime results.
 - **PR target**: none in this task; no commit or push.
