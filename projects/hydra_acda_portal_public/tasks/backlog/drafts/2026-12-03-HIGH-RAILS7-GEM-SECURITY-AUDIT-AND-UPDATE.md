@@ -17,20 +17,22 @@ local_worker_safe: false
 
 Establish a verified dependency baseline on the current `develop` branch, identify security and compatibility issues, and update gems in controlled groups while keeping ACDA on its existing Rails 7 baseline. This task is dependency maintenance, not the PostgreSQL/ActiveRecord architecture migration and not a Rails 8 upgrade.
 
-## Application branch plan — required task-specific feature branch
+## Application development branch and PR plan — required task-specific feature branch
 
 - **Application repository:** `wvulibraries/hydra_acda_portal_public`
-- **Exact starting/base branch:** `develop`
-- **Task-specific working branch:** `task/2026-12-03-rails7-gem-security-audit`
-- **Base-branch evidence at task revision:** GitHub reported `develop` at `57174fa1eb8fb94830fcf32e68c334aab1fb5233` when this task was reconciled on 2026-12-16. This is a reference snapshot, not permission to use a stale commit; verify the live branch tip at dispatch.
+- **Development VM:** ACDA development VM (verify its live deployment/checkout before implementation).
+- **Development integration branch / starting base:** `develop`.
+- **Task-specific working branch:** `task/2026-12-03-rails7-gem-security-audit`.
+- **Pull-request target:** `develop`; open the PR when the audit's approved dependency changes are implemented and ready for shared development-VM testing.
+- **Base-branch evidence at task revision:** GitHub reported `develop` at `57174fa1eb8fb94830fcf32e68c334aab1fb5233` when this task was reconciled on 2026-12-16. This is a reference snapshot only; verify the live branch tip and confirm that it is what the development VM runs before creating the feature branch.
 
-Before changing any application file, the implementation agent must inspect the application repository's working tree and current branch, verify that `develop` still exists, and confirm the intended starting state. Create the named task-specific branch from the live `develop` tip, then verify that the new branch starts at the intended base commit. Perform all task changes and commits on that task branch, never directly on `develop`.
+Before changing any application file, the implementation agent must inspect the application repository's working tree and current branch, verify that `develop` is the development VM's integration branch, and confirm the intended starting state. Create the named task-specific branch from the live `develop` tip, then verify that the new branch starts at the intended base commit. Perform all task changes and commits on that task branch, never directly on `develop` or `main`.
 
-If the named base branch is missing, the working tree contains changes that make branch creation unsafe, or the live repository state differs in a way that makes the task's base ambiguous, stop and report the exact Git state. Do not reset, clean, stash, overwrite, or discard existing work to force branch creation.
+Run targeted local checks on the task branch. When the approved changes are ready for shared development-VM testing, push the feature branch and open a PR targeting `develop`. Include the branch names, base SHA, commits, validation performed, and remaining test needs in the PR/handoff. Follow the project's PR/development-VM testing process. Do not update the shared development VM, merge the PR, or deploy without the required human/project authorization.
 
-Do not push, merge, cherry-pick, rebase, deploy, or integrate the task branch without the required human/project approval. Report the branch name, base branch and starting SHA, resulting commit SHAs, validation evidence, and final working-tree state in the handoff.
+If the named development branch is missing or the live development VM/repository state makes the base ambiguous, stop and report the exact Git state. Do not reset, clean, stash, overwrite, or discard existing work to force branch creation.
 
-This branch plan is task-specific and does not change the `agent-tasks` repository workflow: `agent-tasks` remains on `main` with no task branches.
+Report the development VM branch verification, feature branch name and starting SHA, PR URL/target when opened, resulting commit SHAs, validation evidence, remaining testing needs, and final working-tree state in the handoff.
 
 ## Sequence prerequisite
 
