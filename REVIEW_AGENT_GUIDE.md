@@ -55,7 +55,7 @@ This guide governs reviewer responsibilities, evidence standards, review restric
 
 #### Context to include in the review prompt (not additional uploads)
 
-The person dispatching the review should put the following concise context directly in the prompt when applicable. The project guide is the third package artifact; do not routinely add a fourth project README or workstream README. Summarize any additional workstream-specific context in the prompt, or include a narrowly scoped supporting excerpt only when materially necessary:
+The person dispatching the review should put the following concise context directly in the prompt when applicable. Follow the canonical prompt template for package contents; summarize additional workstream-specific context in the prompt, or include a narrowly scoped supporting excerpt only when materially necessary:
 
 - **Task identification**: draft filename and path, agent-tasks repository, main application repository, and branch under review.
 - **Review objective**: one or two sentences explaining what the task proposes to do and why it was created.
@@ -63,7 +63,7 @@ The person dispatching the review should put the following concise context direc
 - **Known evidence boundary**: identify any supplied logs, diffs, screenshots, handoffs, or command output, and say whether they are supplied evidence or independently verified.
 - **Special review constraints**: task-specific scope limits, preservation requirements, environment cautions, or other gotchas that materially affect the review.
 
-Do not upload separate project README, status, or handoff files by default. A reviewer with GitHub access may inspect the relevant project README, `status.md`, handoffs, and referenced repository files to cross-check context and current paths. These are optional repository checks, not additions to the three-file upload package. If the reviewer cannot access them, it must state that limitation and avoid claiming independent verification. Information available only on the project machine (command output, uncommitted files, container state) must be supplied as raw evidence by Qwen at the human's request; the reviewer asks for it when necessary and does not guess.
+Do not routinely add project README, status, or handoff files as package material. A reviewer with GitHub access may inspect relevant project files to cross-check context and current paths. Follow the canonical prompt template for any supplied supporting material. If the reviewer cannot access relevant files, it must state that limitation and avoid claiming independent verification. Information available only on the project machine (command output, uncommitted files, container state) must be supplied as raw evidence by Qwen at the human's request; the reviewer asks for it when necessary and does not guess.
 
 #### Review restrictions
 
