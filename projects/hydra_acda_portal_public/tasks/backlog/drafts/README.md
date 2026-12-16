@@ -7,6 +7,9 @@
 
 This README is the sequencing authority for the draft tasks in this directory. Read it with the project `status.md` and `NEEDS_REVIEW.md`. The wiki remains the source for project purpose, domain rules, architecture intent, and decisions; task files should stay focused on executable work.
 
+**Application branch rule:** Every ACDA implementation task must name its exact existing starting/base branch and its task-specific working-branch name in the task file. Before changing application files, the agent verifies the live base branch and working tree, creates the task branch from that base, verifies the starting SHA, and performs all changes on the task branch. Never implement directly on `main`, `develop`, or another shared branch. Follow `rules/GUARDRAILS.md` Rule 12; do not infer a base branch when a task does not name one. Push, integration, merge, and deployment remain subject to the task's approval gates.
+
+
 ## Staffing and ownership
 
 Praneeth Byna's last day was Monday, 2026-11-30. Tracy is currently the sole developer responsible for backend, infrastructure, dependency, integration, migration, and release work. Two frontend developers are available for some related work.
