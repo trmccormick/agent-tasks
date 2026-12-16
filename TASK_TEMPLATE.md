@@ -590,23 +590,26 @@ git commit -m "chore: move [FILENAME] to completed/"
 **Blocks**: [task file name or "none"]
 **Related tasks**: [task file name or "none"]
 
+## Git Branch Setup (required for every implementation task)
+**Starting/base branch (required)**: [exact existing branch name in the project repository; never "default" or "assume main"]
+**Task feature branch**: [exact new branch name, or "planner/implementer to propose before creation"]
+**Integration/PR target**: [exact branch name; if same as starting/base branch, say so]
+
+> Before editing any application files, inspect the repository state, verify the named starting/base branch exists, create a new task-specific feature branch from that exact branch, and verify its starting commit. Never implement directly on the starting/base branch. If the starting/base branch is missing or ambiguous, stop and ask. Preserve existing work; do not reset, clean, discard, overwrite, or stash changes to force branch creation. For a task in a documented phase, the phase README coordinates sequencing/integration but does not replace this task's branch setup.
+
 ## Workstream / Phase Context (only when this task belongs to a documented phase)
 **Phase folder**: [exact backlog phase folder, or "none"]
 **Phase README**: [path to the phase README, or "none"]
-**Feature branch**: [exact project-repository branch name, or "N/A"]
-**Base/integration branch**: [exact base branch, or "N/A"]
-
-> A phase maps to exactly one feature branch. Every task in that phase is an increment on the same branch; do not create a branch per task. The phase README is authoritative for branch setup, task order, integration, and merge criteria. Follow project authorization rules for branch creation and merging.
+**Phase integration branch**: [exact branch name, or "none"]
+**Position in phase sequence**: [task order/dependency, or "standalone"]
 
 ## Development and Review Path
-**Task type**: [standalone fix on the established development branch | feature-phase increment]
-**Development branch**: [normally `develop` for standalone fixes; exact phase feature branch for phase work]
 **Local verification**: [specific local check or test]
-**Development VM review**: [pull `develop` / switch VM to phase branch / integrate phase branch into `develop` for final polish]
-**Review confirmation**: [who verifies the running application and what confirms the issue/feature is resolved]
-**PR target**: [normally `main`, subject to project guidance]
+**Development/review environment**: [exact environment and how this task branch will be reviewed]
+**Review confirmation**: [who verifies the result and what confirms it is resolved]
+**PR target**: [exact target branch; must be explicit]
 
-> Standalone `current/` fixes normally follow: implement and verify locally → push the established development branch → pull onto the development VM → independent review of the running application → PR from `develop` to `main`. A phase keeps all increments on its one feature branch until feature review; the phase README chooses either VM review on that branch or integration into `develop` for final polish and verification. Then follow the normal PR/review process to `main`. These are planning instructions, not authorization to push, switch shared environments, merge, or deploy.
+> Every task is implemented on its own feature branch from the task's named starting/base branch. The task/project guidance defines the review environment and integration target. These are planning instructions, not authorization to commit, push, switch shared environments, merge, or deploy.
 
 ---
 
