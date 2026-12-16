@@ -1370,3 +1370,17 @@ Status: FINDING, read-only; extends the 2026-12-05 entry "Market bootstrap / EAP
 **Task:** none found in `tasks/review` or `tasks/backlog/drafts` implements this (searched for Tier1PriceModeler, calculate_eap, refining factor, BOM rollup). Draft written: `2026-12-14-MEDIUM-REFACTOR-EAP-EARTH-PRICE-BOM-AND-TRANSPORT-ALIGNMENT.md`.
 
 **Why it matters now:** methane and N2 delivered from the Venus and Titan harvesters are valued at EAP. With current config, methane EAP at Luna is about 101.5 GCC/kg (CALCULATED: 1.5 spot + 100 transport). The Mk2 and Mk3 tank boil-off targets hold under any of the three launch costs.
+
+
+### 2026-12-16 — Next GalaxyGame draft-review candidate requires verification before selection
+
+**What happened**: During session closeout, Claude suggested Atmosphere dust as the next GalaxyGame draft-review candidate and noted a possible technical direction question: whether the relevant `dust` column is native PostgreSQL `json`, and whether `store_accessor` rather than `store` is appropriate. The current `NEEDS_REVIEW.md` search did not locate a dedicated Atmosphere-dust entry. The task itself and current draft queue were not inspected in this session.
+
+**What needs verification next session**:
+1. Confirm the exact Atmosphere-dust draft path, current YAML status, and that it is still in `tasks/backlog/drafts/`.
+2. Read the task, relevant model/schema/migration, and the December 13 review finding before deciding whether it is the next review candidate.
+3. Have a repo-aware agent (Qwen) establish the actual column type and Rails behavior before spending external review passes. Do not assume `store` is invalid or prescribe `store_accessor` without checking the schema and consumers.
+4. Keep this in the GalaxyGame lane; do not conflate it with WVU/Samvera priorities.
+5. Treat ACDA's record-page citation-overlap draft as a separate possible WVU/Samvera candidate; its current review status and priority also need confirmation before selection.
+
+**Status**: OPEN — candidate only, not selected or dispatched. No code, task, or lifecycle changes authorized.
