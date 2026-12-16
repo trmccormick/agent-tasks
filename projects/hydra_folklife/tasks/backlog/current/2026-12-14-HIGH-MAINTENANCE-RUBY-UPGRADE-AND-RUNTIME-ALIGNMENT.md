@@ -1,5 +1,5 @@
 ---
-status: draft
+status: backlog
 resume: false
 priority: HIGH
 type: maintenance
@@ -100,12 +100,12 @@ See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedu
 
 After review agent has returned assessment:
 
-- [ ] Acceptance Criteria are clear and measurable (no ambiguity)
-- [ ] Task scope is well-bounded (not too broad, not overlapping with active tasks)
-- [ ] Dependencies listed and verified against status.md (all prerequisites exist)
-- [ ] No contradictions in the task specification
-- [ ] Architecture aligns with current codebase patterns (review agent verified)
-- [ ] Review agent disposition is GO (not REVISE or STOP)
+- [x] Acceptance Criteria are clear and measurable (no ambiguity)
+- [x] Task scope is well-bounded (not too broad, not overlapping with active tasks)
+- [x] Dependencies listed and verified against status.md (all prerequisites exist)
+- [x] No contradictions in the task specification
+- [x] Architecture aligns with current codebase patterns (review agent verified)
+- [x] Review agent disposition is GO (not REVISE or STOP)
 
 **Once satisfied:** Send the revised task to the designated final checker with `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`. That handoff authorizes promotion on PASS. Do not perform a separate manual move or require a second approval after PASS.
 
@@ -115,14 +115,14 @@ After review agent has returned assessment:
 
 **The checklist is completed by the designated final checker with repository access after the human's review and final-pass handoff, before the task moves out of drafts. The checker owns this verification record: do not leave a box unchecked merely because the author did not check it. Verify each item against direct evidence; correct safe in-scope defects and re-verify. Human authorization or reviewer GO does not itself prove an item passes. The human's handoff of the revised task for the final pass authorizes promotion if all checks pass; no second approval is required.**
 
-- [ ] Agent Dispatch Interface section above is complete and accurate (no placeholders)
-- [ ] All Step 0-N instructions are clear and actionable (not vague)
-- [ ] A synthesis/evidence report template is provided only if this task's risk or workflow requires one; otherwise mark N/A
-- [ ] No unresolved placeholders remain in any included task-specific steps
-- [ ] All concrete paths claimed as existing files/directories are verified; investigation leads are labeled as unverified
-- [ ] Relevant architecture constraints are linked to the project wiki and any task-specific gotchas are concise
-- [ ] Acceptance criteria are measurable and proportionate to the task
-- [ ] Dependencies and Blocked/Blocks relationships are stated only where they are real; otherwise mark none
+- [x] Agent Dispatch Interface section above is complete and accurate (no placeholders)
+- [x] All Step 0-N instructions are clear and actionable (not vague)
+- [x] A synthesis/evidence report template is provided only if this task's risk or workflow requires one; otherwise mark N/A
+- [x] No unresolved placeholders remain in any included task-specific steps
+- [x] All concrete paths claimed as existing files/directories are verified; investigation leads are labeled as unverified
+- [x] Relevant architecture constraints are linked to the project wiki and any task-specific gotchas are concise
+- [x] Acceptance criteria are measurable and proportionate to the task
+- [x] Dependencies and Blocked/Blocks relationships are stated only where they are real; otherwise mark none
 
 **Verification rule:** The designated final checker, using a session with the required repository access, checks each item against the actual task and repository. Mark a box complete when supported by direct evidence, even if the author left it unchecked. If a defect is safely correctable within the task's existing scope, correct it and re-verify before checking the box. If an item genuinely remains failed or unverifiable, leave it unchecked, report the exact gap, and leave the task in `backlog/drafts/` with `status: draft`. If all items pass, promote under the authorization already conveyed by the human's final-pass handoff; do not request another approval.
 

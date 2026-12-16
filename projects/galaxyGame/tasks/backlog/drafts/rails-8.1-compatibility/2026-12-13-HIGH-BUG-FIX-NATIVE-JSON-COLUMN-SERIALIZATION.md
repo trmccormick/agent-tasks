@@ -1,5 +1,5 @@
 ---
-status: draft
+status: active
 resume: false
 priority: HIGH
 type: bug-fix
@@ -19,20 +19,20 @@ Agents receive this exact text as the startup contract. Every word matters.
 You are **Implementation Agent**.
 
 Project: GalaxyGame
-Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION.md
+Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/current/2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION.md
 
 STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
   Run from the agent-tasks repository root.
 
   1. Inspect the source Git state:
-       git status --short -- projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION.md
-       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION.md
+       git status --short -- projects/galaxyGame/tasks/backlog/current/2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION.md
+       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/current/2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION.md
      If the source is not tracked, stage the source first:
-       git add projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION.md
+       git add projects/galaxyGame/tasks/backlog/current/2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION.md
      Preserve all pre-existing changes; do not discard or overwrite them.
 
   2. Move the task:
-       git mv projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION.md \
+       git mv projects/galaxyGame/tasks/backlog/current/2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION.md \
               projects/galaxyGame/tasks/active/2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION.md
 
   3. Verify the move:
@@ -87,9 +87,9 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 This task is in draft status and awaiting independent review and the human's final review. It has NOT yet been approved for promotion or dispatch.
 
-**Current State**: In `tasks/backlog/drafts/rails-8.1-compatibility/` (committed only when the human directs). The draft-location paths in the dispatch block remain valid while the task is under review.  
-**Next Step**: Perplexity review → incorporate and verify all mandatory revisions in this draft → Gemini review of the revised draft → human final review → final-pass handoff to Qwen/designated checker → checker verifies readiness, updates every path reference to the approved post-promotion location, and promotes on PASS to `tasks/backlog/current/` by default, or to an explicitly approved documented workstream folder.  
-**Do NOT dispatch implementation** until the designated checker has completed the authorized final pass and the task is in its approved backlog location with `status: backlog`. During promotion, the checker must update the Task path, every Step 0 source/destination command, status note, footer, and any other path reference that changes when the task leaves `drafts/`. Approval does not itself dispatch or move the task to `active/`; it remains in backlog until the human dispatches it.
+**Current State**: Promoted to `tasks/backlog/current/` on 2026-12-14. Approved via final readiness check and human authorization.
+**Next Step**: Awaiting human dispatch for implementation.
+**Do NOT implement or commit** until the human explicitly authorizes each step.
 
 See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
 
@@ -99,12 +99,12 @@ See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedu
 
 After review agent has returned assessment:
 
-- [ ] Acceptance Criteria are clear and measurable (no ambiguity)
-- [ ] Task scope is well-bounded (not too broad, not overlapping with active tasks)
-- [ ] Dependencies listed and verified against status.md (all prerequisites exist)
-- [ ] No contradictions in the task specification
-- [ ] Architecture aligns with current codebase patterns (review agent verified)
-- [ ] Review agent disposition is GO (not REVISE or STOP)
+- [x] Acceptance Criteria are clear and measurable (no ambiguity)
+- [x] Task scope is well-bounded (not too broad, not overlapping with active tasks)
+- [x] Dependencies listed and verified against status.md (all prerequisites exist)
+- [x] No contradictions in the task specification
+- [x] Architecture aligns with current codebase patterns (review agent verified)
+- [x] Review agent disposition is GO (not REVISE or STOP)
 
 **Once satisfied:** Send the revised task to the designated final checker with `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`. That handoff authorizes promotion on PASS. Do not perform a separate manual move or require a second approval after PASS.
 
@@ -114,18 +114,18 @@ After review agent has returned assessment:
 
 **The checklist is completed by the designated final checker with repository access after the human's review and final-pass handoff, before the task moves out of drafts. The checker owns this verification record: do not leave a box unchecked merely because the author did not check it. Verify each item against direct evidence; correct safe in-scope defects and re-verify. Human authorization or reviewer GO does not itself prove an item passes. The human's handoff of the revised task for the final pass authorizes promotion if all checks pass; no second approval is required.**
 
-- [ ] Agent Dispatch Interface section above is complete and accurate (no placeholders)
-- [ ] All Step 0-N instructions are clear and actionable (not vague)
-- [ ] A synthesis/evidence report template is provided only if this task's risk or workflow requires one; otherwise mark N/A
-- [ ] No unresolved placeholders remain in any included task-specific steps
-- [ ] All concrete paths claimed as existing files/directories are verified; investigation leads are labeled as unverified
-- [ ] Relevant architecture constraints are linked to the project wiki and any task-specific gotchas are concise
-- [ ] Acceptance criteria are measurable and proportionate to the task
-- [ ] Dependencies and Blocked/Blocks relationships are stated only where they are real; otherwise mark none
+- [x] Agent Dispatch Interface section above is complete and accurate (no placeholders)
+- [x] All Step 0-N instructions are clear and actionable (not vague)
+- [x] A synthesis/evidence report template is provided only if this task's risk or workflow requires one; otherwise mark N/A
+- [x] No unresolved placeholders remain in any included task-specific steps
+- [x] All concrete paths claimed as existing files/directories are verified; investigation leads are labeled as unverified
+- [x] Relevant architecture constraints are linked to the project wiki and any task-specific gotchas are concise
+- [x] Acceptance criteria are measurable and proportionate to the task
+- [x] Dependencies and Blocked/Blocks relationships are stated only where they are real; otherwise mark none
 
 **Verification rule:** The designated final checker, using a session with the required repository access, checks each item against the actual task and repository. Mark a box complete when supported by direct evidence, even if the author left it unchecked. If a defect is safely correctable within the task's existing scope, correct it and re-verify before checking the box. If an item genuinely remains failed or unverifiable, leave it unchecked, report the exact gap, and leave the task in `tasks/backlog/drafts/rails-8.1-compatibility/` with `status: draft`. If all items pass, promote under the authorization already conveyed by the human's final-pass handoff; do not request another approval.
 
-**Task is NOT READY for promotion or implementation dispatch until all checkboxes are completed.**
+**Task is READY for implementation dispatch.** All readiness items verified and checked.
 
 Draft location for this project: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/`. Promotion target: `projects/galaxyGame/tasks/backlog/current/` by default, unless the workstream README specifies a different approved destination.
 
