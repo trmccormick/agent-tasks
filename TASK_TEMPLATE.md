@@ -590,15 +590,18 @@ git commit -m "chore: move [FILENAME] to completed/"
 **Blocks**: [task file name or "none"]
 **Related tasks**: [task file name or "none"]
 
-## Git Branch Setup and Development-VM PR Path (required for every implementation task)
-**Development VM**: [environment/host identifier or project guidance reference]
-**Development integration branch deployed on that VM (required)**: [exact branch name; verify against the live VM/repository state]
-**Starting/base branch (required)**: [normally the exact development integration branch above; exceptions require explicit owner approval]
-**Task feature branch (required)**: [exact task-specific branch name]
-**Pull-request target (required)**: [normally the development integration branch above]
-**Production/default or security-alert branch (if relevant)**: [record separately; do not confuse it with the development integration branch]
+## Git Branch Setup and Development PR Path (required for every implementation task)
+**Application repository**: [owner/repo]
+**Production branch**: `main` (frozen, production-working; verify actual repository state)
+**Development integration branch**: `develop` (shared integration branch; should remain close to `main`)
+**Development VM**: [environment/host and how its deployed branch is verified]
+**Task starting/base branch**: `develop` at the verified live tip
+**Task feature branch**: [exact task-specific branch name]
+**Task PR target**: `develop`
+**Production release path**: separate PR from `develop` to `main` when a release is approved
+**Documented release-model exception (if any)**: [none, or link to repository guidance explicitly defining the adopted Samvera-style/other release workflow]
 
-> Before editing application files, inspect the repository state and verify that the named development integration branch is the branch deployed on the development VM and exists at the live tip. Create the task-specific feature branch from that live tip and verify its starting commit. Never implement directly on a shared branch. Run targeted local checks on the feature branch. When ready for shared development-VM testing, push the feature branch and open a PR targeting the development integration branch; include commits, validation, and remaining test needs. Follow the documented PR/testing process, and do not update the shared VM, merge, or deploy without authorization. If the VM branch or PR target is unknown/ambiguous, stop and ask. Preserve existing work; do not reset, clean, discard, overwrite, or stash changes to force branch creation. For a documented phase, the phase README coordinates sequencing but does not replace this task's branch and PR setup.
+> Before editing application files, inspect the working tree and current branch, verify the live `develop` and `main` branches and their relationship, and record the `develop` starting SHA. Create the task-specific feature branch from that live `develop` tip; verify its starting commit. Implement and run targeted local checks on the feature branch, then push it and open a PR targeting `develop` when ready for integration/shared development testing. Merge accepted task work into `develop` only through the approved PR process. `main` remains the frozen production-working branch; ordinary task branches do not target it. When accumulated work on `develop` is ready for production, use a separate release PR from `develop` to `main`, followed by the authorized production release process. Do not update a shared VM, merge, or deploy without authorization. Preserve existing work; do not reset, clean, discard, overwrite, or stash changes to force branch creation. If the repository does not yet follow this model, or live branch/deployment state conflicts with it, stop and request an explicitly authorized branch setup/reconciliation task. A Samvera-style release-branch/tag model is an exception only when the owner has explicitly selected and documented it for this repository; record its exact feature integration and release path here.
 
 ## Workstream / Phase Context (only when this task belongs to a documented phase)
 **Phase folder**: [exact backlog phase folder, or "none"]
