@@ -136,7 +136,7 @@ Return a substantive, evidence-based report using this structure. A reviewer may
 - **Branch / revision reviewed**: [branch or commit, if known]
 - **Review date**: YYYY-MM-DD
 - **Reviewer**: [agent]
-- **Package revision**: [agent-tasks commit containing the three required current artifacts]
+- **Package revision**: [agent-tasks source revision identified in the dispatch prompt]
 - **Review type**: Task-specification review only
 
 ## 1. Disposition
