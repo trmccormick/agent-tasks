@@ -111,20 +111,21 @@ Identify both high-severity Dependabot alerts, determine their actual impact on 
 
 ## Scope
 
-1. Inspect the current repository default branch, branch head, working tree, dependency manifests, and lockfile/build process. Do not assume the earlier branch or dependency baseline remains current.
+1. Inspect the current repository default branch, branch head, working tree, dependency manifests, and dependency-resolution/build process. Identify which files and mechanisms are authoritative for development, CI, build, and deployment; do not assume the earlier branch or dependency baseline remains current.
 2. Open both Dependabot alerts and record, for each:
    - alert number and advisory/CVE/GHSA identifier;
-   - affected package and direct/transitive dependency path;
-   - affected manifest and lockfile (if tracked);
+   - affected package and complete dependency path, including the direct dependency that introduces a transitive package;
+   - affected manifest and lockfile (if tracked), plus the dependency group or execution context;
    - vulnerable version range and installed/resolved version;
    - patched version or available remediation path;
-   - GitHub's severity and exploitability/context details;
+   - GitHub's severity, exploit prerequisites, and advisory context;
    - whether the alert remains open and applies to the current default-branch tip.
-3. Determine whether each dependency is used in production, development, build tooling, or only transitively; assess actual application/runtime exposure without dismissing a finding solely because it is transitive.
-4. Identify the narrowest compatible fix. Prefer a targeted version update over broad dependency churn. Check Rails 7 / Ruby 3.3.14 compatibility and the actual dependency-resolution/lockfile policy before changing files.
-5. Apply and test the approved minimal remediation, including relevant dependency, application, and CI checks.
-6. Re-run or refresh the relevant security checks and verify the GitHub alerts' resulting state.
-7. Record any alert that cannot be fixed safely, including the technical blocker, exposure, available mitigation, and decision required.
+3. Trace each affected package through the resolved dependency graph to the direct dependency or manifest constraint that introduces it. Use the appropriate package-manager dependency-tree/resolution evidence (for Bundler, identify the relevant gem chain and dependency constraints). Determine whether each dependency is used in production, development, test, build tooling, or another execution context. Assess actual application/runtime exposure without dismissing a finding solely because it is transitive. Record exploit prerequisites and evidence for any reachability assessment; do not treat lack of demonstrated reachability as proof that the vulnerability is absent.
+4. Identify the narrowest compatible fix. Prefer a targeted version update over broad dependency churn. Check compatibility with the application's actual supported Rails 7 release and Ruby 3.3.14 environment, the parent dependency's constraints, and the dependency-resolution/lockfile policy before changing files. Compare the smallest patched compatible version with any necessary parent-dependency update, and record unavoidable collateral dependency changes.
+5. Establish which dependency-resolution mechanism is authoritative for development, CI, build, and deployment. Determine whether a lockfile is tracked, ignored, absent, generated, or otherwise non-authoritative in each context. Do not infer that a manifest constraint alone proves the patched version will be installed. Validate the proposed resolution under the applicable installation conditions while preserving existing lockfile policy; do not change that policy without explicit investigation and approval.
+6. Apply and test the approved minimal remediation. Validate against the actual Rails 7 / Ruby 3.3.14 runtime and relevant dependency constraints. Where applicable, include native-extension compilation, application boot, initialization, affected functionality, focused regression tests, and the project's established automated checks. Record checks run, results, and relevant coverage limitations.
+7. Re-run or refresh targeted security checks for each affected package/advisory and verify GitHub Dependabot's resulting state separately. Record the tested dependency graph's resolved patched version, test/build results, scan evidence, and the GitHub alert state. Distinguish an alert resolved because the dependency is fixed from an alert dismissed or suppressed; dismissal is not remediation. If GitHub has not yet processed updated dependency information, record alert verification as pending rather than claiming resolution.
+8. Record any alert that cannot be fixed safely, including the technical blocker, exposure, available alternatives, residual risk, and decision required. If no compatible fix exists, the proposed change exceeds this task's scope, or validation reveals unacceptable regressions, stop that alert's remediation path before applying a risky workaround. Document the evidence and request a separate human decision on alternatives or mitigation; do not report the alert as remediated.
 
 ## Guardrails
 
@@ -137,18 +138,21 @@ Identify both high-severity Dependabot alerts, determine their actual impact on 
 - Do not make unrelated dependency updates or bundle speculative upgrades into the security fix.
 - No production deployment, restart, data operation, or infrastructure change is authorized by this task. Production rollout requires a separate explicit approval after validation.
 - Preserve rollback information and identify the exact remediation commit(s) and tested artifact(s).
+- Stop the affected remediation path if no compatible fix is available, if the proposed change exceeds this task's scope, or if validation reveals unacceptable regressions. Do not apply a risky workaround or treat an unapproved mitigation as remediation; document the blocker, exposure, alternatives, and residual risk for a separate human decision.
 
 ## Acceptance Criteria
 
 - [ ] Both reported high-severity alerts have been individually inspected and their current status verified.
-- [ ] Each alert's package, advisory identifier, dependency path, affected versions, and fixed version/remediation path are recorded from authoritative evidence.
+- [ ] For each alert, authoritative evidence records the package, advisory identifier, vulnerable and patched versions, manifest, dependency group/context, and complete resolved dependency chain through the direct dependency that introduces it.
+- [ ] The dependency-resolution authority for development, CI, build, and deployment is identified. The role of any tracked, ignored, absent, or generated lockfile is documented, and the proposed resolution is validated under the applicable installation conditions without changing lockfile policy.
 - [ ] The relationship (if any) between the alerts and commit `5fcaa8e` is established without assuming causation.
-- [ ] Runtime/build exposure and ACDA compatibility implications are assessed.
-- [ ] The smallest safe remediation is implemented, or an evidence-based blocker and mitigation are documented.
-- [ ] Relevant automated tests, build checks, and targeted security scans pass; failures and pre-existing failures are distinguished.
-- [ ] GitHub Dependabot confirms the applicable alerts are fixed/closed, or any remaining alert has a documented reason and approved next action.
+- [ ] Runtime/build exposure, exploit prerequisites, any reachability assessment, and ACDA compatibility implications are assessed with supporting evidence.
+- [ ] The chosen remediation is the narrowest safe compatible change; the smallest patched version, any necessary parent-dependency update, and unavoidable collateral changes are documented.
+- [ ] Relevant dependency resolution, native-extension/build checks where applicable, application boot/initialization, affected-functionality tests, project automated tests, and targeted advisory/package security scans pass. Checks run, results, coverage limitations, and pre-existing failures are recorded.
+- [ ] The tested dependency graph demonstrates the patched version. GitHub Dependabot's alert state is verified separately, and any closure is distinguished from dismissal/suppression. Pending GitHub processing is recorded as pending, not as a resolved alert.
+- [ ] If no safe compatible fix exists, the affected remediation path is stopped and the blocker, exposure, alternatives, residual risk, and required human decision are documented. No unapproved workaround or mitigation is represented as remediation.
 - [ ] No unrelated upgrade, lockfile-policy change, production deployment, or data operation occurred without separate approval.
-- [ ] A concise evidence-based handoff records changed files, commit(s), test results, alert outcomes, and any remaining risk.
+- [ ] A concise evidence-based handoff records changed files, commit(s), dependency-resolution evidence, tests/scans, alert outcomes, and any remaining risk.
 
 ## Dependencies and sequencing
 
