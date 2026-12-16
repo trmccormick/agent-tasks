@@ -33,6 +33,14 @@ This is a read-only research task.
 
 ### 1. Repository state and history
 
+The WVU README explicitly states that this resource was forked from the University of Notre Dame's Hesburgh Library onboarding repository and links to `https://github.com/ndlib/developer_onboarding`. Treat that repository as a potential upstream source and inspect it before deciding what WVU-specific changes or historical material should be retained.
+
+- Verify whether the linked upstream repository still exists, is public, has moved, or has been renamed. A failed URL must not be treated as proof that the source material is lost.
+- If it is accessible, inspect its default branch, branches, history, tags, structure, README, and relevant content alongside the WVU copy.
+- Compare the two repositories to identify inherited content, WVU-specific additions, divergence, and any upstream changes that WVU never incorporated.
+- If the linked repository is inaccessible, search for the current Notre Dame Hesburgh Library developer onboarding source using repository history, GitHub organization/repository search, and other authoritative public references. Record the search scope and unresolved status.
+- Do not copy from either repository during this audit.
+
 - Confirm repository visibility, default branch, current branch list, recent commit history, tags/releases if any, and overall file structure.
 - Compare the default branch with other branches, especially `adding-process-document` and `adding-ruby-resources`.
 - Identify material present only on non-default branches that may be valuable.
@@ -108,7 +116,7 @@ Create one dated audit report under:
 
 The report should include:
 1. Repository state, branches, history, and content inventory.
-2. Branch comparison and inherited Notre Dame material.
+2. Branch comparison and inherited Notre Dame material, including upstream-source discovery and comparison where accessible.
 3. Content classification and retention recommendations.
 4. Broken/obsolete links and suggested authoritative replacements.
 5. Private references requiring authorized review.
@@ -148,5 +156,5 @@ Changes to this `agent-tasks` project are task-tracking documentation only and m
 
 - **Done so far:** Project created; initial public README and branch list inspected.
 - **Next step:** Owner/reviewer review of this draft, then authorized read-only audit.
-- **Last verified fact:** Public repository exposes `master`, `adding-process-document`, and `adding-ruby-resources`; default README contains historical tool and Hydra references.
+- **Last verified fact:** WVU repository metadata identifies it as a non-fork GitHub repository with default branch `master`; its README explicitly says its content was forked from Notre Dame's Hesburgh Library and links to `ndlib/developer_onboarding`. The linked upstream URL currently returned GitHub API 404 during planning, so its present location/status is unresolved. WVU's repository exposes `master`, `adding-process-document`, and `adding-ruby-resources`; default README contains historical tool and Hydra references.
 - **Owning session:** Planning / project setup.
