@@ -13,7 +13,7 @@ This folder contains the supporting procedures and dispatch materials for review
 
 ## Authority and scope
 
-- The root `REVIEW_AGENT_GUIDE.md` is authoritative. This folder does not replace or duplicate its review rules.
+- The root `REVIEW_AGENT_GUIDE.md` governs reviewer responsibilities, evidence standards, dispositions, and human approval. `DRAFT_REVIEW_PROMPT_TEMPLATE.md` governs package contents and transport.
 - `TASK_TEMPLATE.md` remains at the repository root because task creators use it directly and frequently.
 - Use `DRAFT_REVIEW_PROMPT_TEMPLATE.md` for all draft-review package and transport requirements.
 - Use `REVIEWER_ACCESS_GUIDE.md` only to select the actual session's access profile.
