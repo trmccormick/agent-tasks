@@ -197,7 +197,7 @@ The owner confirms that DevOps applied the ACDA Ruby `3.3.14` runtime update to 
   - `QWEN_TASK_RAKE_IMPLEMENTATION.md` — Status says "Ready for implementation" but file is in completed/. References old `Acda` model, Fedora attachment APIs. Superseded by identifier integrity and URL/preview/thumbnail drafts.
   - `2026-08-12-MEDIUM-BUG-THUMBNAIL-SIZING-SEARCH-RESULTS.md` — Status says "ACTIVE" but file is in completed/. References Hyku partner sites, `.full-size-responsive` CSS. Superseded by the URL/preview/thumbnail behavior draft.
 - **Retired tasks**: 3 files properly documented as superseded in `tasks/retired/2026-11-30-RETIRED-STALE-LEGACY-TASKS.md`.
-
+ 
 **What needs a second opinion / decision**:
 1. Confirm disposition for the two stale files in `tasks/completed/`: move to retired, annotate as superseded, or delete?
 2. The `feature/postgres-migration` branch reconciliation is overdue — SHAs and divergence figures from prior reviews are stale. This should be the first approved task once sequence position 3 is reached.
@@ -226,7 +226,7 @@ The owner confirms that DevOps applied the ACDA Ruby `3.3.14` runtime update to 
 - congressional_records route added for Bulkrax polymorphic_path
 - find_by_computed_id fallback for reimport matching by real identifier
 
-**What was removed (~8,718 lines):** All Fedora infrastructure (fcrepo/, Dockerfile.fcrepo, fcrepo XML/config), ActiveFedora gems (active-fedora, active-triples, hydra-head), Hydra dependencies (ControllerBehavior, Ability, User, IndexingService, SolrService), old Acda model and all ActiveFedora-only dead code, Fedora-era import scripts (8 files), old services (automatic_import_service.rb, import_library.rb), Fedora attachment jobs (6 files), old Acda factory, old indexer, fcrepo config files, hydra_config initializer, old docs/wiki/, Sidekiq cleanup script, unused fcrepo image from CircleCI, dead rake tasks, dead Ldp::HttpError tests
+**What was removed (~8,718 lines):** All Fedora infrastructure (fcrepo/, Dockerfile.fcrepo, fcrepo XML/config), ActiveFedora gems (active-fedora, active-triples, hydra-head), Hydra dependencies (ControllerBehavior, Ability, User, IndexingService, SolrService), old Acda model and all ActiveFedora-only dead code, Fedora-era import scripts (8 files), old services (automatic_import_service.rb, import_library.rb), Fedora attachment jobs (6 files), old Acda factory, old indexer, fcrepo config files, hydra_config initializer, Sidekiq cleanup script, unused fcrepo image from CircleCI, dead rake tasks, dead Ldp::HttpError tests
 
 **What was added (+2,109 lines):** ARCHITECTURE.md, DEVELOPMENT.md, MIGRATION_SUMMARY.md, QUICKSTART.md, 4 DB migrations, CongressionalRecord + AccessControl models, CongressionalRecordFactory, SolrIndexJob, audio_player_controller.rb (was missing), congressional_records.rake tasks, audio_player_controller_spec.rb
 
@@ -248,59 +248,26 @@ The owner confirms that DevOps applied the ACDA Ruby `3.3.14` runtime update to 
 1. The branch is ~57 commits ahead of main and NOT reconciled — reconciliation should be the first approved task (sequence position 3 in drafts/README.md)
 2. Two critical test gaps exist: no CongressionalRecord model spec, no Bulkrax factory spec — these are the highest priority items after reconciliation
 3. The thumbnail generation gap is acknowledged as deferred per model comments but blocks full pipeline verification
-4. Several obsolete branches remain on remote that should be cleaned up after reconciliation
+4. Several obsolete remote branches remain that should be cleaned up after reconciliation
 
 **Status**: OPEN — branch review complete. Branch has substantial Fedora/ActiveFedora removal work verified from code but is NOT reconciled with main and has critical test gaps. See status.md for full details.
 
----
 
-### 2026-12-03 — ACDA citation layout overlap draft task created and reviewed
+### 2026-12-15 — Critical Dependabot high-vulnerability remediation draft: pending Qwen final pass
 
-**What happened**: User reported a UI defect: Chicago citation panel on record-page overlaps with main metadata area, making both hard to read. Created draft task `2026-12-03-HIGH-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md` to investigate and correct.
+**What happened**: The ACDA Dependabot remediation draft received a GO from Grok's GitHub-aware independent review. The disposition is limited to readiness for human final draft review; it does not authorize promotion or implementation.
 
-**Investigation completed before review gate:**
-- Initial misdiagnosis: Thought the overlap was due to HTML formatting tags in citation text (found and fixed strikethrough issue in `ChicagoCitationService`)
-- Citation sanitization improved: Replaced Loofah `:strip` scrubber with Rails `full_sanitizer` to remove all HTML tags completely
-- Actual root cause: **Bootstrap grid layout problem** — `col-lg-9 col-md-8` (content) + `col-lg-3 col-md-4` (sidebar) are overlapping rather than occupying distinct space
-- Potential causes identified: missing row wrapper, missing/incorrect container, responsive breakpoint failure, CSS overrides, relative/absolute positioning
-- Application is running at `localhost:3000` and ready for testing
+**What I already checked**:
+- Current task: `tasks/backlog/drafts/2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md`.
+- Grok verified the public ACDA application repository and the relevant agent-tasks project guidance/template.
+- The review found no mandatory corrections and confirmed that the draft preserves the six human decisions, Stage 2 evidence gate, narrow remediation scope, and stop conditions.
+- Grok could not locate the original Copilot, Perplexity, and Gemini report artifacts in the repository, so its reconciliation was against the task and recorded review concerns rather than the full original reports.
+- The task remains in `backlog/drafts/`; no promotion or implementation is authorized.
 
-**Commits made (hydra_acda_portal_public):**
-- `d855f67` — Fix: add bundle install to startup script (ensures git gems checked out before Rails boot)
-- `b6ef65e` — Fix: sanitize all HTML tags from citation values (improves citation text cleanliness)
+**What needs follow-up**:
+1. After Qwen finishes the other task, have Qwen perform the designated final-pass check of this draft, incorporating only justified final adjustments.
+2. Recheck all readiness requirements and review-gate details against the current task template and ACDA project guidance.
+3. Once the owner has reviewed and explicitly approved promotion, have Qwen complete the authorized final-checker promotion to `tasks/backlog/current/`.
+4. During promotion, update the dispatch `Task:` path and all affected references from `backlog/drafts/` to `backlog/current/`. Keep the draft path unchanged until that authorized promotion occurs.
 
-**Review gate process:**
-- Draft task submitted to independent reviewer (Perplexity)
-- Perplexity received three-file package: REVIEW_AGENT_GUIDE.md, TASK_TEMPLATE.md, draft task
-- Perplexity identified issues in the spec
-- Review report passed to Qwen with link to draft for decision on revision vs. promotion
-
-**What needs a second opinion / decision:**
-1. Perplexity's review identified defects — Qwen is currently evaluating whether to revise before promotion or start work as-is
-2. The DOM inspection step is critical to confirm actual cause (may be missing row wrapper or container)
-3. Desktop/tablet/mobile viewport testing required before fix is considered complete
-
-**Status**: AWAITING IMPLEMENTATION REVIEW — Task is in `drafts/` pending Qwen's decision on Perplexity feedback. If approved, task moves to `backlog/current/` for implementation work.
-
-
----
-
-### 2026-12-03 — Cherry-pick complete: Ruby/CircleCI fixes pulled to postgres-migration
-
-**What happened**: Four commits from `main` were cherry-picked onto `feature/postgres-migration`:
-- `32ed1ea` — Upgrade CircleCI config v2 → 2.1
-- `6334ba3` — Ruby 3.3.14 + Gemfile updates
-- `58c3e43` — CircleCI image Ruby version fix
-- `d091ba1` — GPG key timeout fix
-
-No conflicts occurred. The migration branch now has the same Ruby runtime and CI config as `main`.
-
-**What remains on main not yet pulled**: Advisory board additions (3 commits), wiki reorganization, .vscode gitignore, contributor additions — low-priority documentation changes that can wait until after reconciliation.
-
-**What needs a second opinion / decision**:
-1. **Branch reconciliation is the next required step** — The migration branch still has ~53 unique commits not on main (after cherry-pick). Before any merge consideration, reconcile and verify no conflicts in Gemfile, docker-compose, CircleCI config, or model/controller changes.
-2. **Two critical test gaps block confidence**: No CongressionalRecord model spec, no Bulkrax factory spec. These should be the first implementation tasks after reconciliation.
-3. **Obsolete remote branches** — `propshaft`, `Rails_5_Version_deprecated`, `rails_6_fcrepo_6_solr_9`, `frontend-prod-update`, `frontend-updates`, `fix-rspec-tests` should be cleaned up after reconciliation.
-4. **Stale completed-task files** — Two files in `tasks/completed/` need disposition (moved to retired or deleted).
-
-**Status**: OPEN — Ruby/CircleCI fixes are on the branch. Branch reconciliation is the next required step before any merge consideration.
+**Status**: OPEN — Grok GO received; held overnight pending Qwen availability and the owner's final review/approval. Qwen is currently working on a separate task. Do not start a competing Qwen session, promote, or dispatch this task tonight.
