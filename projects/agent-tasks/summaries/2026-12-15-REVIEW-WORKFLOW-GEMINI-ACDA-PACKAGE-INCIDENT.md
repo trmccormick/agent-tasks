@@ -19,6 +19,10 @@ A follow-up prompt then overcorrected by telling Gemini to use bundled Skill cop
 5. Keep the draft's `backlog/drafts/` path during independent reviews. The final checker updates the dispatch `Task:` path and all other location references during authorized promotion.
 6. Treat exact heading differences according to the template's actual requirements. Missing required content or a mandatory exact heading is a conformance defect; a different heading that contains the required substance is an optional consistency note, not automatically a blocker.
 
+## Related Copilot technical-only review observation
+
+The same ACDA review cycle also tested Copilot's Draft Review Assistant after its technical-only scope adjustment. The Copilot review stayed within technical content, explicitly stated that it had not verified repository state or live Dependabot alerts, avoided inventing package/CVE/version details, and separated five mandatory technical corrections from three optional improvements. It also noted that it had not received the governing review guide/template and therefore could not certify template conformance. That limitation was appropriate for the deliberately technical-only pass, provided a subsequent reviewer lane covered the broader specification/template checks. Copilot's technical GO was not the complete review gate.
+
 ## Resulting workflow changes
 
 The follow-up repository edits consolidate package and transport rules in `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md`, correct the review lifecycle wording, and keep the living wiki focused on reusable lessons. The Gemini Skill itself is session-managed and is not versioned in this repository; when its instructions need changing, update the Skill in its host environment as well, then keep this repository's dispatch procedure aligned.
