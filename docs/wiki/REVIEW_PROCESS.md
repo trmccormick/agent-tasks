@@ -170,7 +170,7 @@ The incident chronology and original prompt failures are preserved in [the Decem
 - `rules/GUARDRAILS.md` — cross-project execution and authority constraints.
 - `REVIEW_AGENT_GUIDE.md` — reviewer responsibilities, evidence standards, and review authority.
 - `docs/reviews/REVIEW_AGENT_WORKFLOW.md` — operational review sequence and procedure.
-- `docs/reviews/REVIEWER_ACCESS_GUIDE.md` — access profiles and supplied-package preparation.
+- `docs/reviews/REVIEWER_ACCESS_GUIDE.md` — actual-session access profiles.
 - `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md` — reusable draft-review dispatch prompt.
 - `docs/reviews/` — operational review templates and supporting material.
 
