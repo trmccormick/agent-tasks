@@ -1,6 +1,6 @@
 ---
 status: draft
-priority: HIGH
+priority: LOW
 type: dependency-maintenance-and-compatibility-investigation
 system_domain: ACTIVEFEDORA_FORK_MAINTENANCE
 ---
@@ -9,7 +9,7 @@ system_domain: ACTIVEFEDORA_FORK_MAINTENANCE
 
 **Project:** `active_fedora`  
 **Created:** 2026-12-16  
-**Status:** Draft — investigation proposal only; not approved for dispatch or implementation.
+**Status:** Draft — low-priority investigation, deferred until capacity is available; not approved for dispatch or implementation.
 
 ## Objective
 
@@ -30,7 +30,9 @@ These refs are initial evidence only. Re-verify the repositories, branch heads, 
 
 ## Background and rationale
 
-WVU maintains an ActiveFedora fork because initial testing of an updated upstream ActiveFedora version against the WVU application environment failed. The exact failure, affected application(s), tested upstream ref, and changes required to make the fork compatible must be recovered and documented rather than inferred.
+WVU deliberately retained the known-working ActiveFedora baseline at commit `9b5352009407a6254b9e3db408d2c9554efeaf55` because testing a newer upstream ActiveFedora version did not work with the WVU setup. The specific incompatibility is not currently recalled. This task must reconstruct the reason by examining the pinned baseline against upstream `main` and testing against the relevant WVU environment; it must not guess at the cause or treat the pinned commit as an incidental historical reference.
+
+**Priority and timing:** This investigation is low priority and should be undertaken when time is available, not ahead of active retirement or migration work. WVU is retiring its Hydra Head applications, and ACDA is removing ActiveFedora as part of its modernization. Preserve the investigation in the backlog because the findings may still help with remaining legacy maintenance, explain the fork's history, or identify useful upstream fixes. Reassess its value and the remaining consumer set when it is picked up.
 
 The relevant legacy application cohort consists of applications whose current main/default branch remains on Rails 7 and uses Fedora and ActiveFedora. When an application's main/default branch moves to Rails 8, removes Fedora and ActiveFedora, and becomes a standalone Blacklight application, reassess whether it remains in this maintenance cohort. Do not use an intended modernization branch as proof that the default branch has already transitioned.
 
@@ -158,7 +160,7 @@ The planned WVU Hydra Head maintenance project should link to this project and o
 ## Acceptance criteria
 
 - [ ] Current fork and upstream repository state is verified; historical commit references are not mistaken for current HEAD.
-- [ ] The original compatibility failure is reconstructed or its evidence gap is precisely documented.
+- [ ] The original compatibility failure from the known-working pinned baseline is reconstructed or its evidence gap is precisely documented.
 - [ ] Fork-only changes are inventoried and classified to the extent supported by evidence.
 - [ ] Current upstream `main` and relevant releases are evaluated, not dismissed based only on the earlier failed test.
 - [ ] Selective cherry-picking/backporting from upstream is explicitly evaluated if full upstream adoption is not viable.
@@ -168,6 +170,8 @@ The planned WVU Hydra Head maintenance project should link to this project and o
 - [ ] The final recommendation is evidence-based and does not prematurely prescribe an implementation.
 
 ## Dispatch and execution constraints
+
+- **Scheduling priority:** Low / deferred. Do not treat this draft as an immediate work item. Schedule it when capacity permits and after higher-priority Hydra Head retirement, ACDA modernization, and operational maintenance needs.
 
 - This is a draft task and must remain in `tasks/backlog/drafts/` through independent review and the human final-readiness gate.
 - Do not promote this task to `tasks/backlog/current/` without explicit user approval through the established workflow.
