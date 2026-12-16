@@ -53,9 +53,9 @@ Use `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md` as the single authoritative s
 
 This guide governs reviewer responsibilities, evidence standards, review restrictions, dispositions, and human authority. Use `docs/reviews/REVIEWER_ACCESS_GUIDE.md` to select the access profile for the actual session. If a project has no applicable project guide, follow the fallback specified in the canonical prompt template.
 
-#### Context to include in the review prompt (not additional uploads)
+#### Context to include in the review prompt
 
-The person dispatching the review should put the following concise context directly in the prompt when applicable. Follow the canonical prompt template for package contents; summarize additional workstream-specific context in the prompt, or include a narrowly scoped supporting excerpt only when materially necessary:
+The canonical prompt template defines the required materials and transport. Use its context fields to summarize the task's objective, established decisions, evidence boundaries, and material constraints:
 
 - **Task identification**: draft filename and path, agent-tasks repository, main application repository, and branch under review.
 - **Review objective**: one or two sentences explaining what the task proposes to do and why it was created.
@@ -63,7 +63,7 @@ The person dispatching the review should put the following concise context direc
 - **Known evidence boundary**: identify any supplied logs, diffs, screenshots, handoffs, or command output, and say whether they are supplied evidence or independently verified.
 - **Special review constraints**: task-specific scope limits, preservation requirements, environment cautions, or other gotchas that materially affect the review.
 
-Do not routinely add project README, status, or handoff files as package material. A reviewer with GitHub access may inspect relevant project files to cross-check context and current paths. Follow the canonical prompt template for any supplied supporting material. If the reviewer cannot access relevant files, it must state that limitation and avoid claiming independent verification. Information available only on the project machine (command output, uncommitted files, container state) must be supplied as raw evidence by Qwen at the human's request; the reviewer asks for it when necessary and does not guess.
+A reviewer with GitHub access may inspect relevant project files to cross-check context and current paths. If the reviewer cannot access relevant files, it must state that limitation and avoid claiming independent verification. Information available only on the project machine (command output, uncommitted files, container state) must be supplied as raw evidence by Qwen at the human's request; the reviewer asks for it when necessary and does not guess.
 
 #### Review restrictions
 
@@ -136,7 +136,7 @@ Return a substantive, evidence-based report using this structure. A reviewer may
 - **Branch / revision reviewed**: [branch or commit, if known]
 - **Review date**: YYYY-MM-DD
 - **Reviewer**: [agent]
-- **Package commit**: [commit the three attached artifacts came from]
+- **Package revision**: [agent-tasks commit containing the three required current artifacts]
 - **Review type**: Task-specification review only
 
 ## 1. Disposition
