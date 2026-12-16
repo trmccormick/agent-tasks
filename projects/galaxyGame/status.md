@@ -1,5 +1,5 @@
 # Galaxy Game — Project Status & Task Tracking
-**Last Updated:** 2026-12-15 — Planning handoff recorded at `handoffs/chatgpt-free-web/2026-12-15-planning-CLOSEOUT.md`; Qwen was reported still running at session close, and its actual task/worktree state must be checked before any lifecycle change.
+**Last Updated:** 2026-12-16 — native JSON column serialization task closeout recorded; see the session log below. The Current Snapshot dated 2026-12-09 remains historical and has not been reconciled with later project decisions.
 
 > **NOTE**: Session narrative belongs in handoff docs, not here. This file is a fast snapshot only. Historical investigations below are not current task assignments; verify their relevance before acting.
 
@@ -1122,3 +1122,18 @@ This section preserves session records, known issues, and completed work from pr
 - **Not committed:** none.
 - **Stop condition:** baseline deviation. `procedural_generator_spec.rb` ran 51 examples with 7 failures against a documented 51 and 0, caused by `ArgumentError: unknown keyword: quirks_mode` from json 3.2.0 in the 2018 Mac container (rails 7.0.10). Unchanged before and after the edit; the implementer proceeded without the stop the task required. Logged in NEEDS_REVIEW. Contract spec: 11 examples, 3 intentional failures unchanged. Next: owner selects the next StarSim piece; a generator-fix draft is not yet written. Owner: Tracy.
 ---
+
+
+---
+
+## 📝 Session Log — 2026-12-15/16 (Native PostgreSQL JSON column serialization — implemented, reviewed, committed)
+
+- **Task:** `tasks/completed/2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION.md`
+- **Evidence:** `summaries/2026-12-15-EVIDENCE-NATIVE-JSON-COLUMN-SERIALIZATION.md`
+- **Changed in galaxyGame:** Removed 13 redundant `serialize ..., coder: JSON` declarations across five models whose columns are native PostgreSQL `json`; added the two owner-approved Claims table-name declarations (`claims_claim_denials` and `claims_claim_payouts`); added five model spec files.
+- **Validation:** Qwen reported 92 examples, 0 failures, run sequentially in the repository Docker environment. Claude reviewed the implementation diff and all five spec files and approved the changes for commit; Claude did not independently rerun the specs.
+- **GalaxyGame commit:** `c58791a5daebc74c78a76388944ea94d43b32ff2` on `upgrade/rails-8.2`, verified at the remote branch head.
+- **Review disposition:** Implementation review is complete. No new `NEEDS_REVIEW.md` entry was required. The separate pre-existing MultiWormholeEvent Zeitwerk/namespace loading issue was not changed and is not part of this task; consider a separate task if it needs to be addressed.
+- **agent-tasks closeout:** Local commit `fc729e47` was reported as containing the task move and evidence report. At the time of this status update, those two paths were not yet present on remote `main`; push and verify that closeout commit before treating the task/report as published.
+- **Not changed:** No further GalaxyGame application code or tests are authorized or pending under this task. Do not reopen this task for the separate Zeitwerk issue.
+- **Stop condition:** Implementation and review are complete; remaining work is administrative publication/verification of the agent-tasks closeout commit. The project Current Snapshot above is still dated 2026-12-09 and remains to be reconciled in a separate status refresh.
