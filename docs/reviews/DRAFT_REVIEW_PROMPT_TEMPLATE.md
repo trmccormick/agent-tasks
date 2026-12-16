@@ -10,11 +10,15 @@
 
 1. **One draft task per review.** Two drafts means two reviews, run in dependency order.
 2. **Same three-file evidence set for every reviewer**, read from GitHub when the session has repository access or attached/pasted when it does not:
-   1. the draft task
-   2. `TASK_TEMPLATE.md`
-   3. The applicable project guide (for GalaxyGame: `projects/galaxyGame/SESSION_GUIDANCE.md`)
+   1. the complete draft task
+   2. the current root `TASK_TEMPLATE.md`
+   3. the current applicable project guide (for GalaxyGame: `projects/galaxyGame/SESSION_GUIDANCE.md`)
 
-   All three must come from the same agent-tasks commit. Repository-capable reviewers can read them at the GitHub paths; do not upload files they can already access. The review procedure, evidence rules, and report format are included in the prompt below, so `REVIEW_AGENT_GUIDE.md` is not a fourth upload. Do not add the general review workflow or report template to a draft-review package by default.
+   All three must come from the same agent-tasks commit. Repository-capable reviewers can read them at the GitHub paths; supplied-package-only reviewers must receive all three as actual attachments or pasted content. A Skill's bundled copy of `TASK_TEMPLATE.md` or `REVIEW_AGENT_GUIDE.md` is procedural support only and never substitutes for the current root template or current project guide. If a required current artifact is missing, the package is incomplete: ask for it and pause template certification. Do not silently downgrade to stale bundled references or issue a template-conformance PASS against them.
+
+   For later review rounds, also supply every preceding review report whose findings the reviewer is asked to reconcile, plus a concise revision summary. These are supporting review-history artifacts, not replacements for the three required current files. In a third-stage review after Copilot and Perplexity, include both reports. Identify their source/date/revision in the package manifest or prompt. If a prior report is unavailable, the reviewer may assess the supplied draft independently but must say it cannot verify that review's findings; do not ask it to claim reconciliation.
+
+   The review procedure, evidence rules, and report format are included in the prompt below, so `REVIEW_AGENT_GUIDE.md` is not a fourth upload. Do not add the general review workflow or report template to a draft-review package by default.
 3. **The prompt is pasted into chat, never uploaded.** It does not count toward the three-file limit.
 4. **Approval target is `backlog/`**, not `active/`. Moving to `active/` happens at dispatch, Step 0 of the Agent Dispatch Interface.
 5. **Draft paths remain in place during review.** The task stays in `tasks/backlog/drafts/` with `status: draft` through all review rounds and the human final-pass handoff. Do not demand premature path rewrites. The designated final checker updates every path reference to the approved post-promotion location as part of promotion.
@@ -74,7 +78,7 @@ ASSIGNMENT
 - Project: [PROJECT]; main application repo and branch: [APP_REPO_AND_BRANCH]
 - Package commit (all three artifacts come from it): [PACKAGE_COMMIT]
 - Review stage / sequence position: [ROUND_AND_REVIEWER_ROLE]
-- Prior review report and disposition (if later round): [PRIOR_REVIEW_REPORT_OR_NONE]
+- Prior review reports and dispositions (include every preceding round whose findings must be reconciled): [ALL_PRIOR_REVIEW_REPORTS_OR_NONE]
 - Mandatory prior findings incorporated before this review (if later round): [REVISION_SUMMARY_OR_NONE]
 - Decision requested: is this draft ready for Tracy's consideration for promotion from drafts/ to backlog/?
 
@@ -90,17 +94,21 @@ PACKAGE (available directly at the named repository paths/commit, in a local che
 1. [TASK_FILE]
 2. TASK_TEMPLATE.md
 3. [PROJECT_GUIDE_PATH]
-If any of the three current artifacts is missing, unreadable, or incomplete in the actual session, ask for it and STOP. A bundled skill reference with the same filename does not satisfy this requirement. Do not claim an artifact was attached merely because the prompt lists it. The review procedure and required report format are specified below. Disposition is GO, REVISE or STOP only. State the package commit in the report. Do not request a fourth guide upload.
+4. [PRIOR_REVIEW_REPORTS, if this is a later round and reconciliation is requested; include all preceding reports]
+5. [OTHER SUPPORTING CONTEXT, only when materially necessary; identify source/date/revision]
+
+If any of the three current artifacts is missing, unreadable, or incomplete in the actual session, ask for it and STOP template certification; do not substitute a Skill-bundled copy. Do not claim an artifact was attached merely because the prompt lists it. For a later-round reconciliation, if a prior report is missing, explicitly limit the comparison and do not claim its findings were evaluated. A supplied-package-only reviewer is not expected to verify live Git, repository state, branches, commit existence, current alerts, or runtime state; a supplied commit hash is identification context unless the selected access profile actually permits verification. Lack of live repository access alone is not a STOP when the complete required review package is supplied. Do not use web search as a substitute for private repository evidence. The review procedure and required report format are specified below. Disposition is GO, REVISE or STOP only. State the package commit as supplied/verified according to the evidence actually available. Do not request a fourth copy of the general review guide.
 
 REVIEW REQUIREMENTS
-A. Template compliance (mandatory): Read TASK_TEMPLATE.md and compare every required section against the draft. Verify YAML fields (status, resume, priority, type, system_domain, mvp_alignment, local_worker_safe), DRAFT STATUS NOTE, HUMAN DRAFT REVIEW CHECKLIST, the full Agent Dispatch Interface, Task Readiness Checklist, review gate, and task-specific required sections. Flag missing or materially altered requirements as REVISE. Do not GO if the template is non-compliant.
+A. Template compliance (mandatory): Read the supplied/current TASK_TEMPLATE.md and compare every required section against the draft. Verify YAML fields (status, resume, priority, type, system_domain, mvp_alignment, local_worker_safe), DRAFT STATUS NOTE, HUMAN DRAFT REVIEW CHECKLIST, the full Agent Dispatch Interface, Task Readiness Checklist, review gate, and task-specific required sections. Distinguish required content from exact heading wording: report heading differences as mandatory only when the template requires that exact heading or the difference obscures/misplaces required content; otherwise classify them as optional consistency improvements. Flag missing or materially altered requirements as REVISE. Do not GO if the template is non-compliant.
 B. Agent Dispatch Interface: compare the entire block line by line with the canonical template after authorized project/path substitutions. Draft-location paths are expected while status is draft and are NOT a defect. The final checker updates all path references during authorized promotion. Do not require path rewrites during review.
 C. Content: assess technical correctness, bounded scope, dependencies, architecture alignment, contradictions, paths where accessible, testing strategy, gotchas, evidence capture, review gates, stop conditions, and closeout. Separate facts, supplied evidence, dated claims, assumptions, and human decisions.
 D. Required package: the task, TASK_TEMPLATE.md, and project guide must come from the same agent-tasks commit. If one is unavailable, ask for it and stop.
 
 REVIEW ROUND CONTROL
 - Follow the project's documented reviewer sequence. This assignment is [ROUND_AND_REVIEWER_ROLE].
-- If this is Round 2 or later, verify the supplied revision summary against the updated task. Confirm each mandatory finding from the preceding report has been addressed in the draft before assessing new issues. If a mandatory finding is still unresolved, identify it explicitly and do not treat the prior round as completed.
+- If this is Round 2 or later, verify the supplied revision summary against the updated task. Confirm each mandatory finding from every supplied preceding report has been addressed in the draft before assessing new issues. If a prior report was not supplied, disclose that gap and do not claim to have reconciled it. If a mandatory finding is still unresolved, identify it explicitly and do not treat the prior round as completed.
+- Do not convert access limitations into task defects. In a supplied-package-only session, assess the supplied specification and clearly identify facts reserved for the repository-aware final checker or implementation-time investigation. STOP only for a genuine review-process blocker (for example, a required current artifact or the assigned Skill itself is unavailable), not merely because live Git or private-repository access is unavailable.
 - The task must remain in `tasks/backlog/drafts/` with `status: draft` throughout review. Draft-location paths in the dispatch block are expected and are not a review defect. Do not ask for promotion-path rewrites before the final checker handoff. The designated final checker updates all path references during authorized promotion.
 
 CONTEXT
@@ -178,7 +186,8 @@ ACCESS: You are running as a local agent in the user's development environment. 
 ACCESS: You have no repository access in this session. Your evidence is limited to the three required review artifacts, this prompt, and any optional supporting files explicitly listed in the supplied package manifest.
 - Describe conclusions as "review of supplied evidence." Do not claim to have checked file paths, status.md, other tasks, or the application repo.
 - Mark every path, method name and cross-task dependency you cannot confirm as [FILL IN: needs repo check].
-- If a finding depends on repo state you cannot see, list it under Evidence Boundary and under Human decisions, with the exact file or command a repo-capable session should check.
+- If a finding depends on repo state you cannot see, list it under Evidence Boundary and identify the exact file or command the repository-aware final checker/implementer should check. Do not turn this limitation alone into a STOP disposition.
+- Treat package commit hashes and repository paths as supplied identifiers unless they are included in accessible evidence. Do not claim to have verified them.
 - Do not browse or search the web in place of the repo. Web results are not a substitute for the package commit.
 ```
 
