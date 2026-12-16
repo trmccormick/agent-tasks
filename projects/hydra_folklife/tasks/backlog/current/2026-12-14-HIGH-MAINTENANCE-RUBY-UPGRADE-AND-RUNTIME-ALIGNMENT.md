@@ -158,8 +158,8 @@ Hydra Folklife is a legacy Hydra collection application being maintained for ope
 - Fedora 7 production compatibility is already established. Do not reopen Fedora 6-to-7 compatibility research or modify production VM configuration.
 - `docker-compose.*.local.yml` files are local test configurations, not production deployment manifests.
 - Preserve document-processing support: ImageMagick, Ghostscript, FFmpeg, pdftk, and qpdf. Verify the effective ImageMagick policy in the new image; do not silently skip it.
-- Existing Fedora, Solr, and Postgres volumes may contain valuable local data. Do not start upgraded services against those volumes until a verified backup/snapshot or explicit human disposable-data waiver is recorded.
-- Solr index compatibility is not assumed across versions. Never point Solr 9.8 at the only copy of a Solr 9.5 index.
+- Local development/test data (including Fedora content, Solr indexes, and local Postgres data) is disposable and may be cleared/recreated/reimported when needed; no backup, snapshot, preservation, or restore procedure is required. This does not authorize stopping, starting, recreating, replacing, or modifying the existing development stack or its existing data volumes where the task/human has explicitly prohibited those operations. Any runtime verification must use a genuinely isolated disposable environment if it would otherwise touch the protected stack.
+- Solr index compatibility is not assumed across versions. The local index is disposable and may be rebuilt/reimported; do not add a backup/restore gate. Do not use or alter the protected existing stack/volumes for this check.
 - No schema, Solr configset, application feature, infrastructure, or production change is authorized. If any is required, stop for human scope approval.
 - `fiddle` and `benchmark` are distinct libraries. Do not substitute one for the other or change either without independent evidence.
 - Keep the six-file implementation boundary. Repo-wide searches are read-only discovery; findings outside the boundary are reported, not silently edited.
@@ -364,11 +364,11 @@ Perform these steps in order after the task has passed review, been promoted, an
 - If no known object or suitable search is available, stop and ask for direction; do not invent identifiers, data, or fixtures.
 - Do not perform write/index testing unless the human explicitly authorizes a throwaway-object round trip. Otherwise record write/index compatibility as an untested risk.
 
-### Step 3 — Protect local data before any upgraded service starts
-- Identify actual named volumes and bind mounts used by Fedora, Solr, and Postgres from effective Compose configuration.
-- Before the first start of upgraded Fedora/Solr images against existing data, create and verify restorable backups/snapshots of Fedora and Solr, or obtain an explicit human statement that their local data is disposable and may be recreated. Inventory Postgres separately and confirm it is not upgraded, migrated, reset, or written by this task; do not make a Postgres backup/restore test a hard gate while it remains untouched.
-- Preserve the pre-upgrade Solr index separately; do not assume Solr 9.8 data can be reopened by Solr 9.5.
-- If either Fedora or Solr backup/snapshot cannot be completed or verified and no human waiver exists, stop. Do not run upgraded services against the only copy of existing data.
+### Step 3 — Local data disposition and runtime isolation
+- Treat local development/test data as disposable. Do not create backups/snapshots, restore procedures, or preservation gates for local Fedora, Solr, or Postgres data.
+- Do not stop, start, recreate, replace, or modify the existing development stack or its existing data volumes under the task's explicit environment restriction.
+- If runtime verification requires running upgraded services, first prove the test environment is isolated from the existing stack: use a distinct Compose project/container/network identity and fresh disposable volumes, with no shared mounts or ports that could affect the existing services. If isolation cannot be demonstrated from effective Compose configuration and runtime inspection, do not start it; report the limitation and continue only with non-disruptive build/configuration checks.
+- Do not run database/schema migrations or write to any existing application data as part of this task.
 
 ### Step 4 — Verify proposed changes before editing
 - Verify actual Dockerfile base distribution and ImageMagick version/policy location.
@@ -423,12 +423,8 @@ Use the detected Compose v2 or legacy command; do not assume either executable n
 ### Test 2 — Validate both local Compose configurations and production-local build without starting it
 Using the detected Compose command, validate both local configurations. If the production-local configuration defines a web build service, build it; do not start that stack. Record effective service lists and image references.
 
-### Test 3 — Protect data, then start only the development stack
-Identify and record every named volume and bind mount used by Fedora, Solr, and Postgres from effective Compose configuration and container inspection. For each store, record its source volume/path, backup method and destination, artifact identifier and timestamp, and consistency procedure (such as service quiescence or a storage-level consistent snapshot). Verify backup integrity using the backup tool's verification/checksum facility. Document a concrete restore procedure and rollback point for each store. Preserve the pre-upgrade Solr index separately; do not assume Solr 9.8 data can be reopened by Solr 9.5. Perform an isolated restore test where safe without overwriting original volumes. If a restore test is unsafe or impractical, record the exact limitation and residual risk and obtain explicit human acceptance before upgraded services access existing data. An explicit human disposable-data waiver remains an alternative but must identify the data that may be recreated.
-
-Do not start upgraded services against existing data until backup/restore evidence is complete or the human has explicitly accepted the documented verification gap or disposable-data waiver. If neither condition is met, stop.
-
-After the data-protection decision and evidence are recorded, start the development stack using the environment-adaptive Compose command selected above. Memcached may be absent only if its removal was justified by the no-consumer investigation. Healthchecks must pass, and no unexpected empty/reinitialized data stores may appear.
+### Test 3 — Runtime verification without touching the existing stack
+Local development/test data is disposable; no backup or restore evidence is required. Do not stop, start, recreate, replace, or modify the existing development stack or its volumes. If boot/runtime verification is necessary, use only the isolated disposable environment described in Step 3, after confirming its effective Compose project name, containers, networks, ports, and volumes cannot overlap with the existing stack. If that isolation cannot be established, do not start services; record the check as blocked and continue with safe build/configuration verification. Memcached may be absent only if its removal is justified by the no-consumer investigation. Record actual healthcheck and startup results only for the isolated test environment.
 
 ### Test 4 — Verify Ruby version
 ```bash
@@ -478,22 +474,22 @@ Capture effective Compose configuration and service lists for both Compose files
 | 13 | No commits or pushes made | Before/after `git rev-parse HEAD` is identical; working changes remain uncommitted |
 | 14 | Ruby 3.4 bundled-gem usage is checked and any added dependency is justified | Rails version and requires/usage scan for `base64`, `bigdecimal`, `csv`, `drb`, `mutex_m`, `observer`, and `getoptlong`; exercise only a read-only document-processing/CSV path or a temporary-copy tool check with output confined to `/tmp`. If none is safe, record paths searched and why; do not create fixtures or write to persistent Fedora/Solr/Postgres data. The bundled-gem usage analysis remains mandatory |
 | 15 | ImageMagick policy is applied and effective in the built image | ImageMagick version, policy-file path, `identify -list policy`, PDF coder availability, and disk limit evidence |
-| 16 | Fedora and Solr data are protected before upgraded services start; Postgres is confirmed untouched | Fedora/Solr volume/bind-mount inventory, backup method/location, consistency procedure, artifact ID/time, integrity verification, restore procedure/rollback point, isolated restore test where safe, or explicit human acceptance of documented residual risk/disposable-data waiver. Inventory Postgres and verify no upgrade, migration, reset, or write is planned; if Postgres would be touched, stop for separate approval |
+| 16 | Local data is treated as disposable and the protected existing development stack/volumes are not disturbed | No backup/restore evidence required. Record the commands and runtime inspection proving any optional test stack is isolated; if isolation is not proven, do not start it and mark runtime verification blocked. No writes/migrations to existing Postgres data |
 | 17 | Relevant runtime/configuration references to old versions are accounted for | Contextual search results from Dockerfiles, Compose files, Gemfile, application configuration, and deployment/runtime configuration; exclude lockfiles, vendored/generated files, logs, and unrelated data from the primary results; report noteworthy out-of-scope hits without editing them |
 | 18 | All required baseline and post-change functional evidence is recorded, with no invented targets or fixtures | Confirm the evidence record contains the exact pre-change and post-change Fedora object retrieval, Solr query/result count, Blacklight route/query/result, HTTP status, and Solr core initialization evidence. If a valid baseline target cannot be identified, stop before edits and leave functional verification BLOCKED/UNVERIFIED pending human direction; do not invent targets or treat missing evidence as a pass. |
 
 ## Data and Environment Safeguards
 
-- The first start of upgraded Fedora/Solr images against existing data is gated by verified per-store backup/snapshot evidence for Fedora and Solr, including identified volume/bind mount, method/location, consistency procedure, artifact ID/time, integrity verification, and restore procedure/rollback point. Perform an isolated restore test where safe. If not safe/practical, document the exact gap and residual risk and obtain explicit human acceptance before startup. An explicit human disposable-data waiver is also valid. This gate is mandatory for the two upgraded data stores. Inventory Postgres and confirm it is not upgraded, migrated, reset, or written by this task; a Postgres backup/restore test is not a prerequisite when it remains untouched. If any planned action would touch Postgres, stop and obtain separate human direction.
+- Local development/test data is disposable. Fedora content, Solr indexes, and local Postgres data may be cleared/recreated/reimported when needed; no backup, snapshot, preservation, restore procedure, or disposable-data waiver is required.
+- This does not authorize touching the protected existing development stack: do not stop, start, recreate, replace, or modify its containers, configuration, or data volumes. Use an isolated disposable test environment for runtime checks only when separation is proven; otherwise mark runtime checks blocked and do not start services.
 - Do not run `rails db:migrate`, `db:schema:dump`, `db:structure:dump`, or any database/schema mutation as a boot test. No schema change is authorized.
-- Do not run destructive volume/container cleanup, including either Compose spelling: `docker-compose down -v` / `docker compose down -v`, `docker-compose down --volumes` / `docker compose down --volumes`, `docker-compose up -V` / `docker compose up -V`, `docker-compose up --renew-anon-volumes` / `docker compose up --renew-anon-volumes`, `docker-compose rm -v` / `docker compose rm -v`, `docker-compose down --remove-orphans` / `docker compose down --remove-orphans`, or `docker-compose up --remove-orphans` / `docker compose up --remove-orphans`; do not run `docker volume rm`, `docker volume prune`, `docker system prune` (including `-a`), `docker container prune`, or other prune commands. These can delete/recreate data or remove the existing/orphaned Memcached container. No such operation is permitted without separate explicit human authorization.
-- Preserve existing local repository data. If an image upgrade requires a migration, volume reset, data conversion, or other potentially destructive action, stop and request separate human direction.
+- Do not run destructive volume/container cleanup against the existing stack, including either Compose spelling: `docker-compose down -v` / `docker compose down -v`, `docker-compose down --volumes` / `docker compose down --volumes`, `docker-compose up -V` / `docker compose up -V`, `docker-compose up --renew-anon-volumes` / `docker compose up --renew-anon-volumes`, `docker-compose rm -v` / `docker compose rm -v`, `docker-compose down --remove-orphans` / `docker compose down --remove-orphans`, or `docker-compose up --remove-orphans` / `docker compose up --remove-orphans`; do not run `docker volume rm`, `docker volume prune`, `docker system prune` (including `-a`), `docker container prune`, or other prune commands. No such operation is permitted without separate explicit human authorization.
 - `docker-compose.prod.local.yml` is a local testing configuration only; it is not production VM deployment configuration.
 - Never modify production VMs, production services, or production data as part of this task.
 
 ## Stop Conditions
 
-Stop and report if a required human data-protection decision is missing; backup integrity cannot be verified or a documented verification gap has not been explicitly accepted; a baseline check cannot be captured; any target file has pre-existing edits; a required change falls outside the six-file scope; the lockfile is not tracked or cannot be safely updated; a proposed ActiveFedora source/ref cannot be reconciled with the human-confirmed branch already used in peer repositories; dependency resolution requires broad unrelated upgrades; bundled-gem/document-processing compatibility cannot be assessed; Memcached has an actual consumer (preserve it, mark Criterion 9 BLOCKED, and request a human decision); ImageMagick policy cannot be applied and verified; existing data may be affected; runtime tests require destructive actions; or the required local environment is unavailable.
+Stop and report if a baseline check cannot be captured; any target file has pre-existing edits; a required change falls outside the six-file scope; the lockfile is not tracked or cannot be safely updated; a proposed ActiveFedora source/ref cannot be reconciled with the human-confirmed branch already used in peer repositories; dependency resolution requires broad unrelated upgrades; bundled-gem/document-processing compatibility cannot be assessed; Memcached has an actual consumer (preserve it, mark Criterion 9 BLOCKED, and request a human decision); ImageMagick policy cannot be applied and verified; runtime verification cannot be isolated from the protected existing stack; a required local environment is unavailable; or the task's named starting branch/feature-branch setup cannot be verified.
 
 ## What Is Explicitly NOT Changed
 
@@ -555,17 +551,26 @@ Task lifecycle movement in `agent-tasks` is governed by the Agent Dispatch Inter
 - Do not create or expand architecture documentation as part of this bounded maintenance task.
 - Record newly discovered documentation gaps or version-reference inconsistencies in the handoff only; a separate documentation task requires human approval.
 
+## Git Branch Setup (required before implementation)
+
+- **Starting/base branch**: `rails7-upgrade` (verify this exact branch exists in the Folklife repository).
+- **Task feature branch**: `maintenance/ruby-3.4-runtime-alignment` (create from `rails7-upgrade` and verify the starting commit).
+- **Integration/PR target**: `rails7-upgrade`; no commit, push, merge, or PR is authorized by this task.
+
+Before editing application files, inspect the current branch, HEAD, local/remote refs, and complete working-tree state. Create/use the task feature branch from the named base only after verifying the transition will preserve all existing uncommitted and untracked work. Do not reset, clean, discard, overwrite, or stash changes. If the feature branch already exists, verify its ancestry and current state. If the current checkout contains commits not present on `rails7-upgrade`, or if a safe branch transition cannot be demonstrated without losing or transplanting work, stop and report the exact state; do not guess or repair it autonomously.
+
 ## Workstream / Phase Context
 
 - **Phase folder**: none — standalone maintenance task.
 - **Phase README**: none.
-- **Feature branch**: N/A; preserve the currently checked-out Folklife branch and do not create/switch branches without human authorization.
-- **Base/integration branch**: N/A for this uncommitted local validation task.
+- **Starting/base branch**: `rails7-upgrade` (required; verify that this exact branch exists in the Folklife repository before changing application files).
+- **Task feature branch**: `maintenance/ruby-3.4-runtime-alignment` (create this branch from `rails7-upgrade`; verify its starting commit matches the base branch).
+- **Integration/PR target**: `rails7-upgrade`; no commit, push, merge, or PR is authorized by this task.
 
 ## Development and Review Path
 
 - **Task type**: standalone local runtime maintenance.
-- **Development branch**: preserve the currently checked-out branch; do not switch branches.
+- **Development branch**: `maintenance/ruby-3.4-runtime-alignment`, created from `rails7-upgrade` before implementation; do not work directly on the base branch.
 - **Local verification**: development Compose stack and tests in this task.
 - **Development VM review**: none; no shared VM or production environment changes are authorized.
 - **Review confirmation**: independent reviewer assesses evidence; human inspects uncommitted working tree and runtime results.
@@ -597,7 +602,7 @@ To be filled by the implementation agent after authorized work and verification.
 - **Final test results**:
 - **Evidence basis**: direct verification, supplied evidence, or reported result (identify source).
 - **Files changed**: list each approved path actually changed and explain any excluded path.
-- **Data protection**: verified backup/snapshot or human disposable-data waiver reference.
+- **Local data**: disposable; no backup/restore evidence required. State whether any isolated disposable test environment was used and how separation from the protected existing stack was verified.
 - **Pre/post baseline comparison**: Fedora object, Solr query/result count, Blacklight route/query/result.
 - **Image/runtime evidence**: Ruby, Rails, Fedora, Solr, ImageMagick policy, jemalloc process mapping, image digests.
 - **Dependency evidence**: ActiveFedora revision/diff, Blacklight resolution, Ruby bundled-gem assessment, lockfile platforms and material diff.
@@ -607,12 +612,12 @@ To be filled by the implementation agent after authorized work and verification.
 
 ## Handoff Summary
 
-At closeout provide one concise evidence-based line covering files changed, baseline comparison, data-protection status, test status, untested risks, and next required human/reviewer action. Do not claim completion if any mandatory check is blocked or unverified.
+At closeout provide one concise evidence-based line covering files changed, baseline comparison, local-data/runtime-isolation status, test status, untested risks, and next required human/reviewer action. Do not claim completion if any mandatory check is blocked or unverified.
 
 ## Dependencies
 
 - **Prerequisite**: Read-only investigation `2026-12-14-READ-ONLY-HYDRA-RUNTIME-SETUP-COMPARISON.md` is available in `backlog/current/`; its claims still require direct verification.
-- **Blocked by**: Human review/approval of this draft and designated final readiness check/promotion. After dispatch, first upgraded-stack startup is separately blocked by verified data backup/snapshot or explicit human disposable-data waiver.
+- **Blocked by**: none for local-data backup/preservation; local development/test data is disposable. Any runtime startup remains blocked unless it is demonstrably isolated from the protected existing development stack and volumes.
 - **Blocks**: none known.
 - **Related tasks**: `2026-12-14-READ-ONLY-HYDRA-RUNTIME-SETUP-COMPARISON.md`.
 
