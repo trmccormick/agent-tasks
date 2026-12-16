@@ -53,7 +53,7 @@ Use when:
 Before dispatch:
 - Read the applicable project guide and follow its reviewer sequence and project-specific restrictions
 - Verify any skill assigned to the exact reviewer session and its mandatory bundled references before dispatch; a status check is not the review
-- Attach the three required current files from one identified agent-tasks revision (skill-bundled copies do not replace them)
+- Follow the canonical prompt template for required materials and transport; skill-bundled copies do not replace current source files.
 - Put repository and branch details in the prompt as coordinator-supplied context, not as instructions to fetch files
 - Paste the completed prompt into the reviewer chat; do not use commit hashes as a substitute for attachments
 - Verify each required attachment is actually present and readable; never describe a file as attached just because the prompt names it
