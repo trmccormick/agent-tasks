@@ -140,6 +140,23 @@ Do not copy Copilot's exclusions wholesale into every agent skill. The useful ch
 - **Repository-aware final checker/local agents:** preserve their separate responsibility for live repository, Git, path, and implementation-evidence checks. Copilot's technical-only lane is complementary, not a replacement for those checks.
 - **Shared prompt practice:** state the reviewer's exact role, what evidence it can inspect, what it must not claim, required disposition/report structure, and read-only boundary in each dispatch. Require explicit labels for direct verification, supplied evidence, and unverified implementation-time questions. Keep one reviewer from being asked to certify facts outside its access or assigned remit.
 
+### December 15, 2026 — Gemini supplied-package review prompt failure
+
+The ACDA Dependabot task's third-stage Gemini review exposed a prompt-construction failure. The first prompt required Gemini, an external supplied-package-only reviewer, to verify a private Git commit and current repository references it could not access, and asked it to reconcile Copilot and Perplexity findings without supplying those reports. Gemini correctly returned STOP for those unmet prompt prerequisites; that STOP described the review package/access mismatch, not a defect in the task specification.
+
+A follow-up prompt then overcorrected by telling Gemini to use bundled Skill copies as fallbacks and by omitting the current root template, current ACDA project guide, and the two prior review reports. Gemini returned GO against its bundled references, but that did not satisfy the shared three-current-file package rule or enable a complete reconciliation of the earlier reviews. Treat that GO as a useful substantive assessment of the supplied draft, not as proof that every required review-package input was present.
+
+**Reusable corrections:**
+
+1. Select the access profile from the actual Gemini session. For the external supplied-package-only session, do not require live Git, private GitHub, branch, commit, alert, or runtime verification. A supplied commit SHA is identification context unless the reviewer can actually verify it.
+2. Attach the complete draft, current root `TASK_TEMPLATE.md`, and current project guide from the same agent-tasks commit. The Skill's bundled `TASK_TEMPLATE.md` and `REVIEW_AGENT_GUIDE.md` are procedural aids, not substitutes for those current review artifacts.
+3. For a third-stage Copilot → Perplexity → Gemini review, include both preceding reports and a concise revision summary. If a report is missing, Gemini may review the draft independently but must explicitly limit its reconciliation claims; do not ask it to evaluate evidence it was not given.
+4. A missing required current artifact is a package/preflight blocker; inability to access live Git is not. Keep package completeness, task disposition, and implementation-time repository verification as separate questions.
+5. Keep the draft's `backlog/drafts/` path during independent reviews. The final checker updates the dispatch `Task:` path and all other location references during authorized promotion. Do not ask the reviewer to rewrite a draft path prematurely.
+6. Treat exact heading differences according to the template's actual requirements. Missing required content or a mandatory exact heading is a conformance defect; a different heading that contains the required substance is an optional consistency note, not automatically a blocker.
+
+The shared prompt template and access guide were updated to encode these safeguards. The Gemini Skill itself is session-managed and is not versioned in this repository; when its instructions need changing, update the Skill in its host environment as well, then keep this repository's dispatch procedure aligned.
+
 ### Shared skill/configuration safeguards
 
 1. Skill or Project configuration access is a preflight check, separate from the actual task review.
