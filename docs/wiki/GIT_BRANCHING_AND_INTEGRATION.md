@@ -4,6 +4,26 @@
 
 **Status:** Knowledge and decision framework. A project's own documented branch policy and the selected task's exact starting branch remain authoritative. This page does not prescribe `main`, `develop`, GitFlow, or any one branching model for every repository.
 
+## ACDA branch topology and normal PR path
+
+For `wvulibraries/hydra_acda_portal_public`, the intended normal topology is:
+
+```text
+main <- develop <- task/<feature-or-patch>
+```
+
+Read the arrows as integration flow: a task-specific feature or patch branch is created from `develop`, reviewed through a PR into `develop`, and `develop` is subsequently promoted to `main through the project's separately authorized release/integration process. Thus `main` is the downstream release/default branch, `develop` is the shared development/integration branch, and the new feature/patch branch is the isolated work branch. A patch does not automatically start from `main` merely because it addresses a security issue.
+
+Before branching:
+- If the task clearly names the source branch, task branch, and PR target, verify the current local checkout and remote state against those instructions. If they match and the working tree is safe, proceed; do not ask for redundant confirmation or switch away from a correctly prepared checkout.
+- If the task does not clearly establish the source branch, report the current local branch, working-tree state, relevant remote branch/tip, and proposed source SHA, then wait for the user's confirmation before creating the task branch.
+- If the local checkout or remote state conflicts with explicit task instructions, stop and report the discrepancy. Do not silently accept the local branch, switch branches, or substitute another base.
+- In every case, create the new task branch from the verified source branch tip/SHA and verify its initial commit before editing.
+
+For ordinary ACDA feature and patch work, the explicit task values should therefore normally be: source/base `develop`; a new task-specific feature/patch branch created from that verified `develop` tip; PR target `develop`. The later `develop` to `main` promotion is a separate integration/release step and is not authorized by opening or merging the task PR.
+
+**Security-alert exception:** If a vulnerability is evaluated against `main`, a PR into `develop` alone may not clear the alert on `main`. Do not silently change the normal patch-branch base to `main`, merge all of `develop` into `main`, or cherry-pick/synchronize branches. First establish the alert's evaluated branch and compare current branch histories; then stop for an explicit human decision on the safe path to get the correction into `main` and keep `develop` consistent. A separately authorized hotfix branch from `main` is an exception to the normal topology, not the default.
+
 ## 1. The questions that must be answered
 
 Before implementation, establish these independently:
