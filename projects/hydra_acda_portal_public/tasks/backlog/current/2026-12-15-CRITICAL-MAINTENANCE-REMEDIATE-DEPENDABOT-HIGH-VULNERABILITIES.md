@@ -152,22 +152,25 @@ The current ACDA project guidance identifies ACDA as a standalone Rails applicat
 
 Investigate both reported high-severity alerts, establish the dependency graph and runtime/build impact in the relevant branches and environments, and propose the smallest safe compatible remediation. After a human approves the evidence-based remediation plan, implement and validate only the approved changes. Verify the resulting dependency versions and GitHub alert states independently. If a safe reproducible fix cannot be made under the existing dependency-resolution policy, stop and escalate rather than applying an untracked or non-reproducible workaround.
 
-## Application branch plan — required task-specific feature branch
+## Application development branch and PR plan — required task-specific feature branch
 
 - **Application repository:** `wvulibraries/hydra_acda_portal_public`
-- **Exact starting/base branch:** `main` (the default branch on which the two alerts were reported; verify this remains the live default branch at implementation time).
-- **Task-specific working branch:** `task/2026-12-15-dependabot-high-vulnerabilities`
-- **Base-branch evidence at task revision:** GitHub reported `main` at `5fcaa8e7f13e646587113951e9e9d8d0fb78bd6b` when this task was reconciled on 2026-12-16. This is a reference snapshot, not permission to use a stale commit; verify the live branch tip at dispatch.
+- **Development VM:** ACDA development VM (verify its live deployment/checkout before implementation).
+- **Development integration branch / starting base:** `develop`.
+- **Task-specific working branch:** `task/2026-12-15-dependabot-high-vulnerabilities`.
+- **Pull-request target:** `develop`; open the PR when the approved remediation is implemented and ready for shared development-VM testing.
+- **Separate security context:** The Dependabot alerts may be associated with the GitHub default branch `main`. This is not the development starting branch and does not change the required feature-branch base. The investigation must establish the alert-clearing branch and eventual integration path under the existing human decision gate.
+- **Base-branch evidence at task revision:** GitHub reported `develop` at `57174fa1eb8fb94830fcf32e68c334aab1fb5233` when this task was reconciled on 2026-12-16. This is a reference snapshot only; verify the live branch tip and confirm that it is what the development VM runs before creating the feature branch.
 
-The investigation phase is read-only with respect to application files and does not create or switch branches. After the human approves the evidence-based remediation plan, and before editing any application file, the implementation agent must inspect the repository's working tree and current branch, verify that `main` remains the correct live default/base branch, and confirm the intended starting state. Create the named task-specific branch from the live `main` tip and verify that its starting commit matches the intended base. Perform all approved remediation changes and commits on that task branch, never directly on `main` or `develop`.
+The investigation phase is read-only with respect to application files and does not create or switch branches. After the human approves the evidence-based remediation plan, and before editing any application file, the implementation agent must inspect the repository's working tree and current branch, verify that `develop` remains the development VM's integration branch, and confirm the intended starting state. Create the named task-specific branch from the live `develop` tip and verify its starting commit. Perform all approved remediation changes and commits on that task branch, never directly on `develop` or `main`.
 
-The human decision about the eventual fix destination and alert-clearing branch remains in force. Naming `main` as the feature branch's starting base does not authorize merging or integrating the work into `main`, `develop`, or any other branch. If the approved remediation destination requires a different base, stop before editing and obtain an explicit task revision/approval that names the correct base and task branch.
+Run targeted local checks on the task branch. When the approved changes are ready for shared development-VM testing, push the feature branch and open a PR targeting `develop`, with the base/feature branch names, commits, validation performed, and remaining test needs clearly recorded. Follow the project's PR/development-VM testing process. Do not update the shared development VM, merge the PR, or deploy without the required human/project authorization.
 
-If the named base branch is missing, the working tree contains changes that make branch creation unsafe, or the live repository state makes the base ambiguous, stop and report the exact Git state. Do not reset, clean, stash, overwrite, or discard existing work to force branch creation.
+The existing human decisions about the eventual remediation destination, alert-clearing branch, synchronization to any branch other than `develop`, sequence priority, lockfile policy, and remediation approval remain in force. A PR to `develop` is the development/testing handoff; it does not itself establish that the Dependabot alerts on `main` are cleared or authorize a merge/cherry-pick to `main`. If evidence shows another base or PR target is required, stop before editing and obtain an explicit approved task revision.
 
-Do not push, merge, cherry-pick, rebase, deploy, or integrate the task branch without the required human/project approval. Report the branch name, base branch and starting SHA, resulting commit SHAs, validation evidence, and final working-tree state in the handoff.
+If the named base branch is missing, the working tree contains changes that make branch creation unsafe, or the live development VM/repository state makes the base ambiguous, stop and report the exact Git state. Do not reset, clean, stash, overwrite, or discard existing work to force branch creation.
 
-This branch plan is task-specific and does not change the `agent-tasks` repository workflow: `agent-tasks` remains on `main` with no task branches.
+Report the development VM branch verification, feature branch name and starting SHA, PR URL/target when opened, resulting commit SHAs, validation evidence, remaining testing needs, and final working-tree state in the handoff.
 
 ## Human decisions required before dependency edits
 
