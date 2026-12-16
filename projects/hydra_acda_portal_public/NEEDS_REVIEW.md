@@ -313,6 +313,31 @@ The owner confirms that DevOps applied the ACDA Ruby `3.3.14` runtime update to 
 **Hold lifted (recorded at merge)**: The owner ticked the readiness checklist (`af7b38cd`), approved promotion, and the task was promoted in `6b0dad58`. The hold and "do not promote" statements in the continuation entry above are historical.
 
 
+### 2026-12-16 — Rails 7 gem audit draft: structural correction (Agent Dispatch Interface)
+
+**What happened**: The final-checker report identified one critical readiness defect: the draft task was missing the Agent Dispatch Interface section required by TASK_TEMPLATE.md. This entry records the minimal correction made and its verification.
+
+**What I already checked**:
+- Read TASK_TEMPLATE.md canonical Agent Dispatch Interface requirements (lines 1-200).
+- Verified all referenced files exist: GUARDRAILS.md ✓, README.md ✓, SESSION_GUIDANCE.md (project does not have one — template handles conditionally) ✓, status.md ✓, NEEDS_REVIEW.md ✓.
+- Confirmed the correction was placed immediately after YAML frontmatter, before any task content.
+- Verified all required fields: agent role ✓, project name ✓, task path ✓, Step 0 instructions ✓, lifecycle guidance ✓, READ FIRST references ✓, synthesis/handoff report guidance ✓.
+- Confirmed the section does NOT change YAML status (remains `draft`), does NOT move the task to active/, and does NOT authorize implementation.
+- Diff verified: only the Agent Dispatch Interface section was added (+78 lines). No other content changed.
+- Copilot's PASS WITH NOTES and Grok's APPROVE remain valid as content reviews; neither reviewer had access to verify template structure, which is a separate readiness requirement.
+
+**What needs follow-up**:
+1. Owner review of the corrected draft task before deciding on promotion.
+2. If approved, the owner sends the revised task to the designated final checker with the final-pass handoff authorizing promotion on PASS.
+3. The final checker will update all path references from `backlog/drafts/` to `backlog/current/` during promotion.
+
+**Canonical template used**: TASK_TEMPLATE.md (Agent Dispatch Interface section).
+**Correction applied**: Added the complete Agent Dispatch Interface section immediately after YAML frontmatter in the draft task file.
+**Verification result**: Template compliance verified. All required elements present. No scope or prerequisite changes.
+
+**Status**: READY FOR OWNER APPROVAL — structural defect corrected. Task remains in `tasks/backlog/drafts/` with `status: draft`. Awaiting owner's explicit promotion approval. No implementation, dispatch, or lifecycle movement occurred.
+
+
 ### 2026-12-16 — Rails 7 gem security audit draft: Copilot cross-application follow-up
 
 **What happened**: Copilot completed a targeted follow-up review of the draft task `tasks/backlog/drafts/2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md`, focusing on potential implications for other WVU Hydra Head applications. Verdict: **PASS WITH NOTES**.
