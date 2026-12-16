@@ -14,7 +14,7 @@
    2. the current root `TASK_TEMPLATE.md`
    3. the current applicable project guide (for GalaxyGame: `projects/galaxyGame/SESSION_GUIDANCE.md`)
 
-   All three must come from the same agent-tasks commit. Repository-capable reviewers read the named files directly; supplied-package-only reviewers must receive the actual current files. A Skill's bundled copies are procedural aids only and never substitute for these current artifacts. A missing or unreadable required artifact makes the package incomplete: pause template certification and request it.
+   If the project has no applicable project guide, use the current root `REVIEW_AGENT_GUIDE.md` as the third artifact. All three must come from the same agent-tasks commit. Repository-capable reviewers read the named files directly; supplied-package-only reviewers must receive the actual current files. A Skill's bundled copies are procedural aids only and never substitute for these current artifacts. A missing or unreadable required artifact makes the package incomplete: pause template certification and request it.
 
    **Prior-round history is supplemental, not part of the three-file count.** When the reviewer is asked to reconcile earlier findings, provide every relevant preceding report and a concise finding-by-finding revision summary. Identify each report's reviewer, date, and reviewed task revision. If the reviewer accepts only three file uploads, attach the three required current artifacts and paste the prior reports and revision summary into the review chat. Alternatively, use one ZIP containing the three required artifacts, the relevant prior reports, the revision summary, and a manifest identifying source/revision for each item. Do not omit history while still asking the reviewer to reconcile it. If a prior report is unavailable, the reviewer may assess the current draft independently but must explicitly limit its reconciliation claims.
 
@@ -93,7 +93,7 @@ SESSION SKILL PREFLIGHT — NOT PART OF THE REVIEW PACKAGE
 PACKAGE (available directly at the named repository paths/commit, in a local checkout, or attached as files/a ZIP; do not review from memory or from an unverified link)
 1. [TASK_FILE]
 2. TASK_TEMPLATE.md
-3. [PROJECT_GUIDE_PATH]
+3. [PROJECT_GUIDE_PATH — or REVIEW_AGENT_GUIDE.md if the project has no guide]
 4. Prior review reports and revision summary, when reconciliation is requested. If the session accepts only three file uploads, paste these into the review chat; alternatively include them in the ZIP with a manifest.
 5. Other supporting context only when materially necessary; identify its source/date/revision.
 
