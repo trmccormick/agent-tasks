@@ -26,6 +26,19 @@ Establish a verified dependency baseline on the current `develop` branch, identi
 - **Pull-request target:** `develop`; open the PR when the audit's approved dependency changes are implemented and ready for shared development-VM testing.
 - **Base-branch evidence at task revision:** GitHub reported `develop` at `57174fa1eb8fb94830fcf32e68c334aab1fb5233` when this task was reconciled on 2026-12-16. This is a reference snapshot only; verify the live branch tip and confirm that it is what the development VM runs before creating the feature branch.
 
+### Branch divergence and security-hotfix boundary — verified snapshot 2026-12-16
+
+The application branches were observed to be **diverged**, not simply behind/ahead:
+
+- `main`: `5fcaa8e7f13e` — "Changed listening ports to only listen on localhost."
+- `develop`: `57174fa1eb8f` — "Updated published ports to only listen locally on the VM."
+- GitHub compare reported `develop` four commits ahead and two commits behind `main`; merge base: `d091ba1e6811a2dd95fcb98da1dd49eb31f0ccef`.
+- The observed commits unique to `develop` included the Ruby 3.3.14 CircleCI image correction, GPG batch-mode fix, and a prior main-to-develop merge. The two observed commits unique to `main` were the December 14 performance/robots update and December 15 localhost-listening update.
+
+This is a dated evidence snapshot, not an instruction to reconcile branches. Recheck live tips and ancestry at implementation time. Do not merge, cherry-pick, rebase, or otherwise synchronize `main` and `develop` as part of this Rails 7 audit. If the divergence affects dependency compatibility, CI, or the development VM baseline, record the concrete impact and stop for a human decision rather than assuming either branch is a safe substitute for the other.
+
+The December 15 Dependabot alert-remediation task is a **separate, narrowly scoped critical-security work item**. Its potential `main` hotfix path and subsequent controlled propagation to `develop` do not change this audit's normal `develop`-based feature-branch workflow, and this audit must not duplicate or independently implement those alert fixes. Coordinate the dependency inventory to avoid duplicate work, but preserve each task's approval gates and scope. A PR from this audit to `develop` does not clear alerts reported against `main`.
+
 Before changing any application file, the implementation agent must inspect the application repository's working tree and current branch, verify that `develop` is the development VM's integration branch, and confirm the intended starting state. Create the named task-specific branch from the live `develop` tip, then verify that the new branch starts at the intended base commit. Perform all task changes and commits on that task branch, never directly on `develop` or `main`.
 
 Run targeted local checks on the task branch. When the approved changes are ready for shared development-VM testing, push the feature branch and open a PR targeting `develop`. Include the branch names, base SHA, commits, validation performed, and remaining test needs in the PR/handoff. Follow the project's PR/development-VM testing process. Do not update the shared development VM, merge the PR, or deploy without the required human/project authorization.
