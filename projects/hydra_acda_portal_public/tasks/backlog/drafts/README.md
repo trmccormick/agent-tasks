@@ -7,8 +7,7 @@
 
 This README is the sequencing authority for the draft tasks in this directory. Read it with the project `status.md` and `NEEDS_REVIEW.md`. The wiki remains the source for project purpose, domain rules, architecture intent, and decisions; task files should stay focused on executable work.
 
-**Application branch rule:** Every ACDA implementation task must name its exact existing starting/base branch and its task-specific working-branch name in the task file. Before changing application files, the agent verifies the live base branch and working tree, creates the task branch from that base, verifies the starting SHA, and performs all changes on the task branch. Never implement directly on `main`, `develop`, or another shared branch. Follow `rules/GUARDRAILS.md` Rule 12; do not infer a base branch when a task does not name one. Push, integration, merge, and deployment remain subject to the task's approval gates.
-
+**ACDA development-VM branch and PR rule:** The ACDA development VM runs `develop`; verify that live relationship before implementation. Every ACDA task starts from the live `develop` tip and gets its own task-specific feature branch. Implement and run targeted local checks on that feature branch, then push it and open a PR targeting `develop` when ready for shared development-VM testing. Do not implement directly on `develop` or `main`, update the shared VM, merge, or deploy without the required approval. Dependabot's alert-clearing/default branch may be `main`; investigate and handle that separately rather than using `main` as the feature-branch base. Follow `rules/GUARDRAILS.md` Rule 12.
 
 ## Staffing and ownership
 
