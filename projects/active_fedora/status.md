@@ -3,8 +3,8 @@
 **Last updated:** 2026-12-16  
 **Project:** `active_fedora`  
 **Project repository:** `trmccormick/agent-tasks`  
-**Project state:** Newly established; initial investigation draft awaiting review  
-**Current phase:** Inventory and compatibility assessment planning
+**Project state:** Newly established; low-priority investigation retained for future capacity  
+**Current phase:** Deferred — retain the investigation for opportunistic research; no near-term scheduling
 
 > This is the current-state snapshot. Put detailed session narrative and evidence in dated summaries or handoffs; keep this file concise and update it when task state or the next action changes.
 
@@ -29,7 +29,7 @@ Historical reference previously recorded for the WVU fork: `9b5352009407a6254b9e
 
 ## Current understanding
 
-The fork exists for a practical compatibility reason: initial testing of an updated upstream ActiveFedora version against the WVU application environment failed. The exact failure, affected application(s), tested versions, and required fork changes have not yet been reconstructed in this project. They must be verified from repository history, prior investigation, and application test evidence.
+The fork exists for a practical compatibility reason: you deliberately kept the WVU setup on the known-working commit `9b5352009407a6254b9e3db408d2c9554efeaf55` because testing a newer upstream ActiveFedora version did not work with the setup. The specific incompatibility is not currently recalled and still needs to be reconstructed by comparing that known-working baseline with upstream `main` and testing against the relevant WVU environment. Treat the pinned commit as a confirmed known-working baseline, not merely an unverified historical lead.
 
 ## Agreed maintenance direction
 
@@ -50,7 +50,7 @@ No outcome has been selected.
 
 Draft task: `tasks/backlog/drafts/2026-12-16-INVENTORY-AND-ASSESS-WVU-ACTIVEFEDORA-FORK.md`
 
-The task is investigation-first. It does not authorize code changes, a rebase, cherry-picks, backports, release, or application dependency changes.
+The task is investigation-first and low priority. WVU is retiring its Hydra Head applications, and ACDA is also moving away from ActiveFedora, so there is no reason to prioritize this ahead of active retirement/migration work. Keep the investigation in the draft backlog and undertake it when time is available, especially if it can inform remaining legacy maintenance or preserve useful upstream fixes. It does not authorize code changes, a rebase, cherry-picks, backports, release, or application dependency changes.
 
 ## Application relationship
 
@@ -69,14 +69,15 @@ ACDA requires particular care: its application-specific history and Bulkrax inte
 - Whether current upstream `main` or a relevant release works with each consumer.
 - Which upstream fixes are useful and safely backportable if full upstream adoption fails.
 
-## Next action
+## Priority and next action
 
-Obtain independent review of the new project scaffold and initial draft task. After review and explicit approval through the established workflow, perform the read-only repository/application inventory and compatibility assessment.
+**Priority: Low / deferred.** WVU is retiring its Hydra Head applications, and ACDA is removing ActiveFedora as part of its modernization. The fork assessment remains worth doing, but it should not displace active retirement, migration, or higher-priority maintenance work. Keep the draft available for research when capacity permits. When scheduled, review the draft through the established workflow, then—only after explicit approval—perform the bounded, read-only history and compatibility assessment.
 
 ## Recent decisions
 
 - **2026-12-16:** Establish a dedicated `active_fedora` project in `agent-tasks`.
 - **2026-12-16:** Keep fork-level upstream comparison and synchronization decisions here; consuming-application integration and validation remain with the application / WVU Hydra Head maintenance work.
-- **2026-12-16:** Test current upstream before deciding whether to adopt it.
-- **2026-12-16:** If full upstream adoption is not viable, evaluate useful upstream changes for selective cherry-picking or backporting.
+- **2026-12-16:** The known-working WVU baseline is commit `9b5352009407a6254b9e3db408d2c9554efeaf55`; the specific reason newer upstream did not work is not recalled and must be established by review/testing against upstream `main`.
+- **2026-12-16:** Mark the fork assessment low priority and defer it until capacity is available because WVU is retiring its Hydra Head applications and ACDA is removing ActiveFedora.
+- **2026-12-16:** If full upstream adoption is not viable, evaluate useful upstream changes for selective cherry-picking or backporting, without applying them in this investigation.
 - **2026-12-16:** Do not assume all consuming applications are identical or that an intended architecture migration has already removed ActiveFedora from an application's default branch.
