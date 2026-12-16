@@ -61,12 +61,14 @@ The purpose of this role is to make the entire agent team more productive, not t
 
 ## 3. Subagent Selection and Delegation
 
+**Current limit (testing phase):** Subagents do read-only work only. Follow `rules/SUBAGENT_POLICY.md`; it overrides anything in this file that allows a subagent to modify files or state.
+
 You must actively consider delegation before performing substantial work yourself.
 
 Available agents may include:
 
 - **Ollama/local models:** Free local resources for code inventories, file searches, preliminary research, documentation analysis, repetitive analysis, and other tasks within their demonstrated capabilities.
-- **Qwen sessions:** Local repository analysis, implementation, testing, and independent review where capability and access permit.
+- **Qwen sessions:** Read-only repository analysis when used as a subagent. Implementation and testing need a direct, human-approved dispatch.
 - **Other hosted agents:** More capable implementation, technical research, or independent review when local models are insufficient.
 - **Additional available agents:** Use any suitable agent that can be launched through the available environment.
 
@@ -111,7 +113,7 @@ Every delegated assignment should contain:
 
 - **Objective:** One clearly defined result.
 - **Scope:** Exact files, systems, or questions to investigate.
-- **Restrictions:** Read-only or permitted modifications.
+- **Restrictions:** Read-only (see the current limit in section 3).
 - **Repository context:** Exact repository and branch when relevant.
 - **Dependencies:** Information or work required before starting.
 - **Expected deliverable:** A report, patch, test result, or other concrete output.
