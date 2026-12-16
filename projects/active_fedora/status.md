@@ -3,79 +3,60 @@
 **Last updated:** 2026-12-16  
 **Project:** `active_fedora`  
 **Project repository:** `trmccormick/agent-tasks`  
-**Project state:** Low-priority, deferred security/maintenance assessment  
-**Current phase:** Deferred — retain for opportunistic research; no near-term scheduling
+**Project state:** Low-priority, deferred security/maintenance triage  
+**Current phase:** Deferred — no near-term scheduling
 
-> This is the current-state snapshot. Put detailed session narrative and evidence in dated summaries or handoffs; keep this file concise and update it when task state or the next action changes.
+> Keep this file concise. Record detailed evidence and any eventual decision in the task report or a dated handoff.
 
-## Purpose and scope
+## Purpose
 
-Determine whether the existing WVU ActiveFedora fork and the version currently in use can reasonably remain in service for the limited period before the remaining Hydra Head applications are retired and ACDA completes its move away from ActiveFedora.
+Determine whether WVU can safely leave its existing ActiveFedora setup alone for the short remaining period before the legacy Hydra Head applications are retired and ACDA completes its move away from ActiveFedora.
 
-The primary question is security and operational risk: **is there any known or discoverable reason WVU should not continue using its existing fork for now?** This is not primarily an effort to adopt upstream or modernize the consuming applications.
+**Default desired outcome: leave the known-working setup unchanged through retirement unless a material security or operational risk is identified.**
 
-## Verified repository snapshot (2026-12-16)
+This is deliberately a minimal-effort triage, not an ActiveFedora modernization or fork-maintenance project.
+
+## Known baseline and repository snapshot
 
 - WVU fork: https://github.com/wvulibraries/active_fedora
 - Upstream: https://github.com/samvera/active_fedora
-- GitHub identifies the WVU repository as a fork of `samvera/active_fedora`.
-- WVU fork default branch: `main`.
-- WVU fork `main` head observed: `3ce77e394d586de523c91af2c59a2aeb1fa2a6b3` (merge of upstream PR #1510; commit dated 2025-12-04).
-- Upstream `main` head observed: `8ef178a82290f3885790a76745e484522dd4cc25` (commit dated 2026-10-26).
+- Known-working WVU baseline deliberately retained: `9b5352009407a6254b9e3db408d2c9554efeaf55`.
+- The user retained this baseline because a newer upstream ActiveFedora version did not work with the WVU setup. The precise failure is not currently recalled.
+- On 2026-12-16, WVU fork `main` was observed at `3ce77e394d586de523c91af2c59a2aeb1fa2a6b3`; upstream `main` at `8ef178a82290f3885790a76745e484522dd4cc25`.
 
-This is a dated repository snapshot, not proof of what each application currently resolves or deploys. Recheck all refs and application lockfiles when the task is eventually undertaken.
+The observed branch heads are dated snapshots, not proof of what applications currently resolve or deploy. Recheck only the relevant current refs and consumer lockfile/version evidence when the task is undertaken. Preserve the known-working baseline during assessment.
 
-## Confirmed background
+## Agreed approach
 
-WVU deliberately retained the known-working ActiveFedora baseline at commit `9b5352009407a6254b9e3db408d2c9554efeaf55` because a newer upstream version did not work with the WVU setup. The specific incompatibility is not currently recalled.
+1. Make a quick, evidence-based check for significant known vulnerabilities or security-relevant fixes missing from the WVU version actually in use.
+2. Check only enough of the remaining consumers' dependency state and exposure to decide whether a finding materially affects WVU.
+3. Consider upstream `main` only as a possible simple alternative: determine whether it appears to be a straightforward drop-in and test that only if the check can be bounded. The original compatibility failure need not be exhaustively reconstructed.
+4. If there is no material risk, recommend leaving the existing setup untouched until retirement.
+5. If upstream is a genuinely simple, compatible replacement and offers a concrete security benefit, record that as an option. Do not make switching to upstream the goal.
+6. If a material risk exists and upstream is not a simple fix, identify the smallest proportionate mitigation and stop for a separate decision/task.
 
-Treat this as established operational history. Do not casually change the known-working version while investigating. The exact deployed/resolved commit in each consumer must still be verified from its Gemfile, lockfile, build, and deployment evidence.
+The acceptable outcomes are: **leave it alone**, **simple upstream switch if demonstrably low-effort and beneficial**, or **a specifically justified targeted mitigation**.
 
-## Agreed direction and priority
+## Explicit limits
 
-The immediate objective is a bounded, security-minded risk assessment of continued use of the existing WVU fork until its consumers are retired or migrated away from ActiveFedora.
+Do not undertake broad refactoring, routine dependency refreshes, exhaustive historical compatibility reconstruction, full fork synchronization, proactive cherry-picking/backporting, or a general application security audit. Do not change application dependencies, the fork, branches, or deployments as part of the assessment. Any implementation requires a separate explicit approval.
 
-The investigation should determine whether there are known vulnerabilities, security-relevant upstream fixes missing from the fork, unsafe or unsupported dependency/runtime conditions, or other material issues that make continued use inadvisable. Compare upstream `main` and relevant releases to identify security-relevant differences and determine whether the fork is missing necessary fixes.
+**Priority: Low / deferred.** The consuming applications are being retired or migrated away from ActiveFedora. Do not displace active retirement, migration, or higher-priority maintenance.
 
-Do not make upstream adoption, full compatibility reconstruction, or fork synchronization the primary goal. Reconstruct the old compatibility failure only as needed to assess a concrete security fix or a safe mitigation. If no material reason to stop using the fork is found, document the evidence, limitations, and conditions for continued use.
+## Scope trigger
 
-**Priority: Low / deferred.** WVU is retiring its Hydra Head applications, and ACDA is removing ActiveFedora as part of its modernization. Do not let this work displace active retirement, migration, or higher-priority maintenance. Retain it for research when capacity permits, and reassess the remaining consumer set and expected lifetime when picked up.
-
-## Application relationship
-
-The relevant legacy cohort consists of applications whose current main/default branch remains on Rails 7 and uses Fedora and ActiveFedora. When an application's main/default branch has moved to Rails 8, removed Fedora and ActiveFedora, and become a standalone Blacklight application, reassess whether it remains in scope.
-
-The applications share substantial dependency overlap but are not identical. ACDA has distinct dependency and integration history, including Bulkrax. Verify each application's actual default-branch dependency state independently; do not treat an intended modernization branch as proof that the default branch has already transitioned.
-
-## Expected assessment areas
-
-- Exact ActiveFedora commit/version resolved and deployed by each remaining consumer.
-- Published CVEs, GitHub Security Advisories, dependency alerts, and other credible vulnerability reports affecting ActiveFedora and relevant versions.
-- Security-relevant changes in upstream since the known-working baseline and whether equivalent fixes exist in the WVU fork.
-- Direct and transitive dependency risks, supported Ruby/Rails versions, and relevant runtime constraints.
-- Security-sensitive code paths and configuration actually exercised by the WVU applications, where a bounded review is practical.
-- Whether a known issue is exploitable in the actual WVU deployment context, mitigated by configuration, or not applicable; distinguish evidence from speculation.
-- Practical options if a material issue exists: configuration mitigation, a narrowly scoped patch/backport, a temporary dependency adjustment, or an accelerated retirement decision.
-- Remaining consumer inventory and realistic exposure window.
-
-## Current unknowns
-
-- Which exact ActiveFedora commit each application currently resolves and deploys.
-- Whether any known vulnerability or security-relevant upstream fix affects the fork's actual code and dependency versions.
-- Whether the fork is missing material security fixes added upstream after the known-working baseline.
-- The remaining applications' actual exposure, configuration, and retirement timelines.
-- The exact reason the newer upstream version originally failed; investigate only to the extent needed to validate a relevant fix or safe mitigation.
+Reassess the remaining consumer set when the task is picked up. The relevant cohort is only applications whose current main/default branch still uses ActiveFedora. Remove applications from scope once their main/default branch has completed the transition away from ActiveFedora; do not infer completion from an unmerged modernization branch.
 
 ## Initial task
 
-Draft task: `tasks/backlog/drafts/2026-12-16-INVENTORY-AND-ASSESS-WVU-ACTIVEFEDORA-FORK.md`
+`tasks/backlog/drafts/2026-12-16-INVENTORY-AND-ASSESS-WVU-ACTIVEFEDORA-FORK.md`
 
-The draft is low priority and deferred. It should be updated to focus on the security and continued-use assessment described above, rather than treating upstream adoption or full fork synchronization as the central outcome.
+Keep the task in drafts through independent review and the human readiness gate. Do not promote it without explicit user approval.
 
 ## Recent decisions
 
 - **2026-12-16:** Establish a dedicated `active_fedora` project in `agent-tasks`.
-- **2026-12-16:** Keep fork-level assessment here; consuming-application integration and validation remain with the application / WVU Hydra Head maintenance work.
-- **2026-12-16:** The known-working WVU baseline is commit `9b5352009407a6254b9e3db408d2c9554efeaf55`; it was deliberately retained because newer upstream did not work with the WVU setup.
+- **2026-12-16:** The known-working WVU baseline is `9b5352009407a6254b9e3db408d2c9554efeaf55`; it was deliberately retained because a newer upstream version did not work with the WVU setup.
 - **2026-12-16:** Defer the work as low priority because the Hydra Head applications are being retired and ACDA is removing ActiveFedora.
-- **2026-12-16:** Clarify the task's primary question: whether there is a security-minded reason WVU cannot continue using its existing fork in the interim. Upstream comparison is supporting evidence for this risk assessment, not an assumed migration objective.
+- **2026-12-16:** Set the default objective: leave the known-working setup unchanged through retirement unless a material security or operational risk is identified. Upstream is only a possible simple alternative, not the target.
+- **2026-12-16:** Explicitly limit the work to minimal triage; no broad refactoring, dependency refresh, exhaustive compatibility reconstruction, proactive backporting, or implementation.
