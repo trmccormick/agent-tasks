@@ -1,5 +1,6 @@
 ---
 status: draft
+resume: false
 priority: HIGH
 type: dependency-security-and-maintenance
 system_domain: RAILS7_DEPENDENCIES
