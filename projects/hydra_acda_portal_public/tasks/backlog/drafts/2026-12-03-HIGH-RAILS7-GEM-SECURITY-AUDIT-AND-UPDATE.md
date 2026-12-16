@@ -55,6 +55,10 @@ If the named development branch is missing or the live development VM/repository
 
 Report the development VM branch verification, feature branch name and starting SHA, PR URL/target when opened, resulting commit SHAs, validation evidence, remaining testing needs, and final working-tree state in the handoff.
 
+## Shared branching and PR workflow
+
+Follow the agent-tasks [Git Branching and Integration Workflows wiki](https://github.com/trmccormick/agent-tasks/blob/main/docs/wiki/GIT_BRANCHING_AND_INTEGRATION.md) for the reusable process covering source/base branch verification, task-branch creation, pull-request review and integration, critical hotfix exceptions, and safe propagation across divergent branches. This wiki is workflow guidance, not a substitute for the ACDA-specific branch decisions above: this task's verified `develop` source/base SHA, task branch, and `develop` PR target remain authoritative. If the live repository state conflicts with the task's dated snapshot, stop and resolve the discrepancy before editing.
+
 ## Sequence prerequisite
 
 1. Treat the Ruby 3.3.14 VM rollout as owner-reported complete on both development and production VMs. Before dependency work, confirm the current `develop` commit and the actual deployed image/runtime baseline; do not repeat the runtime update.
