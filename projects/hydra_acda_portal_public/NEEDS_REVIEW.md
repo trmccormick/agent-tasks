@@ -360,3 +360,33 @@ This correction supersedes the earlier December 16 note that named `main` as the
 Updated `rules/GUARDRAILS.md` Rule 12 and `TASK_TEMPLATE.md` so future implementation tasks identify the development VM and its actual integration branch, branch from that live branch, and open a PR to it when ready for testing. This establishes the standard workflow for future repository/task updates; it does not automatically rewrite every existing repository task or deploy any feature branch.
 
 Before either ACDA task creates its feature branch, the agent must verify that the live development VM is running `develop`, verify the live branch tip, and preserve the existing ACDA working tree. No application branch was created and no application code or shared VM was changed.
+
+### 2026-12-16 — ACDA Rails 7 gem audit draft: Grok Git-aware review and template remediation
+
+**What happened**: Grok completed the independent Git-aware review of `tasks/backlog/drafts/2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md` against the pinned `agent-tasks` package revision `f1f273641359644d5810a48176e2463f9959eda2`. Disposition: **REVISE**. The substantive audit scope, ACDA architecture alignment, `develop`-based feature-branch/PR workflow, ignored lockfile handling, cross-application boundary, and separation from the December 15 Dependabot task were assessed as sound. The blocker was mandatory template nonconformance.
+
+**Grok's evidence boundary**:
+- Grok directly inspected the task, `TASK_TEMPLATE.md`, ACDA project README, `status.md`, `NEEDS_REVIEW.md`, drafts README, and shared branching wiki at the pinned agent-tasks revision.
+- It did not claim access to a live ACDA checkout or VM deployment identifiers, and the complete original Copilot report was unavailable for finding-by-finding reconciliation.
+- Its branch SHA/divergence evidence was a dated 2026-12-16 snapshot, not a guarantee of current live state.
+
+**Corrections applied to the Rails 7 draft**:
+- Added YAML `resume: false`.
+- Restored the full canonical Agent Dispatch Interface immediately after YAML, with the documented ACDA project and current draft-path substitutions.
+- Restored the canonical DRAFT STATUS NOTE, HUMAN DRAFT REVIEW CHECKLIST, and Task Readiness Checklist. All review/readiness boxes remain unchecked for the appropriate human/final-checker evidence.
+- Added explicit baseline-versus-post-change test reporting and required dependency-group disposition tracking (`approved`, `implemented`, `deferred`, `rejected`) with rationale/evidence.
+- Added a review/implementation authorization gate, task-appropriate commit restrictions, and structured completion-report/handoff fields.
+- Explicitly excluded the separate December 15 Dependabot alert-specific investigation/remediation from duplicate implementation in this audit.
+
+**Verification after revision**:
+- The revised task was fetched back from GitHub and checked for `status: draft`, `resume: false`, the Agent Dispatch Interface immediately after YAML, all three mandatory draft sections, baseline/post-change distinction, disposition tracking, review gate, commit instructions, completion report, and handoff summary.
+- The task remains at `tasks/backlog/drafts/2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md`. No application repository files or branches were changed; no implementation was dispatched.
+
+**What needs follow-up**:
+1. Human review of the template restoration and the revised task content.
+2. After human review, obtain the next independent review required by the project review sequence. The Grok REVISE disposition is now addressed structurally, but it is not itself a GO and does not authorize promotion.
+3. Keep the task in drafts with `status: draft` until the independent review sequence and human final review are complete, followed by the authorized final-checker handoff.
+4. At implementation time, re-verify the live ACDA `develop` tip, development VM branch/commit, local working tree, and branch ancestry; the recorded SHA/divergence remains a dated snapshot only.
+
+**Status**: GROK REVISE — mandatory template gaps corrected and GitHub read-back checks pass (2026-12-16). Awaiting human review and subsequent independent re-review. No promotion, dispatch, implementation, commit, push, or deployment is authorized by this review.
+
