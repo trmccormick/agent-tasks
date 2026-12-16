@@ -33,7 +33,8 @@ Follow repository, branch, environment, and tool instructions from the project g
 ## 3. Working boundaries
 
 - Inspect the current repository state and relevant implementation before changing files.
-- Preserve existing work. Do not reset, discard, overwrite, or assume uncommitted changes are disposable.
+- Preserve existing Git work. Do not reset, discard, overwrite, or stash uncommitted repository changes.
+- Before implementation, use a dedicated feature branch created from the exact starting/base branch named in the human's instruction or project guidance. Verify the base exists and verify the new branch starts from it; if the base is unspecified or ambiguous, stop and ask. Never edit directly on the base branch.
 - Make targeted changes; do not broaden scope or redesign unrelated areas.
 - Ask the human before making a material design or architectural choice that is not already established.
 - Work iteratively and pause for human review at the agreed checkpoint before moving to a distinct objective.
