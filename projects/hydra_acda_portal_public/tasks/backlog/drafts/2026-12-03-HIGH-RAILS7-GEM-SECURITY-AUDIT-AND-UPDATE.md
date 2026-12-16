@@ -39,13 +39,14 @@ This is a dated evidence snapshot, not an instruction to reconcile branches. Rec
 
 The December 15 Dependabot alert-remediation task is a **separate, narrowly scoped critical-security work item**. Its potential `main` hotfix path and subsequent controlled propagation to `develop` do not change this audit's normal `develop`-based feature-branch workflow, and this audit must not duplicate or independently implement those alert fixes. Coordinate the dependency inventory to avoid duplicate work, but preserve each task's approval gates and scope. A PR from this audit to `develop` does not clear alerts reported against `main`.
 
-Before changing any application file, follow this branch-creation sequence exactly:
+Before changing any application file, follow the ACDA branch-creation sequence in the shared wiki and these task-specific values:
 
-1. Fetch current remote references and inspect the application repository's working tree, current branch, and live remote branch tips. Do not disturb existing local work; if the working tree is not safe for branch creation, stop and report it.
-2. Verify that the live remote `develop` branch is the source branch used by the ACDA development VM. Record its exact tip SHA as the **source/base SHA**. Reconfirm the source branch and SHA against the live VM checkout; do not use the current checkout branch, `main`, a stale local `develop`, or an old SHA as an implicit substitute.
-3. Create the new task branch `task/2026-12-03-rails7-gem-security-audit` **directly from that verified `develop` source/base SHA**. The source branch is the parent/base of the new branch. For example, after confirming the working tree is safe, the branch operation should be equivalent to `git switch -c task/2026-12-03-rails7-gem-security-audit <verified-develop-source-sha>`.
-4. Verify and record that the new task branch's initial commit is exactly the verified source/base SHA and that its upstream/source relationship is understood. If it does not match, stop before editing.
-5. Perform all task changes and commits on the new task branch, never directly on the source branch `develop` or on `main`.
+1. The intended topology is `main <- develop <- task/2026-12-03-rails7-gem-security-audit`: `develop` is the source/base and PR target; `main` is downstream. The task branch is created from `develop`, not from `main`.
+2. Fetch current remote references and inspect the application repository's working tree, current local branch, and live remote branch tips. Do not disturb existing local work; if the working tree is not safe for branch creation, stop and report it.
+3. Because this task explicitly specifies `develop` as its source branch, compare the current local checkout and relevant remote state with that instruction. If the local checkout is already correctly set up on the intended source and the working tree is safe, proceed without asking for redundant confirmation or switching branches. Verify the live remote `develop` tip and that it remains the branch used by the ACDA development VM; record its exact SHA as the **source/base SHA**. If the checkout or remote state conflicts with the task, stop and report the discrepancy rather than silently switching or substituting a branch.
+4. Create the new task branch `task/2026-12-03-rails7-gem-security-audit` directly from the verified `develop` source/base SHA. For example: `git switch -c task/2026-12-03-rails7-gem-security-audit <verified-develop-source-sha>`.
+5. Verify and record that the new task branch's initial commit is exactly the verified source/base SHA. If it does not match, stop before editing.
+6. Perform all task changes and commits on the new task branch, never directly on `develop` or `main`. The later promotion path is task branch PR to `develop`, followed by a separately authorized `develop` to `main` integration/release process. Do not perform that promotion as part of this task.
 
 The PR target remains `develop`, but that does not define the branch's starting point by itself: the required starting point is the verified live `develop` source/base SHA specified above.
 
@@ -57,7 +58,7 @@ Report the development VM branch verification, feature branch name and starting 
 
 ## Shared branching and PR workflow
 
-Follow the agent-tasks [Git Branching and Integration Workflows wiki](https://github.com/trmccormick/agent-tasks/blob/main/docs/wiki/GIT_BRANCHING_AND_INTEGRATION.md) for the reusable process covering source/base branch verification, task-branch creation, pull-request review and integration, critical hotfix exceptions, and safe propagation across divergent branches. This wiki is workflow guidance, not a substitute for the ACDA-specific branch decisions above: this task's verified `develop` source/base SHA, task branch, and `develop` PR target remain authoritative. If the live repository state conflicts with the task's dated snapshot, stop and resolve the discrepancy before editing.
+Follow the agent-tasks [Git Branching and Integration Workflows wiki](https://github.com/trmccormick/agent-tasks/blob/main/docs/wiki/GIT_BRANCHING_AND_INTEGRATION.md), including its ACDA topology `main <- develop <- task/<feature-or-patch>`, conditional local-branch verification/confirmation rule, PR review/integration process, and explicit exception handling for alerts on `main`. This wiki is workflow guidance, not a substitute for the ACDA-specific branch decisions above: this task's verified `develop` source/base SHA, task branch, and `develop` PR target remain authoritative. If the live repository state conflicts with the task's dated snapshot, stop and resolve the discrepancy before editing.
 
 ## Sequence prerequisite
 
