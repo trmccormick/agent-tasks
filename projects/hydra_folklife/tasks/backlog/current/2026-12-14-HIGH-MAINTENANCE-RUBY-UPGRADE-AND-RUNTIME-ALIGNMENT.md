@@ -555,7 +555,7 @@ Task lifecycle movement in `agent-tasks` is governed by the Agent Dispatch Inter
 
 - **Starting/base branch**: `rails7-upgrade` (verify this exact branch exists in the Folklife repository).
 - **Task feature branch**: `maintenance/ruby-3.4-runtime-alignment` (create from `rails7-upgrade` and verify the starting commit).
-- **Integration/PR target**: `rails7-upgrade`; no commit, push, merge, or PR is authorized by this task.
+- **Intended integration branch**: `rails7-upgrade`; no commit, push, merge, or PR is authorized by this task.
 
 Before editing application files, inspect the current branch, HEAD, local/remote refs, and complete working-tree state. Create/use the task feature branch from the named base only after verifying the transition will preserve all existing uncommitted and untracked work. Do not reset, clean, discard, overwrite, or stash changes. If the feature branch already exists, verify its ancestry and current state. If the current checkout contains commits not present on `rails7-upgrade`, or if a safe branch transition cannot be demonstrated without losing or transplanting work, stop and report the exact state; do not guess or repair it autonomously.
 
