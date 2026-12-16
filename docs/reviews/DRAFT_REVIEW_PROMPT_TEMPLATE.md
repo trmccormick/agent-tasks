@@ -2,23 +2,23 @@
 
 **Applies To**: Any human or planning agent coordinating an independent draft-task review
 **Purpose**: One standard prompt for every reviewer. Access instructions are selected by the actual session capabilities, not by model/provider name.
-**Authority**: Procedure and report format live in the root `REVIEW_AGENT_GUIDE.md` § "Reviewing Draft Tasks for Scope Approval". Access-profile selection and optional ZIP packaging are explained in `REVIEWER_ACCESS_GUIDE.md` in this folder. This file supplies the dispatch prompt; it does not replace either guide.
+**Authority**: This file is the single authoritative definition of draft-review package contents, prior-round supporting material, upload-limit handling, optional ZIP transport, and the copy/paste dispatch prompt. Reviewer responsibilities, evidence standards, and dispositions live in the root `REVIEW_AGENT_GUIDE.md`; actual-session access-profile selection lives in `REVIEWER_ACCESS_GUIDE.md`.
 
 ---
 
 ## Rules (apply to every agent)
 
 1. **One draft task per review.** Two drafts means two reviews, run in dependency order.
-2. **Same three-file evidence set for every reviewer**, read from GitHub when the session has repository access or attached/pasted when it does not:
-   1. the complete draft task
+2. **Three required current artifacts for every draft review**:
+   1. the complete draft task under review
    2. the current root `TASK_TEMPLATE.md`
    3. the current applicable project guide (for GalaxyGame: `projects/galaxyGame/SESSION_GUIDANCE.md`)
 
-   All three must come from the same agent-tasks commit. Repository-capable reviewers can read them at the GitHub paths; supplied-package-only reviewers must receive all three as actual attachments or pasted content. A Skill's bundled copy of `TASK_TEMPLATE.md` or `REVIEW_AGENT_GUIDE.md` is procedural support only and never substitutes for the current root template or current project guide. If a required current artifact is missing, the package is incomplete: ask for it and pause template certification. Do not silently downgrade to stale bundled references or issue a template-conformance PASS against them.
+   All three must come from the same agent-tasks commit. Repository-capable reviewers read the named files directly; supplied-package-only reviewers must receive the actual current files. A Skill's bundled copies are procedural aids only and never substitute for these current artifacts. A missing or unreadable required artifact makes the package incomplete: pause template certification and request it.
 
-   For later review rounds, also supply every preceding review report whose findings the reviewer is asked to reconcile, plus a concise revision summary. These are supporting review-history artifacts, not replacements for the three required current files. In a third-stage review after Copilot and Perplexity, include both reports. Identify their source/date/revision in the package manifest or prompt. If a prior report is unavailable, the reviewer may assess the supplied draft independently but must say it cannot verify that review's findings; do not ask it to claim reconciliation.
+   **Prior-round history is supplemental, not part of the three-file count.** When the reviewer is asked to reconcile earlier findings, provide every relevant preceding report and a concise finding-by-finding revision summary. Identify each report's reviewer, date, and reviewed task revision. If the reviewer accepts only three file uploads, attach the three required current artifacts and paste the prior reports and revision summary into the review chat. Alternatively, use one ZIP containing the three required artifacts, the relevant prior reports, the revision summary, and a manifest identifying source/revision for each item. Do not omit history while still asking the reviewer to reconcile it. If a prior report is unavailable, the reviewer may assess the current draft independently but must explicitly limit its reconciliation claims.
 
-   The review procedure, evidence rules, and report format are included in the prompt below, so `REVIEW_AGENT_GUIDE.md` is not a fourth upload. Do not add the general review workflow or report template to a draft-review package by default.
+   The prompt below carries the review procedure, evidence rules, and report format; do not upload a separate copy of `REVIEW_AGENT_GUIDE.md`, the general review workflow, or the report template by default.
 3. **The prompt is pasted into chat, never uploaded.** It does not count toward the three-file limit.
 4. **Approval target is `backlog/`**, not `active/`. Moving to `active/` happens at dispatch, Step 0 of the Agent Dispatch Interface.
 5. **Draft paths remain in place during review.** The task stays in `tasks/backlog/drafts/` with `status: draft` through all review rounds and the human final-pass handoff. Do not demand premature path rewrites. The designated final checker updates every path reference to the approved post-promotion location as part of promotion.
@@ -59,13 +59,13 @@ Tier A and B use the same package. The only difference is how much the reviewer 
 - [ ] Assigned skill preflight completed in this exact session; bundled skill references are not counted among the three current review artifacts.
 - [ ] Confirmed all three required current artifacts are actually readable through the selected access method.
 - [ ] Established decisions are separated from open questions.
-- [ ] If this is a later review round, the prior review report is available and all mandatory findings are incorporated in the draft; the revised task revision/commit is identified.
+- [ ] If this is a later review round, every preceding report whose findings must be reconciled and the finding-by-finding revision summary are available either in chat or in the ZIP; the revised task revision/commit is identified.
 
 ---
 
 ## Optional supplied ZIP package
 
-Use a ZIP only when the reviewer cannot access the repository in the actual session or when a single packaged upload is materially easier. ZIP is a transport option, not a separate review process. It must contain the same three required artifacts from one agent-tasks commit, plus a short manifest identifying the task, source repository, commit SHA, included files, and any optional supporting files with their own source/revision. Add supporting context only when it materially affects the assigned review; do not routinely include the full wiki, repository, or large code samples. The prompt is still pasted into chat and the reviewer uses Block B. A ZIP does not grant repository access or permit claims of live verification.
+Use a ZIP only when the reviewer cannot access the repository in the actual session or when a single packaged upload is materially easier. ZIP is a transport option, not a separate review process. It must contain the three required current artifacts from one agent-tasks commit. For later-round reconciliation, include every preceding report whose findings must be checked and the concise revision summary. Include a manifest identifying the task, source repository, commit SHA for the three current artifacts, every included file, and the source/date/revision and purpose of each supporting item. Do not routinely include the full wiki, repository, or large code samples. The prompt is still pasted into chat and the reviewer uses Block B. A ZIP does not grant repository access or permit claims of live verification.
 
 ## THE PROMPT (copy from here)
 
@@ -94,10 +94,10 @@ PACKAGE (available directly at the named repository paths/commit, in a local che
 1. [TASK_FILE]
 2. TASK_TEMPLATE.md
 3. [PROJECT_GUIDE_PATH]
-4. [PRIOR_REVIEW_REPORTS, if this is a later round and reconciliation is requested; include all preceding reports]
-5. [OTHER SUPPORTING CONTEXT, only when materially necessary; identify source/date/revision]
+4. Prior review reports and revision summary, when reconciliation is requested. If the session accepts only three file uploads, paste these into the review chat; alternatively include them in the ZIP with a manifest.
+5. Other supporting context only when materially necessary; identify its source/date/revision.
 
-If any of the three current artifacts is missing, unreadable, or incomplete in the actual session, ask for it and STOP template certification; do not substitute a Skill-bundled copy. Do not claim an artifact was attached merely because the prompt lists it. For a later-round reconciliation, if a prior report is missing, explicitly limit the comparison and do not claim its findings were evaluated. A supplied-package-only reviewer is not expected to verify live Git, repository state, branches, commit existence, current alerts, or runtime state; a supplied commit hash is identification context unless the selected access profile actually permits verification. Lack of live repository access alone is not a STOP when the complete required review package is supplied. Do not use web search as a substitute for private repository evidence. The review procedure and required report format are specified below. Disposition is GO, REVISE or STOP only. State the package commit as supplied/verified according to the evidence actually available. Do not request a fourth copy of the general review guide.
+If any of the three required current artifacts is missing, unreadable, or incomplete in the actual session, ask for it and STOP template certification; do not substitute a Skill-bundled copy. Do not claim an artifact was attached merely because the prompt lists it. For a later-round reconciliation, if a prior report is missing, explicitly limit the comparison and do not claim its findings were evaluated. A supplied-package-only reviewer is not expected to verify live Git, repository state, branches, commit existence, current alerts, or runtime state; a supplied commit hash is identification context unless the selected access profile actually permits verification. Lack of live repository access alone is not a STOP when the complete required current artifacts are supplied. Do not use web search as a substitute for private repository evidence. The review procedure and required report format are specified below. Disposition is GO, REVISE or STOP only. State the package commit as supplied/verified according to the evidence actually available.
 
 REVIEW REQUIREMENTS
 A. Template compliance (mandatory): Read the supplied/current TASK_TEMPLATE.md and compare every required section against the draft. Verify YAML fields (status, resume, priority, type, system_domain, mvp_alignment, local_worker_safe), DRAFT STATUS NOTE, HUMAN DRAFT REVIEW CHECKLIST, the full Agent Dispatch Interface, Task Readiness Checklist, review gate, and task-specific required sections. Distinguish required content from exact heading wording: report heading differences as mandatory only when the template requires that exact heading or the difference obscures/misplaces required content; otherwise classify them as optional consistency improvements. Flag missing or materially altered requirements as REVISE. Do not GO if the template is non-compliant.
@@ -195,7 +195,7 @@ ACCESS: You have no repository access in this session. Your evidence is limited 
 
 ## Re-review variant (after REVISE)
 
-Per the guide, the planning agent fixes every mandatory item in place in `drafts/` before the next reviewer is dispatched. The coordinator verifies the revised draft and records the new revision/commit. The next reviewer receives the updated draft plus the prior report and a concise revision summary, then re-checks the mandatory items before assessing the task further. Do not advance to the next reviewer while mandatory findings remain unaddressed. Use the same package method (refresh the revised task, same template and guide; update the manifest/commit if using a ZIP) and replace ASSIGNMENT and the Phase instructions with:
+The planning agent fixes every mandatory item in place in `drafts/` and records the revised revision/commit. The reviewer re-checks only the listed mandatory corrections against the revised draft. Do not advance the project-specific sequence while those findings remain unresolved. If the targeted re-check passes, resume the project-specific sequence at the point defined by its guide; do not automatically restart all earlier review stages unless that guide explicitly requires a restart. Use the same package method, including the upload-limit or ZIP option above, and replace ASSIGNMENT and the Phase instructions with:
 
 ```text
 RE-REVIEW: Round [1 or 2]. Previous disposition: REVISE on [DATE], package commit [OLD_COMMIT]. Revised draft is from [NEW_COMMIT].
