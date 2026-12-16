@@ -28,6 +28,7 @@ Establish a verified dependency baseline on the current `develop` branch, identi
 - Inspect `hydra/Gemfile`, the available local lockfile, Rails version declarations, Dockerfiles, CI configuration, and dependency-related scripts.
 - Establish actual installed/resolved versions where available; do not assume the ignored local lockfile represents CI or production.
 - Identify direct and transitive dependencies with security advisories or end-of-support concerns.
+- Where the audit identifies security advisories, dependency maintenance risks, or build/deployment concerns that may affect other WVU Hydra Head applications, document the potential cross-application relevance. Do not assume shared exposure without verifying the affected applications' actual dependency and deployment baselines. Cross-application investigation and remediation remain outside this task unless separately authorized.
 - Identify gem updates compatible with the current Rails 7 version and Ruby 3.3.14.
 - Separate security-critical updates from routine maintenance and from changes that require the later standalone Blacklight/PostgreSQL modernization.
 - Check Bundler, asset pipeline, JavaScript package, and CI interactions where dependency changes affect build/runtime behavior.
