@@ -1,4 +1,4 @@
-# Reviewer Access and Package Guide
+# Reviewer Access Guide
 
 **Purpose:** Help the coordinator select review instructions based on what the reviewer session can actually access. This is an operational companion to the root `REVIEW_AGENT_GUIDE.md` and the dispatch prompt in this folder.
 
