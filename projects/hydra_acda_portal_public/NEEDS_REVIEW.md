@@ -332,3 +332,17 @@ The owner confirms that DevOps applied the ACDA Ruby `3.3.14` runtime update to 
 **Next step**: Send the December 3 draft for a Git-aware review by Grok. Grok should inspect the current draft and relevant ACDA repository evidence through GitHub URLs/repository paths, not local filesystem paths. The review remains limited to draft correctness, scope, sequencing, and whether its cross-application reporting clause is proportionate.
 
 **Status**: COPILOT FOLLOW-UP COMPLETE — PASS WITH NOTES (2026-12-16). Draft remains in `backlog/drafts/`; no promotion, dispatch, implementation, or application-repository changes are authorized.
+
+
+## 2026-12-16 — ACDA task-specific application branch workflow
+
+The shared workflow in `rules/GUARDRAILS.md` Rule 12 requires every implementation task to name an exact existing starting/base branch and a task-specific feature branch. The implementation agent must verify the live base and working tree, create the task branch from that base before editing application files, and keep all changes on that branch. No direct implementation on shared branches; integration and deployment remain separately gated.
+
+Applied the task-specific branch plan to both outstanding ACDA maintenance tasks:
+
+- **December 3 Rails 7 gem audit (draft):** base `develop`; task branch `task/2026-12-03-rails7-gem-security-audit`. Branch-tip SHA recorded as a dated reference snapshot only; agent must verify the live tip before branch creation. Draft remains in `tasks/backlog/drafts/`.
+- **December 15 Dependabot remediation (current):** base `main`, because the reported alerts were on the default branch; task branch `task/2026-12-15-dependabot-high-vulnerabilities`. Investigation remains read-only; branch creation occurs only after human approval of the evidence-based remediation plan. Existing human decisions about eventual remediation destination, alert-clearing branch, synchronization, and lockfile policy remain unchanged.
+
+The ACDA drafts README now points to this task-specific branch requirement. The canonical `rules/GUARDRAILS.md` Rule 12 already contains the general per-task feature-branch rule; no change to the global rule was necessary.
+
+No application repository was modified. No application branch was created, pushed, merged, or deployed. The December 3 task remains a draft; the December 15 task remains in approved backlog and awaits human dispatch. Recheck the live application branch tips and working-tree state before either task begins implementation.
