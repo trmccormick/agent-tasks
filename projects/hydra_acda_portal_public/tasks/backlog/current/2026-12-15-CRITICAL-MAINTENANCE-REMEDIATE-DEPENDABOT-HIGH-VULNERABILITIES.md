@@ -1,5 +1,5 @@
 ---
-status: draft
+status: backlog
 resume: false
 priority: CRITICAL
 type: maintenance
@@ -19,26 +19,26 @@ Agents receive this exact text as the startup contract. Every word matters.
 You are **Implementation Agent**.
 
 Project: ACDA Portal
-Task: <agent-tasks>/projects/hydra_acda_portal_public/tasks/backlog/drafts/2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md
+Task: <agent-tasks>/projects/hydra_acda_portal_public/tasks/backlog/current/2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md
 
 STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
   Run from the agent-tasks repository root.
 
   1. Inspect the source Git state:
-       git status --short -- projects/hydra_acda_portal_public/tasks/backlog/drafts/2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md
-       git ls-files --error-unmatch projects/hydra_acda_portal_public/tasks/backlog/drafts/2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md
+       git status --short -- projects/hydra_acda_portal_public/tasks/backlog/current/2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md
+       git ls-files --error-unmatch projects/hydra_acda_portal_public/tasks/backlog/current/2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md
      If the source is not tracked, stage the source first:
-       git add projects/hydra_acda_portal_public/tasks/backlog/drafts/2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md
+       git add projects/hydra_acda_portal_public/tasks/backlog/current/2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md
      Preserve all pre-existing changes; do not discard or overwrite them.
 
   2. Move the task:
-       git mv projects/hydra_acda_portal_public/tasks/backlog/drafts/2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md \
+       git mv projects/hydra_acda_portal_public/tasks/backlog/current/2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md \
               projects/hydra_acda_portal_public/tasks/active/2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md
 
   3. Verify the move:
        git status --short
        git ls-files --error-unmatch projects/hydra_acda_portal_public/tasks/active/2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md
-       test ! -e projects/hydra_acda_portal_public/tasks/backlog/drafts/2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md && test -f projects/hydra_acda_portal_public/tasks/active/2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md
+       test ! -e projects/hydra_acda_portal_public/tasks/backlog/current/2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md && test -f projects/hydra_acda_portal_public/tasks/active/2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
   4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
@@ -79,17 +79,15 @@ This is the startup contract — every element is required.
 Everything else (details, gotchas, acceptance criteria, implementation steps) is in the sections below.  
 The dispatch interface above is ONLY the bootstrap instructions.
 
-## 🟡 DRAFT STATUS NOTE (for tasks in tasks/backlog/drafts/)
+## 🟡 PROMOTED STATUS NOTE (for tasks in tasks/backlog/current/)
 
-**This section applies ONLY if status: draft above.**
+**This task was promoted from `tasks/backlog/drafts/` to `tasks/backlog/current/` on 2026-12-16.**
 
-This task is in draft status and awaiting independent review and the human's final review. It has NOT yet been approved for promotion or dispatch.
-
-**Current State**: In `tasks/backlog/drafts/` (committed only when the human directs)  
-**Next Step**: Independent review → human final review → final-pass handoff to the designated checker → checker verifies and promotes on PASS to `tasks/backlog/current/` by default, or to the applicable documented workstream/phase folder  
-**Do NOT dispatch implementation** until the designated checker has completed the authorized final pass and the task is in its approved backlog location with `status: backlog`. Approval does not itself dispatch or move the task to `active/`; it remains in backlog until the human dispatches it.
-
-See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
+**Previous location**: `tasks/backlog/drafts/2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md`
+**Current location**: `tasks/backlog/current/2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md`
+**Promotion commit**: af7b38cd
+**Status**: Approved backlog — awaiting human dispatch to `active/`.
+**Do NOT dispatch implementation** until the human explicitly dispatches it from its approved backlog location.
 
 ## 📝 HUMAN DRAFT REVIEW CHECKLIST (before authorizing the final readiness check)
 
@@ -121,9 +119,9 @@ After review agent has returned assessment:
 - [x] Acceptance criteria are measurable and proportionate to the task
 - [x] Dependencies and Blocked/Blocks relationships are stated only where they are real; otherwise mark none
 
-**Verification rule:** The designated final checker, using a session with the required repository access, checks each item against the actual task and repository. Mark a box complete when supported by direct evidence, even if the author left it unchecked. If a defect is safely correctable within the task's existing scope, correct it and re-verify before checking the box. If an item genuinely remains failed or unverifiable, leave it unchecked, report the exact gap, and leave the task in `backlog/drafts/` with `status: draft`. If all items pass, promote under the authorization already conveyed by the human's final-pass handoff; do not request another approval.
+**Verification rule:** The designated final checker, using a session with the required repository access, checks each item against the actual task and repository. Mark a box complete when supported by direct evidence, even if the author left it unchecked. If a defect is safely correctable within the task's existing scope, correct it and re-verify before checking the box. If an item genuinely remains failed or unverifiable, report the exact gap to the human; do not promote without authorization.
 
-**Task is NOT READY for promotion or implementation dispatch until all checkboxes are completed.**
+**All checkboxes completed by final checker.**
 
 ---
 
@@ -324,7 +322,7 @@ For any stop, record the alert, evidence, technical blocker, exposure, alternati
 ## Review Gate
 
 1. Independent task-specification review must return GO before the human's final draft review and final-checker handoff.
-2. The designated final checker verifies template compliance, paths, project guidance, and readiness after the human sends the final-pass handoff. The task remains in `backlog/drafts/` with `status: draft` until that authorized promotion.
+2. The designated final checker verifies template compliance, paths, project guidance, and readiness after the human sends the final-pass handoff. The task was promoted to `tasks/backlog/current/` with `status: backlog` on 2026-12-16.
 3. During implementation, investigation and baseline evidence are completed before dependency edits. The Stage 2 report is a mandatory human approval checkpoint.
 4. A reviewer GO does not authorize implementation, dependency edits, commit, push, branch synchronization, or production activity.
 5. Commit and push each require the explicit human authorization described in Commit Instructions. Production operations require separate explicit approval.

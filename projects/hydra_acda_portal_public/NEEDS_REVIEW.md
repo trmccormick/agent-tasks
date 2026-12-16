@@ -271,3 +271,20 @@ The owner confirms that DevOps applied the ACDA Ruby `3.3.14` runtime update to 
 4. During promotion, update the dispatch `Task:` path and all affected references from `backlog/drafts/` to `backlog/current/`. Keep the draft path unchanged until that authorized promotion occurs.
 
 **Status**: OPEN — Grok GO received; held overnight pending Qwen availability and the owner's final review/approval. Qwen is currently working on a separate task. Do not start a competing Qwen session, promote, or dispatch this task tonight.
+
+
+### 2026-12-16 — ACDA Dependabot remediation task promoted to backlog/current/
+
+**What happened**: The owner approved promotion and the designated final checker executed the authorized move from `tasks/backlog/drafts/` to `tasks/backlog/current/`. The YAML status was changed from `draft` to `backlog`. The Agent Dispatch Interface `Task:` path was updated from `backlog/drafts/` to `backlog/current/`. Stale draft-path references in Step 0, the Draft Status Note, verification rule, and review gate were corrected. A PROMOTED STATUS NOTE replaced the DRAFT STATUS NOTE.
+
+**What I already checked**:
+- Owner ticked all eight Task Readiness Checklist items (commit af7b38cd). The owner's checklist ticks are authoritative; the final checker did not re-tick them.
+- Final-checker verified: GUARDRAILS compliance (Rules 0–13b), ACDA live repo state (branch `develop`, HEAD `b6ef65e`, working tree preserved), Grok GO with its report-availability qualification, and all concrete paths in the task body.
+- No corrections were needed beyond the promotion-related path/status updates listed above.
+- The task remains a draft for implementation purposes — it is approved backlog awaiting human dispatch to `active/`.
+
+**What needs follow-up**:
+1. Human dispatches the task from `backlog/current/` to an agent with explicit approval.
+2. Implementing agent executes Step 0 (move to `active/`), inspects Dependabot alerts, and produces the Stage 2 evidence report before any dependency edits.
+
+**Status**: PROMOTED (2026-12-16) — Task is now at `tasks/backlog/current/2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md` with `status: backlog`. Awaiting human dispatch. No implementation started.
