@@ -1,0 +1,152 @@
+---
+status: draft
+resume: false
+priority: HIGH
+type: research
+system_domain: DEVELOPER_ONBOARDING
+---
+
+# Read-Only Audit: Legacy WVU Libraries Developer Onboarding
+
+## Objective
+
+Assess the existing public WVU Libraries developer onboarding repository and determine which material remains useful, which is obsolete, and what must be verified against current WVU Libraries practice before creating updated onboarding and junior-developer training material.
+
+**Source repository:** https://github.com/wvulibraries/developer_onboarding
+
+**Project context:** `projects/developer_onboarding/README.md` and `projects/developer_onboarding/status.md`.
+
+## Authority and boundaries
+
+This is a read-only research task.
+
+- Do not modify, commit to, or push to `wvulibraries/developer_onboarding`.
+- Do not create branches or change settings in the source repository.
+- Do not treat its README, old branches, or linked resources as current WVU policy.
+- Do not assume that a newer tool, framework, or practice is the one WVU Libraries has adopted.
+- Do not expose private repository contents, credentials, internal endpoints, or restricted documentation in public-facing output.
+- Private references may be inspected only by an authorized reviewer with access. If access is unavailable, record the verification need; do not infer their contents.
+- Do not create implementation tasks or rewrite onboarding material as part of this audit.
+- Preserve all useful institutional history and identify where it should be retained.
+
+## Audit scope
+
+### 1. Repository state and history
+
+- Confirm repository visibility, default branch, current branch list, recent commit history, tags/releases if any, and overall file structure.
+- Compare the default branch with other branches, especially `adding-process-document` and `adding-ruby-resources`.
+- Identify material present only on non-default branches that may be valuable.
+- Determine whether branches are stale, abandoned, or contain unmerged work; report evidence rather than assuming.
+- Identify the original Notre Dame/Hesburgh Libraries fork relationship and distinguish inherited content from WVU-specific additions.
+
+### 2. Existing onboarding content
+
+Review the README and all other relevant files for:
+- Development workstation setup, supported operating systems, editors, terminals, and command-line tools.
+- Ruby, Rails, PHP, JavaScript, Linux, Git, databases, deployment, testing, and security learning resources.
+- Software recommendations, chat/collaboration tools, file-transfer tools, and database clients.
+- Hydra/Samvera/Hyrax, Fedora, Solr, Blacklight, and related digital repository documentation.
+- Team collaboration, Agile/project-management practices, code review, GitHub workflow, and developer expectations.
+- Book lists, internal documentation, coding standards, and institutional guidance.
+
+For each significant item, classify it as:
+- Confirmed current and useful.
+- Potentially useful but requires current WVU confirmation.
+- Outdated or superseded.
+- Broken, unavailable, or no longer authoritative.
+- Historical context worth preserving.
+- Private or access-restricted; requires an authorized reviewer.
+
+### 3. External links and resources
+
+- Check whether links resolve, redirect, or fail.
+- Identify obsolete domains, moved documentation, archived projects, and successor projects.
+- Prefer authoritative upstream documentation when proposing a replacement.
+- Do not silently replace a link with a different resource without recording why it is appropriate.
+
+### 4. Current WVU practice verification
+
+Where accessible, compare historical claims with current evidence from:
+- Current WVU Libraries application repositories and their READMEs, development instructions, Docker/Compose configurations, CI workflows, and dependency files.
+- Current deployment and development environment documentation.
+- Current GitHub organization practices, contribution and PR workflows, testing expectations, and release procedures.
+- Current security, access, secrets, authentication, and developer account procedures.
+- Current authoritative WVU Libraries internal documentation, where access is authorized.
+
+Distinguish direct repository evidence, authoritative documentation, owner/team confirmation, and unverified assumptions. Do not generalize a practice from one application to all WVU repositories without evidence.
+
+### 5. Junior developer onboarding needs
+
+Identify the knowledge and access areas a new junior developer will need, without designing the complete training program yet:
+- Workstation and account provisioning.
+- Repository access and local development setup.
+- Git and pull-request workflow.
+- Application architecture and technology stack orientation.
+- Testing, debugging, code quality, and security expectations.
+- Development, staging, and production environment boundaries.
+- Deployment/release responsibilities and approval limits.
+- Mentoring, code review, communication, and escalation expectations.
+
+Record which topics are common across WVU Libraries and which are application-specific. Identify questions that require the developer's future mentor, team, DevOps, or repository owners to answer.
+
+## Evidence requirements
+
+For every material finding, record:
+- Source URL or exact repository path and branch.
+- Relevant commit SHA or last-updated date where available.
+- What the source actually establishes.
+- Classification and confidence.
+- Whether current WVU confirmation is still needed.
+
+Keep the report factual. Clearly separate confirmed facts, reasonable interpretations, and open questions. Do not claim a link or practice was tested if it was not.
+
+## Deliverables
+
+Create one dated audit report under:
+
+`projects/developer_onboarding/summaries/2026-12-16-DEVELOPER-ONBOARDING-AUDIT.md`
+
+The report should include:
+1. Repository state, branches, history, and content inventory.
+2. Branch comparison and inherited Notre Dame material.
+3. Content classification and retention recommendations.
+4. Broken/obsolete links and suggested authoritative replacements.
+5. Private references requiring authorized review.
+6. Current WVU practices verified, with evidence and scope limitations.
+7. Open questions requiring owner/team/DevOps confirmation.
+8. Junior developer onboarding knowledge/access gap inventory.
+9. Recommended next steps, ordered by dependency and importance.
+
+Do not create the summaries directory or report until the audit is dispatched and performed.
+
+## Acceptance criteria
+
+- [ ] Audit covers the default branch and all relevant branches, not just the README.
+- [ ] Repository structure and recent history are recorded with source evidence.
+- [ ] Useful historical/institutional material is distinguished from obsolete instructions.
+- [ ] External links are classified with evidence; uncertain links are not called broken.
+- [ ] Private references are identified without disclosing inaccessible or restricted contents.
+- [ ] Current WVU practices are supported by current sources or explicitly marked unverified.
+- [ ] Cross-application practices are not generalized without evidence.
+- [ ] Junior developer knowledge/access needs are identified without prematurely designing the full curriculum.
+- [ ] No source repository files, branches, settings, or content have been changed.
+- [ ] No implementation tasks have been created and this task has not been promoted.
+
+## Dependencies and related work
+
+**Blocked by:** Owner review and dispatch of this draft.  
+**Blocks:** Any substantive rewrite of onboarding documentation or detailed junior developer training plan.  
+**Related:** Future WVU workflow and repository-maintenance guidance should be consulted where relevant, but this audit remains focused on the onboarding source and the evidence needed to refresh it.
+
+## Git and source-repository handling
+
+This task does not implement application code and does not require a feature branch in the source repository. All inspection of `wvulibraries/developer_onboarding` must be read-only. Do not commit or push to that repository.
+
+Changes to this `agent-tasks` project are task-tracking documentation only and must follow the shared repository's normal authorization and commit/push rules.
+
+## Progress / Resume
+
+- **Done so far:** Project created; initial public README and branch list inspected.
+- **Next step:** Owner/reviewer review of this draft, then authorized read-only audit.
+- **Last verified fact:** Public repository exposes `master`, `adding-process-document`, and `adding-ruby-resources`; default README contains historical tool and Hydra references.
+- **Owning session:** Planning / project setup.
