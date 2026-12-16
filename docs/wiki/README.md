@@ -9,6 +9,7 @@ Record verified knowledge and reusable lessons discovered while coordinating wor
 ## Topics
 
 - [Review process and lessons](REVIEW_PROCESS.md) — review lifecycle, evidence and access practices, recurring issues, and improvements learned through actual reviews.
+- [Git branching and integration workflows](GIT_BRANCHING_AND_INTEGRATION.md) — choosing task base branches, normal feature work, critical hotfixes, security-alert coverage, and safe propagation across divergent branches.
 
 ## How to maintain this wiki
 
