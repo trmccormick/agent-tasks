@@ -21,8 +21,8 @@ Establish a verified dependency baseline on the current `develop` branch, identi
 
 - **Application repository:** `wvulibraries/hydra_acda_portal_public`
 - **Development VM:** ACDA development VM (verify its live deployment/checkout before implementation).
-- **Development integration branch / starting base:** `develop`.
-- **Task-specific working branch:** `task/2026-12-03-rails7-gem-security-audit`.
+- **Source (starting) branch:** `develop`. This is the required source branch from which the task branch must be created; it is not merely the eventual PR target.
+- **New task-specific working branch:** `task/2026-12-03-rails7-gem-security-audit`. This is the branch on which all task work and commits must occur.
 - **Pull-request target:** `develop`; open the PR when the audit's approved dependency changes are implemented and ready for shared development-VM testing.
 - **Base-branch evidence at task revision:** GitHub reported `develop` at `57174fa1eb8fb94830fcf32e68c334aab1fb5233` when this task was reconciled on 2026-12-16. This is a reference snapshot only; verify the live branch tip and confirm that it is what the development VM runs before creating the feature branch.
 
@@ -39,7 +39,15 @@ This is a dated evidence snapshot, not an instruction to reconcile branches. Rec
 
 The December 15 Dependabot alert-remediation task is a **separate, narrowly scoped critical-security work item**. Its potential `main` hotfix path and subsequent controlled propagation to `develop` do not change this audit's normal `develop`-based feature-branch workflow, and this audit must not duplicate or independently implement those alert fixes. Coordinate the dependency inventory to avoid duplicate work, but preserve each task's approval gates and scope. A PR from this audit to `develop` does not clear alerts reported against `main`.
 
-Before changing any application file, the implementation agent must inspect the application repository's working tree and current branch, verify that `develop` is the development VM's integration branch, and confirm the intended starting state. Create the named task-specific branch from the live `develop` tip, then verify that the new branch starts at the intended base commit. Perform all task changes and commits on that task branch, never directly on `develop` or `main`.
+Before changing any application file, follow this branch-creation sequence exactly:
+
+1. Fetch current remote references and inspect the application repository's working tree, current branch, and live remote branch tips. Do not disturb existing local work; if the working tree is not safe for branch creation, stop and report it.
+2. Verify that the live remote `develop` branch is the source branch used by the ACDA development VM. Record its exact tip SHA as the **source/base SHA**. Reconfirm the source branch and SHA against the live VM checkout; do not use the current checkout branch, `main`, a stale local `develop`, or an old SHA as an implicit substitute.
+3. Create the new task branch `task/2026-12-03-rails7-gem-security-audit` **directly from that verified `develop` source/base SHA**. The source branch is the parent/base of the new branch. For example, after confirming the working tree is safe, the branch operation should be equivalent to `git switch -c task/2026-12-03-rails7-gem-security-audit <verified-develop-source-sha>`.
+4. Verify and record that the new task branch's initial commit is exactly the verified source/base SHA and that its upstream/source relationship is understood. If it does not match, stop before editing.
+5. Perform all task changes and commits on the new task branch, never directly on the source branch `develop` or on `main`.
+
+The PR target remains `develop`, but that does not define the branch's starting point by itself: the required starting point is the verified live `develop` source/base SHA specified above.
 
 Run targeted local checks on the task branch. When the approved changes are ready for shared development-VM testing, push the feature branch and open a PR targeting `develop`. Include the branch names, base SHA, commits, validation performed, and remaining test needs in the PR/handoff. Follow the project's PR/development-VM testing process. Do not update the shared development VM, merge the PR, or deploy without the required human/project authorization.
 
