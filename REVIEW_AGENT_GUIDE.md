@@ -47,19 +47,11 @@ Planning, research, implementation, technical/specification review, Git-aware re
 
 **Your role**: Assess whether the draft task is ready for human approval to move from `tasks/backlog/drafts/` to `tasks/backlog/current/` by default, or to a documented workstream/phase folder. You provide a GO/REVISE/STOP disposition that informs human approval decision.
 
-### Review Package (Required Before Review)
+### Review Package and Dispatch Prompt
 
-Every draft review uses a **three-file package**. The three required artifacts must be available to you. For a project with a maintained project guide, the package is:
+Use `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md` as the single authoritative source for the required current review artifacts, supplemental prior-round reports and revision summaries, upload-limit handling, optional ZIP transport, and copy/paste dispatch prompt. Do not maintain a competing package definition in this guide or another prompt fragment.
 
-1. The complete draft task under review.
-2. The applicable `agent-tasks/TASK_TEMPLATE.md`.
-3. The applicable project guide (for GalaxyGame, `projects/galaxyGame/SESSION_GUIDANCE.md`).
-
-If a project has no applicable guide, use this `REVIEW_AGENT_GUIDE.md` as the third artifact instead. If you have repository access, read the required files directly from the specified GitHub paths and commit; uploads are not required. If you do not have repository access, they must be attached or pasted. The review prompt must carry the review procedure, evidence rules, and required report structure so the reviewer does not need a fourth uploaded file.
-
-The request names the agent-tasks commit the copies came from, and the reviewer states that commit in the disposition. If any required artifact is missing, ask for it. Do not review from memory or from a linked copy that cannot be confirmed.
-
-**No fourth reviewer-template upload is required.** The former external reviewer template at `docs/TASK_REVIEWER_TEMPLATE.md` contains useful prompt and report guidance, but its requirements are incorporated into this guide. Reviewers must use this guide's current procedure and GO/REVISE/STOP dispositions; do not require the separate template as an attachment or treat its older PASS-style verdicts as authoritative.
+This guide governs reviewer responsibilities, evidence standards, review restrictions, dispositions, and human authority. Use `docs/reviews/REVIEWER_ACCESS_GUIDE.md` to select the access profile for the actual session. If a project has no applicable project guide, follow the fallback specified in the canonical prompt template.
 
 #### Context to include in the review prompt (not additional uploads)
 
@@ -217,18 +209,9 @@ When you receive **REVISE** feedback on a draft task:
 
 ---
 
-## Human: Include in Every Draft Review Dispatch
+## Human: Prepare Every Draft Review Dispatch
 
-Copy the block below into every draft-review handoff prompt (human, planning agent, or automated dispatch). It ensures template compliance is always reviewed.
-
-Use `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md` as the full dispatch prompt. See `docs/reviews/REVIEWER_ACCESS_GUIDE.md` for choosing the correct access profile and preparing an optional supplied-file package. It includes the block below plus the access block matching the reviewer's actual session (repository-read, repository-read/write, local checkout, or supplied-package-only). Send one draft task per review.
-
-```
-5. Template compliance (mandatory): Read TASK_TEMPLATE.md and compare every required section against the draft. Verify: all YAML fields (resume, system_domain, mvp_alignment, local_worker_safe), DRAFT STATUS NOTE, DRAFT REVIEW CHECKLIST, full Agent Dispatch Interface block (not abbreviated), Task Readiness Checklist. Flag any missing sections as REVISE requirements — do not GO if template is non-compliant.
-6. Review package (mandatory): The task file, TASK_TEMPLATE.md and REVIEW_AGENT_GUIDE.md must be available from the named repository paths/commit, the identified local checkout, or the supplied package. All three must come from the same agent-tasks commit. If any is unavailable, ask for it. Do not review from memory or an unverified link.
-```
-
-**Where to use**: Include this in every draft-review dispatch prompt sent to an independent reviewer. Place it alongside your content/architecture review instructions so both are assessed together. If you already have a standard handoff template that ships review prompts (e.g., in PLANNING_AGENT_SESSION_START.md or any handoff template), add the fragment there as well and cross-link from this section.
+Use `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md` for every independent draft-review dispatch. Select the access profile for the actual session using `docs/reviews/REVIEWER_ACCESS_GUIDE.md`. Do not copy or maintain a separate numbered template/package fragment here; the canonical prompt template carries the required review checks and package instructions. Send one draft task per review.
 
 ---
 
