@@ -152,6 +152,23 @@ The current ACDA project guidance identifies ACDA as a standalone Rails applicat
 
 Investigate both reported high-severity alerts, establish the dependency graph and runtime/build impact in the relevant branches and environments, and propose the smallest safe compatible remediation. After a human approves the evidence-based remediation plan, implement and validate only the approved changes. Verify the resulting dependency versions and GitHub alert states independently. If a safe reproducible fix cannot be made under the existing dependency-resolution policy, stop and escalate rather than applying an untracked or non-reproducible workaround.
 
+## Application branch plan — required task-specific feature branch
+
+- **Application repository:** `wvulibraries/hydra_acda_portal_public`
+- **Exact starting/base branch:** `main` (the default branch on which the two alerts were reported; verify this remains the live default branch at implementation time).
+- **Task-specific working branch:** `task/2026-12-15-dependabot-high-vulnerabilities`
+- **Base-branch evidence at task revision:** GitHub reported `main` at `5fcaa8e7f13e646587113951e9e9d8d0fb78bd6b` when this task was reconciled on 2026-12-16. This is a reference snapshot, not permission to use a stale commit; verify the live branch tip at dispatch.
+
+The investigation phase is read-only with respect to application files and does not create or switch branches. After the human approves the evidence-based remediation plan, and before editing any application file, the implementation agent must inspect the repository's working tree and current branch, verify that `main` remains the correct live default/base branch, and confirm the intended starting state. Create the named task-specific branch from the live `main` tip and verify that its starting commit matches the intended base. Perform all approved remediation changes and commits on that task branch, never directly on `main` or `develop`.
+
+The human decision about the eventual fix destination and alert-clearing branch remains in force. Naming `main` as the feature branch's starting base does not authorize merging or integrating the work into `main`, `develop`, or any other branch. If the approved remediation destination requires a different base, stop before editing and obtain an explicit task revision/approval that names the correct base and task branch.
+
+If the named base branch is missing, the working tree contains changes that make branch creation unsafe, or the live repository state makes the base ambiguous, stop and report the exact Git state. Do not reset, clean, stash, overwrite, or discard existing work to force branch creation.
+
+Do not push, merge, cherry-pick, rebase, deploy, or integrate the task branch without the required human/project approval. Report the branch name, base branch and starting SHA, resulting commit SHAs, validation evidence, and final working-tree state in the handoff.
+
+This branch plan is task-specific and does not change the `agent-tasks` repository workflow: `agent-tasks` remains on `main` with no task branches.
+
 ## Human decisions required before dependency edits
 
 The investigation must gather evidence and present options, but must not choose these decisions:
