@@ -272,6 +272,27 @@ The owner confirms that DevOps applied the ACDA Ruby `3.3.14` runtime update to 
 
 **Status**: OPEN — Grok GO received; held overnight pending Qwen availability and the owner's final review/approval. Qwen is currently working on a separate task. Do not start a competing Qwen session, promote, or dispatch this task tonight.
 
+### 2026-12-15 — ACDA Dependabot draft: final-checker continuation paused for owner review
+
+**What happened**: The initial Copilot final-checker report said PASS/ready for promotion but had not yet read `rules/GUARDRAILS.md`, the ACDA project `status.md`, or the live ACDA checkout. The owner correctly withheld approval and requested those checks. Copilot then completed a continuation pass, reading those files and performing read-only checks in the ACDA checkout. Qwen has since stopped for the night; no further work or promotion is to occur until the next session.
+
+**Additional evidence recorded by Copilot (continuation pass)**:
+- Read `rules/GUARDRAILS.md` and the ACDA project `status.md`.
+- ACDA checkout reported branch `develop`, HEAD `b6ef65ebd08034bd9d159436188a5b9943c27e56`.
+- ACDA working tree was **not clean**: modified `Dockerfile` and `Dockerfile.dev`; untracked two screenshots and `scripts/dev-setup.sh`. These are pre-existing application-repository changes and must be preserved. No application-repository changes were made during the check.
+- Copilot reported that the task does not assert a fixed HEAD/default branch and defers branch/alert facts to live investigation. It also reported no conflict with applicable GUARDRAILS.
+- Copilot accepted Grok's GO as limited to readiness for human final draft review. Grok did not have the original Copilot, Perplexity, and Gemini report artifacts, so its review was not a full report-by-report reconciliation. The original external reviews were technical/template reviews based on supplied material, not repository-aware verification; do not interpret their GO dispositions as confirmation of current repository facts or current advisory/version facts.
+- Copilot's continuation report says it verified all eight Task Readiness Checklist items and left the Human Draft Review Checklist to the owner. It reports no task corrections and no new commit; it identifies `b2b42e58` as the task revision. Treat this as Copilot's reported evidence, not an independent re-run by this log.
+- Copilot's report does not establish that the Dependabot alert records have been inspected; that remains an intended investigation step in the task. The lockfile policy and branch alignment remain explicit human decision gates.
+
+**Remaining concerns / next-session checks**:
+1. Owner review of Copilot's continuation report is still required. The task is **not approved for promotion**.
+2. Before any promotion decision, inspect the actual current task checklist to confirm the eight readiness items are ticked only where evidence supports them; do not infer that the report's table changed the task file.
+3. Keep the original Copilot, Perplexity, and Gemini reports' availability limitation explicit. If those reports are not retained in the review package, record that full finding-by-finding reconciliation cannot be claimed. Do not recreate missing findings from memory.
+4. The ACDA checkout had unrelated/pre-existing local changes. Any later repo-aware work must preserve them and re-check branch, HEAD, and `git status --short` at the time of execution; the reported values above are a snapshot, not a permanent baseline.
+5. No changes were made to the task or application repo in this continuation. No promotion, dispatch, dependency edit, or implementation is authorized. Resume in the morning with owner review and decide whether the draft is ready for promotion.
+
+**Status**: OPEN — Copilot continuation reports PASS/ready for promotion, but owner approval is outstanding. Qwen stopped for the night. Keep the task in `tasks/backlog/drafts/`; do not promote or dispatch until the owner explicitly approves.
 
 ### 2026-12-16 — ACDA Dependabot remediation task promoted to backlog/current/
 
@@ -288,3 +309,5 @@ The owner confirms that DevOps applied the ACDA Ruby `3.3.14` runtime update to 
 2. Implementing agent executes Step 0 (move to `active/`), inspects Dependabot alerts, and produces the Stage 2 evidence report before any dependency edits.
 
 **Status**: PROMOTED (2026-12-16) — Task is now at `tasks/backlog/current/2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md` with `status: backlog`. Awaiting human dispatch. No implementation started.
+
+**Hold lifted (recorded at merge)**: The owner ticked the readiness checklist (`af7b38cd`), approved promotion, and the task was promoted in `6b0dad58`. The hold and "do not promote" statements in the continuation entry above are historical.

@@ -1,5 +1,6 @@
 # ACDA Portal — Project Status & Task Tracking
-**Last Updated:** 2026-12-15 — Critical Dependabot security follow-up draft recorded; see `tasks/backlog/drafts/2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md`. Alert details have not yet been inspected.
+**Last Updated:** 2026-12-16 — ACDA Dependabot task approved and promoted to `tasks/backlog/current/` (`6b0dad58`); not yet dispatched.
+
 **Repository:** https://github.com/wvulibraries/hydra_acda_portal_public  
 **Current maintenance branch:** `develop`  
 **Modernization branch under separate review:** `feature/postgres-migration`
@@ -317,3 +318,20 @@ A critical-priority draft was created at:
 `tasks/backlog/drafts/2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md`
 
 The task remains a draft for later review and scheduling. No remediation, dependency changes, or deployment have been started. Keep this alert-specific work distinct from the broader Rails 7 dependency audit while coordinating to avoid duplicated inventory.
+
+
+## Session Log — 2026-12-16 (Dependabot draft final-checker continuation; held for owner)
+
+- **Task:** `tasks/backlog/drafts/2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md`.
+- **Final-checker evidence reported by Copilot:** read `rules/GUARDRAILS.md`, ACDA `status.md`, task/template/project guidance, and `NEEDS_REVIEW.md`; reported all eight Task Readiness Checklist items verified and no justified task corrections.
+- **ACDA checkout snapshot reported by Copilot:** branch `develop`; HEAD `b6ef65ebd08034bd9d159436188a5b9943c27e56`; working tree had modified `Dockerfile` and `Dockerfile.dev`, plus two untracked screenshots and `scripts/dev-setup.sh`. Preserve these pre-existing changes. Recheck live state before any future repo-aware action.
+- **Review boundary:** Grok's GO was limited to readiness for human final draft review. Grok did not have the original Copilot, Perplexity, and Gemini report artifacts, so complete finding-by-finding reconciliation cannot be claimed. Those external reviews were technical/template reviews from supplied material, not repository-state verification.
+- **Not verified yet:** the actual Dependabot alert records and advisory/fixed-version details. These remain investigation work, not proof of a task defect.
+- **Decision:** Copilot reports PASS, but the owner has not approved promotion. Keep the task in `backlog/drafts/`; do not dispatch, promote, or implement. The actual task checklist should be inspected by the owner at the next session rather than relying solely on Copilot's report table.
+- **No ACDA application changes:** this session's checks were read-only. Existing local changes remain untouched.
+- **Next:** owner review in the morning; if explicitly approved, perform the separately gated promotion and update canonical dispatch references. Until then, no promotion.
+
+## Update — 2026-12-16 (hold lifted, task promoted)
+
+- The owner approved promotion after the session log above. The task is now in `tasks/backlog/current/` with `status: backlog`.
+- Not yet dispatched; no ACDA application changes.
