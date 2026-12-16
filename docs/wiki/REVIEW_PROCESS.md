@@ -145,8 +145,8 @@ Do not copy Copilot's exclusions wholesale into every agent skill. The useful ch
 The ACDA review exposed a package/access mismatch and a later overcorrection. Preserve the lessons without treating the incident narrative as standing procedure:
 
 1. Select access instructions from the actual reviewer session. Do not require a supplied-package-only reviewer to verify private Git, branches, commits, alerts, or runtime state.
-2. Supply the three current artifacts from one identified agent-tasks revision; bundled Skill copies are not substitutes.
-3. When reconciliation is requested, provide every preceding report and a finding-by-finding revision summary. If only three uploads are accepted, paste the history into chat or include it in a ZIP.
+2. Follow the canonical prompt's current-artifact requirements; bundled Skill copies are not substitutes.
+3. When reconciliation is requested, supply the preceding reports and revision summary using the canonical prompt's supported transport options.
 4. A missing required current artifact is a package/preflight blocker; lack of live Git access alone is not.
 5. Keep package completeness, task disposition, and implementation-time repository verification separate.
 6. Preserve the draft path through review; the final checker updates paths during authorized promotion.
