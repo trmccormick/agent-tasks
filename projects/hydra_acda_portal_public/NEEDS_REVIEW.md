@@ -390,3 +390,21 @@ Before either ACDA task creates its feature branch, the agent must verify that t
 
 **Status**: GROK REVISE — mandatory template gaps corrected and GitHub read-back checks pass (2026-12-16). Awaiting human review and subsequent independent re-review. No promotion, dispatch, implementation, commit, push, or deployment is authorized by this review.
 
+### 2026-12-16 — ACDA Rails 7 gem audit draft: Grok re-review path correction
+
+**What happened**: Grok's post-revision re-review returned **REVISE** because the restored Agent Dispatch Interface contained ten task-file path references ending in `.md.md`. Grok confirmed that the required template sections were present and that the substantive scope, branching plan, and project alignment remained sound.
+
+**Correction applied**:
+- Replaced all ten doubled-extension occurrences with the exact task filename ending in a single `.md`.
+- No other task wording or substantive content was changed.
+- Commit on `agent-tasks` `main`: `48d1139da8ba8c84befbcca07d1c910818c538be`.
+- GitHub read-back confirmed zero remaining `.md.md` occurrences and an exact match to the intended path-only replacement.
+
+**Current state**:
+- The task remains at `tasks/backlog/drafts/2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md` with `status: draft` and `resume: false`.
+- The human review checklist and final-checker readiness checklist have not been checked or promoted as part of this correction.
+- No application repository, branch, dependency, VM, or deployment was changed.
+
+**Next step**: Hold for Qwen's designated final checks against the corrected task and current template/project guidance. Qwen should verify all readiness items against direct evidence and perform the authorized promotion to `tasks/backlog/current/` only if every required check passes. If any check fails or is unverifiable, leave the task in drafts and report the exact gap. No implementation dispatch is authorized by this correction.
+
+**Status**: GROK REVISE CORRECTION APPLIED — awaiting Qwen final-checker pass; not yet promoted or dispatched.
