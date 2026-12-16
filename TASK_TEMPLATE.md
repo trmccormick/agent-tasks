@@ -590,12 +590,15 @@ git commit -m "chore: move [FILENAME] to completed/"
 **Blocks**: [task file name or "none"]
 **Related tasks**: [task file name or "none"]
 
-## Git Branch Setup (required for every implementation task)
-**Starting/base branch (required)**: [exact existing branch name in the project repository; never "default" or "assume main"]
-**Task feature branch**: [exact new branch name, or "planner/implementer to propose before creation"]
-**Integration/PR target**: [exact branch name; if same as starting/base branch, say so]
+## Git Branch Setup and Development-VM PR Path (required for every implementation task)
+**Development VM**: [environment/host identifier or project guidance reference]
+**Development integration branch deployed on that VM (required)**: [exact branch name; verify against the live VM/repository state]
+**Starting/base branch (required)**: [normally the exact development integration branch above; exceptions require explicit owner approval]
+**Task feature branch (required)**: [exact task-specific branch name]
+**Pull-request target (required)**: [normally the development integration branch above]
+**Production/default or security-alert branch (if relevant)**: [record separately; do not confuse it with the development integration branch]
 
-> Before editing any application files, inspect the repository state, verify the named starting/base branch exists, create a new task-specific feature branch from that exact branch, and verify its starting commit. Never implement directly on the starting/base branch. If the starting/base branch is missing or ambiguous, stop and ask. Preserve existing work; do not reset, clean, discard, overwrite, or stash changes to force branch creation. For a task in a documented phase, the phase README coordinates sequencing/integration but does not replace this task's branch setup.
+> Before editing application files, inspect the repository state and verify that the named development integration branch is the branch deployed on the development VM and exists at the live tip. Create the task-specific feature branch from that live tip and verify its starting commit. Never implement directly on a shared branch. Run targeted local checks on the feature branch. When ready for shared development-VM testing, push the feature branch and open a PR targeting the development integration branch; include commits, validation, and remaining test needs. Follow the documented PR/testing process, and do not update the shared VM, merge, or deploy without authorization. If the VM branch or PR target is unknown/ambiguous, stop and ask. Preserve existing work; do not reset, clean, discard, overwrite, or stash changes to force branch creation. For a documented phase, the phase README coordinates sequencing but does not replace this task's branch and PR setup.
 
 ## Workstream / Phase Context (only when this task belongs to a documented phase)
 **Phase folder**: [exact backlog phase folder, or "none"]
