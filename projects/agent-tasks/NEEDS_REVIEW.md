@@ -1236,3 +1236,32 @@ The previous approach used a symlink at `galaxyGame/docs/new_agent/` pointing to
 
 **Status**: OPEN. Review the actual VS Code and agent permission mechanisms and recommend the smallest model-independent access convention. Do not change agent permissions, remove the existing symlink, or rewrite workflow guidance until the proposed approach has been reviewed and approved.
 
+---
+
+### 2026-12-15 — Continuous implementation-ready task pipeline for Qwen
+
+**What happened**: Tracy clarified the intended operating flow while GalaxyGame implementation is already underway with Qwen and a Hydra Folklife task is ready for implementation. The goal is to use implementation time productively by preparing and independently reviewing subsequent tasks in parallel, so that another well-prepared task is ready to dispatch when the current implementation finishes. This is not an attempt to make workflow tuning a prerequisite for ongoing implementation.
+
+**Observed in**: Cross-project planning and workflow-tuning discussion, 2026-12-15; current examples are the GalaxyGame Qwen execution and the ready Hydra Folklife task.
+
+**What I already checked**:
+- **VERIFIED**: The current `TASK_TEMPLATE.md` requires a complete Agent Dispatch Interface, measurable acceptance criteria, dependencies, concrete path checks, project guidance, and a final readiness checklist before promotion/dispatch.
+- **VERIFIED**: The current `SIMPLE_HANDOFF_TEMPLATE.md` requires the task to be in an approved backlog location with `status: backlog` before dispatch and keeps implementation detail in the task file rather than the short handoff.
+- **VERIFIED**: The current `rules/SUBAGENT_POLICY.md` is an active experimental policy. Tracy explicitly clarified that it has only recently been introduced and is still being tested; do not treat its current restrictions as a defect or change it as part of this entry.
+- **USER-INTENT CONFIRMED**: Properly prepared Qwen tasks should contain the context, decisions, prerequisites, exact paths, implementation boundaries, dependencies, acceptance criteria, and verification instructions needed to proceed without avoidable clarification pauses.
+- **USER-INTENT CONFIRMED**: Qwen should use subagents for smaller, focused work where the current experimental policy and actual environment permit it. The planner/Qwen remains responsible for task decomposition, delegation decisions, integration, synthesis, and verification.
+- **NOT YET VERIFIED**: Which task-contract omissions most often cause Qwen to pause; which subagent delegation patterns are supported reliably; whether independent subagent results can be handed back in manageable, directly readable form; and whether parallel work improves throughput without introducing merge/edit conflicts.
+
+**What needs a second opinion**:
+1. Review the existing task template, dispatch interface, project guidance, and planning-agent instructions to identify the minimum task information Qwen needs to start and continue safely without avoidable clarification requests. Prefer concrete, actionable task requirements over simply making task files longer.
+2. Define a task-readiness standard for implementation dispatch: verified repository and file paths; exact starting branch/ref and working-tree constraints where relevant; authoritative project guidance; known current state and prior decisions; explicit scope and non-goals; prerequisites and dependency order; bounded implementation steps; measurable acceptance criteria; targeted and broader verification commands; expected evidence/report locations; stop/escalation conditions; and explicit authorization boundaries for Git, deployment, and other consequential actions.
+3. Clarify that task authors should resolve uncertainties before dispatch where possible. Genuine unresolved decisions must be stated explicitly with the exact question and stop point; do not disguise unknowns as instructions or require Qwen to rediscover already-established project context.
+4. Establish a practical decomposition pattern for Qwen: identify independent, bounded subproblems; delegate only where the current experimental subagent policy permits; give each subagent a precise objective, allowed files/actions, expected concise result/evidence, and stop conditions; avoid concurrent edits to the same files or shared Git state; and have Qwen independently inspect/integrate and verify all returned work. Do not modify `rules/SUBAGENT_POLICY.md` or assume capabilities beyond observed tests.
+5. Define the continuous pipeline across independent workstreams: while one approved task is executing, the planning/review workflow may prepare and review later drafts; a task is not dispatchable until its own approval and final-readiness gates pass; unrelated review or agent-maintenance work must not block an already-authorized implementation task.
+6. Determine whether task templates need a compact, explicit Qwen execution plan or delegation plan, while keeping the Agent Dispatch Interface as the bootstrap contract and keeping task-specific implementation detail in the task body.
+7. Identify useful operational measures: clarification/pause count and causes, time from dispatch to first productive action, subagent assignments completed and independently verified, integration rework, acceptance-criteria completion, and review rework. Use actual task evidence rather than assuming that more subagents or longer task files are automatically better.
+8. Recommend the smallest documentation changes and a staged test using real upcoming tasks. Keep the GalaxyGame and Folklife work already underway separate from this workflow assessment; do not interrupt, rewrite, or silently expand either task.
+
+**Priority**: HIGH — the objective is a reliable queue of fully prepared, implementation-ready tasks so Qwen can continue productive work while subsequent tasks are prepared and reviewed.
+
+**Status**: OPEN. Assessment and recommendations are requested. This entry does not authorize changes to the experimental subagent policy, task templates, agent configuration, or active project tasks. Any proposed workflow edits should be identified precisely and reviewed before implementation. Preserve the repository's main-only branch policy.
