@@ -6,32 +6,28 @@
 
 ## Purpose
 
-Assess the historical WVU Libraries developer onboarding repository and use verified findings to plan accurate onboarding material and training for a new junior developer.
+Assess the historical WVU Libraries developer onboarding repository and use verified findings to plan a clean, current onboarding resource and practical training for a new junior developer.
 
 ## Current state
 
-- Project created in `agent-tasks`.
-- One initial read-only audit task created in `tasks/backlog/drafts/`.
-- The audit task remains a draft and has not been dispatched.
-- No files in the public `wvulibraries/developer_onboarding` repository have been changed.
-- No implementation or training-material rewrite has been authorized.
+- Project workspace exists in `agent-tasks`.
+- Three tasks are present in `tasks/backlog/drafts/`; all remain `status: draft` and are not dispatched:
+  1. Read-only audit of the legacy public onboarding repository.
+  2. Plan a clean-start `main` and preservation of legacy history in an archival branch.
+  3. Plan junior developer onboarding and staged training.
+- The transition and training tasks are explicitly dependent on the initial audit and owner review.
+- No files, branches, settings, or default-branch configuration in the public `wvulibraries/developer_onboarding` repository have been changed.
+- No task has been promoted to the approved backlog or implementation has been authorized.
 
-## Initial observations
+## Direction
 
-The default-branch README contains dated tool and resource references, including Atom, Skype, old Project Hydra/DuraSpace documentation, older tutorials, and historical development tooling. It also points to private WVU repositories, including `wvulibraries/books` and `wvulibraries/documents`, which may contain institutional knowledge requiring authorized review.
+The intended repository outcome is a fresh `main` containing current onboarding documentation, with the original content and Git history preserved in an archival branch. Only material reviewed and verified as useful should be carried forward. The transition task is planning-only; any actual branch or repository changes require a separate reviewed and explicitly authorized implementation task.
 
-The public repository has at least these branches:
-- `master`
-- `adding-process-document`
-- `adding-ruby-resources`
-
-The two named topic branches contain README material referring to Hesburgh Libraries, indicating inherited upstream content from the Notre Dame source. The audit must compare branch contents and history before deciding what to retain.
-
-These are initial observations only, not a complete audit or a statement of current WVU standards.
+The onboarding plan should support a small WVU Libraries development team and a new junior developer. It should distinguish common team expectations from application-specific setup and avoid turning unverified assumptions into policy.
 
 ## Next action
 
-Review and refine the draft audit task, then route it for independent review. Do not begin the full audit or create implementation tasks until the owner dispatches approved work.
+Review the three draft tasks when ready. The read-only audit is the prerequisite; the repository transition and junior developer training plans should wait until the audit findings are available and reviewed.
 
 ## Status maintenance
 
