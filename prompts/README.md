@@ -42,7 +42,7 @@ Fill in:
 
 ### Review & Compliance
 
-**`templates/TASK_COMPLIANCE_REVIEW.md`** — Standard supplied-package draft-task review prompt for non-Git-aware sessions. Supported reviewers include Microsoft 365 Copilot, Perplexity, and Gemini; actual eligibility and review order come from the applicable project guide.
+**Canonical draft-review prompt:** `../docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md` — use for repository-capable and supplied-package-only sessions. `templates/TASK_COMPLIANCE_REVIEW.md` is a superseded compatibility pointer; do not dispatch from it.
 
 Use when:
 - The reviewer cannot read the source repository in the current session
