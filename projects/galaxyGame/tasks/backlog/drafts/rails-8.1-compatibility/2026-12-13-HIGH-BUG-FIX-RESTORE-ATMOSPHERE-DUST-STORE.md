@@ -88,7 +88,8 @@ The dispatch interface above is ONLY the bootstrap instructions.
 This task is in draft status and awaiting independent review and the human's final review. It has NOT yet been approved for promotion or dispatch.
 
 **Current State**: In `tasks/backlog/drafts/rails-8.1-compatibility/` (committed only when the human directs)  
-**Next Step**: Perplexity first review completed (REVISE) → planning agent revises this same draft and verifies each mandatory finding → human pulls/reviews the revision → Gemini second independent review → human final review → designated final checker. Promotion occurs only after the authorized final-pass handoff and PASS, to the approved backlog location (default `tasks/backlog/current/` or a documented workstream folder), never directly to `active/`.  
+**Current State**: Perplexity Round 1 completed (REVISE); Gemini Round 2 completed (REVISE); ChatGPT has revised this same draft in response to Gemini. It remains `status: draft`.
+**Next Step**: Tracy pulls/reviews this revision, then Gemini performs a targeted re-check of the mandatory corrections and any still-open findings. Only after Gemini GO does the workflow proceed to human final review and the designated final checker. Promotion occurs only after the authorized final-pass handoff and PASS, to the approved backlog location (default `tasks/backlog/current/` or a documented workstream folder), never directly to `active/`.  
 **Do NOT dispatch implementation** until the designated checker has completed the authorized final pass and the task is in its approved backlog location with `status: backlog`. Approval does not itself dispatch or move the task to `active/`; it remains in backlog until the human dispatches it.
 
 See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
@@ -164,6 +165,18 @@ Treat these as supplied runtime observations, not as fresh verification by an ex
 | Scope must remain bounded to Atmosphere dust. | Explicitly excludes unrelated Rails/JSON serialization work, broad data migrations, and unrelated atmosphere behavior. |
 
 The original Perplexity report remains supplemental review history supplied by Tracy. Gemini must receive that report and this finding-by-finding revision summary in accordance with `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md`.
+
+## Gemini Review — Round 2 (second independent technical/specification review)
+
+**Disposition: REVISE.** Gemini reviewed the supplied draft and Perplexity history, but could not access live repository files in its session. ChatGPT independently fetched the canonical references at the requested `agent-tasks` revision `1a0dfe391e28f0627d80ec9e909db37b9831ba10` and reconciled the findings against those exact files.
+
+| Gemini finding | Reconciliation and correction |
+|---|---|
+| Required template sections were missing. | Restored `Migration (if needed)`, `Documentation`, `Git Branch Setup and Development PR Path`, and `Development and Review Path`. Added the required `Last verified fact (with command)` field. Gemini also reported that `Evidence basis:` was missing, but direct inspection of the exact reviewed draft showed that line was already present; it remains in the Completion Report. |
+| Currency of `TASK_TEMPLATE.md` and `SESSION_GUIDANCE.md` could not be verified. | Independently fetched `TASK_TEMPLATE.md`, `REVIEW_AGENT_GUIDE.md`, `projects/galaxyGame/SESSION_GUIDANCE.md`, and the workstream README from the requested revision. The references were available and verified at that exact commit; Gemini's access limitation is not a task defect and does not require extra attachments. |
+| The column default, full-suite baseline, evidence location, dispatch path, and domain needed clarification. | Marked the reported `{}` default unverified pending `db/schema.rb` and PostgreSQL catalog checks; specified evidence/report provenance; corrected the dispatch `find` path to use the `<agent-tasks>` root; and set `system_domain: TERRA_SIM`. The full-suite request was narrowed to targeted specs only because the GalaxyGame README explicitly prohibits blanket/full-suite runs. |
+
+Gemini's recommendation to supply reference files is superseded by the direct repository verification above. No template or guide file was changed in this revision.
 
 
 
@@ -389,10 +402,10 @@ Only after the review gate above. Host git only, specific files only, never `git
 
 *Updated by the session whenever it stops before the task is finished (SESSION_CLOSEOUT.md section 2a).*
 
-- **Done so far:** Perplexity Round 1 completed with REVISE; task revised in place to address its mandatory technical/specification findings. Awaiting Tracy's pull and Gemini Round 2.
-- **Next step:** Tracy pulls/reviews this revised draft; then ChatGPT prepares the Gemini prompt with the Perplexity report and finding-by-finding revision summary.
+- **Done so far:** Perplexity Round 1 completed (REVISE); Gemini Round 2 completed (REVISE); ChatGPT revised the same draft to address Gemini's mandatory findings and reconcile its reference-currency concern against the exact repository revision.
+- **Next step:** Tracy pulls/reviews this revision; Gemini then performs a targeted re-check of the mandatory corrections before the human final review.
 - **Last evidence note:** Supplied Qwen runtime evidence reports PostgreSQL `json`, a reported `{}` default, 48/81 development rows containing YAML strings, and a Psych exception during update/rollback. None is freshly verified by this draft revision; exact branch HEAD, live column type/default, and full row classification remain implementation-time checks.
-- **Last verified fact (with command):** Current draft and project guidance were fetched at `agent-tasks` commit `0ae617a075f24a72d41e57f881b5660284005ba4`; no local shell command was run in this review. After dispatch, the implementation agent must replace this with a repository fact and exact command/output (for example, `git rev-parse HEAD` — [record actual output]).
+- **Last verified fact (with command):** Current draft, canonical template/review guide, GalaxyGame session guidance, and workstream README were fetched from `agent-tasks` commit `1a0dfe391e28f0627d80ec9e909db37b9831ba10`; the revised draft was then committed at `b0af52073517b2441425954d2cbfbc01dad8dcc3`. No local shell command was run during this review. After dispatch, the implementation agent must replace this review-time note with a repository fact and exact command/output (for example, `git rev-parse HEAD` — [record actual output]).
 - **Local-only commits (`git log --oneline origin/main..HEAD`):**
 - **Owning session / window label:**
 
