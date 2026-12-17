@@ -181,3 +181,52 @@ For GalaxyGame task drafts, use this standing review sequence unless the human e
 ## 11. Keeping this file current
 
 This file holds stable guidance only. Dated state (suite counts, active queues, what was last built) belongs in `status.md` and handoffs, never here. The planning agent proposes changes to this file; the human approves them.
+
+
+---
+
+## 12. Project-Specific Execution Rules and Historical Lessons
+
+The following rules are intentionally local to Galaxy Game. They were moved out of the cross-project `rules/GUARDRAILS.md`; they do not govern other projects.
+
+### Docker and command execution
+
+- Run Rails, RSpec, Rake, Bundler, Node, Yarn, and project asset-tool commands inside the project's Docker container; never run them on the host.
+- The main app container is `web`; the Galaxy Game UI prototype container is `galaxy_game`. Use direct execution, `docker exec -it <container>`, not `docker compose exec`.
+- The main `web` container working directory is `/home/galaxy_game`. Do not add a redundant `cd /home/galaxy_game` prefix.
+- Use the project-approved test environment prefix where applicable: `unset DATABASE_URL && RAILS_ENV=test`.
+- Containers are expected to be running during development sessions. Do not run Compose up, restart, stop, down, or build operations. If a command fails because of container state, report it to the human; do not attempt lifecycle changes. Read-only `docker-compose ps` and `docker-compose logs` are permitted.
+
+### RSpec execution
+
+- Agents run targeted specs only; do not run the full RSpec suite unless the human explicitly requests it and provides the exact instructions.
+- Do not run RSpec in the background, run broad exclusion-pattern suites, or redirect a full suite into a new log.
+- Before every RSpec command, state the exact command, scope, target spec path, that it is targeted and not a full suite, and readiness to execute. If any item is unclear, stop and ask.
+- Existing full-suite logs are under `<galaxyGame>/data/logs/` on the host and `/home/galaxy_game/log/` inside the container. Historical full-suite log names use `rspec_full_*.log`; inspect existing logs rather than generating new ones without explicit authorization.
+- Only one implementation agent runs RSpec at a time. Documentation, task creation, and read-only research may proceed in parallel.
+
+### Migration generation
+
+Generate Rails migration files using the Rails generator inside the appropriate Docker container; do not create timestamped migration files manually. If a migration becomes necessary mid-task and is not already authorized, stop and report it before proceeding.
+
+### Galaxy Game-specific synthesis and test policies
+
+- Any task touching `BaseUnit`, shared concerns, or services used across multiple models requires an approved Synthesis Report before code changes.
+- Do not assign work on integration specs until the unit/service layer is clean. Record integration-spec failures without modifying those specs under this policy; re-evaluate them after the lower-level failures are resolved. The task or human may explicitly authorize an exception.
+- For shared architectural decisions, consult `rules/DECISIONS.md` and the relevant project wiki before changing implementation.
+
+### Financial and economic constants
+
+All financial calculations must follow the authoritative Galaxy Game decisions and game constants:
+- 1:1 USD/GCC peg; no conversion logic.
+- SCC surcharge: 0.5%.
+- Broker fee: 0.3%.
+- Sales tax: 3.37%.
+- Lunar loss rate: 15% on iron and silicate sourcing.
+
+Never hardcode these values in Ruby; read them from the game's authoritative constants.
+
+### Historical incidents explaining local guardrails
+
+- **2026-07-31, 2026-08-02, 2026-09-06 — gitignored `data/` boundary:** agents attempted to force-add assets/blueprints or use `git mv` on an untracked file under gitignored data paths. The project rule is that nothing under `data/` goes through Git; do not use force-add, `git mv`, or edit `.gitignore` to bypass that boundary.
+- **2026-09-12 — summary artifact location:** an audit report was saved under a summaries folder in the application repository instead of the task-management repository. Save synthesis, audit, and handoff artifacts only in the task-management repository's documented project summaries location.
