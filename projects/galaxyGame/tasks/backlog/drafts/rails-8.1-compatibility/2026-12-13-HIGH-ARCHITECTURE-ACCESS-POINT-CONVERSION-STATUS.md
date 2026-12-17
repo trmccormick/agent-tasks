@@ -87,8 +87,8 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 This task is in draft status and awaiting independent review and the human's final review. It has NOT yet been approved for promotion or dispatch.
 
-**Current State**: In `tasks/backlog/drafts/rails-8.1-compatibility/` (committed only when the human directs)  
-**Next Step**: Independent review → human final review → final-pass handoff to the designated checker → checker verifies and promotes on PASS to `tasks/backlog/drafts/rails-8.1-compatibility/` by default, or to the applicable documented workstream/phase folder  
+**Current State**: In `tasks/backlog/drafts/rails-8.1-compatibility/` during independent and human review.  
+**Next Step**: Independent review → human final review → final-pass handoff to the designated checker → checker verifies and promotes on PASS to the approved backlog destination (normally `tasks/backlog/current/`, unless project guidance documents another destination). Before moving the file, the checker updates all task and dispatch path references.  
 **Do NOT dispatch implementation** until the designated checker has completed the authorized final pass and the task is in its approved backlog location with `status: backlog`. Approval does not itself dispatch or move the task to `active/`; it remains in backlog until the human dispatches it.
 
 See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
@@ -127,20 +127,19 @@ After review agent has returned assessment:
 
 **Task is NOT READY for promotion or implementation dispatch until all checkboxes are completed.**
 
-Draft location for this project: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/`. Promotion target: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/`.
+Draft location during review: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/`. Approved promotion destination: `projects/galaxyGame/tasks/backlog/current/`, unless the final checker confirms another destination explicitly documented for this workstream. The final checker updates all task and dispatch path references before moving the file. Draft-location paths are intentional during review and must not be rewritten prematurely.
 
 ---
 
-# TASK: Investigate AccessPoint conversion_status and recommend a fix
-**Priority**: HIGH
+# TASK: Investigate AccessPoint conversion_status persistence and recommend a representation
+**Status**: DRAFT
 **Priority**: HIGH
 **Type**: architecture
 **Created**: 2026-12-13
 **Last Updated**: 2026-12-13
 
 ## Context
-Rails 8.1 compatibility work (Rails 8.1.4.1, not 8.2) on GalaxyGame branch `upgrade/rails-8.2`, reviewed at `6f7491cf`. The branch name is a label only.
-Evidence: `projects/galaxyGame/summaries/2026-12-13-REVIEW-RAILS-8.1-COMPATIBILITY.md`. Sequence and shared boundaries: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/README.md`.
+This task belongs to the Rails compatibility workstream. Rails 8.1.4.1 is the intermediate compatibility baseline; Rails 8.2 remains the intended upgrade target. The application branch is named `upgrade/rails-8.2`, but the branch name alone does not establish Rails 8.2 compatibility. The December 13 review evidence was recorded at `6f7491cf` and is historical, not fresh verification of the current branch tip. Read `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/README.md` for current phase boundaries and exit criteria. The report must identify recommendations that depend on Rails 8.1-specific behavior and any confirmation still needed for Rails 8.2.
 
 ## 🔴 REVIEW GATE — STOP BEFORE COMMITTING (MANDATORY)
 
@@ -181,74 +180,114 @@ Confirming a command in an agent's own approval prompt counts as authorization o
 `access_points` columns: id, name, size, position, access_type, lavatube_id, created_at, updated_at. The model cannot be used on 8.1. This is an upgrade regression.
 
 ## Scope
-**Investigation and recommendation only. Do not edit application code.** Tracy makes the design choice.
+**Read-only investigation and recommendation only. No implementation is authorized by this task.** Tracy makes the design choice.
 
-## Files to Read
-- `galaxy_game/app/models/structures/access_point.rb` (integer mapping, `uncovered: 0` to `connector_tunnel: 7`)
-- `galaxy_game/app/services/ai_manager/production_manager.rb` (near line 309: `where(conversion_status: 'uncovered')`)
-- `galaxy_game/app/services/manufacturing/construction/access_point_installation_service.rb` (near line 39)
-- `galaxy_game/app/services/manufacturing/construction/hangar_service.rb` (references are commented out)
-- Related specs, wiki pages, migrations and `git log -S conversion_status`
-- Pre-upgrade code: `git show 0e81666c:galaxy_game/app/models/structures/access_point.rb`
+The canonical dispatch bootstrap labels the recipient "Implementation Agent" and the generic Review Gate contains implementation-task language. For this task, those are template-level conventions overridden by this explicit scope: do not edit application code, schema, migrations, tests, factories, fixtures, seeds, operational data, or configuration; do not perform data rewrites; do not implement either architectural alternative. The only deliverable is a written investigation report under `projects/galaxyGame/summaries/`. Repository inspection and read-only commands are permitted. Do not run tests or runtime experiments without separate human authorization. Generic implementation and test steps are N/A; the no-commit/no-push authorization boundary remains in force. Any commit may contain only the investigation report and requires reviewer GO plus Tracy's explicit authorization.
 
-## Questions to Answer
-1. What did the attribute, predicates, scopes and bang methods actually do on 7.0? Lead, unverified: with no column they may never have worked. Do not switch branches to test; ask if a runtime check is needed.
-2. What is the status meant to represent, and does it need to survive a reload?
-3. Was a column or migration ever present or planned?
-4. Which callers depend on persistence? A non-persisted `attribute` will not make the `where` query work.
+## Prerequisites and Assignment
+- **Prerequisites:** Read the GalaxyGame project README and `SESSION_GUIDANCE.md`, this Rails compatibility phase README, and the linked compatibility review summary before investigating. These provide standing context but do not replace direct evidence.
+- **Agent assignment:** Selected by Tracy at dispatch. The assigned worker must have read-only access to the GalaxyGame application repository and Git history. If that access is unavailable, report the limitation; do not guess.
+- **Relevant architecture documentation:** Consult any GalaxyGame wiki/design pages relevant to AccessPoint, access types, construction, and AI Manager. Do not create or modify architecture documentation. If no relevant documentation exists, record the gap.
 
-## Critical Architectural Note — Persisted vs Non-Persisted Status
+## Files and Evidence to Inspect
+The following are starting leads, not an exhaustive file list. Verify paths and line numbers against the authorized checkout.
 
-**The existing code in `production_manager.rb` (near line 309) uses a SQL WHERE clause:**
+| Source | Investigation purpose | Permission |
+|---|---|---|
+| `galaxy_game/app/models/structures/access_point.rb` | Enum declaration, complete mapping, attribute declarations, validations, callbacks, serialization | Read only |
+| `galaxy_game/app/services/ai_manager/production_manager.rb` | Identify the receiver, reachability, and semantics of the `where(conversion_status: 'uncovered')` call | Read only |
+| `galaxy_game/app/services/manufacturing/construction/access_point_installation_service.rb` | Find initialization and writes | Read only |
+| `galaxy_game/app/services/manufacturing/construction/hangar_service.rb` | Check active and commented-out references | Read only |
+| `db/schema.rb` or `db/structure.sql`, plus relevant migrations | Establish checked-in schema and migration history for `access_points` | Read only |
+| Specs, factories, fixtures, seeds, controllers, views, serializers, API/JSON consumers, jobs, rake tasks, and data files | Find all direct and indirect consumers | Read only |
+| Git history, including `git log -S conversion_status` and `git show 0e81666c:...` | Establish historical behavior and whether the referenced revision exists | Read only |
 
-```ruby
-where(conversion_status: 'uncovered')
-```
+**Migration:** N/A. Do not create or run migrations.  
+**Implementation files:** None. All application files are reference-only.
 
-This is a **database query**, not an in-memory filter. It requires the column to exist in the database.
+## Investigation Questions
+1. What is the complete enum mapping in the current model? Verify every value and whether names such as `sealed` are actually present. Is `conversion_status` conceptually distinct from the existing `access_type` column, or was it intended to map to that field?
+2. What does the status represent in the domain? Is it durable state that must survive fresh `find`, `reload`, process restart, or serialization round-trip, or is it derivable from other persisted data? Support the answer with evidence.
+3. What is the exact receiver and relation/collection type for each `where(conversion_status: ...)` call? Is it reachable? Identify uses of enum-generated class scopes as well as instance predicates.
+4. Enumerate every direct `conversion_status` reference and enum-derived method/scope. Classify each as read, write, initialize, query, serialization/API exposure, validation/callback, or test/factory use; record path, line, and persistence requirement.
+5. Identify writes and initialization paths, including `new`/`create`, parameter assignment/mass assignment, service mutation, `save`/`update!`, and bang methods. Could a virtual attribute appear to save successfully while losing its value on reload?
+6. What behavior did the model have at historical revision `0e81666c`, if that revision exists? What is established about Rails 7.0 behavior, and what remains unverified? Do not switch branches. Historical source inspection is allowed; runtime tests are not.
+7. Was a database column or migration ever present, removed, planned, or referenced? State whether the column list comes from checked-in schema, migration history, or another source. Do not imply that checked-in schema proves every deployed environment.
+8. What are the consequences of each representation for SQL querying, in-memory behavior, enum scopes, reloads, persistence, serialization, data defaults/backfill, API consumers, and compatibility with the Rails 8.2 target?
 
-**If Tracy chooses a non-persisted approach (`attribute :conversion_status, :integer`):**
+## Architectural Decision Framework — Persisted vs Non-Persisted Status
 
-- The `enum` will define in-memory value mappings (0 = uncovered, 1 = sealed, etc.)
-- Individual object methods will work: `access_point.conversion_status`, `access_point.uncovered?`, `access_point.sealed!`
-- **The SQL query `where(conversion_status: 'uncovered')` will NOT work.** It will raise an error because there is no database column to query.
-- All callers of the `where` query must be updated to use in-memory filtering (e.g., `.select { |ap| ap.uncovered? }`) or a real column must be added.
+The draft's initial reading identifies a `where(conversion_status: 'uncovered')` expression near line 309 in `production_manager.rb`. Treat both its receiver and reachability as unverified until inspected. If the receiver is an Active Record relation for AccessPoint records, the expression generates a database query and requires a corresponding database column. If it operates on another relation or collection, document the actual semantics instead.
 
-**If Tracy chooses a persisted approach (real database column):**
+Evaluate both alternatives against these criteria:
+- **Domain semantics:** durable domain state, transient process state, or derivable from other persisted attributes.
+- **Query requirements:** SQL filtering needs and use of enum-generated class scopes.
+- **Lifecycle behavior:** expectations after `find`, `reload`, save/update, process restart, and serialization/deserialization.
+- **Write behavior:** enum bang methods and `save`/`update!` behavior with a virtual attribute; whether a call can appear successful without durable storage.
+- **Data/migration impact:** type, nullability, default, existing-row backfill, rollout, and rollback implications if persisted.
+- **Consistency/exposure:** APIs, JSON, views, jobs, and other consumers; cross-environment consistency.
+- **Compatibility:** Rails 8.1 behavior and expected validity for the Rails 8.2 target.
+- **Operational risk:** implementation effort, data risk, query performance, and maintenance burden, grounded in application evidence.
 
-- The SQL query works as-is
-- Existing rows need a default value (what should `conversion_status` be for pre-existing access points?)
-- A migration is required
+A non-persisted typed attribute may provide in-memory enum behavior, but it does not create a database column. A relation-level SQL condition cannot query a nonexistent column. Freshly loaded records initialize the virtual attribute rather than recovering a prior in-memory value. Enum scopes that generate SQL and bang methods that attempt persistence also require explicit examination. Do not assume an in-memory `.select` is equivalent to a database query; establish the actual collection and expected lifecycle semantics first.
 
-**This is the core architectural decision.** The task does not implement either option — it documents the consequences and leaves the choice to Tracy.
+A persisted column supports SQL filtering and durable state, but requires a justified type and data policy, including treatment of existing rows. Do not prescribe a default or migration without evidence about the domain meaning.
+
+The report may identify that the status is derivable, unused, or part of a dead code path as an investigative finding. This is not a third implementation option and does not authorize cleanup. The task ends with a recommendation between the two requested representations, or an explicit conclusion that evidence is insufficient.
+
+## Investigation Procedure
+1. Confirm the authorized checkout's HEAD SHA and working-tree state with read-only Git commands. Compare with cited revisions; if different, do not switch branches or reset anything. Record the difference and investigate only the authorized checkout.
+2. Inspect the model and starting-lead files. Verify all paths, line references, enum values, and the `where` receiver rather than relying on draft descriptions.
+3. Search the entire application repository for `conversion_status` and enum-generated method/scope names found in the model. State exact search commands and scope. Include application code, specs, factories, fixtures, seeds, JSON/data files, views, controllers, serializers, jobs, and rake tasks. Record every match in a reference inventory with path, line, usage classification, and persistence requirement. Explain excluded generated/vendor/build paths.
+4. Inspect checked-in schema and relevant migration history. State the schema source and distinguish checked-in schema evidence from live database state, which is outside this task.
+5. Inspect relevant specs/factories, validations, callbacks, serialization methods, API/JSON consumers, and historical model source where available. Do not run tests or runtime checks.
+6. Build a comparison matrix for both alternatives against the decision criteria. Tie each assessment to repository evidence, general framework behavior, or an explicitly unresolved question.
+7. Make one evidence-based recommendation if supported. Otherwise explain exactly what is missing and leave the decision unresolved. Identify any separate implementation task that would follow Tracy's decision; do not create or dispatch it.
 
 ## Deliverable
-Report in `projects/galaxyGame/summaries/` with evidence, then one recommendation:
-- **Persisted:** a real column (describe type, default, existing-row handling), or
-- **Non-persisted:** `attribute :conversion_status, :integer` ahead of the enum, with the caller problems listed.
+Create one Markdown investigation report in `projects/galaxyGame/summaries/` using the project naming convention. Include:
+- Repository HEAD SHA and working-tree evidence.
+- Schema source and relevant `access_points` schema/migration history.
+- Complete reference inventory for `conversion_status` and enum-generated methods/scopes, with paths, lines, usage classification, and persistence requirements.
+- Findings on initialization, writes, reads, SQL queries, reload/fresh-find behavior, bang methods, scopes, validations, callbacks, serialization/API exposure, specs, and factories.
+- Criteria-based comparison matrix for persisted and non-persisted representations, with evidence and trade-offs.
+- Historical Rails 7.0 behavior only to the extent established by available source/history evidence; label runtime-dependent claims unverified.
+- Rails 8.1 implications and Rails 8.2 compatibility questions.
+- Recommendation, or a clearly explained unresolved conclusion.
+- Outstanding repository-owner/human decisions and separately scoped follow-up work.
 
-End with a line `Decision (Tracy): pending`.
+End with the exact line `Decision (Tracy): pending`.
 
-**Important: This task ends at investigation and recommendation only.** Any resulting implementation requires a separate authorized task. Do not implement either option in this task.
+**This task ends at investigation and recommendation only.** Any implementation requires a separate task and explicit authorization. Do not change application code, schema, migrations, tests, factories, fixtures, seeds, data, or configuration.
 
 ## Acceptance Criteria
-- [ ] All four questions answered with file, commit or command evidence, or marked unresolved
-- [ ] One recommendation with trade-offs
-- [ ] No application, migration or test changes
-- [ ] Decision left to Tracy
+- [ ] Repository HEAD and working-tree state are recorded; revision differences are explained without switching branches.
+- [ ] Checked-in schema source and relevant migration history are identified; live database state is not implied.
+- [ ] All `conversion_status` references and relevant enum-generated methods/scopes are inventoried with path, line, usage type, and persistence requirement; search commands and scope are recorded.
+- [ ] The `where` receiver, relation/collection semantics, and reachability are established or marked unresolved.
+- [ ] Initialization, writes, reload/fresh-find behavior, bang methods, scopes, validations, callbacks, serialization/API exposure, specs, and factories are assessed or marked unresolved.
+- [ ] Both alternatives are compared against the stated criteria with evidence-based trade-offs.
+- [ ] The report makes one recommendation if supported, or explains why the decision remains unresolved.
+- [ ] Application-specific evidence, general Rails behavior, and unverified assumptions are distinguished; Rails 8.2 implications are addressed.
+- [ ] No application, schema, migration, test, factory, fixture, seed, data, or configuration changes are made.
+- [ ] The report ends with `Decision (Tracy): pending`; Tracy retains the design decision.
 
-## Stop Conditions
-- A migration, data rewrite or design decision turns out to be needed.
-- The fix needs files outside this task's list.
-- The same failure persists after two attempts.
+## Stop / Escalation Conditions
+Stop and report the exact blocker if:
+- The authorized checkout is unclear or repository state makes read-only findings unreliable.
+- Required evidence is unavailable without switching branches, modifying files, running tests, accessing a live database, or performing another unauthorized action.
+- The `where` receiver or relevant execution path cannot be established from source inspection.
+- A broader architectural issue materially changes this task's scope.
+
+Do not stop merely because a design decision is needed; making a recommendation is the intended deliverable. Record unresolved questions and request human guidance where appropriate.
 
 ## Commit Instructions
-Only after the review gate above. Host git only, specific files only, never `git add .`. No new branches or pull requests.
+No application changes are permitted. The only possible file eligible for a future commit is the investigation report in `projects/galaxyGame/summaries/`. Do not commit or push without reviewer GO and Tracy's explicit authorization for the specific operation. Host Git only; stage that exact report path only, never `git add .`. No new branches or pull requests.
 
 ## Dependencies
-**Blocked by**: none
-**Blocks**: a follow-up implementation task, after the decision
-**Related tasks**: none
+**Blocked by**: none. This read-only investigation does not depend on completion of the separate Atmosphere Dust repair.
+**Blocks**: a separately scoped implementation task, only after Tracy makes the design decision and explicitly authorizes that follow-up.
+**Related tasks**: Atmosphere Dust repair is handled in a separate session on the shared application branch. Do not edit, stage, commit, or interfere with its files or work. Do not assume it is complete. Keep this task read-only.
 
 ## Workstream / Phase Context
 **Phase folder**: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/`
@@ -270,27 +309,30 @@ Only after the review gate above. Host git only, specific files only, never `git
 
 ---
 
-## Completion Report
-*Filled in by the implementing agent after completion*
+## Investigation Completion Report
+*Filled in by the investigating agent. Implementation and test-result fields are not applicable to this read-only task.*
 
 **Completed by**: [agent name]
 **Completion date**: YYYY-MM-DD
-**Final test result**: X examples, Y failures
-**Evidence basis:** [direct verification / review of pasted evidence / reported by agent / human assertion] — [one-line source or note when not direct verification]
+**Report path**: `projects/galaxyGame/summaries/[report filename].md`
+**Repository revision inspected**: [full HEAD SHA]
+**Working-tree state**: [clean / pre-existing changes observed; describe without modifying]
+**Evidence basis:** [direct source/Git inspection / supplied evidence / general framework documentation] — [brief source note]
 
-### What was changed
-- `[file]` — [description of change]
+### Questions resolved
+- [question] — [finding and evidence]
 
-### Issues discovered
-[Any problems found during implementation that weren't in the original task]
+### Unresolved questions and limitations
+- [question] — [why unresolved and what evidence/authorization is needed]
 
-### Follow-up tasks needed
-[Any new backlog items identified — do not create the files, just list them here]
+### Recommendation
+- [persisted / non-persisted / insufficient evidence] — [brief rationale]
 
-### Lessons learned
-[What worked, what didn't, what future tasks in this area should know]
+### Follow-up task needed
+[Describe a separately scoped implementation task if Tracy chooses an option. Do not create or dispatch it.]
 
----
+### Change-scope confirmation
+No application, schema, migration, test, factory, fixture, seed, data, or configuration files were changed. No tests or runtime checks were run.
 
 ## Handoff Summary
 *Filled in at end of session — one scannable line for next agent*
