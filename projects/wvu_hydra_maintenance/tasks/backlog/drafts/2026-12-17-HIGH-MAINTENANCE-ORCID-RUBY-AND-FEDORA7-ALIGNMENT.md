@@ -83,44 +83,74 @@ This task is a draft awaiting independent review and human final review. It is n
 
 Assess and address the remaining Ruby runtime and Fedora 6.4→7 compatibility blockers in `hydra_orcid` (openreg.lib.wvu.edu).
 
-This task covers the ORCID/OpenReg application only. Establish the current Ruby baseline and determine the appropriate alignment target using the verified WVU reference baseline. Separately identify and address concrete Fedora 6.4→7 breaking changes affecting this application. Do not infer that its Fedora integration, data, or runtime configuration matches USSWV or the five aligned applications.
+This task covers the ORCID/OpenReg application only. Establish the current Ruby baseline and determine the appropriate alignment target using the verified WVU reference baseline from the five already-aligned reference applications. Separately identify and address concrete Fedora 6.4→7 breaking changes affecting this application. Do not infer that its Fedora integration, data, or runtime configuration matches other applications or assume ORCID must migrate to PostgreSQL (database architecture must be established from ORCID's actual configuration, not from ACDA's).
 
 ## Guardrails
 
 - Treat these as legacy Hydra applications maintained only as needed to preserve service and support migration to WVU Knapsack (Hyku); do not broaden into modernization.
 - Inspect the actual application repository and deployed/runtime evidence. Distinguish checked-in configuration from deployed state; record unknowns rather than guessing.
-- Use Folklife/PEC and other aligned applications as comparison evidence, not as templates to copy blindly.
+- Use the five reference applications (Folklife, PEC, WVCP, Storer, Strother) as comparison evidence, not as templates to copy blindly. Do not assume all reference applications have identical configurations.
 - Keep Fedora 7 work focused on concrete Fedora 6.4→7 breaking changes present in this application. Do not conduct a generic Fedora 7 compatibility study.
-- Preserve application-specific packages, integrations, data, and deployment conventions unless a verified incompatibility requires a narrowly scoped change.
+- Preserve application-specific packages, integrations, data, and deployment conventions unless a verified incompatibility requires a narrowly scoped change. Do not assume ORCID must adopt PostgreSQL or other architectural patterns from sibling applications.
 - No production changes, deployment, destructive data operations, branch changes, commits, or pushes without explicit authorization.
 - Do not repeat the completed broad Hydra application inventory. This task is limited to the named application.
+
+## Application-Specific Note: Active-Fedora Gem Tracking Strategy
+
+**ORCID currently uses a different active-fedora gem source than other reference applications:**
+
+- **ORCID:** `github.com/samvera/active_fedora.git` branch `fedora6-cjcolvar-rebase` (tracks upstream Samvera repository)
+- **Other reference applications (USSWV, WVCP, Folklife, etc.):** `wvulibraries/active_fedora` fork, commit `9b5352009407a6254b9e3db408d2c9554efeaf55` (preserved snapshot of the same Samvera branch after it was merged and deleted upstream)
+
+**Investigation required:**
+
+1. Confirm whether ORCID's reliance on the live Samvera branch (versus the WVU-preserved fork) is intentional.
+2. Determine whether the two sources have diverged since the WVU fork snapshot was created. If Samvera's branch has received Fedora 7 compatibility updates beyond the snapshot, verify whether the WVU fork should be updated for consistency.
+3. Document the tracking strategy decision and any maintenance implications in the implementation handoff.
+4. Do not automatically migrate ORCID's gem source; validate that the upstream branch remains compatible and maintained before making a change decision.
 
 ## Required investigation and work
 
 1. Establish the repository baseline: default/working branch, commit, Ruby and Rails versions, Gemfile/lockfile state, Docker images, Compose configuration, Fedora/Solr versions, and relevant deployment configuration.
-2. Compare the application's Ruby/runtime configuration with the established WVU Hydra reference baseline. Identify the appropriate Ruby target and required gem/native-extension changes; do not assume the target solely from a sibling.
-3. Identify concrete Fedora 6.4→7 breaking changes affecting this application's configuration, client libraries, API usage, authentication, storage, or operational workflows. Tie each proposed change to code/configuration or reproducible evidence.
-4. Review Solr integration and dependency/classpath/configset assumptions only where relevant to the identified runtime changes. Validate against a working sibling where useful.
-5. Implement only the narrowly required, evidence-supported changes after documenting a safe local validation plan. If a required decision or external dependency is unresolved, stop at a clear finding and request direction rather than guessing.
-6. Run targeted local/container validation and record what was and was not tested. Do not claim deployment parity from a local build alone.
+2. Investigate the active-fedora gem tracking strategy: determine whether ORCID's reliance on the live Samvera branch (versus the WVU-preserved fork used by other applications) is intentional, and verify whether upstream changes (particularly Fedora 7 compatibility updates) exist beyond the WVU snapshot. Document the decision and any maintenance implications.
+3. Compare the application's Ruby/runtime configuration with the established WVU Hydra reference baseline from the five reference applications. Identify the appropriate Ruby target and required gem/native-extension changes; do not assume the target solely from a sibling.
+4. Identify concrete Fedora 6.4→7 breaking changes affecting this application's configuration, client libraries, API usage, authentication, storage, or operational workflows. Tie each proposed change to code/configuration or reproducible evidence.
+5. Review Solr integration and dependency/classpath/configset assumptions only where relevant to the identified runtime changes. Validate against a working sibling where useful.
+6. Establish ORCID's actual database architecture and deployment configuration; do not assume it must adopt patterns from other applications. Record any unknowns clearly.
+7. Implement only the narrowly required, evidence-supported changes after documenting a safe local validation plan. If a required decision or external dependency is unresolved, stop at a clear finding and request direction rather than guessing.
+8. Run targeted local/container validation and record what was and was not tested. Do not claim deployment parity from a local build alone.
 
 ## Acceptance criteria
 
 - The current repository and deployed runtime baselines are recorded with evidence.
-- The Ruby target and any required changes are justified against the application and reference baseline.
+- The active-fedora gem tracking strategy (live Samvera branch versus WVU-preserved fork) is investigated and documented, including whether upstream changes beyond the WVU snapshot are relevant to Fedora 7 compatibility.
+- The Ruby target and any required changes are justified against the application and reference baseline from the five reference applications.
 - Every Fedora 6.4→7 incompatibility addressed is tied to a verified application-specific cause; unresolved items are explicitly listed.
+- ORCID's actual database architecture and deployment configuration are established; assumptions imported from other applications are explicitly flagged as such.
 - Targeted container tests/smoke checks cover application boot, Fedora connectivity and core repository operations affected by the change, to the extent the local environment supports them.
 - Results and any deployment-only validation still required are documented.
 
 - All changes remain limited to this application and the approved runtime/Fedora compatibility scope.
 - No unverified production/deployment claims; no production operations performed.
-- Provide a concise evidence-based handoff listing changed files, tests/commands and results, remaining risks, and recommended next step.
+- Provide a concise evidence-based handoff listing changed files, tests/commands and results, tracking strategy decision, remaining risks, and recommended next step.
 
 ## Dependencies and related work
 
-- Shared reference findings: `projects/wvu_hydra_maintenance/reports/2026-12-16-folklife-solr-import-and-acda-runtime-findings.md` (use only relevant, verified comparisons).
+**Reference applications (five aligned implementations):**
+- Folklife (wvfolklife.lib.wvu.edu) — primary reference for Fedora 7, Solr 9.8.0 integration
+- PEC (Printed Ephemera Collection, pec.lib.wvu.edu) — Solr classpath/plugin reference from 2026-12-16 findings report
+- WVCP (hydra-wvcp) — peer Fedora 7 baseline
+- Storer (hydra_storer) — runtime reference [verify repository path and current state]
+- Strother (hydra_strother) — peer Fedora configuration reference
+
+**Reference findings and guidance:**
+- `projects/wvu_hydra_maintenance/reports/2026-12-16-folklife-solr-import-and-acda-runtime-findings.md` (use only relevant, verified comparisons; note that ACDA is architecturally distinct)
+
+**Coordination:**
 - The broad eight-application inventory is already complete; this task must not recreate it.
-- No dependency on changing the five already-aligned applications.
+- Two regular Hydra Heads remain (USSWV and ORCID); each has a parallel alignment task. Do not assume USSWV's findings apply to ORCID without verification.
+- ACDA is a separate architectural workstream (PostgreSQL-based); do not apply ACDA patterns to ORCID without explicit justification.
+- No dependency on changing the five reference applications or the WVU-preserved active-fedora fork unless unresolved Fedora 7 compatibility requires it.
 
 ## Human draft review checklist
 
