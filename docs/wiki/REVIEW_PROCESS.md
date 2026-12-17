@@ -19,9 +19,46 @@ For a draft task:
 3. Each reviewer must identify the exact task revision reviewed and the evidence actually available.
 4. A `REVISE` disposition sends the task back for correction. Update the task in place and record the findings and disposition. The reviewer re-checks only the listed mandatory corrections; once they pass, resume the project-specific sequence at the point its guide specifies. Do not automatically restart every earlier review stage unless the project guide explicitly requires that. A second failed targeted re-check is a `STOP` for human decision, as defined by the root review guide.
 5. A `GO` satisfies the technical-review gate only as defined by the current workflow. It is not itself authorization to promote, dispatch, implement, commit, push, or deploy.
-6. The human-controlled final readiness and promotion process remains separate from independent technical review.
+6. The human-controlled final readiness and promotion process remains separate from independent technical review. The final-pass handoff is the human's authorization for the designated checker to promote on PASS; reviewer GO alone is not.
 
 The current reviewer lineup and any task-specific exception belong in the task's review history or handoff, not in this general knowledge page.
+
+## 2.1 Draft task final-readiness and promotion workflow
+
+This is the standard cross-project lifecycle. Project-specific task roots may differ; preserve the layout documented by that project's guidance. The operational authority remains `rules/GUARDRAILS.md`, `HUMAN_WORKFLOW_GUIDE.md`, and [`docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`](../reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md). This wiki section explains the expected sequence and why each stage exists.
+
+### A. Draft and independent review
+
+1. Create the task in the project's `tasks/backlog/drafts/` directory with `status: draft` (unless the project has a documented equivalent layout).
+2. Keep the task at that draft location throughout independent reviews, requested revisions, targeted re-checks, and the human's final review. Do not move it early or rewrite its dispatch paths prematurely.
+3. The human selects the reviewers and review order appropriate to the task, risk, and actual agent capabilities/access. Reviewers inspect an identified revision and record evidence and a clear disposition. A `REVISE` returns the same draft for correction; a reviewer `GO` completes only that review responsibility. It does not authorize promotion or implementation.
+4. Incorporate all mandatory review findings into the draft and verify the corrections. Preserve reviewer reports, dispositions, and revision history in the project's established review records; do not make the implementation task carry a redundant review chronology.
+
+### B. Human final review and authorization
+
+5. The human reviews the consolidated, revised task and its review outcomes. If more work is needed, the task remains a draft and returns for revision or review.
+6. When satisfied, the human sends the exact revised draft to the designated final checker using the canonical final-promotion prompt. **Sending that final-pass handoff is explicit authorization to complete the final readiness check and promote this task if it passes.** It is not a request for another readiness report followed by another approval. No second approval is required after a successful check.
+
+### C. Designated final check
+
+7. The final checker must have direct access to the `agent-tasks` checkout and the relevant project repository, or an equivalent environment capable of verifying the required repository evidence. The role is capability-based; Qwen is commonly used but is not a mandatory model or provider.
+8. Read the task, applicable project guidance, completed review records, and canonical promotion instructions. Confirm the task is still at the stated draft path, its status is `draft`, and the proposed destination is valid.
+9. Complete the task's final-readiness checklist. The checker owns this record: inspect each item against direct evidence and check every box that is verified, even if the task author left it unchecked. **Unchecked boxes are pending final-check work, not blockers by themselves.** Human authorization or reviewer GO does not prove a criterion passes; evidence does.
+10. Verify required independent review coverage and that mandatory findings are resolved. Check concrete repository paths, referenced project documentation, dependencies, and any required workstream/phase README against the current checkout. Correct safe, in-scope task/path/readiness defects and re-verify them. Do not repeat the independent technical review or expand the task's approved scope.
+11. Stop only for a genuine substantive blocker: missing required review coverage or disposition, a failed criterion, essential evidence that cannot be verified, a contradictory repository state, or an invalid/undocumented destination. Leave the task in drafts, keep failed boxes unchecked, and report the precise evidence gap. Do not stop merely because the checklist began unchecked, and do not ask for the same final approval again.
+
+### D. Promotion on PASS
+
+12. Use `tasks/backlog/current/` as the default destination. A different workstream/phase folder is allowed only when it already exists and its README/project guidance defines its purpose, prerequisites, dependencies, and dispatch sequence. Never invent a new destination folder during promotion.
+13. Before moving, curate the task for implementation: incorporate implementation-relevant review conclusions into the technical instructions and acceptance criteria; remove draft-only notes and reviewer-by-reviewer narrative; preserve the complete audit trail in the existing review records. Do not discard the only copy of review evidence.
+14. Move the existing file with `git mv` from drafts to the approved destination, preserving its filename. Change YAML `status: draft` to `status: backlog`. Update the task's self-paths, dispatch paths/commands, links, indexes, and any other location-dependent references affected by the move. Preserve approved technical scope.
+15. Verify the source path no longer exists, the destination is tracked and contains the task, the status is `backlog`, all required readiness boxes are complete, and exactly one copy of that filename exists under the project's task tree. Report the final path and verification evidence.
+
+### E. Boundary after promotion
+
+Promotion places a reviewed task in the approved backlog; it does not start implementation. Dispatch is a separate lifecycle transition, normally performed under the project's dispatch procedure: move the task from its approved backlog location to `tasks/active/`, change `status: backlog` to `status: active`, and verify the move before implementation begins. Do not implement, dispatch, create branches, commit, push, or deploy as part of final promotion unless separately authorized.
+
+**Operating principle:** reviewers review; the human authorizes the final pass; the designated checker completes the evidence-backed readiness record and promotes on PASS. The task stays in drafts only when a real gate remains unresolved.
 
 ## 3. Evidence and access lessons
 
