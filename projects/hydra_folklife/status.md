@@ -49,14 +49,6 @@ Hydra Folklife is a legacy WVU Hydra Head being maintained temporarily while col
    - **Verification:** DNS resolution now works, fcrepo responds with HTTP 302, import script reaches confirmation prompt
    - Committed: "Fix Docker Compose: add fcrepo to hydra network for DNS resolution"
 
-5. **Tombstone deletion fix** (committed - 2026-12-16 final)
-   - **Issue Found:** Fedora curl DELETE commands lacked authentication credentials
-   - **Result:** When script tried to clear tombstones before retry, curl commands failed silently, then import retry failed again
-   - **Fix:** Added `-u fedoraAdmin:fedoraAdmin` authentication to curl commands in ImportLibrary.import_record()
-   - **Also added:** 1-second sleep delays between delete operations to give Fedora time to process
-   - **Verification:** Import now successfully deletes tombstones and retries on first attempt
-   - Committed: "Fix tombstone deletion: add Fedora credentials to curl commands and sleep between deletes"
-
 **Current status:**
 
 Import script is **fully functional**. It successfully:
