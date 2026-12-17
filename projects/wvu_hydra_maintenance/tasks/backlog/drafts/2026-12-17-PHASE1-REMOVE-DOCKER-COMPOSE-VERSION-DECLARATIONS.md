@@ -1,4 +1,4 @@
-# Phase 1: Remove Docker Compose Version Declarations (7 Active Apps)
+# Phase 1: Remove Docker Compose Version Declarations (8 Active Apps)
 
 **Status:** DRAFT (awaiting Phase 1 approval)  
 **Type:** Implementation Task  
@@ -10,9 +10,9 @@
 
 ## Objective
 
-Remove deprecated `version:` field from docker-compose files across the 7 active, non-migrated WVU Hydra applications. This aligns with Docker Compose 2.0+ best practices and matches hydra_folklife reference configuration.
+Remove deprecated `version:` field from docker-compose files across the 8 active, non-migrated WVU Hydra applications. This aligns with Docker Compose 2.0+ best practices and matches hydra_folklife reference configuration.
 
-## Scope: 7 Active Applications
+## Scope: 8 Active Applications
 
 **Applications to update:**
 1. hydra_folklife (wvfolklife.lib.wvu.edu)
@@ -20,8 +20,9 @@ Remove deprecated `version:` field from docker-compose files across the 7 active
 3. hydra-wvcp (wvcp.lib.wvu.edu / onview)
 4. hydra-storer (storercollege.lib.wvu.edu)
 5. hydra_strother (strother.lib.wvu.edu)
-6. hydra-usswv (usswv.lib.wvu.edu)
-7. hydra_orcid (openreg.lib.wvu.edu)
+6. hydra_acda_portal_public (ACDA Portal — Blacklight conversion in progress)
+7. hydra-usswv (usswv.lib.wvu.edu)
+8. hydra_orcid (openreg.lib.wvu.edu)
 
 ## Background
 
@@ -72,13 +73,14 @@ No functional testing needed (this is configuration cleanup only).
 
 ## Checklist
 
-### 7 Active Applications
+### 8 Active Applications
 
 - [ ] hydra_folklife
 - [ ] hydra-pec
 - [ ] hydra-wvcp
 - [ ] hydra-storer
 - [ ] hydra_strother
+- [ ] hydra_acda_portal_public
 - [ ] hydra-usswv
 - [ ] hydra_orcid
 

@@ -1,4 +1,4 @@
-# Phase 2: Validate Reference Applications (5 of 7 Already Aligned)
+# Phase 2: Validate Reference Applications (5 of 8 Already Aligned)
 
 **Status:** DRAFT (awaiting Phase 1 + stakeholder approval)  
 **Type:** Validation & Documentation Task  
@@ -10,7 +10,7 @@
 
 ## Objective
 
-Formally validate that 5 of the 7 active WVU Hydra applications match or exceed the reference hydra_folklife maintenance baseline, establish them as known-good implementations, and document any divergences.
+Formally validate that 5 of the 8 active WVU Hydra applications match or exceed the reference hydra_folklife maintenance baseline, establish them as known-good implementations, and document any divergences.
 
 ## Context
 
@@ -24,6 +24,9 @@ Five applications are confirmed to be on (or very close to) the hydra_folklife r
 **Two applications need upgrades (Phase 3):**
 - **hydra-usswv** (Ruby 3.4.3 → 3.4.13, Fedora 6.4.0 → 7-tomcat10)
 - **hydra_orcid** (Ruby 3.4.3 → 3.4.13, Fedora 6.4.0 → 7-tomcat10)
+
+**One application needs Ruby only (potential Phase 2.5):**
+- **hydra_acda_portal_public** (Ruby 3.3.14 → 3.4.13; Fedora 7-tomcat10✓, Solr 9.8.0✓, Postgres 16-alpine✓)
 
 ## Validation Checklist
 

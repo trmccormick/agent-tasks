@@ -9,7 +9,7 @@
 
 Establish and maintain a sustainable maintenance plan for the 7 active, non-migrated WVU Hydra Head applications, based on the Folklife maintenance work (Ruby 3.4 + Fedora 7 alignment). Coordinate backport recommendations, track implementation, and ensure consistent infrastructure across all applications.
 
-## Scope: 7 Active Applications
+## Scope: 8 Active Applications
 
 **Applications in this maintenance plan:**
 1. hydra_folklife (wvfolklife.lib.wvu.edu) — reference implementation
@@ -17,10 +17,11 @@ Establish and maintain a sustainable maintenance plan for the 7 active, non-migr
 3. hydra-wvcp (wvcp.lib.wvu.edu / onview)
 4. hydra-storer (storercollege.lib.wvu.edu)
 5. hydra_strother (strother.lib.wvu.edu)
-6. hydra-usswv (usswv.lib.wvu.edu)
-7. hydra_orcid (openreg.lib.wvu.edu)
+6. hydra_acda_portal_public (ACDA Portal — Blacklight conversion in progress)
+7. hydra-usswv (usswv.lib.wvu.edu)
+8. hydra_orcid (openreg.lib.wvu.edu)
 
-**Other 25+ applications:** Archived or migrated to Hyku (not in scope)
+**Other 24+ applications:** Archived or migrated to Hyku (not in scope)
 
 ## Deliverables from Investigation
 

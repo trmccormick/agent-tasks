@@ -4,18 +4,19 @@ Shared inventory, cross-application maintenance findings, and reusable operation
 
 ## Current Status (2026-12-17)
 
-**Scope Clarified:** 7 active, non-migrated Hydra applications identified (all others have been redirected to Hyku):
+**Scope Clarified:** 8 active, non-migrated Hydra applications identified (all others have been redirected to Hyku):
+- **wvfolklife.lib.wvu.edu** (hydra_folklife) — reference implementation
 - **pec.lib.wvu.edu** (hydra-pec)
 - **wvcp.lib.wvu.edu / onview** (hydra-wvcp)
 - **storercollege.lib.wvu.edu** (hydra-storer)
-- **wvfolklife.lib.wvu.edu** (hydra_folklife) — reference implementation
 - **strother.lib.wvu.edu** (hydra_strother)
+- **ACDA Portal** (hydra_acda_portal_public) — Blacklight conversion in progress
 - **usswv.lib.wvu.edu** (hydra-usswv)
 - **openreg.lib.wvu.edu** (hydra_orcid)
 
-**Investigation Complete:** All 7 applications inventoried; Folklife maintenance analyzed; targeted backport plan established.
+**Investigation Complete:** All 8 applications inventoried; Folklife maintenance analyzed; targeted backport plan established.
 
-**Good News:** 5 of 7 apps already match the Folklife reference (Ruby 3.4.13 + Fedora 7-tomcat10 + Solr 9.8.0). Only 2 apps need upgrades.
+**Good News:** 5 of 8 apps already match the Folklife reference (Ruby 3.4.13 + Fedora 7-tomcat10 + Solr 9.8.0). 1 app needs Ruby only. Only 2 apps need major upgrades (Fedora 6.4.0 → 7).
 
 **Next Action:** Approve Phase 1–2 work (remove version declarations, validate reference apps).
 

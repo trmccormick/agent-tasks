@@ -25,25 +25,19 @@
 ### Complete Initial Discovery
 - **32 directories** matching `hydra*` or `wvu_hydra_template` identified
 - **31 git repositories** (hydra-wvcp-1 not a git repo)
-- **28 archived/migrated applications** (redirected to Hyku or intentionally retired)
-- **7 active applications** (this maintenance plan)
+- **24 archived/migrated applications** (redirected to Hyku or intentionally retired)
+- **8 active applications** (this maintenance plan)
 
 ### Repository Inventory
 See: [projects/wvu_hydra_maintenance/REPOSITORY_INVENTORY.md](projects/wvu_hydra_maintenance/REPOSITORY_INVENTORY.md)
 
 **High-priority applications (match Folklife):**
-- hydra-pec, hydra-wvcp, hydra-storer, hydra_strother
+- hydra_folklife (reference implementation)
+- hydra-pec, hydra-wvcp, hydra-storer, hydra_strother (match reference state)
+- hydra_acda_portal_public (Blacklight conversion in progress; Ruby 3.3.14 → 3.4.13)
+- hydra-usswv, hydra_orcid (need Fedora 6.4.0 → 7 migration)
 
-**Secondary priority (patch updates only):**
-- hydra-gbe, hydra-holt, hydra-ptp, hydra-rahall
-
-**Medium priority (minor upgrades needed):**
-- 10+ applications with Ruby 3.3.x and/or Fedora 6.4.0
-
-**Special cases (need investigation):**
-- hydra_acda_portal (non-standard Ruby 3.7)
-- hydra-rockefeller-1 (unclear status)
-- hydra_byrd, hydra_acda_portal, etc. (incomplete data)
+**All other 24+ applications:** Archived or redirected to Hyku (not in scope)
 
 ---
 
@@ -313,14 +307,14 @@ New project structure created: [projects/wvu_hydra_maintenance/](projects/wvu_hy
 ## 11. Deliverables Summary
 
 ### Completed
-✓ Identified 7 active, non-migrated Hydra applications (all others in Hyku)  
-✓ Git state for all 7 repositories (branches, commits, working-tree status)  
+✓ Identified 8 active, non-migrated Hydra applications (all others in Hyku)  
+✓ Git state for all 8 repositories (branches, commits, working-tree status)  
 ✓ Dependency and runtime comparison (Ruby, Rails, Fedora, Solr, Postgres versions)  
 ✓ Folklife maintenance work analysis (5 key commits, breaking changes, backport categories)  
 ✓ Application-by-application comparison against Folklife reference  
 ✓ Working-tree and remote state assessment (which apps can safely pull updates)  
-✓ **Key Finding:** 5 of 7 apps already match Folklife reference (Ruby 3.4.13 + Fedora 7-tomcat10)  
-✓ **Key Finding:** Only 2 apps need upgrades (hydra-usswv, hydra_orcid)  
+✓ **Key Finding:** 5 of 8 apps already match Folklife reference (Ruby 3.4.13 + Fedora 7-tomcat10)  
+✓ **Key Finding:** 1 app needs Ruby only (hydra_acda_portal_public); 2 apps need multiple upgrades (hydra-usswv, hydra_orcid)  
 ✓ Prioritized 3-phase plan (foundation → validation → targeted upgrades)  
 ✓ Project tracking structure in agent-tasks (inventory, recommendations, draft tasks)  
 
