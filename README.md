@@ -19,7 +19,8 @@
 3. Confirm the actual tools, repository/local access, branch, and evidence available in this session. Never assume access from a model name.
 4. Check the current project wiki/docs and status before planning or implementation; update authoritative documentation when verified decisions or technical facts change.
 5. Keep actionable work in the appropriate backlog until the human dispatches it. Move to `active/` only when execution actually starts.
-6. Perform only the authorized work, verify claims, preserve useful details, and record a concise handoff.
+6. Before composing any agent handoff or dispatch, follow the template-first procedure in `prompts/README.md` and GUARDRAILS Rule 31; retrieve and adapt the existing canonical template rather than improvising.
+7. Perform only the authorized work, verify claims, preserve useful details, and record a concise handoff.
 
 **This keeps you targeted and prevents scope creep.**
 
