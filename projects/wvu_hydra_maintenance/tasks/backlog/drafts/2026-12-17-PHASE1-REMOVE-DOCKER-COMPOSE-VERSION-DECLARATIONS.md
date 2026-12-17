@@ -12,6 +12,16 @@
 
 Remove deprecated `version:` field from docker-compose files across the 8 active, non-migrated WVU Hydra applications. This aligns with Docker Compose 2.0+ best practices and matches hydra_folklife reference configuration.
 
+## Coordination Note: ACDA Portal
+
+**ACDA Portal (hydra_acda_portal_public)** is part of this Phase 1 scope. However, ACDA has its own active modernization work (Rails 7 security audit, Bulkrax upgrade, PostgreSQL migration). 
+
+**Two options:**
+1. **Coordinate with ACDA's work:** ACDA's docker-compose cleanup can be bundled into ACDA's feature branches (Sequence 2+) rather than done as a separate Phase 1 task. This avoids competing PRs and keeps related infrastructure changes together.
+2. **Do separately:** If ACDA work is deferred or running in parallel, Phase 1 can include ACDA's docker-compose cleanup independently.
+
+**Default recommendation:** Bundle ACDA's docker-compose cleanup with Sequence 2 (Rails 7 audit) or Sequence 3 (branch reconciliation) to minimize churn and PR conflicts.
+
 ## Scope: 8 Active Applications
 
 **Applications to update:**

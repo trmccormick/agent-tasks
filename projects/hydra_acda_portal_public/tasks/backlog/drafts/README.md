@@ -17,6 +17,7 @@ This README is the sequencing authority for the draft tasks in this directory. R
 - ACDA's Hydra maintenance scope: Align Ruby 3.3.14 → 3.4.13, infrastructure versions, and docker-compose configuration with other 8 apps
 - ACDA's project sequence: Proceed with Rails 7 audit (Sequence 2), Bulkrax upgrade (Sequence 4.3), and PostgreSQL migration in ACDA-specific order
 - **No conflict:** Hydra maintenance work (remove version declarations, validate reference state) can proceed in parallel with ACDA's modernization
+- **Important:** When updating ACDA (any sequence), remove deprecated `version:` field from `docker-compose.yml` as part of Phase 1 cleanup. This aligns with Hydra-wide Phase 1 work (1–2 days, all 8 apps) but can be included in feature branches for Sequence 2+.
 - **Bulkrax opportunity:** PR samvera/bulkrax#1293 (non-Hyrax support) is now merged, enabling v8 → v10 upgrade. Ruby 3.4.13 must be verified in production before proceeding.
 - See Outstanding Questions #1 in HYDRA_MAINTENANCE_FINDINGS_2026-12-17.md for full coordination strategy
 

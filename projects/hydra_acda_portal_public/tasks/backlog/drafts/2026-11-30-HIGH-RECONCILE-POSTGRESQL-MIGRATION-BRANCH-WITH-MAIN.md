@@ -28,6 +28,7 @@ Earlier divergence figures are historical only and must not be reused. The immed
 2. Compare `feature/postgres-migration` against both `develop` and `main`; review commits unique to each branch and changed files.
 3. Identify changes on `develop` since the migration branch diverged, including the Ruby runtime and subsequent Rails 7 dependency work. Determine the appropriate integration target and whether any changes conflict with migration work.
 4. Audit Gemfile/lockfile, Docker Compose, model/factory, jobs, routes/controllers, specs, and migration tasks.
+   - **Docker Compose note (Hydra Phase 1 coordination):** When auditing `docker-compose.yml`, confirm it contains deprecated `version:` field and note it for removal. This aligns with WVU Hydra maintenance Phase 1 work (all 8 apps). Can be included in reconciliation PR or handled separately in Sequence 2 audit task.
 5. Propose a reconciliation plan for Tracy's approval. Do not execute the merge/rebase as part of the audit task.
 6. Run targeted tests and boot checks after reconciliation.
 7. Report any behavior regressions and unresolved conflicts.
