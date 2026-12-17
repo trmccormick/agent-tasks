@@ -117,9 +117,10 @@ The final local planning agent performs **administrative finalization and promot
 1. Confirm the latest required GO dispositions and human final-pass authorization are recorded. Reconcile the latest applicable results: a later GO or targeted re-check that resolves an earlier REVISE supersedes that earlier disposition. Do not restart reviews or treat old REVISE results as current blockers.
 2. Complete the task's own final-readiness checklist and required checkboxes using the completed review findings and evidence already recorded. Do not repeat technical/specification review, re-audit the implementation/codebase, or rerun reviewer checklists. Stop only for a specific genuinely unresolved readiness item or missing approval gate.
 3. Verify the exact draft source path, that the file exists and is tracked, the intended destination follows the project's documented task layout, the destination directory exists, and no conflicting destination file exists.
-4. Update only promotion-related content: YAML `status: draft` to `status: backlog`, task self-paths and commands that must refer to the promoted location, and draft-only notes that no longer apply. Preserve the approved technical content and scope.
-5. Use `git mv` to move the file to the approved destination, preserving its filename. Do not move it to `active/`.
-6. Verify the source path no longer exists, the destination exists and is tracked, exactly one copy exists in the project's task tree, the status is `backlog`, and all required readiness boxes are complete. Report the exact paths and concise verification evidence.
+4. **Clean the task's content as part of promotion, before moving it.** The draft may contain extensive reviewer feedback because that material is useful during review; the promoted task is for the implementation agent. Keep the problem, technical context, approved scope, constraints, required steps, dependencies, acceptance criteria, and implementation-relevant conclusions. Incorporate any reviewer finding that materially changes the work into the appropriate technical section. Remove reviewer-by-reviewer narratives, round histories, disposition tables, resolved disagreements, reviewer checklists, review-process instructions, and draft progress notes that no longer affect implementation. Preserve the full audit trail in the project's existing review records (such as `NEEDS_REVIEW.md` or its designated archive). If the draft contains the only copy of substantive review evidence, transfer it to the appropriate existing review record before removing it; never silently lose the only copy or create a competing review-history document. Retain a concise promotion record only if the project template requires one.
+5. Update promotion metadata and references: YAML `status: draft` to `status: backlog`, task self-paths and commands that must refer to the promoted location, and any remaining draft-only notes. Preserve the approved technical content and scope.
+6. Use `git mv` to move the file to the approved destination, preserving its filename. Do not move it to `active/`.
+7. Verify the source path no longer exists, the destination exists and is tracked, exactly one copy exists in the project's task tree, the status is `backlog`, all required readiness boxes are complete, and no reviewer-only narrative remains in the promoted task. Report the exact paths and concise verification evidence.
 
 Do not repeat work already completed by reviewers or dispatch additional reviewers merely to demonstrate activity. If a real gate or specific readiness item remains unresolved, leave the task in drafts and report that precise blocker. Otherwise complete the move immediately; do not ask for another approval.
 
@@ -177,8 +178,7 @@ The human's final-pass handoff authorizes this specific safety-check and promoti
 - This bypasses the review gate and violates workflow authority
 
 ✅ **DO THIS INSTEAD:**
-- Create draft task → commit and push when the human tells you to → stop and wait
-- The human's final-pass handoff to the designated checker authorizes promotion on PASS. The checker verifies readiness and performs the move; no second approval is required. A reviewer GO alone does not authorize promotion.
+- Create draft task → commit and push when the human tells you to → stop and wait- The human's final-pass handoff to the designated checker authorizes promotion on PASS. The checker verifies readiness and performs the move; no second approval is required. A reviewer GO alone does not authorize promotion.
 
 **Rationale**: Independent review catches scope creep, contradictions, and misaligned assumptions before implementation begins.
 
@@ -357,7 +357,6 @@ Before planning work, ask the human:
 
 2. **"Any known blockers or carryover from last session?"**
    - Helps you prioritize and avoid repeated stalls
-
 Once you have answers, you can make smart routing decisions.
 
 ---
