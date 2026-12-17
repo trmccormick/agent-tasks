@@ -162,7 +162,7 @@ These are reference applications, not a claim that all five have identical or fu
 - ACDA is a separate architectural workstream (PostgreSQL-based); do not apply ACDA patterns to ORCID without explicit justification.
 - No dependency on changing the five reference applications or the WVU-preserved active-fedora fork unless unresolved Fedora 7 compatibility requires it.
 
-## Human draft review checklist
+## 📝 HUMAN DRAFT REVIEW CHECKLIST
 
 - [ ] Scope is limited to the named application and its verified runtime/Fedora blockers.
 - [ ] Acceptance criteria are measurable and testable.
