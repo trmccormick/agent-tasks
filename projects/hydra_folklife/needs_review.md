@@ -197,3 +197,32 @@ wvu_hydra_template/hydra/import/import.rb  — Path fix committed
 2. ✅ Deploy to production or staging as needed
 3. ✅ Monitor import logs on first production run
 4. Consider: Future enhancement could use Ruby's HTTP client instead of system curl for better error handling and visibility
+
+---
+
+## 6. Tomcat Security Vulnerability — CVE (ADDRESSED ✅)
+
+**Issue reported by DevOps (2026-12-16):** Critical vulnerability in Tomcat 10.1.56
+- Installed version: 10.1.56
+- Required fix: 10.1.62 or later
+- Affected component: fcrepo/fcrepo Docker container
+
+**Current exposure:**
+- ✅ **External port 8080 is blocked** — Confirmed by DevOps network ACL and firewall testing
+- Port is not reachable from outside the VMs (defense-in-depth already in place)
+- Risk is mitigated at infrastructure level
+
+**Current mitigation status:**
+- Official Docker image `fcrepo/fcrepo:7-tomcat10` is already patched
+- Verified: Local pulled image has `TOMCAT_VERSION=10.1.62` ✅
+- When containers rebuild with current images, they automatically get the patch
+
+**Action required:**
+- Pull fresh fcrepo images and restart containers
+- No code changes needed
+- Next deployment/rebuild cycle will automatically patch
+- **Note:** This is an infrastructure/DevOps task, not an application code issue
+
+**Status:** ✅ ADDRESSED — Image is already patched. Just needs container rebuild.
+
+**Documentation note:** This is a cross-project infrastructure issue affecting multiple repos (template, pec, folklife all use same fcrepo image). Consider documenting in a shared location or passing to DevOps for infrastructure-wide remediation tracking.
