@@ -1,4 +1,4 @@
-# WVU Hydra Maintenance Planning & Coordination
+# WVU Hydra Maintenance Planning & Coordination (7 Active Applications)
 
 **Status:** DRAFT (awaiting review)  
 **Type:** Coordinating Task  
@@ -7,71 +7,56 @@
 
 ## Objective
 
-Establish and maintain a sustainable cross-application maintenance plan for WVU's Hydra Head applications, based on the Folklife maintenance work (Ruby 3.4 + Fedora 7 alignment). Coordinate backport recommendations, track implementation, and prevent divergence.
+Establish and maintain a sustainable maintenance plan for the 7 active, non-migrated WVU Hydra Head applications, based on the Folklife maintenance work (Ruby 3.4 + Fedora 7 alignment). Coordinate backport recommendations, track implementation, and ensure consistent infrastructure across all applications.
 
-## Context
+## Scope: 7 Active Applications
 
-The hydra_folklife project recently completed a significant maintenance pass on `maintenance/ruby-3.4-runtime-alignment` branch, upgrading:
-- Ruby 3.3.5 → 3.4.13
-- Fedora 6.4.0 → 7-tomcat10
-- Solr 9.5.0 → 9.8.0
-- Postgres 15/16-alpine
-- Supporting infrastructure (jemalloc, ImageMagick, docker-compose config)
+**Applications in this maintenance plan:**
+1. hydra_folklife (wvfolklife.lib.wvu.edu) — reference implementation
+2. hydra-pec (pec.lib.wvu.edu)
+3. hydra-wvcp (wvcp.lib.wvu.edu / onview)
+4. hydra-storer (storercollege.lib.wvu.edu)
+5. hydra_strother (strother.lib.wvu.edu)
+6. hydra-usswv (usswv.lib.wvu.edu)
+7. hydra_orcid (openreg.lib.wvu.edu)
 
-**Key finding:** 28 WVU Hydra applications are on varying versions of these dependencies. A systematic backport plan is needed to prevent security/compatibility gaps and to establish a sustainable maintenance rhythm.
+**Other 25+ applications:** Archived or migrated to Hyku (not in scope)
 
 ## Deliverables from Investigation
 
 1. ✓ **Repository Inventory** ([REPOSITORY_INVENTORY.md](../REPOSITORY_INVENTORY.md))
-   - All 32 hydra* repositories catalogued
+   - All 32 hydra* repositories catalogued; 7 active, non-migrated applications identified
    - Git state (branches, commits, working-tree status)
    - Dependency/runtime versions for all apps
    - Remote state and safe update opportunities identified
+   - **Key finding:** 5 of 7 apps already match Folklife reference
 
 2. ✓ **Backport Recommendations** ([BACKPORT_RECOMMENDATIONS.md](../BACKPORT_RECOMMENDATIONS.md))
    - Folklife maintenance commits analyzed
-   - Backport categories and priorities established
-   - 5-phase implementation sequence
+   - Backport categories and priorities established (now focused on 7 apps)
+   - Simplified 3-phase implementation sequence
    - Per-application decision framework
 
-3. ✓ **Outstanding Questions** (embedded in BACKPORT_RECOMMENDATIONS.md)
-   - ACDA Portal independence
-   - hydra-rockefeller-1 status
-   - hydra_byrd deployment
-   - Others requiring stakeholder input
-
-## Plan: 5-Phase Backport Sequence
+## Plan: 3-Phase Backport Sequence (Revised)
 
 ### Phase 1: Foundation (Immediate, Low Risk)
-- Remove Docker Compose version declarations (all 28 apps)
+- Remove Docker Compose version declarations (all 7 apps)
 - Establish baseline documentation
 - **Duration:** 1–2 days
 - **Complexity:** Very Low
 
 ### Phase 2: Reference Application Validation (1–2 weeks)
-- Verify 4 apps match Folklife reference (hydra-pec, hydra-wvcp, hydra-storer, hydra_strother)
+- Verify 5 apps already match Folklife reference (hydra_folklife, hydra-pec, hydra-wvcp, hydra-storer, hydra_strother)
 - Establish them as known-good baselines
 - Document any divergences
 - **Duration:** 1 week
 - **Complexity:** Low–Medium
 
-### Phase 3: Patch Upgrades (2–3 weeks)
-- Ruby 3.4.3 → 3.4.13 and Fedora 6.5.1 → 7 for 4 apps
-- **Duration:** 2–3 weeks
-- **Complexity:** Medium
-
-### Phase 4: Minor Upgrades (4–6 weeks)
-- Ruby 3.3.x → 3.4.13 and Fedora 6.4.0 → 7 for 10+ apps
-- Requires Gemfile.lock audit
-- **Duration:** 4–6 weeks
-- **Complexity:** High
-
-### Phase 5: Investigation & Special Cases (Varies)
-- ACDA Portal architecture review
-- hydra-rockefeller-1 status clarification
-- Incomplete-data apps reviewed
-- **Duration:** 1–2 weeks
-- **Complexity:** Varies
+### Phase 3: Targeted Upgrades (2–4 weeks)
+- Upgrade 2 apps (hydra-usswv, hydra_orcid): Ruby 3.4.3 → 3.4.13 and Fedora 6.4.0 → 7-tomcat10
+- Requires Gemfile.lock audit and comprehensive testing
+- **Duration:** 2–4 weeks
+- **Complexity:** Medium–High
 
 ## Coordination Points
 

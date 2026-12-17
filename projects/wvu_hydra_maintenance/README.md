@@ -4,9 +4,20 @@ Shared inventory, cross-application maintenance findings, and reusable operation
 
 ## Current Status (2026-12-17)
 
-**Investigation Complete:** All 32 hydra* repositories catalogued; 28 active Hydra Head applications inventoried; Folklife maintenance analyzed; backport recommendations established.
+**Scope Clarified:** 7 active, non-migrated Hydra applications identified (all others have been redirected to Hyku):
+- **pec.lib.wvu.edu** (hydra-pec)
+- **wvcp.lib.wvu.edu / onview** (hydra-wvcp)
+- **storercollege.lib.wvu.edu** (hydra-storer)
+- **wvfolklife.lib.wvu.edu** (hydra_folklife) — reference implementation
+- **strother.lib.wvu.edu** (hydra_strother)
+- **usswv.lib.wvu.edu** (hydra-usswv)
+- **openreg.lib.wvu.edu** (hydra_orcid)
 
-**Next Action:** Review outstanding questions and approve Phase 1–2 work (see BACKPORT_RECOMMENDATIONS.md).
+**Investigation Complete:** All 7 applications inventoried; Folklife maintenance analyzed; targeted backport plan established.
+
+**Good News:** 5 of 7 apps already match the Folklife reference (Ruby 3.4.13 + Fedora 7-tomcat10 + Solr 9.8.0). Only 2 apps need upgrades.
+
+**Next Action:** Approve Phase 1–2 work (remove version declarations, validate reference apps).
 
 ## Scope
 
@@ -29,26 +40,27 @@ Shared inventory, cross-application maintenance findings, and reusable operation
   - `completed/` — Finished tasks
 - `reports/` — Dated cross-application findings and incident reports
 
-## Maintenance Phases (Proposed)
+## Maintenance Phases (Revised: 7 Active Apps)
 
 | Phase | Scope | Duration | Complexity | Status |
 |---|---|---|---|---|
-| **1** | Remove version declarations (all 28 apps) | 1–2 days | Very Low | DRAFT task created |
-| **2** | Validate reference apps (4 apps) | 1 week | Low–Medium | DRAFT task created |
-| **3** | Patch upgrades: Ruby 3.4.3→3.4.13 + Fedora 6.5→7 (4 apps) | 2–3 weeks | Medium | Awaiting Phase 2 approval |
-| **4** | Minor upgrades: Ruby 3.3→3.4 + Fedora 6.4→7 (10+ apps) | 4–6 weeks | High | Awaiting Phase 1–2 completion |
-| **5** | Investigation: ACDA Portal, hydra-rockefeller-1, etc. | 1–2 weeks | Varies | Awaiting stakeholder decisions |
+| **1** | Remove version declarations (7 apps) | 1–2 days | Very Low | DRAFT task created |
+| **2** | Validate reference apps (5 of 7 already aligned) | 1 week | Low–Medium | DRAFT task created |
+| **3** | Upgrade 2 apps (usswv, orcid): Ruby 3.4.3→13 + Fedora 6.4→7 | 2–4 weeks | Medium–High | Awaiting Phase 2 approval |
 
-## Key Findings
+## Key Findings (Active Applications)
 
 **Reference State (hydra_folklife maintenance/ruby-3.4-runtime-alignment):**
 - Ruby 3.4.13, Rails ~> 7.0.8, Postgres 16-alpine, Fedora 7-tomcat10, Solr 9.8.0
 
-**Application Alignment:**
-- **4 apps match reference** (hydra-pec, hydra-wvcp, hydra-storer, hydra_strother)
-- **4 apps close (patch updates only)** (hydra-gbe, hydra-holt, hydra-ptp, hydra-rahall)
-- **10+ apps need minor upgrades** (Ruby 3.3→3.4, Fedora 6.4→7)
-- **Multiple apps have unclear status** (incomplete data, special architecture)
+**Application Alignment (7 Active Apps):**
+- **5 apps already on target** ✓ (hydra_folklife, hydra-pec, hydra-wvcp, hydra-storer, hydra_strother)
+  - Ruby 3.4.13, Fedora 7-tomcat10, Solr 9.8.0
+  - Ready for formal validation and testing
+- **2 apps need upgrades** ⚠ (hydra-usswv, hydra_orcid)
+  - Ruby 3.4.3 → 3.4.13 (patch)
+  - Fedora 6.4.0 → 7-tomcat10 (major; breaking changes)
+  - Solr 9.5.0 → 9.8.0 (minor)
 
 **Outstanding Questions:**
 1. Is hydra_acda_portal a distinct architecture (Bulkrax-based, separate from traditional Hydra Heads)?

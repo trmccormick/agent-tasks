@@ -9,12 +9,24 @@
 
 ## 1. Discovery Summary
 
-### Complete Inventory
+### Scope: Active Non-Migrated Applications Only
+
+**7 applications still running on legacy Hydra (not yet migrated to Hyku):**
+1. hydra_folklife (wvfolklife.lib.wvu.edu) — reference implementation
+2. hydra-pec (pec.lib.wvu.edu)
+3. hydra-wvcp (wvcp.lib.wvu.edu / onview)
+4. hydra-storer (storercollege.lib.wvu.edu)
+5. hydra_strother (strother.lib.wvu.edu)
+6. hydra-usswv (usswv.lib.wvu.edu)
+7. hydra_orcid (openreg.lib.wvu.edu)
+
+**All other 28 discovered repositories:** Archived, migrated to Hyku, or test/template repos (skip from maintenance scope)
+
+### Complete Initial Discovery
 - **32 directories** matching `hydra*` or `wvu_hydra_template` identified
 - **31 git repositories** (hydra-wvcp-1 not a git repo)
-- **28 active Hydra Head applications**
-- **2 test/template repositories** (hydra_rails_6_test_setup, wvu_hydra_template)
-- **1 utility/tooling** (hydra-conversion-scripts)
+- **28 archived/migrated applications** (redirected to Hyku or intentionally retired)
+- **7 active applications** (this maintenance plan)
 
 ### Repository Inventory
 See: [projects/wvu_hydra_maintenance/REPOSITORY_INVENTORY.md](projects/wvu_hydra_maintenance/REPOSITORY_INVENTORY.md)
@@ -217,56 +229,39 @@ See: [projects/wvu_hydra_maintenance/BACKPORT_RECOMMENDATIONS.md](projects/wvu_h
 
 ---
 
-## 8. Recommended Action Plan
+## 8. Recommended Action Plan (Revised: 7 Active Applications)
 
 ### Phase 1: Foundation (Immediate, Low Risk)
 **Duration:** 1–2 days  
 **Blocking:** None (can proceed independently)
 
-- Remove Docker Compose version declarations from all 28 apps (best practice cleanup)
-- Establish baseline documentation (inventory complete)
-- **Task created:** [2026-12-17-PHASE1-REMOVE-DOCKER-COMPOSE-VERSION-DECLARATIONS.md](projects/wvu_hydra_maintenance/tasks/backlog/drafts/2026-12-17-PHASE1-REMOVE-DOCKER-COMPOSE-VERSION-DECLARATIONS.md)
+- Remove Docker Compose version declarations from 7 active apps (best practice cleanup)
+- Confirm current state documentation for 7 apps
+- **Task created:** [2026-12-17-PHASE1-REMOVE-DOCKER-COMPOSE-VERSION-DECLARATIONS.md](projects/wvu_hydra_maintenance/tasks/backlog/drafts/2026-12-17-PHASE1-REMOVE-DOCKER-COMPOSE-VERSION-DECLARATIONS.md) (UPDATED: 7 apps only)
 
 ### Phase 2: Reference Application Validation (1 week)
 **Duration:** 1 week  
-**Blocking:** Phases 3–4 (must complete before proceeding)
+**Blocking:** Phases 3 (must complete before proceeding)
 
-- Formally validate 4 reference apps (hydra-pec, hydra-wvcp, hydra-storer, hydra_strother)
-- Verify they match Folklife reference or document divergences
-- Establish them as known-good baselines
-- Create validation summary for each app
+- Formally validate 4 reference apps already on target (hydra-pec, hydra-wvcp, hydra-storer, hydra_strother)
+- Verify test suites pass and import workflows operational
+- Document any configuration divergences
+- Establish as known-good baselines
 - **Task created:** [2026-12-17-PHASE2-VALIDATE-REFERENCE-APPLICATIONS.md](projects/wvu_hydra_maintenance/tasks/backlog/drafts/2026-12-17-PHASE2-VALIDATE-REFERENCE-APPLICATIONS.md)
-- **Prerequisites:** Phase 1 completion + answer outstanding questions
+- **Prerequisites:** Phase 1 completion
 
-### Phase 3: Patch Upgrades (2–3 weeks)
-**Duration:** 2–3 weeks  
-**Complexity:** Medium
+### Phase 3: Targeted Upgrades (2–4 weeks)
+**Duration:** 2–4 weeks  
+**Complexity:** Medium–High
 
-- 4 applications (hydra-gbe, hydra-holt, hydra-ptp, hydra-rahall)
-- Ruby 3.4.3 → 3.4.13 patch upgrade
-- Fedora 6.5.1 → 7-tomcat10 upgrade
-- Solr 9.5.0 → 9.8.0 upgrade
+- **2 applications need upgrades:** hydra-usswv and hydra_orcid
+  - Ruby 3.4.3 → 3.4.13 patch upgrade
+  - Fedora 6.4.0 → 7-tomcat10 major upgrade (breaking changes)
+  - Solr 9.5.0 → 9.8.0 upgrade
+- **1 application already aligned:** hydra_folklife (reference)
 - **Prerequisites:** Phase 2 validation complete
 
-### Phase 4: Minor Upgrades (4–6 weeks)
-**Duration:** 4–6 weeks  
-**Complexity:** High
-
-- 10+ applications with Ruby 3.3.x and/or Fedora 6.4.0
-- Ruby 3.3.x → 3.4.13 minor upgrade (requires Gemfile.lock audit)
-- Fedora 6.4.0 → 7-tomcat10 major upgrade (breaking changes)
-- Requires careful testing of import workflows and data integrity
-- **Prerequisites:** Phase 3 success + stakeholder approval
-
-### Phase 5: Investigation & Special Cases (1–2 weeks)
-**Duration:** 1–2 weeks  
-**Complexity:** Varies
-
-- Clarify ACDA Portal architecture and backport strategy
-- Determine hydra-rockefeller-1 status (experimental vs. archive)
-- Review hydra_byrd deployment method
-- Document any special cases or intentional divergences
-- **Prerequisites:** Answers to outstanding questions
+**Success Criteria:** All 7 apps on Ruby 3.4.13, Fedora 7-tomcat10, Solr 9.8.0; test suites passing; import workflows verified
 
 ---
 
@@ -275,52 +270,42 @@ See: [projects/wvu_hydra_maintenance/BACKPORT_RECOMMENDATIONS.md](projects/wvu_h
 New project structure created: [projects/wvu_hydra_maintenance/](projects/wvu_hydra_maintenance/)
 
 ### Key Documents
-- **[REPOSITORY_INVENTORY.md](projects/wvu_hydra_maintenance/REPOSITORY_INVENTORY.md)** — Complete inventory (32 repos, 28 apps, all versions, git state)
-- **[BACKPORT_RECOMMENDATIONS.md](projects/wvu_hydra_maintenance/BACKPORT_RECOMMENDATIONS.md)** — Folklife analysis, backport categories, priorities, decision framework
+- **[REPOSITORY_INVENTORY.md](projects/wvu_hydra_maintenance/REPOSITORY_INVENTORY.md)** — Complete inventory (7 active apps, 32 total discovered, all versions, git state)
+- **[BACKPORT_RECOMMENDATIONS.md](projects/wvu_hydra_maintenance/BACKPORT_RECOMMENDATIONS.md)** — Folklife analysis, backport categories, priorities, decision framework (now focused on 7 apps)
 - **[README.md](projects/wvu_hydra_maintenance/README.md)** — Project overview and status
 
 ### Draft Tasks (Awaiting Approval)
-- **[2026-12-17-PLANNING-WVU-HYDRA-MAINTENANCE-AND-BACKPORT-COORDINATION.md](projects/wvu_hydra_maintenance/tasks/backlog/drafts/)** — Coordinating task for all 5 phases
-- **[2026-12-17-PHASE1-REMOVE-DOCKER-COMPOSE-VERSION-DECLARATIONS.md](projects/wvu_hydra_maintenance/tasks/backlog/drafts/)** — Phase 1 implementation
-- **[2026-12-17-PHASE2-VALIDATE-REFERENCE-APPLICATIONS.md](projects/wvu_hydra_maintenance/tasks/backlog/drafts/)** — Phase 2 validation
+- **[2026-12-17-PLANNING-WVU-HYDRA-MAINTENANCE-AND-BACKPORT-COORDINATION.md](projects/wvu_hydra_maintenance/tasks/backlog/drafts/)** — Coordinating task for 3-phase plan (7 apps)
+- **[2026-12-17-PHASE1-REMOVE-DOCKER-COMPOSE-VERSION-DECLARATIONS.md](projects/wvu_hydra_maintenance/tasks/backlog/drafts/)** — Phase 1: remove version declarations (7 apps)
+- **[2026-12-17-PHASE2-VALIDATE-REFERENCE-APPLICATIONS.md](projects/wvu_hydra_maintenance/tasks/backlog/drafts/)** — Phase 2: validate reference apps (5 of 7 already aligned)
 
 ### Coordination with Related Projects
-- **[projects/active_fedora](projects/active_fedora/)** — Fork-level decisions; consuming apps must verify compatibility
-- **[projects/hydra_folklife](projects/hydra_folklife/)** — Reference implementation; source of maintenance recommendations
-- **[projects/hydra_acda_portal_public](projects/hydra_acda_portal_public/)** — Distinct application; may need separate backport strategy
+- **[projects/active_fedora](projects/active_fedora/)** — Fork-level decisions; all 7 apps use or should verify WVU fork compatibility
+- **[projects/hydra_folklife](projects/hydra_folklife/)** — Reference implementation; source of maintenance recommendations for all 7 apps
+- **[projects/wvu_knapsack](../wvu_knapsack/)** — Hyku migration destination; 28 archived apps redirected to Knapsack
 
 ---
 
-## 10. Risk Assessment & Mitigation
+## 10. Risk Assessment & Mitigation (Revised: 7 Active Apps)
 
 ### Low Risk
-- Phase 1 (remove version declarations): Best practice; no functional impact
-- Phase 2 (reference validation): Documentation only; no breaking changes
-- Postgres 15 → 16 upgrades: Straightforward migrations, most apps already on 16
+- Phase 1 (remove version declarations): Best practice; no functional impact (7 apps)
+- Phase 2 (reference validation): Documentation only; no breaking changes (5 apps already aligned)
+- Postgres: All 7 apps already on 16-alpine (target version)
 
 ### Medium Risk
-- Phase 3 (patch upgrades): Low-impact version bumps; existing test suites should pass
-- Ruby 3.4.3 → 3.4.13 patch: Minor point release; should be backward compatible
-- Fedora 6.5.1 → 7: Requires testing but relatively close version progression
-
-### High Risk
-- Phase 4 (minor upgrades): Fedora 6.4.0 → 7 is a major version jump with breaking changes
+- Phase 3 (upgrades to 2 apps): Fedora 6.4.0 → 7 is a major version jump with breaking changes
   - Curl authentication required (commit 0a1db28)
   - Tombstone deletion workflow changes
   - LDP behavior differences
-  - Requires Gemfile.lock audit for Ruby 3.3 → 3.4 compatibility
-  - Extensive testing of import workflows, data integrity, Solr indexing
-
-- Modifying applications with heavy local modifications without understanding context
-- Skipping test suites or integration testing
-- Attempting all phases simultaneously
+  - Requires careful testing of import workflows, data integrity, Solr indexing
 
 ### Mitigation Strategy
-1. Strict phase-by-phase sequencing (complete Phase 1 before Phase 2, etc.)
+1. Strict phase-by-phase sequencing (complete Phase 1 before Phase 2, Phase 2 before Phase 3)
 2. Formal test suite requirements before proceeding to next phase
 3. Code review and approval gates for each phase
-4. Coordinate with application maintainers for applications with local changes
-5. Document any deviations from Folklife reference as they are discovered
+4. Test all 7 apps end-to-end: import workflows, Fedora connectivity, Solr indexing, search
+5. Coordinate with application maintainers for local changes
 6. Preserve all local changes; never stash, reset, or overwrite without explicit confirmation
 
 ---
@@ -328,22 +313,23 @@ New project structure created: [projects/wvu_hydra_maintenance/](projects/wvu_hy
 ## 11. Deliverables Summary
 
 ### Completed
-✓ Complete inventory of 32 hydra* repositories  
-✓ Git state for all 32 repositories (branches, commits, working-tree status)  
+✓ Identified 7 active, non-migrated Hydra applications (all others in Hyku)  
+✓ Git state for all 7 repositories (branches, commits, working-tree status)  
 ✓ Dependency and runtime comparison (Ruby, Rails, Fedora, Solr, Postgres versions)  
-✓ Folklife maintenance work analysis (5 key commits, backport categories)  
+✓ Folklife maintenance work analysis (5 key commits, breaking changes, backport categories)  
 ✓ Application-by-application comparison against Folklife reference  
 ✓ Working-tree and remote state assessment (which apps can safely pull updates)  
-✓ Prioritized backport recommendations (5-phase sequence)  
-✓ Outstanding questions identified  
+✓ **Key Finding:** 5 of 7 apps already match Folklife reference (Ruby 3.4.13 + Fedora 7-tomcat10)  
+✓ **Key Finding:** Only 2 apps need upgrades (hydra-usswv, hydra_orcid)  
+✓ Prioritized 3-phase plan (foundation → validation → targeted upgrades)  
 ✓ Project tracking structure in agent-tasks (inventory, recommendations, draft tasks)  
 
 ### Next Steps (Require Approval)
-1. Review outstanding questions with stakeholders
-2. Approve Phase 1–2 scope and resource allocation
-3. Assign validators for Phase 2 reference application testing
-4. Schedule Phase 1 work (foundation cleanup)
-5. Plan Phase 3–4 sequencing based on Phase 2 success
+1. Review and approve 3-phase plan (down from 5 phases)
+2. Approve Phase 1 scope (remove version declarations from 7 apps)
+3. Schedule Phase 1 work (foundation cleanup)
+4. Assign validators for Phase 2 (reference application testing)
+5. Plan Phase 3 sequencing (2-app upgrades) based on Phase 2 success
 
 ---
 

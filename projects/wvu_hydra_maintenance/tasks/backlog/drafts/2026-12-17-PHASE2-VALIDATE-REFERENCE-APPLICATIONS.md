@@ -1,4 +1,4 @@
-# Phase 2: Validate Reference Applications (hydra-pec, hydra-wvcp, hydra-storer, hydra_strother)
+# Phase 2: Validate Reference Applications (5 of 7 Already Aligned)
 
 **Status:** DRAFT (awaiting Phase 1 + stakeholder approval)  
 **Type:** Validation & Documentation Task  
@@ -6,21 +6,24 @@
 **Priority:** HIGH  
 **Complexity:** Low–Medium  
 **Estimated Duration:** 1 week  
-**Blocking:** Phases 3–4 (must complete before backports to other apps)
+**Blocking:** Phase 3 (must complete before upgrades to 2 remaining apps)
 
 ## Objective
 
-Formally validate that 4 WVU Hydra applications match or exceed the reference hydra_folklife maintenance baseline, establish them as known-good implementations, and document any divergences.
+Formally validate that 5 of the 7 active WVU Hydra applications match or exceed the reference hydra_folklife maintenance baseline, establish them as known-good implementations, and document any divergences.
 
 ## Context
 
-Four applications are confirmed to be on (or very close to) the hydra_folklife reference state:
+Five applications are confirmed to be on (or very close to) the hydra_folklife reference state:
+- **hydra_folklife** (branch: maintenance/ruby-3.4-runtime-alignment, HEAD: 0a1db28) — reference implementation
 - **hydra-pec** (branch: rails7-upgrade, HEAD: 3da7191)
 - **hydra-wvcp** (branch: rails_7_fcrepo_6_solr_9, HEAD: 3c16bde)
 - **hydra-storer** (branch: update/pec-sync-2026-12-08, HEAD: d86b79f)
 - **hydra_strother** (branch: rails_7_fcrepo-6_solr_9, HEAD: 89918e3)
 
-**Reference state:** hydra_folklife on `maintenance/ruby-3.4-runtime-alignment` (HEAD: 0a1db28)
+**Two applications need upgrades (Phase 3):**
+- **hydra-usswv** (Ruby 3.4.3 → 3.4.13, Fedora 6.4.0 → 7-tomcat10)
+- **hydra_orcid** (Ruby 3.4.3 → 3.4.13, Fedora 6.4.0 → 7-tomcat10)
 
 ## Validation Checklist
 
@@ -114,6 +117,7 @@ Assign one validator per application (or pair if complex):
 
 | Application | Validator | Expected Validation Date | Status |
 |---|---|---|---|
+| hydra_folklife (reference) | — | — | PENDING |
 | hydra-pec | — | — | PENDING |
 | hydra-wvcp | — | — | PENDING |
 | hydra-storer | — | — | PENDING |
@@ -137,15 +141,13 @@ Assign one validator per application (or pair if complex):
 
 ## Blockers & Dependencies
 
-- **Phase 1 must complete first** (remove version declarations from all compose files)
-- **Outstanding questions must be answered** (see BACKPORT_RECOMMENDATIONS.md):
-  - ACDA Portal independence
-  - Testing infrastructure expectations
-  - Deployment approval process
+- **Phase 1 must complete first** (remove version declarations from 7 apps)
+- **Outstanding questions answered** (now simplified: just need to know which 2 apps need upgrades)
+- Testing infrastructure standards agreed upon (what constitutes "passing" for each app)
 
 ## Next Steps (After Validation)
 
-1. Use validated apps as reference for Phase 3 patch upgrades (4 apps)
-2. Use validated apps as reference for Phase 4 minor upgrades (10+ apps)
-3. Update BACKPORT_RECOMMENDATIONS.md with any new findings
-4. Document any new patterns discovered that apply to other applications
+1. Use validated 5 apps as reference for Phase 3 upgrades (2 remaining apps: usswv, orcid)
+2. Any divergences discovered should be documented and assessed for impact
+3. Update project tracking with baseline test results for all 7 apps
+4. Prepare Phase 3 upgrade plan for 2 apps that need Fedora 6.4→7 migration

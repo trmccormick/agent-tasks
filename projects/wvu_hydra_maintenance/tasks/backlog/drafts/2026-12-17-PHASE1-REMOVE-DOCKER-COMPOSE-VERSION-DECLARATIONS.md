@@ -1,4 +1,4 @@
-# Phase 1: Remove Docker Compose Version Declarations (All 28 Apps)
+# Phase 1: Remove Docker Compose Version Declarations (7 Active Apps)
 
 **Status:** DRAFT (awaiting Phase 1 approval)  
 **Type:** Implementation Task  
@@ -10,7 +10,18 @@
 
 ## Objective
 
-Remove deprecated `version:` field from docker-compose files across all 28 WVU Hydra applications. This aligns with Docker Compose 2.0+ best practices and matches hydra_folklife reference configuration.
+Remove deprecated `version:` field from docker-compose files across the 7 active, non-migrated WVU Hydra applications. This aligns with Docker Compose 2.0+ best practices and matches hydra_folklife reference configuration.
+
+## Scope: 7 Active Applications
+
+**Applications to update:**
+1. hydra_folklife (wvfolklife.lib.wvu.edu)
+2. hydra-pec (pec.lib.wvu.edu)
+3. hydra-wvcp (wvcp.lib.wvu.edu / onview)
+4. hydra-storer (storercollege.lib.wvu.edu)
+5. hydra_strother (strother.lib.wvu.edu)
+6. hydra-usswv (usswv.lib.wvu.edu)
+7. hydra_orcid (openreg.lib.wvu.edu)
 
 ## Background
 
@@ -61,41 +72,15 @@ No functional testing needed (this is configuration cleanup only).
 
 ## Checklist
 
-### Group A: hydra-* apps
-- [ ] hydra-archmoore
-- [ ] hydra-clarysville
-- [ ] hydra-gbe
-- [ ] hydra-holt
-- [ ] hydra-iai
-- [ ] hydra-jerrywest
+### 7 Active Applications
+
+- [ ] hydra_folklife
 - [ ] hydra-pec
-- [ ] hydra-pec-1
-- [ ] hydra-ptp
-- [ ] hydra-rahall
-- [ ] hydra-rockcards
-- [ ] hydra-rockefeller
-- [ ] hydra-rockefeller-1
-- [ ] hydra-storer
-- [ ] hydra-usswv
 - [ ] hydra-wvcp
-
-### Group B: hydra_* apps
-- [ ] hydra_acda_portal
-- [ ] hydra_acda_portal_public
-- [ ] hydra_acda_portal_public.old
-- [ ] hydra_byrd
-- [ ] hydra_fsoc
-- [ ] hydra_mcppc
-- [ ] hydra_mspl
-- [ ] hydra_orcid
-- [ ] hydra_rockefeller_ssci
+- [ ] hydra-storer
 - [ ] hydra_strother
-- [ ] wvu_hydra_template
-
-### Group C: Skip (no docker-compose or excluded)
-- [ ] hydra-conversion-scripts (not an application)
-- [ ] hydra_rails_6_test_setup (EOL)
-- [ ] hydra-wvcp-1 (not a git repo)
+- [ ] hydra-usswv
+- [ ] hydra_orcid
 
 ## Notes
 
