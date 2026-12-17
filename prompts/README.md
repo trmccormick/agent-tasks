@@ -4,6 +4,29 @@
 
 Agents and planning coordinators fill in `[BRACKETS]` while preserving structure and style. This keeps prompts consistent, reduces reinvention, and helps agents understand expectations quickly.
 
+**Mandatory:** Before composing or sending an agent prompt, follow the template-first procedure below. Do not reconstruct a prompt from memory when a reusable template exists.
+
+---
+
+## Required Procedure: Template-First Prompt Preparation
+
+Use this procedure for every agent handoff, dispatch, review request, final-check request, or other reusable agent prompt. Project differences are inputs to an existing template, not reasons to rewrite the workflow.
+
+### Pre-send checklist
+
+- [ ] **Classify the assignment:** identify the objective, agent role, required access (local/repository-capable or web/supplied-materials), authorized actions, and stop conditions.
+- [ ] **Find the canonical template:** use this index and the linked workflow documentation. Search the existing prompt/template locations before deciding that a template is missing.
+- [ ] **Read the actual template:** open the complete current file from the active `agent-tasks` checkout or verified `main` revision. Read the governing instructions and references it names. Do not rely on remembered filenames, prior generated prompts, search snippets, or assumptions about template contents.
+- [ ] **Adapt, do not reinvent:** preserve the template's workflow, role boundaries, approval gates, and output requirements. Fill its placeholders with the project/task-specific values; add only necessary project-specific constraints and evidence.
+- [ ] **Resolve paths for the actual session:** verify the `agent-tasks` root and each project-repository root independently. Use machine-correct absolute paths for local agents; use repository-relative paths, URLs, and supplied materials appropriate to web-based agents. Never copy another machine's absolute paths or assume a different VS Code workspace.
+- [ ] **Verify access and authority:** confirm the receiving agent can access the named files and tools, and that the prompt does not grant actions beyond the human's authorization or the governing rules.
+- [ ] **Check for contradictions and duplication:** ensure the completed prompt does not contradict the template, task, project guidance, or guardrails; do not add redundant review rounds, approval gates, or lifecycle steps already settled by the canonical workflow.
+- [ ] **Deliver transparently:** identify the exact template used and the project-specific fields supplied. Claim a template was used only if you actually retrieved and read it.
+
+### If no suitable template exists
+
+Do not silently invent a replacement or claim an existing template was used. Report the search performed and the missing reusable pattern. If the need is likely to recur, propose updating an existing template or adding one through the normal documentation process; obtain the required human authorization before creating a new template. A project-specific variation normally belongs in the filled-in fields of the generic template, not in a new template file.
+
 ---
 
 ## Available Templates
@@ -41,6 +64,8 @@ Fill in:
 - Constraints and deliverables
 
 ### Review & Compliance
+
+**Final readiness and promotion:** `../docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md` — the single reusable handoff for the designated final checker after independent reviews and the human's final review. Fill in the exact draft task path, approved destination (normally the project's `tasks/backlog/current/`), and project checkout. Sending the completed prompt is authorization to complete the final check and promote on PASS; no second approval is required. The checker completes verified readiness boxes from existing evidence; unchecked boxes alone are not blockers.
 
 **Canonical draft-review prompt:** `../docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md` — use for repository-capable and supplied-package-only sessions. `templates/TASK_COMPLIANCE_REVIEW.md` is a superseded compatibility pointer; do not dispatch from it.
 
@@ -80,16 +105,17 @@ Before dispatch:
 
 When a new prompt pattern emerges:
 
-1. Create a file: `[AGENT]_[TASK_TYPE].md`
-2. Document: purpose, when to use, what to fill in, structure
-3. Commit to this folder
-4. Update this README with the new template entry
-5. Cross-link from relevant workflow guides (e.g., `HUMAN_WORKFLOW_GUIDE.md`)
+1. First search the existing templates and workflow guides; determine whether the pattern is genuinely missing rather than merely needing project-specific values.
+2. Prefer extending an existing generic template when that can serve the need without breaking its current use.
+3. Propose a new file named `[AGENT]_[TASK_TYPE].md` only when a distinct reusable workflow is necessary, and obtain the required human authorization before creating it.
+4. Document purpose, when to use it, required inputs, and the canonical workflow.
+5. Update this README and cross-link relevant workflow guides (e.g., `HUMAN_WORKFLOW_GUIDE.md`).
 
 ---
 
 ## Principles
 
+- **Template-first**: Retrieve and read the existing canonical template before drafting; never substitute a plausible prompt from memory.
 - **Minimal required fields**: Only `[BRACKETS]` that change task-to-task
 - **Standard sections**: Preserve order and naming across all templates
 - **Evidence-based**: Include references to repo paths, commit hashes, specific sections
