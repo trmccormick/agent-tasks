@@ -152,5 +152,6 @@ Assign one validator per application (or pair if complex):
 
 1. Use validated 5 apps as reference for Phase 3 upgrades (2 remaining apps: usswv, orcid)
 2. Any divergences discovered should be documented and assessed for impact
-3. Update project tracking with baseline test results for all 7 apps
+3. Update project tracking with baseline test results for all 8 apps
 4. Prepare Phase 3 upgrade plan for 2 apps that need Fedora 6.4→7 migration
+5. **ACDA Portal coordination:** Assess Ruby 3.3.14 → 3.4.13 upgrade alongside Blacklight conversion and pending Bulkrax mainline PR (samvera/bulkrax#1293). See Outstanding Questions #1 in HYDRA_MAINTENANCE_FINDINGS_2026-12-17.md for strategy options.

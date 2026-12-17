@@ -25,7 +25,7 @@ Shared inventory, cross-application maintenance findings, and reusable operation
 - Track shared runtime, dependency, infrastructure, security, and operational concerns across the applications.
 - Record application-specific differences and exceptions; do not assume identical configurations.
 - Keep legacy Hydra work focused on maintenance and migration support for WVU Knapsack (Hyku), rather than broad modernization.
-- Include ACDA in the wider maintenance inventory while preserving its distinct architecture (including PostgreSQL).
+- **ACDA Portal note:** Included as active Hydra Head (Ruby 3.3.14 → 3.4.13 upgrade needed); coordinate with ongoing Blacklight conversion work. Known dependency issue: stale bulkrax 8 branch. **Upgrade opportunity:** Samvera has added non-Hyrax support to Bulkrax mainline (PR samvera/bulkrax#1293, pending merge), enabling upgrade to Bulkrax 10. Recommend coordinating Ruby upgrade with Bulkrax modernization and Blacklight conversion.
 
 ## Key Documents
 

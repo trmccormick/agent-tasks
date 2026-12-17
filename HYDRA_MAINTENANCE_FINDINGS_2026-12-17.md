@@ -184,11 +184,21 @@ See: [projects/wvu_hydra_maintenance/BACKPORT_RECOMMENDATIONS.md](projects/wvu_h
 
 ## 7. Outstanding Questions Requiring Stakeholder Input
 
-1. **ACDA Portal independence**
-   - hydra_acda_portal uses Ruby 3.7 (non-standard)
-   - Distinct architecture (PostgreSQL, Bulkrax integration, custom dependencies)
-   - Question: Should ACDA be tracked separately from other Hydra Heads?
-   - Implication: May require independent backport strategy
+1. **ACDA Portal maintenance strategy**
+   - hydra_acda_portal_public: Ruby 3.3.14, Fedora 7-tomcat10, Solr 9.8.0, Postgres 16-alpine
+   - Status: Blacklight conversion in progress (ongoing modernization work)
+   - Known issue: Stale bulkrax 8 branch (gem ref: `1960bacc48fbb48c5d6f697a9849ddb1a823f867`)
+   - **Bulkrax upgrade opportunity:** LaRita Robinson (Samvera) has added non-Hyrax support to Bulkrax mainline:
+     - PR samvera/bulkrax#1293 adds specs and docs for non-Hyrax use
+     - Wiki: https://github.com/samvera/bulkrax/wiki/Using-Bulkrax-without-Hyrax
+     - Bulkrax 8 → 10 upgrade path now viable (not yet merged; in review)
+   - Distinct architecture (PostgreSQL, Bulkrax ingestion, custom dependencies)
+   - **Recommendation:** Coordinate ACDA maintenance with:
+     1. Ruby 3.3.14 → 3.4.13 upgrade (Phase 2.5 or Phase 1 depending on conversion timeline)
+     2. Bulkrax v10 upgrade to remove stale branch dependency (depends on PR#1293 merge)
+     3. Ongoing Blacklight conversion work (verify compatibility at each step)
+   - Question: Should Ruby upgrade proceed independently, or wait for Bulkrax mainline PR merge?
+   - Implication: Coordinated strategy needed; potential to consolidate multiple modernizations
 
 2. **hydra-rockefeller-1 status**
    - Duplicate of hydra-rockefeller with significant local modifications
