@@ -9,6 +9,17 @@ This README is the sequencing authority for the draft tasks in this directory. R
 
 **ACDA application branch and release rule:** ACDA follows the default WVU application model: `main` is the frozen, production-working branch; `develop` is the shared integration/development branch and should remain close to `main`. The ACDA development VM should use `develop`; verify the live deployment and branch tips before implementation. Every task gets its own feature branch from the live `develop` tip, runs targeted local checks there, and opens a PR into `develop` when ready for integration/shared development testing. Accepted task work is merged into `develop` only through the approved PR process. When accumulated work is approved for production, open a separate release PR from `develop` to `main`; production merge/deployment remain separately authorized. Dependabot alert evaluation/clearing on `main` is a separate security concern and does not change the task feature-branch base. No Samvera-style release-model exception is currently recorded for ACDA; do not assume one.
 
+## Relationship to Hydra Maintenance Scope (2026-12-17 Update)
+
+**ACDA is now part of the 8-app WVU Hydra Head maintenance scope** (see `../../../../HYDRA_MAINTENANCE_FINDINGS_2026-12-17.md`). This means ACDA infrastructure and runtime dependencies (Ruby, Fedora, Solr, Postgres, docker-compose) are tracked alongside other active Hydra applications. However, ACDA has its own distinct modernization work (Blacklight conversion, PostgreSQL migration, Bulkrax upgrade) that runs on a separate sequence.
+
+**Coordination expectations:**
+- ACDA's Hydra maintenance scope: Align Ruby 3.3.14 → 3.4.13, infrastructure versions, and docker-compose configuration with other 8 apps
+- ACDA's project sequence: Proceed with Rails 7 audit (Sequence 2), Bulkrax upgrade (Sequence 4.3), and PostgreSQL migration in ACDA-specific order
+- **No conflict:** Hydra maintenance work (remove version declarations, validate reference state) can proceed in parallel with ACDA's modernization
+- **Bulkrax opportunity:** PR samvera/bulkrax#1293 (non-Hyrax support) is now merged, enabling v8 → v10 upgrade. Ruby 3.4.13 must be verified in production before proceeding.
+- See Outstanding Questions #1 in HYDRA_MAINTENANCE_FINDINGS_2026-12-17.md for full coordination strategy
+
 ## Staffing and ownership
 
 Praneeth Byna's last day was Monday, 2026-11-30. Tracy is currently the sole developer responsible for backend, infrastructure, dependency, integration, migration, and release work. Two frontend developers are available for some related work.
@@ -22,6 +33,8 @@ Plan accordingly:
 - Tracy retains integration, architecture, data integrity, security, and release approval.
 
 ## Required sequence
+
+> **Hydra maintenance coordination (2026-12-17):** ACDA's docker-compose.yml is part of Phase 1 (remove version declarations, 1–2 days, all 8 apps). Coordinate this potential change with ACDA's project sequence. Ruby 3.4.13 verification in production VMs is a prerequisite for Phase 2.5 / Bulkrax upgrade. No conflict: ACDA's Bulkrax/PostgreSQL modernization proceeds on its own timeline while Hydra maintenance work provides infrastructure baseline.
 
 ### 1. Ruby runtime rollout — owner-reported complete (2026-12-03)
 

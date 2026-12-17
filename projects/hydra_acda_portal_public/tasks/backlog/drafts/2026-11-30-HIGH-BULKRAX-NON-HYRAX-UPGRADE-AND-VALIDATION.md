@@ -19,13 +19,20 @@ Move ACDA from its legacy Bulkrax pin to a supported upstream Bulkrax release co
 
 ## Background and exact upstream references
 
-The work originated in the ACDA/Bulkrax issue discussed during Notch8 office hours over Slack on November 18, 2026. LaRita's Slack message to Tracy on November 19, 2026 was a direct follow-up and is the source for the subsequent work timeline. At 1:03 PM she said she had added non-Hyrax specs, non-Hyrax documentation, and commits that had existed only on the older branch to make moving to Bulkrax 10 more feasible. She explicitly said PR #1293 was **not merged yet** and that the work was coming. At 1:09 PM she sent the PR and guide links. PR #1293 was subsequently merged later on November 19 (merge commit `6041819e0ef2c34f04c7a831f1b291343503a012`).
+The work originated in the ACDA/Bulkrax issue discussed during Notch8 office hours over Slack on November 18, 2026. LaRita's Slack message to Tracy on November 19, 2026 was a direct follow-up and is the source for the subsequent work timeline. At 1:03 PM she said she had added non-Hyrax specs, non-Hyrax documentation, and commits that had existed only on the older branch to make moving to Bulkrax 10 more feasible. She explicitly said PR #1293 was **not merged yet** and that the work was coming. At 1:09 PM she sent the PR and guide links. **PR #1293 has been merged into Bulkrax `main` (merge commit `6041819e0ef2c34f04c7a831f1b291343503a012`).**
 
-- PR: https://github.com/samvera/bulkrax/pull/1293
-- Guide: https://github.com/samvera/bulkrax/wiki/Using-Bulkrax-without-Hyrax
-- PR #1293 is now represented in Bulkrax `main` (merged upstream after LaRita's 1:03 PM announcement that it was still unmerged).
-- The message anticipated Bulkrax 10.1, but do not assume that release exists or is the correct target. Verify RubyGems and upstream tags at implementation time. RubyGems shows 10.0.1 was published November 9, 2026, while PR #1293 reached upstream main on November 19, 2026. Therefore 10.0.1 predates the PR merge and must not be presumed to contain those fixes; compare its source/tag with the PR commits. As of this task's creation, 10.0.1 is the latest published release.
-- ACDA's reviewed migration branch pinned commit `1960bacc48fbb48c5d6f697a9849ddb1a823f867` from `hydra-rails-7-support`. Confirm the current target branch's actual Gemfile and lockfile before changing anything.
+**Update (2026-12-17):** Bulkrax 10.0.1 was published November 9, 2026, prior to PR #1293 merge (November 19). **Do not assume 10.0.1 contains these fixes.** Determine the first published release that includes PR #1293 by comparing upstream tags/commits with the PR. If no published release contains the changes yet, the upgrade may require using a git ref or waiting for a new release. Verify with RubyGems current versions.
+
+**Coordination note:** ACDA is now part of the WVU Hydra maintenance scope (8 active applications). See `../../../../HYDRA_MAINTENANCE_FINDINGS_2026-12-17.md` Outstanding Questions #1 for the broader maintenance strategy. Ruby 3.3.14 → 3.4.13 is listed as Phase 2.5 (pending Bulkrax mainline PR merge, now complete). Coordinate Bulkrax upgrade with:
+- Rails 7 security audit (Sequence 2 of ACDA project plan)
+- Hydra maintenance Phase 1–2 (remove docker-compose versions, validate reference apps)
+- Blacklight conversion work (verify compatibility after each change)
+
+References:
+- Bulkrax PR #1293: https://github.com/samvera/bulkrax/pull/1293 (merged)
+- Bulkrax non-Hyrax guide: https://github.com/samvera/bulkrax/wiki/Using-Bulkrax-without-Hyrax
+- Current ACDA Bulkrax pin: `hydra/Gemfile` ref `1960bacc48fbb48c5d6f697a9849ddb1a823f867` (from `hydra-rails-7-support` branch)
+- RubyGems Bulkrax releases: https://rubygems.org/gems/bulkrax
 
 ## Scope
 
@@ -62,3 +69,11 @@ The work originated in the ACDA/Bulkrax issue discussed during Notch8 office hou
 ## Dependencies
 
 Coordinate with the ActiveRecord model/factory test task. Do not dispatch concurrently with broad changes to the same factory or Gemfile.
+
+**Hydra maintenance coordination (2026-12-17):** ACDA is now included in the 8-app WVU Hydra maintenance scope. The phased plan includes:
+- Phase 1: Remove docker-compose version declarations (1–2 days, all 8 apps) — may affect ACDA's docker-compose.yml
+- Phase 2: Validate reference apps (1 week) — assess ACDA's coordination needs
+- Phase 2.5: ACDA Ruby upgrade (3.3.14 → 3.4.13) pending Bulkrax mainline PR merge (now complete)
+- Ruby 3.4.13 must be verified in production VM before Bulkrax upgrade proceeds
+- Rails 7 security audit (ACDA Sequence 2) should complete before Bulkrax upgrade (Sequence 4.3)
+- Blacklight conversion work should be tested for compatibility with Bulkrax v10
