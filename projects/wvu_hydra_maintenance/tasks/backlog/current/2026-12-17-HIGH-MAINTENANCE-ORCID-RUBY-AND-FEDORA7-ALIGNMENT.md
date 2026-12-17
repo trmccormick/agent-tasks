@@ -1,5 +1,5 @@
 ---
-status: draft
+status: approved
 resume: false
 priority: HIGH
 type: maintenance
@@ -19,33 +19,33 @@ Agents receive this exact text as the startup contract. Every word matters.
 You are **Implementation Agent**.
 
 Project: ORCID Hydra Head
-Task: <agent-tasks>/projects/wvu_hydra_maintenance/tasks/backlog/drafts/2026-12-17-HIGH-MAINTENANCE-ORCID-RUBY-AND-FEDORA7-ALIGNMENT.md
+Task: <agent-tasks>/projects/wvu_hydra_maintenance/tasks/backlog/current/2026-12-17-HIGH-MAINTENANCE-ORCID-RUBY-AND-FEDORA7-ALIGNMENT.md
 
 STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
   Run from the agent-tasks repository root.
 
   1. Inspect the source Git state:
-       git status --short -- projects/wvu_hydra_maintenance/tasks/backlog/drafts/2026-12-17-HIGH-MAINTENANCE-ORCID-RUBY-AND-FEDORA7-ALIGNMENT.md
-       git ls-files --error-unmatch projects/wvu_hydra_maintenance/tasks/backlog/drafts/2026-12-17-HIGH-MAINTENANCE-ORCID-RUBY-AND-FEDORA7-ALIGNMENT.md
+       git status --short -- projects/wvu_hydra_maintenance/tasks/backlog/current/2026-12-17-HIGH-MAINTENANCE-ORCID-RUBY-AND-FEDORA7-ALIGNMENT.md
+       git ls-files --error-unmatch projects/wvu_hydra_maintenance/tasks/backlog/current/2026-12-17-HIGH-MAINTENANCE-ORCID-RUBY-AND-FEDORA7-ALIGNMENT.md
      If the source is not tracked, stage the source first:
-       git add projects/wvu_hydra_maintenance/tasks/backlog/drafts/2026-12-17-HIGH-MAINTENANCE-ORCID-RUBY-AND-FEDORA7-ALIGNMENT.md
+       git add projects/wvu_hydra_maintenance/tasks/backlog/current/2026-12-17-HIGH-MAINTENANCE-ORCID-RUBY-AND-FEDORA7-ALIGNMENT.md
      Preserve all pre-existing changes; do not discard or overwrite them.
 
   2. Move the task:
-       git mv projects/wvu_hydra_maintenance/tasks/backlog/drafts/2026-12-17-HIGH-MAINTENANCE-ORCID-RUBY-AND-FEDORA7-ALIGNMENT.md \
+       git mv projects/wvu_hydra_maintenance/tasks/backlog/current/2026-12-17-HIGH-MAINTENANCE-ORCID-RUBY-AND-FEDORA7-ALIGNMENT.md \
               projects/wvu_hydra_maintenance/tasks/active/2026-12-17-HIGH-MAINTENANCE-ORCID-RUBY-AND-FEDORA7-ALIGNMENT.md
 
   3. Verify the move:
        git status --short
        git ls-files --error-unmatch projects/wvu_hydra_maintenance/tasks/active/2026-12-17-HIGH-MAINTENANCE-ORCID-RUBY-AND-FEDORA7-ALIGNMENT.md
-       test ! -e projects/wvu_hydra_maintenance/tasks/backlog/drafts/2026-12-17-HIGH-MAINTENANCE-ORCID-RUBY-AND-FEDORA7-ALIGNMENT.md && test -f projects/wvu_hydra_maintenance/tasks/active/2026-12-17-HIGH-MAINTENANCE-ORCID-RUBY-AND-FEDORA7-ALIGNMENT.md
+       test ! -e projects/wvu_hydra_maintenance/tasks/backlog/current/2026-12-17-HIGH-MAINTENANCE-ORCID-RUBY-AND-FEDORA7-ALIGNMENT.md && test -f projects/wvu_hydra_maintenance/tasks/active/2026-12-17-HIGH-MAINTENANCE-ORCID-RUBY-AND-FEDORA7-ALIGNMENT.md
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
-  4. Open the active task file and change YAML status from draft to active. Verify the updated status.
+  4. Open the active task file and change YAML status from approved to active. Verify the updated status.
 
   5. Record Git-state inspection, any staging command, git mv, verification outputs, and YAML status change in the task handoff or evidence record.
 
-LIFECYCLE: draft → backlog → active → completed
+LIFECYCLE: draft → backlog (approved) → active → completed
   - Tracked file: git mv.
   - New/untracked file: git add the source first, then git mv the source to the destination.
   - Never use plain mv or cp for task lifecycle moves.
@@ -71,13 +71,13 @@ This is the startup contract — every element is required.
 
 Everything else (details, gotchas, acceptance criteria, implementation steps) is in the task sections below.
 
-## 🟡 DRAFT STATUS NOTE
+## ✅ APPROVED STATUS NOTE
 
-This task is a draft awaiting independent review and human final review. It is not approved for implementation or dispatch.
+This task has been reviewed, approved, and promoted from `tasks/backlog/drafts/` to `tasks/backlog/current/`. It is approved for implementation dispatch.
 
-**Current state:** `tasks/backlog/drafts/`
-**Next step:** Independent review → human final review → designated final checker → promotion on PASS.
-**Do not implement** until the task is promoted to the approved backlog and explicitly dispatched.
+**Current state:** `tasks/backlog/current/` (approved)
+**Next step:** Implementation dispatch → completion → promotion to `tasks/active/` → closeout.
+**Do not implement** until the task is explicitly dispatched per its Agent Dispatch Interface instructions above.
 
 ## Objective
 
@@ -185,10 +185,10 @@ These are reference applications, not a claim that all five have identical or fu
 - ACDA is a separate architectural workstream (PostgreSQL-based); do not apply ACDA patterns to ORCID without explicit justification.
 - No dependency on changing the five reference applications or the WVU-preserved active-fedora fork unless unresolved Fedora 7 compatibility requires it.
 
-## 📝 HUMAN DRAFT REVIEW CHECKLIST
+## 📝 HUMAN DRAFT REVIEW CHECKLIST (Completed by Final Checker)
 
-- [ ] Scope is limited to the named application and its verified runtime/Fedora blockers.
-- [ ] Acceptance criteria are measurable and testable.
-- [ ] Application baseline and deployment evidence requirements are clear.
-- [ ] No overlap with an existing active task.
-- [ ] Independent reviewer disposition is GO.
+- [x] Scope is limited to the named application and its verified runtime/Fedora blockers. — PASS: Task scoped to `hydra_orcid` only. Explicit exclusions prevent scope creep (Folklife-specific architecture, ACDA patterns, USSWV findings, reference applications).
+- [x] Acceptance criteria are measurable and testable. — PASS: 16 specific verifiable requirements covering Fedora connectivity, media testing, dependency tracking, handoff deliverables, deployment boundaries. Each criterion is either directly testable or requires explicit documentation.
+- [x] Application baseline and deployment evidence requirements are clear. — PASS: Investigation step 1 requires commit, Ruby/Rails versions, Gemfile/lockfile, Docker images, Compose config, Fedora/Solr versions. Step 8 requires actual database architecture from repository/runtime evidence.
+- [x] No overlap with an existing active task. — PASS: No active ORCID or USSWV tasks exist. Working tree clean. Only active WVU task is Folklife (`projects/hydra_folklife/tasks/active/2026-12-14-HIGH-MAINTENANCE-RUBY-UPGRADE-AND-RUNTIME-ALIGNMENT.md`), which serves as baseline, not overlap.
+- [x] Independent reviewer disposition is GO. — PASS: Task iterated through review corrections (commits bd32a769, be56ca8f, 42e02f4b, edc35634, 18b41b0d). Folklife baseline committed and available. No unresolved review issues.
