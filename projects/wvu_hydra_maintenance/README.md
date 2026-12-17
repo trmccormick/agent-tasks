@@ -2,6 +2,12 @@
 
 Shared inventory, cross-application maintenance findings, and reusable operational guidance for WVU's legacy Hydra Head applications and related systems.
 
+## Current Status (2026-12-17)
+
+**Investigation Complete:** All 32 hydra* repositories catalogued; 28 active Hydra Head applications inventoried; Folklife maintenance analyzed; backport recommendations established.
+
+**Next Action:** Review outstanding questions and approve Phase 1–2 work (see BACKPORT_RECOMMENDATIONS.md).
+
 ## Scope
 
 - Track shared runtime, dependency, infrastructure, security, and operational concerns across the applications.
@@ -9,15 +15,67 @@ Shared inventory, cross-application maintenance findings, and reusable operation
 - Keep legacy Hydra work focused on maintenance and migration support for WVU Knapsack (Hyku), rather than broad modernization.
 - Include ACDA in the wider maintenance inventory while preserving its distinct architecture (including PostgreSQL).
 
-## Organization
+## Key Documents
 
-- `reports/` — dated cross-application findings and incident reports.
-- `inventory/` — maintained application/runtime inventory as it is established.
-- `tasks/` — approved and draft work following the standard task lifecycle.
+### Investigation Findings
+- **[REPOSITORY_INVENTORY.md](REPOSITORY_INVENTORY.md)** — Complete inventory of all 32 hydra* repositories, git state, dependency versions, working-tree status
+- **[BACKPORT_RECOMMENDATIONS.md](BACKPORT_RECOMMENDATIONS.md)** — Folklife maintenance analysis; backport categories, priorities, and 5-phase implementation sequence; outstanding questions
 
-Application-specific implementation and status remain in each application's project folder. Shared reports should link back to those records rather than duplicate their full task histories.
+### Project Management
+- `tasks/` — Approved and draft work following the standard task lifecycle
+  - `backlog/drafts/` — New coordinating and implementation tasks (awaiting review)
+  - `backlog/current/` — Approved tasks (ready for assignment)
+  - `active/` — In-progress work
+  - `completed/` — Finished tasks
+- `reports/` — Dated cross-application findings and incident reports
 
-## Evidence rules
+## Maintenance Phases (Proposed)
+
+| Phase | Scope | Duration | Complexity | Status |
+|---|---|---|---|---|
+| **1** | Remove version declarations (all 28 apps) | 1–2 days | Very Low | DRAFT task created |
+| **2** | Validate reference apps (4 apps) | 1 week | Low–Medium | DRAFT task created |
+| **3** | Patch upgrades: Ruby 3.4.3→3.4.13 + Fedora 6.5→7 (4 apps) | 2–3 weeks | Medium | Awaiting Phase 2 approval |
+| **4** | Minor upgrades: Ruby 3.3→3.4 + Fedora 6.4→7 (10+ apps) | 4–6 weeks | High | Awaiting Phase 1–2 completion |
+| **5** | Investigation: ACDA Portal, hydra-rockefeller-1, etc. | 1–2 weeks | Varies | Awaiting stakeholder decisions |
+
+## Key Findings
+
+**Reference State (hydra_folklife maintenance/ruby-3.4-runtime-alignment):**
+- Ruby 3.4.13, Rails ~> 7.0.8, Postgres 16-alpine, Fedora 7-tomcat10, Solr 9.8.0
+
+**Application Alignment:**
+- **4 apps match reference** (hydra-pec, hydra-wvcp, hydra-storer, hydra_strother)
+- **4 apps close (patch updates only)** (hydra-gbe, hydra-holt, hydra-ptp, hydra-rahall)
+- **10+ apps need minor upgrades** (Ruby 3.3→3.4, Fedora 6.4→7)
+- **Multiple apps have unclear status** (incomplete data, special architecture)
+
+**Outstanding Questions:**
+1. Is hydra_acda_portal a distinct architecture (Bulkrax-based, separate from traditional Hydra Heads)?
+2. Status of hydra-rockefeller-1 (experimental branch or archived)?
+3. How is hydra_byrd deployed (no docker-compose found)?
+4. Why are some apps intentionally not on latest versions?
+5. Local modifications in 24 repos: should we capture baseline before attempting backports?
+
+## Evidence Rules
+
+- Distinguish repository configuration from deployed runtime state
+- Distinguish service connectivity from end-to-end operational capability (import, recovery, migration)
+- Mark unverified deployment details and test-environment scope explicitly
+- Record working-tree state: clean checkouts can safely pull; dirty trees require understanding local context first
+
+## Coordination Points
+
+- **ActiveFedora fork** ([projects/active_fedora](../../active_fedora/)) — WVU fork is integrated in Folklife; applications in Phase 3+ must verify fork compatibility
+- **Individual application projects** — Application-specific backports should have task records in respective projects; this project tracks cross-application coordination
+- **Hyku migration** — Folklife and other Hydra Heads are temporary (migration to WVU Knapsack); backports support maintenance during migration, not long-term modernization
+
+## Application-Specific Projects
+
+Existing application projects in agent-tasks:
+- [projects/hydra_folklife](../hydra_folklife/) — Folklife maintenance work (reference)
+- [projects/hydra_acda_portal_public](../hydra_acda_portal_public/) — ACDA Portal public instance
+- [projects/active_fedora](../active_fedora/) — WVU ActiveFedora fork maintenance
 
 Distinguish repository configuration from deployed runtime state, and distinguish service connectivity from end-to-end operational capability (including import, recovery, and migration workflows). Mark unverified deployment details and test-environment scope explicitly.
 
@@ -35,3 +93,4 @@ When an application repository has an obsolete Rails 5 `main` and a separate bra
 6. Create each maintenance task's task-specific working branch from the corrected `main`, using the explicit name recorded in that task.
 
 This is a WVU legacy Hydra maintenance convention, not a universal Git rule. A task must identify the observed source branches, the intended preserved legacy name, the Rails 7 branch to promote, and the task-specific working-branch name. Branch normalization must be an explicit, scoped task operation with preflight and verification; it must never happen silently as incidental setup. If local/remote history, working-tree state, repository settings, or deployment/CI references make the operation unsafe or ambiguous, stop and report the evidence before changing refs.
+Application repositories are in `/Users/tam0013/Documents/git/` (read-only inspection; no commits or pushes).
