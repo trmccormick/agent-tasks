@@ -88,7 +88,7 @@ The dispatch interface above is ONLY the bootstrap instructions.
 This task is in draft status and awaiting independent review and the human's final review. It has NOT yet been approved for promotion or dispatch.
 
 **Current State**: In `tasks/backlog/drafts/rails-8.1-compatibility/` (committed only when the human directs)  
-**Next Step**: Independent review → human final review → final-pass handoff to the designated checker → checker verifies and promotes on PASS to `tasks/backlog/drafts/rails-8.1-compatibility/` by default, or to the applicable documented workstream/phase folder  
+**Next Step**: Perplexity first review completed (REVISE) → planning agent revises this same draft and verifies each mandatory finding → human pulls/reviews the revision → Gemini second independent review → human final review → designated final checker. Promotion occurs only after the authorized final-pass handoff and PASS, to the approved backlog location (default `tasks/backlog/current/` or a documented workstream folder), never directly to `active/`.  
 **Do NOT dispatch implementation** until the designated checker has completed the authorized final pass and the task is in its approved backlog location with `status: backlog`. Approval does not itself dispatch or move the task to `active/`; it remains in backlog until the human dispatches it.
 
 See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
@@ -127,7 +127,7 @@ After review agent has returned assessment:
 
 **Task is NOT READY for promotion or implementation dispatch until all checkboxes are completed.**
 
-Draft location for this project: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/`. Promotion target: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/`.
+Draft location for this project: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/`. Promotion target: approved backlog location determined by the designated final checker (default `projects/galaxyGame/tasks/backlog/current/` or a documented workstream folder); never `active/` during review.
 
 ---
 
@@ -138,8 +138,34 @@ Draft location for this project: `projects/galaxyGame/tasks/backlog/drafts/rails
 **Last Updated**: 2026-12-13
 
 ## Context
-Rails 8.1 compatibility work (Rails 8.1.4.1, not 8.2) on GalaxyGame branch `upgrade/rails-8.2`, reviewed at `6f7491cf`. The branch name is a label only.
-Evidence: `projects/galaxyGame/summaries/2026-12-13-REVIEW-RAILS-8.1-COMPATIBILITY.md`. Sequence and shared boundaries: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/README.md`.
+
+Rails 8.1 compatibility work (Rails 8.1.4.1, not 8.2) on GalaxyGame branch `upgrade/rails-8.2`. The branch name is a historical label only. Keep this task scoped to Atmosphere dust behavior; do not bundle unrelated Rails serialization or other model fixes.
+
+Repository/runtime evidence supplied from the Qwen prerequisite check:
+- `atmospheres.dust` is PostgreSQL `json` (not `jsonb`).
+- 48 of 81 inspected development rows were reported to contain JSON string values whose contents are YAML documents.
+- A `Psych::TypeError: no implicit conversion of Hash into String` was reported during an `update!(dust: {})` / rollback path.
+- The exact application branch HEAD/commit and complete classification of the remaining 33 rows were not recorded in the evidence available for this draft. Production-data existence/content was not established.
+
+Treat these as supplied runtime observations, not as fresh verification by an external reviewer. Re-establish them against the exact branch/commit before implementation and record the evidence source. The PostgreSQL column type alone does not prove that every stored JSON value is an object.
+
+## Perplexity Review — Round 1 (first independent technical/specification review)
+
+**Disposition: REVISE.** Perplexity reviewed the supplied task specification; it did not have live repository/database access. Its mandatory findings and this revision's responses are recorded below so Gemini can check the actual corrections rather than relying on a verbal summary.
+
+| Perplexity finding | Required correction made in this revision |
+|---|---|
+| The proposed technical diagnosis is inaccurate: `store_accessor` does not itself serialize values to YAML. Legacy YAML strings are more plausibly explained by an earlier YAML-backed `store :dust` write path. Removing `store_accessor` does not convert existing string values into hashes. | Removed the claim that `store_accessor` serializes to YAML and removed the predetermined instruction to delete it. The task now requires tracing the historical writer and current Rails 8.1 behavior before selecting a minimal correction. |
+| The reported `dust['concentration']` failure was inferred; the actual failing read/caller behavior must be reproduced and distinguished from the reported Psych exception during update/rollback. | Added separate reproduction and evidence requirements for the Psych exception and for reads of legacy string values through real callers. |
+| 48/81 rows were reported as legacy strings, but the other 33 rows and any production data were not inspected. | Added read-only classification of all rows and an explicit check for whether a production environment/database and production Atmosphere records exist. If no production dataset exists, record the evidence and mark that check N/A. |
+| Caller behavior and the actual dust key contract were not established. | Added the relevant model/concern/service/spec files to inspect; require a full caller/key inventory and reconciliation of `concentration`, `properties`, and `particle_size` rather than assuming only two keys exist. |
+| Acceptance criteria did not define behavior for non-Hash values or prevent silent incorrect values. | Added an explicit non-Hash policy decision and tests proving legacy/malformed/scalar values cannot silently produce incorrect numeric results. |
+| The task needed relevant read/write tests and a full-suite regression comparison. | Added round-trip, legacy-value, caller-level, and full-suite-versus-baseline verification requirements. |
+| Scope must remain bounded to Atmosphere dust. | Explicitly excludes unrelated Rails/JSON serialization work, broad data migrations, and unrelated atmosphere behavior. |
+
+The original Perplexity report remains supplemental review history supplied by Tracy. Gemini must receive that report and this finding-by-finding revision summary in accordance with `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md`.
+
+
 
 ## 🔴 REVIEW GATE — STOP BEFORE COMMITTING (MANDATORY)
 
@@ -175,12 +201,25 @@ Confirming a command in an agent's own approval prompt counts as authorization o
 ---
 
 ## Problem Statement
-`2830fd60` replaced `store :dust` with `store_accessor :dust`. In the development database 48 of 81 rows are JSON strings holding YAML, and they now read as `String`:
 
-    id=4 raw="---\nconcentration: 0.1\nproperties: Sulfuric acid clouds and volcanic ash\n"
-      read as String
+The `atmospheres.dust` column is a native PostgreSQL `json` column with a schema default of `{}`. The target Rails 8.1 branch currently declares:
 
-Inferred, not executed: `dust['concentration']` then returns the text `"concentration"`, giving `0.0` through `.to_f`. The other 33 rows were not inspected.
+```ruby
+store_accessor :dust, :concentration, :particle_size
+```
+
+The supplied Qwen runtime evidence reported that 48 of 81 development rows contain JSON string values whose contents are YAML documents, rather than JSON objects. It also reported a `Psych::TypeError: no implicit conversion of Hash into String` during an `update!(dust: {})` / rollback path.
+
+These are two potentially related but distinct symptoms:
+
+1. **Legacy value shape:** a JSON scalar string containing YAML is loaded as a Ruby `String`, not a Hash. Calling `dust['concentration']` on such a String does not retrieve the intended numeric field and can silently yield an incorrect value (for example, a subsequent `.to_f` may become `0.0`). Reproduce this behavior through the actual callers; do not leave it as an inference.
+2. **Psych exception:** the reported exception occurred during update/rollback. Capture the full exception and stack trace and identify the serializer/callback/rollback path that invokes Psych. Do not assume the exception is caused by `store_accessor` or that changing the accessor declaration fixes it.
+
+**Do not assume that removing `store_accessor` converts legacy string values to hashes.** An accessor declaration does not rewrite existing database values. Trace the historical write path (including any prior `store :dust` declaration and its coder) and establish current Rails 8.1 behavior before choosing a fix. Do not restore a YAML-backed `store` declaration or add a JSON coder merely by analogy; justify the selected approach against the native `json` column and observed values.
+
+The current task draft's previous assertion that `store_accessor` serializes the column to YAML was incorrect and is withdrawn.
+
+
 
 ## Development Data Context
 GalaxyGame is an actively developed game, not an established production application whose historical development data must be preserved indefinitely. Source JSON and blueprints are maintained separately and can be adjusted with Claude. Generated database records and experimental development data are reproducible.
@@ -192,150 +231,112 @@ Therefore:
 - Regenerate or clean disposable development data when necessary.
 - Do **not** assume a migration is required simply because old development records use an obsolete format.
 
-## Technical Analysis
+## Technical Analysis and Required Investigation
 
-### Column type
-The `dust` column on the `atmospheres` table is a native `json` column (confirmed in schema). Rails 8.1 automatically maps native JSON columns to Ruby hashes — no explicit `attribute :dust, :json` declaration is needed. Adding one would be redundant.
+### Native JSON column versus stored value shape
 
-### Current model code
-```ruby
-store_accessor :dust, :concentration, :particle_size
-```
+- The schema declares `atmospheres.dust` as PostgreSQL `json`, with default `{}`. Verify the actual database column type on the target environment; do not infer PostgreSQL runtime state from schema.rb alone.
+- A native JSON object is expected to deserialize to a Ruby Hash. A JSON string scalar containing YAML remains a Ruby String. A native JSON column can therefore contain values of more than one JSON shape unless the application enforces an object contract.
+- `store_accessor` generates accessors for keys in the backing store; it is not itself a YAML serializer and does not migrate or normalize existing JSON scalar values.
+- Trace the historical `store :dust` declaration and any coder used to determine whether it wrote YAML strings into the JSON column. Verify the exact commit/history and do not state this as proven until the source history supports it.
 
-This line must be removed. It serializes to YAML strings (obsolete) and breaks on Rails 8.1.
+### Actual callers and key contract
 
-### The correct Rails 8.1 approach
-Remove the `store_accessor :dust, :concentration, :particle_size` line entirely. Rails 8.1 handles native JSON columns automatically — `atmosphere.dust` will return a Ruby `Hash` (or `nil`) without any declaration.
+The target branch source already shows these relevant uses; recheck all call sites and record the branch/commit inspected:
 
-If individual accessor methods are desired for convenience (recommended, since game code likely uses them):
+- `galaxy_game/app/models/concerns/atmosphere_concern.rb`: `increase_dust` writes `concentration` and `properties`; `decrease_dust` checks for a Hash before changing `concentration`.
+- `galaxy_game/app/services/terra_sim/geosphere_simulation_service.rb`: initializes and updates `concentration` and `properties`.
+- `galaxy_game/app/services/resource/atmospheric_harvester.rb`: reads `dust['concentration']` and converts it with `.to_f`.
+- `galaxy_game/app/services/terra_sim/biosphere_simulation_service.rb`: reads `dust['concentration']` and converts it with `.to_f`.
+- `galaxy_game/app/models/celestial_bodies/spheres/atmosphere.rb`: declares `store_accessor` for `concentration` and `particle_size`.
+- Relevant factories/specs also seed `particle_size`; do not assume it is the only other key or that `properties` is obsolete.
 
-```ruby
-# Remove: store_accessor :dust, :concentration, :particle_size
+Inspect all callers, source JSON/blueprints, factories, and specs. Establish the intended key set and types from actual reads/writes. Reconcile the differing `properties` and `particle_size` shapes before defining the canonical contract. Do not silently discard either field.
 
-def concentration
-  dust&.[]('concentration')
-end
+### Non-Hash values
 
-def concentration=(value)
-  self.dust ||= {}
-  dust['concentration'] = value
-end
+The task must select and document an explicit policy for `nil`, legacy YAML Strings, malformed Strings, and other JSON scalar/array values. Acceptable approaches must be justified by the verified data and project constraints (for example, a bounded normalization/guard or a documented regeneration/cleanup path for disposable development records). Whatever approach is selected:
 
-def particle_size
-  dust&.[]('particle_size')
-end
+- callers must not silently interpret a String as a Hash or turn invalid dust data into a plausible numeric zero;
+- reads and writes must behave consistently;
+- any legacy-data cleanup or conversion must be separately authorized if it requires bulk database writes;
+- production data, if present, must not be changed as part of this task.
 
-def particle_size=(value)
-  self.dust ||= {}
-  dust['particle_size'] = value
-end
-```
+Do not prescribe a specific serializer/accessor change until the investigation establishes the actual cause and chosen data contract.
 
-**Key points:**
-- JSON object keys are always strings in Ruby. Use string keys exclusively — no dual symbol/string writes.
-- No explicit `attribute :dust, :json` declaration is needed; Rails handles it from the schema.
-- The accessor methods provide the same convenience interface that `store_accessor` previously provided.
 
-### Canonical data contract
-
-From the existing application behavior (`store_accessor :dust, :concentration, :particle_size`) and development database evidence (YAML strings with `concentration` and `particle_size` keys), the intended structure is:
-
-```json
-{
-  "concentration": <numeric>,
-  "particle_size": <string>
-}
-```
-
-Two string-keyed entries. No other keys are referenced in the application codebase. This is the contract to implement — not a new design, just the correct Rails 8.1 realization of what already existed.
-
-### Source JSON / blueprint implications
-
-If source JSON/blueprints currently use a YAML string for `dust`, they need to be updated to native JSON objects:
-
-**Before (obsolete):**
-```yaml
-dust: "---\nconcentration: 0.1\nparticle_size: fine\n"
-```
-
-**After (correct):**
-```json
-"dust": {
-  "concentration": 0.1,
-  "particle_size": "fine"
-}
-```
-
-Document the expected change for a separate authorized data update. Do not modify source JSON or blueprints during this task.
-
-If the intended source JSON format is unclear, identify the uncertainty rather than inventing a contract.
 
 ## Files Involved
 - `galaxy_game/app/models/celestial_bodies/spheres/atmosphere.rb` (**not** `app/models/atmosphere.rb`)
 - `galaxy_game/spec/models/celestial_bodies/spheres/atmosphere_spec.rb`
 
 ## Implementation Steps
-1. Inspect the actual `dust` column type in schema.rb and confirm it is native `json`.
 
-2. Remove the `store_accessor :dust, :concentration, :particle_size` line from `Atmosphere`. Rails 8.1 automatically maps native JSON columns to Ruby hashes — no explicit type declaration is needed.
+1. **Establish the exact baseline.**
+   - Record the GalaxyGame branch and HEAD commit being inspected, Rails version, and working-tree state.
+   - Verify the live PostgreSQL type of `atmospheres.dust` read-only and compare it with `db/schema.rb`.
+   - Record the exact model declaration and any custom type, serializer, callback, or concern that affects `dust`.
 
-3. Add individual accessor methods for convenience (since game code likely uses them):
+2. **Classify all existing values (read-only).**
+   - Reproduce the reported 48/81 count on the exact development database.
+   - Inspect and classify all 81 rows, including the remaining 33: JSON objects/Hashes, YAML-containing JSON Strings, nil, arrays, numbers, or other values.
+   - Determine whether a production environment/database exists and whether it contains Atmosphere records. If it does, inspect only through authorized read-only access and record the result. If no production dataset exists, record the evidence and mark this check N/A.
+   - Do not write, migrate, normalize, or delete database rows during this step.
 
-       def concentration
-         dust&.[]('concentration')
-       end
+3. **Reproduce and separate the reported failures.**
+   - Capture the complete exception and stack trace for the reported `Psych::TypeError` during `update!(dust: {})` / rollback.
+   - Identify the exact code path invoking Psych, including any historical/current `store` declaration, coder, callback, transaction rollback, or test setup.
+   - Separately exercise the real read paths when `dust` is a Hash and when it is a legacy String. Verify whether the callers return a correct value, raise, or silently produce an incorrect value.
+   - Do not report either symptom as the root cause of the other without evidence.
 
-       def concentration=(value)
-         self.dust ||= {}
-         dust['concentration'] = value
-       end
+4. **Trace history and callers.**
+   - Inspect `git log -S 'store :dust' -- galaxy_game/app/models/celestial_bodies/spheres/atmosphere.rb` and the relevant before/after revisions.
+   - Search all reads/writes of `dust`, `concentration`, `particle_size`, and `properties` across models, concerns, services, factories, source JSON/blueprints, and specs.
+   - Record the intended key set and value types, including whether `properties` and `particle_size` are both live requirements.
+   - Identify any code path that assumes Hash semantics without checking the value type.
 
-       def particle_size
-         dust&.[]('particle_size')
-       end
+5. **Choose the smallest justified correction.**
+   - State the root cause(s), the desired native-JSON object contract, and the explicit behavior for non-Hash/legacy values.
+   - Explain why the selected Rails 8.1 access/serialization approach is correct for a PostgreSQL `json` column.
+   - Prefer regeneration/cleanup only for verified disposable development records; do not introduce a migration or bulk rewrite in this task.
+   - If production records exist and require conversion, stop and specify a separate authorized data-remediation task. Do not modify production data.
+   - Keep changes limited to Atmosphere dust and its direct callers/specs. Do not reopen unrelated Rails JSON serialization work.
 
-       def particle_size=(value)
-         self.dust ||= {}
-         dust['particle_size'] = value
-       end
+6. **Implement the scoped model/caller correction and specs.**
+   - Do not remove or restore `store_accessor` / `store` solely because a reviewer suggested it; implement only the approach justified by Step 5.
+   - Add tests for Hash read/write and save/reload behavior.
+   - Add tests for legacy YAML String, malformed String, nil, and any other observed non-Hash shape. Tests must assert the chosen explicit behavior and ensure no silent incorrect numeric values.
+   - Add caller-level tests for the concentration read/write paths actually used by the application.
+   - Test all confirmed dust keys and ensure no supported field is silently dropped.
 
-   Use string keys exclusively — no dual symbol/string writes. JSON object keys are always strings in Ruby.
+7. **Verify in Docker.**
+   - Run the focused Atmosphere model and concern specs, plus relevant direct-caller specs.
+   - Run the full RSpec suite and compare the result with a recorded pre-change baseline on the same branch/commit. The result must introduce no new failures; explain any baseline failures separately.
+   - Use the repository's Docker-only test workflow; do not run host RSpec.
+   - Record exact commands, branch/commit, example/failure counts, and evidence paths.
 
-4. Inspect how `dust`, `concentration`, and `particle_size` are read and written throughout the application:
-   - Search all callers of `atmosphere.dust`, `.concentration`, `.particle_size`
-   - Identify any code that expects a YAML string (e.g., `YAML.load(atmosphere.dust)`)
-   - Identify any code that writes to `dust` expecting YAML serialization
-   - Document each finding
+8. **Data disposition.**
+   - Document whether the development rows should be regenerated/cleaned after the code correction. Do not perform bulk data edits in this task.
+   - Record production-data status and any separate follow-up needed. Do not modify source JSON/blueprints unless the task's verified contract proves they need a change and Tracy separately authorizes that scope.
 
-5. Inspect source JSON/blueprints for the `dust` field format:
-   - If they use YAML strings, document the expected change to native JSON objects
-   - If the intended format is unclear, document the uncertainty
 
-6. Add specs that verify:
-   - Setting `dust` as a Ruby hash and saving loads it back correctly
-   - Reading `concentration` and `particle_size` returns the expected values (not `nil` or `0.0`)
-   - Writing through individual accessors persists correctly
-   - Setting raw JSON via SQL (JSON object) reads as a hash with string keys
-
-7. Run:
-
-       docker exec web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec spec/models/celestial_bodies/spheres/atmosphere_spec.rb 2>&1 | tail -20'
-
-8. Read-only check of development rows:
-
-       docker exec web bin/rails runner 'p CelestialBodies::Spheres::Atmosphere.find_each.map { |a| a.dust.class.name }.tally'
-
-   If any rows still contain YAML strings, document them for cleanup (regenerate or remove disposable development data). Do not write to development data.
-
-No migration or bulk rewrite.
 
 ## Acceptance Criteria
-- [ ] `dust` column is accessed as a native JSON hash (not YAML string)
-- [ ] `concentration` and `particle_size` read and write correctly through the model
-- [ ] Source JSON/blueprint format documented (updated if needed, or uncertainty noted)
-- [ ] Specs verify hash access, individual key access, and round-trip persistence
-- [ ] No migration or bulk rewrite
-- [ ] Development data incompatibilities documented for cleanup (not fixed here)
+
+- [ ] Exact branch, HEAD commit, Rails version, and live PostgreSQL `dust` column type are recorded.
+- [ ] All development rows are classified; the reported 48/81 result is confirmed or corrected, and the other 33 are accounted for.
+- [ ] Production environment/data existence is established, or explicitly marked N/A with evidence; no production writes occur.
+- [ ] The Psych exception is reproduced with a full stack trace or explicitly marked not reproducible; its cause is not conflated with legacy String read behavior.
+- [ ] Actual Hash and legacy String read behavior is demonstrated through the real callers.
+- [ ] All dust callers and keys are inventoried; `concentration`, `properties`, and `particle_size` are reconciled into an evidence-based contract.
+- [ ] The selected Rails 8.1 approach is justified for the native PostgreSQL `json` column; no unsupported claim says `store_accessor` serializes to YAML.
+- [ ] Behavior for nil, legacy/malformed Strings, and other observed non-Hash values is explicit and tested; no caller silently converts invalid data into a plausible numeric zero.
+- [ ] Relevant model, concern, and caller read/write tests pass, including persistence across reload.
+- [ ] Full RSpec suite is no worse than the recorded same-branch baseline; any pre-existing failures are identified separately.
+- [ ] No migration, bulk rewrite, production-data change, unrelated Rails/JSON work, or unapproved source-data change is included.
+- [ ] Evidence report records the final recommendation, test results, data disposition, and any separate follow-up required.
+
+
 
 ## Stop Conditions
 - A migration, data rewrite or design decision turns out to be needed.
@@ -362,9 +363,9 @@ Only after the review gate above. Host git only, specific files only, never `git
 
 *Updated by the session whenever it stops before the task is finished (SESSION_CLOSEOUT.md section 2a).*
 
-- **Done so far:**
-- **Next step:**
-- **Last verified fact (with command):**
+- **Done so far:** Perplexity Round 1 completed with REVISE; task revised in place to address its mandatory technical/specification findings. Awaiting Tracy's pull and Gemini Round 2.
+- **Next step:** Tracy pulls/reviews this revised draft; then ChatGPT prepares the Gemini prompt with the Perplexity report and finding-by-finding revision summary.
+- **Last verified fact (with command):** Supplied Qwen evidence reports PostgreSQL `json`, 48/81 development rows containing YAML strings, and a Psych exception during update/rollback; exact branch HEAD and full row classification still require re-verification before implementation.
 - **Local-only commits (`git log --oneline origin/main..HEAD`):**
 - **Owning session / window label:**
 
