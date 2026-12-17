@@ -433,3 +433,26 @@ Before either ACDA task creates its feature branch, the agent must verify that t
 **Next step**: Hold for Qwen's designated final checks against the corrected task and current template/project guidance. Qwen should verify all readiness items against direct evidence and perform the authorized promotion to `tasks/backlog/current/` only if every required check passes. If any check fails or is unverifiable, leave the task in drafts and report the exact gap. No implementation dispatch is authorized by this correction.
 
 **Status**: GROK REVISE CORRECTION APPLIED — awaiting Qwen final-checker pass; not yet promoted or dispatched.
+
+### 2026-12-16 — ACDA Rails 7 gem audit: promotion landed; review log reconciled
+
+**Repository evidence checked**:
+- The Rails 7 audit is present on `main` at `tasks/backlog/current/2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md`; the former `tasks/backlog/drafts/` path is absent.
+- Current task blob: `257e1f8cefe9ffabbdcf8d37ac78232543dace30`.
+- YAML is `status: backlog` and `resume: false`.
+- The task contains one populated Agent Dispatch Interface; the duplicate interface containing unresolved template placeholders was removed during the promotion edit.
+- The promotion/content change is present in commit `5c1ed37b5ff51de5362c5aaf35b7a2386f9e4a6d`. That commit also contains a separate Folklife review-note update; it is not an ACDA application-code change.
+- The current task's implementation gate remains explicit: no application inspection or dependency changes until the owner dispatches the task. Dependency groups still require evidence and approval; no implementation is authorized by backlog promotion.
+
+**Correction to the review history**:
+- The previous entry above saying “awaiting Qwen final-checker pass; not yet promoted” is historical and was superseded by the committed promotion.
+- The promotion was carried out in the shared checkout by Copilot during the final-check workflow; do not attribute the repository changes to Qwen. The Qwen session does not need to be resumed solely to repeat the move.
+- The promotion commit removed the duplicate stale Agent Dispatch Interface and changed the task lifecycle state/path. The current task's remaining unchecked HUMAN DRAFT REVIEW CHECKLIST is preserved as recorded; this log does not mark owner-owned review boxes on the owner's behalf.
+- The promotion commit did not update this ACDA `NEEDS_REVIEW.md`; this entry reconciles the record after GitHub read-back.
+
+**Separate concurrent Folklife work**:
+- Folklife's import/runtime fixes and verification are recorded in its own project status and review files. The Tomcat/Fedora 7 vulnerability item is identified there as an image/rebuild and DevOps/infrastructure action, not an ACDA or Folklife application-code remediation. Keep that work separate from this ACDA Rails 7 gem audit.
+- No ACDA application repository, branch, dependency, VM, or deployment was changed as part of the planning-task promotion.
+
+**Current disposition**: PROMOTED — task is in `tasks/backlog/current/` with `status: backlog`, `resume: false`. Await explicit owner dispatch before implementation.
+
