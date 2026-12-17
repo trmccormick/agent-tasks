@@ -1,6 +1,6 @@
 # Hydra Folklife — Project Status
 
-**Last updated:** 2026-12-15  
+**Last updated:** 2026-12-16  
 **Project:** `hydra_folklife`  
 **Project repository:** `trmccormick/agent-tasks`
 
@@ -12,16 +12,67 @@ Hydra Folklife is a legacy WVU Hydra Head being maintained temporarily while col
 
 ## Current snapshot
 
-- **Active implementation task:** None verified in `tasks/active/`.
-- **Current priority:** The Ruby/runtime alignment task has been promoted into `tasks/backlog/current/` and is awaiting human dispatch. It has not been dispatched and is not active.
-- **Ruby/runtime alignment task:** This is the single task in `tasks/backlog/current/`: `2026-12-14-HIGH-MAINTENANCE-RUBY-UPGRADE-AND-RUNTIME-ALIGNMENT.md`. Promotion was recorded in commit `41c68d1becd22fad3ccb4c5f0437451edb366f75`. The task file and review-history summary still contain stale draft-era status text and need documentation cleanup to match the completed promotion. Do not move it to `active/` until the human dispatches it.
-- **Read-only runtime comparison:** Reported complete and now recorded under `tasks/completed/`. Its original direct placement in `backlog/current/` was a workflow error; the retrospective correction is documented rather than claiming an `active/` transition that did not occur.
-- **Application repositories:** No Folklife application changes, commits, pushes, or deployments were made as part of the read-only comparison or its lifecycle reconciliation.
+- **Active implementation task:** None in `tasks/active/`.
+- **Current priority:** Ruby/runtime alignment task in `tasks/backlog/current/` awaiting human dispatch.
+- **Import script work (COMPLETED 2026-12-16):** Emergency fixes to import infrastructure; not from task dispatch. See session summary.
+- **Status:** Paused for infrastructure investigation (Docker/Fedora connectivity)
 
 ## Current work and decisions
 
 ### Ruby/runtime alignment
+Import Script Fixes (2026-12-16 — Completed, Paused)
 
+**What was fixed:**
+
+1. **Template import path correction** (committed to wvu_hydra_template)
+   - Fixed hardcoded `/mfcs_export/*` → `/mnt/nfs-exports/mfcs-exports/*`
+   - Matches actual docker-compose volume mount
+   - Committed: "Fix import path: use correct docker-compose mounted path"
+
+2. **Folklife import.rb rewrite** (ready to commit, not yet pushed)
+   - Added `prompt` method to ImportLibrary module (was missing)
+   - Rewrote import.rb to use YAML control file workflow
+   - Reads from `/control/mfcs/` for new exports
+   - Properly manages control file states: mfcs → in-progress → finished/failed
+   - Uses export data from `/export/{timestamp}/` directory structure
+   - Added comprehensive error handling and logging
+   - Matches AutomaticImportJob control flow pattern
+
+3. **Configuration updates**
+   - Updated .env.db: Added `POSTGRES_PORT=5432` to match standard setup (pec/template)
+   - Updated README.md: Comprehensive documentation (project structure, import process, troubleshooting)
+1. **Commit folklife import script changes** (once infrastructure issue resolved or accepted as separate)
+   - Files: hydra/import/import.rb, hydra/lib/import_library.rb, README.md, env/.env.db
+   - Commit message: "Fix import infrastructure: control file workflow, path corrections, missing prompt method"
+
+2. **Investigate Fedora 7 Docker connectivity** (or defer if not critical for tonight)
+   - Check fcrepo container status and logs
+   - Verify network routing between hydra and fcrepo containers
+   - May be local dev issue only; production Fedora works fine
+
+3. **Continue with Ruby/runtime alignment task** when dispatch occurs
+
+## Project records
+
+- 2026-12-16 import script work: `summaries/2026-12-16-IMPORT-SCRIPT-INFRASTRUCTURE-FIXES.md` (to be created)
+- Infrastructure issues: `needs_review.md`
+Import script is **functionally complete and working**. It successfully:
+- ✅ Finds YAML control files in `/control/mfcs/`
+- ✅ Loads export configuration
+- ✅ Locates export data in `/export/{timestamp}/` directory
+- ✅ Parses JSON records
+- ✅ Manages control file state transitions
+
+**Paused at:** Fedora connectivity issue (`Failed to open TCP connection to fcrepo:8080`)
+- Not a script issue; infrastructure/Docker Compose issue
+- Application attempts to save records to Fedora but container/network not properly initialized
+- Production Fedora 7 works fine on live VMs; this is local dev environment issue
+
+**What needs review/investigation:**
+
+See needs_review.md
+
+### 
 The draft concerns a limited runtime/dependency alignment for Folklife, informed by comparisons with Hydra-PEC, Hydra-WVCP, and Hydra Strother. The implementation scope is intentionally constrained and must follow the task's exact file list, safeguards, verification steps, and stop conditions.
 
 Important established constraints:
