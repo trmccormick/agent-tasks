@@ -282,10 +282,11 @@ Do not prescribe a specific serializer/accessor change until the investigation e
    - Record the GalaxyGame branch and HEAD commit being inspected, Rails version, and working-tree state.
    - Verify the live PostgreSQL type of `atmospheres.dust` read-only and compare it with `db/schema.rb`.
    - Record the exact model declaration and any custom type, serializer, callback, or concern that affects `dust`.
+   - Before changing code, capture the focused-spec and full-suite baseline on this same branch/commit, or identify the latest valid same-branch baseline and explain any gap.
 
 2. **Classify all existing values (read-only).**
    - Reproduce the reported 48/81 count on the exact development database.
-   - Inspect and classify all 81 rows, including the remaining 33: JSON objects/Hashes, YAML-containing JSON Strings, nil, arrays, numbers, or other values.
+   - Inspect and classify every row currently in the target development database. The historical sample was 81 rows: if that count still holds, account for all 81, including the 33 not previously inspected. Classify JSON objects/Hashes, YAML-containing JSON Strings, nil, arrays, numbers, and other values.
    - Determine whether a production environment/database exists and whether it contains Atmosphere records. If it does, inspect only through authorized read-only access and record the result. If no production dataset exists, record the evidence and mark this check N/A.
    - Do not write, migrate, normalize, or delete database rows during this step.
 
@@ -330,7 +331,7 @@ Do not prescribe a specific serializer/accessor change until the investigation e
 ## Acceptance Criteria
 
 - [ ] Exact branch, HEAD commit, Rails version, and live PostgreSQL `dust` column type are recorded.
-- [ ] All development rows are classified; the reported 48/81 result is confirmed or corrected, and the other 33 are accounted for.
+- [ ] All development rows are classified; the historical 48/81 result is confirmed or corrected, and the remaining rows are accounted for (including the other 33 if the table still contains 81 rows).
 - [ ] Production environment/data existence is established, or explicitly marked N/A with evidence; no production writes occur.
 - [ ] The Psych exception is reproduced with a full stack trace or explicitly marked not reproducible; its cause is not conflated with legacy String read behavior.
 - [ ] Actual Hash and legacy String read behavior is demonstrated through the real callers.
