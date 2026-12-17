@@ -148,6 +148,8 @@ GalaxyGame is the current example of phase-based grouping. This is not a require
 
 Drafts remain in `tasks/backlog/drafts/` through independent review and the human's final review. Reviewer GO is a recommendation, not promotion authorization. When satisfied with the revised task, the human sends it to the designated final checker with the final-pass prompt. The checker may be the planning-session agent or a separate session. **That handoff is the human's explicit approval to promote this task if it passes.** The final checker owns the readiness checklist and performs the `git mv` plus `status: draft` → `status: backlog` update on PASS. No second approval is required. If a genuine blocker remains, the task stays in drafts and the checker reports the exact issue. Reviewers do not promote tasks as part of their review assignment.
 
+For the full cross-project sequence—including checklist ownership, destination selection, path/reference updates, promotion verification, and the boundary between promotion and implementation dispatch—see [the wiki's Draft task final-readiness and promotion workflow](docs/wiki/REVIEW_PROCESS.md#21-draft-task-final-readiness-and-promotion-workflow).
+
 ## Task lifecycle
 
 ```
