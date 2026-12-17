@@ -136,7 +136,7 @@ Draft location during review: `projects/galaxyGame/tasks/backlog/drafts/rails-8.
 **Priority**: HIGH
 **Type**: architecture
 **Created**: 2026-12-13
-**Last Updated**: 2026-12-13
+**Last Updated**: 2026-12-17
 
 ## Context
 This task belongs to the Rails compatibility workstream. Rails 8.1.4.1 is the intermediate compatibility baseline; Rails 8.2 remains the intended upgrade target. The application branch is named `upgrade/rails-8.2`, but the branch name alone does not establish Rails 8.2 compatibility. The December 13 review evidence was recorded at `6f7491cf` and is historical, not fresh verification of the current branch tip. Read `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/README.md` for current phase boundaries and exit criteria. The report must identify recommendations that depend on Rails 8.1-specific behavior and any confirmation still needed for Rails 8.2.
@@ -177,7 +177,7 @@ Confirming a command in an agent's own approval prompt counts as authorization o
 ## Problem Statement
     Structures::AccessPoint.new: RuntimeError: Undeclared attribute type for enum 'conversion_status'
 
-`access_points` columns: id, name, size, position, access_type, lavatube_id, created_at, updated_at. The model cannot be used on 8.1. This is an upgrade regression.
+`access_points` columns: id, name, size, position, access_type, lavatube_id, created_at, updated_at. The draft reports that `Structures::AccessPoint.new` raises this error on the Rails 8.1 compatibility branch. Treat the cause and whether this is an upgrade regression as unverified until the model, schema, history, and relevant Rails-version behavior have been inspected.
 
 ## Scope
 **Read-only investigation and recommendation only. No implementation is authorized by this task.** Tracy makes the design choice.
