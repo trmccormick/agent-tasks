@@ -97,31 +97,31 @@ This task covers the USSWV application only. Establish the current Ruby baseline
 
 ## Repository branch baseline and task-specific branch
 
-**Observed local repository state supplied for this task:**
-- `main` currently contains the legacy Rails 5 baseline.
-- `rails_7_fcrepo_6_solr_9` contains the Rails 7 / Fedora 6 / Solr 9 baseline and is currently checked out.
-- No `develop` branch exists.
+**Observed local repository state supplied for this task (verified by the user on 2026-12-17):**
+- `main` points to `d865f81` and contains the legacy Rails 5 baseline.
+- `rails_7_fcrepo_6_solr_9` points to `127f9486681fec879e9f142a6022e459dba79aa6` and contains the Rails 7 / Fedora 6 / Solr 9 baseline.
+- A local `develop` branch has been created and pushed. Both `develop` and `origin/develop` point to `127f9486681fec879e9f142a6022e459dba79aa6`, exactly matching `rails_7_fcrepo_6_solr_9` and `origin/rails_7_fcrepo_6_solr_9`.
+- The user is currently checked out on `develop`.
 
-**Required branch normalization before implementation:**
+**Required preflight and branch normalization before implementation:**
 
-1. Inspect the actual `hydra-usswv` repository before changing refs: `git status --short`, `git branch -avv`, `git remote -v`, branch commit SHAs and ancestry, and the GitHub repository's configured default branch. Verify that the observed branch contents still match the description above. Check CI and deployment references for use of the old branch names.
+1. Inspect the actual `hydra-usswv` repository before changing refs: `git status --short`, `git branch -avv`, `git remote -v`, branch commit SHAs and ancestry, and the GitHub repository's configured default branch. Verify that the observed branch contents still match the supplied state. Check CI and deployment references for use of the old branch names.
 2. Confirm the working tree is clean and that local and remote branch histories can be reconciled safely. Preserve any pre-existing user work; do not stash, reset, clean, overwrite, or discard it.
-3. Preserve the existing Rails 5 `main` history by renaming it to `legacy/rails5`.
-4. Rename `rails_7_fcrepo_6_solr_9` to canonical `main`. Update the remote refs and GitHub default-branch setting consistently, and update any verified CI/deployment references that require the canonical branch name. Preserve all commit history; do not force-push.
-5. Do not create a `develop` branch.
-6. Verify local and remote branch names and SHAs, the repository default branch, and the preserved Rails 5 history before proceeding. If any baseline, history, protection rule, remote state, or deployment/CI dependency is ambiguous or unsafe, stop and report findings rather than improvising.
+3. Preserve the existing Rails 5 `main` history under the agreed name `rails5-deprecated`. Do not use `legacy/rails5`.
+4. Make the verified Rails 7 / Fedora 6 / Solr 9 baseline the canonical `main` branch by renaming `rails_7_fcrepo_6_solr_9` to `main`. Keep the existing `develop` branch; it is intentional and must not be deleted or recreated. Verify that `develop` remains at the intended Rails 7 baseline commit. Update remote refs and the GitHub default-branch setting consistently, and update only CI/deployment references that are verified to require the canonical branch name. Preserve all commit history; do not force-push.
+5. Verify local and remote branch names and SHAs, the repository default branch, and the preserved Rails 5 history before creating the task branch. If any baseline, history, protection rule, remote state, or deployment/CI dependency is ambiguous or unsafe, stop and report findings rather than improvising.
 
-**Task implementation branch (explicit):**
-- Source branch: corrected `main` (the verified Rails 7 / Fedora 6 / Solr 9 baseline).
+**Task implementation branch (explicit and required):**
+- Source branch: `develop` (the verified Rails 7 / Fedora 6 / Solr 9 baseline).
 - New working branch: `maintenance/usswv-ruby-fedora7-alignment`.
-- Create the task branch only after branch normalization is complete and verified. Confirm its starting SHA equals the corrected `main` SHA before making application changes.
-- Do not create `develop`; do not implement directly on `main` or `legacy/rails5`.
+- After preflight/normalization, verify that `develop` still points to the intended Rails 7 baseline. Create `maintenance/usswv-ruby-fedora7-alignment` directly from `develop`, not from `main`, `rails5-deprecated`, or the obsolete `rails_7_fcrepo_6_solr_9` name.
+- Before making application changes, verify that the new task branch's starting SHA exactly matches the verified `develop` SHA. Do not implement directly on `develop`, `main`, or `rails5-deprecated`.
 
-The branch normalization and task-branch creation above are explicitly authorized by this task. No production deployment or destructive data operation is authorized.
+The branch normalization and creation of the named task-specific branch from `develop` above are explicitly authorized by this task. No production deployment or destructive data operation is authorized.
 
 ## Required investigation and work
 
-1. Complete and verify the repository branch normalization and task-specific branch creation described above. Record the original and resulting branch names/SHAs, GitHub default branch, and any CI/deployment-reference updates. Then establish the implementation baseline on `maintenance/usswv-ruby-fedora7-alignment`: commit, Ruby and Rails versions, Gemfile/lockfile state, Docker images, Compose configuration, Fedora/Solr versions, and relevant deployment configuration.
+1. Complete and verify the repository branch normalization and create `maintenance/usswv-ruby-fedora7-alignment` from the verified `develop` branch as described above. Record the original and resulting branch names/SHAs, confirm the task branch started at the exact `develop` SHA, record the GitHub default branch, and note any verified CI/deployment-reference updates. Then establish the implementation baseline on `maintenance/usswv-ruby-fedora7-alignment`: commit, Ruby and Rails versions, Gemfile/lockfile state, Docker images, Compose configuration, Fedora/Solr versions, and relevant deployment configuration.
 2. Perform a direct, file-by-file comparison with the completed Folklife implementation. Inspect the actual `hydra_folklife` and `hydra-usswv` repositories. Compare Ruby/Rails versions, `Gemfile`, `Gemfile.lock`, `Dockerfile`, `Dockerfile.dev`, and the development/production local Compose files. Record exact paths and relevant version/configuration differences. Reuse Folklife's working Dockerfiles and Compose setup wherever applicable; make only USSWV-specific substitutions and justify every deviation. Then identify the appropriate Ruby target and required gem/native-extension changes from USSWV's own dependency graph and the verified working baseline.
 3. Extract the concrete Fedora 7 changes and gotchas encountered and resolved during the Folklife work. Check USSWV for the same conditions, including image/runtime selection, service networking/name resolution, authentication and client behavior, startup/readiness, and relevant API/configuration differences. Identify only the Fedora 6.4→7 breaking changes that actually affect USSWV, tying each proposed change to code/configuration or reproducible evidence.
 4. Verify USSWV's actual ActiveFedora source/ref and resolved revision against the established WVU Hydra peer configuration; record the exact source and commit rather than relying on a Gemfile declaration alone. Review Solr only where relevant to USSWV's actual catalog/search behavior. Where a plugin/classpath issue appears, compare the effective Solr image, startup command, module JAR/classpath, configset/schema, core initialization, environment, mounts, and volume state against a working sibling before changing configuration.
@@ -130,7 +130,7 @@ The branch normalization and task-branch creation above are explicitly authorize
 
 ## Acceptance criteria
 
-- The repository branch baseline is normalized and verified: Rails 5 history preserved as `legacy/rails5`, Rails 7 baseline established as `main`, no `develop` branch created, and the task-specific branch created from the verified `main` SHA.
+- The repository branch baseline is normalized and verified: Rails 5 history preserved as `rails5-deprecated`, Rails 7 baseline established as canonical `main`, the existing `develop` branch retained, and `maintenance/usswv-ruby-fedora7-alignment` created from `develop` with its starting SHA verified to match.
 - The current repository and deployed runtime baselines are recorded with evidence.
 - The Ruby target and any required changes are justified against USSWV's dependency graph and the completed Folklife implementation; the direct file-by-file comparison records exact paths and justified deviations.
 - Every Fedora 6.4→7 incompatibility addressed is tied to a verified application-specific cause; unresolved items are explicitly listed.
