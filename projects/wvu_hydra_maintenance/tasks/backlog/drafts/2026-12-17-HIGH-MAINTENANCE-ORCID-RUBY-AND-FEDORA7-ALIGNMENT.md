@@ -98,10 +98,10 @@ ORCID is a simpler, metadata-only application: it stores and works with JSON met
 
 ## Application-Specific Note: Active-Fedora Gem Tracking Strategy
 
-**ORCID currently uses a different active-fedora gem source than other reference applications:**
+**ORCID tracks the live Samvera branch; other WVU Hydra applications use the WVU-preserved snapshot:**
 
 - **ORCID:** `github.com/samvera/active_fedora.git` branch `fedora6-cjcolvar-rebase` (tracks upstream Samvera repository)
-- **Other reference applications (USSWV, WVCP, Folklife, etc.):** `wvulibraries/active_fedora` fork, commit `9b5352009407a6254b9e3db408d2c9554efeaf55` (preserved snapshot of the same Samvera branch after it was merged and deleted upstream)
+- **Other WVU Hydra applications, including Folklife:** `wvulibraries/active_fedora` fork, commit `9b5352009407a6254b9e3db408d2c9554efeaf55` (preserved snapshot of the same Samvera branch after it was merged and deleted upstream)
 
 **Investigation required:**
 
