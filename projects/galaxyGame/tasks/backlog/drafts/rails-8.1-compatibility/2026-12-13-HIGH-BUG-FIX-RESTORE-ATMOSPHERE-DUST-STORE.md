@@ -222,13 +222,13 @@ The current task draft's previous assertion that `store_accessor` serializes the
 
 
 ## Development Data Context
-GalaxyGame is an actively developed game, not an established production application whose historical development data must be preserved indefinitely. Source JSON and blueprints are maintained separately and can be adjusted with Claude. Generated database records and experimental development data are reproducible.
+GalaxyGame is an actively developed game, and generated development records may be reproducible from source JSON and blueprints. That makes regeneration or cleanup a possible disposition for confirmed disposable development data; it does **not** establish that no production environment or production records exist.
 
 Therefore:
-- Do **not** preserve obsolete YAML serialization behavior for backward compatibility.
-- Implement the correct Rails 8.1 native JSON data contract.
-- Adjust source JSON/blueprints when their format needs to change.
-- Regenerate or clean disposable development data when necessary.
+- Do **not** preserve obsolete YAML serialization behavior merely for backward compatibility.
+- Establish whether production data exists before deciding that legacy values can be discarded.
+- For confirmed disposable development records, prefer a documented regeneration/cleanup path over adding permanent compatibility machinery when that is the smaller safe correction.
+- Do not change production data, bulk-rewrite rows, or modify source JSON/blueprints in this task.
 - Do **not** assume a migration is required simply because old development records use an obsolete format.
 
 ## Technical Analysis and Required Investigation
@@ -268,7 +268,13 @@ Do not prescribe a specific serializer/accessor change until the investigation e
 
 ## Files Involved
 - `galaxy_game/app/models/celestial_bodies/spheres/atmosphere.rb` (**not** `app/models/atmosphere.rb`)
+- `galaxy_game/app/models/concerns/atmosphere_concern.rb`
+- `galaxy_game/app/services/terra_sim/geosphere_simulation_service.rb`
+- `galaxy_game/app/services/resource/atmospheric_harvester.rb`
+- `galaxy_game/app/services/terra_sim/biosphere_simulation_service.rb`
 - `galaxy_game/spec/models/celestial_bodies/spheres/atmosphere_spec.rb`
+- `galaxy_game/spec/models/concerns/atmosphere_concern_spec.rb`
+- Relevant direct-caller specs, factories, and source JSON/blueprints identified by the complete caller search.
 
 ## Implementation Steps
 
@@ -365,7 +371,7 @@ Only after the review gate above. Host git only, specific files only, never `git
 
 - **Done so far:** Perplexity Round 1 completed with REVISE; task revised in place to address its mandatory technical/specification findings. Awaiting Tracy's pull and Gemini Round 2.
 - **Next step:** Tracy pulls/reviews this revised draft; then ChatGPT prepares the Gemini prompt with the Perplexity report and finding-by-finding revision summary.
-- **Last verified fact (with command):** Supplied Qwen evidence reports PostgreSQL `json`, 48/81 development rows containing YAML strings, and a Psych exception during update/rollback; exact branch HEAD and full row classification still require re-verification before implementation.
+- **Last evidence note:** Supplied Qwen runtime evidence reports PostgreSQL `json`, 48/81 development rows containing YAML strings, and a Psych exception during update/rollback. This is not a fresh verification by ChatGPT; exact branch HEAD and full row classification remain implementation-time checks.
 - **Local-only commits (`git log --oneline origin/main..HEAD`):**
 - **Owning session / window label:**
 
