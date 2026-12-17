@@ -1,5 +1,5 @@
 # Agent Workspace — Generic Guides for Multi-Project Workflow
-**Last Updated**: 2026-12-04
+**Last Updated**: 2026-12-17
 
 **Purpose**: Generic workflow guidance for ANY project (Galaxy Game, Samvera, WVU Libraries, etc.)  
 **Shared Infrastructure**: Lives in `<agent-tasks>/` (rules, routing, task templates for all projects)
