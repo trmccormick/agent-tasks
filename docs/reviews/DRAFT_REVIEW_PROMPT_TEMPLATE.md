@@ -1,8 +1,8 @@
 # Draft Review Prompt Template
 
 **Applies To**: Any human or planning agent coordinating an independent draft-task review
-**Purpose**: One standard prompt for every reviewer. Access instructions are selected by the actual session capabilities, not by model/provider name.
-**Authority**: This file is the single authoritative definition of draft-review package contents, prior-round supporting material, upload-limit handling, optional ZIP transport, and the copy/paste dispatch prompt. Reviewer responsibilities, evidence standards, and dispositions live in the root `REVIEW_AGENT_GUIDE.md`; actual-session access-profile selection lives in `REVIEWER_ACCESS_GUIDE.md`.
+**Purpose**: Shared package, evidence, and review baseline for every draft-review dispatch. Use the reviewer-specific prompt template when one exists; select access instructions by the actual session capabilities, not by model/provider name.
+**Authority**: This file is the single authoritative definition of draft-review package contents, prior-round supporting material, upload-limit handling, and optional ZIP transport. Reviewer responsibilities, evidence standards, and dispositions live in the root `REVIEW_AGENT_GUIDE.md`; actual-session access-profile selection lives in `REVIEWER_ACCESS_GUIDE.md`. Reviewer-specific prompt templates may add required skill activation, provider/session preflight, and role-specific instructions, but must preserve these shared package and authority rules. Gemini's skill-aware template is `docs/reviews/GEMINI_DRAFT_REVIEW_PROMPT_TEMPLATE.md`.
 
 ---
 
