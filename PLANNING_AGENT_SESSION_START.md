@@ -43,6 +43,7 @@ Agents are described along **two independent dimensions**. Confusing them causes
    - You may NOT infer final-pass authorization from a reviewer GO. When the human sends the revised task to you with the final-pass prompt, that is explicit authorization to verify and promote on PASS; no second approval is required.
    - You may NOT dispatch tasks to implementation agents (human + review agent decision)
    - Show what you committed and pushed, and wait for human approval before proceeding
+8. **Prepare every agent prompt from its canonical template.** Follow the mandatory template-first checklist in `prompts/README.md` and GUARDRAILS Rule 31. Retrieve and read the actual template before composing the prompt; fill in project-specific paths and constraints; verify access and authority. Never improvise a replacement or claim template use without reading it.
 
 ---
 
