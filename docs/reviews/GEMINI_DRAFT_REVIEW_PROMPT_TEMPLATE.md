@@ -17,7 +17,8 @@
    
    Use the copies currently saved in the Gemini Project as the authoritative project-saved copies when that is the assigned review setup. Compare them with any copies bundled in `draft-task-review`. Do not assume the bundled copies are current.
 4. **Certify source revision.** The task attachment and both required project-saved references must be traceable to the stated agent-tasks source revision. If Gemini cannot establish the currency/source identity of a required reference, it must stop and identify exactly what is missing. It must not silently substitute an older bundled reference or proceed with an uncertified template review.
-5. **Do not request duplicate reference attachments** when the assignment says the current Project-saved copies are the intended authoritative references. The task attachment is the authoritative task revision for that review. Prior review reports and a revision summary are supplemental review history, not substitutes for the current references.
+5. **The complete task draft MUST actually be supplied to Gemini.** A filename, repository path, commit SHA, or statement that an attachment is authoritative does not provide the task contents. Before sending the populated prompt, attach the exact revised task file or include its complete text in the prompt. If neither is present, Gemini must STOP. Do not expect Gemini to retrieve a private repository file from a path alone. Prior review reports and a revision summary are supplemental review history, not substitutes for the task itself.
+6. **Do not request duplicate reference attachments** when the assignment says the current Project-saved copies are the intended authoritative references. The task attachment is the authoritative task revision for that review. Prior review reports and a revision summary are supplemental review history, not substitutes for the current references.
 6. **No automatic review-sequence instruction.** Include a sequence requirement only when the human explicitly supplies one for this assignment. Do not assume Gemini needs or follows the Copilot/Perplexity sequence.
 7. **Respect the supplied access boundary.** Unless the assignment explicitly grants and verifies repository access, treat the task and review history as supplied evidence. Do not inspect the application repository, source files, Git state, local filesystem, database, or runtime environment. Do not claim repository or behavior verification.
 8. **Read-only review.** Do not edit tasks, create files, dispatch implementation, promote tasks, commit, push, or make decisions reserved for the human.
@@ -39,7 +40,7 @@ ASSIGNMENT
 - Project: [PROJECT NAME]
 - Application branch referenced by the task (context only; do not inspect unless explicitly authorized): [APPLICATION BRANCH / N/A]
 - Agent-tasks source revision containing this draft and the required current references: [FULL COMMIT SHA]
-- Authoritative task input: [ATTACHED TASK FILE / EXACT PROJECT-SAVED PATH]
+- Authoritative task input: [ATTACHED TASK FILE — verify it is actually attached, or paste the complete task text below. A path or filename alone is not sufficient.]
 - Review type: Independent technical/specification review — NOT a code review.
 
 1. SKILL AND REFERENCE PREFLIGHT
@@ -177,6 +178,7 @@ Do not claim to have saved a report or changed any repository file.
 
 - [ ] The populated prompt explicitly starts by telling Gemini to activate `draft-task-review`.
 - [ ] The exact task revision and agent-tasks source commit are identified.
+- [ ] The complete revised task file is actually attached or its full text is embedded in the prompt; a path/filename alone is not accepted.
 - [ ] The current Project-saved `TASK_TEMPLATE.md` and applicable project guide are available to Gemini.
 - [ ] The prompt requires comparison against bundled skill copies and a stop if currency cannot be established.
 - [ ] Prior reports and a finding-by-finding revision summary are included when reconciliation is requested.
