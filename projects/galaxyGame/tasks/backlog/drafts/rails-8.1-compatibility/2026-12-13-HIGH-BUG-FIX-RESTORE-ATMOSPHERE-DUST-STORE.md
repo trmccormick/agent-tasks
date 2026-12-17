@@ -160,7 +160,7 @@ Treat these as supplied runtime observations, not as fresh verification by an ex
 | 48/81 rows were reported as legacy strings, but the other 33 rows and any production data were not inspected. | Added read-only classification of all rows and an explicit check for whether a production environment/database and production Atmosphere records exist. If no production dataset exists, record the evidence and mark that check N/A. |
 | Caller behavior and the actual dust key contract were not established. | Added the relevant model/concern/service/spec files to inspect; require a full caller/key inventory and reconciliation of `concentration`, `properties`, and `particle_size` rather than assuming only two keys exist. |
 | Acceptance criteria did not define behavior for non-Hash values or prevent silent incorrect values. | Added an explicit non-Hash policy decision and tests proving legacy/malformed/scalar values cannot silently produce incorrect numeric results. |
-| The task needed relevant read/write tests and a full-suite regression comparison. | Added round-trip, legacy-value, caller-level, and full-suite-versus-baseline verification requirements. |
+| The task needed relevant read/write tests and regression verification. | Added round-trip, legacy-value, and caller-level verification. A full-suite comparison was initially added, then narrowed below after checking the project README's hard rule requiring targeted specs only; no blanket suite run is authorized by this task. |
 | Scope must remain bounded to Atmosphere dust. | Explicitly excludes unrelated Rails/JSON serialization work, broad data migrations, and unrelated atmosphere behavior. |
 
 The original Perplexity report remains supplemental review history supplied by Tracy. Gemini must receive that report and this finding-by-finding revision summary in accordance with `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md`.
@@ -285,7 +285,7 @@ Do not prescribe a specific serializer/accessor change until the investigation e
    - Record the GalaxyGame branch and HEAD commit being inspected, Rails version, and working-tree state.
    - Verify the live PostgreSQL type, nullability, and default of `atmospheres.dust` read-only; compare all three with `db/schema.rb` and record the exact evidence. Treat the supplied `{}` default as unverified until confirmed.
    - Record the exact model declaration and any custom type, serializer, callback, or concern that affects `dust`.
-   - Capture the focused model/concern/direct-caller spec baseline before edits. Locate and record the latest completed full-suite log using the project guidance; distinguish it from a fresh run. The project `SESSION_GUIDANCE.md` requires asking Tracy whether a fresh full-suite run is wanted and forbids starting one automatically. If Tracy authorizes a fresh full-suite baseline, capture it before edits on this exact branch/HEAD; otherwise record that the full-suite baseline is deferred and why.
+   - Capture the focused model/concern/direct-caller spec baseline before edits. Follow the GalaxyGame README's hard rule: run targeted spec files only; never trigger a blanket/full RSpec suite. A historical full-suite log may be noted as context if one is already available, but do not start a full-suite run even if requested within this task. Any broader suite request requires a separate human decision and an applicable project-guidance change first.
 
 2. **Classify all existing values (read-only).**
    - Reproduce the reported 48/81 count on the exact development database.
@@ -321,7 +321,7 @@ Do not prescribe a specific serializer/accessor change until the investigation e
 
 7. **Verify in Docker.**
    - Run the focused Atmosphere model and concern specs, plus relevant direct-caller specs.
-   - Run the focused specs and compare them with the recorded pre-change focused baseline. For a fresh full-suite comparison, first obtain Tracy's explicit authorization as required by `SESSION_GUIDANCE.md`; if authorized, run the full suite after changes and compare it with the pre-change same-branch/HEAD baseline. If not authorized, do not start it: record the latest completed historical run, the authorization status, and the full-suite comparison as deferred. In either case, distinguish pre-existing failures from regressions.
+   - Run only the focused Atmosphere model, concern, and relevant direct-caller specs in Docker; compare them with the recorded pre-change focused baseline. Do not run the full RSpec suite or any blanket spec command. Record unrelated failures only when encountered through the targeted scope; do not expand the run to investigate them.
    - Use the repository's Docker-only test workflow; do not run host RSpec.
    - Record exact commands, branch/commit, example/failure counts, and evidence paths.
 
@@ -342,7 +342,7 @@ Do not prescribe a specific serializer/accessor change until the investigation e
 - [ ] The selected Rails 8.1 approach is justified for the native PostgreSQL `json` column; no unsupported claim says `store_accessor` serializes to YAML.
 - [ ] Behavior for nil, legacy/malformed Strings, and other observed non-Hash values is explicit and tested; no caller silently converts invalid data into a plausible numeric zero.
 - [ ] Relevant model, concern, and caller read/write tests pass, including persistence across reload.
-- [ ] Focused specs are no worse than their recorded pre-change baseline. A fresh full-suite comparison is completed only if Tracy explicitly authorizes it under `SESSION_GUIDANCE.md`; otherwise the latest completed historical run and the deferral are documented, with no full-suite process started.
+- [ ] Focused model, concern, and relevant direct-caller specs pass and are compared with the recorded pre-change focused baseline. No blanket/full RSpec suite is run; verification follows the GalaxyGame README's targeted-spec-only rule.
 - [ ] No migration, bulk rewrite, production-data change, unrelated Rails/JSON work, or unapproved source-data change is included.
 - [ ] The synthesis/evidence report records the reproduction result or non-reproducibility, exact stack trace/evidence location, baseline provenance, test results (including any full-suite authorization/deferral), data disposition, and separate follow-up required.
 
@@ -392,7 +392,7 @@ Only after the review gate above. Host git only, specific files only, never `git
 - **Done so far:** Perplexity Round 1 completed with REVISE; task revised in place to address its mandatory technical/specification findings. Awaiting Tracy's pull and Gemini Round 2.
 - **Next step:** Tracy pulls/reviews this revised draft; then ChatGPT prepares the Gemini prompt with the Perplexity report and finding-by-finding revision summary.
 - **Last evidence note:** Supplied Qwen runtime evidence reports PostgreSQL `json`, a reported `{}` default, 48/81 development rows containing YAML strings, and a Psych exception during update/rollback. None is freshly verified by this draft revision; exact branch HEAD, live column type/default, and full row classification remain implementation-time checks.
-- **Last verified fact (with command):** Draft revision and canonical references were fetched from `agent-tasks` commit `1a0dfe391e28f0627d80ec9e909db37b9831ba10` using GitHub file retrieval; no local shell command was run. The implementation agent must replace this with its latest repository fact and exact command/output after dispatch.
+- **Last verified fact (with command):** Current draft and project guidance were fetched at `agent-tasks` commit `0ae617a075f24a72d41e57f881b5660284005ba4`; no local shell command was run in this review. After dispatch, the implementation agent must replace this with a repository fact and exact command/output (for example, `git rev-parse HEAD` — [record actual output]).
 - **Local-only commits (`git log --oneline origin/main..HEAD`):**
 - **Owning session / window label:**
 
