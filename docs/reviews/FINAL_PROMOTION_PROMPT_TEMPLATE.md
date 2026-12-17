@@ -17,16 +17,16 @@ Read the task and follow the applicable promotion instructions in:
 - the project's SESSION_GUIDANCE.md, if present
 
 Task: [EXACT DRAFT TASK PATH]
-Destination: [EXACT APPROVED BACKLOG DESTINATION]
-Project checkout: [PROJECT REPOSITORY PATH]
+Destination: [EXACT APPROVED BACKLOG DESTINATION — normally the project's tasks/backlog/current/; use another destination only when its workstream/phase README or project guidance documents it]
+Project checkout: [PROJECT REPOSITORY PATH, resolved for this machine/session]
 
-The required reviews and human final review have already been completed. This handoff authorizes promotion if the brief checks below pass.
+The required independent reviews and human final review have already been completed. **Sending this prompt is the human's explicit authorization** to complete the final readiness check and promote this task if the checks pass. Do not request another approval after a successful final pass.
 
 Do only the following:
 
 1. Confirm the task is still at the stated draft path, has status: draft, and the intended destination is valid under the project's documented task layout.
-2. Confirm the required GO dispositions and human final-pass authorization are recorded in the task/review history. Use the latest applicable dispositions; later GO/re-check results supersede earlier REVISE results when they explicitly resolve them. Do not restart the review sequence.
-3. Complete the task's own final-readiness checklist and required checkboxes using the existing review results and evidence already recorded. Do not repeat technical/specification review or re-review the implementation/codebase. If a specific checklist item remains genuinely unresolved, identify only that item and stop.
+2. Confirm the required GO dispositions are supported by the completed review records. Use the latest applicable dispositions; later GO/re-check results supersede earlier REVISE results when they explicitly resolve them. Do not require a separate repository record of this prompt: the human's act of sending this final-pass handoff is the authorization.
+3. Complete the task's own final-readiness checklist and required checkboxes using the existing review results and evidence already recorded. Checking verified boxes is your responsibility as final checker. **Unchecked boxes are pending work for this step, not blockers by themselves.** Do not repeat technical/specification review or re-review the implementation/codebase. Stop only if a specific item is genuinely unresolved, unsupported by the existing evidence, or reveals a substantive defect.
 4. Verify the source file exists and is tracked, the destination directory exists, and no conflicting destination file exists.
 5. Perform the promotion content-cleanup pass before moving the file:
    - Keep the implementation-ready task focused on the problem, technical context, scope, constraints, required steps, dependencies, acceptance criteria, and evidence the implementation agent needs.
@@ -40,7 +40,7 @@ Do only the following:
 
 Do not repeat reviewer checklists, reopen settled technical questions, inspect implementation code again, dispatch additional reviewers/subagents, implement the task, modify application code, or commit/push. Do not move the task to active.
 
-If a required GO, human authorization, or specific readiness item is genuinely missing, leave the task in drafts and report that precise blocker. Otherwise complete the promotion without asking for another approval.
+If a required GO disposition is genuinely missing, or a specific readiness item is genuinely unresolved or reveals a substantive defect, leave the task in drafts and report that precise blocker. The human authorization is this prompt itself; do not ask for it again. Otherwise complete the promotion without asking for another approval.
 
 Return a concise report with the final path, completed readiness/checklist items, any promotion-only edits, and the path/tracking/uniqueness verification.
 ```
@@ -51,7 +51,7 @@ Return a concise report with the final path, completed readiness/checklist items
 
 - [ ] Required independent reviews and revisions are complete.
 - [ ] Human has completed the final review and intends this handoff to authorize promotion on PASS.
-- [ ] Exact draft path, destination, and project checkout are supplied.
+- [ ] Exact draft path, destination, and project checkout are supplied; destination defaults to the documented `tasks/backlog/current/` unless a project-specific workstream/phase destination is established.
 
 ## Operating principle
 
