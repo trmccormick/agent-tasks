@@ -751,6 +751,23 @@ one-off misunderstanding of the instruction. The artifact had to be
 removed from the code repo's tracked history and re-committed at the
 correct path in the task-management repo.
 
+### Rule 31 — Template-First Agent Prompt Preparation
+**Applies to all agents, all roles, all supervision tiers, all projects, and all agent-prompt preparation.**
+
+Before composing or sending an agent handoff, dispatch, review request, final-check request, or other reusable agent prompt:
+
+1. Identify the assignment, receiving agent's role, actual access, authorized actions, and stop conditions.
+2. Locate the canonical reusable template through `prompts/README.md` and the relevant workflow index. Search existing templates before concluding that one is missing.
+3. Retrieve and read the complete current template and the governing instructions it references. Do not rely on memory, a prior generated prompt, a filename guess, a search excerpt, or an assumed template structure.
+4. Adapt the existing template by filling in task/project-specific values and adding only necessary project-specific constraints. Preserve its canonical workflow, authority boundaries, review gates, and lifecycle behavior. Do not create a project-specific duplicate when the generic template already fits.
+5. Resolve and verify repository roots and paths for the actual machine/session. Local-agent prompts use machine-correct absolute paths; web-based prompts use the access-appropriate repository paths, URLs, and supplied evidence. Never copy another machine's absolute paths or assume a different workspace.
+6. Verify that the receiving agent has the required access and that the prompt does not exceed the human's authorization or governing rules.
+7. State which template was used and which project-specific values were filled. Never claim to have used or inspected a template unless that retrieval actually occurred.
+
+**If no suitable template exists:** do not improvise a substitute or silently create a new template. Report the gap and, when the pattern is reusable, propose an update to an existing template or a new canonical template through the normal human-authorized documentation process. Project-specific differences normally belong in template inputs, not separate prompt files.
+
+The checklist and template index live in `prompts/README.md`. Review-specific prompt templates are indexed in `docs/reviews/README.md`. This rule makes template retrieval and adaptation mandatory; it does not require a template for ordinary conversational messages that are not agent handoffs or dispatches.
+
 ---
 
 ## Multi-Agent Governance
