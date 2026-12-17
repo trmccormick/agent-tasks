@@ -83,7 +83,9 @@ This task is a draft awaiting independent review and human final review. It is n
 
 Assess and address the remaining Ruby runtime and Fedora 6.4→7 compatibility blockers in `hydra_orcid` (openreg.lib.wvu.edu), using the completed Folklife runtime-alignment work as the primary, recent working baseline.
 
-ORCID is a simpler, metadata-only application: it stores and works with JSON metadata and has no file-import or binary-content workflow. Compare ORCID directly with the actual Folklife implementation completed yesterday, including Ruby/Rails versions, Gemfile and lockfile, Dockerfiles, and development/production local Docker Compose setup. Reuse/copy the proven Folklife Docker and Compose foundation wherever applicable, making only the necessary ORCID-specific substitutions. Do not carry over Folklife-only content-processing, file-import, image/PDF extraction, MFCS, or other unnecessary services/dependencies. Identify and apply the concrete Fedora 7 adjustments and troubleshooting lessons from the Folklife work that also apply to ORCID. Establish ORCID-specific differences from its actual code and configuration; do not assume its Fedora integration, data, database, or runtime configuration matches another application, and do not assume PostgreSQL migration.
+ORCID is a hybrid metadata-and-media application. It stores JSON metadata and maintains associated media objects and files through Fedora. Its existing functionality includes media records, main files, and associated image, thumbnail, PDF, audio, and video content.
+
+Preserve and validate this existing architecture while aligning the Ruby runtime and addressing concrete Fedora 6.4-to-7 compatibility issues. Use the completed Folklife implementation as the primary runtime baseline, but do not import Folklife-specific content-processing architecture or dependencies without evidence that ORCID requires them.
 
 ## Guardrails
 
@@ -91,7 +93,13 @@ ORCID is a simpler, metadata-only application: it stores and works with JSON met
 - Inspect the actual application repository and deployed/runtime evidence. Distinguish checked-in configuration from deployed state; record unknowns rather than guessing.
 - Treat the completed Folklife implementation as the primary technical baseline for this task. Inspect the actual Folklife repository and the work completed yesterday, not merely its task description or older report. Compare ORCID's core runtime and Docker configuration directly against the resulting working files. Reuse/copy the Folklife Dockerfiles and Compose setup wherever applicable; make only ORCID-specific substitutions and document every deviation with evidence. PEC, WVCP, Storer, and Strother are secondary comparison evidence when a specific difference needs checking; do not treat the five applications as interchangeable or assume every one has the same deployment state.
 - Keep Fedora 7 work focused on concrete Fedora 6.4→7 breaking changes present in this application. Do not conduct a generic Fedora 7 compatibility study.
-- Preserve ORCID's metadata-only architecture. Its application data is JSON metadata; there is no file-import, binary-file, document-processing, image/PDF extraction, or MFCS import workflow to migrate. Do not add Folklife-specific import/content-processing code, packages, services, mounts, or dependencies. Validate JSON metadata ingest, persistence, retrieval, and catalog/search behavior.
+- Preserve ORCID's existing JSON metadata and associated media functionality.
+- Inspect the actual `Orcid`, `MediaObject`, and `MainFile` models, their associations, storage configuration, and relevant controllers/services/jobs.
+- Establish how JSON imports associate metadata with media objects and how files are stored, retrieved, and presented.
+- Verify the existing image, thumbnail, PDF, audio, and video handling paths. Establish which operations use Fedora and whether any additional services or processing dependencies are involved.
+- Do not assume that ORCID has no binary-file workflow.
+- Do not introduce new Folklife-specific import, extraction, processing, MFCS, or other dependencies unless ORCID's existing architecture demonstrably requires them.
+- Keep changes limited to preserving existing functionality and resolving verified runtime/Fedora compatibility issues.
 - Reuse the working Folklife Docker/Compose foundation rather than redesigning it. Keep only necessary ORCID-specific differences, and do not assume ORCID must adopt PostgreSQL or other application architecture.
 - No production changes, deployment, destructive data operations, branch changes, commits, or pushes without explicit authorization.
 - Do not repeat the completed broad Hydra application inventory. This task is limited to the named application.
@@ -113,28 +121,43 @@ ORCID is a simpler, metadata-only application: it stores and works with JSON met
 ## Required investigation and work
 
 1. Establish the repository baseline: default/working branch, commit, Ruby and Rails versions, Gemfile/lockfile state, Docker images, Compose configuration, Fedora/Solr versions, and relevant deployment configuration.
-2. Investigate the active-fedora gem tracking strategy: determine whether ORCID's reliance on the live Samvera branch (versus the WVU-preserved fork used by other applications) is intentional, and verify whether upstream changes (particularly Fedora 7 compatibility updates) exist beyond the WVU snapshot. Document the decision and any maintenance implications.
-3. Perform a direct, file-by-file comparison with the completed Folklife implementation from yesterday. Inspect the actual current `hydra_folklife` and `hydra_orcid` repositories. Compare core Ruby and Rails versions, `Gemfile`, `Gemfile.lock`, `Dockerfile`, `Dockerfile.dev`, and the exact development/production local Compose files. Record exact paths and relevant version/configuration differences.
-4. Use Folklife's working Dockerfiles and Compose setup as the copy/reuse baseline. Determine which files can be copied directly and which require only ORCID-specific substitutions (service/container names, ports, database settings, mounts, environment, and application-specific commands as applicable). Avoid redesigning the working setup. Any deviation from Folklife must be tied to a verified ORCID requirement; do not add unnecessary services or dependencies.
-5. Extract the concrete Fedora 7 changes and gotchas encountered and resolved in yesterday's Folklife work. Check ORCID for the same conditions, including Fedora image/runtime selection, service networking/name resolution, authentication and client behavior, startup/readiness, and any relevant API/configuration differences. Apply only the changes that are applicable to ORCID; clearly distinguish shared Fedora 7 requirements from Folklife-specific import behavior.
-6. Review Solr only to the extent needed for ORCID's actual catalog/search behavior. Carry forward the Folklife/PEC ICU classpath lesson where the ORCID schema or runtime requires it: compare the actual Solr image, startup command, module JAR/classpath, configset/schema, core initialization, environment, mounts, and volume state before changing schema or adding arbitrary configuration. Do not carry over Folklife-only extraction/import requirements.
-7. Establish ORCID's actual database architecture and deployment configuration from its repository/runtime evidence; do not assume it must adopt patterns from other applications. Record unknowns clearly.
-8. Preserve the metadata-only application model. Confirm the JSON metadata data path and identify the existing ingest, persistence, retrieval, and catalog/search paths. Do not create a file-import or binary-content workflow.
+2. Inspect the existing metadata-to-media relationship and trace representative paths through:
+   - JSON metadata ingestion and association with media objects.
+   - Main-file creation and Fedora persistence.
+   - Retrieval and delivery of associated files.
+   - Image and thumbnail handling.
+   - PDF, audio, and video handling where supported by the existing application.
+   Document the actual paths, relevant models/services, Fedora interactions, and any external dependencies. Distinguish confirmed behavior from unverified or unavailable runtime behavior.
+3. Investigate the active-fedora gem tracking strategy: determine whether ORCID's reliance on the live Samvera branch (versus the WVU-preserved fork used by other applications) is intentional, and verify whether upstream changes (particularly Fedora 7 compatibility updates) exist beyond the WVU snapshot. Document the decision and any maintenance implications.
+4. Perform a direct, file-by-file comparison with the completed Folklife implementation from yesterday. Inspect the actual current `hydra_folklife` and `hydra_orcid` repositories. Compare core Ruby and Rails versions, `Gemfile`, `Gemfile.lock`, `Dockerfile`, `Dockerfile.dev`, and the exact development/production local Compose files. Record exact paths and relevant version/configuration differences.
+5. Use Folklife's working Dockerfiles and Compose setup as the copy/reuse baseline. Determine which files can be copied directly and which require only ORCID-specific substitutions (service/container names, ports, database settings, mounts, environment, and application-specific commands as applicable). Avoid redesigning the working setup. Any deviation from Folklife must be tied to a verified ORCID requirement; do not add unnecessary services or dependencies.
+6. Extract the concrete Fedora 7 changes and gotchas encountered and resolved in yesterday's Folklife work. Check ORCID for the same conditions, including Fedora image/runtime selection, service networking/name resolution, authentication and client behavior, startup/readiness, and any relevant API/configuration differences. Apply only the changes that are applicable to ORCID; clearly distinguish shared Fedora 7 requirements from Folklife-specific import behavior.
+7. Review Solr only to the extent needed for ORCID's actual catalog/search behavior. Carry forward the Folklife/PEC ICU classpath lesson where the ORCID schema or runtime requires it: compare the actual Solr image, startup command, module JAR/classpath, configset/schema, core initialization, environment, mounts, and volume state before changing schema or adding arbitrary configuration. Do not carry over Folklife-only extraction/import requirements.
+8. Establish ORCID's actual database architecture and deployment configuration from its repository/runtime evidence; do not assume it must adopt patterns from other applications. Record unknowns clearly.
 9. Implement only the narrowly required, evidence-supported changes after documenting a safe local validation plan. If a required decision or external dependency is unresolved, stop and request direction rather than guessing.
 10. Run targeted local/container validation and record what was and was not tested. Do not claim deployment parity from a local build alone.
 
 ## Acceptance criteria
+
+- ORCID's hybrid metadata-and-media architecture is documented from actual application code and runtime evidence.
+- JSON metadata ingestion and persistence are validated.
+- Metadata-to-media associations are validated.
+- Main-file storage and retrieval through Fedora are tested.
+- Representative existing media functionality is tested, including applicable image/thumbnail, PDF, audio, and video paths.
+- Any media functionality that cannot be tested locally is explicitly identified, with the required deployment validation documented.
+- No existing media functionality is inadvertently removed or broken.
+- No unnecessary Folklife-specific services, dependencies, mounts, or processing workflows are introduced.
+- Retain the existing Ruby, Rails, Docker, Compose, Fedora, ActiveFedora, Solr, and deployment acceptance criteria.
 
 - The current repository and deployed runtime baselines are recorded with evidence.
 - The active-fedora gem tracking strategy (live Samvera branch versus WVU-preserved fork) is investigated and documented, including whether upstream changes beyond the WVU snapshot are relevant to Fedora 7 compatibility.
 - The task includes an evidence-backed, direct comparison of ORCID with yesterday's completed Folklife implementation, covering Ruby/Rails, Gemfile/lockfile, Dockerfiles, and development/production local Compose configuration, with exact paths and relevant versions recorded.
 - Folklife's Dockerfiles and Compose setup are reused/copied wherever applicable; every ORCID-specific substitution or deviation is identified and justified. No unnecessary service, package, dependency, mount, or architecture is introduced.
 - Fedora 7 changes and gotchas discovered and resolved during the Folklife work are checked against ORCID. Shared applicable corrections are reused; Folklife-only behavior is excluded.
-- ORCID remains metadata-only and JSON-based. Validation covers the existing JSON metadata ingest, persistence, retrieval, and catalog/search behavior; no file-import, binary-content, document-processing, image/PDF extraction, or MFCS workflow is added.
 - The Ruby target and any required changes are justified against ORCID's own dependency graph and the working Folklife baseline; secondary reference applications are used only for specific comparisons.
 - Every Fedora 6.4→7 incompatibility addressed is tied to a verified application-specific cause; unresolved items are explicitly listed.
 - ORCID's actual database architecture and deployment configuration are established; assumptions imported from other applications are explicitly flagged as such.
-- Targeted container tests/smoke checks cover application boot, Fedora connectivity, JSON metadata operations, and catalog/search behavior affected by the change, to the extent the local environment supports them.
+- Targeted container tests/smoke checks cover application boot, Fedora connectivity, JSON metadata operations, media object associations, and catalog/search behavior affected by the change, to the extent the local environment supports them.
 - Results and any deployment-only validation still required are documented.
 
 - All changes remain limited to this application and the approved runtime/Fedora compatibility scope.
