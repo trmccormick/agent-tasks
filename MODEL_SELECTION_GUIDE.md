@@ -1,11 +1,48 @@
 # Model Selection Guide
 
-**Effective**: 2026-10-24 (Updated for draft review workflow, web agent selection; dated review evidence added)  
+**Effective**: 2026-12-17 (Added Qwen-first execution strategy and agent execution transparency)  
 **Status**: Advisory capability/evidence log — not a fixed routing policy
 
 ## Summary
 
 This guide records observed model capabilities and dated review evidence to inform human selection. It does not prescribe a fixed model for any role or workflow stage. Choose per assignment using task requirements, actual session tools and repository access, reasoning/coding capability, evidence needs, urgency, availability, cost, reliability, and expected coordination effort. A model's access is determined by its environment, not its identity; confirm it in the specific session. Treat ratings and recommendations as observations to revalidate, not standing guarantees.
+
+---
+
+## Qwen-First Execution Strategy
+
+**Default execution model for routine technical work:** Dispatch to Qwen/Ollama as the first choice for bounded investigation, file inspection, mechanical changes, testing, and verification. This reduces premium-model consumption while preserving planning quality and independent review.
+
+### Work Categories That Default to Qwen
+
+- **Repository exploration**: Inspect files, structure, dependencies, configuration
+- **File analysis**: Read and understand existing code, documentation, or configuration
+- **Comparative analysis**: Cross-repository comparisons, identify patterns or inconsistencies
+- **Git history**: Inspect commits, branches, diff relationships
+- **Technical research**: Investigate implementation approaches, library APIs, test results
+- **Mechanical file edits**: Targeted replacements, format updates, consistency fixes
+- **Test execution**: Run test suites, verify test results, interpret failures
+- **Routine verification**: Spot-check changes against requirements, confirm compliance
+- **Documentation maintenance**: Check consistency across files, identify gaps
+- **Task template compliance**: Verify adherence to established task formats and checklists
+
+### When to Use Premium Models Instead
+
+- **Difficult architectural or design decisions**: Complex trade-offs requiring deep reasoning
+- **High-risk or ambiguous problems**: Code requiring expert judgment (security, performance, compatibility)
+- **Independent review**: Obtain a distinct perspective or increased confidence on critical work
+- **Important synthesis and acceptance**: Final reasoning on completion, decision-making at workflow gates
+
+### Cost Awareness
+
+Premium-model budget is finite. When selecting execution:
+
+1. **Ask**: Does this work fit one of the Qwen-default categories above?
+2. **If yes**: Dispatch to Qwen/Ollama (unless Ollama is unavailable or cannot perform the work)
+3. **If no**: Use premium models only when genuine need exists
+4. **If unclear**: Err toward Qwen; premium budget is best preserved for work that actually requires it
+
+**Budget tracking**: Record the current premium-allowance usage and reset date. Use this as temporary operational context when making execution choices. Do not hardcode budget values into permanent workflow documents.
 
 ---
 
@@ -63,9 +100,11 @@ Add one row per review session. Evidence labels: VERIFIED (checked against the r
 
 ### Implementation Agent (Qwen)
 - **Primary Role**: Code changes, testing, synthesis, closeout
-- **Model**: Qwen (specified in runSubagent)
+- **Model Identifier**: Qwen (actual version varies by environment; e.g., Qwen 2.5-32B)
+- **Provider/Runtime**: Local Ollama (when available) or via GitHub Copilot integration
 - **Authority**: Implements changes, verifies code, creates synthesis, runs closeout
 - **Cannot**: Commit/push without human authorization, issue review decisions
+- **Execution Transparency**: When assigning work, record the actual model version, provider (local vs. cloud), execution type (foreground/background), and expected deliverable. After completion, note whether execution consumed premium budget.
 
 ### Reviewer Agent (Web Agent for Draft Tasks)
 - **Primary Role**: Assess draft task files for scope clarity, dependencies, architecture alignment

@@ -41,6 +41,40 @@ Planning, research, implementation, technical/specification review, Git-aware re
 
 ---
 
+## Agent Execution Transparency
+
+When assigning any investigation, implementation, review, or technical work, record and report the following information when available:
+
+**Assignment Records:**
+- **Agent name or identifier**: Who/what is being assigned (e.g., "Qwen", "Claude", "Grok")
+- **Model identifier** (if known): Actual model version (e.g., "Qwen 2.5-32B", "Claude 3.5 Sonnet"), not role labels
+- **Provider/runtime**: Where the agent runs (e.g., "local Ollama", "GitHub Copilot", "web session via Grok.com")
+- **Execution type**: Foreground (wait for completion) or background (async)
+- **Assignment objective**: The bounded work package (see `DISPATCH_QUALITY_STANDARD.md` for required fields)
+- **Expected deliverable**: What should be returned (report, code changes, test results, etc.)
+
+**Completion Records:**
+- **Status**: Success, partial, failure, escalation
+- **Deliverable produced**: What was actually returned (match against expectation)
+- **Premium budget impact** (if known): Whether execution consumed premium allowance; unknown is acceptable
+- **Evidence preserved**: For important findings, ensure evidence is saved to appropriate location (reports to `projects/[project]/summaries/`, code changes to source tree)
+
+**Example:** 
+> Assigned: Qwen 2.5-32B (local Ollama), background async
+> Objective: Inspect workflow documentation; identify gaps, overlaps, contradictions
+> Deliverable: Concise report with files inspected, findings by category, recommendations
+> Status: Completed successfully
+> Premium impact: None (local execution)
+> Evidence: Report saved to `summaries/workflow-docs-analysis.md`
+
+This transparency ensures:
+- Clear accountability for which agent performed which work
+- Accurate tracking of budget usage (premium vs. local)
+- Ability to verify agent capability claims against actual execution
+- Informed future agent selection based on observed performance
+
+---
+
 ## Reviewing Draft Tasks for Scope Approval (Independent Review Agent)
 
 **When assigned**: You are assigned by the human or review coordinator to review a draft. The task creator is normally a different agent/session; if you discover you created or materially authored the task, disclose that and do not present your assessment as independent. Review only the responsibility and evidence access assigned to your session.

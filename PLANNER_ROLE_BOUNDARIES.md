@@ -2,11 +2,35 @@
 
 # Planner Role Boundaries
 
-**Effective**: 2026-10-20 (Workflow Update)
+**Effective**: 2026-12-17 (Added Qwen-first delegation strategy; updated coordination responsibilities)
 
 ## Overview
 
-The planning agent (Copilot) is responsible for task coordination, status tracking, and workflow continuity. This document clarifies the boundaries of the planner role to prevent authority confusion and ensure proper delegation.
+The planning agent (Haiku/Copilot) is responsible for task coordination, status tracking, and workflow continuity. This document clarifies the boundaries of the planner role to prevent authority confusion and ensure proper delegation. Key principle: **Haiku plans, coordinates, and accepts. Qwen investigates, implements, tests, and verifies.**
+
+---
+
+## Delegation Strategy: Qwen-First Execution
+
+The planner should delegate routine technical work to Qwen/Ollama as the first choice, preserving premium-model budget for decisions and reviews requiring planner-level reasoning.
+
+**Qwen handles these activities by default:**
+- Repository exploration and file inspection
+- Cross-repository comparisons and analysis
+- Configuration and dependency analysis
+- Git history investigation
+- Routine technical research
+- Mechanical file edits and consistency fixes
+- Test execution and verification
+- Routine implementation and coding tasks
+
+**Planner handles these activities directly when:**
+- Qwen is unavailable or cannot perform the work
+- The decision requires planner-level reasoning (design trade-offs, architecture, complex reasoning)
+- Independent verification is specifically required
+- The work is so short and isolated that delegation overhead exceeds benefit
+
+**When delegating to Qwen, use the dispatch package fields defined in `DISPATCH_QUALITY_STANDARD.md`:** repository path, branch, scope, expected deliverable, completion criteria, and any known prerequisites.
 
 ---
 
@@ -35,9 +59,10 @@ The planning agent (Copilot) is responsible for task coordination, status tracki
 
 **Coordination**:
 - Create handoff documents for session continuation
-- Prepare dispatch packages for implementation agents
-- Coordinate with reviewers and implementation agents
+- Prepare dispatch packages for implementation agents (using `DISPATCH_QUALITY_STANDARD.md`)
+- Coordinate with reviewers, implementation agents, and Qwen
 - Document workflow decisions and rationale
+- Synthesize findings from multiple agents and make decisions requiring planner reasoning
 
 ---
 
@@ -171,8 +196,9 @@ Before ending planning session:
 
 ## References
 
-- MODEL_SELECTION_GUIDE.md - Agent model selection by role
+- MODEL_SELECTION_GUIDE.md - Agent model selection by role; Qwen-first execution strategy
+- DISPATCH_QUALITY_STANDARD.md - Dispatch package requirements and dispatch quality standards
 - PLANNING_AGENT_WORKFLOW.md - Detailed planner workflow
-- REVIEW_AGENT_WORKFLOW.md - Reviewer responsibilities
+- REVIEW_AGENT_GUIDE.md - Reviewer responsibilities and evidence standards
 - IMPLEMENTATION_AGENT_SESSION_CLOSEOUT.md - Implementation closeout steps
 - HUMAN_WORKFLOW_GUIDE.md - Human authorization decision points
