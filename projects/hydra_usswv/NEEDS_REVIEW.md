@@ -17,7 +17,7 @@ The GitHub branch transition is complete, but the VM has not been changed. The s
 - [ ] Record the VM's current commit SHA; compare it with the intended Rails 7 baseline `127f9486681fec879e9f142a6022e459dba79aa6`.
 - [ ] Identify the actual deployment/update mechanism (manual Git pull, script, scheduled job, CI/CD, or other).
 - [ ] Search that mechanism for explicit references to `rails_7_fcrepo_6_solr_9`.
-- [ ] If the VM or deployment automation depends on the old branch name, coordinate the change to `main) with DevOps.
+- [ ] If the VM or deployment automation depends on the old branch name, coordinate the change to `main` with DevOps.
 - [ ] Verify the resulting checkout branch and commit.
 - [ ] Perform the application/service checks agreed with DevOps and record the results.
 
