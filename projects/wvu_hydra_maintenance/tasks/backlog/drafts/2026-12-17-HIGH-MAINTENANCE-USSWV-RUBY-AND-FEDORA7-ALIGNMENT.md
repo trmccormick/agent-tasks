@@ -19,33 +19,33 @@ Agents receive this exact text as the startup contract. Every word matters.
 You are **Implementation Agent**.
 
 Project: USSWV Hydra Head
-Task: <agent-tasks>/projects/wvu_hydra_maintenance/tasks/backlog/drafts/2026-12-17-HIGH-MAINTENANCE-USSWV-RUBY-AND-FEDORA7-ALIGNMENT.md
+Task: <agent-tasks>/projects/wvu_hydra_maintenance/tasks/backlog/current/2026-12-17-HIGH-MAINTENANCE-USSWV-RUBY-AND-FEDORA7-ALIGNMENT.md
 
 STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
   Run from the agent-tasks repository root.
 
   1. Inspect the source Git state:
-       git status --short -- projects/wvu_hydra_maintenance/tasks/backlog/drafts/2026-12-17-HIGH-MAINTENANCE-USSWV-RUBY-AND-FEDORA7-ALIGNMENT.md
-       git ls-files --error-unmatch projects/wvu_hydra_maintenance/tasks/backlog/drafts/2026-12-17-HIGH-MAINTENANCE-USSWV-RUBY-AND-FEDORA7-ALIGNMENT.md
+       git status --short -- projects/wvu_hydra_maintenance/tasks/backlog/current/2026-12-17-HIGH-MAINTENANCE-USSWV-RUBY-AND-FEDORA7-ALIGNMENT.md
+       git ls-files --error-unmatch projects/wvu_hydra_maintenance/tasks/backlog/current/2026-12-17-HIGH-MAINTENANCE-USSWV-RUBY-AND-FEDORA7-ALIGNMENT.md
      If the source is not tracked, stage the source first:
-       git add projects/wvu_hydra_maintenance/tasks/backlog/drafts/2026-12-17-HIGH-MAINTENANCE-USSWV-RUBY-AND-FEDORA7-ALIGNMENT.md
+       git add projects/wvu_hydra_maintenance/tasks/backlog/current/2026-12-17-HIGH-MAINTENANCE-USSWV-RUBY-AND-FEDORA7-ALIGNMENT.md
      Preserve all pre-existing changes; do not discard or overwrite them.
 
   2. Move the task:
-       git mv projects/wvu_hydra_maintenance/tasks/backlog/drafts/2026-12-17-HIGH-MAINTENANCE-USSWV-RUBY-AND-FEDORA7-ALIGNMENT.md \
+       git mv projects/wvu_hydra_maintenance/tasks/backlog/current/2026-12-17-HIGH-MAINTENANCE-USSWV-RUBY-AND-FEDORA7-ALIGNMENT.md \
               projects/wvu_hydra_maintenance/tasks/active/2026-12-17-HIGH-MAINTENANCE-USSWV-RUBY-AND-FEDORA7-ALIGNMENT.md
 
   3. Verify the move:
        git status --short
        git ls-files --error-unmatch projects/wvu_hydra_maintenance/tasks/active/2026-12-17-HIGH-MAINTENANCE-USSWV-RUBY-AND-FEDORA7-ALIGNMENT.md
-       test ! -e projects/wvu_hydra_maintenance/tasks/backlog/drafts/2026-12-17-HIGH-MAINTENANCE-USSWV-RUBY-AND-FEDORA7-ALIGNMENT.md && test -f projects/wvu_hydra_maintenance/tasks/active/2026-12-17-HIGH-MAINTENANCE-USSWV-RUBY-AND-FEDORA7-ALIGNMENT.md
+       test ! -e projects/wvu_hydra_maintenance/tasks/backlog/current/2026-12-17-HIGH-MAINTENANCE-USSWV-RUBY-AND-FEDORA7-ALIGNMENT.md && test -f projects/wvu_hydra_maintenance/tasks/active/2026-12-17-HIGH-MAINTENANCE-USSWV-RUBY-AND-FEDORA7-ALIGNMENT.md
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
-  4. Open the active task file and change YAML status from draft to active. Verify the updated status.
+  4. Open the active task file and change YAML status from approved to active. Verify the updated status.
 
   5. Record Git-state inspection, any staging command, git mv, verification outputs, and YAML status change in the task handoff or evidence record.
 
-LIFECYCLE: draft → backlog → active → completed
+LIFECYCLE: draft → backlog (approved) → active → completed
   - Tracked file: git mv.
   - New/untracked file: git add the source first, then git mv the source to the destination.
   - Never use plain mv or cp for task lifecycle moves.
@@ -81,7 +81,7 @@ This task is a draft awaiting independent review and human final review. It is n
 
 ## Objective
 
-Assess and address the remaining Ruby runtime and Fedora 6.4→7 compatibility blockers in `hydra-usswv` (usswv.lib.wvu.edu).
+Assess and address the remaining Ruby runtime and Fedora 6.4→7 compatibility blockers in `hydra-usswv` (usswv.lib.wvu.edu), using the completed Folklife runtime-alignment work as the primary recent working baseline. Reuse its verified runtime and Docker/Compose foundation wherever applicable, while preserving USSWV-specific behavior and configuration.
 
 This task covers the USSWV application only. Establish the current Ruby baseline and determine the appropriate alignment target using the verified WVU reference baseline. Separately identify and address concrete Fedora 6.4→7 breaking changes affecting this application. The task is not satisfied by changing Ruby alone or by assuming Fedora 7 is a drop-in replacement for this specific app.
 
@@ -89,32 +89,57 @@ This task covers the USSWV application only. Establish the current Ruby baseline
 
 - Treat these as legacy Hydra applications maintained only as needed to preserve service and support migration to WVU Knapsack (Hyku); do not broaden into modernization.
 - Inspect the actual application repository and deployed/runtime evidence. Distinguish checked-in configuration from deployed state; record unknowns rather than guessing.
-- Use Folklife/PEC and other aligned applications as comparison evidence, not as templates to copy blindly.
+- Treat the completed Folklife implementation as the primary technical baseline. Inspect the actual Folklife repository and resulting working files, not merely its task description or older reports. Compare USSWV's core runtime and Docker configuration directly against Folklife; reuse/copy the working foundation wherever applicable and justify every USSWV-specific deviation. PEC, WVCP, Storer, and Strother are secondary comparison evidence when a specific difference needs checking; do not assume all applications are interchangeable.
 - Keep Fedora 7 work focused on concrete Fedora 6.4→7 breaking changes present in this application. Do not conduct a generic Fedora 7 compatibility study.
 - Preserve application-specific packages, integrations, data, and deployment conventions unless a verified incompatibility requires a narrowly scoped change.
-- No production changes, deployment, destructive data operations, branch changes, commits, or pushes without explicit authorization.
+- No production changes, deployment, or destructive data operations. This task explicitly authorizes only the repository branch normalization and task-specific branch creation described below, including the required remote-ref/default-branch updates after successful preflight. Do not make unrelated branch changes, force-push, discard commits, or perform unrelated commits/pushes.
 - Do not repeat the completed broad Hydra application inventory. This task is limited to the named application.
+
+## Repository branch baseline and task-specific branch
+
+**Observed local repository state supplied for this task:**
+- `main` currently contains the legacy Rails 5 baseline.
+- `rails_7_fcrepo_6_solr_9` contains the Rails 7 / Fedora 6 / Solr 9 baseline and is currently checked out.
+- No `develop` branch exists.
+
+**Required branch normalization before implementation:**
+
+1. Inspect the actual `hydra-usswv` repository before changing refs: `git status --short`, `git branch -avv`, `git remote -v`, branch commit SHAs and ancestry, and the GitHub repository's configured default branch. Verify that the observed branch contents still match the description above. Check CI and deployment references for use of the old branch names.
+2. Confirm the working tree is clean and that local and remote branch histories can be reconciled safely. Preserve any pre-existing user work; do not stash, reset, clean, overwrite, or discard it.
+3. Preserve the existing Rails 5 `main` history by renaming it to `legacy/rails5`.
+4. Rename `rails_7_fcrepo_6_solr_9` to canonical `main`. Update the remote refs and GitHub default-branch setting consistently, and update any verified CI/deployment references that require the canonical branch name. Preserve all commit history; do not force-push.
+5. Do not create a `develop` branch.
+6. Verify local and remote branch names and SHAs, the repository default branch, and the preserved Rails 5 history before proceeding. If any baseline, history, protection rule, remote state, or deployment/CI dependency is ambiguous or unsafe, stop and report findings rather than improvising.
+
+**Task implementation branch (explicit):**
+- Source branch: corrected `main` (the verified Rails 7 / Fedora 6 / Solr 9 baseline).
+- New working branch: `maintenance/usswv-ruby-fedora7-alignment`.
+- Create the task branch only after branch normalization is complete and verified. Confirm its starting SHA equals the corrected `main` SHA before making application changes.
+- Do not create `develop`; do not implement directly on `main` or `legacy/rails5`.
+
+The branch normalization and task-branch creation above are explicitly authorized by this task. No production deployment or destructive data operation is authorized.
 
 ## Required investigation and work
 
-1. Establish the repository baseline: default/working branch, commit, Ruby and Rails versions, Gemfile/lockfile state, Docker images, Compose configuration, Fedora/Solr versions, and relevant deployment configuration.
-2. Compare the application's Ruby/runtime configuration with the established WVU Hydra reference baseline. Identify the appropriate Ruby target and required gem/native-extension changes; do not assume the target solely from a sibling.
-3. Identify concrete Fedora 6.4→7 breaking changes affecting this application's configuration, client libraries, API usage, authentication, storage, or operational workflows. Tie each proposed change to code/configuration or reproducible evidence.
-4. Review Solr integration and dependency/classpath/configset assumptions only where relevant to the identified runtime changes. Validate against a working sibling where useful.
+1. Complete and verify the repository branch normalization and task-specific branch creation described above. Record the original and resulting branch names/SHAs, GitHub default branch, and any CI/deployment-reference updates. Then establish the implementation baseline on `maintenance/usswv-ruby-fedora7-alignment`: commit, Ruby and Rails versions, Gemfile/lockfile state, Docker images, Compose configuration, Fedora/Solr versions, and relevant deployment configuration.
+2. Perform a direct, file-by-file comparison with the completed Folklife implementation. Inspect the actual `hydra_folklife` and `hydra-usswv` repositories. Compare Ruby/Rails versions, `Gemfile`, `Gemfile.lock`, `Dockerfile`, `Dockerfile.dev`, and the development/production local Compose files. Record exact paths and relevant version/configuration differences. Reuse Folklife's working Dockerfiles and Compose setup wherever applicable; make only USSWV-specific substitutions and justify every deviation. Then identify the appropriate Ruby target and required gem/native-extension changes from USSWV's own dependency graph and the verified working baseline.
+3. Extract the concrete Fedora 7 changes and gotchas encountered and resolved during the Folklife work. Check USSWV for the same conditions, including image/runtime selection, service networking/name resolution, authentication and client behavior, startup/readiness, and relevant API/configuration differences. Identify only the Fedora 6.4→7 breaking changes that actually affect USSWV, tying each proposed change to code/configuration or reproducible evidence.
+4. Verify USSWV's actual ActiveFedora source/ref and resolved revision against the established WVU Hydra peer configuration; record the exact source and commit rather than relying on a Gemfile declaration alone. Review Solr only where relevant to USSWV's actual catalog/search behavior. Where a plugin/classpath issue appears, compare the effective Solr image, startup command, module JAR/classpath, configset/schema, core initialization, environment, mounts, and volume state against a working sibling before changing configuration.
 5. Implement only the narrowly required, evidence-supported changes after documenting a safe local validation plan. If a required decision or external dependency is unresolved, stop at a clear finding and request direction rather than guessing.
 6. Run targeted local/container validation and record what was and was not tested. Do not claim deployment parity from a local build alone.
 
 ## Acceptance criteria
 
+- The repository branch baseline is normalized and verified: Rails 5 history preserved as `legacy/rails5`, Rails 7 baseline established as `main`, no `develop` branch created, and the task-specific branch created from the verified `main` SHA.
 - The current repository and deployed runtime baselines are recorded with evidence.
-- The Ruby target and any required changes are justified against the application and reference baseline.
+- The Ruby target and any required changes are justified against USSWV's dependency graph and the completed Folklife implementation; the direct file-by-file comparison records exact paths and justified deviations.
 - Every Fedora 6.4→7 incompatibility addressed is tied to a verified application-specific cause; unresolved items are explicitly listed.
 - Targeted container tests/smoke checks cover application boot, Fedora connectivity and core repository operations affected by the change, to the extent the local environment supports them.
 - Results and any deployment-only validation still required are documented.
 
 - All changes remain limited to this application and the approved runtime/Fedora compatibility scope.
 - No unverified production/deployment claims; no production operations performed.
-- Provide a concise evidence-based handoff listing changed files, tests/commands and results, remaining risks, and recommended next step.
+- Provide a concise evidence-based handoff listing changed files, tests/commands and results, original/resulting branch names and SHAs, remote/default-branch verification, remaining risks, and recommended next step.
 
 ## Dependencies and related work
 
