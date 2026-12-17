@@ -1,5 +1,5 @@
 # Operational Guardrails
-**Last Updated**: 2026-09-06
+**Last Updated**: 2026-12-17
 **Maintained By**: Session Strategist (Claude)
 
 > Read before every task. These rules are non-negotiable.
