@@ -24,6 +24,13 @@ This README is the sequencing authority for the draft tasks in this directory. R
 
 Praneeth Byna's last day was Monday, 2026-11-30. Tracy is currently the sole developer responsible for backend, infrastructure, dependency, integration, migration, and release work. Two frontend developers are available for some related work.
 
+**Junior developer departure impact:** The jr dev completed significant work on the `feature/postgres-migration` branch before leaving (ActiveFedora removal, Fedora decoupling, PostgreSQL schema changes, still on Rails 7). **Full audit of this branch is essential before proceeding with:**
+- Bulkrax v8→v10 upgrade (Sequence 4.3)
+- PostgreSQL migration cutover decision
+- Rails 8 upgrade planning (Sequence 7)
+
+**Recommendation:** Prioritize Sequence 3 (branch reconciliation) early to understand completed work, partial implementations, and gaps before committing to major dependency upgrades.
+
 Plan accordingly:
 - Keep backend and infrastructure work sequential and small enough for one developer to review and integrate safely.
 - Delegate only bounded frontend tasks with clear pages/components, expected behavior, responsive/accessibility requirements, and visual acceptance criteria.
@@ -54,14 +61,25 @@ The Ruby runtime rollout is complete according to the owner. Proceed with baseli
 
 Draft task: [Rails 7 gem security and compatibility audit](2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md).
 
-### 3. Re-establish the modernization branch baseline
+### 3. Re-establish the modernization branch baseline (PRIORITY: Audit before Sequence 2.5+)
 
-Only after immediate runtime/dependency maintenance is stable:
+**Full audit of `feature/postgres-migration` branch is essential before proceeding with major dependency upgrades.** The jr dev completed significant work before departing: ActiveFedora removal, Fedora decoupling, PostgreSQL schema changes (still Rails 7, not yet 8).
+
 - Re-fetch current remote branch tips.
-- Compare `develop`, `main`, and `feature/postgres-migration` using current SHAs.
-- Review commits and file changes since the prior review.
-- Identify which migration work is complete, partial, stale, or superseded.
-- Do not merge, rebase, force-push, or reconcile branches until Tracy approves a specific plan.
+- Compare `develop`, `main`, and `feature/postgres-migration` using current SHAs and commit dates (understand what was done and when).
+- Review all commits and file changes since the prior review; identify completed, partial, stale, or superseded work.
+- **Detailed audit required:**
+  - Which models have been migrated from ActiveFedora to ActiveRecord?
+  - Which Fedora integrations have been decoupled or removed?
+  - What schema changes were applied? Are they reversible?
+  - Which tests cover the new ActiveRecord/PostgreSQL paths?
+  - What incomplete work remains (noted in TODOs, FIXMEs, or stubs)?
+  - Any known bugs or design decisions deferred to later phases?
+- Document findings to inform:
+  1. Sequence 2.5 (Rails 7 baseline) — what compatibility work is needed?
+  2. Sequence 4.3 (Bulkrax upgrade) — does current migration state block or enable the upgrade?
+  3. Sequence 7 (Rails 8 planning) — what Rails 8 work builds on this foundation?
+- Do not merge, rebase, force-push, or reconcile branches until Tracy approves a specific plan based on the audit findings.
 
 Draft: [Reconcile PostgreSQL migration branch](2026-11-30-HIGH-RECONCILE-POSTGRESQL-MIGRATION-BRANCH-WITH-MAIN.md).
 
@@ -94,9 +112,17 @@ Documentation drafts can proceed when they support current work and do not block
 
 The preferred direction is a standalone Blacklight discovery application. Spotlight is conditional only if a demonstrated need for curated exhibit authoring emerges. Keep this settled direction intact in documentation.
 
-### 7. Defer Rails 8 and production cutover planning
+### 7. Defer Rails 8 and production cutover planning (DEPENDS ON: Sequence 3 audit)
 
-Rails 8 evaluation is later work, after the current Rails 7 baseline and the PostgreSQL/ActiveRecord modernization state are understood. Do not fold Rails 8 into the current gem maintenance task.
+Rails 8 evaluation is later work, **contingent on completion of Sequence 3 (branch audit)**. Understanding what the jr dev completed on `feature/postgres-migration` is essential:
+- Cannot plan Rails 8 upgrade without knowing what ActiveFedora/Fedora work was already removed
+- Cannot assess Bulkrax v8→v10 compatibility with Rails 8 without understanding current migration state
+- Cannot commit to Blacklight + Rails 8 target without auditing existing schema changes and test coverage
+
+Do not fold Rails 8 into the current gem maintenance task. Create a separate Rails 8 migration task only after:
+1. Sequence 2 (Rails 7 security audit) is complete
+2. Sequence 3 (branch audit) documents the state of the postgres-migration work
+3. Sequence 4+ (migration tasks) have validated or remediated the foundation
 
 Production data migration, cutover, and deployment require separate validation and explicit approval. No draft in this directory authorizes production operations.
 
@@ -104,21 +130,22 @@ Production data migration, cutover, and deployment require separate validation a
 
 | Draft | Planned position | Notes |
 |---|---|---|
-| `2026-11-30-HIGH-RECONCILE-POSTGRESQL-MIGRATION-BRANCH-WITH-MAIN.md` | Sequence 3 | Recheck remote SHAs before acting |
-| `2026-11-30-HIGH-ACTIVERECORD-MODEL-AND-BULKRAX-FACTORY-TESTS.md` | Sequence 4.1 | Depends on confirmed migration branch |
-| `2026-11-30-HIGH-IDENTIFIER-ASSIGNMENT-AND-UNIQUENESS.md` | Sequence 4.2 | Verify against current model and import path |
-| `2026-11-30-HIGH-BULKRAX-NON-HYRAX-UPGRADE-AND-VALIDATION.md` | Sequence 4.3 | Required regardless of architecture research |
-| `2026-12-03-HIGH-POST-IMPORT-JOB-RELIABILITY.md` | Sequence 4.4 | Verify import-triggered jobs, retries, and failure handling |
-| `2026-11-30-HIGH-RESTORE-LEGACY-URL-PREVIEW-AND-THUMBNAIL-BEHAVIOR.md` | Sequence 4.5 | Confirm current media pipeline first |
-| `2026-11-30-HIGH-SOLR-ACCESS-CONTROL-INDEX-SYNCHRONIZATION.md` | Sequence 4.6 | Verify model callbacks/indexing behavior |
-| `2026-11-30-HIGH-POSTGRESQL-MIGRATION-INTEGRITY-AND-CUTOVER-READINESS.md` | Sequence 4.7 | No cutover without explicit approval |
+| `2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md` | Sequence 2 | Next maintenance candidate after runtime rollout; verify deployed Ruby baseline and lockfile/dependency-resolution behavior first |
+| `2026-11-30-HIGH-RECONCILE-POSTGRESQL-MIGRATION-BRANCH-WITH-MAIN.md` | Sequence 3 | **PRIORITY: Essential before Sequence 2.5+.** Full audit of jr dev's postgres-migration work (ActiveFedora removal, Fedora decoupling, schema changes) needed to plan Bulkrax upgrade, cutover decision, and Rails 8 work. |
+| `2026-11-30-HIGH-ACTIVERECORD-MODEL-AND-BULKRAX-FACTORY-TESTS.md` | Sequence 4.1 | Depends on confirmed migration branch state from Sequence 3 audit |
+| `2026-11-30-HIGH-IDENTIFIER-ASSIGNMENT-AND-UNIQUENESS.md` | Sequence 4.2 | Verify against current model and import path; audit may surface changes |
+| `2026-11-30-HIGH-BULKRAX-NON-HYRAX-UPGRADE-AND-VALIDATION.md` | Sequence 4.3 | Required; audit outcome (Sequence 3) may affect upgrade path or scope |
+| `2026-12-03-HIGH-POST-IMPORT-JOB-RELIABILITY.md` | Sequence 4.4 | Verify import-triggered jobs, retries, and failure handling with current schema |
+| `2026-11-30-HIGH-RESTORE-LEGACY-URL-PREVIEW-AND-THUMBNAIL-BEHAVIOR.md` | Sequence 4.5 | Confirm current media pipeline and schema changes first |
+| `2026-11-30-HIGH-SOLR-ACCESS-CONTROL-INDEX-SYNCHRONIZATION.md` | Sequence 4.6 | Verify model callbacks/indexing behavior with new ActiveRecord models |
+| `2026-11-30-HIGH-POSTGRESQL-MIGRATION-INTEGRITY-AND-CUTOVER-READINESS.md` | Sequence 4.7 | No cutover without explicit approval; depends on Sequence 3 audit to understand migration state |
 | `2026-11-30-HIGH-ARCHITECTURE-OPTIONS-BULKRAX-BLACKLIGHT-SEEKLIGHT.md` | Sequence 6 / revise | Narrow to maintenance options; retain standalone Blacklight, Spotlight conditional, Seeklight only if confirmed |
-| `2026-11-30-HIGH-DOCUMENTATION-ARCHITECTURE-AND-MODERNIZATION-HISTORY.md` | Sequence 6 | Verify current branch facts and history |
-| `2026-11-30-HIGH-DOCUMENTATION-PARTNER-CSV-INGESTION-AND-ASSET-PROCESSING.md` | Sequence 6 | Document full pipeline, not just Bulkrax |
+| `2026-11-30-HIGH-DOCUMENTATION-ARCHITECTURE-AND-MODERNIZATION-HISTORY.md` | Sequence 6 | Verify current branch facts and history; update with Sequence 3 audit findings |
+| `2026-11-30-HIGH-DOCUMENTATION-PARTNER-CSV-INGESTION-AND-ASSET-PROCESSING.md` | Sequence 6 | Document full pipeline with new schema and ActiveRecord models |
 | `2026-11-30-MEDIUM-DOCUMENTATION-MAP-PUBLIC-PORTAL-USER-EXPERIENCE.md` | Sequence 5/6 | Documentation only; not a frontend implementation task |
 | `2026-11-30-MEDIUM-DOCUMENTATION-VERIFY-PROJECT-HISTORY-AND-EDUCATIONAL-MISSION.md` | Sequence 6 | Lower priority than runtime and dependency work |
-| `2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md` | Sequence 2 | Next maintenance candidate; verify deployed Ruby baseline and lockfile/dependency-resolution behavior first |
-| `2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md` | Critical security follow-up | Investigate and remediate the two high-severity Dependabot alerts reported on `main`; alert details remain unverified |\n| `2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md` | Sequence 0 / separate UI track | Pre-existing visible overlap; investigate actual cause before fixing; not assumed to be a Rails/Propshaft regression |
+| `2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md` | Critical security follow-up | Investigate and remediate the two high-severity Dependabot alerts reported on `main`; alert details remain unverified |
+| `2026-12-03-HIGH-BUG-FIX-RECORD-PAGE-CITATION-LAYOUT-OVERLAP.md` | Sequence 0 / separate UI track | Pre-existing visible overlap; investigate actual cause before fixing; not assumed to be a Rails/Propshaft regression |
 
 ## Approved task placement
 
