@@ -29,98 +29,61 @@
 
 ## Core Execution Rules
 
-### Rule 1 — Docker
-All Rails and RSpec commands MUST run inside Docker using:
-```bash
-docker exec -it web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec [command]'
-```
-Never use `docker compose exec` — use `docker exec -it web`.
-Never run Rails or RSpec on the host system directly.
-In a project whose container is not named `web`, use the container named in that project's `SESSION_GUIDANCE.md` (Galaxy Game UI prototype: `galaxy_game`). `bundle`, `rails`, `rake`, `rspec`, `tailwindcss`, `node` and `yarn` all count; never run them on the host.
+### Rule 1 — Containerized Development Commands
 
-> **Working Directory**: The `web` container working directory is already
-> `/home/galaxy_game`. Do NOT prefix commands with `cd /home/galaxy_game &&`.
-> Adding it is redundant and clutters commands. Omit it entirely.
+When a project's guidance requires commands to run in Docker, execute them inside the designated container, never directly on the host. Use the container name and working-directory/environment conventions documented in that project's `SESSION_GUIDANCE.md`.
 
-**Correct:**
+Generic command form:
+
 ```bash
-docker exec -it web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec spec/services/logistics/shortage_detector_spec.rb 2>&1 | tail -20'
+docker exec -it <container-name> bash -c '<project-approved command>'
 ```
 
-**Wrong:**
-```bash
-docker exec -it web bash -c 'cd /home/galaxy_game && unset DATABASE_URL && RAILS_ENV=test bundle exec rspec spec/services/logistics/shortage_detector_spec.rb 2>&1 | tail -20'
-```
+Use direct container execution (`docker exec -it <container-name>`) rather than `docker compose exec`, unless the project's current guidance explicitly requires a different method. Do not assume every project uses a container named `web`, the same working directory, or the same environment-variable prefix. Project-specific container names, paths, command examples, and exceptions belong in that project's `SESSION_GUIDANCE.md`.
 
-### Rule 1a — Container Lifecycle Management
+Never run Rails, RSpec, or other tools inside the container-required toolchain directly on the host. The project guide/task determines which commands must be containerized (for example, `bundle`, `rails`, `rake`, `rspec`, `node`, or asset tooling).
 
-**CRITICAL: Containers are assumed ALWAYS RUNNING during development sessions.**
+### Rule 1a — Container Lifecycle Safety
 
-**NEVER:**
-- `docker-compose up` — containers are already running
-- `docker-compose restart` — do not restart containers
-- `docker-compose stop` or `docker-compose down` — do not stop or shut down
-- `docker-compose build` — do not rebuild containers
-- `docker-compose exec` — use `docker exec -it web` instead
+Do not start, stop, restart, rebuild, recreate, or tear down a project's containers or volumes unless the selected task or an explicit human instruction authorizes that operation. These actions can disrupt shared development environments and other active sessions.
 
-**IF a command fails due to container issues:**
-- Report to the human immediately
-- Do NOT attempt to restart, rebuild, or diagnose container state
-- The human will handle container lifecycle management
+If a container command fails, use only the read-only diagnostics permitted by the project's guidance. Do not attempt lifecycle changes as an improvised fix; report the failure and evidence to the human.
 
-**Why**: Multiple agents may work simultaneously. Container operations affect all sessions. Agent-level container management creates workflow conflicts and data corruption risks.
-
-**Permitted container diagnostics only:**
-- `docker-compose ps` — read-only status check
-- `docker-compose logs` — read-only log inspection
+Read-only status and log commands (for example, `docker ps`, `docker logs`, or the project's documented Compose status/log commands) are permitted when they do not change container state.
 
 ### Rule 2 — Database Migrations
-Always generate migration files using the Rails generator inside Docker.
-Never create migration files manually.
+
+For Rails projects, generate migration files with the Rails migration generator in the project's designated container; do not hand-author timestamped migration files unless the task or human explicitly authorizes that exception. Use the container name, working directory, and environment setup from the project's `SESSION_GUIDANCE.md`.
+
+Generic command shape:
 
 ```bash
-docker exec -it web bash -c 'rails generate migration MigrationName column:type column:type'
+docker exec -it <container-name> bash -c '<project-approved Rails migration generator command>'
 ```
 
-**Why**: Manually created migration files bypass Rails timestamp tracking and cause
-`ActiveRecord::Migration.maintain_test_schema!` failures in the test environment.
-The generator produces a correctly sequenced timestamp automatically.
-
-After generating, run in both environments:
-```bash
-docker exec -it web bash -c 'unset DATABASE_URL && RAILS_ENV=test rails db:migrate'
-```
-
-> **Note**: Use the standard command prefix from Rule 1 (`unset DATABASE_URL && RAILS_ENV=test`) to ensure test environment isolation.
-
-If a migration is needed mid-task, this is a **Stop Condition** (see Rule 19) —
-stop, generate the migration, confirm it runs cleanly, then continue.
+A migration may require project-specific sequencing, environment, or verification. Follow the task and project guidance. If a migration becomes necessary but is outside the selected task's scope or authorization, stop and report it before proceeding.
 
 ---
-
 ### Rule 3 — RSpec Execution: AGENTS MUST NEVER RUN FULL SUITES
-**CRITICAL**: Agents execute ONLY targeted specs for the feature/service being implemented.
-Never run the full RSpec suite (`bundle exec rspec` with no file argument) during feature work.
 
-**Why**: Full suite runs consume significant buffer, can overflow output, and are the human's responsibility for overnight/batch runs.
+**CRITICAL**: Agents execute ONLY targeted specs for the feature/service being implemented. Never run the full RSpec suite (for example, `bundle exec rspec` with no file argument) during feature work.
+
+**Why**: Full-suite runs can consume substantial time and output, interfere with concurrent work, and may be reserved for human-directed or batch validation.
 
 **What agents CAN run** (targeted only):
-- `rspec spec/services/logistics/shortage_detector_spec.rb` (single service)
-- `rspec spec/services/logistics/` (service directory)
-- `rspec spec/models/logistics/import_request_spec.rb:42` (specific line/test)
+- `rspec path/to/a_specific_spec_file_spec.rb` (single spec file)
+- `rspec path/to/a_specific_spec_directory/` (a targeted spec directory, when appropriate)
+- `rspec path/to/a_specific_spec_file_spec.rb:42` (a specific example/line)
 
 **What agents CANNOT run**:
 - `rspec` (full suite — FORBIDDEN)
-- `rspec > /tmp/full.log` (full suite to file — FORBIDDEN)
+- Full-suite runs redirected to a file (FORBIDDEN)
 - Background RSpec processes (FORBIDDEN)
-- `rspec --exclude-pattern` spanning multiple services (FORBIDDEN — too broad)
+- Broad exclusion-pattern runs spanning multiple services (FORBIDDEN)
 
-**If the human wants a full run**: They will ask explicitly and provide exact instructions.
-**Log location**: `/home/galaxy_game/log/rspec_full_*.log` — use for reading latest results, never generate new ones.
+**If the human wants a full run**: They will ask explicitly and provide exact instructions. Use the project's documented log location when reviewing an existing run; log paths and full-suite procedures are project-specific and belong in `SESSION_GUIDANCE.md`.
 
-If you encounter a need for full suite validation, STOP and escalate to human.
-
----
+If you encounter a need for full-suite validation, STOP and escalate to the human.
 
 ### Rule 3a — MANDATORY PRE-EXECUTION CHECK (CRITICAL INCIDENT PREVENTION)
 **Before running ANY RSpec command, you MUST explicitly perform this check and state the result:**
@@ -140,10 +103,10 @@ If you encounter a need for full suite validation, STOP and escalate to human.
 **Example of REQUIRED output BEFORE executing the command:**
 ```
 ✅ PRE-RSPEC EXECUTION CHECK:
-- Command: docker exec -it web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec spec/services/logistics/shortage_detector_spec.rb'
+- Command: docker exec -it <container-name> bash -c '<project-approved targeted RSpec command>'
 - Scope: single file
 - Targeted: YES
-- File path: spec/services/logistics/shortage_detector_spec.rb
+- File path: path/to/a_specific_spec_file_spec.rb
 - NOT a full suite: YES
 - Ready to execute: YES
 ```
@@ -222,7 +185,7 @@ tasks/backlog/drafts/ → (independent review) → (human final review + final-p
 
 **Default approved location:** `tasks/backlog/current/`. This is the normal destination after approval.
 
-**Optional workstream/phase folders:** A task may instead be approved into an existing folder such as `tasks/backlog/phase06-lava-tube-base/` only when it belongs to a coordinated group of related tasks whose order matters. Each such folder MUST contain a `README.md` that defines:
+**Optional workstream/phase folders:** A task may instead be approved into an existing folder such as the project's documented workstream/phase folder only when it belongs to a coordinated group of related tasks whose order matters. Each such folder MUST contain a `README.md` that defines:
 - The workstream/phase purpose and bounded scope.
 - Entry prerequisites and dependencies, including blocking gates.
 - The exact task dispatch order (or explicit criteria for choosing among tasks).
@@ -338,63 +301,15 @@ Keep active implementation discussion focused on the current sub-task only.
 When switching tasks, produce a new handoff command — do not carry context forward.
 
 ### Rule 13a — Handoff Format Discipline (NO EXPANSION)
-**CRITICAL ANTI-PATTERN to prevent:**
 
-Agents sometimes expand handoff messages with extra context, gotchas, or implementation notes instead of keeping them minimal and putting everything in the task file.
+Keep handoffs minimal:
+- Role + project + exact task file path + required read order + required synthesis gate.
+- Use the canonical handoff template and keep it within its documented length.
+- Do not duplicate project-specific context, gotchas, prerequisites, or implementation details in the handoff; put them in the task or the project's `SESSION_GUIDANCE.md`.
 
-**HANDOFF MUST ALWAYS BE MINIMAL:**
-- Role + Project + Task file path (backlog location) + Read order + Synthesis gate requirement
-- **9 lines maximum** (fits on one screen)
-- **No extra context, gotchas, prerequisites, or implementation details**
-- **All details belong IN the task file**, not in the handoff
+**Anti-pattern:** adding project-specific technical notes or commands to an otherwise minimal dispatch message.
 
-**ANTI-PATTERN ❌ (Do NOT do this):**
-```
-You are the Implementation Agent.
-Project: galaxy_game
-Task file: /path/to/task.md
-
-READ FIRST:
-1) README.md
-2) GUARDRAILS.md
-3) Task file
-
-Here's some extra context about why this task exists... [❌ NO - belongs in task file]
-Note that you'll need to handle the cryo port issue... [❌ NO - belongs in task file]
-Make sure to test with docker exec... [❌ NO - belongs in task file]
-```
-
-**CORRECT PATTERN ✅:** (`<agent-tasks>` is the absolute path of the agent-tasks clone on the machine that will run the task; fill it in at dispatch.)
-```
-You are the Implementation Agent.
-Project: galaxy_game
-Task: <agent-tasks>/projects/galaxy_game/tasks/backlog/[FOLDER]/[FILENAME].md
-
-STEP 0 — MOVE TASK FILE BEFORE ANYTHING ELSE (no exceptions):
-  cd <agent-tasks>
-  git mv projects/galaxy_game/tasks/backlog/[FOLDER]/[FILENAME].md \
-         projects/galaxy_game/tasks/active/[FILENAME].md
-  Then open the moved file and change: status: backlog → status: active
-  Then verify: find ... -name "[FILENAME].md"  (only one result at active/ path)
-  Paste the find output in chat before proceeding.
-  If git mv fails (untracked file): use plain mv then git add at final path.
-
-READ FIRST (after Step 0):
-1) <agent-tasks>/README.md
-2) <agent-tasks>/rules/GUARDRAILS.md
-3) The task file (now at active/ path)
-
-CRITICAL: Save synthesis report as MD file to summaries folder BEFORE starting any work.
-```
-
-**Why this matters:**
-- Task files are persistent knowledge repositories; handoffs are ephemeral dispatch messages
-- Expanding handoffs duplicates information (wasteful, creates sync problems)
-- Minimal handoffs work across chat sessions without truncation
-- Synthesis report gates execution — agent MUST read full task file to create synthesis
-
-**If you (as agent or human) catch yourself writing more than the template above, STOP:** 
-Move that content to the task file instead. Task file completeness is the agent's job during synthesis review; handoff is only dispatch.
+**Correct pattern:** identify the project and task using paths resolved for the receiving machine, direct the agent to the applicable project guidance and task, and state only the lifecycle actions explicitly authorized by the dispatch. Use the generic task-management repository path conventions and preserve the project's documented lifecycle.
 
 ### Rule 13b — Direct Session Dispatch (All Projects)
 
@@ -435,19 +350,11 @@ This ensures work can be recovered if the file-write tool fails.
 
 ---
 
-## Economic Rules
+## Project-Specific Domain Rules
 
-### Rule 15 — Financial Constants
-All financial calculations must strictly adhere to DECISIONS.md:
-- 1:1 USD/GCC peg — no conversion logic
-- SCC Surcharge: 0.5%
-- Broker Fee: 0.3%
-- Sales Tax: 3.37%
-- Lunar loss rate: 15% on iron and silicate sourcing
+### Rule 15 — Domain Constants and Decisions
 
-Never hardcode these values in Ruby — read from game constants.
-
----
+Do not place one project's financial constants, domain assumptions, or calculation rules in this cross-project guardrails file. Read the selected project's authoritative decisions/wiki and `SESSION_GUIDANCE.md`; project-specific values and implementation conventions belong there. Do not invent, copy, or silently carry domain constants from another project.
 
 ## Safety Rules
 
@@ -456,15 +363,13 @@ Only ONE implementation agent runs RSpec at a time.
 Task creation, documentation, and research can run in parallel.
 Implementation cannot.
 
-### Rule 17 — Synthesis Before Implementation
-Any task touching BaseUnit, shared concerns, or services used across
-multiple models MUST have a Synthesis Report approved before any code changes.
-No exceptions.
+### Rule 17 — Project-Defined Synthesis Gates
 
-### Rule 18 — Integration Specs Are Quarantined
-Do not assign work on integration specs until unit/service layer is clean.
-Integration specs that fail are noted but not touched.
-They will self-resolve as unit specs green up.
+Mandatory synthesis or pre-implementation review triggers must be defined by the selected task or the applicable project's `SESSION_GUIDANCE.md`. Do not apply one project's codebase-specific trigger to another project, and do not bypass a documented project/task gate.
+
+### Rule 18 — Project-Defined Test Quarantines
+
+Test quarantine, exclusion, and sequencing policies are project-specific. Follow the selected task and the project's current testing guidance; do not assume that a failing integration/system spec is automatically quarantined or will self-resolve.
 
 ### Rule 19 — Stop Conditions
 Stop immediately and report to human if:
@@ -619,10 +524,9 @@ authorizing the agent to recreate it.
 ### Rule 27 — MERGED INTO RULE 10
 This rule (formerly project-specific host/container path guidance) has been
 merged into **Rule 10 — Host vs. Container Path Prefixes** above, which
-states the general principle for all projects. Project-specific path
-mapping tables (e.g. Galaxy Game's `data/json-data/` ↔ `app/data/` mount)
-now live in that project's own `SESSION_GUIDANCE.md`, not here — this
-file states the pattern, each project documents its own specifics.
+states the general principle for all projects. Project-specific path mapping tables now live in the applicable project's
+`SESSION_GUIDANCE.md`, not here — this file states the general pattern,
+and each project documents its own paths and mount mappings.
 
 ---
 
@@ -691,25 +595,10 @@ a problem to solve by finding the right flag.** If tracking a specific file
 ever becomes genuinely necessary, that's a human decision made explicitly
 and deliberately, not something worked out mid-task.
 
-**Confirmed violations (Galaxy Game project, both `data/`):**
-- **2026-07-31**: Agent force-added sprite images under `data/images/` after
-  noticing gitignore during asset pipeline debugging. Treated gitignore as
-  an obstacle to route around rather than a boundary to respect.
-- **2026-08-02**: Agent force-added blueprint JSON files under
-  `data/json-data/` for the same reason — gitignore seen as something to
-  override, not a signal to stop and ask.
-- **2026-09-06**: Agent attempted `git mv` on an untracked file under a
-  gitignored data path during a rename task — not a force-add, but the
-  same underlying instinct to route a gitignored file through git rather
-  than treating the boundary as intentional.
-
-**Three incidents across two months, same underlying failure pattern**
-regardless of which specific git command was used to attempt it: an agent
-notices a gitignore boundary, treats it as incidental rather than
-intentional, and tries to work around it instead of stopping to ask. This
-pattern is not specific to one project — apply this rule on any project
-with a gitignored data path, and treat a recurrence on a new project as
-seriously as a repeat on this one.
+Project-specific incident histories and examples belong in the affected
+project's `SESSION_GUIDANCE.md` or project wiki. This cross-project rule
+states the required behavior without embedding one project's incident
+narrative.
 
 ### Rule 30 — Summary/Synthesis Artifacts Belong in the Task-Management Repo
 **Applies to all agents, all roles, all supervision tiers, all projects.**
@@ -742,14 +631,9 @@ covers *which repo* a documentation artifact belongs in.
    earlier session made this same mistake — not a sign that writing
    there again is fine.
 
-**Confirmed violation (Galaxy Game project, 2026-09-12)**: a fee-branch
-status audit task correctly saved its Step 0 synthesis report to the
-task-management repo's `summaries/` folder, then later in the same
-session saved its final audit report to a `summaries/` folder inside the
-code repo instead — drift within a single session rather than a
-one-off misunderstanding of the instruction. The artifact had to be
-removed from the code repo's tracked history and re-committed at the
-correct path in the task-management repo.
+Keep project-specific incident histories in the affected project's
+`SESSION_GUIDANCE.md` or project wiki. This cross-project rule states the
+required behavior without embedding one project's incident narrative.
 
 ### Rule 31 — Template-First Agent Prompt Preparation
 **Applies to all agents, all roles, all supervision tiers, all projects, and all agent-prompt preparation.**
