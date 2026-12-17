@@ -3,7 +3,7 @@ status: draft
 resume: false
 priority: HIGH
 type: bug-fix
-system_domain: OTHER
+system_domain: TERRA_SIM
 mvp_alignment: OTHER
 local_worker_safe: true
 ---
@@ -52,7 +52,7 @@ LIFECYCLE: backlog → active → completed
   - New/untracked file: git add the source first, then git mv the source to the destination.
   - Never use plain mv or cp for task lifecycle moves.
   - Never leave stale copies in the source folder.
-  - Verify with: find agent-tasks/projects/galaxyGame/tasks -name "2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md"
+  - Verify with: find <agent-tasks>/projects/galaxyGame/tasks -name "2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md"
     Exactly ONE result should exist. Record this output in the synthesis/evidence report.
 
 READ FIRST (after Step 0), in this order:
@@ -202,7 +202,7 @@ Confirming a command in an agent's own approval prompt counts as authorization o
 
 ## Problem Statement
 
-The `atmospheres.dust` column is a native PostgreSQL `json` column with a schema default of `{}`. The target Rails 8.1 branch currently declares:
+The supplied Qwen prerequisite-check evidence reports that `atmospheres.dust` is a native PostgreSQL `json` column and that its schema default is `{}`. **Treat both the column type and default as unverified until Step 1 confirms them** against the target branch's `db/schema.rb` and the live PostgreSQL catalog. The target Rails 8.1 branch was reported to declare:
 
 ```ruby
 store_accessor :dust, :concentration, :particle_size
@@ -235,7 +235,7 @@ Therefore:
 
 ### Native JSON column versus stored value shape
 
-- The schema declares `atmospheres.dust` as PostgreSQL `json`, with default `{}`. Verify the actual database column type on the target environment; do not infer PostgreSQL runtime state from schema.rb alone.
+- The supplied prerequisite-check report says `atmospheres.dust` is PostgreSQL `json` with default `{}`. Verify the actual database column type and default independently against `db/schema.rb` and PostgreSQL catalog metadata; record discrepancies. Do not present the supplied default as established fact.
 - A native JSON object is expected to deserialize to a Ruby Hash. A JSON string scalar containing YAML remains a Ruby String. A native JSON column can therefore contain values of more than one JSON shape unless the application enforces an object contract.
 - `store_accessor` generates accessors for keys in the backing store; it is not itself a YAML serializer and does not migrate or normalize existing JSON scalar values.
 - Trace the historical `store :dust` declaration and any coder used to determine whether it wrote YAML strings into the JSON column. Verify the exact commit/history and do not state this as proven until the source history supports it.
@@ -276,13 +276,16 @@ Do not prescribe a specific serializer/accessor change until the investigation e
 - `galaxy_game/spec/models/concerns/atmosphere_concern_spec.rb`
 - Relevant direct-caller specs, factories, and source JSON/blueprints identified by the complete caller search.
 
+## Migration (if needed)
+- [x] No migration needed for this scoped task as currently specified: no schema change or data rewrite is authorized. If investigation proves a migration is necessary, stop and create a separate task for human review; do not add one here.
+
 ## Implementation Steps
 
 1. **Establish the exact baseline.**
    - Record the GalaxyGame branch and HEAD commit being inspected, Rails version, and working-tree state.
-   - Verify the live PostgreSQL type of `atmospheres.dust` read-only and compare it with `db/schema.rb`.
+   - Verify the live PostgreSQL type, nullability, and default of `atmospheres.dust` read-only; compare all three with `db/schema.rb` and record the exact evidence. Treat the supplied `{}` default as unverified until confirmed.
    - Record the exact model declaration and any custom type, serializer, callback, or concern that affects `dust`.
-   - Before changing code, capture the focused-spec and full-suite baseline on this same branch/commit, or identify the latest valid same-branch baseline and explain any gap.
+   - Capture the focused model/concern/direct-caller spec baseline before edits. Locate and record the latest completed full-suite log using the project guidance; distinguish it from a fresh run. The project `SESSION_GUIDANCE.md` requires asking Tracy whether a fresh full-suite run is wanted and forbids starting one automatically. If Tracy authorizes a fresh full-suite baseline, capture it before edits on this exact branch/HEAD; otherwise record that the full-suite baseline is deferred and why.
 
 2. **Classify all existing values (read-only).**
    - Reproduce the reported 48/81 count on the exact development database.
@@ -318,7 +321,7 @@ Do not prescribe a specific serializer/accessor change until the investigation e
 
 7. **Verify in Docker.**
    - Run the focused Atmosphere model and concern specs, plus relevant direct-caller specs.
-   - Run the full RSpec suite and compare the result with a recorded pre-change baseline on the same branch/commit. The result must introduce no new failures; explain any baseline failures separately.
+   - Run the focused specs and compare them with the recorded pre-change focused baseline. For a fresh full-suite comparison, first obtain Tracy's explicit authorization as required by `SESSION_GUIDANCE.md`; if authorized, run the full suite after changes and compare it with the pre-change same-branch/HEAD baseline. If not authorized, do not start it: record the latest completed historical run, the authorization status, and the full-suite comparison as deferred. In either case, distinguish pre-existing failures from regressions.
    - Use the repository's Docker-only test workflow; do not run host RSpec.
    - Record exact commands, branch/commit, example/failure counts, and evidence paths.
 
@@ -339,9 +342,9 @@ Do not prescribe a specific serializer/accessor change until the investigation e
 - [ ] The selected Rails 8.1 approach is justified for the native PostgreSQL `json` column; no unsupported claim says `store_accessor` serializes to YAML.
 - [ ] Behavior for nil, legacy/malformed Strings, and other observed non-Hash values is explicit and tested; no caller silently converts invalid data into a plausible numeric zero.
 - [ ] Relevant model, concern, and caller read/write tests pass, including persistence across reload.
-- [ ] Full RSpec suite is no worse than the recorded same-branch baseline; any pre-existing failures are identified separately.
+- [ ] Focused specs are no worse than their recorded pre-change baseline. A fresh full-suite comparison is completed only if Tracy explicitly authorizes it under `SESSION_GUIDANCE.md`; otherwise the latest completed historical run and the deferral are documented, with no full-suite process started.
 - [ ] No migration, bulk rewrite, production-data change, unrelated Rails/JSON work, or unapproved source-data change is included.
-- [ ] Evidence report records the final recommendation, test results, data disposition, and any separate follow-up required.
+- [ ] The synthesis/evidence report records the reproduction result or non-reproducibility, exact stack trace/evidence location, baseline provenance, test results (including any full-suite authorization/deferral), data disposition, and separate follow-up required.
 
 
 
@@ -353,10 +356,19 @@ Do not prescribe a specific serializer/accessor change until the investigation e
 ## Commit Instructions
 Only after the review gate above. Host git only, specific files only, never `git add .`. No new branches or pull requests.
 
+## Documentation
+- [x] No documentation changes are currently required for this narrowly scoped model/caller correction. If investigation identifies an authoritative Atmosphere/dust contract document that is materially wrong or missing, stop and flag the gap in the completion report; do not expand this task into a documentation redesign.
+
 ## Dependencies
 **Blocked by**: none
 **Blocks**: none
 **Related tasks**: none
+
+## Git Branch Setup and Development PR Path
+- **Application repository:** `trmccormick/galaxyGame`
+- **Existing feature branch:** `upgrade/rails-8.2` (historical branch name; Rails 8.1.4.1 is the target). Use this branch; do not create or rename branches.
+- **Base/integration branch:** `main`; do not merge or rebase as part of this task.
+- **PR path:** No pull request is requested. Keep this work limited to the listed files and leave changes uncommitted for review unless Tracy separately authorizes a commit after reviewer GO. Push requires separate explicit authorization.
 
 ## Workstream / Phase Context
 **Phase folder**: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/`
@@ -366,13 +378,21 @@ Only after the review gate above. Host git only, specific files only, never `git
 
 ---
 
+## Development and Review Path
+1. Work only in the existing GalaxyGame `upgrade/rails-8.2` branch and use the repository's Docker-only RSpec workflow; never run host RSpec.
+2. Keep the task and all review artifacts in the documented `rails-8.1-compatibility` workstream. Do not dispatch parallel work or bundle other Rails, HLT, or application changes.
+3. Complete the investigation and implementation steps, then stop with the required evidence report and request independent reviewer assessment. A `REVISE` or `STOP` disposition blocks commit/push and further task progression.
+4. After reviewer `GO`, wait for Tracy's explicit commit authorization; push requires a separate explicit authorization. No PR is part of this task.
+5. Follow `SESSION_CLOSEOUT.md` for handoff; keep the task's draft/review lifecycle separate from application implementation lifecycle.
+
 ## Progress / Resume
 
 *Updated by the session whenever it stops before the task is finished (SESSION_CLOSEOUT.md section 2a).*
 
 - **Done so far:** Perplexity Round 1 completed with REVISE; task revised in place to address its mandatory technical/specification findings. Awaiting Tracy's pull and Gemini Round 2.
 - **Next step:** Tracy pulls/reviews this revised draft; then ChatGPT prepares the Gemini prompt with the Perplexity report and finding-by-finding revision summary.
-- **Last evidence note:** Supplied Qwen runtime evidence reports PostgreSQL `json`, 48/81 development rows containing YAML strings, and a Psych exception during update/rollback. This is not a fresh verification by ChatGPT; exact branch HEAD and full row classification remain implementation-time checks.
+- **Last evidence note:** Supplied Qwen runtime evidence reports PostgreSQL `json`, a reported `{}` default, 48/81 development rows containing YAML strings, and a Psych exception during update/rollback. None is freshly verified by this draft revision; exact branch HEAD, live column type/default, and full row classification remain implementation-time checks.
+- **Last verified fact (with command):** Draft revision and canonical references were fetched from `agent-tasks` commit `1a0dfe391e28f0627d80ec9e909db37b9831ba10` using GitHub file retrieval; no local shell command was run. The implementation agent must replace this with its latest repository fact and exact command/output after dispatch.
 - **Local-only commits (`git log --oneline origin/main..HEAD`):**
 - **Owning session / window label:**
 
