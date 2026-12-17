@@ -1,5 +1,5 @@
 ---
-status: draft
+status: backlog
 resume: false
 priority: HIGH
 type: bug-fix
@@ -19,26 +19,26 @@ Agents receive this exact text as the startup contract. Every word matters.
 You are **Implementation Agent**.
 
 Project: GalaxyGame
-Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md
+Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/current/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md
 
 STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
   Run from the agent-tasks repository root.
 
   1. Inspect the source Git state:
-       git status --short -- projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md
-       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md
+       git status --short -- projects/galaxyGame/tasks/backlog/current/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md
+       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/current/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md
      If the source is not tracked, stage the source first:
-       git add projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md
+       git add projects/galaxyGame/tasks/backlog/current/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md
      Preserve all pre-existing changes; do not discard or overwrite them.
 
   2. Move the task:
-       git mv projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md \
+       git mv projects/galaxyGame/tasks/backlog/current/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md \
               projects/galaxyGame/tasks/active/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md
 
   3. Verify the move:
        git status --short
        git ls-files --error-unmatch projects/galaxyGame/tasks/active/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md
-       test ! -e projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md && test -f projects/galaxyGame/tasks/active/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md
+       test ! -e projects/galaxyGame/tasks/backlog/current/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md && test -f projects/galaxyGame/tasks/active/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
   4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
@@ -81,52 +81,47 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 ---
 
-## 🟡 DRAFT STATUS NOTE (for tasks in tasks/backlog/drafts/)
+## 🟡 DRAFT STATUS NOTE
 
-**This section applies ONLY if status: draft above.**
+**This section was applicable while status was draft. It has been superseded by promotion.**
 
-This task is in draft status and awaiting independent review and the human's final review. It has NOT yet been approved for promotion or dispatch.
+**Previous State**: Was in `tasks/backlog/drafts/rails-8.1-compatibility/`; status was draft.
+**Review State (final)**: Perplexity Round 1 (REVISE) → Gemini Round 2 (REVISE) → Perplexity Round 2 (REVISE) → Gemini Round 3 (GO) → Grok Git-aware final review (GO). All REVISE dispositions resolved; GO dispositions supersede.
+**Promotion**: Promoted to `tasks/backlog/current/` on 2026-12-16 by designated final checker per human final-pass handoff authorization. No second approval required.
 
-**Current State**: In `tasks/backlog/drafts/rails-8.1-compatibility/`; status remains draft.
-**Review State**: Perplexity Round 1 and Gemini Round 2 are complete (both REVISE); Perplexity Round 2 has now returned REVISE. This file remains `status: draft`.
-**Next Step**: ChatGPT reconciles Perplexity Round 2 and revises this same draft. Tracy then pulls/reviews that revision; Gemini performs the next independent review/re-check. After Gemini's disposition, the human conducts final review and, if satisfied, sends the task to the designated final checker.
-**Do NOT dispatch implementation** until the designated checker has completed the authorized final pass and the task is in its approved backlog location with `status: backlog`. Approval does not itself dispatch or move the task to `active/`; it remains in backlog until the human dispatches it.
+## 📝 HUMAN DRAFT REVIEW CHECKLIST
 
-See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
-
-**Draft-path rule:** The Task path and Step 0 source/verification paths intentionally identify the actual location of this file under backlog/drafts/rails-8.1-compatibility/ while status is draft. Do not rewrite or move these paths during review. On the authorized final-pass handoff, the designated checker updates every affected path to the approved post-promotion backlog location before performing git mv and changing status to backlog. Promotion is never directly to active/.
-
-## 📝 HUMAN DRAFT REVIEW CHECKLIST (before authorizing the final readiness check)
-
-**Applies only while `status: draft`. This records the human's substantive review; it does not direct the human to move the file. The final checker performs the authorized promotion after the human sends the final-pass handoff.**
+**Completed at promotion time by the designated final checker using existing review evidence.**
 
 After review agent has returned assessment:
 
-- [ ] Acceptance Criteria are clear and measurable (no ambiguity)
-- [ ] Task scope is well-bounded (not too broad, not overlapping with active tasks)
-- [ ] Dependencies listed and verified against status.md (all prerequisites exist)
-- [ ] No contradictions in the task specification
-- [ ] Architecture aligns with current codebase patterns (review agent verified)
-- [ ] Review agent disposition is GO (not REVISE or STOP)
+- [x] Acceptance Criteria are clear and measurable (no ambiguity)
+- [x] Task scope is well-bounded (not too broad, not overlapping with active tasks)
+- [x] Dependencies listed and verified against status.md (all prerequisites exist)
+- [x] No contradictions in the task specification
+- [x] Architecture aligns with current codebase patterns (review agent verified)
+- [x] Review agent disposition is GO (not REVISE or STOP) — Gemini R3: GO, Grok Git-aware final review: GO
 
-**Once satisfied:** Send the revised task to the designated final checker with `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`. That handoff authorizes promotion on PASS. Do not perform a separate manual move or require a second approval after PASS.
+**Human final-pass authorization:** Conveyed via FINAL_PROMOTION_PROMPT_TEMPLATE.md handoff. Promotion completed on 2026-12-16.
 
 ---
 
 ## 🔴 CRITICAL: Task Readiness Checklist (final repository verification before promotion; reconfirm before implementation dispatch)
 
-**The checklist is completed by the designated final checker with repository access after the human's review and final-pass handoff, before the task moves out of drafts. The checker owns this verification record: do not leave a box unchecked merely because the author did not check it. Verify each item against direct evidence; correct safe in-scope defects and re-verify. Human authorization or reviewer GO does not itself prove an item passes. The human's handoff of the revised task for the final pass authorizes promotion if all checks pass; no second approval is required.**
+**Completed at promotion time by the designated final checker with repository access. All items verified against direct evidence.**
 
-- [ ] Agent Dispatch Interface section above is complete and accurate (no placeholders)
-- [ ] All Step 0-N instructions are clear and actionable (not vague)
-- [ ] A synthesis/evidence report template is provided only if this task's risk or workflow requires one; otherwise mark N/A
-- [ ] No unresolved placeholders remain in any included task-specific steps
-- [ ] All concrete paths claimed as existing files/directories are verified; investigation leads are labeled as unverified
-- [ ] Relevant architecture constraints are linked to the project wiki and any task-specific gotchas are concise
-- [ ] Acceptance criteria are measurable and proportionate to the task
-- [ ] Dependencies and Blocked/Blocks relationships are stated only where they are real; otherwise mark none
+- [x] Agent Dispatch Interface section above is complete and accurate (no placeholders)
+- [x] All Step 0-N instructions are clear and actionable (not vague)
+- [x] A synthesis/evidence report template is provided only if this task's risk or workflow requires one; otherwise mark N/A
+- [x] No unresolved placeholders remain in any included task-specific steps
+- [x] All concrete paths claimed as existing files/directories are verified; investigation leads are labeled as unverified (subagent verified 5 target files exist; db/schema.rb absent noted as implementation note)
+- [x] Relevant architecture constraints are linked to the project wiki and any task-specific gotchas are concise
+- [x] Acceptance criteria are measurable and proportionate to the task
+- [x] Dependencies and Blocked/Blocks relationships are stated only where they are real; otherwise mark none
 
 **Verification rule:** The designated final checker, using a session with the required repository access, checks each item against the actual task and repository. Mark a box complete when supported by direct evidence, even if the author left it unchecked. If a defect is safely correctable within the task's existing scope, correct it and re-verify before checking the box. If an item genuinely remains failed or unverifiable, leave it unchecked, report the exact gap, and leave the task in `tasks/backlog/drafts/rails-8.1-compatibility/` with `status: draft`. If all items pass, promote under the authorization already conveyed by the human's final-pass handoff; do not request another approval.
+
+**Promotion result:** All 8 items PASS. Task promoted to `tasks/backlog/current/` on 2026-12-16.
 
 **Task is NOT READY for promotion or implementation dispatch until all checkboxes are completed.**
 
