@@ -87,12 +87,14 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 This task is in draft status and awaiting independent review and the human's final review. It has NOT yet been approved for promotion or dispatch.
 
-**Current State**: In `tasks/backlog/drafts/rails-8.1-compatibility/` (committed only when the human directs)  
-**Current State**: Perplexity Round 1 completed (REVISE); Gemini Round 2 completed (REVISE); ChatGPT has revised this same draft in response to Gemini. It remains `status: draft`.
-**Next Step**: Tracy pulls/reviews this revision, then Gemini performs a targeted re-check of the mandatory corrections and any still-open findings. Only after Gemini GO does the workflow proceed to human final review and the designated final checker. Promotion occurs only after the authorized final-pass handoff and PASS, to the approved backlog location (default `tasks/backlog/current/` or a documented workstream folder), never directly to `active/`.  
+**Current State**: In `tasks/backlog/drafts/rails-8.1-compatibility/`; status remains draft.
+**Review State**: Perplexity Round 1 and Gemini Round 2 are complete (both REVISE); Perplexity Round 2 has now returned REVISE. This file remains `status: draft`.
+**Next Step**: ChatGPT reconciles Perplexity Round 2 and revises this same draft. Tracy then pulls/reviews that revision; Gemini performs the next independent review/re-check. After Gemini's disposition, the human conducts final review and, if satisfied, sends the task to the designated final checker.
 **Do NOT dispatch implementation** until the designated checker has completed the authorized final pass and the task is in its approved backlog location with `status: backlog`. Approval does not itself dispatch or move the task to `active/`; it remains in backlog until the human dispatches it.
 
 See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
+
+**Draft-path rule:** The Task path and Step 0 source/verification paths intentionally identify the actual location of this file under backlog/drafts/rails-8.1-compatibility/ while status is draft. Do not rewrite or move these paths during review. On the authorized final-pass handoff, the designated checker updates every affected path to the approved post-promotion backlog location before performing git mv and changing status to backlog. Promotion is never directly to active/.
 
 ## 📝 HUMAN DRAFT REVIEW CHECKLIST (before authorizing the final readiness check)
 
@@ -136,7 +138,7 @@ Draft location for this project: `projects/galaxyGame/tasks/backlog/drafts/rails
 **Priority**: HIGH
 **Type**: bug-fix
 **Created**: 2026-12-13
-**Last Updated**: 2026-12-13
+**Last Updated**: 2026-12-16
 
 ## Context
 
@@ -176,7 +178,25 @@ The original Perplexity report remains supplemental review history supplied by T
 | Currency of `TASK_TEMPLATE.md` and `SESSION_GUIDANCE.md` could not be verified. | Independently fetched `TASK_TEMPLATE.md`, `REVIEW_AGENT_GUIDE.md`, `projects/galaxyGame/SESSION_GUIDANCE.md`, and the workstream README from the requested revision. The references were available and verified at that exact commit; Gemini's access limitation is not a task defect and does not require extra attachments. |
 | The column default, full-suite baseline, evidence location, dispatch path, and domain needed clarification. | Marked the reported `{}` default unverified pending `db/schema.rb` and PostgreSQL catalog checks; specified evidence/report provenance; corrected the dispatch `find` path to use the `<agent-tasks>` root; and set `system_domain: TERRA_SIM`. The full-suite request was narrowed to targeted specs only because the GalaxyGame README explicitly prohibits blanket/full-suite runs. |
 
-Gemini's recommendation to supply reference files is superseded by the direct repository verification above. No template or guide file was changed in this revision.
+Gemini's recommendation to supply reference files is superseded by the direct repository verification above. The shared review guide and GalaxyGame session guidance were not changed in that revision.
+
+## Perplexity Review — Round 2 (after Gemini Round 2)
+
+**Disposition: REVISE.** The second Perplexity pass was non-Git-aware; its Project copies of TASK_TEMPLATE.md and REVIEW_AGENT_GUIDE.md did not load. The report cited b0af5207…, but repository verification establishes the latest draft revision as commit 057b2b0c19014865979d92d16fbc93415a22dad6 (task blob 83f328da212e6f8c2fb0298dcbe6b2d8a539e7de); b0af5207… is the preceding commit. Treat that embedded commit reference as stale, not as proof the reviewer saw a different file.
+
+| Perplexity Round 2 finding | Reconciliation and correction |
+|---|---|
+| Dispatch paths and Step 0 appear to conflict with promotion out of drafts. | Not a lifecycle defect: the canonical template and GalaxyGame guidance require draft paths to remain during review and the final checker to update all path references during authorized promotion. Made this explicit in the Draft Status Note. The canonical template's find command had a broken relative path despite requiring execution from the repository root; corrected the template to use the agent-tasks root and retained the matching task command. |
+| Stop condition would halt at Step 5. | Narrowed it: choosing and testing a bounded non-Hash policy is allowed; migration, data rewrite, source JSON/blueprint change, or an unsupported change to the dust key contract requires human direction. |
+| Psych reproduction could write to development data. | Restricted reproduction to the isolated test database, with Rails environment/database identity verified and a throwaway record in an explicitly rolled-back transaction. No mutating reproduction against development or production rows. |
+| Psych exception warrants explicit coder/declaration checks. | Added an audit of serialize/store/store_accessor/attribute declarations, custom types/coders, callbacks, and Psych/YAML load/dump paths touching dust. Any legacy YAML parsing must use an appropriately constrained safe loader. |
+| Placeholder, blanket-suite wording, stale date, and duplicate targeted-spec rule. | Removed the task-specific placeholder and blanket-suite permission language, updated Last Updated, and consolidated the targeted-only rule in Step 1. Docker targeted specs only; never a blanket/full RSpec run. |
+| Review-history tables may distract implementation. | Deferred moving history to a separate artifact for human decision; the history remains in the draft during this review cycle and is not an implementation instruction. |
+| Add persisted Hash round-trip and clarify legacy-row disposition. | Added acceptance criteria for Hash persistence as a JSON object with string keys after reload, and for existing non-Hash rows to follow the tested policy while cleanup remains separately authorized. |
+
+**Human decisions still open:** whether to move review history to a separate artifact; the exact approved backlog destination at final promotion; and whether this task precedes or follows the separate AccessPoint and MultiWormholeEvent boot-level checks. This review does not decide task priority or authorize promotion/dispatch.
+
+Canonical dispatch-template correction: commit 0ad1587d9c34c24a78b5b2f78dda85b22534cccc. No application repository, application branch, database, or runtime was accessed.
 
 
 
@@ -307,9 +327,11 @@ Do not prescribe a specific serializer/accessor change until the investigation e
    - Do not write, migrate, normalize, or delete database rows during this step.
 
 3. **Reproduce and separate the reported failures.**
-   - Capture the complete exception and stack trace for the reported `Psych::TypeError` during `update!(dust: {})` / rollback.
-   - Identify the exact code path invoking Psych, including any historical/current `store` declaration, coder, callback, transaction rollback, or test setup.
-   - Separately exercise the real read paths when `dust` is a Hash and when it is a legacy String. Verify whether the callers return a correct value, raise, or silently produce an incorrect value.
+   - Reproduce the reported Psych::TypeError only in the isolated test database. Verify and record Rails.env == test and the actual test database name before any write. Use a throwaway test record inside an explicitly rolled-back transaction; never run update! against an existing development or production row. If the failure depends on a reported development value, copy that value into an isolated test fixture rather than mutating the development database.
+   - Capture the complete exception and stack trace for the reported Psych::TypeError during update!(dust: {}) / rollback.
+   - Audit every declaration and code path touching dust: serialize, store, store_accessor, attribute declarations, custom attribute types/coders, callbacks, and all Psych/YAML load or dump calls. Identify the exact path invoking Psych and classify any remaining coder as in-scope or separate work.
+   - If legacy YAML strings are parsed, verify that parsing uses an appropriately constrained safe loader (for example, Psych.safe_load) with no unnecessary permitted classes or aliases. Do not add parsing or compatibility behavior unless the evidence and selected policy require it.
+   - Separately exercise the real read paths when dust is a Hash and when it is a legacy String. Verify whether the callers return a correct value, raise, or silently produce an incorrect value.
    - Do not report either symptom as the root cause of the other without evidence.
 
 4. **Trace history and callers.**
@@ -334,7 +356,7 @@ Do not prescribe a specific serializer/accessor change until the investigation e
 
 7. **Verify in Docker.**
    - Run the focused Atmosphere model and concern specs, plus relevant direct-caller specs.
-   - Run only the focused Atmosphere model, concern, and relevant direct-caller specs in Docker; compare them with the recorded pre-change focused baseline. Do not run the full RSpec suite or any blanket spec command. Record unrelated failures only when encountered through the targeted scope; do not expand the run to investigate them.
+   - Run the focused Atmosphere model, concern, and relevant direct-caller specs in Docker; compare them with the recorded pre-change focused baseline. Record unrelated failures only when encountered through the targeted scope; do not expand the run to investigate them.
    - Use the repository's Docker-only test workflow; do not run host RSpec.
    - Record exact commands, branch/commit, example/failure counts, and evidence paths.
 
@@ -354,15 +376,19 @@ Do not prescribe a specific serializer/accessor change until the investigation e
 - [ ] All dust callers and keys are inventoried; `concentration`, `properties`, and `particle_size` are reconciled into an evidence-based contract.
 - [ ] The selected Rails 8.1 approach is justified for the native PostgreSQL `json` column; no unsupported claim says `store_accessor` serializes to YAML.
 - [ ] Behavior for nil, legacy/malformed Strings, and other observed non-Hash values is explicit and tested; no caller silently converts invalid data into a plausible numeric zero.
+- [ ] A Hash assigned through the model, saved, and reloaded persists as a JSON object (not a JSON/YAML string) and is read back as a Hash with string keys.
 - [ ] Relevant model, concern, and caller read/write tests pass, including persistence across reload.
-- [ ] Focused model, concern, and relevant direct-caller specs pass and are compared with the recorded pre-change focused baseline. No blanket/full RSpec suite is run; verification follows the GalaxyGame README's targeted-spec-only rule.
+- [ ] Focused model, concern, and relevant direct-caller specs pass and are compared with the recorded pre-change focused baseline. Verification follows the GalaxyGame README's targeted-spec-only rule.
+- [ ] Behavior for existing non-Hash rows is governed by the selected, tested policy; any regeneration, cleanup, or data rewrite remains deferred to a separate authorization.
 - [ ] No migration, bulk rewrite, production-data change, unrelated Rails/JSON work, or unapproved source-data change is included.
-- [ ] The synthesis/evidence report records the reproduction result or non-reproducibility, exact stack trace/evidence location, baseline provenance, test results (including any full-suite authorization/deferral), data disposition, and separate follow-up required.
+- [ ] The synthesis/evidence report records the reproduction result or non-reproducibility, exact stack trace/evidence location, baseline provenance, targeted test results, data disposition, and separate follow-up required. No full-suite run is part of this task.
 
 
 
 ## Stop Conditions
-- A migration, data rewrite or design decision turns out to be needed.
+- A schema migration, bulk/data rewrite, production-data change, or source JSON/blueprint change is found to be necessary. Stop and create a separate task or request explicit human authorization; none is authorized here.
+- Investigation shows that the established dust key contract must change beyond what the verified current callers, factories, specs, and source data require. Do not silently redefine or discard supported keys; stop for human direction.
+- Selecting among the bounded, evidence-based non-Hash policies described in Step 5 is an allowed task decision and is not, by itself, a stop condition. Record the rationale and test the selected behavior.
 - The fix needs files outside this task's list.
 - The same failure persists after two attempts.
 
@@ -402,10 +428,10 @@ Only after the review gate above. Host git only, specific files only, never `git
 
 *Updated by the session whenever it stops before the task is finished (SESSION_CLOSEOUT.md section 2a).*
 
-- **Done so far:** Perplexity Round 1 completed (REVISE); Gemini Round 2 completed (REVISE); ChatGPT revised the same draft to address Gemini's mandatory findings and reconcile its reference-currency concern against the exact repository revision.
-- **Next step:** Tracy pulls/reviews this revision; Gemini then performs a targeted re-check of the mandatory corrections before the human final review.
+- **Done so far:** Perplexity Round 1 completed (REVISE); Gemini Round 2 completed (REVISE); ChatGPT revised the draft after Gemini; Perplexity Round 2 then reviewed that revision and returned REVISE; ChatGPT has now reconciled the Round 2 findings in this same draft.
+- **Next step:** Tracy pulls/reviews this revision; Gemini performs the next independent review/re-check. After Gemini's disposition, the human decides whether to proceed to final review and the designated final checker.
 - **Last evidence note:** Supplied Qwen runtime evidence reports PostgreSQL `json`, a reported `{}` default, 48/81 development rows containing YAML strings, and a Psych exception during update/rollback. None is freshly verified by this draft revision; exact branch HEAD, live column type/default, and full row classification remain implementation-time checks.
-- **Last verified fact (with command):** Current draft, canonical template/review guide, GalaxyGame session guidance, and workstream README were fetched from `agent-tasks` commit `1a0dfe391e28f0627d80ec9e909db37b9831ba10`; the revised draft was then committed at `b0af52073517b2441425954d2cbfbc01dad8dcc3`. No local shell command was run during this review. After dispatch, the implementation agent must replace this review-time note with a repository fact and exact command/output (for example, `git rev-parse HEAD` — [record actual output]).
+- **Last verified fact (with command):** The latest reviewed task revision was fetched from agent-tasks commit 057b2b0c19014865979d92d16fbc93415a22dad6 (task blob 83f328da212e6f8c2fb0298dcbe6b2d8a539e7de). The canonical template, review guide, GalaxyGame session guidance, and workstream README were also verified at that commit. The canonical dispatch template was then corrected in commit 0ad1587d9c34c24a78b5b2f78dda85b22534cccc; no local shell command was run during this review. After dispatch, the implementation agent must replace this review-time note with a repository fact and exact command/output.
 - **Local-only commits (`git log --oneline origin/main..HEAD`):**
 - **Owning session / window label:**
 
