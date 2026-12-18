@@ -479,15 +479,7 @@ end
 
 ### Step 3 — Verify
 
-> CRITICAL EXECUTION MANDATE: All RSpec commands must use the Docker wrapper below.
-> The container working directory is already /home/galaxy_game — do NOT add cd /home/galaxy_game.
-> Never run bare local test commands. Never fabricate test results. Actually run the specs.
-
-```bash
-docker exec -it web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec [SPEC_PATH] 2>&1 | tail -20'
-```
-
-Expected result: X examples, 0 failures
+[Use the exact project-documented command(s) and environment from the project's SESSION_GUIDANCE.md. State the expected result and evidence to capture. Never assume Docker, Rails, RSpec, container names, working directories, or host commands; never fabricate test results.]
 
 ### Step 4 — Synthesis Report (before committing anything)
 
@@ -516,9 +508,9 @@ Do not commit until the user explicitly approves.
 
 ## Acceptance Criteria
 - [ ] [specific measurable outcome]
-- [ ] Isolation run: 0 failures
-- [ ] No regressions in related specs
-- [ ] Full suite run completed and logged (human runs overnight — agent does not trigger)
+- [ ] Targeted verification completed with recorded results
+- [ ] Relevant regression checks completed where required by the task/project guidance
+- [ ] Any broader validation requirement and its authorized owner are stated
 
 ---
 
@@ -541,7 +533,7 @@ Do not commit until the user explicitly approves.
 >
 > If either condition is unmet, DO NOT proceed. Wait for the missing authorization.
 
-Run git commands on **host only** — never inside the Docker container:
+Run Git commands in the repository environment specified by the project's SESSION_GUIDANCE.md; do not assume Git runs inside or outside a container:
 ```bash
 git add [specific files only — never git add .]
 git commit -m "[type]: [spec/file name] — [brief description of root cause and fix]"
@@ -551,11 +543,11 @@ git push
 **Task file move on completion:**
 ```bash
 # Tracked file (already committed): use git mv
-git mv projects/galaxy_game/tasks/active/[FILENAME] projects/galaxy_game/tasks/completed/[YYYY-MM]/[FILENAME]
+git mv projects/[project]/tasks/active/[FILENAME] projects/[project]/tasks/completed/[YYYY-MM]/[FILENAME]
 
 # New/untracked file: stage the source first, then move with Git
-git add projects/galaxy_game/tasks/active/[FILENAME]
-git mv projects/galaxy_game/tasks/active/[FILENAME] projects/galaxy_game/tasks/completed/[YYYY-MM]/[FILENAME]
+git add projects/[project]/tasks/active/[FILENAME]
+git mv projects/[project]/tasks/active/[FILENAME] projects/[project]/tasks/completed/[YYYY-MM]/[FILENAME]
 
 git commit -m "chore: move [FILENAME] to completed/"
 ```
