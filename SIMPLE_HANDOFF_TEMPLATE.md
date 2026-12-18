@@ -27,9 +27,10 @@ Read the task's required Git Branch Setup section. Every implementation task use
 READ FIRST:
 1) <agent-tasks>/README.md
 2) <agent-tasks>/rules/GUARDRAILS.md
-3) The task file above, then move it to active/ and update status to active.
+3) <agent-tasks>/rules/WIKI.md
+4) Read the task file in full, then move it to active/ and update status to active.
 
-REQUIRED: Create the STATUS SYNTHESIS REPORT in the task file before making any changes, then wait for human approval.
+If the task, project guidance, risk, or human handoff requires a pre-implementation synthesis, create it at the specified location and wait at the specified checkpoint. Otherwise proceed within the task's authorization; do not add a universal synthesis gate.
 ```
 
 ---
@@ -46,7 +47,7 @@ REQUIRED: Create the STATUS SYNTHESIS REPORT in the task file before making any 
 
 **❌ DO NOT add implementation hints:**
 ```
-...wait for human approval.
+...wait only when the task or project guidance defines an approval checkpoint.
 
 Here's what you'll likely need to do:
 - First read the strategy_selector.rb file
@@ -64,7 +65,7 @@ This task builds on previous work where we implemented...
 
 **❌ DO NOT "save time" by adding extra bulletpoints:**
 ```
-REQUIRED: Create STATUS SYNTHESIS REPORT. Also:
+If synthesis is required by the task or project guidance, create the report. Do not add a universal synthesis requirement. Also:
 - Verify Docker is running
 - Check that database is migrated
 - Run targeted RSpec only
@@ -106,7 +107,7 @@ REQUIRED: Create STATUS SYNTHESIS REPORT. Also:
 2. **No duplication** — Everything except role/project/path goes IN the task file
 3. **Concise** — Fits on one screen (mobile-friendly)
 4. **Copy-paste ready** — Works across chat sessions without editing
-5. **Synthesis gate mandatory** — Agent saves STATUS SYNTHESIS REPORT as MD file to summaries folder before doing work and waits for approval
+5. **Synthesis is conditional** — create a STATUS SYNTHESIS REPORT only when required by the task, project guidance, risk, or human handoff; follow its specified checkpoint.
 
 ---
 
