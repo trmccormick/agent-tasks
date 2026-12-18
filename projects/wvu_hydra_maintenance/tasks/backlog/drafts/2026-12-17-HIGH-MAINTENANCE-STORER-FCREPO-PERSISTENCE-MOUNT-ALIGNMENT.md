@@ -10,7 +10,7 @@ local_worker_safe: false
 
 ## 🔴 Agent Dispatch Interface (Required — copy this EXACTLY to send to agent)
 
-**This section is MANDATORY and NON-NEGOTIABLE. Do not edit, abbreviate, paraphrase, or summarize.**
+**This section is MANDATORY and NON-NEGOTIABLE. Do not edit, abbreviate, paraphrase, or summarize.**  
 Agents receive this exact text as the startup contract. Every word matters.
 
 **One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `[project_name]`, `[project]`, `[BACKLOG_FOLDER]` and `[FILENAME]` when drafting the task. Use `current` as the default `[BACKLOG_FOLDER]`; use the exact existing workstream/phase folder only when its README defines the sequence. Preserve any documented project-specific layout. At dispatch, the only substitution is `<agent-tasks>`. Change nothing else.
@@ -59,20 +59,24 @@ READ FIRST (after Step 0), in this order:
   1. <agent-tasks>/rules/GUARDRAILS.md
   2. <agent-tasks>/projects/wvu_hydra_maintenance/README.md
   3. <agent-tasks>/projects/wvu_hydra_maintenance/SESSION_GUIDANCE.md (if the project has one)
-  4. Read the shared WVU Hydra Maintenance README and relevant reports when this is a shared-maintenance task.
-  5. Read the task file and inspect the application repository directly before acting.
+  4. If [BACKLOG_FOLDER] is not current, read that folder's README.md and follow its dispatch/deployment sequence.
+  5. Read the project wiki/design pages linked by this task before acting. They hold durable design intent and technical context.
+  6. The task file. It holds what is specific to this task; the files above hold standing rules and project knowledge.
 
 IF A SYNTHESIS/HANDOFF REPORT IS REQUIRED BY THIS TASK: Save it as a Markdown file in the project's summaries or handoffs folder, using the project's naming convention.
+  Summaries path: <agent-tasks>/projects/wvu_hydra_maintenance/summaries/
+  Filename pattern: YYYY-MM-DD-[TYPE]-[SHORT-DESCRIPTION].md
+  Record the evidence required by the task and update it at the specified checkpoints. For routine low-risk work where no report is required, provide a concise evidence-based handoff at closeout. Never create a report solely to satisfy a generic template when the task and guardrails do not require one.
+  In chat, provide only the report path and concise status; do not paste the report or raw command output.
 
 Closeout: follow SESSION_CLOSEOUT.md only.
 ```
 
-**IMPORTANT: Do not modify or abbreviate the text above.**
-Copy it exactly as-is when dispatching this task to an agent.
+**IMPORTANT: Do not modify or abbreviate the text above.**  
+Copy it exactly as-is when dispatching this task to an agent.  
 This is the startup contract — every element is required.
 
 Everything else (details, gotchas, acceptance criteria, implementation steps) is in the task sections below.
-
 ## 🟡 DRAFT STATUS NOTE
 
 This task is a draft awaiting independent review and human final review. It is not approved for implementation or dispatch.
