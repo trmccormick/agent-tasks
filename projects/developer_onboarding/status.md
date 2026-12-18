@@ -1,6 +1,6 @@
 # WVU Developer Onboarding — Project Status
 
-**Last updated:** 2026-12-16  
+**Last updated:** 2026-12-17 — see `handoffs/chatgpt-free-web/2026-12-17-PLANNING-CLOSEOUT.md`; all three planning tasks remain drafts, with the read-only audit first.  
 **Project:** `developer_onboarding`  
 **Source repository:** https://github.com/wvulibraries/developer_onboarding
 
