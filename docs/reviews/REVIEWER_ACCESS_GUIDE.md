@@ -19,7 +19,7 @@ For local agents running on the user's laptops, use the local checkout as the pr
 - Assume a local review agent can inspect the local repositories when it is running in the user's local development environment. If it cannot, report the exact failed path and explain the limitation before switching to supplied files.
 - Do not send local agents an attachment-only prompt merely because the repository is private. Private-repository restrictions apply to external reviewers without authenticated access, not to local agents with the checkout.
 
-External/web reviewers who cannot access the private repository use the supplied-files profile and must receive the required attachments. Keep those two prompt paths distinct.
+External/web reviewers who cannot access a private repository use the supplied-files profile and must receive the required attachments. Public repositories may be available to external Git-aware reviewers, but verify access in the actual session. Do not infer that a WVU repository is private or that a Samvera/WVU repository is public from its project label; check the individual repository. Keep repository-aware and supplied-files prompt paths distinct.
 
 ## Access profiles
 
@@ -30,7 +30,7 @@ External/web reviewers who cannot access the private repository use the supplied
 | **Local checkout** | Inspect the named local checkout. Record its absolute or otherwise unambiguous location, branch, commit, and working-tree state. Distinguish committed files from uncommitted changes. | Do not imply that the checkout matches origin or another machine unless checked. |
 | **Supplied files/package only** | Review the files attached or pasted by the coordinator. A ZIP may be used as an optional transport container; use the supplied-package-only block. | Conclusions are a review of supplied evidence. Do not claim live path, branch, commit, dependency, or application-code verification unless the relevant evidence is actually included and identified. |
 
-The task creator normally stays out of follow-up reviews, regardless of access profile. The creator may revise the draft in response to findings, but does not count as an independent reviewer. If no suitable alternative is available, ask the human before using the creator in a review role and disclose the overlap. Reviewers remain read-only for the review assignment.
+For Git-aware eligibility, local Haiku and Qwen agents may inspect public or private repositories when the repository is present in the local checkout and accessible to that session. Claude, Grok, and ChatGPT may inspect a repository when it is public and accessible to the session, or when they have authorized access to a private repository. These are capability/access conditions, not guarantees based solely on model name. The task creator normally stays out of follow-up reviews, regardless of access profile. The creator may revise the draft in response to findings, but does not count as an independent reviewer. If no suitable alternative is available, ask the human before using the creator in a review role and disclose the overlap. Reviewers remain read-only for the review assignment.
 
 ## Draft-review package and transport
 
