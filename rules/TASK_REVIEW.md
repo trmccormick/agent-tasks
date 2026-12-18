@@ -1,0 +1,108 @@
+# Task Review Policy
+
+**Status:** Canonical cross-project policy  
+**Scope:** Specification reviews, repository-aware reviews, finding reconciliation, and final readiness/promotion checks for formal tasks.
+
+This file defines what a task review must establish. The practical sequence, examples, reviewer prompts, package handling, and report formats live in `docs/wiki/REVIEW_PROCESS.md` and `docs/reviews/`. Project-specific reviewer preferences and order belong in the relevant project's `SESSION_GUIDANCE.md`.
+
+## 1. Review purpose and authority
+
+A review tests whether a task is clear, bounded, feasible, evidence-based, consistent with project practice, and safe to execute. Reviewers provide findings and a disposition; they do not approve the task, change its lifecycle status, promote it, or dispatch implementation.
+
+A reviewer disposition means:
+- **GO:** no mandatory review finding prevents the task from being presented for human approval.
+- **REVISE:** identified defects should be corrected and the changed draft re-reviewed where substantive.
+- **STOP:** a material ambiguity, risk, missing decision, access limitation, or contradiction requires human direction before review can proceed.
+
+A reviewer GO is a recommendation, not human approval.
+
+## 2. Review stages
+
+Apply stages proportionately to task risk and project requirements; do not add ceremonial reviews that do not improve confidence.
+
+1. **Specification review:** assess the task as written: objective, scope, exclusions, acceptance criteria, dependencies, assumptions, architecture, testing, risks, documentation, lifecycle, authority, and stop conditions.
+2. **Repository-aware review:** when correctness depends on live codebase facts, inspect the relevant repository at a named branch/commit or checkout state. Verify paths, symbols, conventions, dependencies, configuration, and feasibility. This responsibility may be combined with specification review only when the reviewer genuinely has the needed access and capability and remains independent of the task author.
+3. **Revision and reconciliation:** the task author or designated editor addresses findings. Track every material finding to a disposition; substantive changes that affect scope, architecture, dependencies, safety, or acceptance criteria require another review of the changed material.
+4. **Human approval:** present the revised task and consolidated review record to the human. Only the human decides whether to authorize final readiness/promotion.
+5. **Final readiness check and promotion:** only after the human explicitly sends the revised task to a designated final checker with the final-pass instruction may that checker perform the authorized readiness check and promote the existing draft on PASS. The final checker verifies evidence, completes supported checklist items, corrects safe in-scope defects, and leaves the task in drafts if a genuine blocker remains.
+6. **Dispatch:** promotion places the task in approved backlog; it does not itself dispatch implementation. Human dispatch is a separate authorization and lifecycle action.
+
+The exact gates for a particular task may be stricter in the task or project guidance. A reviewer must not waive a required gate.
+
+## 3. Independence and reviewer selection
+
+- The task creator normally does not count as an independent reviewer. The creator may revise the task in response to findings.
+- Select reviewers for relevant expertise, actual access, ability to inspect the required evidence, independence, availability, and risk coverage—not model identity or a universal provider lineup.
+- Prefer distinct perspectives for specification/domain review and repository-aware verification when practical. One reviewer may cover both only when the evidence and independence requirements are genuinely met.
+- A delegated subagent or implementation participant does not count as an independent reviewer merely because it is a separate invocation.
+- If the creator must participate in a review due to availability constraints, disclose the overlap and ask the human how to handle it.
+- Reviewer order and optional specialist reviewers are project-specific and belong in `SESSION_GUIDANCE.md`, not in this global policy.
+
+## 4. Evidence and access
+
+Every review must identify:
+- The exact task path and revision reviewed.
+- The project repository and branch/commit inspected, when applicable.
+- What the reviewer directly inspected versus what was supplied, reported, inferred, or unavailable.
+- Which claims were independently verified and which remain unverified.
+- Any access or tool limitation that affects the disposition.
+
+A supplied file, pasted excerpt, screenshot, or repository URL is not proof of live repository inspection. Attachment-only review can assess specification quality but cannot claim Git-aware verification. For private repositories, repository-aware review requires an actual checkout or equivalent direct access.
+
+Reviewers should cite concrete paths, symbols, commands, or task sections. Do not invent line numbers, file paths, test results, or repository state. If evidence cannot be inspected, say so and assess whether the gap is material.
+
+## 5. Required assessment areas
+
+Assess what is applicable to the task, including:
+
+- Objective, expected outcome, scope, exclusions, and bounded deliverables.
+- Measurable acceptance criteria and evidence required to demonstrate each one.
+- Dependencies, prerequisites, sequencing, and conflicts with other active/backlog work.
+- Alignment with current project architecture, conventions, wiki, and operational constraints.
+- Accuracy of referenced files, paths, symbols, versions, configuration, and commands.
+- Appropriate targeted verification, baseline/control needs, test data, and environment assumptions.
+- Safety, data handling, destructive actions, security, deployment, and rollback/stop conditions.
+- Required decisions, authorization boundaries, lifecycle transitions, and closeout/documentation obligations.
+- Internal consistency: instructions, acceptance criteria, permissions, testing, and handoff must not contradict one another.
+- Task size: implementation work should be bounded and independently reviewable where practical.
+
+Do not demand irrelevant checklist items. Explain why a requirement applies when it is not obvious.
+
+## 6. Findings and reconciliation
+
+Each material finding should state:
+- Identifier and severity (Critical / Major / Minor / Informational).
+- Exact task section or repository evidence.
+- Why it matters.
+- Required correction or decision.
+- Whether it is mandatory before GO or optional.
+
+Maintain a disposition for every material finding: **fixed and verified**, **accepted by human**, **deferred with rationale**, **not applicable with rationale**, or **open**. Do not silently drop findings or convert disagreement into consensus. Preserve competing claims and the evidence used to resolve them.
+
+A material revision must be checked against the relevant finding. Do not require a full repeat of unrelated review work when only a narrow correction changed.
+
+## 7. Final readiness and promotion contract
+
+The final checker is not a substitute for the independent review stages or human decision. The final checker must:
+
+1. Confirm the human's explicit final-pass handoff for this specific draft.
+2. Verify required review coverage and dispositions; confirm mandatory findings are resolved or explicitly accepted by the human.
+3. Read the current task, project guidance, and relevant wiki; verify repository paths and destination against current evidence.
+4. Independently assess every readiness checklist item. Complete unchecked items when evidence supports completion; an unchecked box alone is not a blocker.
+5. Correct safe, in-scope task/readiness/path defects and re-verify them. Do not expand approved scope or redo the substantive review.
+6. Stop and leave the task in drafts for a genuine blocker: missing required review coverage, unresolved mandatory finding, failed criterion, essential unverifiable evidence, contradictory repository state, or invalid/undocumented destination.
+7. On PASS, promote the existing file to the approved backlog location, update status and all location-dependent references/indexes, and verify exactly one canonical task file remains.
+8. Report the final path, completed checklist, finding dispositions, and verification evidence.
+
+The final-pass handoff authorizes promotion on PASS; no redundant approval is needed after a successful check. **Promotion does not authorize implementation.** The human separately dispatches the approved task, at which point it moves to active under the dispatch instructions.
+
+## 8. Relationship to other guidance
+
+- `rules/GUARDRAILS.md` defines universal authority, safety, and task lifecycle boundaries.
+- `rules/ORCHESTRATION.md` defines planner/subagent delegation boundaries.
+- `TASK_TEMPLATE.md` defines the task record and readiness checklist.
+- `docs/wiki/REVIEW_PROCESS.md` explains the practical workflow and lessons.
+- `REVIEW_AGENT_GUIDE.md` and `docs/reviews/` contain reviewer operating instructions and reusable prompts.
+- Project `SESSION_GUIDANCE.md` defines project-specific reviewer preferences, order, expertise, and access.
+
+If guidance conflicts, follow the controlling authority hierarchy in `rules/GUARDRAILS.md`; project-specific reviewer preferences cannot weaken this policy's independence, evidence, or human-approval requirements.
