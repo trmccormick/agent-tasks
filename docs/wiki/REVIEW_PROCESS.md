@@ -29,6 +29,16 @@ Drafting and review of a later task may proceed while an already-dispatched task
 
 These are the established preferred lanes, not an exclusive list of usable reviewers. Optional additional reviewers may be brought in when their perspective or capabilities add value; they are not required on every task and do not replace the preferred sequence by default. Current optional candidates include Claude, Grok, GitHub Copilot models (including Haiku), and Qwen. Select them deliberately for relevant expertise, repository access, independent challenge, or a task-specific need. The human may explicitly direct an assignment-specific adjustment.
 
+### Repository visibility and Git-aware reviewer selection
+
+Choose Git-aware reviewers from the actual visibility and access of the individual application repository. Do not infer access from the project label: some WVU repositories are public/open source (including `wvu_knapsack`, the WVU Hyku setup), while other WVU repositories are private. Most Samvera ecosystem repositories are open source, but check the specific repository rather than assuming.
+
+- **Haiku and Qwen local agents** can review a public or private repository when it has been pulled into the local `~/Documents/git/` checkout and the assigned session can inspect it. This is the reliable route for private WVU repositories when external sessions lack access.
+- **Claude, Grok, and ChatGPT** can perform Git-aware reviews when the specific repository is public and accessible to that session, or when they otherwise have authorized access. Public status does not guarantee that every session has the necessary tools; verify access.
+- **All Git-aware reviewers** must be independent of the task creator and must identify the repository, branch/commit, and working-tree state actually inspected. A URL, supplied files, or a pasted diff alone does not establish live repository access.
+
+If no eligible independent reviewer can inspect the checkout, record repository-aware verification as outstanding rather than describing a specification-only review as Git-aware. Repository visibility determines the available route; it does not change the preferred initial specification-review sequence.
+
 The following sections record reviewer configuration details and observed lessons. They do not override `rules/TASK_REVIEW.md`, and they must be revalidated when a provider, skill, runtime, or access mode changes.
 
 ## 3. Evidence and access lessons
