@@ -54,7 +54,7 @@
 #
 # PROJECT WIKI AND TASK SIZING:
 #   Read rules/WIKI.md and the relevant established project wiki pages before planning
-#   or implementation. Update the canonical wiki with verified, durable knowledge from
+#   or implementation. Read rules/TASK_REVIEW.md for review requirements and rules/ORCHESTRATION.md when coordinating subagents. Update the canonical wiki with verified, durable knowledge from
 #   authorized work; link to it rather than duplicating background in tasks. Keep tasks
 #   thin: objective, bounded scope, dependencies, verified entry points, acceptance
 #   criteria, targeted verification, and handoff. Do not create parallel/ad hoc docs.
@@ -222,23 +222,6 @@ After review agent has returned assessment:
 **Type**: bug-fix | feature | refactor | architecture | data | documentation
 **Created**: YYYY-MM-DD
 **Last Updated**: YYYY-MM-DD
-
----
-
-## Local Worker Triage Report (Optional — for backlog review only)
-*Optional. Filled in by an agent with the required local/repository access during backlog review; do not assume a specific model or tool.*
-*This section is NOT sent to agents — it's for human task management only*
-*Local models run via Copilot have terminal/tool-use access — they can grep the codebase,
-check status.md, and run read-only research commands to verify state before triaging.
-Continue is installed but is not part of the active workflow — a Continue session is
-read-only (task files only, no commands, no DB access) and should not be assumed to have
-the same capability.*
-
-- **Template Conformance**: PASS | FAIL — [note missing sections]
-- **Docker Wrapper Check**: PASS | FAIL | N/A — [verify RSpec strings use correct docker exec format without cd /home/galaxy_game]
-- **MVP Alignment**: VALID | STALE | OBSOLETE — [does this task still apply to current codebase]
-- **MVP Impact Note**: [one line on how this connects to AI Manager Luna settlement or spec health]
-- **Action Line**: READY FOR LOCAL DISPATCH | NEEDS MANUAL REVIEW | OBSOLETE — ARCHIVE
 
 ---
 
@@ -591,18 +574,11 @@ git commit -m "chore: move [FILENAME] to completed/"
 **Blocks**: [task file name or "none"]
 **Related tasks**: [task file name or "none"]
 
-## Git Branch Setup and Development PR Path (required for every implementation task)
-**Application repository**: [owner/repo]
-**Production branch**: `main` (frozen, production-working; verify actual repository state)
-**Development integration branch**: `develop` (shared integration branch; should remain close to `main`)
-**Development VM**: [environment/host and how its deployed branch is verified]
-**Task starting/base branch**: `develop` at the verified live tip
-**Task feature branch**: [exact task-specific branch name]
-**Task PR target**: `develop`
-**Production release path**: separate PR from `develop` to `main` when a release is approved
-**Documented release-model exception (if any)**: [none, or link to repository guidance explicitly defining the adopted Samvera-style/other release workflow]
+## Git Branch Setup (required for every implementation task)
 
-> Before editing application files, inspect the working tree and current branch, verify the live `develop` and `main` branches and their relationship, and record the `develop` starting SHA. Create the task-specific feature branch from that live `develop` tip; verify its starting commit. Implement and run targeted local checks on the feature branch, then push it and open a PR targeting `develop` when ready for integration/shared development testing. Merge accepted task work into `develop` only through the approved PR process. `main` remains the frozen production-working branch; ordinary task branches do not target it. When accumulated work on `develop` is ready for production, use a separate release PR from `develop` to `main`, followed by the authorized production release process. Do not update a shared VM, merge, or deploy without authorization. Preserve existing work; do not reset, clean, discard, overwrite, or stash changes to force branch creation. If the repository does not yet follow this model, or live branch/deployment state conflicts with it, stop and request an explicitly authorized branch setup/reconciliation task. A Samvera-style release-branch/tag model is an exception only when the owner has explicitly selected and documented it for this repository; record its exact feature integration and release path here.
+**Task starting/base branch**: [exact existing branch verified for this task]
+
+> Before editing application files, inspect the repository's actual branches, current branch, working tree, and selected base SHA. If `develop` exists, create the task-specific feature branch from the current `develop` tip. If `develop` does not exist and `main` is the only branch, create it from `main`. If multiple plausible bases exist or the correct base is unclear, stop and ask the human. Do not require creation of `develop` or impose a universal release model. Verify that the new feature branch starts at the intended commit. The task and project guidance define any established integration/release process. Preserve existing work; do not reset, clean, discard, overwrite, or stash changes. Do not commit, push, merge, or deploy without the required human authorization.
 
 ## Workstream / Phase Context (only when this task belongs to a documented phase)
 **Phase folder**: [exact backlog phase folder, or "none"]
