@@ -70,44 +70,11 @@ Add one row per review session. Evidence labels: VERIFIED (checked against the r
 
 ---
 
-## Agent Roles & Model Selection
+## Responsibility-Based Selection
 
-### Planning Agent
-- **Primary Role**: Task creation, refinement, status tracking, continuation coordination
-- **Model**: Copilot (default agent)
-- **Authority**: Can create/modify tasks, prepare review context, track status
-- **Cannot**: Validate acceptance criteria, issue GO/REVISE/STOP, approve implementation
+Planning, orchestration, implementation, research, and review are responsibilities—not permanent model identities. Assign each responsibility to an agent that has the required capability, access, context, independence, and authorization in the current session.
 
-### Implementation Agent (Qwen)
-- **Primary Role**: Code changes, testing, synthesis, closeout
-- **Model Identifier**: Qwen (actual version varies by environment; e.g., Qwen 2.5-32B)
-- **Provider/Runtime**: Local Ollama (when available) or via GitHub Copilot integration
-- **Authority**: Implements changes, verifies code, creates synthesis, runs closeout
-- **Cannot**: Commit/push without human authorization, issue review decisions
-- **Execution Transparency**: When assigning work, record the actual model version, provider (local vs. cloud), execution type (foreground/background), and expected deliverable. After completion, note whether execution consumed premium budget.
-
-### Reviewer Agent (Web Agent for Draft Tasks)
-- **Primary Role**: Assess draft task files for scope clarity, dependencies, architecture alignment
-- **Model**: Web agents — Claude or Grok (primary); Gemini for complex/long tasks; Office 365 Copilot for quick reviews
-- **Read access**: Reads draft tasks from git (public repo)
-- **Authority**: Issues GO/REVISE/STOP disposition on draft task readiness
-- **Output**: Assessment saved to `projects/[project]/summaries/` as MD file
-- **Cannot**: Move tasks, authorize implementation, approve final release
-
-**Selection**: Planning agent recommends which web model (see "Available Web Models" table) based on task needs; human approves dispatch.
-
-### Reviewer Agent (Domain Expert — Optional, for Implementation)
-- **Primary Role**: Evaluate implementation against acceptance criteria (for complex/specialized code)
-- **Model**: Specified by domain (e.g., python-fact-grounded-coding, pylance-refactoring, WVU Copilot)
-- **Authority**: Issues GO/REVISE/STOP decisions on implementation work
-- **Cannot**: Implement code, move tasks, authorize final release
-
-**Note**: Most tasks use draft review (web agent). Implementation review (domain expert) is optional for specialized domains.
-
-### Human (User)
-- **Primary Role**: Authorization and final release actions
-- **Authority**: GO after reviewer approval, authorize commit/push, authorize task completion
-- **Cannot**: Bypassed for review gates, must respect authority chain
+Historical notes below this section may describe past model/runtime pairings. They are evidence of prior use only, not current defaults or capability guarantees. Confirm actual tools and access before assigning work. For bounded delegation, follow `rules/ORCHESTRATION.md`; for independent review, follow `rules/TASK_REVIEW.md`.
 
 ---
 
