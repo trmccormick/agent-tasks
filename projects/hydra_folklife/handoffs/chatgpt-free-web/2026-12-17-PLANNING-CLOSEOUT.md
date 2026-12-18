@@ -35,3 +35,10 @@ This is the Folklife-specific handoff. Cross-application inventory and sequencin
 - Staging deployment and Fedora image refresh are pending DevOps.
 - Imports remain reported broken; business necessity is not yet established.
 - Local uncommitted files were not inspected in this session; preserve them.
+
+## Lifecycle conflict discovered during closeout — STOP
+A GitHub search and direct fetch found two copies of the Ruby/runtime-alignment task, with conflicting lifecycle metadata:
+- `projects/hydra_folklife/tasks/active/2026-12-14-HIGH-MAINTENANCE-RUBY-UPGRADE-AND-RUNTIME-ALIGNMENT.md` — blob `7d91e1e5c7c84860ab2ce0c4173c4022810129d5`, YAML `status: active`.
+- `projects/hydra_folklife/tasks/backlog/current/2026-12-14-HIGH-MAINTENANCE-RUBY-UPGRADE-AND-RUNTIME-ALIGNMENT.md` — blob `2603b4139d6ef1d31119f454bf4adcaca959adc5`, YAML `status: backlog`.
+
+The files are nearly identical but not byte-identical (68,522 vs 68,523 bytes); both Progress / Resume blocks describe draft-only work and say to keep the task in `tasks/backlog/drafts/` pending human review/final-checker promotion. This is a duplicate-copy/lifecycle conflict. Per the task-file lifecycle guardrail, do not move, delete, overwrite, or promote either copy. The planning owner and Tracy must reconcile the canonical copy and lifecycle before dispatch. This supersedes any assumption in the older Folklife status snapshot that there is no active task or that the task is simply in current backlog.
