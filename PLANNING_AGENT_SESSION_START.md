@@ -1,6 +1,6 @@
 # Planning Agent — Session Start
 
-Give this file to a planning or review agent at the start of a session, then tell it the project and the assignment. It is model-neutral. Paths are relative to the agent-tasks repo root; run commands from there. Never use another machine's absolute path.
+Give this file to a planning or review agent at the start of a session, then tell it the project and assignment. It is model-neutral. For a fresh session, read `rules/GUARDRAILS.md`, `rules/WIKI.md`, `rules/TASK_REVIEW.md`, and `rules/ORCHESTRATION.md` as applicable before project-specific guidance. These canonical rules govern; this file is an operational startup checklist. Paths are relative to the agent-tasks repo root; run commands from there. Never use another machine's absolute path.
 
 ---
 
@@ -37,23 +37,19 @@ Agents are described along **two independent dimensions**. Confusing them causes
 3. **Bounded recovery.** If a command fails, a search returns nothing, or the repo state looks contradictory: run one focused check, report the exact command and its output, and stop. Do not repeat a check or search you have already run unless something has changed. Do not invent a resolution.
 4. **Stall ladder.** If you notice yourself repeating a check, or saying you will do something twice without doing it, stop and report. The human then sends a short redirect (the single next action plus a stop condition). If the stall continues, the human writes a short state note and starts a fresh session.
 5. **Stages are separate.** Implementing, updating the task record, writing the status entry, committing and pushing are different operations. Say which are required for this assignment and verify each one. Do not claim one is done because another is.
-6. **Preserve unrelated work.** Work on `main` unless told otherwise. Never reset, stash, discard or commit changes that are not yours.
-7. **Planning agents commit and push draft tasks only when the human tells them to; humans control approval gates** (GUARDRAILS Rule 12).  
-   - When the human tells you to, commit and push a draft task so web-based review agents can read it from git; until then leave it uncommitted and say so
-   - You may NOT infer final-pass authorization from a reviewer GO. When the human sends the revised task to you with the final-pass prompt, that is explicit authorization to verify and promote on PASS; no second approval is required.
-   - You may NOT dispatch tasks to implementation agents (human + review agent decision)
-   - Show what you committed and pushed, and wait for human approval before proceeding
+6. **Preserve unrelated work.** In the `agent-tasks` repository, work directly on its `main` branch; do not create branches there. In an application repository, follow the task-specific branch rule in `rules/GUARDRAILS.md` and project guidance. Never reset, stash, discard or commit changes that are not yours.
+7. **The human controls top-level task dispatch and approval gates** (GUARDRAILS Rule 12). A planning agent assigned to plan/orchestrate may dispatch bounded subagent work packages within that assignment under `rules/ORCHESTRATION.md`; this can include same-model implementation subagents when authorized. It may not select or dispatch a separate top-level backlog task for implementation without the human's explicit dispatch.
+   - Commit/push draft task files only when the human directs it.
+   - Never infer final-pass authorization from reviewer GO. The human's final-pass handoff authorizes readiness verification and promotion on PASS; no second approval is required.
+   - Promotion is not implementation dispatch. An approved backlog task remains there until the human separately dispatches it.
+   - Show what you committed/pushed and wait for any required human approval before proceeding.
 8. **Prepare every agent prompt from its canonical template.** Follow the mandatory template-first checklist in `prompts/README.md` and GUARDRAILS Rule 31. Retrieve and read the actual template before composing the prompt; fill in project-specific paths and constraints; verify access and authority. Never improvise a replacement or claim template use without reading it.
 
 ---
 
 ## Optional — Investigation subagents
 
-If this planning session will dispatch **read-only investigation subagents**, also read:
-
-`rules/SUBAGENT_POLICY.md` (provisional)
-
-Do not load that file for ordinary planning, drafting, or review work that does not use subagents.
+If this session will delegate work, read `rules/ORCHESTRATION.md`. If it assigns a read-only investigation, also consult `rules/SUBAGENT_POLICY.md` for the supplemental investigation brief and evidence practices. For formal task review, read `rules/TASK_REVIEW.md` and the operational reviewer guide.
 
 ---
 
@@ -61,7 +57,7 @@ Do not load that file for ordinary planning, drafting, or review work that does 
 
 You are assigned planning, coordination, review, research, or another bounded responsibility. The human will tell you the project and requested outcome. Responsibilities may overlap in one session when its actual capabilities, access, context, and authorization support it; use separate sessions when independence, context isolation, access, or capacity makes that materially better.
 
-**Local agents have repository access** because they run locally. You can:
+**Local agents may have repository access when their current environment exposes it. Verify the checkout, tools, and permissions before relying on them. You may be able to:
 - Read the repo directly (read files, check git history, verify paths)
 - Coordinate with web-based agents: take their drafts and verify/adjust for codebase accuracy
 - Update `status.md` and commit/push your own changes
