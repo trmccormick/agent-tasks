@@ -1,5 +1,5 @@
 # ACDA Portal — Project Status & Task Tracking
-**Last Updated:** 2026-12-16 — ACDA Dependabot task approved and promoted to `tasks/backlog/current/` (`6b0dad58`); not yet dispatched.
+**Last Updated:** 2026-12-17 — planning closeout recorded at `handoffs/chatgpt-free-web/2026-12-17-PLANNING-CLOSEOUT.md`; migration-branch audit, Dependabot alert inspection, Ruby alignment, Blacklight conversion, and Bulkrax release decision remain separate follow-ups.
 
 **Repository:** https://github.com/wvulibraries/hydra_acda_portal_public  
 **Current maintenance branch:** `develop`  
