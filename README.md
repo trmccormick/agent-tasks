@@ -15,9 +15,9 @@
 **Every session must follow the selected task/handoff and the applicable project guidance:**
 
 1. Identify the requested outcome, responsibilities, authority, and stop conditions from the human's handoff and selected task.
-2. Read `rules/GUARDRAILS.md`, the project's `SESSION_GUIDANCE.md`, the latest relevant handoff, and the selected task or draft as applicable.
+2. Read `rules/GUARDRAILS.md` and `rules/WIKI.md`, the project's `SESSION_GUIDANCE.md`, the latest relevant handoff, and the selected task or draft as applicable.
 3. Confirm the actual tools, repository/local access, branch, and evidence available in this session. Never assume access from a model name.
-4. Check the current project wiki/docs and status before planning or implementation; update authoritative documentation when verified decisions or technical facts change.
+4. Follow `rules/WIKI.md`: identify and read the established project wiki/docs before planning or implementation; update the canonical source when authorized work establishes verified durable knowledge.
 5. Keep actionable work in the appropriate backlog until the human dispatches it. Move to `active/` only when execution actually starts.
 6. Before composing any agent handoff or dispatch, follow the template-first procedure in `prompts/README.md` and GUARDRAILS Rule 31; retrieve and adapt the existing canonical template rather than improvising.
 7. Perform only the authorized work, verify claims, preserve useful details, and record a concise handoff.
@@ -113,6 +113,7 @@ Use the wiki to preserve cross-project lessons and explain why procedures exist.
 - `README.md` — Main agent workspace guide (READ THIS FIRST)
 - `ROUTING_LOGIC.md` — Quick-reference routing table and model stack *(historical, June 2026; current notes in `notes/AGENT_NOTES.md`)*
 - `rules/GUARDRAILS.md` — Core execution and security rules
+- `rules/WIKI.md` — Wiki-first workflow, durable knowledge ownership, documentation placement, and legacy-app maintenance
 - `rules/DECISIONS.md` — Locked cross-project architectural decisions
 - `rules/SUBAGENT_POLICY.md` — Provisional rules for read-only investigation subagents (planning sessions only)
 - `SESSION_CLOSEOUT.md` — Closeout for research and implementation sessions, including stop-early for unfinished work
