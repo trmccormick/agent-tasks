@@ -11,16 +11,16 @@
 ```text
 Finalize and promote this already-reviewed task.
 
-Read the task and follow the applicable promotion instructions in:
-- PLANNING_AGENT_SESSION_START.md
+Read the task and follow the canonical review/readiness and promotion instructions in:
 - rules/GUARDRAILS.md
+- rules/TASK_REVIEW.md
 - the project's SESSION_GUIDANCE.md, if present
 
 Task: [EXACT DRAFT TASK PATH]
 Destination: [EXACT APPROVED BACKLOG DESTINATION — normally the project's tasks/backlog/current/; use another destination only when its workstream/phase README or project guidance documents it]
 Project checkout: [PROJECT REPOSITORY PATH, resolved for this machine/session]
 
-The required independent reviews and human final review have already been completed. **Sending this prompt is the human's explicit authorization** to complete the final readiness check and promote this task if the checks pass. Do not request another approval after a successful final pass.
+The required independent reviews and human final review have already been completed under `rules/TASK_REVIEW.md`. **Sending this prompt is the human's explicit authorization** to complete the final readiness check and promote this task if the checks pass. Do not request another approval after a successful final pass.
 
 Do only the following:
 
@@ -38,7 +38,7 @@ Do only the following:
 6. Move the file with git mv, preserving its filename.
 7. Verify the source path is gone, the destination is tracked, exactly one copy exists in the project's task tree, the status is backlog, and all required readiness boxes are complete.
 
-Do not repeat reviewer checklists, reopen settled technical questions, inspect implementation code again, dispatch additional reviewers/subagents, implement the task, modify application code, or commit/push. Do not move the task to active.
+Do not repeat reviewer checklists, reopen settled technical questions, inspect implementation code again, dispatch additional reviewers/subagents, implement the task, modify application code, or commit/push. Do not move the task to active. Promotion places the task in approved backlog only; implementation dispatch is a separate human authorization.
 
 If a required GO disposition is genuinely missing, or a specific readiness item is genuinely unresolved or reveals a substantive defect, leave the task in drafts and report that precise blocker. The human authorization is this prompt itself; do not ask for it again. Otherwise complete the promotion without asking for another approval.
 
