@@ -1,11 +1,10 @@
 # Subagent Policy
 
 **Status:** PROVISIONAL (2026-12-14)  
-**Scope:** Read-only investigation subagents dispatched by planning sessions only.  
-**Not binding for:** Implementation, task lifecycle moves, multi-host orchestration, or concurrent execution.  
-**Expand only after demonstrated behavior.**
+**Scope:** Supplemental practices for bounded read-only investigation assignments.  
+**Authority:** General planner/subagent delegation is governed by `rules/ORCHESTRATION.md`. This document is not a blanket prohibition on implementation delegation, same-model delegation, or safe parallel work authorized under that policy.
 
-Optional reading. Only planning sessions that will dispatch investigation subagents need to load it. Do not add it to every agent’s startup list.
+Optional reading when assigning or receiving a narrowly scoped read-only investigation. For general delegation authority, read `rules/ORCHESTRATION.md`.
 
 ---
 
@@ -15,9 +14,9 @@ Minimum safe rules for a planning session that asks another agent (a subagent) t
 
 ---
 
-## 2. Allowed use (for now)
+## 2. Read-only investigation pattern
 
-Subagents may be used only for **read-only investigation**, for example:
+When the planner chooses a read-only investigation work package, use the following constraints:
 
 - Locate files or folders
 - Confirm whether a path or pattern exists
@@ -25,13 +24,7 @@ Subagents may be used only for **read-only investigation**, for example:
 - Count or list items under a named directory
 - Report what a specific read-only command returned
 
-Subagents must **not**:
-
-- Edit, create, move, or delete files
-- Change task status or YAML
-- Run any command that can change the workspace or git state (including `git add`, `git mv`, `git commit`, `git push`, writes, installs, or “test” mutations)
-- Implement features or fix code
-- Act as an independent reviewer
+For this read-only assignment, the subagent must not edit files, change task status, mutate Git/workspace/application state, implement features, or act as an independent reviewer. These restrictions apply to the specific read-only brief; they do not override the broader delegation policy in `rules/ORCHESTRATION.md`.
 
 **Read-only applies to both planner and subagent** during investigation work. Neither runs a command that can change the workspace, git state, containers, or application state, even to try it.
 
@@ -111,8 +104,8 @@ A subagent’s result never counts as independent review under the governing rev
 
 ## 7. Relationship to the rest of the system
 
-- Formal tasks, promotion, and human dispatch still follow `rules/GUARDRAILS.md` and the selected task file.
-- This policy does **not** authorize implementation subagents, package execution pipelines, or multi-host routing.
+- Formal tasks, review, promotion, and human dispatch follow `rules/GUARDRAILS.md`, `rules/TASK_REVIEW.md`, and the selected task file.
+- General delegation authority and bounded implementation/research/review work packages are defined by `rules/ORCHESTRATION.md`.
 
 ---
 
