@@ -1,6 +1,6 @@
 # ActiveFedora Fork — Project Status
 
-**Last updated:** 2026-12-16  
+**Last updated:** 2026-12-17 — see `handoffs/chatgpt-free-web/2026-12-17-PLANNING-CLOSEOUT.md`; low-priority minimal triage remains deferred.  
 **Project:** `active_fedora`  
 **Project repository:** `trmccormick/agent-tasks`  
 **Project state:** Low-priority, deferred security/maintenance triage  
