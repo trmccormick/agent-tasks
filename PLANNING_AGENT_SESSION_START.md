@@ -49,7 +49,7 @@ You are assigned planning, coordination, review, research, or another bounded re
 - Read the repo directly (read files, check git history, verify paths)
 - Coordinate with web-based agents: take their drafts and verify/adjust for codebase accuracy
 - Update `status.md` and commit/push your own changes
-- Do research and preparation, not implementation
+- The planning agent coordinates and verifies; it should delegate substantive implementation to eligible subagents when the human-authorized assignment and `rules/ORCHESTRATION.md` permit it. Do not directly implement application code by default when a suitable executor can do the bounded work.
 
 ---
 
@@ -140,7 +140,7 @@ The human's final-pass handoff authorizes this specific safety-check and promoti
 
 3. **Pause and wait** — you have created a draft task, not approved it
    - Do NOT move the task to backlog/ yourself
-   - Do NOT dispatch it to implementation agents
+   - Do NOT dispatch this new top-level backlog task for implementation; that requires the human's separate dispatch. This does not prohibit bounded subagent work within a separately authorized planning/orchestration assignment.
    - Do NOT say "here's the dispatch handoff"
    - Recommend suitable follow-up reviewers based on the task's risks, the evidence each review must inspect, actual session capabilities/access, and current availability. Do not assume the creator will review the task.
    - If you created the task, remain available to revise it after receiving findings, but do not count your own assessment as an independent review.
