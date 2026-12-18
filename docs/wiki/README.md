@@ -14,6 +14,8 @@ Add links below to substantial project documentation stored under `docs/` but ou
 
 ## Wiki topics
 
+- [Significant project change-history policy](../../rules/CHANGE_LOG.md) — when to create historical records, their structure and evidence standards, and how they complement the current wiki.
+
 - [Canonical task review policy](../../rules/TASK_REVIEW.md) — review stages, independence, evidence standards, finding reconciliation, and readiness/promotion boundaries.
 - [Canonical agent orchestration policy](../../rules/ORCHESTRATION.md) — bounded planner delegation, same-model subagents, parallel work, synthesis, and human authority.
 - [Review process and lessons](REVIEW_PROCESS.md) — independent review lifecycle, final-readiness ownership, human authorization, draft-to-backlog promotion procedure, evidence/access practices, and recurring lessons.
