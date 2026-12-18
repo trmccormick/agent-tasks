@@ -15,7 +15,7 @@
 **Every session must follow the selected task/handoff and the applicable project guidance:**
 
 1. Identify the requested outcome, responsibilities, authority, and stop conditions from the human's handoff and selected task.
-2. Read `rules/GUARDRAILS.md` and `rules/WIKI.md`, the project's `SESSION_GUIDANCE.md`, the latest relevant handoff, and the selected task or draft as applicable.
+2. Read `rules/GUARDRAILS.md`, `rules/WIKI.md`, `rules/TASK_REVIEW.md`, and `rules/ORCHESTRATION.md` as relevant to the assignment; then read the project's `SESSION_GUIDANCE.md`, latest relevant handoff, and selected task or draft as applicable.
 3. Confirm the actual tools, repository/local access, branch, and evidence available in this session. Never assume access from a model name.
 4. Follow `rules/WIKI.md`: identify and read the established project wiki/docs before planning or implementation; update the canonical source when authorized work establishes verified durable knowledge.
 5. Keep actionable work in the appropriate backlog until the human dispatches it. Move to `active/` only when execution actually starts.
@@ -44,7 +44,7 @@ The agent-tasks repository is the **continuity and coordination system**. It pre
 
 ### Task Files (Shared Backlog Repository)
 
-**Lifecycle and modernization:** New tasks are drafted in each project's `tasks/backlog/drafts/` folder with `status: draft`. After independent review and the human's final review, the human sends the revised task to the designated final checker (Qwen is eligible but not mandatory) using `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`. That final-pass handoff is explicit authorization to promote on PASS. The checker completes the readiness checklist, corrects safe in-scope defects, and moves the task to `tasks/backlog/current/` by default (or an established documented workstream/phase folder) when all checks pass. No second approval is required. If a genuine blocker remains, the task stays in drafts. Legacy tasks are modernized by recovering their core intent, updating canonical documentation, decomposing into bounded successor drafts where appropriate, and moving the original to `tasks/superseded/`. Superseded records are transitional and are cleaned up when no longer needed; they are not a permanent archive. See [TASK_MODERNIZATION_AND_RETIREMENT.md](TASK_MODERNIZATION_AND_RETIREMENT.md) and [the final promotion prompt](docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md).
+**Lifecycle and modernization:** New tasks are drafted in each project's `tasks/backlog/drafts/` folder with `status: draft`. Independent review and finding reconciliation follow `rules/TASK_REVIEW.md`; after the human's final review, the human may authorize the designated final checker using `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`. That handoff authorizes readiness verification and promotion on PASS. The checker completes evidence-supported readiness items, corrects safe in-scope defects, and moves the task to approved backlog. If a genuine blocker remains, the task stays in drafts. **Promotion does not dispatch implementation:** the approved task remains in backlog until the human separately dispatches it. Legacy tasks are modernized by recovering their core intent, updating canonical documentation, decomposing into bounded successor drafts where appropriate, and moving the original to `tasks/superseded/`. Superseded records are transitional and are cleaned up when no longer needed; they are not a permanent archive. See [TASK_MODERNIZATION_AND_RETIREMENT.md](TASK_MODERNIZATION_AND_RETIREMENT.md) and [the final promotion prompt](docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md).
 
 **Location**: `<agent-tasks>/projects/[project_name]/tasks/backlog/` (with `drafts/`, default `current/`, and optional documented workstream/phase folders), plus project-level `tasks/active/` and `tasks/completed/`.  
 **Scope**: Thin, actionable execution records linked to the project's authoritative wiki/docs and relevant evidence. Detailed design and technical rationale belong in the wiki, not duplicated in every task.  
@@ -114,8 +114,10 @@ Use the wiki to preserve cross-project lessons and explain why procedures exist.
 - `ROUTING_LOGIC.md` — Quick-reference routing table and model stack *(historical, June 2026; current notes in `notes/AGENT_NOTES.md`)*
 - `rules/GUARDRAILS.md` — Core execution and security rules
 - `rules/WIKI.md` — Wiki-first workflow, durable knowledge ownership, documentation placement, and legacy-app maintenance
+- `rules/TASK_REVIEW.md` — Canonical task-review, evidence, independence, finding-reconciliation, and readiness policy
+- `rules/ORCHESTRATION.md` — Canonical planner/subagent delegation and parallel-work policy
 - `rules/DECISIONS.md` — Locked cross-project architectural decisions
-- `rules/SUBAGENT_POLICY.md` — Provisional rules for read-only investigation subagents (planning sessions only)
+- `rules/SUBAGENT_POLICY.md` — Supplemental read-only investigation practices; see `rules/ORCHESTRATION.md` for general delegation authority
 - `SESSION_CLOSEOUT.md` — Closeout for research and implementation sessions, including stop-early for unfinished work
 - `PLANNING_AGENT_CLOSEOUT.md` — Planning session closeout and workspace maintenance (status curation, active-task checks)
 - `rules/AGENT_ROUTING.md` — Full routing table matrices *(historical, June 2026)*
