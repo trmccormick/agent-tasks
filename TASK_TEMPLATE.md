@@ -52,12 +52,13 @@
 #     - Priority = triage at a glance without opening the file.
 #     - No date prefix = task must be reviewed before assignment, may be obsolete.
 #
-# TASK SIZING AND AGENT ROUTING:
-#   Keep project wiki/docs authoritative and task files thin. Update canonical
-#   documentation first when decisions, design, architecture, or technical facts change.
-#   A task links to those sources and records only its actionable outcome, bounded scope,
-#   dependencies, verified entry points, acceptance criteria, targeted verification,
-#   and handoff. Do not duplicate whole wiki pages or unresolved design discussion.
+# PROJECT WIKI AND TASK SIZING:
+#   Read rules/WIKI.md and the relevant established project wiki pages before planning
+#   or implementation. Update the canonical wiki with verified, durable knowledge from
+#   authorized work; link to it rather than duplicating background in tasks. Keep tasks
+#   thin: objective, bounded scope, dependencies, verified entry points, acceptance
+#   criteria, targeted verification, and handoff. Do not create parallel/ad hoc docs.
+#   See rules/WIKI.md for documentation placement, maintenance, and legacy-app guidance.
 #   Keep approved work in backlog until the human dispatches it; active/ means work
 #   has actually started. Split a goal only when distinct deliverables or dependencies
 #   make separate tasks clearer. Agent/model selection is capability- and access-based,
