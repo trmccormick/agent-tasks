@@ -1,77 +1,30 @@
 # Review Process and Lessons
 
-**Scope:** Shared review practices for draft task specifications across all projects using agent-tasks.
+**Scope:** Practical cross-project review workflow and lessons for task specifications.
 
-**Status:** Living process guide. Canonical review requirements and authority are defined by `rules/TASK_REVIEW.md` and `rules/GUARDRAILS.md`. This page explains practical sequencing, examples, and lessons; reviewer prompts and report formats remain in `REVIEW_AGENT_GUIDE.md` and `docs/reviews/`.
+**Authority:** `rules/TASK_REVIEW.md` is the canonical review policy; `rules/GUARDRAILS.md` defines universal authority and lifecycle boundaries. This page records how the workflow is applied and what recurring lessons have been learned. Reviewer operating instructions and report formats remain in `REVIEW_AGENT_GUIDE.md` and `docs/reviews/`.
 
 ## 1. Why the review process matters
 
-Independent review is a major part of the agent-tasks workflow. It helps catch unclear scope, unsafe assumptions, incomplete evidence, inconsistent acceptance criteria, missing dependencies, and workflow defects before a task is approved for execution.
+Independent review catches unclear scope, unsafe assumptions, incomplete evidence, inconsistent acceptance criteria, missing dependencies, and workflow defects before a task is approved. Keep it useful rather than ceremonial: review the current revision, inspect the evidence required for the assigned responsibility, and distinguish mandatory blockers from optional improvements.
 
-The process must remain useful rather than ceremonial. Reviewers should assess the current task revision against the relevant project context and governing templates, provide actionable findings, and distinguish actual blockers from optional improvements.
+## 2. Practical task-review sequence
 
-## 2. Review lifecycle
+1. **Draft and curate knowledge.** Create or revise the task in the project's documented drafts location. Consult the project wiki first; move durable knowledge into the wiki and keep the task focused on bounded work still to be done.
+2. **Select independent reviewers.** Use the project-specific reviewer lineup and order in `SESSION_GUIDANCE.md`. Select by expertise, independence, actual access, availability, and evidence needs. Do not apply a global provider lineup.
+3. **Review and iterate.** Reviewers identify the exact revision and evidence inspected, return GO/REVISE/STOP, and record actionable findings. The task creator normally incorporates findings rather than reviewing their own work. Re-review substantive revisions and track every material finding to disposition.
+4. **Verify repository facts.** When live codebase facts matter, arrange an independent repository-aware review with actual checkout or equivalent access. Attachment-only review is not Git-aware verification. If the repository cannot be inspected, document that evidence limitation.
+5. **Human final review.** The human reviews the revised task and consolidated findings and decides whether to authorize final readiness/promotion. Reviewer GO is not approval.
+6. **Final readiness and promotion.** The human's explicit final-pass handoff authorizes the designated checker to follow `rules/TASK_REVIEW.md` and `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`. The checker verifies readiness, completes evidence-supported checklist items, corrects safe in-scope defects, and promotes on PASS. A genuine blocker leaves the task in drafts.
+7. **Separate human dispatch.** Promotion moves the task into approved backlog only. It does not authorize implementation or move the task to `active/`. The human separately dispatches the approved task; the assigned executor then moves it to `active/` under the handoff instructions.
 
-For a task being prepared:
+Drafting and review of a later task may proceed while an already-dispatched task is being implemented. Preserve the project's documented task layout and do not accumulate approved tasks in `current/` without a dispatch plan.
 
-1. Drafting may begin at any point; it is not gated on the previous task finishing. A task remains in the canonical `tasks/backlog/drafts/` location while it is being developed, reviewed, and awaiting human approval.
-2. When a new task is derived from older tasks, first distill durable, reusable knowledge into the appropriate project wiki pages. Keep the new task focused on the work still to be done; do not perpetuate obsolete task histories or duplicate enduring documentation in every new task.
-3. Select independent reviewers and sequence according to the project's `SESSION_GUIDANCE.md`, task risk, required expertise, actual access, availability, and evidence needs. Do not impose a global provider lineup or fixed order. Specification reviewers assess the task against the canonical template and project guidance: omissions, ambiguity, acceptance criteria, validation, risks, dependencies, technical assumptions, and contradictions. A supplied-material reviewer must not claim to verify repository contents, Git state, implementation, or runtime behavior unless the actual session provides that access and the reviewer uses it.
-4. When repository facts materially affect correctness, ensure an independent repository-aware review by a reviewer with actual checkout or equivalent direct access. Choose based on access and independence, not model name. If no reviewer can inspect the repository, record the limitation and do not present attachment-only review as live codebase verification. A repository-aware reviewer identifies the repository, branch, HEAD, and working-tree state inspected.
-5. Each reviewer must identify the exact task revision reviewed and the evidence actually available. A `REVISE` disposition sends the task back for correction. Update the task in place and record findings and dispositions. Targeted re-checks follow the governing review guide; do not restart every earlier review stage unless that guide requires it.
-6. Reviewer `GO` dispositions complete their assigned review responsibilities; they do not authorize promotion, dispatch, implementation, commit, push, or deployment. Once the required review stages pass, the human performs the substantive final review and decides whether to approve the task for execution.
-7. The human-controlled final readiness and promotion process remains separate from the reviews. The human's final-pass handoff authorizes the designated checker to complete the procedural readiness check and promote on PASS; reviewer GO alone does not.
+## 2.1 Project-specific reviewer configurations
 
-Draft preparation and review of the next task can proceed while an already-dispatched task is being implemented. Drafts may therefore be in progress concurrently; approved tasks should not be accumulated in `current/`.
+Reviewer sequence is project-specific, not global policy. For WVU/Samvera work, the user's current preferred initial sequence is Copilot first, then Perplexity, then Gemini, iterating among applicable reviewers until mandatory findings are resolved. The relevant project `SESSION_GUIDANCE.md` should carry this preference so planning agents see it at startup. Availability or task-specific evidence needs may require an explicitly reported adjustment.
 
-## 2.1 Draft task final-readiness and promotion workflow
-
-This is the practical explanation of the lifecycle defined by `rules/TASK_REVIEW.md` and `rules/GUARDRAILS.md`. Project-specific task roots and reviewer configurations may differ; preserve the layout and reviewer preferences documented by that project's guidance. The final-check handoff template is [`docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`](../reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md).
-
-### A. Draft, knowledge curation, and initial reviews
-
-1. Create or update a task in the project's `tasks/backlog/drafts/` directory with `status: draft` (unless the project has a documented equivalent layout). Drafting may begin whenever useful, including while another task is active.
-2. If the draft is based on older tasks, move enduring lessons, architecture facts, reusable validation guidance, and other lasting knowledge into the appropriate project wiki pages. Keep task-specific scope, acceptance criteria, and implementation instructions in the new task; avoid copying stale task chronology forward.
-3. Keep the task at that draft location throughout the review sequence, requested revisions, targeted re-checks, and the human's final review. Do not promote it early or rewrite dispatch paths prematurely.
-4. Select the initial independent reviewer lineup and order from the project's `SESSION_GUIDANCE.md` and current capabilities. Iterate among applicable reviewers until mandatory findings are resolved and the task is ready for human consideration. Each reviewer assesses completeness, clarity, scope, assumptions, acceptance criteria, validation, dependencies, risks, and consistency. Reviewers without live repository access must label repository-specific assertions as supplied/unverified.
-5. Incorporate mandatory findings into the same draft and obtain targeted re-checks as needed. Record the exact revision, evidence available, findings, and disposition in the project's established review records. A `REVISE` returns the draft for correction; a reviewer `GO` completes only that review responsibility. The agent that created or materially drafted the task generally stays out of the review cycle because it normally incorporates the findings and updates the task. Prefer independent reviewers; if creator participation is unavoidable, obtain human direction and disclose that it is not independent.
-
-### B. Git-aware codebase review
-
-6. When repository access permits and repository facts matter, select an independent Git-aware reviewer with actual access. Exclude the task creator from review when practical because the creator usually incorporates findings and updates the task.
-7. Confirm access for the exact repository and session before assigning Git-aware work. Public-repository access may make an external Git-aware review possible. Private-repository access is not implied by model identity or by access to a different repository. ChatGPT cannot inspect WVU Libraries' private wvulibraries repositories. Claude and Grok can still review supplied task materials for private repositories in the standard review cycle, but must not describe that as Git-aware verification. Where external Git-aware access is unavailable, an equipped local Haiku session may serve as the backup; otherwise document the uncovered codebase-verification limitation and do not mislabel a supplied-package review.
-8. The Git-aware reviewer, when assigned, determines whether the proposed work accurately reflects the live codebase: relevant models, services, configuration, dependencies, architecture, existing behavior, implementation constraints, and repository-specific risks. It identifies the exact repository, branch, HEAD, and working-tree state actually inspected and distinguishes committed code from local changes. It focuses on codebase correctness and implementation expectations rather than repeating the template-completeness review. If it finds mandatory defects, return the same draft for correction and targeted re-check as required.
-
-### C. Human final review and authorization
-
-9. The human reviews the consolidated task and all required review outcomes, including the Git-aware codebase review when one was possible. If repository privacy or session access prevented that review, the human reviews the documented limitation and decides whether the available evidence is sufficient or whether a local reviewer/additional evidence is needed. The human makes the substantive decision whether to approve the task for execution. If more work is needed, the task remains a draft and returns for revision or review.
-10. When satisfied, the human sends the exact revised draft to the designated final checker using the canonical final-promotion prompt. **Sending that final-pass handoff is explicit authorization to complete the final readiness check and promote this task if it passes.** It is not a request for another readiness report followed by another approval. No second approval is required after a successful check.
-
-### D. Designated final readiness check
-
-11. The final checker must have direct access to the `agent-tasks` checkout and the relevant project repository, or an equivalent environment capable of verifying the required repository evidence. The role is capability-based; Qwen is commonly used but is not a mandatory model or provider.
-12. Read the task, applicable project guidance, completed initial review records, any Git-aware review record (or the documented reason it could not be completed), and canonical promotion instructions. Confirm the task is still at the stated draft path, its status is `draft`, and the proposed destination is valid.
-13. Complete the task's final-readiness checklist. The checker owns this record: inspect each item against evidence and check every box that is verified, even if the task author left it unchecked. **Unchecked boxes are pending final-check work, not blockers by themselves.** The human's final-pass handoff authorizes this check and promotion on PASS; Qwen is not being asked to make the substantive scope/technical approval decision or to request another approval.
-14. Verify required review coverage and dispositions, that mandatory findings are resolved, and that concrete paths, references, dependencies, lifecycle metadata, indexes, and required project README references are correct. Correct safe, in-scope task/path/readiness defects and re-verify them. Do not repeat the reviewers' substantive work or expand the approved scope.
-15. Stop only for a genuine substantive blocker: missing required review coverage or disposition, a failed criterion, essential evidence that cannot be verified, a contradictory repository state, or an invalid/undocumented destination. Leave the task in drafts, keep failed boxes unchecked, and report the precise evidence gap. Do not stop merely because the checklist began unchecked, and do not ask for the same final approval again.
-
-### E. Promotion on PASS
-
-16. Use `tasks/backlog/current/` as the default approved destination. A different workstream/phase folder is allowed only when it already exists and its README/project guidance defines purpose, prerequisites, dependencies, and dispatch sequence. Never invent a destination during promotion.
-17. Promotion completes the approval-to-backlog transition only. The task remains in approved backlog until the human separately dispatches it; do not move it to `active/` or begin implementation based on the final-pass handoff.
-18. Before moving, curate the task for implementation: incorporate implementation-relevant review conclusions into the technical instructions and acceptance criteria; remove draft-only notes and reviewer-by-reviewer narrative; preserve the complete audit trail in the existing review records. Do not discard the only copy of review evidence.
-19. Move the existing file with `git mv` from drafts to the approved destination, preserving its filename. Change YAML `status: draft` to `status: backlog` (or the project's documented approved status). Update the task's self-paths, dispatch paths/commands, links, indexes, and any other location-dependent references affected by the move. Preserve approved technical scope.
-20. Verify the source path no longer exists, the destination is tracked and contains the task, the approved status is correct, all required readiness boxes are complete, and exactly one copy of that filename exists under the project's task tree. Report the final path and verification evidence.
-
-### F. Dispatch and parallel preparation
-
-Promotion and dispatch are separate lifecycle actions. After successful promotion, leave the task in approved backlog until the human explicitly dispatches it. On dispatch, move it to `tasks/active/`, change the status to `active`, update affected references, and verify the move before implementation begins.
-
-Once implementation is running, begin preparing the next task in `drafts/`. Its drafting and initial review stages can proceed in parallel with the active implementation. This is how work is kept moving without maintaining a stale queue of approved tasks. If an exceptional delay prevents immediate dispatch after promotion, revalidate the task's assumptions, dependencies, review dispositions, referenced evidence, and target repository state before dispatch; if material facts or scope have changed, return it to the appropriate review/approval gate rather than dispatching stale instructions.
-
-Do not implement, create branches, commit, push, or deploy as part of final promotion unless separately authorized.
-
-**Operating principle:** independent reviewers challenge the specification and, when needed, inspect the live codebase; the task creator generally incorporates findings rather than reviewing their own work; the human decides whether to authorize the final readiness check; the designated checker verifies and promotes on PASS; the approved task remains in backlog until separately dispatched by the human. Reviewer selection is project-specific, but evidence boundaries and independence remain mandatory.
+The following sections record reviewer configuration details and observed lessons. They do not override `rules/TASK_REVIEW.md`, and they must be revalidated when a provider, skill, runtime, or access mode changes.
 
 ## 3. Evidence and access lessons
 
