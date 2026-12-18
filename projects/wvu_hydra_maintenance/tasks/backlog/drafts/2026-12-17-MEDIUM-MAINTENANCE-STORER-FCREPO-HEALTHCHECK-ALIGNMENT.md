@@ -145,7 +145,7 @@ Record exact paths, relevant configuration excerpts, image tags, effective conta
 
 ## Dependencies and coordination
 
-**Blocked by:** none.
+**Blocked by:** The shared cross-collection audit draft `2026-12-17-HIGH-MAINTENANCE-CROSS-COLLECTION-FEDORA-SOLR-COMPOSE-AUDIT.md` must establish whether this Storer finding is a verified defect and how it compares with the other active applications before this task is promoted for implementation. This dependency is an evidence/review gate, not authorization to change Storer.
 
 **Blocks:** none.
 
@@ -153,7 +153,7 @@ Record exact paths, relevant configuration excerpts, image tags, effective conta
 - Folklife runtime/Compose alignment is the reference baseline; it is not a dependency requiring changes to Folklife.
 - Independent from Fedora persistence-mount and Solr-volume work. The tasks may touch the same Compose files; inspect current diffs before editing and preserve other task changes.
 
-These three Storer drafts are separate bounded tasks. They may be dispatched independently only after review and promotion, and only if the implementation agent verifies that concurrent edits will not conflict. If they are dispatched sequentially, review the current working tree and Compose diffs before each subsequent task.
+These three Storer drafts are separate bounded tasks, but implementation promotion is gated on the shared cross-collection audit above. After the audit confirms the Storer concern and the human approves the resulting task, each may be dispatched independently. They may touch the same Compose files; inspect the current working tree and diffs before each task, and do not run conflicting edits concurrently.
 
 ## Human draft review checklist
 
