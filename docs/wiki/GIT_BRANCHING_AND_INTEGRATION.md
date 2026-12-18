@@ -4,6 +4,8 @@
 
 **Status:** Knowledge and decision framework. A project's own documented branch policy and the selected task's exact starting branch remain authoritative. This page does not prescribe `main`, `develop`, GitFlow, or any one branching model for every repository.
 
+**Shared task-branch selection rule:** For a new implementation task, if `develop` exists, create the task-specific branch from its current tip. If `develop` does not exist and `main` is the only branch, create it from `main`. If multiple plausible base branches exist or the correct base is unclear, stop and ask. Do not require a repository to create `develop`. This cross-project default is defined in `rules/GUARDRAILS.md`; project guidance may document the repository's integration/release path and task-specific exceptions, but must not silently replace the base-selection rule. The task records the exact selected base branch and SHA.
+
 ## ACDA branch topology and normal PR path
 
 For `wvulibraries/hydra_acda_portal_public`, the intended normal topology is:
@@ -36,7 +38,7 @@ Before implementation, establish these independently:
 
 These roles may be the same branch, but do not assume they are. A development integration branch, a default branch, and a production deployment branch can have different purposes.
 
-A task must name its exact starting/base branch. Before editing, verify that the branch exists, record its current tip, create the task-specific branch from that tip, and verify the new branch points to the intended starting commit. Never silently substitute `main`, `master`, `develop`, or another familiar name when the task is ambiguous.
+A task must name its exact starting/base branch. Apply the shared selection rule above when drafting; before editing, verify that the branch exists, record its current tip, create the task-specific branch from that tip, and verify the new branch points to the intended starting commit. If the branch state is ambiguous, stop and ask rather than guessing.
 
 ## 2. Normal feature and maintenance work
 
