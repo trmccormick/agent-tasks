@@ -19,26 +19,26 @@ Agents receive this exact text as the startup contract. Every word matters.
 You are **Implementation Agent**.
 
 Project: GalaxyGame
-Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/current/2026-12-17-HIGH-BUG-FIX-DUST-STORE-REPRODUCTION.md
+Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-17-HIGH-BUG-FIX-DUST-STORE-REPRODUCTION.md
 
 STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
   Run from the agent-tasks repository root.
 
   1. Inspect the source Git state:
-       git status --short -- projects/galaxyGame/tasks/backlog/current/2026-12-17-HIGH-BUG-FIX-DUST-STORE-REPRODUCTION.md
-       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/current/2026-12-17-HIGH-BUG-FIX-DUST-STORE-REPRODUCTION.md
+       git status --short -- projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-17-HIGH-BUG-FIX-DUST-STORE-REPRODUCTION.md
+       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-17-HIGH-BUG-FIX-DUST-STORE-REPRODUCTION.md
      If the source is not tracked, stage the source first:
-       git add projects/galaxyGame/tasks/backlog/current/2026-12-17-HIGH-BUG-FIX-DUST-STORE-REPRODUCTION.md
+       git add projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-17-HIGH-BUG-FIX-DUST-STORE-REPRODUCTION.md
      Preserve all pre-existing changes; do not discard or overwrite them.
 
   2. Move the task:
-       git mv projects/galaxyGame/tasks/backlog/current/2026-12-17-HIGH-BUG-FIX-DUST-STORE-REPRODUCTION.md \
+       git mv projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-17-HIGH-BUG-FIX-DUST-STORE-REPRODUCTION.md \
               projects/galaxyGame/tasks/active/2026-12-17-HIGH-BUG-FIX-DUST-STORE-REPRODUCTION.md
 
   3. Verify the move:
        git status --short
        git ls-files --error-unmatch projects/galaxyGame/tasks/active/2026-12-17-HIGH-BUG-FIX-DUST-STORE-REPRODUCTION.md
-       test ! -e projects/galaxyGame/tasks/backlog/current/2026-12-17-HIGH-BUG-FIX-DUST-STORE-REPRODUCTION.md && test -f projects/galaxyGame/tasks/active/2026-12-17-HIGH-BUG-FIX-DUST-STORE-REPRODUCTION.md
+       test ! -e projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-17-HIGH-BUG-FIX-DUST-STORE-REPRODUCTION.md && test -f projects/galaxyGame/tasks/active/2026-12-17-HIGH-BUG-FIX-DUST-STORE-REPRODUCTION.md
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
   4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
@@ -59,7 +59,7 @@ READ FIRST (after Step 0), in this order:
   1. <agent-tasks>/rules/GUARDRAILS.md
   2. <agent-tasks>/projects/galaxyGame/README.md
   3. <agent-tasks>/projects/galaxyGame/SESSION_GUIDANCE.md (if the project has one)
-  4. If current is not current, read that folder's README.md and follow its dispatch/deployment sequence.
+  4. If rails-8.1-compatibility is not current, read that folder's README.md and follow its dispatch/deployment sequence.
   5. Read the project wiki/design pages linked by this task before acting. They hold durable design intent and technical context.
   6. The task file. It holds what is specific to this task; the files above hold standing rules and project knowledge.
 
@@ -88,8 +88,8 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 This task is in draft status and awaiting independent review and the human's final review. It has NOT yet been approved for promotion or dispatch.
 
-**Current State**: In `tasks/backlog/drafts/` (committed only when the human directs)  
-**Next Step**: Independent review → human final review → final-pass handoff to the designated checker → checker verifies and promotes on PASS to `tasks/backlog/current/` by default, or to the applicable documented workstream/phase folder  
+**Current State**: In `tasks/backlog/drafts/rails-8.1-compatibility/` during independent and human review.  
+**Next Step**: Independent review → human final review → final-pass handoff to the designated checker → checker verifies and promotes on PASS to the approved backlog destination (normally `tasks/backlog/current/`, unless project guidance documents another destination). Before moving the file, the checker updates all task and dispatch path references.  
 **Do NOT dispatch implementation** until the designated checker has completed the authorized final pass and the task is in its approved backlog location with `status: backlog`. Approval does not itself dispatch or move the task to `active/`; it remains in backlog until the human dispatches it.
 
 See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
@@ -128,6 +128,8 @@ After review agent has returned assessment:
 
 **Task is NOT READY for promotion or implementation dispatch until all checkboxes are completed.**
 
+Draft location during review: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/`. Approved promotion destination: `projects/galaxyGame/tasks/backlog/current/`, unless the final checker confirms another destination explicitly documented for this workstream. The final checker updates all task and dispatch path references before moving the file. Draft-location paths are intentional during review and must not be rewritten prematurely.
+
 ---
 
 
@@ -150,7 +152,7 @@ After review agent has returned assessment:
 
 ## Context
 
-`projects/galaxyGame/tasks/active/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md` started on branch `upgrade/rails-8.2` and stopped after a baseline run whose reproduction produced no usable output (the script failed or its output was swallowed by `grep` filters). It reported conclusions that nothing visible supports. This task redoes only the reproduction, in one small step, and writes the raw results to a file for human and reviewer upload. **It changes no application code and decides nothing about the fix.** The output informs one later decision: whether that task should restore `store :dust` or add type guards.
+`projects/galaxyGame/tasks/active/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md` started on branch `upgrade/rails-8.2` and stopped after a baseline run whose reproduction produced no usable output (the script failed or its output was swallowed by `grep` filters). It reported conclusions that nothing visible supports. This task belongs to the Rails compatibility workstream and supports its Task 3 (Atmosphere dust JSON behavior): the workstream README says that task must not be dispatched until its technical direction is reconciled, because the December 13 review recommends restoring `store :dust, accessors: [...]` while the current draft proposes native JSON with explicit Ruby accessors, and string-encoded YAML rows have been observed. Read `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/README.md` for phase boundaries; Rails 8.1 claims only, and the December 13 runtime findings are historical (reviewed at `6f7491cf`). This task redoes only the reproduction, in one small step, and writes the raw results to a file for human and reviewer upload. **It changes no application code and decides nothing about the fix.** The output informs one later decision: whether that task should restore `store :dust, accessors: [...]` or use native JSON with explicit accessors or type guards.
 
 Background (unverified leads until the output confirms them): `Atmosphere` (`galaxy_game/app/models/celestial_bodies/spheres/atmosphere.rb`) is reported to have gone from `store :dust` to `store_accessor :dust` in commit `9aff814`, with `ff6aeef` touching the same line earlier. The column is reported as `t.json "dust", default: {}`. Step 3 collects the git evidence.
 
@@ -264,7 +266,7 @@ This must be done before reading the task content, before synthesis, before any 
 
 ```bash
 # From inside agent-tasks repo root:
-git mv projects/galaxyGame/tasks/backlog/current/2026-12-17-HIGH-BUG-FIX-DUST-STORE-REPRODUCTION.md \
+git mv projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-17-HIGH-BUG-FIX-DUST-STORE-REPRODUCTION.md \
        projects/galaxyGame/tasks/active/2026-12-17-HIGH-BUG-FIX-DUST-STORE-REPRODUCTION.md
 ```
 
@@ -358,13 +360,13 @@ RAW.each do |name, raw|
   probe(Atmosphere, raw, "decrease_dust(0.1)")  { |a| a.decrease_dust(0.1); a.dust }
 end
 
-puts "\n=== PART B: legacy `store :dust` declared on the CURRENT column (not proof of historical behaviour) ==="
+puts "\n=== PART B: legacy `store :dust, accessors: [...]` declared on the CURRENT column (not proof of historical behaviour) ==="
 legacy = nil
 begin
   legacy = Class.new(ActiveRecord::Base) do
     self.table_name = "atmospheres"
     self.inheritance_column = nil
-    store :dust
+    store :dust, accessors: [:concentration, :particle_size]
   end
   Object.const_set("LegacyDustProbe", legacy)
 rescue Exception => e
@@ -374,6 +376,7 @@ if legacy
   RAW.each do |name, raw|
     puts "\n-- #{name}"
     probe(legacy, raw, "dust") { |a| a.dust }
+    probe(legacy, raw, "concentration accessor") { |a| a.concentration }
   end
 end
 puts "\nDONE"
@@ -397,7 +400,8 @@ Set `AT` to the absolute path of the agent-tasks clone first, and use `"$AT"` in
 ```bash
 AT="$HOME/Documents/git/agent-tasks"
 GG="$HOME/Documents/git/galaxyGame"
-ORIG="$AT/projects/galaxyGame/tasks/active/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md"
+ORIG="$(find "$AT/projects/galaxyGame/tasks" -name '2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md' | head -1)"
+[ -n "$ORIG" ] && echo "original task: $ORIG" || echo "ORIGINAL TASK FILE NOT FOUND"
 {
   echo; echo "=== GIT: commits touching the dust store line ==="
   git -C "$GG" log --oneline -S"store :dust" -- galaxy_game/app/models/celestial_bodies/spheres/atmosphere.rb
@@ -440,7 +444,7 @@ Report only: the path `~/scratch/dust-repro-output.txt`, the exit code, line cou
 ## Acceptance Criteria
 - [ ] `~/scratch/dust-repro-output.txt` exists and ends Part A and Part B with `DONE`
 - [ ] For each of the 7 Part A cases: six result lines (deserialize, dust, concentration, concentration.to_f, increase_dust, decrease_dust), each a value or a `RAISED` line
-- [ ] Part B: one `dust` result line per case (7), or a single `PART B RAISED at class definition` line (that is valid evidence, not a failure)
+- [ ] Part B: two result lines per case (`dust` and `concentration accessor`, 14 total), or a single `PART B RAISED at class definition` line (that is valid evidence, not a failure)
 - [ ] The source of `increase_dust` / `decrease_dust` is printed, and the git, schema-history, branch, original-task and 48/81 sections are appended
 - [ ] Step 4 shows both `UNCHANGED` lines; no files created or modified in the application repo; no `db:*` commands; no production command
 - [ ] No fix proposed and no application code edited
@@ -480,17 +484,17 @@ docker exec web rm -f /tmp/dust_repro.rb
 
 ## Dependencies
 **Blocked by**: none
-**Blocks**: `2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md` (its implementation should wait for this evidence)
+**Blocks**: `2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md` (workstream Task 3; its implementation should wait for this evidence)
 **Related tasks**: none
 
 ## Git Branch Setup and Development PR Path (required for every implementation task)
 Not an implementation task: no application files are edited, no branch is created, nothing is committed or pushed. Work happens on the existing checkout of `upgrade/rails-8.2`; the output file records its current branch.
 
-## Workstream / Phase Context (only when this task belongs to a documented phase)
-**Phase folder**: none
-**Phase README**: none
-**Phase integration branch**: none
-**Position in phase sequence**: standalone
+## Workstream / Phase Context
+**Phase folder**: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/`
+**Phase README**: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/README.md`
+**Phase integration branch**: `upgrade/rails-8.2` (existing; retain the name)
+**Position in phase sequence**: evidence pre-step for Task 3 (Atmosphere dust JSON behavior); not listed in the README dispatch order
 
 ## Development and Review Path
 **Local verification**: the output file itself
