@@ -6,7 +6,7 @@
 
 ## 1. Authority and purpose
 
-The established project wiki is the primary home for durable project knowledge when one exists. It records the context future contributors and agents need to understand and maintain the project without reconstructing decisions from old chats, tasks, or session reports.
+Every project repository must have a durable documentation home at `docs/`, with its wiki always located at `docs/wiki/`. The wiki is the primary home for durable project knowledge and must exist even when it initially contains only its index and a small baseline. This fixed location leaves the rest of `docs/` available for other project documentation—such as architecture decision records, operational runbooks, design specifications, API notes, migration plans, and generated/reference material—so related documentation lives together. The wiki records the context future contributors and agents need without reconstructing decisions from old chats, tasks, or session reports.
 
 Depending on the project, durable knowledge may include:
 - Project purpose, users, boundaries, and current lifecycle or migration/retirement context.
@@ -23,8 +23,8 @@ The wiki describes durable knowledge and intent; it is not a task queue, session
 
 Before planning, reviewing, or implementing project work:
 
-1. Read the project's startup guidance and identify its established wiki or canonical documentation home.
-2. Consult the wiki pages relevant to the task's subsystem, dependencies, configuration, and operational context. Follow task links and the project's documented index.
+1. Read the project's startup guidance and open `<project-repo>/docs/wiki/README.md`; this is the required wiki index and canonical entry point. If the directory or index is missing, create `docs/wiki/` and its `README.md` as a routine documentation bootstrap within the project repository—do not ask whether a wiki should exist.
+2. Consult the wiki pages relevant to the task's subsystem, dependencies, configuration, and operational context. If the wiki has not yet accumulated relevant pages, record verified baseline knowledge there as appropriate. Follow task links and the project's documented index.
 3. Compare relevant claims with the current repository and available runtime evidence. Treat stale or unverified wiki statements as leads to check, not proof of current implementation.
 4. Link relevant canonical pages from the task or handoff. Do not copy their background material into the execution record.
 5. During and after authorized work, identify whether verified findings, decisions, or changed procedures are durable and reusable. Update the relevant wiki page when warranted.
@@ -36,7 +36,9 @@ Routine factual documentation updates within task scope do not require separate 
 
 | Information | Canonical home |
 |---|---|
-| Durable architecture, design intent, rationale, technical knowledge, reusable operations | Established project wiki |
+| Durable architecture, design intent, rationale, technical knowledge, reusable operations | `<project-repo>/docs/wiki/` |
+| Project documentation index and links to wiki and other documentation | `<project-repo>/docs/wiki/README.md`, linked from root `README.md` |
+| Other substantial project documentation (ADRs, runbooks, specifications, migration plans, references) | `<project-repo>/docs/` outside `docs/wiki/`, indexed from the wiki README |
 | Cross-project governance and reusable agent workflow | `agent-tasks/rules/` |
 | Project-specific startup, environment, and session conventions | Project `SESSION_GUIDANCE.md` and project README |
 | Objective, bounded scope, dependencies, acceptance criteria, targeted checks, handoff | Thin task file |
@@ -44,7 +46,7 @@ Routine factual documentation updates within task scope do not require separate 
 | Current implementation and actual configuration | Project source/configuration, verified against runtime where relevant |
 | Historical decisions no longer current | Concise decision/history record or wiki history section, with current status clear |
 
-Use the project's existing documentation layout. Do not invent a new wiki location, parallel knowledge base, or competing source of truth. If no wiki exists, use the canonical source named by project guidance. If none is designated and durable documentation is needed, flag the gap and ask the project owner before creating a new documentation structure.
+Use the fixed `<project-repo>/docs/wiki/` location in every project repository. Do not place the wiki at the repository root, under `docs/` with another name, or in a separate parallel knowledge base. Create `docs/wiki/README.md` if absent. Keep other documentation under `docs/` alongside (but outside) the wiki, and link/index it from `docs/wiki/README.md`. The repository-root `README.md` must link to `docs/wiki/README.md` as the documentation entry point and may also link directly to key documentation pages. Do not scatter project documentation across ad hoc root-level files.
 
 Do not create ad hoc root-level README, plan, status, inventory, reference, or troubleshooting files in an application repository. First determine whether the information belongs in an existing wiki page, project guide, task-management report, or another established source. Follow repository conventions and explicit task scope.
 
@@ -62,8 +64,10 @@ Put reusable background, architecture, rationale, technical inventories, and det
 
 ## 5. Documentation quality and maintenance
 
+- Every project repository keeps `docs/wiki/README.md` as the wiki index and documentation directory index. It links to the wiki's subject pages and to other substantial documentation under `docs/`.
+- The root `README.md` links to `docs/wiki/README.md` so contributors can discover the wiki and the rest of the documentation from the main project README.
 - Prefer updating the existing relevant page over creating a near-duplicate page.
-- Keep a useful index; add or repair links when pages are created, renamed, moved, or retired.
+- Keep indexes and cross-links current when pages are created, renamed, moved, or retired.
 - Use clear titles and stable, descriptive filenames consistent with project conventions.
 - Distinguish intended behavior, observed behavior, verified facts, assumptions, proposals, and unresolved questions.
 - Include dates or version/commit context when a fact can become stale; remove or qualify obsolete statements rather than allowing conflicting guidance to accumulate.
@@ -88,10 +92,10 @@ As migration progresses, update the wiki with verified outcomes and remaining op
 
 ## 7. Ownership and escalation
 
-Agents are responsible for consulting relevant documentation and keeping it accurate when authorized work produces verified durable knowledge. The human project owner retains authority over material design decisions, policy, scope, and documentation-structure changes.
+Agents are responsible for consulting relevant documentation and keeping it accurate when authorized work produces verified durable knowledge. The human project owner retains authority over material design decisions, policy, scope, and changes to the fixed documentation convention. Creating the standard `docs/wiki/` directory and index, and adding routine links from the root README, is required workflow bootstrap—not a discretionary documentation-structure change.
 
 Stop and ask when:
-- The canonical wiki or documentation home cannot be identified and creating one would be necessary.
+- The repository contains conflicting documentation conventions or an existing authoritative system that appears to conflict with the required `docs/wiki/` location.
 - Two sources make conflicting claims about intended behavior or a material decision.
 - A proposed update would change architecture, policy, scope, or intended behavior without authorization.
 - Evidence is insufficient to distinguish a current fact from an assumption.
