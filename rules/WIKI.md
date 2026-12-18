@@ -28,7 +28,8 @@ Before planning, reviewing, or implementing project work:
 3. Compare relevant claims with the current repository and available runtime evidence. Treat stale or unverified wiki statements as leads to check, not proof of current implementation.
 4. Link relevant canonical pages from the task or handoff. Do not copy their background material into the execution record.
 5. During and after authorized work, identify whether verified findings, decisions, or changed procedures are durable and reusable. Update the relevant wiki page when warranted.
-6. Verify the documentation change, update indexes or cross-links where needed, and mention changed pages in the completion/handoff report.
+6. Consider whether the work warrants a historical change record under [CHANGE_LOG.md](CHANGE_LOG.md); if so, create/update it and its indexes.
+7. Verify the documentation change, update indexes or cross-links where needed, and mention changed pages and any applicable change record in the completion/handoff report.
 
 Routine factual documentation updates within task scope do not require separate human approval. A new architectural direction, policy, material design decision, or change to intended behavior remains subject to applicable human approval gates.
 
@@ -44,13 +45,18 @@ Routine factual documentation updates within task scope do not require separate 
 | Objective, bounded scope, dependencies, acceptance criteria, targeted checks, handoff | Thin task file |
 | Temporary investigation, audit results, test output, session synthesis | Established task-management reports/summaries location |
 | Current implementation and actual configuration | Project source/configuration, verified against runtime where relevant |
+| Significant historical changes and their rationale, decisions, and verification | `<project-repo>/docs/changes/` when warranted; indexed from its README and the wiki index |
 | Historical decisions no longer current | Concise decision/history record or wiki history section, with current status clear |
 
 Use the fixed `<project-repo>/docs/wiki/` location in every project repository. Do not place the wiki at the repository root, under `docs/` with another name, or in a separate parallel knowledge base. Create `docs/wiki/README.md` if absent. Keep other documentation under `docs/` alongside (but outside) the wiki, and link/index it from `docs/wiki/README.md`. The repository-root `README.md` must link to `docs/wiki/README.md` as the documentation entry point and may also link directly to key documentation pages. Do not scatter project documentation across ad hoc root-level files.
 
 Do not create ad hoc root-level README, plan, status, inventory, reference, or troubleshooting files in an application repository. First determine whether the information belongs in an existing wiki page, project guide, task-management report, or another established source. Follow repository conventions and explicit task scope.
 
-## 4. Keep tasks and handoffs thin
+## 4. Significant change history
+
+When authorized work makes a significant, durable project change, consider whether it warrants a historical record under the project's `docs/changes/` directory. This is selective—not every task needs a changelog entry. Follow [CHANGE_LOG.md](CHANGE_LOG.md) for inclusion criteria, record structure, evidence standards, and indexing. A change record preserves why and when work happened; update the current wiki separately whenever the change alters durable application knowledge or operating procedures. Do not create empty change-log directories or preserve temporary investigation artifacts as permanent history.
+
+## 5. Keep tasks and handoffs thin
 
 Task files are execution contracts, not project knowledge bases. They should contain only what is needed to perform and verify the particular increment:
 - One actionable objective and bounded scope.
@@ -62,7 +68,7 @@ Task files are execution contracts, not project knowledge bases. They should con
 
 Put reusable background, architecture, rationale, technical inventories, and detailed procedures in the wiki. Do not paste whole wiki sections into tasks, handoffs, or session guidance. If a task discovers durable knowledge, update the wiki and leave a concise task note linking to it. If knowledge is not yet verified or is task-specific, keep it in the task report and label its evidence status.
 
-## 5. Documentation quality and maintenance
+## 6. Documentation quality and maintenance
 
 - Every project repository keeps `docs/wiki/README.md` as the wiki index and documentation directory index. It links to the wiki's subject pages and to other substantial documentation under `docs/`.
 - The root `README.md` links to `docs/wiki/README.md` so contributors can discover the wiki and the rest of the documentation from the main project README.
@@ -75,7 +81,7 @@ Put reusable background, architecture, rationale, technical inventories, and det
 - Keep executable checklists and prompts in their designated operational guides; the wiki may explain their purpose and link to them, but must not create a competing copy.
 - Do not turn the wiki into a chronological transcript. Summarize durable outcomes and preserve history only when it explains a current constraint or decision.
 
-## 6. Legacy applications and migration/retirement
+## 7. Legacy applications and migration/retirement
 
 For applications being maintained only until migration, replacement, or retirement, keep documentation proportionate to that lifecycle. The wiki should preserve practical knowledge needed to operate, troubleshoot, validate, and safely migrate the existing system—not become an invitation to design a long-term modernization roadmap or document every historical detail.
 
@@ -90,7 +96,7 @@ Do not assume a dependency is required because a sibling application uses it. Re
 
 As migration progresses, update the wiki with verified outcomes and remaining operational constraints. Once the application is retired, preserve only knowledge still useful to the migration record, successor system, or future maintenance; do not leave stale operational instructions presented as current.
 
-## 7. Ownership and escalation
+## 8. Ownership and escalation
 
 Agents are responsible for consulting relevant documentation and keeping it accurate when authorized work produces verified durable knowledge. The human project owner retains authority over material design decisions, policy, scope, and changes to the fixed documentation convention. Creating the standard `docs/wiki/` directory and index, and adding routine links from the root README, is required workflow bootstrap—not a discretionary documentation-structure change.
 
