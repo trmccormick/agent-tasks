@@ -33,6 +33,8 @@ Do not silently invent a replacement or claim an existing template was used. Rep
 
 ### Planning & Orchestration
 
+**Canonical authority:** `../rules/ORCHESTRATION.md` defines bounded delegation, same-model subagents, parallel work, synthesis, and human approval boundaries. This startup prompt is an operational wrapper and must remain consistent with that policy.
+
 **`PREMIUM_AGENT_SUBAGENT_ORCHESTRATION_START.md`** — Generic fresh-session startup prompt for a capable premium agent (such as Haiku or another hosted coding agent) that can launch and coordinate subagents.
 
 Use when:
@@ -65,6 +67,8 @@ Fill in:
 
 ### Review & Compliance
 
+**Canonical review policy:** `../rules/TASK_REVIEW.md` defines review stages, reviewer independence, evidence, finding reconciliation, and final readiness/promotion authority.
+
 **Final readiness and promotion:** `../docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md` — the single reusable handoff for the designated final checker after independent reviews and the human's final review. Fill in the exact draft task path, approved destination (normally the project's `tasks/backlog/current/`), and project checkout. Sending the completed prompt is authorization to complete the final check and promote on PASS; no second approval is required. The checker completes verified readiness boxes from existing evidence; unchecked boxes alone are not blockers.
 
 **Canonical draft-review prompt:** `../docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md` — use for repository-capable and supplied-package-only sessions. `templates/TASK_COMPLIANCE_REVIEW.md` is a superseded compatibility pointer; do not dispatch from it.
@@ -91,13 +95,7 @@ Before dispatch:
 
 ## Workflow
 
-**Standard WVU/Samvera Task Flow**:
-
-1. **Planning agent** drafts task file(s) → commits to `tasks/drafts/`
-2. **M365 Copilot** (never the drafting agent) → compliance review using `COPILOT_TASK_COMPLIANCE_REVIEW` template
-3. **Qwen** (if changes needed) → revises files using `QWEN_IMPLEMENTATION_DISPATCH` template
-4. **M365 Copilot** (re-review) or **ChatGPT** (coordination) → final validation if needed
-5. **Human** → approves move to `tasks/active/` and dispatch
+**Task lifecycle (all projects):** draft in the project's documented drafts location → independent specification/repository-aware review as required by `rules/TASK_REVIEW.md` → task revision and finding reconciliation → human final review → explicit final-pass handoff → final checker readiness verification and promotion to approved backlog on PASS → separate human dispatch to implementation. Project-specific reviewer lineup/order and task paths come from the project's `SESSION_GUIDANCE.md`. Promotion never dispatches implementation.
 
 ---
 
