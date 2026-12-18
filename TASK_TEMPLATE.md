@@ -145,7 +145,7 @@ READ FIRST (after Step 0), in this order:
   2. <agent-tasks>/projects/[project]/README.md
   3. <agent-tasks>/projects/[project]/SESSION_GUIDANCE.md (if the project has one)
   4. If [BACKLOG_FOLDER] is not current, read that folder's README.md and follow its dispatch/deployment sequence.
-  5. Read the project wiki/design pages linked by this task before acting. They hold durable design intent and technical context.
+  5. Read <project-repo>/docs/wiki/README.md first; it is the required project wiki and documentation index. Follow relevant links into docs/wiki/ and other docs/ material before acting. The project repository's root README.md must link to this index.
   6. The task file. It holds what is specific to this task; the files above hold standing rules and project knowledge.
 
 IF A SYNTHESIS/HANDOFF REPORT IS REQUIRED BY THIS TASK: Save it as a Markdown file in the project's summaries or handoffs folder, using the project's naming convention.
