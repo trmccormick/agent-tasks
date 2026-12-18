@@ -25,9 +25,9 @@ Drafting and review of a later task may proceed while an already-dispatched task
 - **Non-WVU/Samvera projects:** Perplexity first, then Gemini. Iterate the sequence after substantive revisions until both reviewers have issued GO and all mandatory findings are resolved. Do not insert Copilot into this lane by default.
 - **WVU/Samvera projects:** Copilot first, then Perplexity, then Gemini. Iterate among the applicable reviewers until required findings are resolved and each required reviewer has issued GO.
 - **Repository-aware follow-up:** when live repository facts require separate verification, arrange the designated Git-aware review after the initial specification-review cycle has reached GO. This is an evidence responsibility, not a replacement for either initial reviewer.
-- A project `SESSION_GUIDANCE.md` may document an explicit variation or specialist reviewer. Any availability/access adjustment must be reported; do not silently reorder or skip a required reviewer.
+- A project `SESSION_GUIDANCE.md` may document an explicit variation or specialist reviewer. Optional reviewers may supplement the preferred sequence when useful, but are not a standing mandatory stage. Any availability/access adjustment must be reported; do not silently reorder or skip a required reviewer.
 
-These are the established default lanes. The human may explicitly direct an assignment-specific adjustment.
+These are the established preferred lanes, not an exclusive list of usable reviewers. Optional additional reviewers may be brought in when their perspective or capabilities add value; they are not required on every task and do not replace the preferred sequence by default. Current optional candidates include Claude, Grok, GitHub Copilot models (including Haiku), and Qwen. Select them deliberately for relevant expertise, repository access, independent challenge, or a task-specific need. The human may explicitly direct an assignment-specific adjustment.
 
 The following sections record reviewer configuration details and observed lessons. They do not override `rules/TASK_REVIEW.md`, and they must be revalidated when a provider, skill, runtime, or access mode changes.
 
@@ -137,6 +137,10 @@ The standard initial sequences are defined in §2.1 above. Project `SESSION_GUID
 - **Explicit exclusions:** this Copilot review lane does not inspect or claim to verify Git state, branches, commits, repository contents, live Dependabot alerts, current package versions, or runtime state. Those checks belong to a repository-aware agent or implementation-time evidence gathering. A supplied task may contain repository-specific assertions, but Copilot must label them as supplied/unverified rather than convert them into verified facts.
 - **Observed prompt/response contract:** the review request asks Copilot to read the complete exact attachment from scratch; return one GO, REVISE, or STOP disposition; cite the task section/wording for each finding; explain the technical risk; give a specific correction; and separate mandatory corrections from optional improvements. It is read-only and must not rewrite the task, edit files, promote, dispatch, or implement.
 - **Configuration provenance:** the Copilot skill is maintained in the external Copilot/Microsoft environment, not as a versioned skill file in this repository. This section records the owner's report that the skill was adjusted and the behavior observed in this review; it does not claim to preserve or independently inspect the external skill source. Keep the actual Copilot skill's own version/change history in its host environment if available.
+
+### Optional additional reviewers
+
+The preferred initial sequence does not prohibit other reviewers. Claude, Grok, GitHub Copilot models (including Haiku), and Qwen are available optional candidates. Add one when its distinct expertise, actual repository access, technical perspective, or independent challenge is useful for the task. Do not add them ceremonially, require every one on every task, or let an optional reviewer silently displace Perplexity/Gemini (or the WVU/Samvera sequence). A human may explicitly choose a different arrangement for a particular task.
 
 ### Implications for other reviewers
 
