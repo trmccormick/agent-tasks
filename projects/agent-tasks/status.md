@@ -1,5 +1,5 @@
 # Agent-Tasks — Project Status & Task Tracking
-**Last Updated:** 2026-12-15 — Planning closeout handoff recorded; see `handoffs/chatgpt-free-web/2026-12-15-planning-CLOSEOUT.md`. Existing workflow/retention status remains as last verified 2026-12-04; recheck before relying on it.
+**Last Updated:** 2026-12-17 — Qwen-first execution guidance and flexible review-process documentation updated; see `handoffs/chatgpt-free-web/2026-12-17-PLANNING-CLOSEOUT.md`. Existing workflow/retention status beyond these changes remains historical; recheck before relying on it.
 
 
 ---
