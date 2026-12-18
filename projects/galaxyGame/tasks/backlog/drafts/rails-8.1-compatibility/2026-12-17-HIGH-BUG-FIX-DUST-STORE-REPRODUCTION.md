@@ -134,7 +134,6 @@ Draft location during review: `projects/galaxyGame/tasks/backlog/drafts/rails-8.
 
 
 # TASK: Reproduce the Atmosphere `dust` store behaviour (evidence only, no code changes)
-**Status**: BACKLOG
 **Priority**: HIGH
 **Type**: bug-fix
 **Created**: 2026-12-17
@@ -142,11 +141,9 @@ Draft location during review: `projects/galaxyGame/tasks/backlog/drafts/rails-8.
 
 ---
 
-## Prerequisites — READ FIRST (Sequential Order)
+## Prerequisites — READ FIRST
 
-1. **Workflow**: `<agent-tasks>/README.md` (EXECUTOR Role section)
-2. **Project Guide**: `<agent-tasks>/projects/galaxyGame/README.md`
-3. **This Task File**: Everything below
+Follow the mandatory **READ FIRST** sequence in the Agent Dispatch Interface above, including the project guardrails, GalaxyGame session guidance (if present), and this workstream's README. This section does not replace or reorder that sequence. The task-specific instructions below apply only after those required references have been read.
 
 ---
 
@@ -181,42 +178,6 @@ Background (unverified leads until the output confirms them): `Atmosphere` (`gal
 
 ---
 
-
-## 🔴 REVIEW GATE — STOP BEFORE COMMITTING (MANDATORY)
-
-**You MAY NOT commit, push, or mark any task step as "complete" until BOTH of the following conditions are met:**
-
-1. **Reviewer has issued a GO disposition** — a reviewer has assessed your work and disposed it as one of: `GO`, `REVISE`, or `STOP`. See REVIEW_AGENT_GUIDE.md for reviewer authority definitions.
-2. **Human authorization** — Requires an explicit human message that authorizes commit (for example, 'commit it') and an explicit human message that authorizes push (for example, 'push it'). Authorization to commit does not imply authorization to push, and authorization to push does not imply authorization to commit.
-
-Confirming a command in an agent's own approval prompt counts as authorization only after a reviewer GO is on record and the human explicitly authorizes that particular operation; before a GO, a click does not authorize commit or push.
-
-### What This Means In Practice
-
-| You CAN do | You CANNOT do |
-|---|---|
-| Implement changes per task instructions | Commit/push/mark-complete without both conditions above |
-| Run tests and verify your changes locally | Assume reviewer GO is sufficient to proceed to commit |
-| Create synthesis and evidence artifacts | Proceed to the next task step if review disposition is REVISE or STOP |
-| Report results and request review | Override a reviewer's REVISE or STOP disposition |
-
-### Review-Gate Workflow
-
-1. **Complete all implementation and verification steps** listed below this section
-2. **Create evidence artifacts** (test output, synthesis reports)
-3. **STOP** — save all evidence in the synthesis/evidence report. In chat, provide only the report path and a concise update stating: *"Implementation and verification are complete. Requesting reviewer assessment."* Do not paste the report or raw command output into chat.
-4. **Wait for reviewer disposition** (GO / REVISE / STOP)
-5. If **REVISE**: address the listed issues, re-test, return to step 3
-6. If **STOP**: do not proceed; await human guidance
-7. If **GO**: wait for an explicit human message that authorizes commit. Push needs a separate, later human message that authorizes push.
-8. Once **both** conditions are satisfied: proceed to Commit Instructions below
-
-> **This checkpoint is NOT optional.** It applies to all implementation tasks regardless of size or perceived risk. The reviewer does not commit directly; only the human authorizes commits.
-
----
-
-
----
 
 ## Problem Statement
 
@@ -260,32 +221,23 @@ All agents: follow these steps exactly in order.
 - Script rule: write the script exactly as given. If it errors for a reason unrelated to the cases (a typo or syntax error), you may correct it once: keep the original as `~/scratch/dust_repro.rb`, save the fix as `~/scratch/dust_repro_v2.rb`, and append `diff -u` of the two to the output file. If it still fails, STOP and report the exact error.
 
 
-### Step 0 — Move task file to active/ and update status (MANDATORY FIRST STEP)
+### Step 0 — Verify the dispatch bootstrap lifecycle move (MANDATORY FIRST STEP)
 
-This must be done before reading the task content, before synthesis, before any other action.
+The Agent Dispatch Interface above already performs the draft-to-active `git mv` and updates the YAML status when the task is dispatched. **Do not repeat that move here.** Before any application-repository work, verify that the bootstrap completed correctly.
+
+From the agent-tasks repository root:
 
 ```bash
-# From inside agent-tasks repo root:
-git mv projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-17-HIGH-BUG-FIX-DUST-STORE-REPRODUCTION.md \
-       projects/galaxyGame/tasks/active/2026-12-17-HIGH-BUG-FIX-DUST-STORE-REPRODUCTION.md
+test ! -e projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-17-HIGH-BUG-FIX-DUST-STORE-REPRODUCTION.md && \
+  test -f projects/galaxyGame/tasks/active/2026-12-17-HIGH-BUG-FIX-DUST-STORE-REPRODUCTION.md
+git ls-files --error-unmatch projects/galaxyGame/tasks/active/2026-12-17-HIGH-BUG-FIX-DUST-STORE-REPRODUCTION.md
+grep -n '^status:' projects/galaxyGame/tasks/active/2026-12-17-HIGH-BUG-FIX-DUST-STORE-REPRODUCTION.md
+find projects/galaxyGame/tasks -name '2026-12-17-HIGH-BUG-FIX-DUST-STORE-REPRODUCTION.md'
 ```
 
-Then open the moved file and change the YAML status field:
-```
-status: backlog  →  status: active
-```
+Expected: the source is absent, the active destination exists and is tracked, YAML says `status: active`, and `find` returns exactly one result at the active path. Retain the command output for the Step 5 handoff; do not create a separate report.
 
-Then verify only one copy exists:
-```bash
-find <agent-tasks>/projects/galaxyGame/tasks \
-     -name "2026-12-17-HIGH-BUG-FIX-DUST-STORE-REPRODUCTION.md"
-```
-
-**Paste the output of the find command in chat before proceeding.**
-Expected: exactly one result, at the `active/` path.
-
-> ❌ Do NOT proceed if two results appear — stop and report both paths to the human. Do not delete, move or overwrite either copy.
-> ❌ Do NOT use cp or plain mv — always git mv for tracked files.
+> ❌ If any check fails or more than one copy exists, stop and report the exact outputs. Do not attempt another move, delete, overwrite, or repair without human direction.
 
 
 ### Step 1 — Record the baseline and write the script
@@ -301,7 +253,20 @@ Create `~/scratch/dust_repro.rb` with exactly this content. Use a quoted heredoc
 ```ruby
 require "json"
 
+# Verify and record the database identity before running any probes. The task is
+# restricted to the configured Rails test database; never create or migrate it.
+abort "STOP: Rails.env is not test (#{Rails.env.inspect})" unless Rails.env == "test"
+db_config = ActiveRecord::Base.connection_db_config
+connection = ActiveRecord::Base.connection
+configured_database = db_config.database
+abort "STOP: configured test database name is unavailable" if configured_database.to_s.empty?
+abort "STOP: expected PostgreSQL; found #{connection.adapter_name.inspect}" unless connection.adapter_name.match?(/PostgreSQL/i)
+actual_database = connection.select_value("SELECT current_database()")
 puts "Rails #{Rails.version}, env=#{Rails.env}"
+puts "database adapter: #{connection.adapter_name}"
+puts "database config: #{db_config.name}, configured database: #{configured_database.inspect}"
+puts "connected database: #{actual_database.inspect}"
+abort "STOP: connected database does not match the configured test database" unless actual_database == configured_database
 puts "dust column: #{Atmosphere.columns_hash['dust'].sql_type}, default=#{Atmosphere.columns_hash['dust'].default.inspect}"
 puts "dust attribute type: #{Atmosphere.type_for_attribute('dust').class}"
 
@@ -359,6 +324,7 @@ RAW.each do |name, raw|
   probe(Atmosphere, raw, "increase_dust(0.1)")  { |a| a.increase_dust(0.1); a.dust }
   probe(Atmosphere, raw, "decrease_dust(0.1)")  { |a| a.decrease_dust(0.1); a.dust }
 end
+puts "\nPART A DONE"
 
 puts "\n=== PART B: legacy `store :dust, accessors: [...]` declared on the CURRENT column (not proof of historical behaviour) ==="
 legacy = nil
@@ -369,7 +335,7 @@ begin
     store :dust, accessors: [:concentration, :particle_size]
   end
   Object.const_set("LegacyDustProbe", legacy)
-rescue Exception => e
+rescue StandardError => e
   puts "PART B RAISED at class definition: #{e.class}: #{e.message[0, 300]}"
 end
 if legacy
@@ -379,7 +345,8 @@ if legacy
     probe(legacy, raw, "concentration accessor") { |a| a.concentration }
   end
 end
-puts "\nDONE"
+puts "\nPART B DONE"
+puts "\nREPRODUCTION DONE"
 ```
 
 ### Step 2 — Run it (no `-t`, no filters, no `db:*` tasks)
@@ -408,8 +375,18 @@ ORIG="$(find "$AT/projects/galaxyGame/tasks" -name '2026-12-13-HIGH-BUG-FIX-REST
   echo; echo "=== GIT: full messages for 9aff814 and ff6aeef ==="
   git -C "$GG" show --no-patch --format='%h %s%n%b' 9aff814 ff6aeef
   echo; echo "=== GIT: dust column in schema.rb before and at 9aff814 ==="
-  echo "--- 9aff814^ ---"; git -C "$GG" show 9aff814^:galaxy_game/db/schema.rb 2>&1 | grep -n "dust"
-  echo "--- 9aff814 ---";  git -C "$GG" show 9aff814:galaxy_game/db/schema.rb 2>&1 | grep -n "dust"
+  echo "--- 9aff814^ ---"
+  if git -C "$GG" cat-file -e '9aff814^:galaxy_game/db/schema.rb' 2>/dev/null; then
+    git -C "$GG" show '9aff814^:galaxy_game/db/schema.rb' | grep -n "dust" || echo "NO DUST LINE in 9aff814^ schema"
+  else
+    echo "MISSING COMMIT OR SCHEMA PATH: 9aff814^:galaxy_game/db/schema.rb"
+  fi
+  echo "--- 9aff814 ---"
+  if git -C "$GG" cat-file -e '9aff814:galaxy_game/db/schema.rb' 2>/dev/null; then
+    git -C "$GG" show '9aff814:galaxy_game/db/schema.rb' | grep -n "dust" || echo "NO DUST LINE in 9aff814 schema"
+  else
+    echo "MISSING COMMIT OR SCHEMA PATH: 9aff814:galaxy_game/db/schema.rb"
+  fi
   echo "--- commits touching dust in schema.rb ---"
   git -C "$GG" log --oneline -S"dust" -- galaxy_game/db/schema.rb
   echo; echo "=== BRANCH ==="
@@ -424,7 +401,10 @@ ORIG="$(find "$AT/projects/galaxyGame/tasks" -name '2026-12-13-HIGH-BUG-FIX-REST
   grep -rniw "dust" "$AT/projects/galaxyGame" --include=*.md | grep -wE "48|81" | cut -c1-300 | head -20
   echo "(end of 48/81 search)"
 } >> ~/scratch/dust-repro-output.txt 2>&1
-```
+
+# Record the final line count after all Step 3 evidence has been appended.
+wc -l ~/scratch/dust-repro-output.txt
+\`\`\`
 
 ### Step 4 — Confirm nothing leaked into the repo
 
@@ -437,15 +417,16 @@ Expected: both `... UNCHANGED` lines. The baseline already contains the pre-exis
 
 ### Step 5 — Handoff (chat)
 
-Report only: the path `~/scratch/dust-repro-output.txt`, the exit code, line count, the two Step 4 results, and one line saying whether Part A and Part B ran to `DONE`. Do **not** paste results into chat and do **not** draw conclusions or propose a fix.
+Report only: the path `~/scratch/dust-repro-output.txt`, the runner exit code, the final line count printed after Step 3, the two Step 4 results, the Step 0 lifecycle verification result, and whether the distinct `PART A DONE`, `PART B DONE`, and final `REPRODUCTION DONE` markers appear. Do **not** paste results into chat and do **not** draw conclusions or propose a fix.
 
 ---
 
 ## Acceptance Criteria
-- [ ] `~/scratch/dust-repro-output.txt` exists and ends Part A and Part B with `DONE`
+- [ ] `~/scratch/dust-repro-output.txt` exists and contains distinct `PART A DONE`, `PART B DONE`, and final `REPRODUCTION DONE` markers; do not treat the final marker alone as proof that both sections completed
 - [ ] For each of the 7 Part A cases: six result lines (deserialize, dust, concentration, concentration.to_f, increase_dust, decrease_dust), each a value or a `RAISED` line
 - [ ] Part B: two result lines per case (`dust` and `concentration accessor`, 14 total), or a single `PART B RAISED at class definition` line (that is valid evidence, not a failure)
 - [ ] The source of `increase_dust` / `decrease_dust` is printed, and the git, schema-history, branch, original-task and 48/81 sections are appended
+- [ ] The output records `Rails.env`, adapter, configured test database, and actual connected database; the script stops unless the environment is `test`, the adapter is PostgreSQL, and the connected database matches the configured test database
 - [ ] Step 4 shows both `UNCHANGED` lines; no files created or modified in the application repo; no `db:*` commands; no production command
 - [ ] No fix proposed and no application code edited
 
