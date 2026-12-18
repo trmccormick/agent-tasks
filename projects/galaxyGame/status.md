@@ -3,6 +3,9 @@
 
 > **NOTE**: Session narrative belongs in handoff docs, not here. This file is a fast snapshot only. Historical investigations below are not current task assignments; verify their relevance before acting.
 
+### Next-session reminder — 2026-12-18
+- **Promote the AccessPoint conversion-status investigation task tomorrow.** Qwen is unavailable/busy tonight, and it is late; defer the final readiness check and authorized promotion to the next session. The task is `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md`. Keep it in `drafts/` with `status: draft` until Qwen completes the authorized final-readiness workflow. This is a scheduling reminder, not authorization to implement the investigation's recommendation or make application changes.
+
 ### Current Snapshot (2026-12-09)
 
 - **Current development progression:** SPEC-04 is complete (galaxyGame 0e81666c, closed 2026-12-10); the StarSim output-contract spec series SPEC-01 to SPEC-04 is done, with three intentional failures standing until the generator fix. Next, finish the required StarSim stabilization work (owner selects the next piece); then complete the required equipment naming, blueprints, and operational data for the prototype; then run the HLT Prototype Rake after its hardware/manifest/fit gates are met. The Rake does not require the AI Manager. AI Manager work is later, when autonomous buildout selection is required.
