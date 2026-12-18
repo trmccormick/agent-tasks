@@ -6,29 +6,17 @@ Give this file to a planning or review agent at the start of a session, then tel
 
 ## Agent Terminology (Read First)
 
-Agents are described along **two independent dimensions**. Confusing them causes routing errors.
+Agent identity, model, runtime, access, and responsibility are separate facts. Do not infer one from another.
 
-**Dimension 1 — Access type** (where the agent runs):
-- **Web-based agents**: Browser-only access (Claude, Grok, Gemini, ChatGPT, Perplexity, Office 365 Copilot). No file system or git operations. **Cannot access private GitHub repositories.** For private repos, web-based agents can only review via uploaded/pasted content.
-- **Local agents**: Run via Ollama on this machine. Full repo read/write access.
-- **Premium agents (VS Code)**: GitHub Copilot in VS Code with local workspace access. Can read files from the local filesystem and perform git-aware reviews on private repos. Use for final review when the repo is private.
-- **Local models through Copilot**: Models like Haiku running via GitHub Copilot in VS Code have local filesystem access. They can read task files, templates, and guides directly from disk — no uploads needed. This is the recommended reviewer for private repos.
+**Confirm the actual session capabilities:** repository checkout and working-tree access, Git read/write permissions, terminal/command execution, test/runtime access, web access, and available subagents. A local model may or may not have shell/Git tools; a hosted agent may have repository connectors or only supplied-file access. Verify the target repository and revision before making repository claims.
 
-**Dimension 2 — Agent role** (what the agent does):
-- **Planning agent**: Decomposes work, drafts task files, coordinates reviews, curates status.md. Does NOT implement code.
-- **Review agent**: Assesses scope, clarity, architecture fit of task files or diffs. Returns GO/REVISE/STOP.
-- **Implementation agent**: Generates code, tests, commits based on approved task files.
+**Responsibilities are assigned per task and may overlap:**
+- **Planning/orchestration:** understand the objective, inspect context, decompose authorized work, dispatch bounded subagents when authorized, integrate results, and maintain task continuity.
+- **Implementation:** make scoped changes and run authorized verification.
+- **Review:** independently assess a specification or implementation against the required evidence.
+- **Research/verification:** answer bounded questions or independently check claims.
 
-**Correct usage examples:**
-- ✅ "web-based review agent" (Claude reviewing a draft)
-- ✅ "local planning agent" (Qwen drafting a task file)
-- ✅ "premium implementation agent" (GitHub Copilot writing code)
-- ❌ "web review agent" — ambiguous, could mean web-based OR web-development
-- ❌ "implementation agent" alone — doesn't specify access type
-
-**When dispatching:** Always specify both dimensions. E.g., "dispatch a web-based review agent" not just "send a review agent."
-
----
+A planning agent assigned orchestration should use eligible subagents for substantive bounded work rather than defaulting to doing everything itself. Same-model delegation is allowed when supported. Follow `rules/ORCHESTRATION.md` for delegation authority, work-package boundaries, concurrency, evidence, and synthesis. Follow `rules/TASK_REVIEW.md` for independent review; a subagent is not automatically an independent reviewer.
 
 ## Rules for the whole session
 
@@ -250,9 +238,9 @@ Qwen has been used in the following example modes; these are historical operatin
 **Key Session Pattern**: Keep planning sessions lean. Offload research to dedicated Qwen research sessions that produce `.md` artifacts. This maximizes token efficiency and creates reusable documentation.
 
 ---
-## Available Web-Based Agents and Pairing Strategy
+## Available Agents and Capability Evidence
 
-**For current list of available web-based agents, capabilities, and GitHub access status, see MODEL_SELECTION_GUIDE.md § "Available Web Models for Review Work".**
+The tables and model descriptions in this section are dated observations, not live capability guarantees or routing instructions. Use `MODEL_SELECTION_GUIDE.md` for advisory evaluation history, then confirm the exact tools, repository access, and available subagents in the current session. Current policy is capability-based; there is no fixed model/provider ladder.
 
 That guide is maintained as web model capabilities evolve and is the source of truth for:
 - Which agents have GitHub read access (currently: Claude, Grok, ChatGPT)
@@ -265,7 +253,7 @@ That guide is maintained as web model capabilities evolve and is the source of t
 - **Planning example**: One agent researches codebase patterns → another decomposes tasks → a repository-aware agent validates the result.
 - **Review example**: One agent drafts a task → another checks codebase accuracy → an independent reviewer assesses the revised task.
 
-**GitHub access by agent (current state):**
+**Historical access snapshot (not authoritative; re-check every session):**
 | Agent | GitHub Read | GitHub Write | Local File Access |
 |-------|:-----------:|:------------:|:-----------------:|
 | ChatGPT | ✅ | ✅ | ❌ |
@@ -277,16 +265,9 @@ That guide is maintained as web model capabilities evolve and is the source of t
 | GitHub Copilot (VS Code) | ✅ | ✅ | ✅ (local workspace) |
 | Local Ollama (Qwen) | ❌ | ❌ | ✅ (full local) |
 
-**Key distinction:** Only ChatGPT and GitHub Copilot can **write** to GitHub. Claude and Grok can only **read** public repos — they cannot commit, push, or create PRs.
+**Do not rely on this snapshot for current access.** Tool permissions and repository access can differ by account, connector, session, and runtime.
 
-**Quick guidance for planning agents**:
-- **Recommending a draft task review agent**: Consult MODEL_SELECTION_GUIDE.md table
-  - GitHub read-only reviewers (can inspect repos, cannot commit): Claude, Grok, ChatGPT
-  - GitHub write-capable (can commit/push/PR): ChatGPT only among free web agents
-  - Complex/long tasks: Gemini (long context, no GitHub access needed)
-  - Quick straightforward review: Office 365 Copilot (included with O365)
-  - Fallback: Check availability column in guide
-- **When recommending**: Mention which capability matters for this specific task (e.g., "Claude — can read GitHub repos to verify architecture patterns" vs "ChatGPT — can both read and write to GitHub")
+**Selection guidance:** Identify the evidence and capabilities required for the assignment, confirm candidate access in the current session, and recommend based on fit, independence, availability, reliability, cost, and coordination burden. Project-specific reviewer lineup and order belong in the project's `SESSION_GUIDANCE.md`.
 
 **Do not rely on this section for current capabilities** — MODEL_SELECTION_GUIDE.md is the maintained reference.
 
