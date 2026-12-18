@@ -128,6 +128,19 @@ Use the December 17, 2026 inventory and project README as starting evidence only
 
 The inventory also mentions `hydra_acda_portal` separately and asks whether it is a distinct architecture. Do not silently add it to the eight-app cohort or treat it as interchangeable with `hydra_acda_portal_public`. Determine its current ownership, deployment relationship, and active/retired status during cohort reconciliation. If it is a separate active application, report that evidence and propose a separate task; do not expand this task set without the human's direction.
 
+## App-specific draft tasks
+
+The following child tasks were created with this coordination plan. All remain drafts and must not be dispatched until Phase 0 confirms the cohort and the human completes the review/promotion workflow.
+
+- [Folklife — wiki and dependency baseline](2026-12-18-HIGH-DOCUMENTATION-FOLKLIFE-WIKI-AND-DEPENDENCY-BASELINE.md)
+- [PEC — wiki and dependency baseline](2026-12-18-MEDIUM-DOCUMENTATION-PEC-WIKI-AND-DEPENDENCY-BASELINE.md)
+- [WVCP / OnView — wiki and dependency baseline](2026-12-18-MEDIUM-DOCUMENTATION-WVCP-WIKI-AND-DEPENDENCY-BASELINE.md)
+- [Storer — wiki and dependency baseline](2026-12-18-HIGH-DOCUMENTATION-STORER-WIKI-AND-DEPENDENCY-BASELINE.md)
+- [Strother — wiki and dependency baseline](2026-12-18-MEDIUM-DOCUMENTATION-STROTHER-WIKI-AND-DEPENDENCY-BASELINE.md)
+- [ACDA — wiki and dependency baseline](2026-12-18-HIGH-DOCUMENTATION-ACDA-WIKI-AND-DEPENDENCY-BASELINE.md)
+- [USSWV — wiki and dependency baseline](2026-12-18-HIGH-DOCUMENTATION-USSWV-WIKI-AND-DEPENDENCY-BASELINE.md)
+- [ORCID / OpenReg — wiki and dependency baseline](2026-12-18-HIGH-DOCUMENTATION-ORCID-WIKI-AND-DEPENDENCY-BASELINE.md)
+
 ## Required phases
 
 ### Phase 0 — Reconcile the cohort and existing work
