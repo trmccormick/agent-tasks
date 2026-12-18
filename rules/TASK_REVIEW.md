@@ -32,13 +32,24 @@ The exact gates for a particular task may be stricter in the task or project gui
 ## 3. Independence and reviewer selection
 
 - The task creator normally does not count as an independent reviewer. The creator may revise the task in response to findings.
-- Select reviewers for relevant expertise, actual access, ability to inspect the required evidence, independence, availability, and risk coverage. Apply the established initial sequence: non-WVU/Samvera projects use Perplexity → Gemini; WVU/Samvera projects use Copilot → Perplexity → Gemini. Iterate the applicable sequence after substantive revisions until each required reviewer has issued GO and mandatory findings are resolved. Other reviewers may be added selectively when their expertise, access, or perspective would materially improve confidence. Optional candidates include Claude, Grok, GitHub Copilot models (including Haiku), and Qwen. They supplement rather than silently replace the preferred sequence; choose them based on the task and available capabilities, not as a mandatory lineup. The human may request an additional reviewer or an assignment-specific change.
+- Select reviewers for relevant expertise, actual access, ability to inspect the required evidence, independence, availability, and risk coverage. Determine repository-aware eligibility from the specific repository's visibility and the reviewer's actual access—not from a broad project label such as WVU or Samvera. Apply the established initial sequence: non-WVU/Samvera projects use Perplexity → Gemini; WVU/Samvera projects use Copilot → Perplexity → Gemini. Iterate the applicable sequence after substantive revisions until each required reviewer has issued GO and mandatory findings are resolved. Other reviewers may be added selectively when their expertise, access, or perspective would materially improve confidence. Optional candidates include Claude, Grok, GitHub Copilot models (including Haiku), and Qwen. They supplement rather than silently replace the preferred sequence; choose them based on the task and available capabilities, not as a mandatory lineup. The human may request an additional reviewer or an assignment-specific change.
 - Prefer distinct perspectives for specification/domain review and repository-aware verification when practical. One reviewer may cover both only when the evidence and independence requirements are genuinely met.
 - A delegated subagent or implementation participant does not count as an independent reviewer merely because it is a separate invocation.
 - If the creator must participate in a review due to availability constraints, disclose the overlap and ask the human how to handle it.
 - A project's `SESSION_GUIDANCE.md` may document an explicit variation or specialist reviewer, but must not silently contradict the standard lane sequences above. Optional reviewers such as Claude, Grok, GitHub Copilot models (including Haiku), or Qwen may be added when useful; they are not required on every task and do not replace the preferred reviewers unless the human explicitly directs that change.
 
 ## 4. Evidence and access
+
+### Repository visibility and Git-aware reviewer eligibility
+
+Repository visibility is a property of the individual application repository, not its project category or organization. Some WVU repositories (for example, the public `wvu_knapsack` Hyku setup) are open source; other WVU repositories are private. Most Samvera ecosystem work is open source, but verify the specific repository rather than assuming. Use these eligibility rules:
+
+- **Local Haiku and Qwen:** eligible for Git-aware review when the repository is present in the local checkout and the assigned agent can inspect it. This includes private repositories; local availability must still be confirmed.
+- **Claude, Grok, and ChatGPT:** eligible when the specific repository is public and accessible to that session, or when the session has authorized access to a private repository. Do not claim Git-aware review from a URL or supplied files alone.
+- **Any reviewer:** must be independent of the task creator and must identify the exact repository, branch/commit, and working-tree state or other evidence boundary inspected.
+
+If no independent reviewer can access the repository, use a local eligible reviewer or explicitly record that repository-aware verification remains outstanding. Do not treat attachment-only review as a substitute.
+
 
 Every review must identify:
 - The exact task path and revision reviewed.
@@ -47,7 +58,7 @@ Every review must identify:
 - Which claims were independently verified and which remain unverified.
 - Any access or tool limitation that affects the disposition.
 
-A supplied file, pasted excerpt, screenshot, or repository URL is not proof of live repository inspection. Attachment-only review can assess specification quality but cannot claim Git-aware verification. For private repositories, repository-aware review requires an actual checkout or equivalent direct access.
+A supplied file, pasted excerpt, screenshot, or repository URL is not proof of live repository inspection. Attachment-only review can assess specification quality but cannot claim Git-aware verification. Repository-aware review requires an actual checkout or equivalent direct access, whether the repository is public or private. Public repositories may be accessible to external reviewers; private repositories require authenticated access or a local checkout. Local Haiku and Qwen agents can perform Git-aware review when the relevant repository has been pulled locally and the assigned session can inspect that checkout. Claude, Grok, and ChatGPT can perform Git-aware review when the specific repository is public or they otherwise have authorized access. Do not assume all WVU repositories are private or all Samvera/WVU repositories are public; check the individual repository.
 
 Reviewers should cite concrete paths, symbols, commands, or task sections. Do not invent line numbers, file paths, test results, or repository state. If evidence cannot be inspected, say so and assess whether the gap is material.
 
