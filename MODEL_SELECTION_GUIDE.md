@@ -1,6 +1,6 @@
 # Model Selection Guide
 
-**Effective**: 2026-12-17 (Added Qwen-first execution strategy and agent execution transparency)  
+**Effective**: 2026-12-18 (Capability-based routing; historical evaluations retained)  
 **Status**: Advisory capability/evidence log — not a fixed routing policy
 
 ## Summary
@@ -9,42 +9,22 @@ This guide records observed model capabilities and dated review evidence to info
 
 ---
 
-## Qwen-First Execution Strategy
+## Capability-Based Selection (No Default Model)
 
-**Default execution model for routine technical work:** Dispatch to Qwen/Ollama as the first choice for bounded investigation, file inspection, mechanical changes, testing, and verification. This reduces premium-model consumption while preserving planning quality and independent review.
+There is no Qwen-first, Haiku-first, local-first, premium-first, free-first, or provider-first execution ladder. Select an agent or combination only after checking task requirements and actual session capabilities.
 
-### Work Categories That Default to Qwen
+Evaluate:
+- Required work: planning, research, implementation, review, synthesis, or verification.
+- Actual access to the relevant repository, files, terminal, tests, services, and external sources.
+- Relevant reasoning, coding, domain, and context capabilities.
+- Independence requirements and whether the agent has already created or changed the work.
+- Availability, urgency, reliability, cost, and the expected coordination/evidence-handoff burden.
 
-- **Repository exploration**: Inspect files, structure, dependencies, configuration
-- **File analysis**: Read and understand existing code, documentation, or configuration
-- **Comparative analysis**: Cross-repository comparisons, identify patterns or inconsistencies
-- **Git history**: Inspect commits, branches, diff relationships
-- **Technical research**: Investigate implementation approaches, library APIs, test results
-- **Mechanical file edits**: Targeted replacements, format updates, consistency fixes
-- **Test execution**: Run test suites, verify test results, interpret failures
-- **Routine verification**: Spot-check changes against requirements, confirm compliance
-- **Documentation maintenance**: Check consistency across files, identify gaps
-- **Task template compliance**: Verify adherence to established task formats and checklists
+The human selects top-level assignments. A human-authorized planning/orchestration agent may select and dispatch bounded subagents within that assignment under `rules/ORCHESTRATION.md`. Do not infer capability from a model name or historical table; confirm it in the current session.
 
-### When to Use Premium Models Instead
+### Dated Performance Evidence
 
-- **Difficult architectural or design decisions**: Complex trade-offs requiring deep reasoning
-- **High-risk or ambiguous problems**: Code requiring expert judgment (security, performance, compatibility)
-- **Independent review**: Obtain a distinct perspective or increased confidence on critical work
-- **Important synthesis and acceptance**: Final reasoning on completion, decision-making at workflow gates
-
-### Cost Awareness
-
-Premium-model budget is finite. When selecting execution:
-
-1. **Ask**: Does this work fit one of the Qwen-default categories above?
-2. **If yes**: Dispatch to Qwen/Ollama (unless Ollama is unavailable or cannot perform the work)
-3. **If no**: Use premium models only when genuine need exists
-4. **If unclear**: Err toward Qwen; premium budget is best preserved for work that actually requires it
-
-**Budget tracking**: Record the current premium-allowance usage and reset date. Use this as temporary operational context when making execution choices. Do not hardcode budget values into permanent workflow documents.
-
----
+Keep observed strengths, limitations, cost, latency, and task outcomes as dated evidence below. Treat each observation as provisional and task-specific, not as a standing routing instruction. Remove or relabel stale conclusions when runtime, model version, or access changes.
 
 ## Available Web Models for Review Work
 
