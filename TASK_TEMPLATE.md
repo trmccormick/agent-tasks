@@ -243,11 +243,12 @@ After review agent has returned assessment:
 
 ## Prerequisites — READ FIRST (Sequential Order)
 
-1. **Workflow**: `/path/to/agent-tasks/README.md` (EXECUTOR Role section)
-2. **Project Guide**: `/path/to/agent-tasks/projects/[project]/README.md`
-3. **This Task File**: Everything below
+1. **Workflow and universal rules**: `/path/to/agent-tasks/README.md` and `/path/to/agent-tasks/rules/GUARDRAILS.md`
+2. **Knowledge and task-specific rules**: `/path/to/agent-tasks/rules/WIKI.md`, the relevant project wiki pages, and `/path/to/agent-tasks/rules/TASK_REVIEW.md` or `rules/ORCHESTRATION.md` when applicable
+3. **Project Guide**: `/path/to/agent-tasks/projects/[project]/README.md` and `SESSION_GUIDANCE.md` when present
+4. **This Task File**: Read in full before moving it to active or taking action
 
-> Agent MUST read in this order. Do not skip. Synthesis report goes in chat BEFORE starting work.
+> Follow the project's required startup sequence. Create a synthesis report only when the task, project guidance, risk, or human handoff requires it; follow the specified checkpoint.
 
 ---
 
@@ -424,8 +425,7 @@ Confirming a command in an agent's own approval prompt counts as authorization o
 
 ## Implementation Steps
 
-> ⚠️ **BEFORE YOU START**: Complete Step 0 first. Then complete and post your STATUS SYNTHESIS REPORT.
-> Do not proceed to Step 1 until both are done and approved.
+> ⚠️ **BEFORE YOU START**: Read the task and complete Step 0. If this task requires a pre-implementation synthesis, complete it at the specified checkpoint before Step 1. Do not invent an additional approval gate.
 
 All agents: follow these steps exactly in order.
 - Do not skip steps or reorder them.
@@ -434,7 +434,7 @@ All agents: follow these steps exactly in order.
 
 ### Step 0 — Move task file to active/ and update status (MANDATORY FIRST STEP)
 
-This must be done before reading the task content, before synthesis, before any other action.
+After reading the task and confirming the dispatch, perform this lifecycle move before implementation. Do not move a task merely because it is approved; the human's dispatch authorizes the move.
 
 ```bash
 # From inside agent-tasks repo root:
@@ -481,7 +481,7 @@ end
 
 [Use the exact project-documented command(s) and environment from the project's SESSION_GUIDANCE.md. State the expected result and evidence to capture. Never assume Docker, Rails, RSpec, container names, working directories, or host commands; never fabricate test results.]
 
-### Step 4 — Synthesis Report (before committing anything)
+### Step 4 — Synthesis / Evidence Update (when required)
 
 ```
 SYNTHESIS REPORT
