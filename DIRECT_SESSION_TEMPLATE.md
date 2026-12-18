@@ -17,8 +17,10 @@ Use this template when the human is collaborating directly with the coding agent
 If this is a **fresh session**, read the following in the exact order specified by the project's session guidance:
 
 1. `<agent-tasks>/rules/GUARDRAILS.md`
-2. `<agent-tasks>/projects/<project>/README.md`
-3. `<agent-tasks>/projects/<project>/SESSION_GUIDANCE.md`
+2. `<agent-tasks>/rules/WIKI.md`
+3. `<agent-tasks>/rules/TASK_REVIEW.md` and/or `<agent-tasks>/rules/ORCHESTRATION.md` when the assignment involves formal review or subagent delegation
+4. `<agent-tasks>/projects/<project>/README.md`
+5. `<agent-tasks>/projects/<project>/SESSION_GUIDANCE.md`
 
 Then read the most recent relevant handoff for this project and agent. If the human names a specific handoff, use that one. Follow any additional or different startup sequence explicitly established by the project.
 
