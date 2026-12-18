@@ -52,14 +52,14 @@ LIFECYCLE: backlog → active → completed
   - New/untracked file: git add the source first, then git mv the source to the destination.
   - Never use plain mv or cp for task lifecycle moves.
   - Never leave stale copies in the source folder.
-  - Verify with: find agent-tasks/projects/galaxyGame/tasks -name "2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md"
+  - Verify with: find <agent-tasks>/projects/galaxyGame/tasks -name "2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md"
     Exactly ONE result should exist. Record this output in the synthesis/evidence report.
 
 READ FIRST (after Step 0), in this order:
   1. <agent-tasks>/rules/GUARDRAILS.md
   2. <agent-tasks>/projects/galaxyGame/README.md
   3. <agent-tasks>/projects/galaxyGame/SESSION_GUIDANCE.md (if the project has one)
-  4. If rails-8.1-compatibility is not current, read that folder's README.md and follow its dispatch/deployment sequence.
+  4. If drafts/rails-8.1-compatibility is not current, read that folder's README.md and follow its dispatch/deployment sequence.
   5. Read the project wiki/design pages linked by this task before acting. They hold durable design intent and technical context.
   6. The task file. It holds what is specific to this task; the files above hold standing rules and project knowledge.
 
@@ -177,12 +177,12 @@ Confirming a command in an agent's own approval prompt counts as authorization o
 ## Problem Statement
     Structures::AccessPoint.new: RuntimeError: Undeclared attribute type for enum 'conversion_status'
 
-`access_points` columns: id, name, size, position, access_type, lavatube_id, created_at, updated_at. The draft reports that `Structures::AccessPoint.new` raises this error on the Rails 8.1 compatibility branch. Treat the cause and whether this is an upgrade regression as unverified until the model, schema, history, and relevant Rails-version behavior have been inspected.
+`access_points` columns: id, name, size, position, access_type, lavatube_id, created_at, updated_at. The December 13 review reported that `Structures::AccessPoint.new` raises this error on the Rails 8.1 compatibility branch. Treat the cause and whether this is an upgrade regression as unverified until the model, schema, history, and relevant Rails-version behavior have been inspected.
 
 ## Scope
 **Read-only investigation and recommendation only. No implementation is authorized by this task.** Tracy makes the design choice.
 
-The canonical dispatch bootstrap labels the recipient "Implementation Agent" and the generic Review Gate contains implementation-task language. For this task, those are template-level conventions overridden by this explicit scope: do not edit application code, schema, migrations, tests, factories, fixtures, seeds, operational data, or configuration; do not perform data rewrites; do not implement either architectural alternative. The only deliverable is a written investigation report under `projects/galaxyGame/summaries/`. Repository inspection and read-only commands are permitted. Do not run tests or runtime experiments without separate human authorization. Generic implementation and test steps are N/A; the no-commit/no-push authorization boundary remains in force. Any commit may contain only the investigation report and requires reviewer GO plus Tracy's explicit authorization.
+The canonical dispatch bootstrap labels the recipient "Implementation Agent" and the generic Review Gate contains implementation-task language. For this task, those are template-level conventions overridden by this explicit scope: do not edit application code, schema, migrations, tests, factories, fixtures, seeds, operational data, or configuration; do not perform data rewrites; do not implement either architectural alternative. The only deliverable is a written investigation report under `projects/galaxyGame/summaries/`. Repository inspection and read-only commands are permitted. Do not run tests or runtime experiments without separate human authorization. Generic implementation and test steps are N/A; the no-commit/no-push authorization boundary remains in force. Any commit may contain only the investigation report and the task file's own lifecycle move and completion/handoff-field updates; no application-repository files are eligible. A commit requires reviewer GO plus Tracy's explicit authorization.
 
 ## Prerequisites and Assignment
 - **Prerequisites:** Read the GalaxyGame project README and `SESSION_GUIDANCE.md`, this Rails compatibility phase README, and the linked compatibility review summary before investigating. These provide standing context but do not replace direct evidence.
@@ -198,7 +198,7 @@ The following are starting leads, not an exhaustive file list. Verify paths and 
 | `galaxy_game/app/services/ai_manager/production_manager.rb` | Identify the receiver, reachability, and semantics of the `where(conversion_status: 'uncovered')` call | Read only |
 | `galaxy_game/app/services/manufacturing/construction/access_point_installation_service.rb` | Find initialization and writes | Read only |
 | `galaxy_game/app/services/manufacturing/construction/hangar_service.rb` | Check active and commented-out references | Read only |
-| `db/schema.rb` or `db/structure.sql`, plus relevant migrations | Establish checked-in schema and migration history for `access_points` | Read only |
+| `galaxy_game/db/schema.rb` or `galaxy_game/db/structure.sql`, plus relevant migrations | Establish checked-in schema and migration history for `access_points` | Read only |
 | Specs, factories, fixtures, seeds, controllers, views, serializers, API/JSON consumers, jobs, rake tasks, and data files | Find all direct and indirect consumers | Read only |
 | Git history, including `git log -S conversion_status` and `git show 0e81666c:...` | Establish historical behavior and whether the referenced revision exists | Read only |
 
@@ -211,7 +211,7 @@ The following are starting leads, not an exhaustive file list. Verify paths and 
 3. What is the exact receiver and relation/collection type for each `where(conversion_status: ...)` call? Is it reachable? Identify uses of enum-generated class scopes as well as instance predicates.
 4. Enumerate every direct `conversion_status` reference and enum-derived method/scope. Classify each as read, write, initialize, query, serialization/API exposure, validation/callback, or test/factory use; record path, line, and persistence requirement.
 5. Identify writes and initialization paths, including `new`/`create`, parameter assignment/mass assignment, service mutation, `save`/`update!`, and bang methods. Could a virtual attribute appear to save successfully while losing its value on reload?
-6. What behavior did the model have at historical revision `0e81666c`, if that revision exists? What is established about Rails 7.0 behavior, and what remains unverified? Do not switch branches. Historical source inspection is allowed; runtime tests are not.
+6. What behavior did the model have at historical revision `0e81666c`, if that revision exists? What is established about Rails 7.0 behavior, and what remains unverified? Inspect the application repository's `Gemfile.lock` history to establish which Rails versions were recorded and when. Do not switch branches. Historical source and Git-history inspection are allowed; runtime tests are not.
 7. Was a database column or migration ever present, removed, planned, or referenced? State whether the column list comes from checked-in schema, migration history, or another source. Do not imply that checked-in schema proves every deployed environment.
 8. What are the consequences of each representation for SQL querying, in-memory behavior, enum scopes, reloads, persistence, serialization, data defaults/backfill, API consumers, and compatibility with the Rails 8.2 target?
 
@@ -236,11 +236,11 @@ A persisted column supports SQL filtering and durable state, but requires a just
 The report may identify that the status is derivable, unused, or part of a dead code path as an investigative finding. This is not a third implementation option and does not authorize cleanup. The task ends with a recommendation between the two requested representations, or an explicit conclusion that evidence is insufficient.
 
 ## Investigation Procedure
-1. Confirm the authorized checkout's HEAD SHA and working-tree state with read-only Git commands. Compare with cited revisions; if different, do not switch branches or reset anything. Record the difference and investigate only the authorized checkout.
+1. In both the `agent-tasks` repository and the GalaxyGame application repository, record `git rev-parse HEAD` and `git status --short` from each repository root. Identify which SHA belongs to which repository. Compare the application checkout with cited revisions; if different, do not switch branches or reset anything. Investigate only the authorized checkouts and record any pre-existing changes without modifying them.
 2. Inspect the model and starting-lead files. Verify all paths, line references, enum values, and the `where` receiver rather than relying on draft descriptions.
-3. Search the entire application repository for `conversion_status` and enum-generated method/scope names found in the model. State exact search commands and scope. Include application code, specs, factories, fixtures, seeds, JSON/data files, views, controllers, serializers, jobs, and rake tasks. Record every match in a reference inventory with path, line, usage classification, and persistence requirement. Explain excluded generated/vendor/build paths.
+3. Search the entire application repository for `conversion_status` and enum-generated method/scope names found in the model. State exact search commands and scope. Include application code, specs, factories, fixtures, seeds, JSON/data files, views, controllers, serializers, jobs, and rake tasks. For every hit, identify its owning class; distinguish `Structures::AccessPoint` usage from same-named references owned by other classes, excluding or explicitly labeling unrelated hits. Record each relevant match in a reference inventory with path, line, usage classification, and persistence requirement. Also record any dynamic references you identify (including `send`, `public_send`, interpolated attribute names, and string keys in JSON/data files); state explicitly that text search/grep cannot rule out all dynamic references. Explain excluded generated/vendor/build paths.
 4. Inspect checked-in schema and relevant migration history. State the schema source and distinguish checked-in schema evidence from live database state, which is outside this task.
-5. Inspect relevant specs/factories, validations, callbacks, serialization methods, API/JSON consumers, and historical model source where available. Do not run tests or runtime checks.
+5. Inspect relevant specs/factories, validations, callbacks, serialization methods, API/JSON consumers, historical model source, and `Gemfile.lock` history where available. Do not run tests or runtime checks.
 6. Build a comparison matrix for both alternatives against the decision criteria. Tie each assessment to repository evidence, general framework behavior, or an explicitly unresolved question.
 7. Make one evidence-based recommendation if supported. Otherwise explain exactly what is missing and leave the decision unresolved. Identify any separate implementation task that would follow Tracy's decision; do not create or dispatch it.
 
@@ -251,7 +251,7 @@ This task authorizes no wiki, README, architecture-documentation, or application
 N/A — this is a read-only investigation and recommendation. There is no implementation, deployment, or development path in this task. Any implementation must be proposed in a separate task after Tracy's decision and explicit authorization.
 
 ## Implementation Steps
-N/A — no implementation is authorized. Follow the read-only Investigation Procedure below; do not edit application files, run tests, or perform runtime experiments without separate human authorization.
+N/A — no implementation is authorized. Follow the read-only Investigation Procedure above; do not edit application files, run tests, or perform runtime experiments without separate human authorization.
 
 ## Deliverable
 Create one Markdown investigation report in `projects/galaxyGame/summaries/` using the project naming convention. Include:
@@ -270,10 +270,10 @@ End with the exact line `Decision (Tracy): pending`.
 **This task ends at investigation and recommendation only.** Any implementation requires a separate task and explicit authorization. Do not change application code, schema, migrations, tests, factories, fixtures, seeds, data, or configuration.
 
 ## Acceptance Criteria
-- [ ] Repository HEAD and working-tree state are recorded; revision differences are explained without switching branches.
+- [ ] HEAD SHA and working-tree state are recorded separately for both the `agent-tasks` and GalaxyGame application repositories; revision differences and any pre-existing changes are explained without switching branches.
 - [ ] Checked-in schema source and relevant migration history are identified; live database state is not implied.
-- [ ] All `conversion_status` references and relevant enum-generated methods/scopes are inventoried with path, line, usage type, and persistence requirement; search commands and scope are recorded.
-- [ ] The `where` receiver, relation/collection semantics, and reachability are established or marked unresolved.
+- [ ] All relevant `conversion_status` references and enum-generated methods/scopes are inventoried with path, line, owning class, usage type, and persistence requirement; unrelated same-named references are excluded or labeled, dynamic references are recorded where identified, and search commands/scope limitations are stated.
+- [ ] The `where` receiver, relation/collection semantics, and reachability are established; if they remain unresolved, the report explains whether the gap prevents an evidence-based recommendation and records the unresolved point when investigation can continue.
 - [ ] Initialization, writes, reload/fresh-find behavior, bang methods, scopes, validations, callbacks, serialization/API exposure, specs, and factories are assessed or marked unresolved.
 - [ ] Both alternatives are compared against the stated criteria with evidence-based trade-offs.
 - [ ] The report makes one recommendation if supported, or explains why the decision remains unresolved.
@@ -285,13 +285,13 @@ End with the exact line `Decision (Tracy): pending`.
 Stop and report the exact blocker if:
 - The authorized checkout is unclear or repository state makes read-only findings unreliable.
 - Required evidence is unavailable without switching branches, modifying files, running tests, accessing a live database, or performing another unauthorized action.
-- The `where` receiver or relevant execution path cannot be established from source inspection.
+- The `where` receiver or relevant execution path cannot be established from source inspection **and** that gap prevents any evidence-based recommendation. If the receiver or execution path remains unresolved but the investigation can still support a bounded recommendation, record it as unresolved, explain the limitation, and continue.
 - A broader architectural issue materially changes this task's scope.
 
 Do not stop merely because a design decision is needed; making a recommendation is the intended deliverable. Record unresolved questions and request human guidance where appropriate.
 
 ## Commit Instructions
-No application changes are permitted. The only possible file eligible for a future commit is the investigation report in `projects/galaxyGame/summaries/`. Do not commit or push without reviewer GO and Tracy's explicit authorization for the specific operation. Host Git only; stage that exact report path only, never `git add .`. No new branches or pull requests.
+No application-repository changes are permitted. The only files eligible for a future commit are the investigation report in `projects/galaxyGame/summaries/` and this task file solely for its own lifecycle move and completion/handoff-field updates. No GalaxyGame application code, schema, migration, test, data, or configuration files may be committed. Do not commit or push without reviewer GO and Tracy's explicit authorization for the specific operation. Host Git only; stage that exact report path only, never `git add .`. No new branches or pull requests.
 
 ## Dependencies
 **Blocked by**: none. This read-only investigation does not depend on completion of the separate Atmosphere Dust repair.
