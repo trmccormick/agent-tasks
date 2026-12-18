@@ -11,7 +11,7 @@ Independent review catches unclear scope, unsafe assumptions, incomplete evidenc
 ## 2. Practical task-review sequence
 
 1. **Draft and curate knowledge.** Create or revise the task in the project's documented drafts location. Consult the project wiki first; move durable knowledge into the wiki and keep the task focused on bounded work still to be done.
-2. **Select independent reviewers.** Use the project-specific reviewer lineup and order in `SESSION_GUIDANCE.md`. Select by expertise, independence, actual access, availability, and evidence needs. Do not apply a global provider lineup.
+2. **Select independent reviewers.** Apply the standard initial sequence: non-WVU/Samvera projects use Perplexity followed by Gemini; WVU/Samvera projects use Copilot, then Perplexity, then Gemini. A project `SESSION_GUIDANCE.md` may document an explicit variation or specialist reviewer. Select by expertise, independence, actual access, availability, and evidence needs.
 3. **Review and iterate.** Reviewers identify the exact revision and evidence inspected, return GO/REVISE/STOP, and record actionable findings. The task creator normally incorporates findings rather than reviewing their own work. Re-review substantive revisions and track every material finding to disposition.
 4. **Verify repository facts.** When live codebase facts matter, arrange an independent repository-aware review with actual checkout or equivalent access. Attachment-only review is not Git-aware verification. If the repository cannot be inspected, document that evidence limitation.
 5. **Human final review.** The human reviews the revised task and consolidated findings and decides whether to authorize final readiness/promotion. Reviewer GO is not approval.
@@ -20,9 +20,14 @@ Independent review catches unclear scope, unsafe assumptions, incomplete evidenc
 
 Drafting and review of a later task may proceed while an already-dispatched task is being implemented. Preserve the project's documented task layout and do not accumulate approved tasks in `current/` without a dispatch plan.
 
-## 2.1 Project-specific reviewer configurations
+## 2.1 Standard reviewer sequences and project-specific configurations
 
-Reviewer sequence is project-specific, not global policy. For WVU/Samvera work, the user's current preferred initial sequence is Copilot first, then Perplexity, then Gemini, iterating among applicable reviewers until mandatory findings are resolved. The relevant project `SESSION_GUIDANCE.md` should carry this preference so planning agents see it at startup. Availability or task-specific evidence needs may require an explicitly reported adjustment.
+- **Non-WVU/Samvera projects:** Perplexity first, then Gemini. Iterate the sequence after substantive revisions until both reviewers have issued GO and all mandatory findings are resolved. Do not insert Copilot into this lane by default.
+- **WVU/Samvera projects:** Copilot first, then Perplexity, then Gemini. Iterate among the applicable reviewers until required findings are resolved and each required reviewer has issued GO.
+- **Repository-aware follow-up:** when live repository facts require separate verification, arrange the designated Git-aware review after the initial specification-review cycle has reached GO. This is an evidence responsibility, not a replacement for either initial reviewer.
+- A project `SESSION_GUIDANCE.md` may document an explicit variation or specialist reviewer. Any availability/access adjustment must be reported; do not silently reorder or skip a required reviewer.
+
+These are the established default lanes. The human may explicitly direct an assignment-specific adjustment.
 
 The following sections record reviewer configuration details and observed lessons. They do not override `rules/TASK_REVIEW.md`, and they must be revalidated when a provider, skill, runtime, or access mode changes.
 
@@ -109,11 +114,11 @@ Do not turn every reviewer preference into a global rule. Separate established r
 
 ## 6. Initial-cycle reviewer configurations and session requirements
 
-Reviewer lineup and order are project-specific and must be recorded in the relevant project's `SESSION_GUIDANCE.md`; this section documents reviewer configurations and lessons, not a global sequence. For WVU/Samvera work, the user's current preferred initial sequence is Copilot first, then Perplexity, then Gemini, iterating among applicable reviewers until required findings are resolved. Availability or task-specific evidence needs may require an explicitly reported adjustment. Reviewer-specific preparation supplements the shared review policy and should be maintained and evaluated alongside the written workflow.
+The standard initial sequences are defined in §2.1 above. Project `SESSION_GUIDANCE.md` files document explicit variations and specialist roles; they do not erase the default non-WVU/Samvera or WVU/Samvera lanes. Any adjustment for availability or evidence needs must be reported. Reviewer-specific preparation supplements the shared review policy and should be maintained and evaluated alongside the written workflow.
 
 ### Perplexity — Project reference configuration
 
-- Perplexity is one of the independent reviewers in the initial technical/specification cycle. It is commonly used early to challenge task structure, technical assumptions, completeness, acceptance criteria, and feasibility; it is not required to be the sole or invariably first reviewer.
+- Perplexity is the first independent reviewer in the standard non-WVU/Samvera initial cycle, followed by Gemini. It also participates after Copilot in the WVU/Samvera cycle. It challenges task structure, technical assumptions, completeness, acceptance criteria, and feasibility.
 - Its reviewer setup uses the configured Perplexity Project and its reference files. Treat this as a Project-level configuration, not as proof that a standalone `SKILL.md` is installed.
 - The Project references should support assessment of template fit, task completeness and clarity, scope, acceptance criteria, dependencies, technical assumptions, feasibility, documentation contradictions, and ambiguity.
 - Before each review, confirm the existing Perplexity session can access the current task package and its configured reference materials. Reusing an existing session does not prove that its references or attachments are current.
@@ -121,7 +126,7 @@ Reviewer lineup and order are project-specific and must be recorded in the relev
 
 ### Gemini — `draft-task-review` Skill
 
-- Gemini is an independent reviewer in the initial technical/specification cycle. It may review after Perplexity findings have been incorporated and participate in further iterations; the cycle continues as needed until GO and mandatory findings are resolved.
+- Gemini is the second independent reviewer in the standard non-WVU/Samvera initial cycle, following Perplexity. In WVU/Samvera work, Gemini follows Copilot and Perplexity. After substantive revisions, repeat the applicable sequence until required reviewers have issued GO and mandatory findings are resolved.
 - The reusable Skill is named `draft-task-review` and has a `SKILL.md` entry point with bundled references, including `TASK_TEMPLATE.md` and `REVIEW_AGENT_GUIDE.md`.
 - Those bundled references are procedural aids. They may be stale and must never silently replace the current root template or current project guide required in the review package.
 - The Skill's preflight must verify that the exact Gemini session can load the Skill and mandatory references. It must report what was loaded and pause if required material is unavailable or cannot be reconciled with the current shared source.
@@ -138,7 +143,7 @@ Reviewer lineup and order are project-specific and must be recorded in the relev
 Do not copy Copilot's exclusions wholesale into every agent skill. The useful change is **explicit role boundaries and evidence claims**, not making all reviewers technically narrow or forbidding all repository access.
 
 - **Perplexity Project reviewer:** its role is an independent non-repository-aware technical/specification review in the initial cycle. Keep its broader remit: task completeness, template fit, scope, dependencies, assumptions, feasibility, acceptance criteria, and ambiguity. It should clearly label attachment/supplied evidence and must not claim live repository verification.
-- **Gemini `draft-task-review` Skill:** retain its independent technical/specification and template-oriented role, including its preflight for current mandatory references. It participates in the same iterative initial cycle; do not impose a fixed position after another reviewer. Do not narrow it to Copilot's technical-only scope.
+- **Gemini `draft-task-review` Skill:** retain its independent technical/specification and template-oriented role, including its preflight for current mandatory references. It follows Perplexity in the standard non-WVU/Samvera cycle and follows Copilot and Perplexity in the WVU/Samvera cycle. Do not narrow it to Copilot's technical-only scope.
 - **Repository-aware final checker/local agents:** preserve their separate responsibility for live repository, Git, path, and implementation-evidence checks. Copilot's technical-only lane is complementary, not a replacement for those checks.
 - **Shared prompt practice:** state the reviewer's exact role, what evidence it can inspect, what it must not claim, required disposition/report structure, and read-only boundary in each dispatch. Require explicit labels for direct verification, supplied evidence, and unverified implementation-time questions. Keep one reviewer from being asked to certify facts outside its access or assigned remit.
 
