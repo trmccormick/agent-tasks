@@ -2,7 +2,7 @@
 
 > **Policy authority:** `rules/TASK_REVIEW.md` defines the canonical cross-project review requirements, independence, evidence, finding reconciliation, and readiness/promotion boundaries. This guide is the operational reviewer procedure and report format; it must not contradict that policy. Project-specific reviewer lineup and order belong in the project's `SESSION_GUIDANCE.md`.
 
-**Last Updated**: 2026-12-16  
+**Last Updated**: 2026-12-18  
 **Applies To**: Any agent performing planning, research, implementation, or review sessions  
 **Purpose**: Shared responsibilities, authority, and evidence standards
 
