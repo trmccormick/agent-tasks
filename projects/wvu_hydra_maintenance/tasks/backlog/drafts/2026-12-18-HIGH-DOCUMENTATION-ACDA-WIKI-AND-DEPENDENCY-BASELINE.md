@@ -13,7 +13,7 @@ local_worker_safe: true
 **This section is MANDATORY and NON-NEGOTIABLE. Do not edit, abbreviate, paraphrase, or summarize.**
 Agents receive this exact text as the startup contract. Every word matters.
 
-**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `WVU Hydra Maintenance — ACDA Portal Wiki and Dependency Baseline`, `wvu_hydra_maintenance`, `current` and `2026-12-18-HIGH-DOCUMENTATION-ACDA-WIKI-AND-DEPENDENCY-BASELINE.md` when drafting the task. Use `current` as the default `current`; use the exact existing workstream/phase folder only when its README defines the sequence. Preserve any documented project-specific layout. At dispatch, the only substitution is `<agent-tasks>`. Change nothing else.
+**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `WVU Hydra Maintenance — ACDA Portal Wiki and Dependency Baseline`, `wvu_hydra_maintenance`, `current` and `2026-12-18-HIGH-DOCUMENTATION-ACDA-WIKI-AND-DEPENDENCY-BASELINE` when drafting the task. Use `current` as the default `current`; use the exact existing workstream/phase folder only when its README defines the sequence. Preserve any documented project-specific layout. At dispatch, the only substitution is `<agent-tasks>`. Change nothing else.
 
 ```
 You are **Implementation Agent**.
