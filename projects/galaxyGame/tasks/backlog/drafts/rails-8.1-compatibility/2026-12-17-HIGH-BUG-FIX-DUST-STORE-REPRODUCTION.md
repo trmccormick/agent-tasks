@@ -13,7 +13,7 @@ local_worker_safe: true
 **This section is MANDATORY and NON-NEGOTIABLE. Do not edit, abbreviate, paraphrase, or summarize.**
 Agents receive this exact text as the startup contract. Every word matters.
 
-**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `GalaxyGame`, `galaxyGame`, `current` and `2026-12-17-HIGH-BUG-FIX-DUST-STORE-REPRODUCTION` when drafting the task. Use `current` as the default `current`; use the exact existing workstream/phase folder only when its README defines the sequence. Preserve any documented project-specific layout. At dispatch, the only substitution is `<agent-tasks>`. Change nothing else.
+**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `[project_name]`, `[project]`, `[BACKLOG_FOLDER]` and `[FILENAME]` when drafting the task. Use `current` as the default `[BACKLOG_FOLDER]`; use the exact existing workstream/phase folder only when its README defines the sequence. Preserve any documented project-specific layout. At dispatch, the only substitution is `<agent-tasks>`. Change nothing else.
 
 ```
 You are **Implementation Agent**.
@@ -150,9 +150,9 @@ After review agent has returned assessment:
 
 ## Context
 
-`projects/galaxyGame/tasks/active/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md` started on branch `upgrade/rails-8.2` and stopped after a baseline run whose reproduction produced no usable output (the script failed or its output was swallowed by `grep` filters). It reported conclusions that nothing visible supports. This task redoes only the reproduction, in one small step, and writes the raw results to a file for human and reviewer upload. **It changes no application code and decides nothing about the fix.**
+`projects/galaxyGame/tasks/active/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md` started on branch `upgrade/rails-8.2` and stopped after a baseline run whose reproduction produced no usable output (the script failed or its output was swallowed by `grep` filters). It reported conclusions that nothing visible supports. This task redoes only the reproduction, in one small step, and writes the raw results to a file for human and reviewer upload. **It changes no application code and decides nothing about the fix.** The output informs one later decision: whether that task should restore `store :dust` or add type guards.
 
-Background: `Atmosphere` (`galaxy_game/app/models/celestial_bodies/spheres/atmosphere.rb`) went from `store :dust` to `store_accessor :dust` in commit `9aff814`; the column is `t.json "dust", default: {}`. Commit `ff6aeef` is the earlier change touching the same line.
+Background (unverified leads until the output confirms them): `Atmosphere` (`galaxy_game/app/models/celestial_bodies/spheres/atmosphere.rb`) is reported to have gone from `store :dust` to `store_accessor :dust` in commit `9aff814`, with `ff6aeef` touching the same line earlier. The column is reported as `t.json "dust", default: {}`. Step 3 collects the git evidence.
 
 > If a doc doesn't exist for this area, do not create one. Flag the gap in the handoff instead.
 
@@ -164,7 +164,7 @@ Background: `Atmosphere` (`galaxy_game/app/models/celestial_bodies/spheres/atmos
 
 ⚠️ **GOTCHA 1**: Do not change the test or any other database.
 - ❌ Wrong: `db:create`, `db:migrate`, `db:schema:dump`, raw `INSERT`/`UPDATE`/`delete_all`
-- ✅ Right: read-only calls. Everything the script does must be in memory, or inside a transaction that is rolled back.
+- ✅ Right: read-only calls. The script builds records in memory with `instantiate` and runs every probe inside its own rolled-back transaction, in case a dust method saves.
 - Why: the previous run's `db:migrate` rewrote `galaxy_game/db/schema.rb` (Rails 8.1 dumper noise) on the upgrade branch.
 
 ⚠️ **GOTCHA 2**: Do not touch production.
@@ -232,8 +232,9 @@ We do not yet have observed evidence of what the `dust` attribute loads as, and 
 |---|---|
 | `~/scratch/dust_repro.rb` | the reproduction script (host copy) |
 | `~/scratch/dust-repro-output.txt` | raw output, the deliverable |
+| `~/scratch/baseline-status.txt`, `~/scratch/baseline-schema.md5` | pre-run repo baseline for Step 4 |
 
-### Reference Files — read but do not edit
+### Reference Files — read but do not edit (paths are unverified leads until read)
 | File | Why You Need It |
 |---|---|
 | `galaxy_game/app/models/celestial_bodies/spheres/atmosphere.rb` | the `store_accessor :dust` line |
@@ -254,7 +255,7 @@ We do not yet have observed evidence of what the `dust` attribute loads as, and 
 All agents: follow these steps exactly in order.
 - Do not skip steps or reorder them.
 - Do not proceed to the next step if the current step has not produced a clean result.
-- If the script errors, fix the script (not the app) and rerun once. If it still fails, STOP and report the exact error.
+- Script rule: write the script exactly as given. If it errors for a reason unrelated to the cases (a typo or syntax error), you may correct it once: keep the original as `~/scratch/dust_repro.rb`, save the fix as `~/scratch/dust_repro_v2.rb`, and append `diff -u` of the two to the output file. If it still fails, STOP and report the exact error.
 
 
 ### Step 0 — Move task file to active/ and update status (MANDATORY FIRST STEP)
@@ -285,13 +286,15 @@ Expected: exactly one result, at the `active/` path.
 > ❌ Do NOT use cp or plain mv — always git mv for tracked files.
 
 
-### Step 1 — Prepare the scratch folder and write the script
+### Step 1 — Record the baseline and write the script
 
 ```bash
 mkdir -p ~/scratch
+git -C ~/Documents/git/galaxyGame status --short > ~/scratch/baseline-status.txt
+md5 -q ~/Documents/git/galaxyGame/galaxy_game/db/schema.rb > ~/scratch/baseline-schema.md5
 ```
 
-Create `~/scratch/dust_repro.rb` with exactly this content (use a heredoc; do not paste it anywhere in the repo):
+Create `~/scratch/dust_repro.rb` with exactly this content. Use a quoted heredoc (`cat > ~/scratch/dust_repro.rb <<'RUBY'` ... `RUBY`) so the shell does not interpolate anything. Do not put the file in the repo.
 
 ```ruby
 require "json"
@@ -310,43 +313,68 @@ RAW = {
   "json_number"         => "0.4"
 }
 
-def show(label)
+# Value of a block, or the exception it raised.
+def plain(label)
   r = yield
   puts "  #{label}: #{r.class} #{r.inspect[0, 160]}"
-rescue Exception => e
+rescue StandardError => e
   puts "  #{label}: RAISED #{e.class}: #{e.message[0, 200]}"
 end
 
-puts "\n=== PART A: current model (store_accessor) ==="
-ActiveRecord::Base.transaction do
-  RAW.each do |name, raw|
-    puts "\n-- #{name} (raw=#{raw.inspect})"
-    loaded = nil
-    show("deserialize") { loaded = Atmosphere.type_for_attribute("dust").deserialize(raw) }
-    atm = Atmosphere.new
-    show("assign")      { atm.dust = loaded }
-    show("dust")        { atm.dust }
-    show("dust['concentration']")        { atm.dust['concentration'] }
-    show("dust['concentration'].to_f")   { atm.dust['concentration'].to_f }
-    show("increase_dust(0.1)")           { atm.increase_dust(0.1); atm.dust }
-    show("decrease_dust(0.1)")           { atm.decrease_dust(0.1); atm.dust }
+# One probe = a fresh record loaded the way ActiveRecord loads a row (instantiate),
+# run inside its own transaction that is always rolled back, so a save or a database
+# error in one probe cannot affect another.
+def probe(klass, raw, label)
+  ActiveRecord::Base.transaction(requires_new: true) do
+    begin
+      r = yield klass.instantiate("id" => 999_999, "dust" => raw)
+      puts "  #{label}: #{r.class} #{r.inspect[0, 160]}"
+    rescue StandardError => e
+      puts "  #{label}: RAISED #{e.class}: #{e.message[0, 200]}"
+    end
+    raise ActiveRecord::Rollback
   end
-  raise ActiveRecord::Rollback
 end
 
-puts "\n=== PART B: old behaviour (store :dust) on the same column ==="
+puts "\n=== SOURCE of increase_dust / decrease_dust (does either save?) ==="
+%i[increase_dust decrease_dust].each do |m|
+  begin
+    loc = Atmosphere.instance_method(m).source_location
+    puts "#{m}: #{loc.inspect}"
+    puts File.readlines(loc[0])[loc[1] - 1, 25].join if loc
+  rescue StandardError => e
+    puts "#{m}: RAISED #{e.class}: #{e.message[0, 200]}"
+  end
+end
+
+puts "\n=== PART A: current model (store_accessor), loaded via instantiate ==="
+RAW.each do |name, raw|
+  puts "\n-- #{name} (raw=#{raw.inspect})"
+  plain("deserialize")                          { Atmosphere.type_for_attribute("dust").deserialize(raw) }
+  probe(Atmosphere, raw, "dust")                { |a| a.dust }
+  probe(Atmosphere, raw, "dust['concentration']")      { |a| a.dust['concentration'] }
+  probe(Atmosphere, raw, "dust['concentration'].to_f") { |a| a.dust['concentration'].to_f }
+  probe(Atmosphere, raw, "increase_dust(0.1)")  { |a| a.increase_dust(0.1); a.dust }
+  probe(Atmosphere, raw, "decrease_dust(0.1)")  { |a| a.decrease_dust(0.1); a.dust }
+end
+
+puts "\n=== PART B: legacy `store :dust` declared on the CURRENT column (not proof of historical behaviour) ==="
+legacy = nil
 begin
-  Object.const_set("LegacyDustProbe", Class.new(ActiveRecord::Base) do
+  legacy = Class.new(ActiveRecord::Base) do
     self.table_name = "atmospheres"
     self.inheritance_column = nil
     store :dust
-  end)
+  end
+  Object.const_set("LegacyDustProbe", legacy)
+rescue Exception => e
+  puts "PART B RAISED at class definition: #{e.class}: #{e.message[0, 300]}"
+end
+if legacy
   RAW.each do |name, raw|
     puts "\n-- #{name}"
-    show("instantiate+dust") { LegacyDustProbe.instantiate("id" => 999_999, "dust" => raw).dust }
+    probe(legacy, raw, "dust") { |a| a.dust }
   end
-rescue Exception => e
-  puts "PART B RAISED while defining/using legacy probe: #{e.class}: #{e.message[0, 300]}"
 end
 puts "\nDONE"
 ```
@@ -360,51 +388,69 @@ echo "exit: $?"
 wc -l ~/scratch/dust-repro-output.txt
 ```
 
-If the output shows a connection error or a missing `atmospheres` table, STOP and report. Do not create or migrate anything.
+If the output shows a connection error or a missing `atmospheres` table, STOP and report. If every Part A probe raises `MissingAttributeError` (or a similar error from `instantiate` with partial attributes), STOP and report; do not change the approach on your own. Do not create or migrate anything.
 
 ### Step 3 — Append git and task-body facts to the same output file
 
+Set `AT` to the absolute path of the agent-tasks clone first, and use `"$AT"` in every command below (never type `<agent-tasks>` into the shell).
+
 ```bash
+AT="$HOME/Documents/git/agent-tasks"
+GG="$HOME/Documents/git/galaxyGame"
+ORIG="$AT/projects/galaxyGame/tasks/active/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md"
 {
   echo; echo "=== GIT: commits touching the dust store line ==="
-  git -C ~/Documents/git/galaxyGame log --oneline -S"store :dust" -- galaxy_game/app/models/celestial_bodies/spheres/atmosphere.rb
+  git -C "$GG" log --oneline -S"store :dust" -- galaxy_game/app/models/celestial_bodies/spheres/atmosphere.rb
   echo; echo "=== GIT: full messages for 9aff814 and ff6aeef ==="
-  git -C ~/Documents/git/galaxyGame show --no-patch --format='%h %s%n%b' 9aff814 ff6aeef
+  git -C "$GG" show --no-patch --format='%h %s%n%b' 9aff814 ff6aeef
+  echo; echo "=== GIT: dust column in schema.rb before and at 9aff814 ==="
+  echo "--- 9aff814^ ---"; git -C "$GG" show 9aff814^:galaxy_game/db/schema.rb 2>&1 | grep -n "dust"
+  echo "--- 9aff814 ---";  git -C "$GG" show 9aff814:galaxy_game/db/schema.rb 2>&1 | grep -n "dust"
+  echo "--- commits touching dust in schema.rb ---"
+  git -C "$GG" log --oneline -S"dust" -- galaxy_game/db/schema.rb
   echo; echo "=== BRANCH ==="
-  git -C ~/Documents/git/galaxyGame branch --show-current
-  echo; echo "=== ORIGINAL TASK: Problem Statement, Acceptance Criteria, Files Involved (verbatim) ==="
-  sed -n '/^## Problem Statement/,/^## Implementation Steps/p;/^## Acceptance Criteria/,/^## Stop Conditions/p' <agent-tasks>/projects/galaxyGame/tasks/active/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md
+  git -C "$GG" branch --show-current
+  echo; echo "=== ORIGINAL TASK: Problem Statement through Implementation Steps (verbatim) ==="
+  sed -n '/^## Problem Statement/,/^## Implementation Steps/p' "$ORIG" | grep -q . || echo "NOT FOUND: Problem Statement section"
+  sed -n '/^## Problem Statement/,/^## Implementation Steps/p' "$ORIG"
+  echo; echo "=== ORIGINAL TASK: Acceptance Criteria (verbatim) ==="
+  sed -n '/^## Acceptance Criteria/,/^## Stop Conditions/p' "$ORIG" | grep -q . || echo "NOT FOUND: Acceptance Criteria section"
+  sed -n '/^## Acceptance Criteria/,/^## Stop Conditions/p' "$ORIG"
   echo; echo "=== SOURCE OF THE '48 of 81' DUST COUNT (search only, no DB access) ==="
-  grep -rn -i "dust" <agent-tasks>/projects/galaxyGame --include=*.md | grep -E "\b48\b|\b81\b" | cut -c1-300 | head -20
+  grep -rniw "dust" "$AT/projects/galaxyGame" --include=*.md | grep -wE "48|81" | cut -c1-300 | head -20
+  echo "(end of 48/81 search)"
 } >> ~/scratch/dust-repro-output.txt 2>&1
 ```
 
 ### Step 4 — Confirm nothing leaked into the repo
 
 ```bash
-git -C ~/Documents/git/galaxyGame status --short
+git -C ~/Documents/git/galaxyGame status --short | diff - ~/scratch/baseline-status.txt && echo "STATUS UNCHANGED"
+test "$(md5 -q ~/Documents/git/galaxyGame/galaxy_game/db/schema.rb)" = "$(cat ~/scratch/baseline-schema.md5)" && echo "SCHEMA.RB UNCHANGED"
 ```
 
-Expected: only the pre-existing `galaxy_game/db/schema.rb` change (leave it alone; it is Rails 8.1 dumper noise and belongs to the upgrade branch). Anything else new: report it, do not delete it.
+Expected: both `... UNCHANGED` lines. The baseline already contains the pre-existing `galaxy_game/db/schema.rb` change (Rails 8.1 dumper noise; belongs to the upgrade branch; leave it). Any difference: report it, do not delete or revert anything.
 
 ### Step 5 — Handoff (chat)
 
-Report only: the path `~/scratch/dust-repro-output.txt`, the exit code, line count, and one line saying whether Part A and Part B both ran to `DONE`. Do **not** paste results into chat and do **not** draw conclusions or propose a fix.
+Report only: the path `~/scratch/dust-repro-output.txt`, the exit code, line count, the two Step 4 results, and one line saying whether Part A and Part B ran to `DONE`. Do **not** paste results into chat and do **not** draw conclusions or propose a fix.
 
 ---
 
 ## Acceptance Criteria
-- [ ] `~/scratch/dust-repro-output.txt` exists and contains a result line (a class and value, or `RAISED ...`) for every case in Part A and Part B, ending in `DONE`
-- [ ] The git, branch, original-task and 48/81 sections are appended
-- [ ] No files created or modified in the application repo; no `db:*` commands run; no production command run
-- [ ] `schema.rb` untouched by this task
+- [ ] `~/scratch/dust-repro-output.txt` exists and ends Part A and Part B with `DONE`
+- [ ] For each of the 7 Part A cases: six result lines (deserialize, dust, concentration, concentration.to_f, increase_dust, decrease_dust), each a value or a `RAISED` line
+- [ ] Part B: one `dust` result line per case (7), or a single `PART B RAISED at class definition` line (that is valid evidence, not a failure)
+- [ ] The source of `increase_dust` / `decrease_dust` is printed, and the git, schema-history, branch, original-task and 48/81 sections are appended
+- [ ] Step 4 shows both `UNCHANGED` lines; no files created or modified in the application repo; no `db:*` commands; no production command
 - [ ] No fix proposed and no application code edited
 
 ---
 
 ## Stop Conditions — escalate to user immediately if:
 - The test DB is missing, or `atmospheres` does not exist
-- The script fails twice after correction
+- Every Part A probe fails at `instantiate`
+- The script fails again after the one allowed correction
 - Any step seems to need a migration, a DB write, or production access
 - The result suggests anything beyond reproduction is needed (report it; do not act)
 
@@ -421,7 +467,7 @@ No commit for this task. It produces no repository changes. Do not commit or pus
 ## Cleanup (human, after the output file has been uploaded for review)
 
 ```bash
-rm -f ~/scratch/dust_repro.rb ~/scratch/dust-repro-output.txt
+rm -f ~/scratch/dust_repro.rb ~/scratch/dust_repro_v2.rb ~/scratch/dust-repro-output.txt ~/scratch/baseline-status.txt ~/scratch/baseline-schema.md5
 docker exec web rm -f /tmp/dust_repro.rb
 ```
 
@@ -435,12 +481,12 @@ docker exec web rm -f /tmp/dust_repro.rb
 ## Dependencies
 **Blocked by**: none
 **Blocks**: `2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md` (its implementation should wait for this evidence)
-**Related tasks**: `2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md`
+**Related tasks**: none
 
 ## Git Branch Setup and Development PR Path (required for every implementation task)
-Not an implementation task: no application files are edited, no branch is created, nothing is committed or pushed. Work happens on the existing checkout of `upgrade/rails-8.2`; record its current branch and HEAD in the output file.
+Not an implementation task: no application files are edited, no branch is created, nothing is committed or pushed. Work happens on the existing checkout of `upgrade/rails-8.2`; the output file records its current branch.
 
-## Workstream / Phase Context
+## Workstream / Phase Context (only when this task belongs to a documented phase)
 **Phase folder**: none
 **Phase README**: none
 **Phase integration branch**: none
