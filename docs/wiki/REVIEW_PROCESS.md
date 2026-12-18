@@ -156,7 +156,7 @@ Do not turn every reviewer preference into a global rule. Separate established r
 
 ## 6. Initial-cycle reviewer configurations and session requirements
 
-The initial independent technical/specification review cycle normally uses Perplexity and Gemini; add Copilot for WVU and Samvera work when available. Iterate among the applicable reviewers as needed until GO. Reviewer participation and order remain flexible according to task needs, availability, and the actual session. Reviewer-specific preparation supplements the shared review prompt and should be maintained and evaluated alongside the written workflow.
+Reviewer lineup and order are project-specific and must be recorded in the relevant project's `SESSION_GUIDANCE.md`; this section documents reviewer configurations and lessons, not a global sequence. For WVU/Samvera work, the user's current preferred initial sequence is Copilot first, then Perplexity, then Gemini, iterating among applicable reviewers until required findings are resolved. Availability or task-specific evidence needs may require an explicitly reported adjustment. Reviewer-specific preparation supplements the shared review policy and should be maintained and evaluated alongside the written workflow.
 
 ### Perplexity — Project reference configuration
 
