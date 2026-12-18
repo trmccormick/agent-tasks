@@ -25,7 +25,7 @@
 **This keeps you targeted and prevents scope creep.**
 
 ### Why This Matters
-The agent-tasks repository is the **continuity and coordination system**. It preserves current project context, decisions, actionable work, ownership, evidence, and next steps. It must help prevent lost details and stale or duplicate tasks. The project wiki is the long-lived source for design and technical knowledge; task files are thin execution records that link to it. Read the governing rules and the relevant task/handoff rather than assuming every legacy role section applies.
+The agent-tasks repository is the **continuity and coordination system**. It preserves current project context, decisions, actionable work, ownership, evidence, and next steps. It must help prevent lost details and stale or duplicate tasks. Every project repository has its wiki at `docs/wiki/`; the root project README links to `docs/wiki/README.md`, which also indexes other documentation kept under `docs/`. The wiki is the long-lived source for design and technical knowledge; task files are thin execution records that link to it. Read the governing rules and the relevant task/handoff rather than assuming every legacy role section applies.
 
 ---
 
@@ -40,7 +40,7 @@ The agent-tasks repository is the **continuity and coordination system**. It pre
 **Location**: Look inside the respective project's documentation folder.  
 **Scope**: Project baseline, session status, blockers, and domain-specific context.  
 **Ownership**: Project-specific (updated during each development session).  
-**Key File**: `status.md` — Living document tracking test baselines, completed work, in-progress tasks, and blockers.
+**Wiki entry point**: `docs/wiki/README.md` — required in every project repository, even when initially sparse. Session status and task progress belong in the project's designated task/handoff records unless project guidance explicitly establishes another current status file.
 
 ### Task Files (Shared Backlog Repository)
 
