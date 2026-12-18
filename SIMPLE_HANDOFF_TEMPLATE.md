@@ -25,7 +25,8 @@ READ FIRST:
 1) <agent-tasks>/README.md
 2) <agent-tasks>/rules/GUARDRAILS.md
 3) <agent-tasks>/rules/WIKI.md
-4) Read the task file in full, then move it to active/ and update status to active.
+4) If you are assigned as a reviewer, read `<agent-tasks>/rules/TASK_REVIEW.md`; if you are assigned to coordinate subagents, read `<agent-tasks>/rules/ORCHESTRATION.md`.
+5) Read the task file in full, then move it to active/ and update status to active.
 
 If the task, project guidance, risk, or human handoff requires a pre-implementation synthesis, create it at the specified location and wait at the specified checkpoint. Otherwise proceed within the task's authorization; do not add a universal synthesis gate.
 ```
@@ -113,14 +114,15 @@ If synthesis is required by the task or project guidance, create the report. Do 
 ```
 You are the Implementation Agent.
 
-Project: galaxy_game
+Project: example_project
 
-Task file (backlog): <agent-tasks>/projects/galaxy_game/tasks/backlog/2026-06-28-HIGH-FEATURE-CYCLER-HITCHHIKER-OPTIMIZATION.md
+Task file (backlog): <agent-tasks>/projects/example_project/tasks/backlog/2026-06-28-HIGH-FEATURE-EXAMPLE.md
 
 READ FIRST:
 1) <agent-tasks>/README.md
 2) <agent-tasks>/rules/GUARDRAILS.md
-3) The task file above, then move it to active/ and update status to active.
+3) <agent-tasks>/rules/WIKI.md
+4) Read the task file above in full, then move it to active/ and update status to active.
 
 If the task, project guidance, risk, or human handoff requires a pre-implementation synthesis, create it at the specified location and wait at the specified checkpoint. Otherwise proceed within the task's authorization; do not add a universal synthesis gate.
 ```
