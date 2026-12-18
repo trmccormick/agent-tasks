@@ -154,21 +154,21 @@ Confirming a command in an agent's own approval prompt counts as authorization o
 
 | You CAN do | You CANNOT do |
 |---|---|
-| Implement changes per task instructions | Commit/push/mark-complete without both conditions above |
-| Run tests and verify your changes locally | Assume reviewer GO is sufficient to proceed to commit |
-| Create synthesis and evidence artifacts | Proceed to the next task step if review disposition is REVISE or STOP |
-| Report results and request review | Override a reviewer's REVISE or STOP disposition |
+| Inspect repository files, schema, migrations, and Git history using read-only commands | Edit application, schema, migration, test, data, or configuration files |
+| Search and document findings; create the authorized investigation report | Run tests or runtime experiments without separate human authorization |
+| Record evidence, unresolved questions, and a recommendation | Commit/push or treat the report as implementation authorization |
+| Report results and request review | Proceed as though a REVISE or STOP disposition were GO |
 
 ### Review-Gate Workflow
 
-1. **Complete all implementation and verification steps** listed below this section
-2. **Create evidence artifacts** (test output, synthesis reports)
-3. **STOP** — save all evidence in the synthesis/evidence report. In chat, provide only the report path and a concise update stating: *"Implementation and verification are complete. Requesting reviewer assessment."* Do not paste the report or raw command output into chat.
-4. **Wait for reviewer disposition** (GO / REVISE / STOP)
-5. If **REVISE**: address the listed issues, re-test, return to step 3
-6. If **STOP**: do not proceed; await human guidance
-7. If **GO**: wait for an explicit human message that authorizes commit. Push needs a separate, later human message that authorizes push.
-8. Once **both** conditions are satisfied: proceed to Commit Instructions below
+1. Complete the read-only investigation procedure and prepare the required report; do not implement changes or run tests.
+2. Verify that the report contains the required evidence, limitations, comparison, and recommendation or unresolved conclusion.
+3. **STOP** — save the report at the specified summaries path. In chat, provide only the report path and a concise request for reviewer assessment; do not paste the report or raw command output into chat.
+4. **Wait for reviewer disposition** (GO / REVISE / STOP).
+5. If **REVISE**: address the report deficiencies within the read-only scope, then request another review. Do not expand scope or implement changes.
+6. If **STOP**: do not proceed; await human guidance.
+7. If **GO**: the investigation deliverable is accepted for Tracy's consideration. This does not authorize implementation, commit, or push.
+8. Any later commit of the report still requires Tracy's explicit authorization for that specific operation. Push requires separate, later explicit authorization.
 
 > **This checkpoint is NOT optional.** It applies to all implementation tasks regardless of size or perceived risk. The reviewer does not commit directly; only the human authorizes commits.
 
@@ -206,7 +206,7 @@ The following are starting leads, not an exhaustive file list. Verify paths and 
 **Implementation files:** None. All application files are reference-only.
 
 ## Investigation Questions
-1. What is the complete enum mapping in the current model? Verify every value and whether names such as `sealed` are actually present. Is `conversion_status` conceptually distinct from the existing `access_type` column, or was it intended to map to that field?
+1. What is the exact declaration path for `conversion_status` in the current model? Inspect the complete enum syntax and options, any `attribute :conversion_status, ...` declaration or other typed-attribute declaration, and any inherited superclass or included concern that may supply the attribute or enum behavior. Establish the complete enum mapping and verify every value, including whether names such as `sealed` are actually present. Is `conversion_status` conceptually distinct from the existing `access_type` column, or was it intended to map to that field? Distinguish verified application declarations from general Rails-version behavior; do not assume the same declaration behaves identically on Rails 7.0, 8.1, and 8.2.
 2. What does the status represent in the domain? Is it durable state that must survive fresh `find`, `reload`, process restart, or serialization round-trip, or is it derivable from other persisted data? Support the answer with evidence.
 3. What is the exact receiver and relation/collection type for each `where(conversion_status: ...)` call? Is it reachable? Identify uses of enum-generated class scopes as well as instance predicates.
 4. Enumerate every direct `conversion_status` reference and enum-derived method/scope. Classify each as read, write, initialize, query, serialization/API exposure, validation/callback, or test/factory use; record path, line, and persistence requirement.
@@ -243,6 +243,15 @@ The report may identify that the status is derivable, unused, or part of a dead 
 5. Inspect relevant specs/factories, validations, callbacks, serialization methods, API/JSON consumers, and historical model source where available. Do not run tests or runtime checks.
 6. Build a comparison matrix for both alternatives against the decision criteria. Tie each assessment to repository evidence, general framework behavior, or an explicitly unresolved question.
 7. Make one evidence-based recommendation if supported. Otherwise explain exactly what is missing and leave the decision unresolved. Identify any separate implementation task that would follow Tracy's decision; do not create or dispatch it.
+
+## Documentation
+This task authorizes no wiki, README, architecture-documentation, or application-documentation edits. Consult relevant existing documentation as an evidence source. Record any missing, stale, or contradictory documentation as a follow-up recommendation in the investigation report; do not modify documentation as part of this task.
+
+## Development and Review Path
+N/A — this is a read-only investigation and recommendation. There is no implementation, deployment, or development path in this task. Any implementation must be proposed in a separate task after Tracy's decision and explicit authorization.
+
+## Implementation Steps
+N/A — no implementation is authorized. Follow the read-only Investigation Procedure below; do not edit application files, run tests, or perform runtime experiments without separate human authorization.
 
 ## Deliverable
 Create one Markdown investigation report in `projects/galaxyGame/summaries/` using the project naming convention. Include:
@@ -333,6 +342,8 @@ No application changes are permitted. The only possible file eligible for a futu
 
 ### Change-scope confirmation
 No application, schema, migration, test, factory, fixture, seed, data, or configuration files were changed. No tests or runtime checks were run.
+
+Decision (Tracy): pending
 
 ## Handoff Summary
 *Filled in at end of session — one scannable line for next agent*
