@@ -194,13 +194,9 @@ tasks/backlog/drafts/ → (independent review) → (human final review + final-p
 
 The folder README is the authority for sequence. Do not infer sequence from folder names, filename dates, priority labels, or directory listing order. Do not create a workstream/phase folder merely to categorize one standalone task. A project may retain an established alternative layout when its own README or `SESSION_GUIDANCE.md` documents it; do not reorganize an existing project without owner approval.
 
-**Universal application branch model — `main` and `develop`:** This is the default for all application repositories going forward. `main` is the frozen, production-working branch; do not develop ordinary application work directly on it. `develop` is the shared integration branch and should remain close to `main`, containing accepted work intended for the next release. Each implementation task gets its own task-specific feature branch created from the live `develop` tip. Before editing application files, verify that both branches exist, inspect the repository's current branch and working tree, confirm the branch relationship, and verify the live `develop` starting SHA. Never implement directly on `develop` or `main`. If the repository does not yet have this branch model, or its actual branch/deployment state conflicts with it, stop and report the exact state; branch creation, migration, or deployment changes require an explicitly authorized setup/reconciliation task. Do not silently substitute another branch name. Preserve existing work: do not reset, clean, discard, overwrite, or stash changes to force branch creation. If existing commits or working-tree changes make a safe transition unclear, stop and report the exact Git state before proceeding.
+**Task-specific feature branch:** Every new implementation task uses its own feature branch in the application repository. If `develop` exists, create the task branch from the current `develop` tip. If `develop` does not exist and `main` is the only branch, create it from `main`. If multiple plausible base branches exist, or the repository's intended base is unclear, stop and ask the human. Do not require a repository to create `develop`, and do not impose a universal release model. Before editing, inspect the actual branches, current branch, working tree, and selected base SHA; preserve existing work and never implement directly on the base branch. The task and project `SESSION_GUIDANCE.md` define any established project-specific integration/release process. Do not commit, push, merge, or deploy without the required human authorization.
 
-**Task development, testing, and integration PR:** Implement and run the task's targeted local checks on its task-specific feature branch. When the task is complete and ready for integration/shared development testing, push the feature branch and open a pull request targeting `develop`. The PR is the review and testing handoff; include the feature branch, base/target branch, commits, validation performed, remaining test needs, and any development-VM steps. The development VM should use the project's `develop` integration branch for shared testing, subject to the documented deployment process. Do not directly update a shared development VM, merge the PR, or deploy without the required human/project authorization. Merge accepted task work into `develop` only through the approved PR process; do not merge task branches directly into `main`.
-
-**Production release PR:** When the accumulated work on `develop` is ready for production, open a separate release PR from `develop` into `main`. Review and test that release as a distinct step. Merge and production deployment require the established human/project authorization. Do not treat an individual feature PR into `develop` as production approval.
-
-**Documented release-model exception:** A repository may explicitly adopt a Samvera-style release-branch/tag workflow or another established upstream release model instead of the default `develop`-to-`main` release PR. Do not assume what that model is or impose it across repositories. The owner must choose it for the specific repository, and its project guidance must document the exact branch roles, feature-branch integration target, release branch/tag process, PR targets, and production handoff. Unless and until that exception is explicitly documented, use the default `main`/`develop` model above.
+**Branch field in task files:** The task should record the exact selected starting branch and the reason it is the correct base. A task author must verify the repository's branch state when drafting or finalizing the task. If that state changes before implementation, the executor rechecks it and asks when the correct base is no longer clear.
 
 **Local development/test data is disposable by default:** Local development and test databases, Fedora repositories, Solr indexes, caches, and similar generated environment data may be cleared, recreated, or reimported when needed. Do not require production-style backups, preservation, or restore procedures for data the project owner has identified as disposable. This permission applies only to the intended local development/test environment; it does not authorize destructive operations against production, staging, shared environments, or another person's data. It also does not override an explicit task restriction against stopping/recreating a running stack or modifying its volumes. Verify the target environment before destructive operations.
 
@@ -244,33 +240,9 @@ The folder README is the authority for sequence. Do not infer sequence from fold
 
 **Moving task files — correct method by location and source status:**
 
-**FINAL LOCAL SAFETY CHECK + PROMOTION (after human final approval):**
+**FINAL READINESS + PROMOTION:** Follow the canonical procedure in `rules/TASK_REVIEW.md` and the reusable final-promotion prompt. Required independent review coverage and the human's explicit final-pass handoff must be present. The final checker verifies evidence, completes supported checklist items (unchecked boxes alone are not blockers), corrects safe in-scope defects, and promotes the existing draft on PASS. If a genuine blocker remains, leave it in drafts and report the evidence gap.
 
-The task must receive complementary technical/specification and Git-aware/repository review coverage before promotion. These are distinct evidence responsibilities; one perspective does not substitute for the other. The number and lineup of reviewers are not fixed by public/private repository status or model name. Select available agents according to task risk, capabilities, actual access, and the need for independent perspectives. For private repositories, supplied files can support specification review but do not count as live Git verification; repository review requires an agent with checkout or equivalent direct repository access.
-
-The task creator normally does not participate in follow-up reviews. The creator may revise the draft in response to findings, but does not count as an independent reviewer. If availability makes creator participation unavoidable, disclose the overlap and obtain the human's direction. Prefer different agents for the technical and repository reviews when practical. Qwen may create, review, or revise tasks according to the assignment; it is not a required reviewer or required final checker.
-
-After required review coverage and the human's final review, the human authorizes this specific final check by sending the revised task to the designated final checker with the final-pass instruction. That handoff is approval to promote on PASS; no second approval is required. The designated final checker, using an environment with the required repository access, performs the final safety check and promotion. Prefer a checker other than the creator and prior reviewers when practical, but do not block the workflow solely because a different agent is unavailable.
-
-The final local planning agent must:
-- Independently verify every item in the task's Task Readiness Checklist against the task and actual repository evidence. The checker owns this checklist: mark each box complete when directly verified, even if the author left it unchecked. If a defect can be safely corrected within the task's existing scope, correct it and re-verify before checking the box. If an item genuinely remains failed or unverifiable, leave it unchecked, STOP, and keep the task in drafts.
-- Confirm the exact draft path, project repository, and intended destination from the task and project guidance.
-- Verify every concrete project-repository path cited as an existing file/directory against the current checkout. Distinguish verified paths from explicitly preliminary/conditional paths; correct inaccurate references in the task where justified by repository evidence.
-- Verify referenced project docs, dependencies, and any workstream README required for the destination. Do not invent paths or create a workstream folder.
-- Confirm the required technical/specification and Git-aware/repository review responsibilities have been covered and all mandatory findings are resolved. The human's final-pass handoff is the promotion authorization. If required review coverage, that handoff, or any mandatory readiness item is absent, STOP without moving or changing status.
-- Confirm the destination is `tasks/backlog/current/` by default, or the exact already-documented workstream/phase folder when applicable.
-- If every check passes, use `git mv` from drafts to the approved destination, then change YAML `status: draft` to `status: backlog`. Do not pause for another approval.
-- Verify the source is absent, destination exists, Git tracks the destination, and exactly one task file with that filename exists under the project's tasks tree. Report the verified paths and command evidence.
-- Do not dispatch implementation, modify application code, commit, or push unless separately authorized.
-
-```bash
-# After independent GO assessment and explicit human final approval:
-git mv projects/[project]/tasks/backlog/drafts/[FILENAME].md \\
-       projects/[project]/tasks/backlog/current/[FILENAME].md
-# For a documented workstream/phase, use that exact existing folder instead.
-# Then edit the moved file: status: draft → status: backlog
-find projects/[project]/tasks -name "[FILENAME].md"
-```
+**PROMOTION IS NOT DISPATCH:** Successful promotion moves the task into approved backlog with `status: backlog`. It does not authorize implementation, create a feature branch, or move the task to `active/`. The human separately dispatches the approved task; only then does the assigned implementation agent move it to `active/` and begin execution. Do not treat promotion and dispatch as automatically consecutive or infer dispatch from the final-pass handoff.
 
 **AGENT-ONLY moves (per explicit dispatch):**
 ```bash
@@ -678,15 +650,13 @@ The checklist and template index live in `prompts/README.md`. Review-specific pr
 
 ### MAG-2 — Human-Controlled Dispatch and Synthesis Authority
 
-**Tracy holds exclusive authority over task selection, agent dispatch, and material decision approval.** Planning and orchestrating agents may inspect repository state, synthesize evidence, identify blockers, and prepare routing recommendations. They may not autonomously select an agent, dispatch or re-dispatch work, broaden task scope, or approve decisions on behalf of the human.
+**The human retains exclusive authority over top-level task selection, assignment, material decisions, and consequential approvals.** An assigned planning agent may coordinate and dispatch bounded subagent work packages within the human-authorized assignment when the assignment or governing project/task instructions authorize planning/orchestration. This does not require a separate human dispatch for every subagent invocation.
 
-**Assigned agents execute only within the explicit authorization of the selected task file and applicable governance rules.** Reviewers verify work quality, recommend revisions, and escalate blockers; they do not make policy, architecture, priority, or acceptance-criteria decisions.
+The planner may select eligible subagents, sequence or parallelize disjoint work, and synthesize results only within the assigned objective and scope. It may not autonomously create unrelated work, broaden scope, change priorities or acceptance criteria, make reserved policy/architecture decisions, bypass required review, or authorize consequential actions. If orchestration authority is unclear, the planner asks the human before delegating.
 
-**Human approval gates are determined by action risk and authority boundary, not by agent identity, provider, or capability tier.** The following categories always require explicit human approval before execution: policy changes, architectural decisions, priority adjustments, scope modifications, acceptance-criteria changes, irreversible or hard-to-reverse actions, high blast-radius operations, sensitive data or access changes, external communications, material task exceptions, novel or low-confidence decisions, and production configuration or deployment changes.
+**Human approval gates are determined by action risk and authority boundary, not by agent identity, provider, or capability tier.** Policy changes, material architectural decisions, priority adjustments, scope or acceptance-criteria changes, irreversible or high-blast-radius actions, sensitive data/access changes, external communications, material task exceptions, and production configuration/deployment changes require explicit human approval before execution.
 
-**Synthesis iteration is optional for bounded, low-risk work only when no applicable governance rule, selected task file, project guidance, human decision gate, or risk profile requires independent review.** Existing specific gates, including Rule 17 — Synthesis Before Implementation, remain in force unless explicitly amended by a later human-approved rule.
-
-**Agents recommend; Tracy selects and dispatches; assigned agents execute.**
+Reviewers recommend; the human owns top-level authority and material approvals; planners coordinate only within delegated bounds; subagents execute only their bounded assignments. See `rules/ORCHESTRATION.md`.
 
 ### MAG-3 — Capability- and Availability-Based Agent Routing
 
@@ -708,9 +678,9 @@ The checklist and template index live in `prompts/README.md`. Review-specific pr
 
 **Each parallel workstream must have a bounded objective, clear ownership, defined inputs and outputs, and no overlapping write targets unless Tracy explicitly approves coordination.** A blocker does not authorize agents to stop unrelated work, duplicate another agent's assigned work, speculate about missing inputs, or silently change task scope.
 
-**Agents may identify dependencies, propose safe parallelization, and recommend sequencing — but may not independently dispatch parallel agents.** Tracy selects and dispatches under MAG-2. Agents must report blockers and escalate to Tracy when a required dependency is unclear, missing, materially ambiguous, or conflicts with a governance rule rather than manufacturing an answer.
+**An assigned planner/orchestrator may dispatch bounded parallel work packages within the authorization defined by MAG-2 and `rules/ORCHESTRATION.md`.** Work packages must have clear ownership, defined inputs/outputs, explicit dependencies and stop conditions, and non-overlapping write targets unless the human explicitly approves coordination. This authority does not permit top-level task dispatch or scope expansion outside the human-authorized assignment.
 
-**Synthesis and review remain proportionate to risk.** Routine independent low-risk work does not automatically require multi-agent synthesis; it is required only when task guidance, project guidance, a MAG-2 gate, or the risk profile requires it. This rule is consistent with MAG-1 (the selected task file is the execution contract; agents execute only within it and applicable governance rules) and MAG-3 (task requirements and constraints identified in the execution contract are the basis for eligibility and routing recommendations).
+**Synthesis and review remain proportionate to risk.** Routine independent low-risk work does not automatically require multi-agent synthesis; it is required only when task guidance, project guidance, a MAG-2 gate, or the risk profile requires it. Independent review must satisfy `rules/TASK_REVIEW.md`; subagent execution is not a substitute for independent review.
 
 ### MAG-5 — Agent Preferences as Guidance, Not Rules
 
