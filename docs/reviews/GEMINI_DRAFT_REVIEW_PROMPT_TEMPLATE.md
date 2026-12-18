@@ -11,19 +11,15 @@
 
 1. **Activate the installed skill in the assigned Gemini session.** The first instruction in every populated prompt must explicitly tell Gemini to activate `draft-task-review` and perform the assigned review.
 2. **Load the skill entry point and every mandatory reference.** Gemini must report what it actually loaded in that session. Do not infer successful activation from prior sessions or from the presence of a skill name in this prompt.
-3. **Verify current project-saved references independently of bundled skill copies.** For GalaxyGame, the required current references are:
-   - Root `TASK_TEMPLATE.md`
-   - `projects/galaxyGame/SESSION_GUIDANCE.md`
-   
-   Use the copies currently saved in the Gemini Project as the authoritative project-saved copies when that is the assigned review setup. Compare them with any copies bundled in `draft-task-review`. Do not assume the bundled copies are current.
-4. **Certify source revision.** The task attachment and both required project-saved references must be traceable to the stated agent-tasks source revision. If Gemini cannot establish the currency/source identity of a required reference, it must stop and identify exactly what is missing. It must not silently substitute an older bundled reference or proceed with an uncertified template review.
+3. **Use the skill's bundled workflow references as the working baseline.** Load and apply the `TASK_TEMPLATE.md` and `REVIEW_AGENT_GUIDE.md` references supplied by the installed `draft-task-review` skill. Report which copies were actually loaded. If the Gemini Project also exposes current Project-saved copies, consult them and treat them as authoritative where they differ. Do not require Git access, blob-SHA checks, or independent proof of reference-file currency when the session does not have repository access.
+4. **Handle unavailable Project-saved references transparently, without an unnecessary stop.** If a current Project-saved `TASK_TEMPLATE.md`, `REVIEW_AGENT_GUIDE.md`, or project `SESSION_GUIDANCE.md` cannot be accessed, say so in the preflight and proceed using the skill's bundled workflow references plus the complete task and supplied review history. Do not claim that inaccessible references were checked. Stop only if the skill itself or a mandatory skill reference cannot be loaded, or if the actual task draft is missing/incomplete.
 5. **The complete task draft MUST actually be supplied to Gemini.** A filename, repository path, commit SHA, or statement that an attachment is authoritative does not provide the task contents. Before sending the populated prompt, attach the exact revised task file or include its complete text in the prompt. If neither is present, Gemini must STOP. Do not expect Gemini to retrieve a private repository file from a path alone. Prior review reports and a revision summary are supplemental review history, not substitutes for the task itself.
-6. **Do not request duplicate reference attachments** when the assignment says the current Project-saved copies are the intended authoritative references. The task attachment is the authoritative task revision for that review. Prior review reports and a revision summary are supplemental review history, not substitutes for the current references.
-6. **No automatic review-sequence instruction.** Include a sequence requirement only when the human explicitly supplies one for this assignment. Do not assume Gemini needs or follows the Copilot/Perplexity sequence.
-7. **Respect the supplied access boundary.** Unless the assignment explicitly grants and verifies repository access, treat the task and review history as supplied evidence. Do not inspect the application repository, source files, Git state, local filesystem, database, or runtime environment. Do not claim repository or behavior verification.
-8. **Read-only review.** Do not edit tasks, create files, dispatch implementation, promote tasks, commit, push, or make decisions reserved for the human.
-9. **Reconcile prior findings independently.** When prior reports are supplied, assess each mandatory finding against the actual revised task. Do not accept the revision summary as proof and do not assume a prior review was correct. If a report is missing, state the limitation precisely.
-10. **Distinguish technical facts from repository-dependent assumptions.** General framework/language knowledge may be used. Clearly identify which claims are established technical facts and which require application-repository or runtime evidence unavailable in this review.
+6. **Avoid duplicate reference attachments.** Do not ask the user to reattach unchanged `TASK_TEMPLATE.md`, `REVIEW_AGENT_GUIDE.md`, or project guidance when the installed skill or Gemini Project already supplies them. Attach only the actual task draft and assignment-specific review history needed for this review.
+7. **No automatic review-sequence instruction.** Include a sequence requirement only when the human explicitly supplies one for this assignment. Do not assume Gemini needs or follows the Copilot/Perplexity sequence.
+8. **Respect the supplied access boundary.** Unless the assignment explicitly grants and verifies repository access, treat the task and review history as supplied evidence. Do not inspect the application repository, source files, Git state, local filesystem, database, or runtime environment. Do not claim repository or behavior verification.
+9. **Read-only review.** Do not edit tasks, create files, dispatch implementation, promote tasks, commit, push, or make decisions reserved for the human.
+10. **Reconcile prior findings independently.** When prior reports are supplied, assess each mandatory finding against the actual revised task. Do not accept the revision summary as proof and do not assume a prior review was correct. If a report is missing, state the limitation precisely.
+11. **Distinguish technical facts from repository-dependent assumptions.** General framework/language knowledge may be used. Clearly identify which claims are established technical facts and which require application-repository or runtime evidence unavailable in this review.
 
 ---
 
@@ -47,14 +43,11 @@ ASSIGNMENT
 
 - Activate the installed `draft-task-review` skill for this Gemini session.
 - Load its skill entry point and all mandatory references. Report the exact skill entry point and references successfully loaded.
-- Before reviewing, inspect the current Project-saved copies of:
-  - `TASK_TEMPLATE.md`
-  - [PROJECT GUIDE PATH; for GalaxyGame: `projects/galaxyGame/SESSION_GUIDANCE.md`]
-- Treat those current Project-saved copies as authoritative for this assignment.
-- Compare them with any corresponding copies bundled in the skill. Identify differences; do not assume bundled copies are current.
-- Confirm that the task and required current references correspond to agent-tasks source revision [FULL COMMIT SHA].
-- If you cannot access the skill, load a mandatory skill reference, or establish the currency/source identity of either required Project-saved reference, STOP. Report exactly what is missing or unverifiable. Do not silently substitute an older bundled copy and do not proceed with an uncertified template review.
-- No additional reference-file attachments are intended unless explicitly listed here: [NONE / LIST].
+- Load the skill's bundled `TASK_TEMPLATE.md` and `REVIEW_AGENT_GUIDE.md`; report exactly what was loaded.
+- If current Project-saved copies of those references or the applicable project `SESSION_GUIDANCE.md` are directly available in this Gemini Project, consult them and prefer them where they differ. Do not attempt Git/blob-SHA verification unless repository access is explicitly available.
+- If Project-saved copies are not accessible, disclose that limitation and proceed using the skill-bundled references. Do not stop solely because the Project-saved copies cannot be independently verified.
+- STOP only if the skill or a mandatory bundled skill reference cannot be loaded, or if the complete task attachment/text is missing.
+- No duplicate reference-file attachments are intended. Attach only the task and assignment-specific review history.
 
 2. REVIEW HISTORY — [PREVIOUS REVIEWER / ROUND]
 
@@ -113,13 +106,12 @@ Return the complete review in this chat using the following structure:
 ## 1. Skill and Reference Preflight
 - Skill activated:
 - Skill entry point and mandatory references loaded:
-- Current Project-saved TASK_TEMPLATE.md checked:
-- Current Project-saved project guide checked:
-- Bundled-reference comparison:
-- Source revision/currency established:
+- Bundled TASK_TEMPLATE.md and REVIEW_AGENT_GUIDE.md loaded:
+- Project-saved references accessible and checked (or explicitly unavailable):
+- Differences observed, if any:
 - Missing or unverifiable items:
 
-If a mandatory preflight item fails, STOP here and explain exactly what is missing. Do not issue a substantive GO.
+If the skill or a mandatory bundled skill reference cannot be loaded, STOP. If only Project-saved references are unavailable, disclose that limitation and proceed using the bundled skill references; do not issue a false claim that they were checked.
 
 ## 2. Disposition
 GO | REVISE | STOP
@@ -179,8 +171,8 @@ Do not claim to have saved a report or changed any repository file.
 - [ ] The populated prompt explicitly starts by telling Gemini to activate `draft-task-review`.
 - [ ] The exact task revision and agent-tasks source commit are identified.
 - [ ] The complete revised task file is actually attached or its full text is embedded in the prompt; a path/filename alone is not accepted.
-- [ ] The current Project-saved `TASK_TEMPLATE.md` and applicable project guide are available to Gemini.
-- [ ] The prompt requires comparison against bundled skill copies and a stop if currency cannot be established.
+- [ ] The installed skill and its mandatory bundled references are available to Gemini.
+- [ ] The prompt tells Gemini to use Project-saved references if directly accessible, but to disclose unavailability and proceed with bundled references rather than requiring Git/blob-SHA verification.
 - [ ] Prior reports and a finding-by-finding revision summary are included when reconciliation is requested.
 - [ ] No duplicate reference attachments are requested when Project-saved references are authoritative.
 - [ ] The task-specific review instructions are complete.
