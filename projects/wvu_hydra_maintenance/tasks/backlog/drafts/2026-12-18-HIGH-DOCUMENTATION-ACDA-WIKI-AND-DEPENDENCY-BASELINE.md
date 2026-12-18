@@ -19,26 +19,26 @@ Agents receive this exact text as the startup contract. Every word matters.
 You are **Implementation Agent**.
 
 Project: WVU Hydra Maintenance — ACDA Portal Wiki and Dependency Baseline
-Task: <agent-tasks>/projects/wvu_hydra_maintenance/tasks/backlog/current/2026-12-18-HIGH-DOCUMENTATION-ACDA-WIKI-AND-DEPENDENCY-BASELINE.md.md
+Task: <agent-tasks>/projects/wvu_hydra_maintenance/tasks/backlog/current/2026-12-18-HIGH-DOCUMENTATION-ACDA-WIKI-AND-DEPENDENCY-BASELINE.md
 
 STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
   Run from the agent-tasks repository root.
 
   1. Inspect the source Git state:
-       git status --short -- projects/wvu_hydra_maintenance/tasks/backlog/current/2026-12-18-HIGH-DOCUMENTATION-ACDA-WIKI-AND-DEPENDENCY-BASELINE.md.md
-       git ls-files --error-unmatch projects/wvu_hydra_maintenance/tasks/backlog/current/2026-12-18-HIGH-DOCUMENTATION-ACDA-WIKI-AND-DEPENDENCY-BASELINE.md.md
+       git status --short -- projects/wvu_hydra_maintenance/tasks/backlog/current/2026-12-18-HIGH-DOCUMENTATION-ACDA-WIKI-AND-DEPENDENCY-BASELINE.md
+       git ls-files --error-unmatch projects/wvu_hydra_maintenance/tasks/backlog/current/2026-12-18-HIGH-DOCUMENTATION-ACDA-WIKI-AND-DEPENDENCY-BASELINE.md
      If the source is not tracked, stage the source first:
-       git add projects/wvu_hydra_maintenance/tasks/backlog/current/2026-12-18-HIGH-DOCUMENTATION-ACDA-WIKI-AND-DEPENDENCY-BASELINE.md.md
+       git add projects/wvu_hydra_maintenance/tasks/backlog/current/2026-12-18-HIGH-DOCUMENTATION-ACDA-WIKI-AND-DEPENDENCY-BASELINE.md
      Preserve all pre-existing changes; do not discard or overwrite them.
 
   2. Move the task:
-       git mv projects/wvu_hydra_maintenance/tasks/backlog/current/2026-12-18-HIGH-DOCUMENTATION-ACDA-WIKI-AND-DEPENDENCY-BASELINE.md.md \
-              projects/wvu_hydra_maintenance/tasks/active/2026-12-18-HIGH-DOCUMENTATION-ACDA-WIKI-AND-DEPENDENCY-BASELINE.md.md
+       git mv projects/wvu_hydra_maintenance/tasks/backlog/current/2026-12-18-HIGH-DOCUMENTATION-ACDA-WIKI-AND-DEPENDENCY-BASELINE.md \
+              projects/wvu_hydra_maintenance/tasks/active/2026-12-18-HIGH-DOCUMENTATION-ACDA-WIKI-AND-DEPENDENCY-BASELINE.md
 
   3. Verify the move:
        git status --short
-       git ls-files --error-unmatch projects/wvu_hydra_maintenance/tasks/active/2026-12-18-HIGH-DOCUMENTATION-ACDA-WIKI-AND-DEPENDENCY-BASELINE.md.md
-       test ! -e projects/wvu_hydra_maintenance/tasks/backlog/current/2026-12-18-HIGH-DOCUMENTATION-ACDA-WIKI-AND-DEPENDENCY-BASELINE.md.md && test -f projects/wvu_hydra_maintenance/tasks/active/2026-12-18-HIGH-DOCUMENTATION-ACDA-WIKI-AND-DEPENDENCY-BASELINE.md.md
+       git ls-files --error-unmatch projects/wvu_hydra_maintenance/tasks/active/2026-12-18-HIGH-DOCUMENTATION-ACDA-WIKI-AND-DEPENDENCY-BASELINE.md
+       test ! -e projects/wvu_hydra_maintenance/tasks/backlog/current/2026-12-18-HIGH-DOCUMENTATION-ACDA-WIKI-AND-DEPENDENCY-BASELINE.md && test -f projects/wvu_hydra_maintenance/tasks/active/2026-12-18-HIGH-DOCUMENTATION-ACDA-WIKI-AND-DEPENDENCY-BASELINE.md
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
   4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
@@ -52,7 +52,7 @@ LIFECYCLE: backlog → active → completed
   - New/untracked file: git add the source first, then git mv the source to the destination.
   - Never use plain mv or cp for task lifecycle moves.
   - Never leave stale copies in the source folder.
-  - Verify with: find <agent-tasks>/projects/wvu_hydra_maintenance/tasks -name "2026-12-18-HIGH-DOCUMENTATION-ACDA-WIKI-AND-DEPENDENCY-BASELINE.md.md"
+  - Verify with: find <agent-tasks>/projects/wvu_hydra_maintenance/tasks -name "2026-12-18-HIGH-DOCUMENTATION-ACDA-WIKI-AND-DEPENDENCY-BASELINE.md"
     Exactly ONE result should exist. Record this output in the synthesis/evidence report.
 
 READ FIRST (after Step 0), in this order:
