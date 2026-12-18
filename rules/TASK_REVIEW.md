@@ -3,7 +3,7 @@
 **Status:** Canonical cross-project policy  
 **Scope:** Specification reviews, repository-aware reviews, finding reconciliation, and final readiness/promotion checks for formal tasks.
 
-This file defines what a task review must establish. The practical sequence, examples, reviewer prompts, package handling, and report formats live in `docs/wiki/REVIEW_PROCESS.md` and `docs/reviews/`. Project-specific reviewer preferences and order belong in the relevant project's `SESSION_GUIDANCE.md`.
+This file defines what a task review must establish. The practical sequence, examples, reviewer prompts, package handling, and report formats live in `docs/wiki/REVIEW_PROCESS.md` and `docs/reviews/`. The standard initial reviewer sequence for non-WVU/Samvera projects is Perplexity followed by Gemini, iterating the sequence as needed until both have reached GO and mandatory findings are resolved. WVU/Samvera work uses its separate configured sequence: Copilot, then Perplexity, then Gemini. Project `SESSION_GUIDANCE.md` may specify a documented project-specific variation; the human may explicitly direct an assignment-specific adjustment.
 
 ## 1. Review purpose and authority
 
@@ -32,11 +32,11 @@ The exact gates for a particular task may be stricter in the task or project gui
 ## 3. Independence and reviewer selection
 
 - The task creator normally does not count as an independent reviewer. The creator may revise the task in response to findings.
-- Select reviewers for relevant expertise, actual access, ability to inspect the required evidence, independence, availability, and risk coverage—not model identity or a universal provider lineup.
+- Select reviewers for relevant expertise, actual access, ability to inspect the required evidence, independence, availability, and risk coverage. Apply the established initial sequence: non-WVU/Samvera projects use Perplexity → Gemini; WVU/Samvera projects use Copilot → Perplexity → Gemini. Iterate the applicable sequence after substantive revisions until each required reviewer has issued GO and mandatory findings are resolved. Do not add optional reviewers or change the order without a documented project-specific rule or explicit human direction.
 - Prefer distinct perspectives for specification/domain review and repository-aware verification when practical. One reviewer may cover both only when the evidence and independence requirements are genuinely met.
 - A delegated subagent or implementation participant does not count as an independent reviewer merely because it is a separate invocation.
 - If the creator must participate in a review due to availability constraints, disclose the overlap and ask the human how to handle it.
-- Reviewer order and optional specialist reviewers are project-specific and belong in `SESSION_GUIDANCE.md`, not in this global policy.
+- A project's `SESSION_GUIDANCE.md` may document an explicit variation or specialist reviewer, but must not silently contradict the standard lane sequences above. The human may direct an assignment-specific change.
 
 ## 4. Evidence and access
 
