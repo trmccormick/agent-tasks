@@ -1,6 +1,6 @@
 # USSWV Hydra Head — Project Status
 
-**Last updated:** 2026-12-17  
+**Last updated:** 2026-12-17 — GitHub branch normalization complete; VM/DevOps follow-up remains for 2026-12-18. See `handoffs/chatgpt-free-web/2026-12-17-PLANNING-CLOSEOUT.md`.  
 **Application repository:** `wvulibraries/hydra-usswv`  
 **Tracking repository:** `trmccormick/agent-tasks`  
 **Current scope:** Limited maintenance of the legacy USSWV Hydra Head pending migration to WVU Knapsack (Hyku).
