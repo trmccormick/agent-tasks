@@ -12,8 +12,7 @@ Hydra Folklife is a legacy WVU Hydra Head being maintained temporarily while col
 
 ## Current snapshot
 
-- **Active implementation task:** None in `tasks/active/`.
-- **Current priority:** Ruby/runtime alignment task in `tasks/backlog/current/` awaiting human dispatch.
+- **Ruby/runtime alignment task:** Lifecycle is conflicted. Two copies exist in `tasks/active/` (`status: active`) and `tasks/backlog/current/` (`status: backlog`); their Progress / Resume blocks still describe draft-only work. Do not dispatch, move, delete, or overwrite either copy until Tracy/planning owner reconciles the duplicate.
 - **Import status (2026-12-17):** Imports are currently reported broken. The earlier 2026-12-16 manual check reached the confirmation prompt but did not establish a successful end-to-end import of actual MFCS export data. Do not rely on the earlier “fully functional” wording as current verification.
 - **Solr/staging:** A Folklife-vs-PEC classpath discrepancy was identified (`extraction` and `analysis-extras` JARs absent from Folklife). The user-reported runtime-alignment changes remain uncommitted for inspection; DevOps staging deployment and Fedora image refresh are pending.
 - **Next decision:** Determine whether import repair is needed given MFCS retirement and the migration/preservation plan before spending further effort.
