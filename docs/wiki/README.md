@@ -1,19 +1,25 @@
-# Agent Tasks Documentation Wiki
+# Project Documentation Index and Wiki
 
-This directory is the durable, cross-project knowledge base for the shared agent-tasks workspace.
+This file is the required index and entry point for the project's documentation. The wiki lives in this directory (`docs/wiki/`) in every project repository. Keep other substantial documentation in the surrounding `docs/` directory so project documentation remains together. The repository-root `README.md` must link here.
 
 ## Purpose
 
 Record verified knowledge and reusable lessons discovered while coordinating work across projects. The wiki complements, rather than replaces, operational guides, task templates, guardrails, project-specific documentation, and handoffs.
 
-## Topics
+## Documentation outside the wiki
+
+Add links below to substantial project documentation stored under `docs/` but outside `docs/wiki/` (for example architecture decision records, runbooks, design specifications, API references, migration plans, and operational procedures). Keep the root project `README.md` pointed at this index rather than duplicating a long documentation catalog there.
+
+- [Other project documentation](../) — browse the surrounding `docs/` directory for material not maintained as wiki pages.
+
+## Wiki topics
 
 - [Canonical task review policy](../../rules/TASK_REVIEW.md) — review stages, independence, evidence standards, finding reconciliation, and readiness/promotion boundaries.
 - [Canonical agent orchestration policy](../../rules/ORCHESTRATION.md) — bounded planner delegation, same-model subagents, parallel work, synthesis, and human authority.
 - [Review process and lessons](REVIEW_PROCESS.md) — independent review lifecycle, final-readiness ownership, human authorization, draft-to-backlog promotion procedure, evidence/access practices, and recurring lessons.
 - [Git branching and integration workflows](GIT_BRANCHING_AND_INTEGRATION.md) — choosing task base branches, normal feature work, critical hotfixes, security-alert coverage, and safe propagation across divergent branches.
 
-## How to maintain this wiki
+## How to maintain this documentation index and wiki
 
 - Add lessons when they are likely to recur across projects or reviewers.
 - Explain the observed problem, why it matters, and the prevention or response that worked.
@@ -23,4 +29,4 @@ Record verified knowledge and reusable lessons discovered while coordinating wor
 - Revisit entries when later experience changes or supersedes them. Prefer consolidating lessons over accumulating repetitive notes.
 - Do not treat a single incident as a universal rule without evidence or an explicit human decision.
 
-The wiki is part of normal agent-tasks documentation and should be consulted during relevant planning, review-workflow changes, and session closeout.
+This index must exist even when the wiki is initially sparse. Update it whenever wiki pages or other `docs/` resources are added, renamed, moved, or retired. The repository-root `README.md` must retain a link to this index. Consult the wiki during relevant planning, review, implementation, and session closeout.
