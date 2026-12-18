@@ -1,5 +1,5 @@
 # Galaxy Game — Project Status & Task Tracking
-**Last Updated:** 2026-12-16 — native JSON column serialization task closeout recorded; see the session log below. The Current Snapshot dated 2026-12-09 remains historical and has not been reconciled with later project decisions.
+**Last Updated:** 2026-12-17 — planning closeout recorded at `handoffs/chatgpt-free-web/2026-12-17-PLANNING-CLOSEOUT.md`. AccessPoint final-readiness/promotion is deferred to 2026-12-18; the historical Current Snapshot dated 2026-12-09 remains unreconciled.
 
 > **NOTE**: Session narrative belongs in handoff docs, not here. This file is a fast snapshot only. Historical investigations below are not current task assignments; verify their relevance before acting.
 
