@@ -4,6 +4,8 @@ Shared inventory, cross-application maintenance findings, and reusable operation
 
 ## Current Status (2026-12-17)
 
+**Session closeout:** See `handoffs/chatgpt-free-web/2026-12-17-PLANNING-CLOSEOUT.md` for today's cross-application decisions, draft task inventory, sequencing, and next actions.
+
 **Scope Clarified:** 8 active, non-migrated Hydra applications identified (all others have been redirected to Hyku):
 - **wvfolklife.lib.wvu.edu** (hydra_folklife) — reference implementation
 - **pec.lib.wvu.edu** (hydra-pec)
