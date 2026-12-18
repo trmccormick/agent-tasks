@@ -1,6 +1,6 @@
 # Hydra Folklife — Project Status
 
-**Last updated:** 2026-12-16  
+**Last updated:** 2026-12-17 — see `handoffs/chatgpt-free-web/2026-12-17-PLANNING-CLOSEOUT.md` for current Solr/staging/import disposition.  
 **Project:** `hydra_folklife`  
 **Project repository:** `trmccormick/agent-tasks`
 
