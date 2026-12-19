@@ -21,3 +21,14 @@ Project workspace for the WVU Hydra ORCID application (openreg.lib.wvu.edu).
 ## Scope
 
 ORCID is a legacy WVU Hydra Head maintained as needed for service continuity and migration support to WVU Knapsack (Hyku). Preserve its existing hybrid metadata-and-media behavior. Keep maintenance bounded; do not import architecture or dependencies from sibling applications without evidence that ORCID requires them.
+
+
+## Branch workflow
+
+ORCID follows the shared WVU Hydra branch workflow:
+
+- `main`: stable, release-ready Rails 7 baseline.
+- `develop`: ongoing integration branch; task-specific feature branches start from its verified tip.
+- `rails5-deprecated`: preserved Rails 5 history, not a development target.
+
+Reviewed feature branches merge into `develop`. Test the integrated state on `develop`; merge `develop` into `main` only after it is tested and release-ready. The current ORCID branch mapping remains pending execution: `main` → `rails5-deprecated`, `rails7_upgrade` → `main`, and `feature/orcid-ruby-and-fedora7-alignment` → `develop`.
