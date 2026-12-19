@@ -22,6 +22,20 @@ Shared inventory, cross-application maintenance findings, and reusable operation
 
 **Next Action:** Approve Phase 1–2 work (remove version declarations, validate reference apps).
 
+## Documentation and Tracking Boundaries
+
+This project is the shared WVU Hydra maintenance and setup knowledge base. Keep reusable, cross-application documentation here, including backend setup, Ruby/Rails runtime conventions, shared gems and dependency guidance, Fedora, Solr, Docker/Compose, deployment conventions, and common maintenance procedures.
+
+**Each application retains its own project directory and independent task tracking** under `projects/<repository-name>/`. That application directory owns its `SESSION_GUIDANCE.md`, application-specific wiki and operational knowledge, task lifecycle folders, review history, implementation progress, outstanding issues, and completion records. Do not put an application's individual work queue in this shared project.
+
+Application projects should reference shared setup documentation rather than copy it. Keep application-specific differences, exceptions, and verified configuration in the individual application project.
+
+### Repository and project-folder naming
+
+For WVU Hydra application repositories being renamed, replace underscores with hyphens in the repository name. The matching `agent-tasks` project directory must use **exactly the same name** as the Git repository. For example, repository `hydra_orcid` becomes `hydra-orcid`, and its tracking directory becomes `projects/hydra-orcid/`.
+
+Apply this consistently when each repository is renamed. Update the corresponding project directory and all task paths, indexes, links, and references together; preserve existing task content, review history, and Git history. Do not rename the shared maintenance coordination project merely because its current directory name contains underscores: it is not an application repository being renamed under this convention.
+
 ## Scope
 
 - Track shared runtime, dependency, infrastructure, security, and operational concerns across the applications.
