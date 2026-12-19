@@ -87,7 +87,7 @@ The dispatch interface above is ONLY the bootstrap instructions.
 **Status:** draft — inspection only  
 **Application:** WVU Libraries Directory (wvulibraries/library_directory)  
 **Current evidence:** Rails 7.0.10 in Gemfile.lock; Dockerfiles still declare RAILS_VERSION=7.0.8 (usage unverified)  
-**Development:** active branch develop; directorydev.lib.wvu.edu is the recorded host, but commit 68dedd3 deployment is unconfirmed  
+**Development:** active branch develop; directorydev.lib.wvu.edu is the recorded host; owner reported DevOps applied the Ruby 3.3.14 and MySQL 8.4.13.1 updates to this VM  
 **Production:** directory.lib.wvu.edu
 
 ## Checkpoint context — 2026-12-03
@@ -100,7 +100,7 @@ The immediate follow-up is to establish the exact current baseline and document:
 - the actual duplicate Gemfile declarations and their locations;
 - the complete dependency changes already present in commit `68dedd3`.
 
-No deployment to `directorydev.lib.wvu.edu` is confirmed. DevOps discussion is required before any rollout.
+The owner subsequently reported that DevOps applied the Ruby 3.3.14 and MySQL 8.4.13.1 updates to both development and production VMs. Treat this as owner-reported rollout confirmation; exact live version output and deployed image identifiers are not attached. Do not repeat these updates. DevOps discussion and explicit owner approval remain required before any new rollout.
 
 ## Objective
 
