@@ -4,6 +4,19 @@
 **Inventory Method:** Read-only git inspection (HEAD commit, current branch, remote tracking)  
 **Reference State:** hydra_folklife on `maintenance/ruby-3.4-runtime-alignment` (HEAD: 0a1db28)
 
+## Naming and Tracking Convention
+
+This inventory records application repository names and observed checkout state; it does not replace each application's independent project tracking.
+
+For WVU Hydra application repositories undergoing underscore-to-hyphen renaming:
+- Replace underscores with hyphens in the Git repository name.
+- Use that exact repository name for its `agent-tasks` project directory: `projects/<repository-name>/`.
+- Keep each application's tasks, review history, status, session guidance, and application-specific documentation in that individual directory.
+- Keep reusable backend/setup guidance (Ruby/Rails, gems, Fedora, Solr, Docker/Compose, deployment conventions, and common procedures) in the shared `wvu_hydra_maintenance` project and reference it from individual projects.
+- When a repository is renamed, update its matching project directory and all task paths, inventory entries, indexes, and links in a coordinated change. Preserve existing task content and review history; do not create duplicate tasks.
+
+The shared `wvu_hydra_maintenance` directory is a coordination/documentation project, not an application repository subject to this application-name matching rule.
+
 ## Discovery Summary
 
 - **Total repositories found:** 32 directories matching `hydra*` or `wvu_hydra_template`
