@@ -3,225 +3,105 @@ status: draft
 resume: false
 priority: MEDIUM
 type: architecture
-system_domain: library_directory full-stack modernization
-mvp_alignment: Long-term — Align with modern WVU Libraries standards (Rails 8, PostgreSQL, Tailwind, Hotwire)
+system_domain: library_directory modernization
+mvp_alignment: Long-term planning only
 local_worker_safe: false
 target_branch: develop
 ---
 
-# Modernization Roadmap: Library Directory Stack Upgrade
+# Modernization Roadmap: Library Directory
 
-**Filename:** `2026-12-02-MODERNIZATION-roadmap.md`  
 **Created:** 2026-12-02  
-**Reference:** [wvu-moonshot](https://github.com/wvulibraries/wvu-moonshot) — Modern WVU Libraries architecture
+**Reconciled:** 2026-12-18  
+**Application:** `wvulibraries/library_directory`  
+**Reference:** [WVU Moonshot](https://github.com/wvulibraries/wvu-moonshot)
 
----
+## Purpose and decision status
 
-## Vision
+This is a long-term planning document, not an approved implementation plan. The Rails 7 application remains the current baseline. Rails 8 modernization is assessment-only until the owner has discussed direction with DevOps and explicitly approves a specific approach.
 
-Transform the Library Directory from a **legacy Rails 7 + MySQL 8 + jQuery/Slick stack** into a **modern Rails 8 + PostgreSQL 16 + Tailwind/Hotwire stack** aligned with current WVU Libraries standards and community best practices.
+Do not interpret the target architecture below as a commitment to migrate every component. Rails, database, frontend, and search decisions should be evaluated separately where practical.
 
-**Current State:**
-- Rails 7.0.10
-- MySQL 8
-- jQuery + Slick Carousel
-- Custom SCSS
-- Aging asset pipeline
-- Elasticsearch for search (may be simplified post-upgrade)
+## Verified current checkpoint
 
-**Target State (wvu-moonshot as reference):**
-- Rails 8.1+
-- PostgreSQL 16
-- Tailwind CSS 4
-- Hotwire (Stimulus.js + Turbo)
-- Minimal dependencies
-- Modern frontend patterns
+- Rails: `7.0.10` resolved in the application lockfile at the December 3 checkpoint.
+- Ruby: `3.3.14`, committed and pushed to application `develop` as `68dedd3`.
+- Database: MySQL 8; the owner reported DevOps applied MySQL `8.4.13.1` to development and production VMs.
+- The owner also reported the Ruby runtime update was applied to both VMs.
+- Local Docker startup and basic page smoke tests passed for the Ruby 3.3.14 checkpoint. This was not evidence of a full RSpec/feature suite pass.
+- The lockfile in commit `68dedd3` includes dependency changes beyond the Ruby version metadata and now lists `x86_64-linux` only. Review platform portability and the full diff before further dependency work.
+- Dockerfiles record `RAILS_VERSION=7.0.8` while the lockfile resolves Rails `7.0.10`; whether the variable is consumed remains an open question.
+- GitHub's historical 110-alert notice referred to the repository default branch, not a verified alert count for `develop`.
 
----
+Treat the owner-reported VM rollout as confirmed by the owner, but do not claim independently captured live version output or deployment image identifiers unless those are collected.
 
-## Phased Approach
+## Long-term reference direction (not approved)
 
-### Phase 1: Stabilize Current Stack (IN PROGRESS)
-**Status:** Active  
-**Timeline:** 2026-12 (current)  
-**Goal:** Modernize dependencies on Rails 7 / Ruby 3.3 baseline
+WVU Moonshot has been used as an architectural reference. Prior notes identify Rails 8.1.3, PostgreSQL 16, Tailwind CSS 4, Stimulus/Turbo, and Importmaps; verify its current source before using exact versions or implementation details.
 
-**Tasks:**
-- ✅ Ruby 3.3.5 minor version fixes
-- ✅ MySQL 8 minor patch
-- ✅ JSON gem constraint (`< 2.10`)
-- 🔲 Gem constraint updates (puma, carrierwave, selenium-webdriver, font-awesome-sass)
-- 🔲 Safe gem security bumps (nokogiri, sanitize, ssrf_filter, websocket-driver)
-- 🔲 Ruby 3.3.5 → 3.4.13 upgrade
-- 🔲 Full test suite validation on Ruby 3.4
+Potential areas to evaluate:
+- Rails 8, with a Ruby version supported by the selected Rails release and all required gems.
+- Whether to retain MySQL or plan a separately justified PostgreSQL migration.
+- Whether Tailwind CSS 4 and Hotwire provide a maintainable path from the current frontend.
+- Whether the existing asset pipeline can be retained during a Rails upgrade or should be modernized independently.
+- Whether Elasticsearch remains necessary for the directory's actual search requirements.
+- Reduction of dependency and operational complexity without losing current functionality.
 
-**Success Criteria:**
-- All 41+ RSpec tests pass on Ruby 3.4
-- No critical/high CVEs in dependencies
-- Dev VM and local builds succeed consistently
+These are investigation topics, not mandatory target-state requirements.
 
----
+## Work phases and current disposition
 
-### Phase 2: Frontend Modernization (FUTURE)
-**Status:** Backlog  
-**Timeline:** TBD (after Phase 1 complete)  
-**Goal:** Replace legacy JavaScript/CSS with Tailwind + Hotwire
+### Phase 1 — Stabilize and understand the Rails 7 baseline
 
-**Tasks (Draft):**
-1. **Tailwind CSS Integration**
-   - Install `tailwindcss-rails` gem
-   - Migrate custom SCSS to Tailwind utilities
-   - Remove font-awesome-sass, replace with Tailwind-compatible icons
-   - Eliminate Slick Carousel, use native HTML/CSS carousel
+**Disposition:** Runtime patch checkpoint complete; dependency/security assessment remains unverified and must be based on the current application checkout.
 
-2. **Hotwire Frontend Replacement**
-   - Install `hotwire-rails` (Stimulus + Turbo)
-   - Migrate jQuery event handlers to Stimulus controllers
-   - Convert server-side page renders to Turbo streams where applicable
-   - Maintain current UX, improve performance via native replacement
+Completed checkpoint:
+- Ruby 3.3.14 Bookworm runtime change committed to `develop` as `68dedd3`.
+- Owner-reported Ruby and MySQL VM rollout completed.
 
-3. **Asset Pipeline Simplification**
-   - Remove legacy `sprockets-rails` complexity
-   - Simplify `app/assets/stylesheets/application.scss`
-   - Move to simpler CSS import patterns
+Remaining assessment:
+- Reconcile the current Rails 7 dependency baseline and complete lockfile diff.
+- Resolve the Docker `RAILS_VERSION` declaration discrepancy and Linux platform coverage.
+- Assess advisory-backed gem updates against the actual branch-specific resolved versions.
+- Separate ordinary compatible updates from Gemfile constraint changes and major migrations.
+- Establish reliable test-suite/CI evidence.
 
-**Success Criteria:**
-- All pages render with Tailwind styling
-- Existing JavaScript behavior preserved via Stimulus controllers
-- Zero visual regressions
-- All tests pass
+Do not carry forward the earlier proposed Ruby 3.3.5 → 3.4.13 task as an approved next step. Ruby 3.4 is not part of the completed runtime checkpoint and requires a separate decision after the current baseline and Rails 8 target are assessed.
 
----
+### Phase 2 — Frontend and asset modernization (decision pending)
 
-### Phase 3: Rails & Database Upgrade (FUTURE)
-**Status:** Backlog  
-**Timeline:** TBD (after Phase 2 complete)  
-**Goal:** Upgrade to Rails 8 + PostgreSQL
+Potential work includes evaluating Tailwind, Stimulus/Turbo, jQuery/Slick usage, SCSS, and the existing asset pipeline. Determine whether any frontend work is a prerequisite for Rails 8 or can remain independent. Do not assume this phase must precede Rails 8.
 
-**High-Level Tasks (Draft):**
-1. **Rails 7 → 8 Upgrade**
-   - Follow official Rails upgrade guide
-   - Update Gemfile constraints
-   - Validate all tests pass
-   - Update configuration files (config/application.rb, etc.)
+### Phase 3 — Rails 8 upgrade (assessment pending)
 
-2. **MySQL → PostgreSQL Migration**
-   - Create PostgreSQL 16 database schema
-   - Migrate data from MySQL
-   - Update database.yml configuration
-   - Validate data integrity
-   - Deprecate MySQL connection
+The first step is the read-only Rails 8 modernization assessment draft:
+`2026-12-18-rails8-modernization-assessment.md`.
 
-3. **Dependency Review**
-   - Audit all gems for Rails 8 compatibility
-   - Remove deprecated gems (if any)
-   - Update to latest compatible versions
+That assessment must inventory existing branches/PRs (including the previously noted `upgrade/rails-8`, `upgrade/frontend-assets`, and `rails_7_upgrade` names if they still exist), compare the actual application with Moonshot, and recommend sequencing. Branch names are leads, not evidence that branches currently exist.
 
-4. **Testing & QA**
-   - Full RSpec test suite pass
-   - Capybara feature tests on new stack
-   - Manual smoke testing of key workflows
+No Rails 8 implementation task should be created or dispatched until the owner reviews the assessment, discusses the direction with DevOps, and explicitly approves a scope.
 
-**Success Criteria:**
-- Rails 8.1+ running
-- PostgreSQL 16 as primary database
-- Zero data loss
-- All tests pass
-- Dev/prod environments synced
+### Phase 4 — Database and search decisions (independent decision points)
 
----
+- MySQL → PostgreSQL is a potentially substantial data migration, not an automatic Rails 8 prerequisite. Assess schema/data compatibility, operational support, backup/restore, migration validation, and rollback separately.
+- Elasticsearch simplification or replacement requires evidence from actual search features, query behavior, indexing, performance, and operational requirements. Do not assume PostgreSQL full-text search is an adequate replacement.
 
-### Phase 4: Optional - Architectural Simplification (FUTURE)
-**Status:** Backlog  
-**Timeline:** TBD (pending Phase 3 results)  
-**Goal:** Evaluate & potentially remove Elasticsearch complexity
+## Existing task documents
 
-**Investigation Needed:**
-- Is Elasticsearch necessary for current search patterns?
-- Could PostgreSQL full-text search + Postgres JSON operators replace it?
-- Performance impact of PostgreSQL-only approach?
-- Maintenance/complexity reduction achieved?
+The draft task sequence is tracked in `tasks/drafts/README.md`. Existing Rails 7 baseline, security investigation, constraint assessment, vulnerability documentation, runtime rollout, and production planning drafts should be reconciled and reused where applicable. Do not create duplicate tasks for completed Ruby/MySQL runtime work or the already-created project wiki.
 
-**Decision Point:**
-- If Elasticsearch is essential → keep it, but update to modern version
-- If PostgreSQL can handle search → remove Elasticsearch, simplify architecture
+## Guardrails
 
----
+- Planning and read-only assessment only until explicit owner approval.
+- No implementation, dependency changes, branch changes, commits, pushes, merges, or deployments under this roadmap.
+- Do not infer application branch state or deployment state from historical notes.
+- Keep Rails 7 as the current baseline until an approved migration is completed.
+- Avoid combining Rails, database, frontend, and search migrations without evidence that coupling is necessary.
+- Update this roadmap when verified findings or owner decisions change the plan.
 
-## Detailed Task Breakdown
+## Related references
 
-Each phase will have dedicated task files in `agent-tasks/projects/library_directory/tasks/` with:
-- Specific implementation steps
-- File-by-file changes required
-- Testing requirements
-- Rollback procedures
-- Risk assessment
-
-**Current phase tasks location:**
-```
-/Users/tam0013/Documents/git/agent-tasks/projects/library_directory/tasks/
-├── backlog/
-│   ├── 2026-12-02-gem-constraint-updates.md
-│   ├── 2026-12-02-safe-gem-security-bumps.md
-│   └── 2026-12-02-RUBY-UPGRADE-ruby-3.3-to-3.4.md
-├── active/
-└── completed/
-```
-
----
-
-## Reference Architecture
-
-**wvu-moonshot** (GitHub: [wvulibraries/wvu-moonshot](https://github.com/wvulibraries/wvu-moonshot))
-
-Modern production-ready Rails app demonstrating:
-- Rails 8.1.3 + PostgreSQL 16
-- Tailwind CSS 4 + Stimulus.js + Turbo
-- 41/41 RSpec tests passing
-- Minimal dependencies
-- Fast, maintainable codebase
-
-**Study this codebase when:**
-- Planning Phase 2 (Tailwind + Hotwire integration)
-- Planning Phase 3 (Rails 8 migration)
-- Evaluating architectural patterns
-
----
-
-## Documentation
-
-**Public Docs:** [docs/wiki/architecture.md](../../../docs/wiki/architecture.md#modernization-roadmap)
-
-The modernization roadmap is documented in the project wiki under "Modernization Roadmap" section. This living document will be updated as phases progress.
-
----
-
-## Success Metrics
-
-| Phase | Metric | Target |
-|-------|--------|--------|
-| 1 | Test Pass Rate | 100% on Ruby 3.4 |
-| 1 | Critical CVEs | 0 |
-| 2 | CSS Coverage | 100% Tailwind |
-| 2 | JavaScript Controllers | Stimulus via Hotwire |
-| 3 | Test Pass Rate | 100% on Rails 8 |
-| 3 | Data Integrity | 100% (no loss) |
-| 4 | Performance Impact | TBD (Phase 3 results) |
-
----
-
-## Maintenance Notes
-
-- **Update this roadmap** as phases complete; move tasks to `completed/`
-- **Link PR/commit hashes** when phase tasks are merged
-- **Document blockers** in session notes if encountered
-- **Review wvu-moonshot** regularly for best-practice updates
-
----
-
-## Questions?
-
-Refer to:
-- [Architecture Wiki](../../../docs/wiki/architecture.md) — Current + target stack overview
-- [Getting Started](../../../docs/wiki/getting-started.md) — Dev environment setup
-- wvu-moonshot repository — Modern reference implementation
+- [Library Directory project wiki](../../../docs/wiki/README.md)
+- [Rails 8 modernization assessment](2026-12-18-rails8-modernization-assessment.md)
+- [Rails 7 dependency baseline](2026-12-02-rails7-dependency-baseline.md)
+- [Draft task sequence](README.md)
