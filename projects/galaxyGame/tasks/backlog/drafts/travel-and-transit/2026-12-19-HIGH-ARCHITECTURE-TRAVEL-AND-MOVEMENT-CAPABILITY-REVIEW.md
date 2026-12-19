@@ -147,6 +147,8 @@ These are intended views at different scales over one coherent world model, not 
 
 Record the owner-confirmed implementation baseline accurately: the planetary/celestial view is substantially documented but not fully integrated; only a crude, partial surface view exists; and no settlement view exists in any form. Trace the separate `galaxy-game-ui` implementation to determine precisely what that partial surface view contains, what is connected to authoritative data, and what remains. Do not assume that a view is implemented because its design is documented. Do not expand this read-only review into UI implementation or change the existing task boundaries.
 
+**Separate Space Operations UI inspiration:** The Space Operations views in `galaxy-game-ui` are inspired by the separate EVE Dashboard application's presentation and interaction patterns. Selected JavaScript modules are being ported/adapted as examples for tuning the UI against a working GalaxyGame API. This is distinct from the SimEarth / Freeciv-Civ II / SimCity references for planetary, surface, and settlement view scales. Review the existing [JavaScript reuse and porting plan](https://github.com/trmccormick/galaxy-game-ui/blob/main/docs/wiki/javascript-reuse-and-porting-plan.md) and the Space Operations API readiness draft. Identify actual existing ports versus reference-only examples, but do not implement or tune UI code in this read-only movement review. GalaxyGame remains authoritative; EVE-specific schemas, endpoints, and rules must not be imported.
+
 ### C. Determine the minimum movement contract
 
 Evaluate, without prescribing a schema prematurely, the information needed for:
@@ -219,6 +221,7 @@ No implementation tasks are to be created by the reviewer. The owner will decide
 - [ ] Existing transit, cycler, craft, robot, game-time, spatial, API, and UI paths are traced to callers and persisted effects; unverified callability is labeled.
 - [ ] Natural celestial motion, craft transit, and surface-unit movement are treated as distinct problems.
 - [ ] The SimEarth-inspired planetary/celestial view, Freeciv/Civ II-inspired strategic surface view, and SimCity-inspired settlement view are distinguished; implementation status is accurately stated (planetary view substantially documented but not fully integrated, crude partial surface view exists, no settlement view exists); shared surface state is described as a future integration requirement.
+- [ ] The separate EVE Dashboard inspiration for Space Operations views and the JavaScript reference/porting examples are acknowledged without conflating them with planetary/surface/settlement scale references or importing EVE domain assumptions.
 - [ ] The current TransitEngine and its separate orbital-data repair are accurately assessed and reused rather than replaced.
 - [ ] Existing historical review tasks and current HLT/UI drafts are reconciled without duplicate implementation scope.
 - [ ] The report separates established design intent, source inspection, runtime verification, historical proposals, and unresolved owner decisions.
