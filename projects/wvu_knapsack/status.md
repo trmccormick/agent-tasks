@@ -1166,3 +1166,23 @@ After clearance:
 5. Leave the validated 7.2.4 environment available for continued testing. Do not update production until production approval is given.
 
 The next gate is DevOps confirmation of VAST-share cleanup. Snapshot restoration is not still pending. The new cross-site documentation draft is `tasks/drafts/2026-12-01-MEDIUM-DOCUMENTATION-INVENTORY-LEGACY-WVU-HYDRA-HEAD-SITES.md`; it is future documentation work and does not block Knapsack recovery/testing.
+
+## Knapsack development VM recovery and next upgrade gate — 2026-12-18
+
+The project owner reports the following current state; this entry records that report and does not independently verify the VM:
+
+- A snapshot has been restored on the development VM with a clean database.
+- Sarah Ullman loaded data into that environment. The database and resulting data load are reported clean.
+- The next step is to validate Solr search and confirm the loaded data and application behavior are correct. Do not treat the environment as upgrade-ready until these checks pass.
+- After the clean baseline and search/data validation are confirmed, re-attempt the Hyku 7.2 update. The owner reports that the local upgrade from 7.1.3 to 7.2 was successful.
+- Hyku 7.2.4 is now available. Reconcile the upgrade target against that release before retrying; retain the successful local 7.1.3-to-7.2 result as evidence, not as proof that the VM upgrade or search validation has passed.
+
+### Immediate sequence
+
+1. Validate Solr configuration, collection/endpoint alignment, indexing, and search results on the restored development VM.
+2. Verify the loaded records and representative data relationships/content; distinguish database cleanliness from successful search behavior.
+3. Record test evidence and resolve any baseline issues before changing the Hyku version.
+4. Re-attempt the upgrade using the selected 7.2.x target, considering 7.2.4 rather than automatically repeating an older 7.2 target.
+5. Re-run the relevant search, data, and application checks after the upgrade. This remains development testing; no production upgrade is implied or authorized.
+
+This update supersedes the earlier recovery-plan description that snapshot restoration was still pending. It does not independently establish whether the separate VAST-share cleanup was completed; verify that only if it remains relevant to the restored environment before any operation that could affect persistent data.
