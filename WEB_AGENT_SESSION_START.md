@@ -90,7 +90,7 @@ Pick the delivery method from the kind of change, say in one line which you chos
 
 | Kind of change | How you deliver it |
 |---|---|
-| A new file, or a whole file replaced | One finished file. The human copies it into place, diffs it against the local copy, then commits. |
+| A new file, or a whole file replaced | One finished file. The human clicks download, so it lands in `~/Downloads`. The implementation-agent prompt moves it (`mv`, not copy) from `~/Downloads/<exact file name>` to its exact repo path, unchanged, and stops and reports if the file is not there. The human diffs it against the local copy, then commits. Full rule: `rules/WEB_AGENT_HANDOFF.md`. |
 | A small edit to one file | The exact command or the exact text to paste. One at a time, then the human checks `git diff --stat`. |
 | Edits that span several files, or need the repo read, a test run or a command on the project machine first | A prompt for an implementation agent. Review its pasted diff before anything is committed. |
 
@@ -98,7 +98,7 @@ Pick the delivery method from the kind of change, say in one line which you chos
 
 Temporary files go in one place: the `scratch` folder in the human's home folder (for example `/Users/<user>/scratch`). It is not part of any git repo, and the human keeps it clear.
 
-- A file that belongs in the repo is delivered once, and your reply names its final repo path. The human saves it there directly; do not stage it in `scratch`.
+- A file that belongs in the repo is delivered once, and your reply names its exact file name and final path. It lands in `~/Downloads` when the human downloads it, and the implementation-agent prompt moves it from there to the final path. `Downloads` is a hand-off point only, not a place to keep files. Do not stage it in `scratch`. Follow `rules/WEB_AGENT_HANDOFF.md` for how to write the prompt.
 - Every other temporary file, including saved diffs, goes in `scratch` and nowhere else. Do not use the Desktop, `Downloads`, `agent-out` or any new folder.
 - Implementation-agent prompts name the full `scratch` path for any file they create, and end with a step that removes exactly that path.
 - At the end of the session, list every file you caused to be created in `scratch`, by full path, marked "safe to delete". The human deletes only those. Leave everything else in `scratch` alone.
