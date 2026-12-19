@@ -108,18 +108,38 @@ Existing application projects in agent-tasks:
 
 Distinguish repository configuration from deployed runtime state, and distinguish service connectivity from end-to-end operational capability (including import, recovery, and migration workflows). Mark unverified deployment details and test-environment scope explicitly.
 
-## Legacy Hydra repository branch baseline
+## WVU Hydra application branch workflow
 
-For WVU legacy Hydra Head applications that must remain supported during migration to Knapsack (Hyku), keep the supported Rails 7/Fedora application baseline on the repository's canonical `main` branch.
+This is the intended development and release workflow for **all applicable active WVU Hydra application repositories**. It is a shared project convention, not an automatic instruction to rename branches without a repository-specific preflight.
 
-When an application repository has an obsolete Rails 5 `main` and a separate branch containing the supported Rails 7 baseline:
+### Standard branch roles
 
-1. Inspect local and remote branches, commit SHAs/history, working-tree state, remotes, GitHub's configured default branch, and any CI/deployment references before changing refs.
-2. Preserve the Rails 5 baseline under a clearly named legacy branch (use `legacy/rails5` unless the repository's history or existing naming requires a different preservation name).
-3. Make the verified Rails 7 baseline the canonical `main` branch.
-4. Update the remote refs and repository default-branch setting consistently, then verify branch SHAs and references. Preserve history; do not force-push or discard commits.
-5. Do not create a `develop` branch merely to establish this convention.
-6. Create each maintenance task's task-specific working branch from the corrected `main`, using the explicit name recorded in that task.
+- **`main`** — canonical, stable, release-ready Rails 7 application baseline. It receives changes from `develop` only after the integrated changes have been tested and are ready for release.
+- **`develop`** — ongoing integration and development branch. Completed task-specific feature branches are reviewed and merged here; integrated changes are tested here before promotion.
+- **`rails5-deprecated`** — preserved Rails 5 baseline/history. It is retained for reference and is not an ongoing development or release target.
 
-This is a WVU legacy Hydra maintenance convention, not a universal Git rule. A task must identify the observed source branches, the intended preserved legacy name, the Rails 7 branch to promote, and the task-specific working-branch name. Branch normalization must be an explicit, scoped task operation with preflight and verification; it must never happen silently as incidental setup. If local/remote history, working-tree state, repository settings, or deployment/CI references make the operation unsafe or ambiguous, stop and report the evidence before changing refs.
-Application repositories are in `/Users/tam0013/Documents/git/` (read-only inspection; no commits or pushes).
+### Development and promotion flow
+
+1. Create a task-specific feature branch from the current `develop` tip; record and verify the base commit.
+2. Implement and validate the bounded task on that feature branch.
+3. Review and merge the completed feature branch into `develop`.
+4. Run the required integration/regression validation on `develop`.
+5. When the integrated state is tested and release-ready, merge `develop` into `main`.
+6. Keep `rails5-deprecated` unchanged except for explicitly authorized archival/reference work.
+
+Do not develop directly on `main`, `develop`, or `rails5-deprecated`. Do not promote untested changes from `develop` to `main`.
+
+### Repository-specific normalization and safeguards
+
+The intended roles above apply across the applicable WVU Hydra application repositories, but branch names and histories must be inspected individually. Some repositories may already have equivalent branches, specialized upgrade branches, unusual release arrangements, or incomplete Rails 7 migrations.
+
+Before normalizing any repository, inspect local and remote refs, commit SHAs and ancestry, working-tree state, remotes/upstreams, GitHub default branch, protection rules, CI/deployment references, and active task branches. Preserve history; do not force-push, discard commits, or silently repurpose a branch. Rename/promote refs and change the GitHub default branch only through an explicit, scoped, authorized task with a preflight and post-change verification. If the intended Rails 7 baseline or safe mapping is ambiguous, stop and report the evidence.
+
+For ORCID, the explicitly agreed mapping is:
+- existing `main` (Rails 5) → `rails5-deprecated`
+- existing `rails7_upgrade` (Rails 7 baseline) → `main`
+- existing `feature/orcid-ruby-and-fedora7-alignment` → `develop`
+
+These are intended renames of the existing branches, preserving their histories; they are not instructions to create replacement branches. ORCID's repository rename from `hydra_orcid` to `hydra-orcid` is a separate pending operation.
+
+This convention applies to the WVU Hydra application workstream only; it does not impose a release model on unrelated repositories or the `agent-tasks` repository. Application repositories are locally checked out under `/Users/tam0013/Documents/git/`; inspect and follow the applicable project's authorization and local-worktree safety rules before changing them.
