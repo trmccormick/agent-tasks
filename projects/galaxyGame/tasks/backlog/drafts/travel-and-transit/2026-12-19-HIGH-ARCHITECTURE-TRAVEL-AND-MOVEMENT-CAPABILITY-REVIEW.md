@@ -200,3 +200,54 @@ It must contain:
 7. A statement of what was inspected, what was not run, and why.
 
 No implementation tasks are to be created by the reviewer. The owner will decide which findings warrant separate drafts.
+
+## Acceptance Criteria
+
+- [ ] The report records the exact Rails 8 branch and commit inspected.
+- [ ] Existing transit, cycler, craft, robot, game-time, spatial, API, and UI paths are traced to callers and persisted effects; unverified callability is labeled.
+- [ ] Natural celestial motion, craft transit, and surface-unit movement are treated as distinct problems.
+- [ ] The current TransitEngine and its separate orbital-data repair are accurately assessed and reused rather than replaced.
+- [ ] Existing historical review tasks and current HLT/UI drafts are reconciled without duplicate implementation scope.
+- [ ] The report separates established design intent, source inspection, runtime verification, historical proposals, and unresolved owner decisions.
+- [ ] No code, schema, API, UI, data, Rake, tests, wiki, or task files are changed by the reviewing agent; no implementation tasks are created or dispatched.
+
+## Dependencies and Related Work
+
+**Prerequisite:** Rails 8 stabilization remains the immediate implementation priority. This read-only review may be performed without delaying it, but all source conclusions must identify the inspected commit and be rechecked after stabilization.
+
+**Related drafts and records:**
+- `projects/galaxyGame/tasks/backlog/drafts/transit-engine-orbital-data/` — focused TransitEngine orbital-data repair.
+- `projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/` — HLT deployment/operations sequence.
+- `projects/galaxy-game-ui/tasks/hold_for_review/2026-12-12-HIGH-SPACE-OPERATIONS-LIVE-API-AND-SPATIAL-DATA-READINESS.md` — downstream UI/API readiness.
+- `projects/galaxyGame/tasks/backlog/drafts/travel-and-transit/source-material/` — historical review inputs, not dispatchable tasks.
+
+**Blocks:** No implementation task is automatically authorized by this review. The owner will select any follow-up work after reviewing the findings.
+
+---
+
+## 🟡 DRAFT STATUS NOTE (for tasks in tasks/backlog/drafts/)
+
+**This section applies ONLY if status: draft above.**
+
+This task is in draft status and awaiting independent review and the human's final review. It has NOT yet been approved for promotion or dispatch.
+
+**Current State**: In `tasks/backlog/drafts/` (committed only when the human directs)  
+**Next Step**: Independent review → human final review → final-pass handoff to the designated checker → checker verifies and promotes on PASS to `tasks/backlog/current/` by default, or to the applicable documented workstream/phase folder  
+**Do NOT dispatch implementation** until the designated checker has completed the authorized final pass and the task is in its approved backlog location with `status: backlog`. Approval does not itself dispatch or move the task to `active/`; it remains in backlog until the human dispatches it.
+
+See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
+
+## 📝 HUMAN DRAFT REVIEW CHECKLIST (before authorizing the final readiness check)
+
+**Applies only while `status: draft`. This records the human's substantive review; it does not direct the human to move the file. The final checker performs the authorized promotion after the human sends the final-pass handoff.**
+
+After review agent has returned assessment:
+
+- [ ] Acceptance Criteria are clear and measurable (no ambiguity)
+- [ ] Task scope is well-bounded (not too broad, not overlapping with active tasks)
+- [ ] Dependencies listed and verified against status.md (all prerequisites exist)
+- [ ] No contradictions in the task specification
+- [ ] Architecture aligns with current codebase patterns (review agent verified)
+- [ ] Review agent disposition is GO (not REVISE or STOP)
+
+**Once satisfied:** Send the revised task to the designated final checker with `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`. That handoff authorizes promotion on PASS. Do not perform a separate manual move or require a second approval after PASS.
