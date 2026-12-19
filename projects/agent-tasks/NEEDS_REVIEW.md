@@ -28,6 +28,42 @@ Implementation agents: add an entry here instead of just noting something in sta
 
 ## Current entries
 
+### 2026-12-19 — Claude review/tuning: direct-session downloadable prompt workflow
+
+**What happened**: A direct interactive execution pattern worked well in testing: Claude prepared a downloadable Markdown prompt, the user gave Qwen a short instruction to read and execute that exact file from Downloads, and Qwen performed the work. The intended follow-up is for Qwen to remove only that prompt file after successful completion. The existing `DIRECT_SESSION_TEMPLATE.md` and Guardrails Rule 13b already define direct sessions, but assumed inline prompt delivery and did not specify this file-based transport and cleanup behavior.
+
+**Observed in**: agent-tasks workflow discussion and direct Qwen execution testing, 2026-12-19.
+
+**What I already checked**:
+- VERIFIED: `DIRECT_SESSION_TEMPLATE.md` already distinguishes direct sessions from formal tasks, includes a prompt structure, and requires fresh-session startup reading of global and project guidance.
+- VERIFIED: `rules/GUARDRAILS.md` Rule 13b already defines direct sessions, formal tasks, and approved-task handoffs as separate modes.
+- VERIFIED: root `README.md` already points agents to Rule 13b and `DIRECT_SESSION_TEMPLATE.md`.
+- VERIFIED: `prompts/README.md` indexes other dispatch/review templates but did not list the direct-session template.
+- VERIFIED: the current agent-tasks project README contains older audit-only/approval language and legacy workspace assumptions that may conflict with current authorized workflow maintenance; this was not changed as part of the initial narrow implementation.
+
+**What I changed for the initial usable workflow**:
+- Extended `DIRECT_SESSION_TEMPLATE.md` to support inline and downloadable Markdown delivery using one shared structure, explicit required reading, exact-file handling, and safe cleanup only after successful completion.
+- Updated Guardrails Rule 13b to establish downloadable prompt files as a delivery method—not a new workflow—and require independent reading of applicable guardrails and project guidance.
+- Added concise pointers in the root README and `prompts/README.md`.
+- No formal task lifecycle, reviewer sequence, or approval gate was added to direct work. Existing repository safety rules remain in force.
+
+**What needs a second opinion (Claude)**:
+1. Review the modified template and Rule 13b for contradictions with other global rules, especially the prompt/template-first procedure, session-start files, local-agent capabilities, and repository/branch safety requirements.
+2. Determine whether `projects/agent-tasks/README.md` should be updated or retired/consolidated: it still says workflow changes require a separate approval/task after audit, hardcodes one machine's absolute path, and contains older task/synthesis requirements. Reconcile it with current governance without weakening the read-only-audit principle where it still applies.
+3. Check `WEB_AGENT_SESSION_START.md`, `PLANNING_AGENT_SESSION_START.md`, `AGENT_SESSION_START/PLANNING_LOCAL.md`, and any relevant agent startup instructions for missing or conflicting references to direct sessions and required guardrail reading.
+4. Confirm whether cleanup should occur after successful execution and report preparation (current wording), or after the user has reviewed the report; preserve the rule that incomplete/blocked work retains the prompt.
+5. Check whether project-specific `SESSION_GUIDANCE.md` files need a short pointer to the shared direct-session workflow, without copying global instructions into each project.
+6. Verify that root README, `prompts/README.md`, Rule 13b, and `DIRECT_SESSION_TEMPLATE.md` have one consistent terminology and clear workflow-selection guidance.
+
+**Scope boundary**: This is a review/tuning request for Claude. Do not redesign the formal task workflow, create a second direct-session template, or make unrelated changes. Preserve the distinction between global rules and project-specific session guidance. Claude should inspect the actual current files and propose/implement only the narrowly justified reconciliation, then report the diff and any unresolved decisions.
+
+**Priority**: MEDIUM — improves a working direct-execution pattern and prevents confusion with formal task dispatch.
+
+**Status**: OPEN — initial documentation changes are on `main`; Claude review/tuning remains pending.
+
+---
+
+
 ### 2026-10-13 — Handoff file lifecycle undefined
 **What happened**: During Hyku 7.2.0 upgrade session, three intermediate handoff files accumulated (`2026-10-13-HYKU-7.2.0-*` variations). No guidance on consolidation, archiving, or which one is "the real" handoff for next session.
 **Observed in**: wvulibraries_knapsack project, implementation session
