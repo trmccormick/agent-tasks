@@ -108,6 +108,8 @@ Use the wiki to preserve cross-project lessons and explain why procedures exist.
 
 **Choose the workflow before dispatching:** use `DIRECT_SESSION_TEMPLATE.md` for small, human-supervised iterative work; use `TASK_TEMPLATE.md` for larger, autonomous or formally scoped work; use `SIMPLE_HANDOFF_TEMPLATE.md` to dispatch an approved task file. The universal requirements are in `rules/GUARDRAILS.md` Rule 13b. Project-specific startup reading and handoff conventions remain in each project's `SESSION_GUIDANCE.md`.
 
+Direct sessions support two delivery methods: an inline prompt or a downloadable Markdown prompt file for the receiving local agent to read from Downloads. Both use the same `DIRECT_SESSION_TEMPLATE.md`; downloadable delivery does not create a formal task or bypass required guardrail/project-document reading. See Rule 13b and the template's downloaded-file handling section.
+
 **Location**: `<agent-tasks>/`  
 **Contains:**
 - `README.md` — Main agent workspace guide (READ THIS FIRST)
