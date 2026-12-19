@@ -135,6 +135,18 @@ For each capability, identify exact file/method, caller, persisted state affecte
 - Reconcile the historical orbital-position task and unit-order research with current wiki/source findings. Identify which ideas remain useful, are obsolete, or conflict with current design.
 - Reconcile the existing TransitEngine orbital-data repair, HLT deployment readiness/synthesis, and UI/API readiness task. Avoid duplicate scope and preserve their dependency boundaries.
 
+
+
+**Owner-confirmed view hierarchy (2026-12-19):** The review must explicitly reconcile three distinct planetary/surface presentation scales and their data dependencies:
+
+- **Planetary / celestial view — SimEarth-inspired:** broad planetary context (body, environment, and large-scale planetary systems/change). Much of this design is already written, but its implementation in the separate `galaxy-game-ui` project is not yet complete. Distinguish documented intent from implemented UI.
+- **Surface view — Freeciv / Civilization II-inspired:** the initial strategic, map-based surface view for simplified movement of units and equipment across a celestial body's surface. This is an initial direction, not a final-state commitment or a requirement to reproduce either game.
+- **Settlement view — SimCity-inspired:** the more detailed local-scale view of a settlement and its surroundings, including buildings, infrastructure, facilities, units, equipment, construction, logistics, and local activity.
+
+These are views at different scales over one coherent world model, not three independent simulations. The surface and settlement views must consume the same authoritative surface positions and movement state while presenting different levels of detail. Surface Operations uses celestial location to identify the body being operated on; celestial location is not the unit's surface position. Surface movement is distinct from natural celestial motion and spacecraft transit.
+
+Trace the existing GalaxyGame design documentation and the separate `galaxy-game-ui` implementation to determine what is written, what is partially built, what is connected to authoritative data, and what remains. Do not assume that a view is implemented because its design is documented. Do not expand this read-only review into UI implementation or change the existing task boundaries.
+
 ### C. Determine the minimum movement contract
 
 Evaluate, without prescribing a schema prematurely, the information needed for:
@@ -206,6 +218,7 @@ No implementation tasks are to be created by the reviewer. The owner will decide
 - [ ] The report records the exact Rails 8 branch and commit inspected.
 - [ ] Existing transit, cycler, craft, robot, game-time, spatial, API, and UI paths are traced to callers and persisted effects; unverified callability is labeled.
 - [ ] Natural celestial motion, craft transit, and surface-unit movement are treated as distinct problems.
+- [ ] The SimEarth-inspired planetary/celestial view, Freeciv/Civ II-inspired strategic surface view, and SimCity-inspired settlement view are distinguished; shared surface state and incomplete galaxy-game-ui implementation are accurately documented.
 - [ ] The current TransitEngine and its separate orbital-data repair are accurately assessed and reused rather than replaced.
 - [ ] Existing historical review tasks and current HLT/UI drafts are reconciled without duplicate implementation scope.
 - [ ] The report separates established design intent, source inspection, runtime verification, historical proposals, and unresolved owner decisions.
