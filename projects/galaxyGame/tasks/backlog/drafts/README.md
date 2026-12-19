@@ -5,6 +5,7 @@ These folders organize draft workstreams and legacy backlog material for review 
 - **Facility Operational Data** (`facility-operational-data/`) — operational profiles for reusable generic facility shells, beginning with the fabrication plant; uses existing units and keeps physical shell blueprints separate from facility purpose.
 - **Market Local Production** (`market-local-production/`) — reconcile local-production eligibility and NPC valuation with complete feedstock supply, imported-input landed costs, installed process capability, and regional inventory/logistics effects.
 
+- **Travel and Transit** (`travel-and-transit/`) — reconcile existing spacecraft transit, cycler logistics, surface-unit movement, spatial-position reporting, and downstream UI/API needs without creating a parallel movement engine.
 - **TransitEngine Orbital Data** (`transit-engine-orbital-data/`) — repair JSONB orbital-key normalization, period-field reconciliation, and dynamic transfer-duration calculation without weakening topology checks or inventing transit values.
 - **Visual Asset Generation and Presentation** (`visual-asset-generation-and-presentation/`) — paused visual/UI workstream for visual generation, asset delivery, and Catalog/Blueprint presentation; actual generation follows completed blueprints and relevant StarSim data.
 
