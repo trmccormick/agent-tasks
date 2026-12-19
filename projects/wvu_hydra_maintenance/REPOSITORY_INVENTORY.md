@@ -17,6 +17,19 @@ For WVU Hydra application repositories undergoing underscore-to-hyphen renaming:
 
 The shared `wvu_hydra_maintenance` directory is a coordination/documentation project, not an application repository subject to this application-name matching rule.
 
+## Standard branch intent and reconciliation status
+
+All applicable active WVU Hydra application repositories are intended to use this workflow:
+
+- `main`: stable, release-ready Rails 7 baseline.
+- `develop`: ongoing integration/development; task-specific feature branches start from its verified tip.
+- `rails5-deprecated`: preserved Rails 5 history, not an active development target.
+- Reviewed feature branches merge into `develop`; test the integrated state on `develop`; merge `develop` into `main` only when tested and release-ready.
+
+This is the intended end state, not a claim that every repository has already been normalized. Before changing any repository, inspect its actual branch names, SHAs/ancestry, working tree, upstreams, GitHub default branch/protection, and CI/deployment references. Preserve existing history and stop if the safe mapping is unclear. Record per-repository branch intent and observed state in that repository's own developer documentation and project guidance.
+
+ORCID's specifically agreed pending mapping is: existing `main` → `rails5-deprecated`; `rails7_upgrade` → `main`; `feature/orcid-ruby-and-fedora7-alignment` → `develop`. Do not treat this mapping as executed.
+
 ## Discovery Summary
 
 - **Total repositories found:** 32 directories matching `hydra*` or `wvu_hydra_template`
