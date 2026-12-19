@@ -164,4 +164,5 @@ That is planning + human work (`PLANNING_AGENT_CLOSEOUT.md`).
 - [ ] One Session Log appended at end of `projects/<project>/status.md`
 - [ ] No header or earlier status edits
 - [ ] Explicit-path staging only; human approves commit/push
+- [ ] Significant-change record considered and reported (path or not applicable); current wiki updates reported
 - [ ] Closeout statement posted in chat
