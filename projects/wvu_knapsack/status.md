@@ -1169,16 +1169,17 @@ The project owner reports the following current state; this entry records that r
 - A snapshot has been restored on the development VM with a clean database.
 - Sarah Ullman loaded data into that environment. The database and resulting data load are reported clean.
 - The next step is to validate Solr search and confirm the loaded data and application behavior are correct. Do not treat the environment as upgrade-ready until these checks pass.
-- After the clean baseline and search/data validation are confirmed, re-attempt the Hyku 7.2 update. The owner reports that the local upgrade from 7.1.3 to 7.2 was successful.
-- Hyku 7.2.4 is now available. Reconcile the upgrade target against that release before retrying; retain the successful local 7.1.3-to-7.2 result as evidence, not as proof that the VM upgrade or search validation has passed.
+- After the clean baseline and search/data validation are confirmed, first deploy/pull the existing Hyku 7.2 update already present in the project's GitHub repository to the development VM. The owner reports that the local upgrade from 7.1.3 to 7.2 was successful.
+- Once that existing 7.2 update is running and validated on the VM, use it as the baseline for the next upgrade to Hyku 7.4. The owner considers this staged path preferable to skipping directly to a different intermediate 7.2.x release. Confirm the target branch/tag and compatibility at execution time; the successful local 7.1.3-to-7.2 result is evidence, not proof that the VM upgrade or search validation has passed.
 
 ### Immediate sequence
 
 1. Validate Solr configuration, collection/endpoint alignment, indexing, and search results on the restored development VM.
 2. Verify the loaded records and representative data relationships/content; distinguish database cleanliness from successful search behavior.
 3. Record test evidence and resolve any baseline issues before changing the Hyku version.
-4. Re-attempt the upgrade using the selected 7.2.x target, considering 7.2.4 rather than automatically repeating an older 7.2 target.
-5. Re-run the relevant search, data, and application checks after the upgrade. This remains development testing; no production upgrade is implied or authorized.
+4. Pull/deploy the existing 7.2 update already in GitHub to the development VM and validate it against the clean baseline.
+5. After the 7.2 VM baseline passes, plan and perform the subsequent upgrade to Hyku 7.4, verifying the actual target branch/tag and compatibility before changing versions.
+6. Re-run the relevant search, data, and application checks after each upgrade stage. This remains development testing; no production upgrade is implied or authorized.
 
 This update supersedes the earlier recovery-plan description that snapshot restoration was still pending and the earlier assumption that VAST-share cleanup was a prerequisite. Per the project owner's clarification, VAST is not holding production data; the current application/database data are on the VM. Bulkrax import data is understood to reside on FAST, subject to verification of the actual storage path.
 
@@ -1188,4 +1189,9 @@ This update supersedes the earlier recovery-plan description that snapshot resto
 - **FAST / Bulkrax:** The project owner's current understanding is that Bulkrax import data is stored on FAST. This storage location is recorded as reported, not independently verified; confirm the actual mount/path and retention before any cleanup, restore, or import procedure that depends on it.
 - **Hyku releases:** 7.2.4 is available. The project owner expects 7.2.5 within approximately two weeks and notes that Hyku 8 is forthcoming. These are planning inputs, not verified release dates. Choose the upgrade target after checking the actual release and compatibility state at execution time.
 - **Next gate remains unchanged:** validate the restored VM's clean database, Bulkrax-loaded data, Solr indexing, and search behavior first. Then select and test the appropriate Hyku 7.2.x update. Hyku 8 is a future consideration, not a reason to skip validation of the current baseline.
+
+
+## Upgrade path clarification — 2026-12-18
+
+The project owner clarified that the existing Hyku 7.2 update is already available in the project's GitHub repository. The preferred sequence is to pull/deploy that existing 7.2 update to the development VM first, validate it against the restored database/data and Solr baseline, and then move from that validated 7.2 baseline to Hyku 7.4. Do not substitute a fresh 7.2.4 upgrade as the immediate first step or skip validation of the existing GitHub update. Confirm the exact 7.4 branch/tag and compatibility when preparing that later upgrade; this entry records the intended path, not confirmation that 7.4 has been released or deployed.
 
