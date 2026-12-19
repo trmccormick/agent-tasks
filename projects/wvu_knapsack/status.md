@@ -1156,16 +1156,11 @@ f49e39b fix: Restore complete configure_blacklight block in catalog controller d
 
 ## Current recovery and upgrade plan — 2026-12-01
 
-The earlier hykudev reindex/testing attempt made the environment worse. **Snapshot restoration is complete.** DevOps has been asked to clear the affected data from the persistent VAST share; the data is not baked into the image. We are waiting for DevOps to confirm that the VAST data has been cleared. Do not resume imports, reindexing, or further testing before that confirmation.
+The earlier hykudev reindex/testing attempt made the environment worse. The current project-owner clarification is that application and database data reside on the development VM; VAST is not holding production data and VAST-share cleanup is not a prerequisite for the current recovery/validation sequence. The project owner understands that Bulkrax import data is stored on FAST; verify the actual FAST path/mount and retention behavior before any operation that depends on that storage. Do not conflate VM-resident application/database data with Bulkrax import files.
 
-After clearance:
-1. Create a new demo tenant.
-2. Run fresh imports into that tenant.
-3. Validate the existing 7.2 branch using the clean tenant/import baseline. The successful local upgrade from 7.1.3 to 7.2 with data is evidence supporting this route; hykudev's failure should not be treated as proof that the general upgrade path is broken.
-4. Only after the 7.2 baseline is proven, try the latest 7.2.4 update and repeat the relevant checks.
-5. Leave the validated 7.2.4 environment available for continued testing. Do not update production until production approval is given.
+The current recovery baseline is a restored snapshot with a clean database and Sarah Ullman's fresh data load, as recorded in the 2026-12-18 update below. Next, validate Solr/search and the loaded data before attempting another Hyku upgrade. The successful local upgrade from 7.1.3 to 7.2 is useful evidence, but does not establish that the development VM baseline or upgrade has passed. Hyku 7.2.4 is available; the project owner reports 7.2.5 is expected within approximately two weeks and Hyku 8 is forthcoming. Reconcile the target release and compatibility implications before the next attempt. Keep this work in development; production changes require separate approval.
 
-The next gate is DevOps confirmation of VAST-share cleanup. Snapshot restoration is not still pending. The new cross-site documentation draft is `tasks/drafts/2026-12-01-MEDIUM-DOCUMENTATION-INVENTORY-LEGACY-WVU-HYDRA-HEAD-SITES.md`; it is future documentation work and does not block Knapsack recovery/testing.
+The new cross-site documentation draft is `tasks/drafts/2026-12-01-MEDIUM-DOCUMENTATION-INVENTORY-LEGACY-WVU-HYDRA-HEAD-SITES.md`; it is future documentation work and does not block Knapsack recovery/testing.
 
 ## Knapsack development VM recovery and next upgrade gate — 2026-12-18
 
@@ -1186,3 +1181,11 @@ The project owner reports the following current state; this entry records that r
 5. Re-run the relevant search, data, and application checks after the upgrade. This remains development testing; no production upgrade is implied or authorized.
 
 This update supersedes the earlier recovery-plan description that snapshot restoration was still pending. It does not independently establish whether the separate VAST-share cleanup was completed; verify that only if it remains relevant to the restored environment before any operation that could affect persistent data.
+
+## Storage clarification and release timing — 2026-12-18
+
+- **VAST:** Per the project owner's correction, VAST is not holding production data. The application and database data for this development environment reside on the VM. VAST cleanup should not be treated as a gate for the current validation work.
+- **FAST / Bulkrax:** The project owner's current understanding is that Bulkrax import data is stored on FAST. This storage location is recorded as reported, not independently verified; confirm the actual mount/path and retention before any cleanup, restore, or import procedure that depends on it.
+- **Hyku releases:** 7.2.4 is available. The project owner expects 7.2.5 within approximately two weeks and notes that Hyku 8 is forthcoming. These are planning inputs, not verified release dates. Choose the upgrade target after checking the actual release and compatibility state at execution time.
+- **Next gate remains unchanged:** validate the restored VM's clean database, Bulkrax-loaded data, Solr indexing, and search behavior first. Then select and test the appropriate Hyku 7.2.x update. Hyku 8 is a future consideration, not a reason to skip validation of the current baseline.
+
