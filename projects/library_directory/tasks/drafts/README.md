@@ -32,7 +32,7 @@ The accessible `agent-tasks/main` tree contains **11 task drafts** plus this REA
 | `2026-12-02-vulnerability-remediation-documentation.md` | Record verified remediation evidence | Blocked until investigation and any approved remediation evidence exist |
 | `2026-12-02-directorydev-validation-and-rollout.md` | Validate a specific development change set | Do not dispatch to repeat the completed Ruby/MySQL rollout; retain only if a new approved change requires it |
 | `2026-12-02-production-deployment-plan.md` | Production planning/rollback | Historical planning only; no further production work authorized |
-| `2026-02-02-RUBY-UPGRADE-ruby-3.3-to-3.4.md` | Earlier Ruby 3.4 upgrade proposal | Stale and not approved; do not dispatch. Reassess Ruby target only after the current baseline and Rails 8 direction are known |
+| `2026-12-02-RUBY-UPGRADE-ruby-3.3-to-3.4.md` | Earlier Ruby 3.4 upgrade proposal | Stale and not approved; do not dispatch. Reassess Ruby target only after the current baseline and Rails 8 direction are known |
 | `2026-12-02-MODERNIZATION-roadmap.md` | Long-term modernization roadmap | Reconciled 2026-12-18; Rails 8, PostgreSQL, frontend, and search remain decisions to assess, not approved targets |
 | `2026-12-03-HIGH-bug-fix-RSPEC-SELENIUM-CAPYBARA-FAILURES.md` | RSpec/Selenium/Capybara failures | Retain as a separate test-stability draft; verify whether failures remain current before approval |
 | `2026-12-18-rails8-modernization-assessment.md` | Read-only inventory of upgrade branches/work and Rails 8 options | New next-step assessment; draft only; no implementation |
