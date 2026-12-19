@@ -15,6 +15,10 @@ A change record is historical context, not the canonical source for current oper
 
 See [WIKI.md](WIKI.md) for the required `docs/wiki/` location, index, and general documentation rules.
 
+## 1a. Relationship to release notes and other changelogs
+
+`docs/changes/` is an engineering history for maintainers; it is not automatically a user-facing release changelog. It complements rather than replaces an established `CHANGELOG.md`, release notes, version history, migration notes, or schema/data-format-specific changelogs. Preserve each existing artifact's purpose and update the appropriate one when the task and project convention call for it. Do not create competing records or duplicate the same content across systems without a clear reason.
+
 ## 2. When a change record is warranted
 
 Create a dated change record when the work produces a significant, durable change or captures rationale that future maintainers are likely to need. Examples include:
@@ -45,7 +49,7 @@ docs/
 
 - Use `docs/changes/` for significant historical change records.
 - Create `docs/changes/README.md` as the index when the directory is first needed.
-- Use filenames beginning with the date the change record is written or the change was completed, as appropriate to the project convention, followed by a concise kebab-case description.
+- Use the date the significant change was completed for the filename (`YYYY-MM-DD-short-description.md`), not the later date someone happens to document it. If the completion date cannot be established, do not guess; use an explicitly qualified/unknown date convention only if the project already defines one, or ask the project owner.
 - Keep the root project `README.md` linked to `docs/wiki/README.md`. The wiki index should link to the changes index once `docs/changes/` exists.
 - Do not create an empty changes directory or index merely because the policy exists.
 - Do not put investigation scratch files, raw logs, temporary comparisons, or task reports in `docs/changes/`. Store those in their established task/report locations unless they are deliberately transformed into a durable historical record.
@@ -83,7 +87,7 @@ For each authorized task:
 3. Update the current wiki pages for any durable facts or procedures that changed.
 4. Update `docs/changes/README.md` and `docs/wiki/README.md` when adding, renaming, or retiring records.
 5. Verify links, paths, dates, and claims against available repository and test evidence.
-6. Mention the change record and wiki updates in the task completion report.
+6. Mention the change-record decision in the task completion report: give the path when created or updated, or briefly state **not applicable** when no record is warranted. Identify the wiki pages updated, or state that none required changes. If relevant historical facts could not be verified, call that out rather than presenting them as established.
 
 Do not treat an unchecked documentation checkbox as an automatic blocker when no change record is warranted. State briefly in the completion report that a record was not applicable when the decision might otherwise be unclear.
 
