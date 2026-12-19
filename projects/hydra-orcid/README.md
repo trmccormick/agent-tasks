@@ -1,0 +1,23 @@
+# Hydra ORCID
+
+Project workspace for the WVU Hydra ORCID application (openreg.lib.wvu.edu).
+
+## Project boundaries
+
+- This directory is the independent project-tracking home for the ORCID application.
+- The application repository has its own documentation and wiki under `docs/`; preserve that material there. Do not duplicate the application wiki in this tracking directory.
+- Shared WVU Hydra backend/runtime/setup knowledge remains in [WVU Hydra Maintenance](../wvu_hydra_maintenance/README.md). Reference that material rather than copying it.
+- ORCID-specific architecture, operational differences, verified configuration, task history, reviews, handoffs, and status belong here.
+- The intended matching application repository name is `hydra-orcid`; the existing GitHub repository rename and local checkout/remotes/configuration updates are still pending verification/completion.
+
+## Project files
+
+- [Session guidance](SESSION_GUIDANCE.md) — project-specific startup instructions and boundaries.
+- [Current status](status.md) — current task and migration/rename state.
+- `wiki/` — durable ORCID-specific knowledge; link to the application repository's `docs/wiki/` where appropriate instead of duplicating it.
+- `tasks/` — ORCID-specific task lifecycle and history.
+- `summaries/` and `handoffs/` — dated evidence, review, and session records.
+
+## Scope
+
+ORCID is a legacy WVU Hydra Head maintained as needed for service continuity and migration support to WVU Knapsack (Hyku). Preserve its existing hybrid metadata-and-media behavior. Keep maintenance bounded; do not import architecture or dependencies from sibling applications without evidence that ORCID requires them.
