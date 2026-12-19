@@ -176,6 +176,7 @@ Clean up the stale drafts, superseded reports and duplicate artifacts that **thi
 
 Leave a brief text statement of:
 - Maintenance performed (what was updated, moved, archived)
+- Significant-change history: record path created/updated, or briefly state **not applicable**; identify current wiki pages updated, or state none
 - Exceptions (files that belong to other sessions and were left as-is, unresolved restrictions, anything else left as-is with reason)
 
 **Note:** This is your brief summary to the human. The formal handoff file (created per "Handoff Files (required)" section above) goes to the planning agent and contains full technical details.
