@@ -35,3 +35,18 @@ The intended application repository name and this project directory must match: 
 ## Shared reference
 
 See `<agent-tasks>/projects/wvu_hydra_maintenance/README.md` for shared runtime, Ruby/Rails, gems, Fedora, Solr, Docker/Compose, deployment conventions, and cross-application findings.
+
+
+## WVU Hydra branch workflow
+
+Follow the shared WVU Hydra application branch workflow documented in `<agent-tasks>/projects/wvu_hydra_maintenance/README.md`:
+
+- `main` is the stable, release-ready Rails 7 line.
+- `develop` is the integration/development line.
+- `rails5-deprecated` preserves the Rails 5 baseline/history.
+- Create task-specific feature branches from the verified current `develop` tip.
+- Merge completed, reviewed feature work into `develop`; test the integrated state there.
+- Merge `develop` into `main` only when the integrated changes have passed required testing and are release-ready.
+- Never develop directly on the three long-lived branches.
+
+Do not assume ORCID's branch renames have happened. The agreed intended mapping is existing `main` → `rails5-deprecated`, `rails7_upgrade` → `main`, and `feature/orcid-ruby-and-fedora7-alignment` → `develop`. Inspect refs, ancestry, working-tree state, upstreams, default-branch settings, protection, and CI/deployment references before executing the separately authorized normalization task.
