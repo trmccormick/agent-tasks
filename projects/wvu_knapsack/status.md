@@ -1180,7 +1180,7 @@ The project owner reports the following current state; this entry records that r
 4. Re-attempt the upgrade using the selected 7.2.x target, considering 7.2.4 rather than automatically repeating an older 7.2 target.
 5. Re-run the relevant search, data, and application checks after the upgrade. This remains development testing; no production upgrade is implied or authorized.
 
-This update supersedes the earlier recovery-plan description that snapshot restoration was still pending. It does not independently establish whether the separate VAST-share cleanup was completed; verify that only if it remains relevant to the restored environment before any operation that could affect persistent data.
+This update supersedes the earlier recovery-plan description that snapshot restoration was still pending and the earlier assumption that VAST-share cleanup was a prerequisite. Per the project owner's clarification, VAST is not holding production data; the current application/database data are on the VM. Bulkrax import data is understood to reside on FAST, subject to verification of the actual storage path.
 
 ## Storage clarification and release timing — 2026-12-18
 
