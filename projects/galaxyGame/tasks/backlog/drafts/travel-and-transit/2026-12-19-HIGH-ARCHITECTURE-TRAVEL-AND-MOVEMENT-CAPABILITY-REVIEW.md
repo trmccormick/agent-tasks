@@ -105,7 +105,7 @@ The review must distinguish launch/deployment, movement/transit, arrival/landing
    - `docs/wiki/ui/02_player_view_architecture.md`
    - `docs/wiki/NEEDS_REVIEW.md`
    - `docs/wiki/engineering/travel_and_movement.md` (consolidated durable context)
-2. Read this folder's README and both historical source-material files. Treat the old proposals as leads, not current decisions.
+2. Read this folder's README and all historical source-material files. Treat the old proposals as leads, not current decisions.
 3. Read the existing focused [TransitEngine Orbital Data draft](../transit-engine-orbital-data/2026-12-11-MEDIUM-BUGFIX-TRANSIT-ENGINE-ORBITAL-DATA-CONTRACT.md) and its README. Do not repeat or absorb that focused repair into this task.
 4. Read the HLT Prototype launch folder's README and synthesis-linked readiness material. Do not repeat the broad HLT audit or reopen its settled sequence.
 5. Read the Space Operations UI/API readiness draft in the galaxy-game-ui project. Treat it as a downstream consumer requirement, not a source of simulation authority.
