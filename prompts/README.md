@@ -49,6 +49,16 @@ Before dispatch:
 - Specify whether the work is read-only, planning, implementation, or review
 - State explicit acceptance criteria and stop conditions
 
+### Direct Interactive Work
+
+**Canonical template:** `../DIRECT_SESSION_TEMPLATE.md` — for small, focused work where the human collaborates with a local coding agent and reviews progress incrementally.
+
+Use either:
+- **Inline delivery:** provide the completed prompt in the agent conversation.
+- **Downloadable delivery:** create a complete Markdown prompt file for the local agent to read from Downloads, then send a short dispatch naming that exact file.
+
+Both delivery methods use the same template and startup requirements. The receiving agent must read the applicable global guardrails and project-specific startup documents independently. A downloadable prompt is not a formal task and does not bypass the project's normal safety constraints. See `../rules/GUARDRAILS.md` Rule 13b.
+
 ### Implementation & Dispatch
 
 **`QWEN_IMPLEMENTATION_DISPATCH.md`** — For dispatching implementation or revision tasks to Qwen.
