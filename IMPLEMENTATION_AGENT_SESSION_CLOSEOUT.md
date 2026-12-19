@@ -131,7 +131,8 @@ Report briefly:
 2. status.md: entry written (yes/no); if no, why.
 3. Commits (hashes) or `none`; push only if human approved.
 4. Left as-is (other sessions’ files).
-5. Next action and owner.
+5. Significant-change history: report the `docs/changes/` record path if created/updated, or briefly state **not applicable**; identify wiki pages updated, or state none. Flag any material historical facts that remain unverified.
+6. Next action and owner.
 
 ---
 
