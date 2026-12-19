@@ -14,29 +14,32 @@ last_updated: 2026-12-19
 **This section is MANDATORY and NON-NEGOTIABLE. Do not edit, abbreviate, paraphrase, or summarize.**
 Agents receive this exact text as the startup contract. Every word matters.
 
+**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `GalaxyGame`, `galaxyGame`, `drafts` and `2026-12-19-HIGH-ARCHITECTURE-MOBILE-ENTITY-MOVEMENT-AND-POSITION-TRACKING-REVIEW.md` when drafting the task. Use `current` as the default `drafts`; use the exact existing workstream/phase folder only when its README defines the sequence. Preserve any documented project-specific layout. At dispatch, the only substitution is `<agent-tasks>`. Change nothing else.
+
+```
 You are **Implementation Agent**.
 
 Project: GalaxyGame
-Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/drafts/2026-12-19-HIGH-ARCHITECTURE-MOBILE-ENTITY-MOVEMENT-AND-POSITION-TRACKING-REVIEW.md
+Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/drafts/2026-12-19-HIGH-ARCHITECTURE-MOBILE-ENTITY-MOVEMENT-AND-POSITION-TRACKING-REVIEW.md.md
 
 STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
   Run from the agent-tasks repository root.
 
   1. Inspect the source Git state:
-       git status --short -- projects/galaxyGame/tasks/backlog/drafts/2026-12-19-HIGH-ARCHITECTURE-MOBILE-ENTITY-MOVEMENT-AND-POSITION-TRACKING-REVIEW.md
-       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/drafts/2026-12-19-HIGH-ARCHITECTURE-MOBILE-ENTITY-MOVEMENT-AND-POSITION-TRACKING-REVIEW.md
+       git status --short -- projects/galaxyGame/tasks/backlog/drafts/2026-12-19-HIGH-ARCHITECTURE-MOBILE-ENTITY-MOVEMENT-AND-POSITION-TRACKING-REVIEW.md.md
+       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/drafts/2026-12-19-HIGH-ARCHITECTURE-MOBILE-ENTITY-MOVEMENT-AND-POSITION-TRACKING-REVIEW.md.md
      If the source is not tracked, stage the source first:
-       git add projects/galaxyGame/tasks/backlog/drafts/2026-12-19-HIGH-ARCHITECTURE-MOBILE-ENTITY-MOVEMENT-AND-POSITION-TRACKING-REVIEW.md
+       git add projects/galaxyGame/tasks/backlog/drafts/2026-12-19-HIGH-ARCHITECTURE-MOBILE-ENTITY-MOVEMENT-AND-POSITION-TRACKING-REVIEW.md.md
      Preserve all pre-existing changes; do not discard or overwrite them.
 
   2. Move the task:
-       git mv projects/galaxyGame/tasks/backlog/drafts/2026-12-19-HIGH-ARCHITECTURE-MOBILE-ENTITY-MOVEMENT-AND-POSITION-TRACKING-REVIEW.md \
-              projects/galaxyGame/tasks/active/2026-12-19-HIGH-ARCHITECTURE-MOBILE-ENTITY-MOVEMENT-AND-POSITION-TRACKING-REVIEW.md
+       git mv projects/galaxyGame/tasks/backlog/drafts/2026-12-19-HIGH-ARCHITECTURE-MOBILE-ENTITY-MOVEMENT-AND-POSITION-TRACKING-REVIEW.md.md \
+              projects/galaxyGame/tasks/active/2026-12-19-HIGH-ARCHITECTURE-MOBILE-ENTITY-MOVEMENT-AND-POSITION-TRACKING-REVIEW.md.md
 
   3. Verify the move:
        git status --short
-       git ls-files --error-unmatch projects/galaxyGame/tasks/active/2026-12-19-HIGH-ARCHITECTURE-MOBILE-ENTITY-MOVEMENT-AND-POSITION-TRACKING-REVIEW.md
-       test ! -e projects/galaxyGame/tasks/backlog/drafts/2026-12-19-HIGH-ARCHITECTURE-MOBILE-ENTITY-MOVEMENT-AND-POSITION-TRACKING-REVIEW.md && test -f projects/galaxyGame/tasks/active/2026-12-19-HIGH-ARCHITECTURE-MOBILE-ENTITY-MOVEMENT-AND-POSITION-TRACKING-REVIEW.md
+       git ls-files --error-unmatch projects/galaxyGame/tasks/active/2026-12-19-HIGH-ARCHITECTURE-MOBILE-ENTITY-MOVEMENT-AND-POSITION-TRACKING-REVIEW.md.md
+       test ! -e projects/galaxyGame/tasks/backlog/drafts/2026-12-19-HIGH-ARCHITECTURE-MOBILE-ENTITY-MOVEMENT-AND-POSITION-TRACKING-REVIEW.md.md && test -f projects/galaxyGame/tasks/active/2026-12-19-HIGH-ARCHITECTURE-MOBILE-ENTITY-MOVEMENT-AND-POSITION-TRACKING-REVIEW.md.md
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
   4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
@@ -50,7 +53,7 @@ LIFECYCLE: backlog → active → completed
   - New/untracked file: git add the source first, then git mv the source to the destination.
   - Never use plain mv or cp for task lifecycle moves.
   - Never leave stale copies in the source folder.
-  - Verify with: find <agent-tasks>/projects/galaxyGame/tasks -name "2026-12-19-HIGH-ARCHITECTURE-MOBILE-ENTITY-MOVEMENT-AND-POSITION-TRACKING-REVIEW.md"
+  - Verify with: find <agent-tasks>/projects/galaxyGame/tasks -name "2026-12-19-HIGH-ARCHITECTURE-MOBILE-ENTITY-MOVEMENT-AND-POSITION-TRACKING-REVIEW.md.md"
     Exactly ONE result should exist. Record this output in the synthesis/evidence report.
 
 READ FIRST (after Step 0), in this order:
@@ -64,10 +67,19 @@ READ FIRST (after Step 0), in this order:
 IF A SYNTHESIS/HANDOFF REPORT IS REQUIRED BY THIS TASK: Save it as a Markdown file in the project's summaries or handoffs folder, using the project's naming convention.
   Summaries path: <agent-tasks>/projects/galaxyGame/summaries/
   Filename pattern: YYYY-MM-DD-[TYPE]-[SHORT-DESCRIPTION].md
-  Record the evidence required by the task and update it at the specified checkpoints. In chat, provide only the report path and concise status; do not paste the report or raw command output.
-  Never create a report solely to satisfy a generic template when the task and guardrails do not require one.
+  Record the evidence required by the task and update it at the specified checkpoints. For routine low-risk work where no report is required, provide a concise evidence-based handoff at closeout. Never create a report solely to satisfy a generic template when the task and guardrails do not require one.
+  In chat, provide only the report path and concise status; do not paste the report or raw command output.
 
 Closeout: follow SESSION_CLOSEOUT.md only.
+```
+
+**IMPORTANT: Do not modify or abbreviate the text above.**
+Copy it exactly as-is when dispatching this task to an agent.
+This is the startup contract — every element is required.
+
+Everything else (details, gotchas, acceptance criteria, implementation steps) is in the sections below.
+The dispatch interface above is ONLY the bootstrap instructions.
+
 
 **DRAFT ONLY — NOT DISPATCHABLE.** This is a read-only architecture and capability-definition review. It does not authorize implementation, tests that mutate data, schema changes, UI changes, wiki edits, task-file edits, Rake execution, deployment, commit, or push. The owner must review the findings and approve any subsequent bounded work.
 
