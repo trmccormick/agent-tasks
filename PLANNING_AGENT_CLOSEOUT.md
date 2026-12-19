@@ -74,6 +74,7 @@ Every planning session MUST create a formal handoff file so the next session (pl
 3. **What is waiting:** Next steps for human, which resume:true tasks are ready, blockers
 4. **Open sessions:** Current agent dispatch status (running/paused/blocked/needs-review)
 5. **Housekeeping slice:** (if applicable) What was worked on from HOUSEKEEPING.md
+6. **Significant-change history:** record path created/updated, or briefly state not applicable; current wiki pages updated, or state none; note any material historical facts that remain unverified
 
 **Also update** `status.md` header with `Last Updated: YYYY-MM-DD — <brief summary>` to point to the handoff.
 
