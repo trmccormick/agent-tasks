@@ -29,7 +29,12 @@ Related: `WEB_AGENT_SESSION_START.md` (role, what you can claim, handing over ch
 
 ## 3. How to write a prompt for the implementation agent
 
-Deliver the prompt as a file, like any other file.
+Deliver the prompt as a file, like any other file. First choose the vehicle:
+
+- **Small and single-purpose** (one change, a handful of steps): a short prompt, as set out below.
+- **Anything larger, touching several files, or worth tracking:** a normal task file (see `TASK_TEMPLATE.md`). The prompt then only says to read and execute that task file. The task file is the authoritative execution contract, and implementation agents do better with it than with a long ad hoc prompt.
+- **Never** one long ad hoc prompt holding many separate edits. Split it into focused prompts, or make it a task file.
+- **Subagents:** the prompt tells the implementation agent to follow `rules/ORCHESTRATION.md` and to give each bounded work package (one move, one edit, one validation) to a subagent where its environment supports them. The implementation agent integrates the results and does the steps that need the human's approval (staging, commit, push) and the final report itself. Reference the policy; do not copy it into the prompt. If the agent has no subagents it says so and works in the same small steps. Subagent results are reported, not verified, until the implementation agent checks the consequential ones (for example with `git diff`).
 
 1. **Self-contained.** Put every exact string, path and command in the prompt. Never write "as in my earlier message" or "the text from step 3 of the previous prompt". The agent may not have that text.
 2. **One prompt, one change.** Do not bundle unrelated work.
@@ -39,12 +44,14 @@ Deliver the prompt as a file, like any other file.
 6. **Checkpoints on long jobs.** After a risky or multi-part step: "show the output, then stop and wait". A long list of edits in one go tends to stall; split it.
 7. **Stage by explicit path only.** Never `git add -A` or `git add .`. The prompt requires `git status` and a diff check before committing, and a stop-and-report if anything outside the expected files changed.
 8. **Commit and push only with approval.** A prompt the human sends that says "commit and push" is the human's approval for that run. Write it as an instruction the human approves by sending, never as something done on your own authority. If the push is rejected: `git pull --rebase`, recheck, push once, then stop and report. No retry loops.
-9. **Ask for a report you can verify:** commit hash, final `git status`, the paths touched.
+9. **Make the report its own numbered final step**, not a trailing line: commit hash, final `git status`, the paths touched, and whether subagents were used. Agents that finish the work often stop before an unnumbered report.
 10. **Validation.** If you cannot run code yourself, put the check in the prompt (a parse check, a check script, a `git diff`). If you can, validate before delivering.
 
 ## 4. When the agent stalls or hits a surprise
 
 - A stall (it says what it will do, then makes no tool call, or stops partway) gets a short nudge that holds the exact next command, or a "show me the current state, then stop" prompt. Do not resend the whole job.
+- If the agent says the work is done but sends no report, check the repo (on GitHub if you can read it, otherwise ask the human for `git log -1` and `git status`) before nudging. The work is probably complete. Then send a short nudge: `Report now: the commit hash, git status, and git diff HEAD~1 --stat.`
+- An agent's report is a claim, not evidence. A hash, a "clean" status or a diff size that does not match what the repo shows means the report is wrong. Trust the repo.
 - A surprise (unrelated changes, a guard that does not match, a rejected push, a file that is not where expected) is reported, not fixed on the agent's own judgment. You decide the next step and write a new prompt. Do not tell the agent to discard or commit someone's unrelated work; ask the human.
 
 ## 5. Verifying the result
