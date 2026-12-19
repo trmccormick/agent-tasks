@@ -289,20 +289,23 @@ Keep handoffs minimal:
 
 Before drafting a direct-session prompt, choose the workflow that matches the work:
 
-- **Direct session:** Small, focused work where the human is collaborating with the coding agent and reviewing progress incrementally. Use the shared `DIRECT_SESSION_TEMPLATE.md`.
+- **Direct session:** Small, focused work where the human collaborates with the coding agent and reviews progress incrementally. Use the shared `DIRECT_SESSION_TEMPLATE.md`.
 - **Formal task:** Larger, independently executable work with defined scope, prerequisites, acceptance criteria, and task lifecycle. Use `TASK_TEMPLATE.md` and follow all applicable review, synthesis, and lifecycle gates.
 - **Task handoff:** Dispatch of an already approved task file. Use `SIMPLE_HANDOFF_TEMPLATE.md` or the applicable handoff template.
+
+A direct session may be delivered as an inline conversational prompt or as a downloadable Markdown prompt file. Downloadable delivery is only a transport method: it does not create a formal task, change the direct-session authority boundaries, or waive required safeguards. Use the same `DIRECT_SESSION_TEMPLATE.md` for both methods; do not create a competing template.
 
 For direct sessions:
 
 1. Use `DIRECT_SESSION_TEMPLATE.md` as the standard prompt structure; do not invent a project-specific replacement.
 2. The project's `SESSION_GUIDANCE.md` supplies project-specific startup reading order, handoff location, repository/environment instructions, and constraints. The shared template does not override those details.
-3. Fresh sessions complete the project's required startup reading and read the relevant latest handoff. Continuations do not repeat startup reading when STEP 0 is already complete, unless context was lost or the human requests it.
+3. A fresh receiving agent must independently read the applicable global guardrails and project startup documents before editing. At minimum, follow the project's documented startup sequence, including `rules/GUARDRAILS.md`, `rules/WIKI.md`, the project README, and `SESSION_GUIDANCE.md` when present. Read `rules/TASK_REVIEW.md` and/or `rules/ORCHESTRATION.md` when the work invokes formal review or subagent delegation. Project-specific guidance may require additional documents or a different order. A prompt file is not a substitute for reading authoritative guidance. Continuations do not repeat startup reading when it is already complete, unless context was lost or the human requests it.
 4. State one clear objective, inspect current repository state before editing, preserve existing work, and keep changes within the approved scope.
 5. Work incrementally and pause for human review at agreed checkpoints. Do not proceed to a distinct objective without review.
 6. Do not create a formal task file, separate report, summary, or handoff by default. Create one only when the human asks or the work grows beyond direct collaboration; in that case, stop and recommend the formal task workflow.
 7. Direct-session format does not waive any applicable guardrail or required synthesis/review gate.
 8. Do not commit or push without explicit human approval.
+9. For downloadable prompt files, the receiving agent must read only the exact file identified by the dispatch, retain it while work is incomplete or blocked, and remove only that file from Downloads after successful completion and preparation of the final report. Never clean unrelated Downloads contents. If safe deletion cannot be verified, leave the file and report that fact. The final report states whether cleanup was verified.
 
 Agents must not turn a small direct session into a formal task merely for documentation, nor use a direct session to bypass the formal task workflow for work that needs it.
 

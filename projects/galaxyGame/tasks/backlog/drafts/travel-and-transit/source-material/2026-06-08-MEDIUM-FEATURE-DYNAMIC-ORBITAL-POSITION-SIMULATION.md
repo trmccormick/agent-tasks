@@ -1,3 +1,5 @@
+> **HISTORICAL SOURCE MATERIAL — NOT DISPATCHABLE.** Moved into the Travel and Transit workstream for reconciliation. This document preserves an earlier proposal/research snapshot; its assumptions, recommendations, and implementation sketches are not current design authority. See the workstream README and current GalaxyGame wiki before reusing any content.
+
 # Dynamic Orbital Position Simulation — Celestial Body Movement Over Time
 
 ```yaml

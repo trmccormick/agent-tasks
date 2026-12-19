@@ -15,6 +15,14 @@ notes: "Owner decision is settled in the market wiki. Draft is investigation and
 # Market Local Production Capability and Landed-Cost Reconciliation
 
 ## Purpose
+## Existing strategy-evaluation API
+
+The public `Market::NpcPriceCalculator.evaluate_strategy(material:, location:, context: {})` API already exists and is used by AI Manager acquisition/decision paths. It evaluates EAP, local extraction, and CapEx-amortization references and selects a location-dependent primary strategy. Do not create a parallel evaluator or re-implement this strategy-selection layer.
+
+This existing API is only a starting point for the reconciliation: its local estimate still relies on the legacy `pricing.lunar_production.cost_per_kg` override or a capability check plus `EconomicConfig.local_production_cost`. The task below is to establish whether the full supply chain is viable and calculate its landed feedstock and operating costs; the current evaluator must not be mistaken for proof that those costs are already complete.
+
+See [Markets, EAP & GCC/USD Peg](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/markets/markets_eap_and_peg.md#verified--ai-manager-acquisition-strategy-evaluation) for the current code-backed behavior.
+
 
 Reconcile `Market::NpcPriceCalculator` and its tests with the established local-production design. The market must decide whether a settlement can manufacture a good from its complete available supply chain, then value that production using all relevant costs. It must not require a world-specific availability flag in material data.
 

@@ -5,6 +5,15 @@ Use this template when the human is collaborating directly with the coding agent
 
 ---
 
+## Delivery options
+
+Use either delivery method for the same direct-session contract:
+
+- **Inline prompt:** provide the completed dispatch prompt in the agent conversation.
+- **Downloadable prompt file:** create a complete Markdown prompt file for the receiving local agent to read from the user's Downloads folder. This is useful when the instructions are too substantial or structured to deliver reliably as conversational text. It is a delivery method, not a separate workflow or a formal task.
+
+Do not create a second prompt template for the downloadable form. Use the dispatch structure below for both. The prompt file must be self-contained about the objective, scope, project/repository paths, required reading, execution boundaries, verification, and closeout. It must not copy entire guardrail or project-guidance documents into itself; the receiving agent reads the authoritative files directly.
+
 ## Dispatch prompt
 
 `<agent-tasks>` and `<project-repo>` are placeholders. Resolve them using the local workspace and the project's own guidance; never copy another machine's absolute paths.
@@ -26,7 +35,7 @@ Then read the most recent relevant handoff for this project and agent. If the hu
 
 If this is a **continuation of the existing session**, STEP 0 is already complete. Do not repeat startup reading. Continue from the current approved objective and the work already reviewed.
 
-Follow repository, branch, environment, and tool instructions from the project guidance.
+Follow repository, branch, environment, and tool instructions from the project guidance. The prompt is subordinate to the applicable global guardrails and project guidance; it cannot waive or override them.
 
 ## 2. Objective
 
@@ -53,6 +62,15 @@ Report what changed, what was actually tested, exact results, and anything not v
 Do not create a formal task file, separate report, summary, or handoff for this direct session unless the human asks or the work genuinely grows beyond direct collaboration. If it grows, stop and recommend moving to the formal task workflow.
 
 Do not commit or push without explicit human approval. Follow project-specific closeout instructions when requested.
+
+## 6. Downloaded prompt-file handling (downloadable mode only)
+
+- The dispatch message to the receiving agent should be short and identify the exact prompt filename/path in Downloads, with a clear instruction to read and execute that file.
+- Before editing, the receiving agent must independently read the required global guardrails and project-specific startup documents listed above, following any project-specific startup order. The downloaded prompt is not a substitute for this reading.
+- The receiving agent must verify that it is reading the exact prompt file named by the human/dispatch. Do not select a different or similarly named file from Downloads.
+- Keep the prompt file available while work is in progress, while blocked, or while awaiting a human decision. Do not delete it on failure, partial completion, or an unresolved question.
+- After the authorized work is successfully completed and the final report is prepared, remove only that exact prompt file from Downloads. Do not clean or reorganize other Downloads contents. If the agent cannot verify or perform the deletion safely, leave the file in place and report that honestly.
+- The final report must summarize the work and verification and state whether the exact prompt file was removed. Do not claim cleanup unless it was verified.
 ```
 
 ---
@@ -73,3 +91,4 @@ Do not commit or push without explicit human approval. Follow project-specific c
 4. Preserve the fresh-session versus continuation distinction. A continuation must not repeat STEP 0 unless context was lost or the human requests it.
 5. Keep direct work conversational and incremental. Do not convert every small adjustment into a formal task or generate extra documentation by default.
 6. The human controls scope changes, review checkpoints, commits, and pushes.
+7. For downloadable delivery, follow the exact-file reading and cleanup rules in section 6 of the dispatch prompt. Do not invent a separate workflow or delete the prompt before successful completion.
