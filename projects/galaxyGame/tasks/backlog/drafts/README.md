@@ -37,11 +37,16 @@ These folders organize draft workstreams and legacy backlog material for review 
 
 This is the current owner-directed progression, not an autonomous dispatch queue. Mission files are developed alongside the wiki and task drafts: they express deployment intent, prerequisites, required assets/capabilities, and when those capabilities are needed. The owner selects priority work and may also direct small independent future-preparation tasks to Qwen when higher-priority work is not using that capacity.
 
-1. **HLT Prototype deployment and operations — active priority:** continue the owner-selected mission/profile/task, equipment, blueprint, operational-data, and manifest work needed for the prototype deployment. SPEC-04 review and task closeout are complete; the live task is recorded under `tasks/completed/2026-12/`. Claude's requested final review, if still desired, is a separate closeout and is not an HLT blocker. Further StarSim work is selected separately and must not reopen completed SPEC-04 scope.
-2. **Complete HLT mission and hardware prerequisites:** reconcile the prototype mission/profile/task definitions alongside the required blueprints and operational data. Mission files help determine what must be built and in what order; they do not replace real asset definitions or runtime behavior. Respect active file ownership and do not infer that all required assets are ready.
-3. **HLT Prototype Rake validation:** proceed only when the mission definition, required blueprints, operational data, manifest references, and fit inputs are ready. Validate real persisted game entities and observable outcomes. The prototype Rake does not require AI Manager autonomy.
-4. **Luna/Sol infrastructure preparation:** harvest future work from review files into the wiki and small, independently actionable drafts. Organize the drafts README by actual deployment need and dependencies, not historical phase numbering. Owner-directed Qwen background work may prepare later capabilities when it is independent and does not conflict with active edits.
-5. **AI Manager and later expansion:** defer strategic runtime implementation until a mission/deployment milestone requires it, while retaining useful design intent and focused preparation tasks in the appropriate drafts.
+1. **Rails 8.1 compatibility — active priority:** Atmosphere dust is in progress; next decision is on AccessPoint. Execute one code task at a time. Branch is `upgrade/rails-8.2` but claims are Rails 8.1 only.
+2. **JSON equipment data (owner-selected, data only):** radiator_array module scale correction when resumed; remaining owner decisions on apply power/thermal/tank/fit drafts; energy/power folder cleanup as needed. Not a structure/settlement capacity engine.
+3. **HLT Prototype required BP/OD/manifest:** proceed only after relevant data is locked.
+4. **StarSim system generation and system data:** work after Rails is calmer; thin old review tasks first.
+5. **EngineV2 / missions_v2 Rake honesty:** pursue after Rails 8.1 and required HLT data are in place.
+6. **AI Manager and settlement power/thermal capacity roll-up:** deferred.
+
+### Hold notice (Nov 27)
+
+The Nov 27 power-thermal capacity research and structure/settlement aggregation tasks remain on hold. Unit/craft JSON work does not authorize those research tasks.
 
 The owner may deliberately schedule independent future work to use otherwise-idle agent capacity. That does not change the underlying deployment sequence, authorize agents to choose follow-on work, or permit conflicting file edits.
 
