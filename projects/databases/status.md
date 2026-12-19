@@ -46,3 +46,23 @@ A new review-only draft is available:
 ## Cross-application deployment clarification — 2026-12-03
 
 The owner has confirmed DevOps updated Library Directory and ACDA on both their development and production VMs. That confirmation does not include this separate Databases application or `databasesdev`. The historical MySQL `8.4.10` upgrade record refers to the Databases Rails 7 development branch/configuration; do not treat it as proof of the current Dev VM or production server version. Verify this application's own deployed branch, Ruby runtime, MySQL version, and Dev VM rebuild/transition with DevOps before changing its release plan.
+
+## Databases version and frontend handoff update — 2026-12-18
+
+The owner provided the following status update; these are reported project facts and have not been independently re-verified in this status edit:
+
+- **Rails 5:** The standalone Databases application is currently running in production on Rails 5. It is deprecated and must be replaced; retirement remains an explicit outcome.
+- **Rails 7:** A Rails 7 version is available on the VM for testing. Frontend/database changes remain outstanding with the frontend developers. Track their completion as a dependency; this is not currently hands-on implementation work for the application-maintenance effort.
+- **Rails 8:** A Rails 8 version is also on the VM for testing and is close, but has not yet been fully checked out/validated. The prop shaft update has already been completed on the Rails 8 branch.
+- **Planned handoff:** Once the Rails 7 frontend changes are complete, bring those changes into the Rails 8 branch, then work with the frontend team to polish and validate the Rails 8 interface.
+- **Release direction:** Evaluate Rails 8 for production readiness after the frontend handoff and joint polish. Rails 5 remains in production until a replacement is ready; do not infer that Rails 8 is approved for release yet.
+
+### Tracking implications
+
+1. Keep Databases monitored while the frontend team completes its Rails 7 work; track the handoff as an external dependency.
+2. Preserve the existing Rails 8 prop shaft work. Do not restart or replace that work when incorporating the Rails 7 frontend changes.
+3. After the handoff, coordinate interface polish and validation with the frontend team, then assess Rails 8 release readiness.
+4. Keep Rails 5 production retirement visible as a required follow-through item.
+
+This update records the owner's status report; it does not claim that the Rails 7 frontend work, Rails 8 validation, integration, or production release has been completed.
+
