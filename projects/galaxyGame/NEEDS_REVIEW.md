@@ -1384,3 +1384,13 @@ Status: FINDING, read-only; extends the 2026-12-05 entry "Market bootstrap / EAP
 5. Treat ACDA's record-page citation-overlap draft as a separate possible WVU/Samvera candidate; its current review status and priority also need confirmation before selection.
 
 **Status**: OPEN — candidate only, not selected or dispatched. No code, task, or lifecycle changes authorized.
+
+### 2026-12-18 — JSON data cleanup, power units and umbilical hubs (Claude review/planning)
+
+**Status**: OPEN — open items need owner decisions and a ChatGPT review of the placed data.
+
+The live data folder (gitignored) was cleaned on 2026-12-16 to 2026-12-18: 12 duplicate ids resolved, 10 parse failures fixed, 25 broken data links fixed, and new units added (small fission power unit Mk1, umbilical hub Mk1 data, umbilical hub Mk2 as a unit). Final check: 494 files, 0 parse errors, 0 duplicate ids, 0 drafts, 27 links unresolved (old concepts with no data file). Full detail and the open-item list are in `summaries/2026-12-17-CLAUDE-JSON-DATA-CLEANUP-AND-POWER-UNITS-SUMMARY.md`.
+
+Closed on 2026-12-18 (moved to `tasks/completed/2026-12/`): energy and power folder cleanup, apply reviewed power/thermal/tank/fit drafts, radiator panel blueprint and data.
+
+Items needing owner or ChatGPT attention: (1) confirm the updated Prototype data (RTG in the fit, `landed_power_kw` 3.0, PROPOSED) was placed; (2) Prototype hull blueprint needs the RTG added to compatible units (approval needed); (3) the Prototype cargo manifest needs the small fission unit, hub, charging port and radiator; (4) hub Mk1 vs Mk2 relationship and one charging port id are undefined; (5) 27 blueprints have no data file; (6) value problems listed in the summary, section 5, item 9; (7) radiator panel leftovers (`item_produced.id`, empty dimensions and cost).

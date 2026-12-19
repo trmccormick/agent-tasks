@@ -1,15 +1,17 @@
 ---
-status: draft
+status: completed
 resume: false
 priority: HIGH
 type: data
 system_domain: OTHER
 mvp_alignment: OTHER
 local_worker_safe: true
-last_updated: 2026-12-04
+last_updated: 2026-12-18
 ---
 
 # Mk1 radiator-panel blueprint and operational data
+
+> **Completion note 2026-12-18 (Claude review/planning, per owner):** `radiator_panel_mk1` exists and is used as the radiator basis (501 W/m2, 5 kg/m2); a `deployable_radiator_array_mk1` was added for craft and surface use. Leftovers (not blocking, from the 2026-12-13 status review): `item_produced.id` is `radiator_panel` rather than the blueprint id; dimensions, production and cost values are empty. Tracked in NEEDS_REVIEW if wanted.
 
 > **Status note 2026-12-13 (Claude review): MOSTLY DONE.** `radiator_panel_mk1_bp.json` exists in the `thermal` folder (v1.4, 3.4 kW, 34 kg aluminum alloy, sized for `basic_computer_mk1`) (VERIFIED). The 35 kW `radiator_panel` draft is kept as the larger unit. Leftovers: `item_produced.id` is `radiator_panel` (blueprint id is `radiator_panel_mk1`); dimensions, production data and cost are empty; the operational data file was not seen. Close after Tracy checks the data file.
 

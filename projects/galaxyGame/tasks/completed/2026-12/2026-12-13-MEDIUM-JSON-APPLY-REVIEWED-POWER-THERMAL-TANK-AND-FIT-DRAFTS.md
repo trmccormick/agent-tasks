@@ -1,15 +1,17 @@
 ---
-status: draft
+status: completed
 resume: false
 priority: MEDIUM
 type: refactor
 system_domain: OTHER
 mvp_alignment: OTHER
 local_worker_safe: true
-last_updated: 2026-12-14
+last_updated: 2026-12-18
 ---
 
 # Apply the reviewed 2026-12-13 power, thermal, tank and fit drafts to the JSON data
+
+> **Completion note 2026-12-18 (Claude review/planning, per owner):** The reviewed power, thermal, tank and fit drafts were placed in the live data folder and the leftover `_DRAFT` files were renamed (check: 0 drafts). Not done and carried to NEEDS_REVIEW (2026-12-18 entry): Step 4, the hull blueprint edits (add the RTG to the Prototype's compatible units; needs owner approval), and confirmation that the 2026-12-17 Prototype data update (RTG in the fit, `landed_power_kw` 3.0, PROPOSED) was placed.
 
 ## Agent Dispatch Interface
 

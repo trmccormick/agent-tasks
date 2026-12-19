@@ -1,15 +1,17 @@
 ---
-status: draft
+status: completed
 resume: false
 priority: MEDIUM
 type: refactor
 system_domain: OTHER
 mvp_alignment: OTHER
 local_worker_safe: true
-last_updated: 2026-12-13
+last_updated: 2026-12-18
 ---
 
 # Clean up the energy and power JSON folders (blueprints and operational data)
+
+> **Completion note 2026-12-18 (Claude review/planning, per owner):** Done by the owner with commands from Claude. The energy and power overlap was resolved and the live data folder was cleaned: 12 duplicate ids resolved, 10 parse failures fixed, 25 data links fixed. Final check: 494 files, 0 parse errors, 0 duplicate ids, 0 drafts. Originals are under `_to_delete/` in the data folder. See `summaries/2026-12-17-CLAUDE-JSON-DATA-CLEANUP-AND-POWER-UNITS-SUMMARY.md`. Remaining unresolved links (27 old concept blueprints) are open items in NEEDS_REVIEW.
 
 ## Agent Dispatch Interface
 
