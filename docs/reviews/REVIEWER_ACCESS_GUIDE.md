@@ -1,6 +1,6 @@
 # Reviewer Access Guide
 
-**Purpose:** Help the coordinator select review instructions based on what the reviewer session can actually access. This is an operational companion to the root `REVIEW_AGENT_GUIDE.md` and the dispatch prompt in this folder.
+**Purpose:** Help the coordinator select review instructions based on what the reviewer session can actually access. This is an operational companion to the root `REVIEW_AGENT_GUIDE.md` for initial supplied-material reviews and `GIT_AWARE_REVIEW_GUIDE.md` for the separate repository/wiki follow-up.
 
 ## Core rule
 
@@ -49,7 +49,8 @@ If the session has less access than expected, stop relying on the stronger profi
 
 ## Related documents
 
-- `../../REVIEW_AGENT_GUIDE.md` — governing review responsibilities, draft-task review procedure, evidence standards, and authority.
+- `../../REVIEW_AGENT_GUIDE.md` — initial web draft-review responsibilities, evidence boundaries, and report format.
+- `GIT_AWARE_REVIEW_GUIDE.md` — separate live codebase, project-wiki, and project-need validation.
 - `REVIEW_AGENT_WORKFLOW.md` — general review-session procedure.
 - `DRAFT_REVIEW_PROMPT_TEMPLATE.md` — standard draft-review prompt and access blocks.
 - `REVIEW_REPORT_TEMPLATE.md` — concise implementation-review report template.
