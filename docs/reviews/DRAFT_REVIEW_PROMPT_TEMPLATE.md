@@ -15,10 +15,10 @@
 
    The root review procedure and report format are defined by `REVIEW_AGENT_GUIDE.md` and this prompt. Skill-bundled copies are procedural aids only; they do not replace current repository files when the reviewer has repository access. A supplied-package-only reviewer does not need repository guidance to perform template and technical specification review.
 
-   **Prior-round history is supplemental, not part of the three-file count.** When the reviewer is asked to reconcile earlier findings, provide every relevant preceding report and a concise finding-by-finding revision summary. Identify each report's reviewer, date, and reviewed task revision. If the reviewer accepts only three file uploads, attach the three required current artifacts and paste the prior reports and revision summary into the review chat. Alternatively, use one ZIP containing the three required artifacts, the relevant prior reports, the revision summary, and a manifest identifying source/revision for each item. Do not omit history while still asking the reviewer to reconcile it. If a prior report is unavailable, the reviewer may assess the current draft independently but must explicitly limit its reconciliation claims.
+   **Prior-round history is supplemental.** When the reviewer is asked to reconcile earlier findings, provide every relevant preceding report and a concise finding-by-finding revision summary. Identify each report's reviewer, date, and reviewed task revision. For supplied-package-only review, provide this history in chat or as optional supporting files; it does not add required repository artifacts. Do not omit history while still asking the reviewer to reconcile it. If a prior report is unavailable, the reviewer may assess the current draft independently but must explicitly limit its reconciliation claims.
 
    The prompt below carries the review procedure, evidence rules, and report format; do not upload a separate copy of `REVIEW_AGENT_GUIDE.md`, the general review workflow, or the report template by default.
-3. **The prompt is pasted into chat, never uploaded.** It does not count toward the three-file limit.
+3. **The prompt is pasted into chat, never uploaded.** It is not a review artifact.
 4. **Approval target is `backlog/`**, not `active/`. Moving to `active/` happens at dispatch, Step 0 of the Agent Dispatch Interface.
 5. **Draft paths remain in place during review.** The task stays in `tasks/backlog/drafts/` with `status: draft` through all review rounds and the human final-pass handoff. Do not demand premature path rewrites. The designated final checker updates every path reference to the approved post-promotion location as part of promotion.
 6. **Follow project-specific review order.** The project guide may define a sequential reviewer workflow. Do not send a later-round review until all mandatory findings from the preceding round have been incorporated into the draft and verified.
@@ -55,7 +55,7 @@ Tier A and B use the same package. The only difference is how much the reviewer 
 - [ ] Access profile is correct: supplied-package-only has the draft and current `TASK_TEMPLATE.md`; Git-aware has direct repository/checkout access to the current review and project files.
 - [ ] Every `[PLACEHOLDER]` below is filled. Check: `grep -nE '\[[A-Z_]+\]' <prompt file>` returns nothing.
 - [ ] Exactly one access profile kept, matching the actual session.
-- [ ] Assigned skill preflight completed in this exact session; bundled skill references are not counted among the three current review artifacts.
+- [ ] Assigned skill preflight completed in this exact session; bundled skill references are procedural aids, not substitutes for the required current materials.
 - [ ] Confirmed the required materials for the selected access profile are actually readable.
 - [ ] Established decisions are separated from open questions.
 - [ ] If this is a later review round, every preceding report whose findings must be reconciled and the finding-by-finding revision summary are available either in chat or in the ZIP; the revised task revision/commit is identified.
@@ -64,7 +64,7 @@ Tier A and B use the same package. The only difference is how much the reviewer 
 
 ## Optional supplied ZIP package
 
-Use a ZIP only when the reviewer cannot access the repository in the actual session or when a single packaged upload is materially easier. ZIP is a transport option, not a separate review process. It must contain the three required current artifacts from one agent-tasks commit. For later-round reconciliation, include every preceding report whose findings must be checked and the concise revision summary. Include a manifest identifying the task, source repository, commit SHA for the three current artifacts, every included file, and the source/date/revision and purpose of each supporting item. Do not routinely include the full wiki, repository, or large code samples. The prompt is still pasted into chat and the reviewer uses Block B. A ZIP does not grant repository access or permit claims of live verification.
+Use a ZIP only when a supplied-package-only reviewer needs a convenient transport for the two required artifacts or when supplemental prior-round history is substantial. For non-Git-aware review, include only the complete draft and current TASK_TEMPLATE.md as required artifacts; prior reports and revision summaries are optional supporting history when reconciliation is requested. Include a short manifest identifying the task revision, template source/revision, and any supplemental history. Do not include project repository files or unrelated project documentation. The prompt is still pasted into chat and the reviewer uses Block B. A ZIP does not grant repository access or permit claims of live verification.
 
 ## THE PROMPT (copy from here)
 
