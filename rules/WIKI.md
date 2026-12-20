@@ -19,6 +19,8 @@ Depending on the project, durable knowledge may include:
 
 The wiki describes durable knowledge and intent; it is not a task queue, session diary, or duplicate of source code. Code and runtime evidence establish what is currently implemented or observed. The wiki records intended design and verified explanations. When they disagree, document the discrepancy and seek direction; do not silently change either to make them agree.
 
+**Repository boundary — GalaxyGame and galaxy-game-ui:** `agent-tasks` is the internal work-tracking and agent-orchestration workspace. It owns task files, review queues, planning records, status tracking, and agent handoffs; it is not part of either application's documentation architecture. The `docs/wiki/` trees in the `galaxyGame` and `galaxy-game-ui` repositories must not link to, name, or otherwise reference the `agent-tasks` repository or its paths. Keep each project wiki self-contained and focused on durable project knowledge. Tasks and handoffs may link to relevant project wiki pages; the direction must not be reversed. Do not add task-management links or references to a project wiki as a shortcut for locating work records.
+
 ## 2. Wiki-first workflow
 
 Before planning, reviewing, or implementing project work:
