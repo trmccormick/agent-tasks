@@ -45,7 +45,8 @@ Optional and requires a concrete need. No automatic Qwen → Gemini → Claude c
 
 ## Shared Rules Reference
 
-- **Responsibilities and evidence standards**: `<agent-tasks>/REVIEW_AGENT_GUIDE.md`
+- **Universal authority and operating constraints**: `<agent-tasks>/rules/GUARDRAILS.md`
+- **Task review policy**: `<agent-tasks>/rules/TASK_REVIEW.md`
 - **Closeout procedure**: `<agent-tasks>/SESSION_CLOSEOUT.md`
 
 Do not repeat shared rules here.
