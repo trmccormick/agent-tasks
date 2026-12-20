@@ -89,9 +89,16 @@
 #   All that belongs in the task file sections below.
 #   The interface is ONLY the startup contract.
 
+# CREATOR / REVIEW INDEPENDENCE:
+# Set creator to the person or agent that authored the task. The creator owns task
+# maintenance and incorporates revisions requested by reviewers, but must not serve
+# as an independent reviewer of that task. If another person makes substantive task
+# revisions, track that during coordination and exclude them from that review round;
+# a separate reviser field is not required at this time.
 ---
 status: draft | backlog
 resume: false
+creator: "[person or agent who created the task]"
 priority: HIGH
 type: bug-fix
 system_domain: AI_MANAGER | MANUFACTURING | TERRA_SIM | CONTROLLERS | UNITS | OTHER
