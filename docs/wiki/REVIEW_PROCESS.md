@@ -2,7 +2,7 @@
 
 **Scope:** Practical cross-project review workflow and lessons for task specifications.
 
-**Authority:** `rules/TASK_REVIEW.md` is the canonical review policy; `rules/GUARDRAILS.md` defines universal authority and lifecycle boundaries. This page records how the workflow is applied and what recurring lessons have been learned. Initial web-review instructions are in `docs/reviews/REVIEW_AGENT_GUIDE.md`; Git-aware codebase/wiki validation instructions are in `docs/reviews/GIT_AWARE_REVIEW_GUIDE.md`; prompts and report formats remain in `docs/reviews/`.
+**Authority:** `rules/TASK_REVIEW.md` is the canonical review policy; `rules/GUARDRAILS.md` defines universal authority and lifecycle boundaries. This page records how the workflow is applied and what recurring lessons have been learned. Initial web-review instructions are in `REVIEW_AGENT_GUIDE.md`; Git-aware codebase/wiki validation instructions are in `docs/reviews/GIT_AWARE_REVIEW_GUIDE.md`; prompts and report formats remain in `docs/reviews/`.
 
 ## 1. Why the review process matters
 
@@ -190,7 +190,7 @@ The incident chronology and original prompt failures are preserved in [the Decem
 ## 7. Relationship to operational documentation
 
 - `rules/GUARDRAILS.md` — cross-project execution and authority constraints.
-- `docs/reviews/REVIEW_AGENT_GUIDE.md` — initial web reviewer responsibilities, evidence boundaries, and report format.
+- `REVIEW_AGENT_GUIDE.md` — initial web reviewer responsibilities, evidence boundaries, and report format.
 - `docs/reviews/GIT_AWARE_REVIEW_GUIDE.md` — live codebase, wiki, and project-need validation.
 - `docs/reviews/REVIEW_AGENT_WORKFLOW.md` — operational review sequence and procedure.
 - `docs/reviews/REVIEWER_ACCESS_GUIDE.md` — actual-session access profiles.
