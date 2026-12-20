@@ -100,7 +100,7 @@ The repository's `docs/wiki/` is part of the normal shared documentation. It rec
 - **Wiki index**: `docs/wiki/README.md`
 - **Review process and lessons**: `docs/wiki/REVIEW_PROCESS.md`
 
-Use the wiki to preserve cross-project lessons and explain why procedures exist. Keep operational instructions, checklists, and copy/paste prompts in their existing authoritative locations (such as `docs/reviews/REVIEW_AGENT_GUIDE.md` and the other materials in `docs/reviews/`). When a lesson changes required behavior, update the applicable operational guide or template and link it from the wiki; do not create competing instructions or duplicate full procedures. After each substantive review round, capture reusable findings in the wiki. Keep task-specific findings and dispositions in that task's review history.
+Use the wiki to preserve cross-project lessons and explain why procedures exist. Keep operational instructions, checklists, and copy/paste prompts in their existing authoritative locations (such as `REVIEW_AGENT_GUIDE.md` and the other materials in `docs/reviews/`). When a lesson changes required behavior, update the applicable operational guide or template and link it from the wiki; do not create competing instructions or duplicate full procedures. After each substantive review round, capture reusable findings in the wiki. Keep task-specific findings and dispositions in that task's review history.
 
 ---
 
@@ -129,7 +129,7 @@ Direct sessions support inline prompts and downloadable Markdown prompt files us
 - `DIRECT_SESSION_TEMPLATE.md` — Standard prompt structure for focused, iterative direct work with a local coding agent
 - `SIMPLE_HANDOFF_TEMPLATE.md` — Minimal dispatch for an already approved formal task
 - `SIMPLE_HANDOFF_TEMPLATE.md` — Concise agent task dispatch format (copy-paste ready)
-- `docs/reviews/REVIEW_AGENT_GUIDE.md` — Initial web draft-review procedure and evidence boundaries
+- `REVIEW_AGENT_GUIDE.md` — Initial web draft-review procedure and evidence boundaries
 - `docs/reviews/GIT_AWARE_REVIEW_GUIDE.md` — Separate live codebase, project-wiki, and project-need validation
 - `docs/reviews/` — Review access guidance, optional package/ZIP instructions, prompt, workflow, and report template
 - `COMMUNICATION_PROTOCOL.md` — Agent output formatting rules
