@@ -15,8 +15,8 @@ One task at a time. The owner selects and authorizes each dispatch.
 
 1. **Completed — restore Claims model syntax.** The task is now at `projects/galaxyGame/tasks/completed/2026-12-13-CRITICAL-BUG-FIX-RESTORE-CLAIMS-MODEL-SYNTAX.md`, with `status: completed`. The fix is present in branch commit `0f779b37`. The two claims files now parse; this prerequisite is satisfied.
 2. **Completed — native JSON column serialization.** `2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION.md` evidence report closed; Dec 16 branch work also removed redundant serialize declarations (redundant, not wrong). Do not re-open this task.
-3. **Promoted / in progress — atmosphere dust.** `2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md` owner-selected; currently running. One task at a time still applies.
-4. **Draft / read-only — AccessPoint conversion status.** `2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md`. Read-only investigation and recommendation only; no implementation in that task. Next after Task 3 (dust) completes. Ends with Tracy's decision; any implementation requires a separate authorized task.
+3. **Completed with recorded gaps: atmosphere dust.** `2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md` is at `projects/galaxyGame/tasks/completed/2026-12/` with `status: completed`. The fix is on `upgrade/rails-8.2` (galaxyGame `69b5e086`, `a5e511e9`); focused specs 93 examples, 0 failures (REPORTED). Follow-ups are in `projects/galaxyGame/NEEDS_REVIEW.md`. Do not re-open this task.
+4. **Draft / read-only — AccessPoint conversion status.** `2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md`. Read-only investigation and recommendation only; no implementation in that task. Next in sequence now that Task 3 is closed. Ends with Tracy's decision; any implementation requires a separate authorized task.
 
 ## Draft review sequence
 
@@ -39,7 +39,7 @@ The original review reported that `zeitwerk:check` fails. That result is from th
 
 ## Before the upgrade can move from NO-GO
 
-- Tasks 1–3 have been verified against the current branch and their stated acceptance criteria.
+- Tasks 1–2 have been verified against the current branch and their stated acceptance criteria. Task 3 is closed with recorded gaps (see its Closure disposition); its open follow-ups are in NEEDS_REVIEW.
 - Task 4's read-only investigation is complete and Tracy has made the persisted-versus-non-persisted decision.
 - If that decision requires code or schema changes, a separate implementation task has been authorized, completed, and verified. Task 4 itself must not implement the decision.
 - Relevant targeted specs have run on the current branch, with results recorded.
