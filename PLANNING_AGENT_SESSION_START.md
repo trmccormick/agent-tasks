@@ -208,7 +208,7 @@ Suggested capability: Review by agent with service-contract knowledge.
 Note: Planning agents recommend review; they cannot auto-dispatch. Human decides.
 ```
 
-*See `docs/reviews/REVIEW_AGENT_GUIDE.md § "Evidence Standards"` for full evidence definitions.*
+*See `REVIEW_AGENT_GUIDE.md § "Evidence Standards"` for full evidence definitions.*
 
 ---
 
