@@ -10,19 +10,21 @@
 The December 13 runtime review was performed at `6f7491cf`. Treat its runtime findings as historical evidence from that revision, not as a fresh runtime verification of the current tip. The current branch has been statically rechecked for the listed JSON declarations; targeted runtime verification remains outstanding.
 
 ## Dispatch order
-
 One task at a time. The owner selects and authorizes each dispatch.
 
 1. **Completed — restore Claims model syntax.** The task is now at `projects/galaxyGame/tasks/completed/2026-12-13-CRITICAL-BUG-FIX-RESTORE-CLAIMS-MODEL-SYNTAX.md`, with `status: completed`. The fix is present in branch commit `0f779b37`. The two claims files now parse; this prerequisite is satisfied.
 2. **Completed — native JSON column serialization.** `2026-12-13-HIGH-BUG-FIX-NATIVE-JSON-COLUMN-SERIALIZATION.md` evidence report closed; Dec 16 branch work also removed redundant serialize declarations (redundant, not wrong). Do not re-open this task.
 3. **Completed with recorded gaps: atmosphere dust.** `2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md` is at `projects/galaxyGame/tasks/completed/2026-12/` with `status: completed`. The fix is on `upgrade/rails-8.2` (galaxyGame `69b5e086`, `a5e511e9`); focused specs 93 examples, 0 failures (REPORTED). Follow-ups are in `projects/galaxyGame/NEEDS_REVIEW.md`. Do not re-open this task.
-4. **Draft / read-only — AccessPoint conversion status.** `2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md`. Read-only investigation and recommendation only; no implementation in that task. Next in sequence now that Task 3 is closed. Ends with Tracy's decision; any implementation requires a separate authorized task.
+4. **Next — focused, read-only AccessPoint Rails compatibility investigation.** `2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md`. Scope is now limited to verifying the Rails 8.1.4.1 enum type-inference/load failure, its current compatibility impact, and the narrowest safe remediation boundary. It does not decide AccessPoint domain lifecycle or authorize code/schema changes. Keep it in this Rails workstream and complete it before taking the broader architecture draft forward.
+5. **Deferred — AccessPoint and lava-tube lifecycle architecture.** `projects/galaxyGame/tasks/backlog/drafts/04-luna-mvp-and-sol-infrastructure/access-and-lava-tube-construction/2026-12-20-HIGH-ARCHITECTURE-ACCESS-POINT-AND-LAVA-TUBE-LIFECYCLE.md`. This is a separate read-only Luna architecture investigation. Hold for later Git-aware review with Claude when available; do not dispatch it now or fold it into the focused Rails task.
+
+The Rails task remains the immediate selected work. The Luna architecture investigation must be completed and Tracy's decisions recorded before implementation of engineered tube entrances, sealing, pressure boundaries, or airlocks is authorized.
 
 ## Draft review sequence
 
 For each task in this workstream, follow GalaxyGame's review sequence in `projects/galaxyGame/SESSION_GUIDANCE.md`: Perplexity first, then revise the draft in place and verify every mandatory Perplexity finding is addressed, then Gemini. Do not send the Gemini package until the revised task and finding-by-finding revision summary are ready. The task remains in `tasks/backlog/drafts/rails-8.1-compatibility/` with `status: draft` throughout those reviews and the human final review.
 
-The Qwen final-pass handoff occurs only after the independent reviews and human review. During authorized promotion, Qwen updates all dispatch/task path references to the approved post-promotion destination before moving the file. Draft-location paths are expected during review and are not a reason to rewrite the draft prematurely.
+For the focused Rails task, follow the review order below. The separate Luna architecture draft is not in this Rails review queue; it is held for a later Git-aware Claude review when available. The Qwen final-pass handoff for Rails occurs only after the independent reviews and human review. During authorized promotion, Qwen updates all dispatch/task path references to the approved post-promotion destination before moving the file. Draft-location paths are expected during review and are not a reason to rewrite the draft prematurely.
 
 ## Shared execution boundary
 
