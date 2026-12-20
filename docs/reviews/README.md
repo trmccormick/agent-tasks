@@ -1,6 +1,6 @@
 # Review Documentation
 
-This folder contains the supporting procedures and dispatch materials for review work. The root `REVIEW_AGENT_GUIDE.md` governs reviewer independence, evidence standards, dispositions, and human approval. `DRAFT_REVIEW_PROMPT_TEMPLATE.md` is the single authority for initial draft-review package contents (complete task plus current `TASK_TEMPLATE.md`), supporting review history, transport options, and both the shared initial-review prompt and the distinct Git-aware codebase/wiki follow-up prompt.
+This folder contains the supporting procedures and dispatch materials for review work. `REVIEW_AGENT_GUIDE.md` governs the initial web draft-review procedure for reviewers working from supplied materials. `GIT_AWARE_REVIEW_GUIDE.md` governs the distinct follow-up that validates task claims against the live application codebase, project wiki, and current project needs. `DRAFT_REVIEW_PROMPT_TEMPLATE.md` is the single authority for review-package contents, supporting history, transport options, and dispatch prompts.
 
 ## Documents
 
@@ -14,7 +14,7 @@ This folder contains the supporting procedures and dispatch materials for review
 
 ## Authority and scope
 
-- The root `REVIEW_AGENT_GUIDE.md` governs reviewer responsibilities, evidence standards, dispositions, and human approval. `DRAFT_REVIEW_PROMPT_TEMPLATE.md` governs draft-review package contents and transport. `FINAL_PROMOTION_PROMPT_TEMPLATE.md` governs the distinct final-check and promotion handoff.
+- `REVIEW_AGENT_GUIDE.md` governs initial web draft review. `GIT_AWARE_REVIEW_GUIDE.md` governs live codebase/wiki validation after an initial GO. `DRAFT_REVIEW_PROMPT_TEMPLATE.md` governs review-package contents and transport. `FINAL_PROMOTION_PROMPT_TEMPLATE.md` governs the distinct final-check and promotion handoff.
 - `TASK_TEMPLATE.md` remains at the repository root because task creators use it directly and frequently.
 - Use `DRAFT_REVIEW_PROMPT_TEMPLATE.md` for all draft-review package and transport requirements.
 - Use `REVIEWER_ACCESS_GUIDE.md` only to select the actual session's access profile.
