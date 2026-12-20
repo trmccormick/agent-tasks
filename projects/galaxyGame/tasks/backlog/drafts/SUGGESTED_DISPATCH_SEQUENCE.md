@@ -44,14 +44,16 @@ The Nov 27 power-thermal capacity research and structure/settlement aggregation 
 
 | Step | Thread | What | Status |
 |---|---|---|---|
-| 1 | Owner decisions | HLT flight and start condition, and what the finite bootstrap Rake may seed versus represent; satellite delivery and release; the inventory-to-active-unit deploy path; robot dispatch. Also settle where the GCC satellite is deployed: the demonstration profile says Earth orbit, the Phase 03 README (2026-12-12 target) says lunar orbit. | Open; each blocks the Rake design |
-| 2 | JSON (2014) | Clean `missions_v2/profiles/hlt_prototype_demonstration_profile_v2.json`: stale `payload_capacity_kg` 800 against the 50 t hull, `craft_id`, the no-power-grid wording, and the satellite location from step 1. Needs `mission_plans/hlt_prototype_mission_plan_v2.json`, not yet reviewed. | Open |
+| 1 | Owner decisions | HLT flight and start condition, and what the finite bootstrap Rake may seed versus represent; satellite delivery and release; the inventory-to-active-unit deploy path; robot dispatch. **Satellite decided (owner, 2026-12-20):** the HLT launches the Mk1 GCC satellite and releases it in orbit around Luna on arrival; one satellite carries both GCC mining and the surface-to-Earth data link; contact with Earth is modeled as windows. The other items are still open. | Satellite decided; the rest open, and each blocks the Rake design |
+| 2 | JSON (2014) | Clean `missions_v2/profiles/hlt_prototype_demonstration_profile_v2.json`: stale `payload_capacity_kg` 800 against the 50 t hull, `craft_id`, the no-power-grid wording, and the satellite release (lunar orbit on arrival, from step 1; the profile still says Earth orbit, days 0 to 30). Needs `mission_plans/hlt_prototype_mission_plan_v2.json`, not yet reviewed. | Open |
 | 3 | JSON (2014) | Mission tasks to deploy the small fission unit and radiator (the `missions_v2` phase files, not yet reviewed); SMR-500 data to finish the robot power check. | Open |
 | 4 | JSON (2014) | Small id blockers: charging port id (spelled three ways), `craft_solar_wing_mk1` in the hull's compatible units, hub Mk1 versus Mk2. | Open |
 | 5 | Code (2018) | Rails 8.1 compatibility: AccessPoint conversion decision, then the remaining compatibility tasks, one at a time. Atmosphere dust has landed. | Active |
 | 6 | Code (2018) | Backend readiness (`03-hlt-prototype-launch/backend-readiness/README.md`): A mining and B robot deployment may run in parallel; C landing, settlement and deployed-entity integration after their interfaces are reconciled. | Needs step 1 |
 | 7 | Code (2018) | Verify the Manager-to-deployment path and the runtime that owns Manager ticks after the Rake exits. | Needs steps 1 and 6 |
 | 8 | Both | Build the finite bootstrap Rake; then verify Manager-directed deployment and one observable robot operation; then the satellite report, decision, command and result loop. The Rake reports BLOCKED, not PASS, where a capability is missing. | Last |
+
+**Planned later (owner, 2026-12-20):** a relay at L1 is needed before the L1 stations are built, because the future stations can then act as the relay. Not part of the first test; a continuous-contact L1 or L2 option can be tested as a separate run.
 
 Steps 2 to 5 can run in parallel with one another. Step 1 is the long pole because only the owner can settle it.
 
