@@ -132,7 +132,7 @@ Draft location during review: `projects/galaxyGame/tasks/backlog/drafts/rails-8.
 
 ---
 
-# TASK: Investigate AccessPoint conversion_status persistence and recommend a representation
+# TASK: Verify the Rails 8.1 AccessPoint enum compatibility failure and define the narrow remediation boundary
 **Status**: DRAFT
 **Priority**: HIGH
 **Type**: architecture
@@ -140,7 +140,9 @@ Draft location during review: `projects/galaxyGame/tasks/backlog/drafts/rails-8.
 **Last Updated**: 2026-12-20
 
 ## Context
-This task belongs to the Rails compatibility workstream. Rails 8.1.4.1 is the intermediate compatibility baseline; Rails 8.2 remains the intended upgrade target. The application branch is named `upgrade/rails-8.2`, but the branch name alone does not establish Rails 8.2 compatibility. The December 13 review evidence was recorded at `6f7491cf` and is historical, not fresh verification of the current branch tip. The `upgrade/rails-8.2` branch is currently configured for Rails `~> 8.1.4`, with `Gemfile.lock` resolving Rails/Active Record 8.1.4.1; this is a verified Rails 8.1 baseline, not evidence of Rails 8.2 compatibility. Read `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/README.md` for current phase boundaries and exit criteria. The report must identify recommendations that depend on Rails 8.1-specific behavior and any confirmation still needed for Rails 8.2. Reconfirm the Gemfile and lockfile at the actual inspected branch HEAD.
+This is the next focused investigation in the Rails 8.1 compatibility workstream. The application branch is named `upgrade/rails-8.2`, but its current Gemfile and lockfile establish a Rails 8.1.4.1 baseline, not Rails 8.2 compatibility. The legacy `Structures::AccessPoint` enum has been associated with the reported Rails 8.1 error `Undeclared attribute type for enum 'conversion_status'`. Framework source inspection confirms the Rails 8.1.4.1 failure mechanism when an enum has no database column or explicit typed attribute. This task verifies the current branch evidence and determines the smallest compatibility remediation boundary; it does not decide the future AccessPoint domain model or settlement lifecycle.
+
+**Related architecture work is deliberately separate:** the AccessPoint model/lifecycle, natural openings, lava-tube entrances, sealing, airlocks, construction progress, and AI Manager integration are recorded in the Luna workstream draft at `projects/galaxyGame/tasks/backlog/drafts/04-luna-mvp-and-sol-infrastructure/access-and-lava-tube-construction/2026-12-20-HIGH-ARCHITECTURE-ACCESS-POINT-AND-LAVA-TUBE-LIFECYCLE.md`. That broader draft is held for later Git-aware review with Claude when available. Do not pull its design decisions into this focused Rails task.
 
 ## 🔴 REVIEW GATE — STOP BEFORE COMMITTING (MANDATORY)
 
@@ -193,9 +195,13 @@ The feature model was introduced in commit `2808426d4302bbaf5a9a695bfd540846fcaf
 **Additional branch and wiki checks:** GitHub's compare endpoint reports `upgrade/rails-8.2` and `main` as diverged: the feature branch is 23 commits ahead and 221 commits behind `main`. Do not rebase, merge, switch branches, or infer that the branch is current with `main`; record this relationship as context when assessing source history. The active wiki index links `docs/wiki/infrastructure/worldhouse_engineering.md`. That page is labeled `DESIGN INTENT`; it says lava-tube openings/access points may be sealed or converted into controlled access points, but does not define an AccessPoint model mapping or a `conversion_status` state machine. No AccessPoint-specific entry was found in `docs/wiki/NEEDS_REVIEW.md`. Thus, the old `docs/architecture/simulation/construction_system.md` replacement checklist is useful historical evidence, but it is not a substitute for an owner-confirmed current design decision. The candidate `docs/wiki/infrastructure/worldhouse_engineering.md` path exists at repository root; `galaxy_game/docs/wiki/infrastructure/worldhouse_engineering.md` does not.
 
 ## Scope
-**Read-only investigation and recommendation only. No implementation is authorized by this task.** Tracy makes the design choice.
+**Read-only Rails compatibility investigation and narrow recommendation only. No implementation is authorized.**
 
-The canonical dispatch bootstrap labels the recipient "Implementation Agent" and the generic Review Gate contains implementation-task language. For this task, those are template-level conventions overridden by this explicit scope: do not edit application code, schema, migrations, tests, factories, fixtures, seeds, operational data, or configuration; do not perform data rewrites; do not implement either architectural alternative. The investigation deliverable is one written report under `projects/galaxyGame/summaries/`. Repository inspection and read-only commands are permitted. The only authorized writes in `agent-tasks` are the canonical dispatch Step 0 lifecycle operations on this task file (including staging this exact file only if it is untracked), creation of the investigation report, and the task's own completion/handoff-field updates; no other task, project, or guidance files may be edited. Do not run tests or runtime experiments without separate human authorization. Generic implementation and test steps are N/A; the no-commit/no-push authorization boundary remains in force. Any commit may contain only the investigation report and the task file's own lifecycle move and completion/handoff-field updates; no application-repository files are eligible. A commit requires reviewer GO plus Tracy's explicit authorization.
+Determine whether the current Rails 8.1.4.1 load/eager-load failure is caused by the legacy `Structures::AccessPoint` enum declaration, verify the exact framework behavior against the branch's resolved Rails version, inspect whether this class is loaded on the compatibility path, and recommend the smallest safe compatibility correction or explain why the class is not a current compatibility blocker.
+
+This task must not decide whether the legacy model should be retained, replaced, consolidated, or deleted. It must not choose the durable lifecycle/status representation for natural openings, engineered entrances, sealing, or airlocks. Those questions belong to the separate Luna architecture draft.
+
+No application code, schema, migrations, tests, factories, fixtures, seeds, operational data, or configuration may be edited. Do not run tests or runtime experiments. The only permitted writes in agent-tasks are the canonical Step 0 lifecycle operations on this task file, its own completion/handoff updates, and the investigation report under `projects/galaxyGame/summaries/`. Do not edit any GalaxyGame application files.
 
 ## Prerequisites and Assignment
 - **Prerequisites:** Read the GalaxyGame project README, `SESSION_GUIDANCE.md`, `rules/DECISIONS.md`, the project wiki index at repository-root `docs/wiki/README.md`, relevant linked wiki/design pages, this Rails compatibility phase README, and the linked compatibility review summary before investigating. If the wiki index or a candidate design page is absent from the actual branch, record that documentation gap and continue with available source evidence; do not create or edit documentation under this task's read-only scope. These sources provide context but do not replace direct evidence.
@@ -206,65 +212,38 @@ The canonical dispatch bootstrap labels the recipient "Implementation Agent" and
 - **Relevant architecture documentation:** Consult any GalaxyGame wiki/design pages relevant to AccessPoint, access types, construction, and AI Manager. Do not create or modify architecture documentation. If no relevant documentation exists, record the gap.
 
 ## Files and Evidence to Inspect
-The following are starting leads, not an exhaustive file list. Verify paths and line numbers against the authorized checkout.
-
-| Source | Investigation purpose | Permission |
+| Source | Purpose | Permission |
 |---|---|---|
-| `galaxy_game/app/models/structures/access_point.rb` | Legacy model enum declaration, complete mapping, attribute declarations, validations, callbacks, serialization, and its remaining consumers | Read only |
-| `galaxy_game/app/models/celestial_bodies/features/access_point.rb`, `base_feature.rb`, `lava_tube.rb`, and `app/models/concerns/celestial_bodies/features/has_natural_openings.rb` | Current feature-model hierarchy, inherited persisted `status`, association class, and the distinction from legacy `Structures::AccessPoint` | Read only |
-| `galaxy_game/app/services/ai_manager/production_manager.rb` | Identify the receiver, reachability, and semantics of the `where(conversion_status: 'uncovered')` call | Read only |
-| `galaxy_game/app/services/manufacturing/construction/access_point_installation_service.rb` | Find initialization and writes; inspect the `installation_pending` enum value and `notes` attribute passed to `update`, and establish whether the service is actually invoked | Read only |
-| `galaxy_game/app/services/manufacturing/construction/hangar_service.rb` | Check active and commented-out references | Read only |
-| `galaxy_game/db/schema.rb` or `galaxy_game/db/structure.sql`, plus relevant migrations | Establish checked-in schema and migration history for `access_points` | Read only |
-| Candidate documentation: repository-root `docs/architecture/simulation/construction_system.md` (historical/retired reference), `docs/wiki/README.md` (active index), `docs/wiki/infrastructure/worldhouse_engineering.md` (current design intent), and `docs/wiki/NEEDS_REVIEW.md` | Verify exact paths and status at the inspected branch HEAD. The active Worldhouse Engineering page discusses openings/access points but does not specify the model mapping or status lifecycle. The older architecture checklist is retired reference, not current authority. Do not create missing docs. | Read only |
-| Specs, factories, fixtures, seeds, controllers, views, serializers, API/JSON consumers, jobs, rake tasks, and data files | Find all direct and indirect consumers across both AccessPoint models | Read only |
-| Git history, including `git log -S conversion_status` and `git show 0e81666c:...` | Establish historical behavior and whether the referenced revision exists | Read only |
-
-**Migration:** N/A. Do not create or run migrations.  
-**Implementation files:** None. All application files are reference-only.
+| `galaxy_game/app/models/structures/access_point.rb` | Exact enum declaration, attribute declarations, inheritance, concerns | Read only |
+| `galaxy_game/db/schema.rb` and migrations | Confirm whether `conversion_status` is a persisted column in checked-in schema/history | Read only |
+| `galaxy_game/Gemfile`, `Gemfile.lock`, and lockfile history | Establish actual Rails/Active Record versions at inspected HEAD and historical versions | Read only |
+| Rails/Active Record enum source for the resolved 8.1.4.1 version and available Rails 7/8.2 source/history | Verify the exception mechanism and compatibility implications | Read only |
+| Eager-load configuration, application boot paths, Zeitwerk configuration, model references, and current task/runtime entry-point source | Determine whether this model is loaded on the relevant compatibility path; do not run it | Read only |
+| Existing AccessPoint model references, specs, factories, and service consumers | Establish whether the enum declaration is still exercised by current source or tests; do not infer lifecycle design | Read only |
+| Git history at `0e81666c` and current branch HEAD | Verify the historical model/schema state and current revision | Read only |
 
 ## Investigation Questions
-1. What is the exact declaration path for `conversion_status` in the current model? Inspect the complete enum syntax and options, any `attribute :conversion_status, ...` declaration or other typed-attribute declaration, and any inherited superclass or included concern that may supply the attribute or enum behavior. Establish the complete enum mapping and verify every value, including whether names such as `sealed` are actually present. Is `conversion_status` conceptually distinct from the existing `access_type` column, or was it intended to map to that field? Distinguish verified application declarations from general Rails-version behavior; do not assume the same declaration behaves identically on Rails 7.0, 8.1, and 8.2.
-2. What does the status represent in the domain? Is it durable state that must survive fresh `find`, `reload`, process restart, or serialization round-trip, or is it derivable from other persisted data? Support the answer with evidence.
-3. What is the exact receiver class, table, and relation/collection type for each `where(conversion_status: ...)` call? In particular, trace the `tube.access_points` association to its declared `class_name`; do not assume it returns `Structures::AccessPoint`. Is the query reachable, including through the AI Manager call graph and eager loading? Identify uses of enum-generated class scopes as well as instance predicates.
-4. Enumerate every direct `conversion_status` reference and enum-derived method/scope. Classify each as read, write, initialize, query, serialization/API exposure, validation/callback, or test/factory use; record path, line, and persistence requirement.
-5. Identify writes and initialization paths, including `new`/`create`, parameter assignment/mass assignment, service mutation, `save`/`update!`, and bang methods. Could a virtual attribute appear to save successfully while losing its value on reload?
-6. What behavior did the model have at historical revision `0e81666c`, if that revision exists? What is established about Rails 7.0 behavior, and what remains unverified? Inspect the application repository's `Gemfile.lock` history to establish which Rails versions were recorded and when. Do not switch branches. Historical source and Git-history inspection are allowed; runtime tests are not.
-7. Was a database column or migration ever present, removed, planned, or referenced? State whether the column list comes from checked-in schema, migration history, or another source. Do not imply that checked-in schema proves every deployed environment.
-8. What are the consequences of each representation for SQL querying, in-memory behavior, enum scopes, reloads, persistence, serialization, data defaults/backfill, API consumers, and compatibility with the Rails 8.2 target?
-9. Is `Structures::AccessPoint` still an intended model, or is it legacy code being replaced by `CelestialBodies::Features::AccessPoint`? Establish the relationship between both models, their tables (`access_points` versus `adapted_features`), their associations, generators, consumers, and documented architecture. Determine whether the `production_manager.rb` query operates on the new feature model and whether the `conversion_status` enum on the legacy model is unrelated to that relation. If the legacy model is obsolete or the query targets a different model, explain how that changes the relevance and scope of the persisted-versus-non-persisted decision; do not silently redesign the task or choose a replacement architecture for Tracy.
-10. For every write to `conversion_status`, compare the assigned value with the complete enum mapping. Specifically inspect `installation_pending` and any other call-site values, the additional `notes` assignment, the availability of those columns/attributes on the receiver model, and whether the service invocation is reachable. Distinguish an invalid enum value, an unknown attribute, a dead/unreached call path, and a persistence failure; do not assume they are the same defect.
+1. What are the actual application repository HEAD SHA and working-tree state? Reconfirm `Gemfile` and `Gemfile.lock` at that exact HEAD.
+2. Does the current `Structures::AccessPoint` declare `conversion_status` without a database column or explicit typed attribute? Record the exact declaration and checked-in schema evidence.
+3. Does the resolved Active Record 8.1.4.1 source raise the reported error for this declaration? Identify the exact source mechanism and distinguish framework-source verification from application runtime verification.
+4. What did the historical Rails 7.0.10 enum implementation do, based on source/history evidence? What can and cannot be established for the intended Rails 8.2 target?
+5. Is this model loaded during the relevant eager-load/boot path according to static source/configuration inspection? Distinguish a class definition that would fail if loaded from evidence that the normal compatibility path actually loads it.
+6. Which current source references, factories, specs, or services still touch the legacy model or its enum? Record relevant evidence only to determine compatibility impact; do not infer that it is safe to delete.
+7. What is the narrowest compatibility recommendation: explicit typed attribute, schema-backed attribute, a narrowly scoped alternative, or defer because the legacy class is not on the required path? State prerequisites and risks without selecting a domain lifecycle architecture.
+8. Which Rails 8.2 confirmation remains outstanding? Do not claim Rails 8.2 compatibility from Rails 8.1 evidence.
 
 ## Architectural Decision Framework — Persisted vs Non-Persisted Status
+This task does **not** compare persisted versus non-persisted domain status as an architectural choice. It verifies the Rails enum type-inference failure and identifies a narrowly bounded compatibility remedy. If a proposed remedy requires a database column, record that as an unresolved dependency and do not prescribe a migration/default/backfill. The separate Luna architecture draft owns lifecycle semantics and storage decisions.
 
-The draft's initial reading identifies a `where(conversion_status: 'uncovered')` expression near line 309 in `production_manager.rb`. Treat both its receiver and reachability as unverified until inspected. If the receiver is an Active Record relation for AccessPoint records, the expression generates a database query and requires a corresponding database column. If it operates on another relation or collection, document the actual semantics instead.
-
-Evaluate both alternatives against these criteria:
-- **Domain semantics:** durable domain state, transient process state, or derivable from other persisted attributes.
-- **Query requirements:** SQL filtering needs and use of enum-generated class scopes.
-- **Lifecycle behavior:** expectations after `find`, `reload`, save/update, process restart, and serialization/deserialization.
-- **Write behavior:** enum bang methods and `save`/`update!` behavior with a virtual attribute; whether a call can appear successful without durable storage.
-- **Data/migration impact:** type, nullability, default, existing-row backfill, rollout, and rollback implications if persisted.
-- **Consistency/exposure:** APIs, JSON, views, jobs, and other consumers; cross-environment consistency.
-- **Compatibility:** Rails 8.1 behavior and expected validity for the Rails 8.2 target.
-- **Operational risk:** implementation effort, data risk, query performance, and maintenance burden, grounded in application evidence.
-
-**General Rails behavior to verify, not application-specific findings:** a non-persisted typed attribute may provide in-memory enum behavior without creating a database column; a relation-level SQL condition cannot query a nonexistent column; freshly loaded records do not recover a prior in-memory-only value; and enum scopes/bang methods may have persistence implications. Verify each relevant claim against the exact Rails/Active Record version in the branch's `Gemfile.lock`, using read-only official Rails documentation, Rails changelogs, and the corresponding Rails gem source. Do not present remembered framework behavior as version-verified. No runtime experiment or test is authorized by this task; if source/documentation cannot establish a behavior, label it unresolved. Include whether class loading/eager loading can trigger the reported enum error.
-
-Do not assume an in-memory `.select` is equivalent to a database query; establish the actual collection and expected lifecycle semantics first.
-
-A persisted column supports SQL filtering and durable state, but requires a justified type and data policy, including treatment of existing rows. Do not prescribe a default or migration without evidence about the domain meaning.
-
-The report may identify that the status is derivable, unused, or part of a dead code path as an investigative finding. This is not a third implementation option and does not authorize cleanup. The task ends with a recommendation between the two requested representations, or an explicit conclusion that evidence is insufficient.
+Do not recommend deleting or removing `Structures::AccessPoint` merely because a newer feature model exists. Record the legacy model's remaining consumers as compatibility context and defer model-retirement decisions.
 
 ## Investigation Procedure
-1. In both the `agent-tasks` repository and the GalaxyGame application repository, record `git rev-parse HEAD` and `git status --short` from each repository root. Identify which SHA belongs to which repository. Compare the application checkout with cited revisions; if different, do not switch branches or reset anything. Investigate only the authorized checkouts and record any pre-existing changes without modifying them.
-2. Inspect the model and starting-lead files. Verify all paths, line references, enum values, and the `where` receiver rather than relying on draft descriptions.
-3. Search the entire application repository for `conversion_status` and enum-generated method/scope names found in the model. State exact search commands and scope. Include application code, specs, factories, fixtures, seeds, JSON/data files, views, controllers, serializers, jobs, and rake tasks. For every hit, identify its owning class; distinguish `Structures::AccessPoint` from `CelestialBodies::Features::AccessPoint` and unrelated same-named references. The project JSON data root is `<galaxyGame>/data/json-data/` (outside `galaxy_game/`) and is gitignored; if it is within the relevant search scope, inspect it with ordinary read-only `rg`/`grep` rather than relying on `git grep`. Do not modify, stage, or force-add anything under `data/`. Git operations run on the host, and task-file Git operations must use the real `<agent-tasks>` path, not the `docs/new_agent/` symlink. Record each relevant match with path, line, owning class, usage classification, and persistence requirement. Also record any dynamic references you identify (including `send`, `public_send`, interpolated attribute names, and string keys in JSON/data files); state explicitly that text search/grep cannot rule out all dynamic references. Explain excluded generated/vendor/build paths.
-4. Inspect checked-in schema and relevant migration history. State the schema source and distinguish checked-in schema evidence from live database state, which is outside this task.
-5. Inspect relevant specs/factories, validations, callbacks, serialization methods, API/JSON consumers, historical model source, and `Gemfile.lock` history where available. Do not run tests or runtime checks.
-6. Build a comparison matrix for both alternatives against the decision criteria. Tie each assessment to repository evidence, general framework behavior, or an explicitly unresolved question. Include a separate model/architecture applicability assessment for legacy `Structures::AccessPoint` versus `CelestialBodies::Features::AccessPoint`.
-7. Make one evidence-based recommendation if supported. Otherwise explain exactly what is missing and leave the decision unresolved. Identify any separate implementation task that would follow Tracy's decision; do not create or dispatch it.
+1. Record `git rev-parse HEAD` and `git status --short` in both repositories; identify each repository and do not switch branches or modify pre-existing work.
+2. Reconfirm Rails and Active Record versions from the actual application checkout's Gemfile and lockfile.
+3. Inspect the exact enum declaration, checked-in schema, and relevant migrations. Distinguish checked-in schema from live database state.
+4. Compare the resolved Rails 8.1.4.1 enum implementation with the historical Rails 7.0.10 source and any available Rails 8.2 source/release evidence. Cite exact files/versions/commits.
+5. Trace static class-load/eager-load paths and current source references. Do not run Rails, tests, or runtime experiments.
+6. Produce a concise recommendation limited to the compatibility failure, list any condition that would require a separate schema task, and explicitly defer lifecycle/model-retirement questions to the Luna draft.
 
 ## Documentation
 This task authorizes no wiki, README, architecture-documentation, or application-documentation edits. Consult `rules/DECISIONS.md` and attempt to locate the project wiki index and relevant architecture pages identified above. Verify their presence at the actual branch HEAD; if absent, record the gap and use only available source or clearly labeled historical/design documentation. Record missing, stale, or contradictory documentation as a follow-up recommendation in the investigation report; do not modify documentation as part of this task.
@@ -279,23 +258,16 @@ N/A — this is a read-only investigation and recommendation. There is no implem
 No application implementation is authorized. First perform the canonical dispatch Step 0 lifecycle procedure exactly as written above; its task-file move/status update and report creation are the only permitted writes. Then follow the read-only Investigation Procedure. Do not edit application files, run tests, or perform runtime experiments.
 
 ## Deliverable
-Create one Markdown investigation report in `projects/galaxyGame/summaries/` using the project naming convention. Include:
-- Agent-tasks Step 0 evidence: source tracking/status inspection, any required `git add` of this task file only, `git mv`, post-move tracking/path verification, YAML status update, and the `find` result proving exactly one task-file copy exists. These are the only permitted task-file lifecycle writes; record any deviation or inability to perform them.
-- Repository HEAD SHA and working-tree evidence.
-- Schema source and relevant `access_points` schema/migration history.
-- Complete reference inventory for `conversion_status` and enum-generated methods/scopes, with paths, lines, usage classification, and persistence requirements.
-- Findings on initialization, writes, reads, SQL queries, reload/fresh-find behavior, bang methods, scopes, validations, callbacks, serialization/API exposure, specs, and factories.
-- Explicit distinction between legacy `Structures::AccessPoint` and current `CelestialBodies::Features::AccessPoint`, including their tables, association receivers, intended lifecycle, and documented replacement status.
-- Assessment of every assigned enum value and attribute in write paths (including `installation_pending` and `notes`), with call-path reachability and schema evidence.
-- Criteria-based comparison matrix for persisted and non-persisted representations, with evidence and trade-offs.
-- Historical Rails 7.0 behavior only to the extent established by available source/history evidence; label runtime-dependent claims unverified.
-- Rails 8.1 implications and Rails 8.2 compatibility questions.
-- Recommendation, or a clearly explained unresolved conclusion. If evidence shows the legacy model/status is unused, superseded, or derivable, state that finding, complete the comparison matrix, and return the architectural applicability/decision to Tracy rather than forcing a persisted-versus-non-persisted choice. This is not a third storage representation.
-- Outstanding repository-owner/human decisions and separately scoped follow-up work.
+Create one Markdown report in `projects/galaxyGame/summaries/`. Include:
+- Both repositories' HEAD and working-tree state.
+- Current Rails/Active Record versions at the inspected application HEAD.
+- Exact enum declaration and checked-in schema/migration evidence.
+- Rails 8.1.4.1 source explanation for the reported exception, and comparison with historical Rails 7.0.10 behavior.
+- Static evidence for class loading/eager loading and current source references; distinguish conditional/static reachability from actual runtime execution.
+- Narrow compatibility recommendation and any schema dependency or Rails 8.2 confirmation still required.
+- Explicit exclusions: no lifecycle architecture decision, no legacy model deletion, no implementation, no tests/runtime execution, and no GalaxyGame changes.
 
-End with the exact line `Decision (Tracy): pending`.
-
-**This task ends at investigation and recommendation only.** Any implementation requires a separate task and explicit authorization. Do not change application code, schema, migrations, tests, factories, fixtures, seeds, data, or configuration.
+End with `Decision (Tracy): pending`. The deliverable is a recommendation only; any implementation requires a separate authorized task.
 
 ## Acceptance Criteria
 - [ ] HEAD SHA and working-tree state are recorded separately for both the `agent-tasks` and GalaxyGame application repositories; revision differences and any pre-existing changes are explained without switching branches.
@@ -309,8 +281,8 @@ End with the exact line `Decision (Tracy): pending`.
 - [ ] The legacy `Structures::AccessPoint` model is distinguished from `CelestialBodies::Features::AccessPoint`; their tables, associations, consumers, and documented replacement relationship are assessed.
 - [ ] The existence and branch/revision provenance of the project wiki index and candidate architecture pages are verified; missing pages are recorded as documentation gaps without creating or editing them.
 - [ ] Initialization, writes, reload/fresh-find behavior, bang methods, scopes, validations, callbacks, serialization/API exposure, specs, and factories are assessed or marked unresolved.
-- [ ] Both alternatives are compared against the stated criteria with evidence-based trade-offs.
-- [ ] The report makes one recommendation if supported, or explains why the decision remains unresolved.
+- [ ] The Rails compatibility alternatives are compared only to the extent needed to recommend a narrow fix; domain lifecycle/storage alternatives are out of scope.
+- [ ] The report makes one narrow Rails compatibility recommendation if supported, or explains why it remains unresolved.
 - [ ] Application-specific evidence, general Rails behavior, and unverified assumptions are distinguished; Rails 8.2 implications are addressed.
 - [ ] No application, schema, migration, test, factory, fixture, seed, data, or configuration changes are made.
 - [ ] The report ends with `Decision (Tracy): pending`; Tracy retains the design decision.
