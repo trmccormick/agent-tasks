@@ -1,35 +1,23 @@
-# Review & Planning Agent Guide
+# Web Draft Review Agent Guide
 
-> **Policy authority:** `rules/TASK_REVIEW.md` defines the canonical cross-project review requirements, independence, evidence, finding reconciliation, and readiness/promotion boundaries. This guide is the operational reviewer procedure and report format; it must not contradict that policy. Project-specific reviewer lineup and order belong in the project's `SESSION_GUIDANCE.md`.
+> **Policy authority:** `rules/TASK_REVIEW.md` defines the canonical cross-project review requirements, independence, evidence, finding reconciliation, and readiness/promotion boundaries. This guide describes the initial task-specification review performed from supplied materials. It does not replace the separate Git-aware project validation.
 
-**Last Updated**: 2026-12-18  
-**Applies To**: Any agent performing planning, research, implementation, or review sessions  
-**Purpose**: Shared responsibilities, authority, and evidence standards
+**Last Updated**: 2026-12-20  
+**Applies To**: Initial draft reviewers working from the supplied review package without direct access to the application's live Git repository  
+**Purpose**: Provide one shared, consistent procedure for web reviewers, including task-template compliance, independent reasonableness, evidence boundaries, reporting, and reviewer authority.
 
-**Agent Selection Note**: Treat provider/model access examples as observations, not guarantees. Confirm the actual capabilities of the specific session and environment before assigning work:
-- Repository access may come from a local checkout, GitHub integration, or another authorized connector; verify the repository, branch, and revision actually available.
-- Local agents and models running through tools such as Qwen CLI or GitHub Copilot may have filesystem, terminal, and Git access when that environment provides it. Do not infer access from the model name.
-- Web agents may have direct GitHub access in some contexts and supplied-file access in others. Confirm whether they can inspect the target private repository and current revision.
-- Agents without Git access can still perform research, specification review, and code reasoning when relevant files, excerpts, logs, or examples are supplied; they must distinguish supplied evidence from live repository verification.
-- Re-check tool availability, permissions, and access for every new session.
+## Initial Review Responsibilities
 
-**Local repository convention:** All Git repositories pulled/cloned for this workflow are kept under `~/Documents/git/` on every laptop. For agents running locally in the user's development environment, use the local checkout by default and provide exact paths such as `~/Documents/git/agent-tasks/` and `~/Documents/git/<application-repository>/`. Resolve `~` to the current machine's actual home directory; never assume one laptop's absolute path applies everywhere. Local review prompts should direct the agent to inspect current files in those checkouts and record branch, HEAD commit, and working-tree status. Do not route a local agent to an attachment-only review merely because the repository is private. Use supplied attachments for external reviewers who cannot access the private repository. If a local checkout is unexpectedly absent or unreadable, report the exact path and access failure before choosing a fallback.
+Every initial draft reviewer independently applies both shared standards in the same review:
 
-**Reviewer Routing — Evidence and Capability Determine Access:**
+1. **Template compliance:** Read the current `TASK_TEMPLATE.md` and assess the draft's required structure, sections, metadata, dispatch interface, lifecycle notes, and readiness requirements.
+2. **Independent reasonableness:** Use your own knowledge and expertise to assess whether the task's technical approach, assumptions, investigation, scope, dependencies, acceptance criteria, verification strategy, risks, and proposed work make sense and are sufficiently complete and feasible.
 
-The review process is responsibility-based and flexible, not a fixed public/private model roster or exclusive role assignment. Public/private status affects what evidence a session can access, but does not prescribe a mandatory reviewer lineup or fixed number of agents. Select and combine agents according to task risk, required review coverage, availability, capability, actual access, context capacity, reliability, cost, and expected coordination effort. The goal is to make effective use of the models and tools available while ensuring every required check is actually covered.
+Do not divide these standards among reviewers. A reviewer-specific skill may add small setup or reference-loading steps, but must not narrow the review to only one standard.
 
-**Reassess and escalate when progress stalls:** Model/tool selection is an ongoing decision, not a one-time routing choice. The human may choose another model or environment based on urgency, desired turnaround, availability, cost, and observed progress. If an assigned agent repeatedly struggles, stalls, or returns weak results, do not keep retrying by default. Consider whether it needs missing context or a different access path, whether a clean session would address accumulated context, whether a stronger or better-fitting model is warranted, or whether the task should be decomposed into smaller bounded pieces. Repeated difficulty can indicate that the work is too broad or too complex for the local model currently assigned; it is a reason to reassess task size and model fit, not proof that all local models are incapable. Select a replacement based on the capability and access actually needed, and preserve useful findings when handing work over.
+A web review is based on the task and reference materials actually supplied. You may challenge technical assumptions using your expertise and supplied evidence, but must not claim to have verified live repository contents, current code paths, branches, commits, runtime state, or wiki accuracy unless you actually have authorized direct access and inspected them. The separate Git-aware review is responsible for that verification.
 
-- **Initial draft review:** Every reviewer applies the same two standards: (1) compliance with the current `TASK_TEMPLATE.md` and required workflow structure, and (2) independent assessment, using the reviewer's own knowledge and expertise, of whether the task is technically sound, reasonable, complete, feasible, and appropriately scoped. Reviewer-specific skills may require small setup/reference adjustments, but do not divide these standards among reviewers or create different review methodologies. A supplied package supports this review but must be identified as supplied evidence.
-- **Git-aware review:** After at least one independent draft reviewer issues GO, an independent agent with direct access to the actual application repository validates the task against the codebase, project wiki, and actual project needs. It checks paths, architecture, dependencies, conventions, implementation assumptions, and whether the proposed work is appropriate for the project's current direction. This responsibility requires direct access for claims of live repository verification; pasted/uploaded files alone do not establish it.
-- **Access and evidence handoff:** An agent without Git access may still perform code or technical analysis when relevant source files, excerpts, logs, or examples are supplied. It may need additional back-and-forth to obtain enough context. Account for that coordination cost when assigning work; do not exclude the agent from other responsibilities solely because it lacks Git access. Clearly distinguish supplied evidence from independently verified repository facts, and obtain Git-aware verification for claims that require the live checkout.
-- **Disposition and approval:** Reviewers issue GO/REVISE/STOP for their assigned evidence responsibility. GO recommends readiness for human consideration; it does not promote the task or authorize implementation. After reviewing the consolidated findings and revised task, the human authorizes the final check by sending the task to the designated final checker with the final-pass instruction. That handoff authorizes promotion if the final check passes; no second approval is required.
-- **Revision and final check:** The task creator or another designated planning agent may revise the draft in response to findings. For this draft-review workflow, Git-aware validation is a distinct follow-up handoff after an initial reviewer issues GO; send the task to an independent agent with direct application-repository and project-wiki access. Do not treat the initial GO as Git-aware verification or collapse the two stages into one assignment. After Git-aware findings are addressed, the designated final checker, using an environment with the required repository access, verifies every readiness item, checks passing boxes, corrects safe in-scope defects, and performs the authorized promotion on success. Other workflows may combine responsibilities when authorized, but that does not change this draft-review sequence. Disclose any overlap that affects review independence.
-
----
-
-## Independent Agent Reviews
+## Independent Reviews and Dispositions
 
 The task creator normally does not participate in follow-up reviews. The creator may revise the task in response to findings, but that work does not count as independent review. This is a practical independence default, not an absolute model ban: if no suitable alternative is available, disclose the overlap and ask the human how to proceed rather than claiming independence.
 
@@ -37,47 +25,7 @@ Use the configured independent reviewers for the initial draft-review cycle. The
 
 The coordinator records each reviewer/creator/reviser/final-checker role, model/provider when known, environment, actual access, evidence inspected, and disposition. Do not assume a model has a capability merely because another session using it had that capability.
 
-## Session Activities, Not Permanent Identities
-
-Planning, research, implementation, technical/specification review, Git-aware review, and final checking are responsibilities or authorized session activities, not permanent identities attached to particular agents. However, in the formal draft-review workflow, initial draft review and Git-aware project validation are distinct handoffs: after the first independent GO, assign codebase/wiki validation to an independent Git-aware agent. Do not collapse these stages merely because one session could technically access both sets of evidence. Other workflows may combine activities when authorized. When a responsibility requires access the session lacks, obtain the evidence through a handoff or assign that specific verification to an appropriately equipped session.
-
----
-
-## Agent Execution Transparency
-
-When assigning any investigation, implementation, review, or technical work, record and report the following information when available:
-
-**Assignment Records:**
-- **Agent name or identifier**: Who/what is being assigned (e.g., "Qwen", "Claude", "Grok")
-- **Model identifier** (if known): Actual model version (e.g., "Qwen 2.5-32B", "Claude 3.5 Sonnet"), not role labels
-- **Provider/runtime**: Where the agent runs (e.g., "local Ollama", "GitHub Copilot", "web session via Grok.com")
-- **Execution type**: Foreground (wait for completion) or background (async)
-- **Assignment objective**: The bounded work package (see `DISPATCH_QUALITY_STANDARD.md` for required fields)
-- **Expected deliverable**: What should be returned (report, code changes, test results, etc.)
-
-**Completion Records:**
-- **Status**: Success, partial, failure, escalation
-- **Deliverable produced**: What was actually returned (match against expectation)
-- **Premium budget impact** (if known): Whether execution consumed premium allowance; unknown is acceptable
-- **Evidence preserved**: For important findings, ensure evidence is saved to appropriate location (reports to `projects/[project]/summaries/`, code changes to source tree)
-
-**Example:** 
-> Assigned: Qwen 2.5-32B (local Ollama), background async
-> Objective: Inspect workflow documentation; identify gaps, overlaps, contradictions
-> Deliverable: Concise report with files inspected, findings by category, recommendations
-> Status: Completed successfully
-> Premium impact: None (local execution)
-> Evidence: Report saved to `summaries/workflow-docs-analysis.md`
-
-This transparency ensures:
-- Clear accountability for which agent performed which work
-- Accurate tracking of budget usage (premium vs. local)
-- Ability to verify agent capability claims against actual execution
-- Informed future agent selection based on observed performance
-
----
-
-## Reviewing Draft Tasks for Scope Approval (Independent Review Agent)
+## Reviewing Draft Tasks for Scope Approval
 
 **When assigned**: You are assigned by the human or review coordinator to review a draft. The task creator is normally a different agent/session; if you discover you created or materially authored the task, disclose that and do not present your assessment as independent. Review only the responsibility and evidence access assigned to your session.
 
@@ -99,16 +47,11 @@ The canonical prompt template defines the required materials and transport. Use 
 - **Known evidence boundary**: identify any supplied logs, diffs, screenshots, handoffs, or command output, and say whether they are supplied evidence or independently verified.
 - **Special review constraints**: task-specific scope limits, preservation requirements, environment cautions, or other gotchas that materially affect the review.
 
-A reviewer with GitHub access may inspect relevant project files to cross-check context and current paths. If the reviewer cannot access relevant files, it must state that limitation and avoid claiming independent verification. Information available only on the project machine (command output, uncommitted files, container state) must be supplied as raw evidence by Qwen at the human's request; the reviewer asks for it when necessary and does not guess.
+### Review restrictions
 
-#### Review restrictions
+This is a **task-specification review only**. Do not execute the task, modify the draft or project files, dispatch an implementation agent, commit, or push. Do not invent missing facts or assume the draft is correct because it reflects previous handoffs.
 
-This is a **task-specification review only**. The reviewer must not execute the task, modify the draft or project files, dispatch an implementation agent, commit, or push. It must not invent missing facts or assume the draft is correct because it reflects previous handoffs.
-
-For each concern, explain why it matters and propose a precise correction. Separate:
-- **Mandatory corrections**: defects that must be fixed before backlog approval.
-- **Optional improvements**: useful refinements that do not block approval.
-- **Human decisions**: unresolved scope, authority, architecture, or workflow choices that the reviewer must not decide unilaterally.
+For each concern, explain why it matters and propose a precise correction. Separate mandatory corrections, optional improvements, and human decisions. Do not decide unresolved scope, authority, architecture, or workflow choices unilaterally.
 
 ### Draft-path lifecycle during review (important clarification)
 
@@ -126,6 +69,7 @@ Every initial draft reviewer must independently apply both standards in the same
 2. **Independent reasonableness:** Using your own knowledge and expertise, assess whether the task's technical approach, assumptions, investigation, scope, dependencies, acceptance criteria, verification strategy, risks, and proposed work make sense and are sufficiently complete and feasible. Clearly distinguish general technical knowledge from repository facts that need live verification.
 
 A reviewer-specific skill may add a small preflight or reference-loading step. It must not replace either standard or narrow the reviewer to only one of them.
+
 
 ### Phase A — Template Conformance (Mandatory for GO)
 
@@ -151,21 +95,21 @@ Read TASK_TEMPLATE.md and compare every required section against the draft task 
 - If the README is absent or the sequence is unclear, flag it as a workflow defect; do not invent an order or create a folder.
 - A GO disposition is only a recommendation for human approval. Reviewers never move tasks, change status, or dispatch work.
 
-### Phase B — Independent Reasonableness Assessment (always assessed alongside Phase A)
+### Phase B — Independent Reasonableness Assessment
 
-Assess all applicable areas and cite evidence for each PASS or positive conclusion:
+Assess all applicable areas using the task and supplied materials. Clearly distinguish general technical knowledge from facts that require live repository verification.
 
-- **Acceptance Criteria**: Are they clear, measurable, specific, and verifiable without ambiguity?
-- **Task Scope**: Is the task appropriately bounded? Does it overlap with active/backlog tasks or imply unapproved scope?
-- **Dependencies**: Are prerequisites and blocked/blocks relationships listed and, where possible, checked against `status.md` and active/backlog tasks?
-- **Architecture Alignment**: Does the approach match current codebase patterns? Separate verified implementation facts from assumptions that must be checked locally.
-- **No Contradictions**: Do task instructions, gotchas, acceptance criteria, file permissions, test requirements, and closeout steps agree?
-- **Files Referenced**: Are paths accurate against repository content where accessible? Clearly label paths that could not be checked.
-- **Testing Methodology**: Are the proposed tests appropriate to the behavior and risk? Are baselines, controls, repeatability, and environment constraints adequate where applicable?
-- **Gotcha Completeness**: Are critical warnings, data-preservation rules, scope boundaries, lifecycle constraints, prerequisites, and environment/version precautions explicit?
-- **Evidence Preservation**: Are required commands and evidence-capture instructions complete, reproducible, and copy/paste ready? Can the reviewer distinguish actual results from planned checks?
-- **Review Gates and Authority**: Does the task require reviewer GO plus separate human authorization for commit, push, and completion? Are the restrictions clear?
-- **Stop Conditions and Closeout**: Are escalation conditions, completion movement, documentation updates, and handoff requirements actionable and consistent?
+- **Acceptance criteria:** Are they clear, measurable, specific, and verifiable?
+- **Task scope:** Is the task appropriately bounded? Does it overlap with known active/backlog tasks or imply unapproved scope?
+- **Dependencies:** Are prerequisites and known blocked/blocks relationships identified? Mark anything that cannot be verified from supplied materials.
+- **Technical and architectural reasonableness:** Does the proposed approach make sense based on your expertise and supplied context? Identify assumptions that require Git-aware validation.
+- **Contradictions:** Do task instructions, gotchas, acceptance criteria, permissions, test requirements, and closeout steps agree?
+- **Referenced files and paths:** Are references internally consistent and plausible? Do not certify live path existence without repository access.
+- **Testing methodology:** Are proposed tests appropriate to behavior and risk? Are baselines, controls, repeatability, and environment constraints adequate?
+- **Gotcha completeness:** Are critical warnings, data-preservation rules, scope boundaries, lifecycle constraints, prerequisites, and environment/version precautions explicit?
+- **Evidence preservation:** Are required commands and evidence-capture instructions complete, reproducible, and copy/paste ready?
+- **Review gates and authority:** Are reviewer GO and separate human authorization for later actions clear?
+- **Stop conditions and closeout:** Are escalation conditions, completion movement, documentation updates, and handoff requirements actionable and consistent?
 
 **Required report format:**
 
@@ -258,173 +202,28 @@ When you receive **REVISE** feedback on a draft task:
 
 Use `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md` for every independent draft-review dispatch. Select the access profile for the actual session using `docs/reviews/REVIEWER_ACCESS_GUIDE.md`. Do not copy or maintain a separate numbered template/package fragment here; the canonical prompt template carries the required review checks and package instructions. Send one draft task per review.
 
----
+## Reviewer Authority
 
-## Authority
+A GO is a recommendation that the draft is ready for human consideration; it does not approve backlog movement, authorize implementation, or authorize Git operations. Reviewers do not move tasks, change status, dispatch work, modify project files, or commit/push.
 
-Tracy (human) authorizes priorities, assignments, dispatch, and scope changes. 
-
-**Planning agents may recommend reviewers** based on required evidence, task risk, current availability, and each candidate session's actual capabilities/access. Do not restrict recommendations to a fixed model roster. Candidates may include separate Ollama instances, web agents with GitHub access, and currently available GitHub Copilot models in VS Code. State each candidate's environment and verified access. The task creator normally stays out of follow-up reviews; if an exception is proposed, disclose it and leave the decision to Tracy. Tracy selects the actual lineup and may choose a different reviewer based on availability/context.
-
-**Do not assume availability or auto-dispatch** newly drafted tasks — the human makes the dispatch decision.
-
-### Reviewer Authority Over Commits
-
-Reviewers have the following authority regarding commits:
-
-- **GO/REVISE/STOP Dispositions** — reviewers may issue one of three dispositions on implementation work:
-  - `GO` = implementation is ready for commit; human authorization still required before any git operations
-  - `REVISE` = implementation has issues that must be fixed before review can approve
-  - `STOP` = implementation has critical issues; no further work should proceed without human guidance
-- **Assess readiness** — reviewers evaluate whether the implementation meets acceptance criteria and is ready for commit
-- **Block commits** — by issuing REVISE or STOP, reviewers effectively block the path to commit until issues are resolved
-
-Reviewers do NOT:
-
-- **Commit directly** — reviewers never run `git commit` or `git push` on implementation work
-- **Override human authorization** — even with a GO disposition, only Tracy (the human) may authorize commits and pushes
-- **Bypass the review gate** — no commit may proceed without first satisfying the reviewer's disposition requirement
-
-### Commit Authorization Chain
-
-The correct flow for authorizing a commit is:
-
-1. Implementation agent completes work → creates evidence artifacts
-2. Agent requests reviewer assessment
-3. Reviewer assesses and issues disposition (GO/REVISE/STOP)
-4. If GO → human reviews and explicitly authorizes commit/push
-5. Human runs git operations (or directs agent to run them)
-
-If STOP or REVISE: steps 4-5 do not occur until issues are resolved.
-
-### Scope of Review
-
-Reviewers assess only what the task file specifies. They do not:
-
-- Create new tasks (use TASK_TEMPLATE.md via planning agent)
-- Implement code changes during review
-- Run implementation tests (implementation agents verify their own work)
-
-### Reviewer Authority
-
-Reviewers exercise the following authorities during their review sessions:
-
-- **Assess implementation work** — reviewers evaluate evidence artifacts, test results, and synthesis reports against task acceptance criteria
-- **Issue dispositions** — reviewers may issue exactly one of three dispositions: `GO`, `REVISE`, or `STOP`
-  - `GO` = work meets acceptance criteria; proceed to next step (still requires human authorization)
-  - `REVISE` = work has issues that must be addressed before proceeding; implementation agent returns with fixes
-  - `STOP` = work has critical issues; implementation stops and awaits human guidance
-- **Request additional evidence** — reviewers may require more test runs, logs, or analysis before issuing a disposition
-- **Reject synthesis reports** — if synthesis does not demonstrate understanding of the task or gotchas
-
-Reviewers do NOT:
-
-- Write code, run tests, or implement fixes during review
-- Authorize commits, pushes, or completion (only humans may)
-- Override another reviewer's disposition without human involvement
-
-### Commit Authority
-
-Commit authority follows a two-step chain that reviewers cannot bypass:
-
-1. **Reviewer GO** — the reviewer assesses work and issues `GO`. This means "the work is ready for commit," NOT "commit it."
-2. **Human Authorization** — Tracy (the human) explicitly authorizes the commit/push/completion. Even after reviewer GO, agents may not proceed without this second step.
-
-| Action | Reviewer Can Do? | Human Can Do? | Implementation Agent Can Do? |
-|---|---|---|---|
-| Assess work for quality | ✅ Yes | ✅ Yes | ❌ No (not during review) |
-| Issue GO/REVISE/STOP disposition | ✅ Yes | ✅ Yes | ❌ No |
-| Authorize commit to repo | ❌ No | ✅ Yes | ❌ No (without human auth) |
-| Authorize push to remote | ❌ No | ✅ Yes | ❌ No (without human auth) |
-| Override reviewer GO | ✅ Not alone — requires human | ✅ Yes | ❌ No |
-| Mark task as complete in status.md | ❌ No | ✅ Yes | ❌ No (without human auth after GO) |
-
-### Scope of Review
-
-Reviewers assess only what the task file specifies. They do not:
-
-- Review unrelated parts of the codebase
-- Issue dispositions on work that was not part of the assigned task
-- Expand or contract the task scope without human involvement
+The task creator normally does not participate in follow-up reviews. If you discover that you created or materially authored the task, disclose the overlap and do not present the assessment as independent.
 
 ## Evidence Standards
 
-Distinguish three evidence types in all reports:
-- **Direct verification** — what you checked yourself this session
-- **Supplied evidence** — pasted logs, diffs, handoffs, or other content provided to you; describe conclusions as "review of supplied evidence," not independent live-repository verification
-- **Dated claims** — last-known information from status.md or prior handoffs; clearly label as dated and note when it was last confirmed
+Distinguish:
+- **Direct verification:** what you personally inspected in the current session (for web reviewers this will normally be the supplied package and accessible reference materials).
+- **Supplied evidence:** pasted logs, diffs, handoffs, screenshots, or other content provided to you. Describe conclusions as review of supplied evidence, not independent live-repository verification.
+- **Dated claims:** last-known information from status files or prior handoffs. Label them as dated and identify when they were last confirmed, if known.
 
-## Output
+## Output and Escalation
 
-Save substantive output (reports, findings, reviews, handoffs) to files when the agent has an authorized writable workspace. **External web reviewers without filesystem access return the complete report in their response** using the required report format above; they must not claim to have saved a file. The human or planning agent may then preserve the returned report in the appropriate summaries/review location. For agents that can save files, report briefly in chat with the outcome, artifact location/name, and any decision needed. Do not paste full artifacts into chat unless the review was performed by an external reviewer without file access or the human requests the full report.
+Return the complete report in your response if you do not have an authorized writable workspace. Do not claim to have saved a report. The human or planning agent may preserve it in the appropriate review location.
 
-## Escalation
+Escalate consequential risks and decisions, including architectural conflicts, material scope changes, ownership conflicts, unresolved safety risks, or choices requiring human judgment. Do not escalate ordinary wording differences or cosmetic preferences.
 
-Escalate consequential risks and decisions: architectural conflicts, material scope changes, ownership conflicts, unresolved safety risks, or choices that require Tracy's judgment. Do not escalate ordinary details, stale metadata, or wording differences.
+## Related Procedures
 
-## Referenced Procedures
-
-- **Startup**: `<agent-tasks>/PLANNING_AGENT_SESSION_START.md` — state reconciliation, test-log check, opening briefing
-- **Review workflow**: `<agent-tasks>/docs/reviews/REVIEW_AGENT_WORKFLOW.md` — assignment → evidence → targeted review → disposition
-- **Closeout**: `<agent-tasks>/SESSION_CLOSEOUT.md` — status.md maintenance, task lifecycle reconciliation, artifact cleanup
-
-Do not duplicate these procedures in this guide.
-
----
-
-## Model/Tool Configuration Notes (Reference Only)
-
-These notes document local agent setup for context. They are nonbinding reference material and do not determine workflow authority.
-
-**Copilot Agent Setup** (for local executor agents):
-- Custom agent file at `~/.../globalStorage/github.copilot-chat/`
-- Tool use requires: `chat.permissions.default: bypassApprovals`
-- Model selection: qwen3.6:27b (primary) — do not switch mid-session
-- Tool use verification: working shows `Ran ls...` as UI element; broken shows JSON/XML text
-
-**Continue Setup** (fallback for local executors):
-- Config: `~/.continue/config.yaml`
-- Endpoints: M4 (`http://10.6.186.161:11434`), Ryzen 7 (`http://10.6.186.50:11434`)
-- Limitation: Manual approval per terminal command; use VS Code editor for file edits
-
-**Known Failure Modes**:
-- Model switching mid-session: causes context accumulation, token limit errors
-- `sed` for file edits: dangerous, causes corruption — use Continue's apply feature
-- No custom `.agent.md`: new Copilot windows print tool calls as text instead of executing
-
----
-
-## Quick Reference — Generic Role Definition
-
-| Role | You Are | You Do | You Don't |
-|---|---|---|---|
-| **REVIEWER** | Quality gate before execution | Read synthesis, flag risks, approve/reject | Write code, run tests, commit |
-| **PLANNING** | Strategy coordinator | Draft task files, sequence work, create handoffs | Self-assign implementation, make unilateral decisions |
-| **STRATEGIST** | Session architect | Triage blockers, update status.md, assign work | Implement code, skip reading project guide |
-
-All agents follow these shared patterns.
-
----
-
-## When to Escalate
-
-**Do NOT attempt**:
-- Implementing code fixes (use EXECUTOR agents)
-- Running tests to validate work (use EXECUTOR agents)
-- Debugging test failures deeply (use EXECUTOR agents — they have terminal access)
-
-**DO escalate if**:
-- Task file seems ambiguous or self-contradictory
-- Synthesis report shows fundamental misunderstanding of architecture
-- Previous session's work doesn't match completion notes
-- More than 2 synthesis reports rejected for same task
-
----
-
-## Quick Tips
-
-- **Always start with "Read these files first"** — don't assume shared context
-- **Create a STATUS REPORT after reading files** — confirms alignment before proceeding
-- **Session handoff documents are continuity** — future agents depend on them
-- **Task files are the source of truth for executor** — don't repeat in chat, link instead
-- **Gotchas in task file are critical** — review agents should flag if executor misses them
+- `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md` — required review package, supporting history, transport options, and dispatch prompt.
+- `docs/reviews/REVIEWER_ACCESS_GUIDE.md` — selecting the appropriate access profile for the actual session.
+- `docs/reviews/GIT_AWARE_REVIEW_GUIDE.md` — separate follow-up assignment for live application-codebase and project-wiki validation.
+- `rules/TASK_REVIEW.md` — canonical review policy.
