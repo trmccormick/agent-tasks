@@ -87,7 +87,7 @@ Qwen may create a task, review a task created by another agent, or revise a task
 
 **Round 1 — Technical/specification review:** Assign an available reviewer other than the task creator when practical. The reviewer assesses completeness, technical correctness, feasibility, scope, acceptance criteria, testing strategy, missing requirements, contradictions, and risks. The reviewer may be a web-based or local model; choose according to task needs and actual access to the draft/template. Do not treat a technical GO as proof that repository paths are correct.
 
-**Round 2 — Git-aware/repository review:** Assign a reviewer with actual access to the relevant Git repository and revision, preferably a different agent from Round 1 and not the task creator. The reviewer verifies the task against actual project files, architecture, conventions, dependencies, paths, and current code. The evidence report must state what repository and revision were inspected. If the same agent must cover both rounds because of availability, record the overlap and make clear that the perspectives were not independently staffed.
+**Round 2 — Git-aware/repository review (follow `docs/reviews/GIT_AWARE_REVIEW_GUIDE.md`):** Assign a reviewer with actual access to the relevant Git repository and revision, preferably a different agent from Round 1 and not the task creator. The reviewer verifies the task against actual project files, architecture, conventions, dependencies, paths, and current code. The evidence report must state what repository and revision were inspected. If the same agent must cover both rounds because of availability, record the overlap and make clear that the perspectives were not independently staffed.
 
 **Private-repository route:** Web-based agents cannot inspect a private repository unless the relevant content is supplied to them; supplied content is not live Git verification. When web reviewers cannot access the private repository, use a local Git-aware reviewer such as Haiku through GitHub Copilot in VS Code, or another qualified local reviewer with checkout access. The local reviewer must inspect the actual checkout and record its branch, commit, and working-tree state. Choose reviewers by actual session access, not model name alone.
 
@@ -208,7 +208,7 @@ Suggested capability: Review by agent with service-contract knowledge.
 Note: Planning agents recommend review; they cannot auto-dispatch. Human decides.
 ```
 
-*See `REVIEW_AGENT_GUIDE.md § "Evidence Standards"` for full evidence definitions.*
+*See `docs/reviews/REVIEW_AGENT_GUIDE.md § "Evidence Standards"` for full evidence definitions.*
 
 ---
 
