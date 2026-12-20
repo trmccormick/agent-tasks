@@ -44,7 +44,7 @@ STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
 
   4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
 
-  5. Record Git-state inspection, any staging command, git mv, verification outputs, and YAML status change in the task handoff or evidence record. If this task requires a synthesis report, record the Step 0 evidence there before proceeding.
+  5. Record the source Git status and tracked-file check, whether staging was needed and the exact staging command if used, the `git mv` command, destination tracking/existence verification, source-absence check, the `find` result proving exactly one task-file location, and the YAML status change. Record this evidence in the investigation report and task handoff. Do not paste raw command output into chat.
 
 If the task YAML has `resume: true`, read the Progress / Resume block first, continue from "Next step", and set `resume: false` when moving the file to `active/`. Do not restart the task.
 
@@ -238,12 +238,13 @@ This task does **not** compare persisted versus non-persisted domain status as a
 Do not recommend deleting or removing `Structures::AccessPoint` merely because a newer feature model exists. Record the legacy model's remaining consumers as compatibility context and defer model-retirement decisions.
 
 ## Investigation Procedure
-1. Record `git rev-parse HEAD` and `git status --short` in both repositories; identify each repository and do not switch branches or modify pre-existing work.
-2. Reconfirm Rails and Active Record versions from the actual application checkout's Gemfile and lockfile.
-3. Inspect the exact enum declaration, checked-in schema, and relevant migrations. Distinguish checked-in schema from live database state.
-4. Compare the resolved Rails 8.1.4.1 enum implementation with the historical Rails 7.0.10 source and any available Rails 8.2 source/release evidence. Cite exact files/versions/commits.
-5. Trace static class-load/eager-load paths and current source references. Do not run Rails, tests, or runtime experiments.
-6. Produce a concise recommendation limited to the compatibility failure, list any condition that would require a separate schema task, and explicitly defer lifecycle/model-retirement questions to the Luna draft.
+1. Perform and record the canonical dispatch Step 0 lifecycle procedure. Preserve pre-existing changes; record the exact source-state checks, any staging, `git mv`, destination verification, `find` result (exactly one match), and YAML status update in the report.
+2. Record `git rev-parse HEAD` and `git status --short` in both repositories; identify each repository and do not switch branches or modify pre-existing work.
+3. Reconfirm Rails and Active Record versions from the actual application checkout's Gemfile and lockfile, including relevant lockfile history at the current and historical revisions.
+4. Inspect the complete `conversion_status` enum mapping and declaration path, checked-in schema, and relevant migrations. Distinguish checked-in schema from live database state. Search repository-root `data/json-data/` separately with plain `grep` or `rg` when relevant because it is gitignored and will not be covered by `git grep`; do not assume it lives under `galaxy_game/`.
+5. Compare the resolved Rails 8.1.4.1 enum implementation with the historical Rails 7.0.10 source and any available Rails 8.2 source/release evidence. Cite exact files/versions/commits.
+6. Trace static class-load/eager-load paths and current source references. Do not run Rails, tests, or runtime experiments. Run Git on the host, not inside Docker. Where agent-tasks paths are needed, use the real `<agent-tasks>` clone path rather than the `docs/new_agent/` symlink.
+7. Produce a concise recommendation limited to the compatibility failure, list any condition that would require a separate schema task, and explicitly defer lifecycle/model-retirement questions to the Luna draft.
 
 ## Documentation
 This task authorizes no wiki, README, architecture-documentation, or application-documentation edits. Consult `rules/DECISIONS.md` and attempt to locate the project wiki index and relevant architecture pages identified above. Verify their presence at the actual branch HEAD; if absent, record the gap and use only available source or clearly labeled historical/design documentation. Record missing, stale, or contradictory documentation as a follow-up recommendation in the investigation report; do not modify documentation as part of this task.
@@ -259,9 +260,10 @@ No application implementation is authorized. First perform the canonical dispatc
 
 ## Deliverable
 Create one Markdown report in `projects/galaxyGame/summaries/`. Include:
+- Canonical Step 0 lifecycle evidence: source Git state and tracked status, any staging command, `git mv`, destination tracking/existence and source-absence verification, `find` output showing exactly one task-file location, and YAML status update.
 - Both repositories' HEAD and working-tree state.
-- Current Rails/Active Record versions at the inspected application HEAD.
-- Exact enum declaration and checked-in schema/migration evidence.
+- Current Rails/Active Record versions at the inspected application HEAD, plus relevant current and historical `Gemfile.lock` version evidence.
+- Complete `conversion_status` enum mapping and declaration path, and checked-in schema/migration evidence.
 - Rails 8.1.4.1 source explanation for the reported exception, and comparison with historical Rails 7.0.10 behavior.
 - Static evidence for class loading/eager loading and current source references; distinguish conditional/static reachability from actual runtime execution.
 - Narrow compatibility recommendation and any schema dependency or Rails 8.2 confirmation still required.
@@ -270,9 +272,10 @@ Create one Markdown report in `projects/galaxyGame/summaries/`. Include:
 End with `Decision (Tracy): pending`. The deliverable is a recommendation only; any implementation requires a separate authorized task.
 
 ## Acceptance Criteria
+- [ ] Canonical Step 0 evidence is recorded in the report: source Git state/tracking, any staging command, `git mv`, destination tracking/existence and source-absence checks, `find` output showing exactly one task-file location, and YAML status update.
 - [ ] HEAD SHA and working-tree state are recorded separately for both repositories; pre-existing changes are preserved.
-- [ ] Rails and Active Record versions are verified from the actual inspected Gemfile and lockfile.
-- [ ] The enum declaration, checked-in schema, and relevant migration history are verified.
+- [ ] Rails and Active Record versions are verified from the actual inspected Gemfile and lockfile, including the relevant historical `Gemfile.lock` version evidence.
+- [ ] The complete `conversion_status` enum mapping and declaration path are recorded, including all mapped values, and checked-in schema and relevant migration history are verified.
 - [ ] Rails 8.1.4.1 source evidence explains whether and why this declaration triggers the reported undeclared-attribute-type error.
 - [ ] Historical Rails 7.0.10 behavior is compared from source/history evidence; Rails 8.2 implications and unverified points are stated accurately.
 - [ ] Static class-load/eager-load relevance and current source references are documented without claiming runtime execution.
