@@ -61,7 +61,7 @@ READ FIRST (after Step 0), in this order:
   2. <agent-tasks>/projects/galaxyGame/README.md
   3. <agent-tasks>/projects/galaxyGame/SESSION_GUIDANCE.md (if the project has one)
   4. If drafts/rails-8.1-compatibility is not current, read that folder's README.md and follow its dispatch/deployment sequence.
-  5. Read the project wiki/design pages linked by this task before acting. They hold durable design intent and technical context.
+  5. Read <project-repo>/docs/wiki/README.md first; it is the required project wiki and documentation index. Follow relevant links into docs/wiki/ and other docs/ material before acting. The project repository's root README.md must link to this index.
   6. The task file. It holds what is specific to this task; the files above hold standing rules and project knowledge.
 
 IF A SYNTHESIS/HANDOFF REPORT IS REQUIRED BY THIS TASK: Save it as a Markdown file in the project's summaries or handoffs folder, using the project's naming convention.
@@ -140,7 +140,7 @@ Draft location during review: `projects/galaxyGame/tasks/backlog/drafts/rails-8.
 **Last Updated**: 2026-12-20
 
 ## Context
-This task belongs to the Rails compatibility workstream. Rails 8.1.4.1 is the intermediate compatibility baseline; Rails 8.2 remains the intended upgrade target. The application branch is named `upgrade/rails-8.2`, but the branch name alone does not establish Rails 8.2 compatibility. The December 13 review evidence was recorded at `6f7491cf` and is historical, not fresh verification of the current branch tip. Read `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/README.md` for current phase boundaries and exit criteria. The report must identify recommendations that depend on Rails 8.1-specific behavior and any confirmation still needed for Rails 8.2.
+This task belongs to the Rails compatibility workstream. Rails 8.1.4.1 is the intermediate compatibility baseline; Rails 8.2 remains the intended upgrade target. The application branch is named `upgrade/rails-8.2`, but the branch name alone does not establish Rails 8.2 compatibility. The December 13 review evidence was recorded at `6f7491cf` and is historical, not fresh verification of the current branch tip. The `upgrade/rails-8.2` branch is currently configured for Rails `~> 8.1.4`, with `Gemfile.lock` resolving Rails/Active Record 8.1.4.1; this is a verified Rails 8.1 baseline, not evidence of Rails 8.2 compatibility. Read `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/README.md` for current phase boundaries and exit criteria. The report must identify recommendations that depend on Rails 8.1-specific behavior and any confirmation still needed for Rails 8.2. Reconfirm the Gemfile and lockfile at the actual inspected branch HEAD.
 
 ## 🔴 REVIEW GATE — STOP BEFORE COMMITTING (MANDATORY)
 
@@ -178,7 +178,11 @@ Confirming a command in an agent's own approval prompt counts as authorization o
 ## Problem Statement
     Structures::AccessPoint.new: RuntimeError: Undeclared attribute type for enum 'conversion_status'
 
-`access_points` columns: id, name, size, position, access_type, lavatube_id, created_at, updated_at. The December 13 review reported that `Structures::AccessPoint.new` raises this error on the Rails 8.1 compatibility branch. Treat the cause and whether this is an upgrade regression as unverified until the model, schema, history, and relevant Rails-version behavior have been inspected.
+**Error output (reported, not reverified):** `Structures::AccessPoint.new` raises `RuntimeError: Undeclared attribute type for enum 'conversion_status'` in the December 13 review at `6f7491cf`.
+
+**Current behavior (reported at that historical revision; not a current-HEAD claim):** the `access_points` table was reported to contain `id, name, size, position, access_type, lavatube_id, created_at, updated_at`, with no `conversion_status` column. Verify the checked-in schema and migration history at the actual branch HEAD; do not infer live database state.
+
+**Expected behavior:** not predetermined. Establish which AccessPoint model and lifecycle the application intends to use, whether conversion state must be durable, and whether the legacy `Structures::AccessPoint` representation remains in scope. Do not assume the reported exception is an upgrade regression until the model, schema, history, and relevant Rails-version behavior have been inspected.
 
 ## Scope
 **Read-only investigation and recommendation only. No implementation is authorized by this task.** Tracy makes the design choice.
@@ -186,7 +190,7 @@ Confirming a command in an agent's own approval prompt counts as authorization o
 The canonical dispatch bootstrap labels the recipient "Implementation Agent" and the generic Review Gate contains implementation-task language. For this task, those are template-level conventions overridden by this explicit scope: do not edit application code, schema, migrations, tests, factories, fixtures, seeds, operational data, or configuration; do not perform data rewrites; do not implement either architectural alternative. The only deliverable is a written investigation report under `projects/galaxyGame/summaries/`. Repository inspection and read-only commands are permitted. Do not run tests or runtime experiments without separate human authorization. Generic implementation and test steps are N/A; the no-commit/no-push authorization boundary remains in force. Any commit may contain only the investigation report and the task file's own lifecycle move and completion/handoff-field updates; no application-repository files are eligible. A commit requires reviewer GO plus Tracy's explicit authorization.
 
 ## Prerequisites and Assignment
-- **Prerequisites:** Read the GalaxyGame project README and `SESSION_GUIDANCE.md`, this Rails compatibility phase README, and the linked compatibility review summary before investigating. These provide standing context but do not replace direct evidence.
+- **Prerequisites:** Read the GalaxyGame project README, `SESSION_GUIDANCE.md`, `rules/DECISIONS.md`, the project wiki index at `galaxy_game/docs/wiki/README.md`, relevant linked wiki/design pages, this Rails compatibility phase README, and the linked compatibility review summary before investigating. These provide standing context but do not replace direct evidence.
 - **Creator:** Claude (recorded from Tracy's recollection; verify against the original drafting history if it becomes available).
 - **Current task editor:** ChatGPT, explicitly delegated by Tracy because Claude is unavailable. This is a temporary editorial assignment; it does not change creator attribution.
 - **Review independence:** The creator and anyone making substantive revisions are excluded from independently reviewing the affected draft revision. ChatGPT is acting as editor/coordinator, not as an independent reviewer. Substantive changes made during this delegated edit must be re-reviewed by independent reviewers under `rules/TASK_REVIEW.md` and the GalaxyGame sequence; metadata-only attribution changes do not require a new technical review.
@@ -198,12 +202,14 @@ The following are starting leads, not an exhaustive file list. Verify paths and 
 
 | Source | Investigation purpose | Permission |
 |---|---|---|
-| `galaxy_game/app/models/structures/access_point.rb` | Enum declaration, complete mapping, attribute declarations, validations, callbacks, serialization | Read only |
+| `galaxy_game/app/models/structures/access_point.rb` | Legacy model enum declaration, complete mapping, attribute declarations, validations, callbacks, serialization, and its remaining consumers | Read only |
+| `galaxy_game/app/models/celestial_bodies/features/access_point.rb`, `base_feature.rb`, `lava_tube.rb`, and `app/models/concerns/celestial_bodies/features/has_natural_openings.rb` | Current feature-model hierarchy, inherited persisted `status`, association class, and the distinction from legacy `Structures::AccessPoint` | Read only |
 | `galaxy_game/app/services/ai_manager/production_manager.rb` | Identify the receiver, reachability, and semantics of the `where(conversion_status: 'uncovered')` call | Read only |
-| `galaxy_game/app/services/manufacturing/construction/access_point_installation_service.rb` | Find initialization and writes | Read only |
+| `galaxy_game/app/services/manufacturing/construction/access_point_installation_service.rb` | Find initialization and writes; inspect the `installation_pending` enum value and `notes` attribute passed to `update`, and establish whether the service is actually invoked | Read only |
 | `galaxy_game/app/services/manufacturing/construction/hangar_service.rb` | Check active and commented-out references | Read only |
 | `galaxy_game/db/schema.rb` or `galaxy_game/db/structure.sql`, plus relevant migrations | Establish checked-in schema and migration history for `access_points` | Read only |
-| Specs, factories, fixtures, seeds, controllers, views, serializers, API/JSON consumers, jobs, rake tasks, and data files | Find all direct and indirect consumers | Read only |
+| `galaxy_game/docs/architecture/simulation/construction_system.md` and `docs/wiki/infrastructure/worldhouse_engineering.md` (or their current indexed successors) | Verify the documented legacy/replacement relationship and intended access-point lifecycle; reconcile documentation with code | Read only |
+| Specs, factories, fixtures, seeds, controllers, views, serializers, API/JSON consumers, jobs, rake tasks, and data files | Find all direct and indirect consumers across both AccessPoint models | Read only |
 | Git history, including `git log -S conversion_status` and `git show 0e81666c:...` | Establish historical behavior and whether the referenced revision exists | Read only |
 
 **Migration:** N/A. Do not create or run migrations.  
@@ -212,12 +218,14 @@ The following are starting leads, not an exhaustive file list. Verify paths and 
 ## Investigation Questions
 1. What is the exact declaration path for `conversion_status` in the current model? Inspect the complete enum syntax and options, any `attribute :conversion_status, ...` declaration or other typed-attribute declaration, and any inherited superclass or included concern that may supply the attribute or enum behavior. Establish the complete enum mapping and verify every value, including whether names such as `sealed` are actually present. Is `conversion_status` conceptually distinct from the existing `access_type` column, or was it intended to map to that field? Distinguish verified application declarations from general Rails-version behavior; do not assume the same declaration behaves identically on Rails 7.0, 8.1, and 8.2.
 2. What does the status represent in the domain? Is it durable state that must survive fresh `find`, `reload`, process restart, or serialization round-trip, or is it derivable from other persisted data? Support the answer with evidence.
-3. What is the exact receiver and relation/collection type for each `where(conversion_status: ...)` call? Is it reachable? Identify uses of enum-generated class scopes as well as instance predicates.
+3. What is the exact receiver class, table, and relation/collection type for each `where(conversion_status: ...)` call? In particular, trace the `tube.access_points` association to its declared `class_name`; do not assume it returns `Structures::AccessPoint`. Is the query reachable, including through the AI Manager call graph and eager loading? Identify uses of enum-generated class scopes as well as instance predicates.
 4. Enumerate every direct `conversion_status` reference and enum-derived method/scope. Classify each as read, write, initialize, query, serialization/API exposure, validation/callback, or test/factory use; record path, line, and persistence requirement.
 5. Identify writes and initialization paths, including `new`/`create`, parameter assignment/mass assignment, service mutation, `save`/`update!`, and bang methods. Could a virtual attribute appear to save successfully while losing its value on reload?
 6. What behavior did the model have at historical revision `0e81666c`, if that revision exists? What is established about Rails 7.0 behavior, and what remains unverified? Inspect the application repository's `Gemfile.lock` history to establish which Rails versions were recorded and when. Do not switch branches. Historical source and Git-history inspection are allowed; runtime tests are not.
 7. Was a database column or migration ever present, removed, planned, or referenced? State whether the column list comes from checked-in schema, migration history, or another source. Do not imply that checked-in schema proves every deployed environment.
 8. What are the consequences of each representation for SQL querying, in-memory behavior, enum scopes, reloads, persistence, serialization, data defaults/backfill, API consumers, and compatibility with the Rails 8.2 target?
+9. Is `Structures::AccessPoint` still an intended model, or is it legacy code being replaced by `CelestialBodies::Features::AccessPoint`? Establish the relationship between both models, their tables (`access_points` versus `adapted_features`), their associations, generators, consumers, and documented architecture. Determine whether the `production_manager.rb` query operates on the new feature model and whether the `conversion_status` enum on the legacy model is unrelated to that relation. If the legacy model is obsolete or the query targets a different model, explain how that changes the relevance and scope of the persisted-versus-non-persisted decision; do not silently redesign the task or choose a replacement architecture for Tracy.
+10. For every write to `conversion_status`, compare the assigned value with the complete enum mapping. Specifically inspect `installation_pending` and any other call-site values, the additional `notes` assignment, the availability of those columns/attributes on the receiver model, and whether the service invocation is reachable. Distinguish an invalid enum value, an unknown attribute, a dead/unreached call path, and a persistence failure; do not assume they are the same defect.
 
 ## Architectural Decision Framework — Persisted vs Non-Persisted Status
 
@@ -233,7 +241,9 @@ Evaluate both alternatives against these criteria:
 - **Compatibility:** Rails 8.1 behavior and expected validity for the Rails 8.2 target.
 - **Operational risk:** implementation effort, data risk, query performance, and maintenance burden, grounded in application evidence.
 
-A non-persisted typed attribute may provide in-memory enum behavior, but it does not create a database column. A relation-level SQL condition cannot query a nonexistent column. Freshly loaded records initialize the virtual attribute rather than recovering a prior in-memory value. Enum scopes that generate SQL and bang methods that attempt persistence also require explicit examination. Do not assume an in-memory `.select` is equivalent to a database query; establish the actual collection and expected lifecycle semantics first.
+**General Rails behavior to verify, not application-specific findings:** a non-persisted typed attribute may provide in-memory enum behavior without creating a database column; a relation-level SQL condition cannot query a nonexistent column; freshly loaded records do not recover a prior in-memory-only value; and enum scopes/bang methods may have persistence implications. Verify each relevant claim against the exact Rails/Active Record version in the branch's `Gemfile.lock`, using read-only official Rails documentation, Rails changelogs, and the corresponding Rails gem source. Do not present remembered framework behavior as version-verified. No runtime experiment or test is authorized by this task; if source/documentation cannot establish a behavior, label it unresolved. Include whether class loading/eager loading can trigger the reported enum error.
+
+Do not assume an in-memory `.select` is equivalent to a database query; establish the actual collection and expected lifecycle semantics first.
 
 A persisted column supports SQL filtering and durable state, but requires a justified type and data policy, including treatment of existing rows. Do not prescribe a default or migration without evidence about the domain meaning.
 
@@ -242,31 +252,37 @@ The report may identify that the status is derivable, unused, or part of a dead 
 ## Investigation Procedure
 1. In both the `agent-tasks` repository and the GalaxyGame application repository, record `git rev-parse HEAD` and `git status --short` from each repository root. Identify which SHA belongs to which repository. Compare the application checkout with cited revisions; if different, do not switch branches or reset anything. Investigate only the authorized checkouts and record any pre-existing changes without modifying them.
 2. Inspect the model and starting-lead files. Verify all paths, line references, enum values, and the `where` receiver rather than relying on draft descriptions.
-3. Search the entire application repository for `conversion_status` and enum-generated method/scope names found in the model. State exact search commands and scope. Include application code, specs, factories, fixtures, seeds, JSON/data files, views, controllers, serializers, jobs, and rake tasks. For every hit, identify its owning class; distinguish `Structures::AccessPoint` usage from same-named references owned by other classes, excluding or explicitly labeling unrelated hits. Record each relevant match in a reference inventory with path, line, usage classification, and persistence requirement. Also record any dynamic references you identify (including `send`, `public_send`, interpolated attribute names, and string keys in JSON/data files); state explicitly that text search/grep cannot rule out all dynamic references. Explain excluded generated/vendor/build paths.
+3. Search the entire application repository for `conversion_status` and enum-generated method/scope names found in the model. State exact search commands and scope. Include application code, specs, factories, fixtures, seeds, JSON/data files, views, controllers, serializers, jobs, and rake tasks. For every hit, identify its owning class; distinguish `Structures::AccessPoint` from `CelestialBodies::Features::AccessPoint` and unrelated same-named references. The project JSON data root is `<galaxyGame>/data/json-data/` (outside `galaxy_game/`) and is gitignored; if it is within the relevant search scope, inspect it with ordinary read-only `rg`/`grep` rather than relying on `git grep`. Do not modify, stage, or force-add anything under `data/`. Git operations run on the host, and task-file Git operations must use the real `<agent-tasks>` path, not the `docs/new_agent/` symlink. Record each relevant match with path, line, owning class, usage classification, and persistence requirement. Also record any dynamic references you identify (including `send`, `public_send`, interpolated attribute names, and string keys in JSON/data files); state explicitly that text search/grep cannot rule out all dynamic references. Explain excluded generated/vendor/build paths.
 4. Inspect checked-in schema and relevant migration history. State the schema source and distinguish checked-in schema evidence from live database state, which is outside this task.
 5. Inspect relevant specs/factories, validations, callbacks, serialization methods, API/JSON consumers, historical model source, and `Gemfile.lock` history where available. Do not run tests or runtime checks.
-6. Build a comparison matrix for both alternatives against the decision criteria. Tie each assessment to repository evidence, general framework behavior, or an explicitly unresolved question.
+6. Build a comparison matrix for both alternatives against the decision criteria. Tie each assessment to repository evidence, general framework behavior, or an explicitly unresolved question. Include a separate model/architecture applicability assessment for legacy `Structures::AccessPoint` versus `CelestialBodies::Features::AccessPoint`.
 7. Make one evidence-based recommendation if supported. Otherwise explain exactly what is missing and leave the decision unresolved. Identify any separate implementation task that would follow Tracy's decision; do not create or dispatch it.
 
 ## Documentation
-This task authorizes no wiki, README, architecture-documentation, or application-documentation edits. Consult relevant existing documentation as an evidence source. Record any missing, stale, or contradictory documentation as a follow-up recommendation in the investigation report; do not modify documentation as part of this task.
+This task authorizes no wiki, README, architecture-documentation, or application-documentation edits. Consult `rules/DECISIONS.md`, the project wiki index, `docs/wiki/infrastructure/worldhouse_engineering.md`, `docs/architecture/simulation/construction_system.md`, and any current indexed successor pages as evidence sources. Record missing, stale, or contradictory documentation as a follow-up recommendation in the investigation report; do not modify documentation as part of this task.
+
+## Template adaptations
+This read-only investigation adapts generic implementation-task material: implementation, migrations, test execution, runtime experiments, deployment, and application-file edits are not applicable and are explicitly prohibited or marked N/A below. The canonical dispatch interface remains verbatim apart from documented path substitutions. The task-specific report replaces a generic implementation synthesis report. The dispatch Step 0 lifecycle operations remain required and are the only permitted task-file lifecycle writes.
 
 ## Development and Review Path
 N/A — this is a read-only investigation and recommendation. There is no implementation, deployment, or development path in this task. Any implementation must be proposed in a separate task after Tracy's decision and explicit authorization.
 
 ## Implementation Steps
-N/A — no implementation is authorized. Follow the read-only Investigation Procedure above; do not edit application files, run tests, or perform runtime experiments without separate human authorization.
+No application implementation is authorized. First perform the canonical dispatch Step 0 lifecycle procedure exactly as written above; its task-file move/status update and report creation are the only permitted writes. Then follow the read-only Investigation Procedure. Do not edit application files, run tests, or perform runtime experiments.
 
 ## Deliverable
 Create one Markdown investigation report in `projects/galaxyGame/summaries/` using the project naming convention. Include:
+- Agent-tasks Step 0 evidence: source tracking/status inspection, any required `git add` of this task file only, `git mv`, post-move tracking/path verification, YAML status update, and the `find` result proving exactly one task-file copy exists. These are the only permitted task-file lifecycle writes; record any deviation or inability to perform them.
 - Repository HEAD SHA and working-tree evidence.
 - Schema source and relevant `access_points` schema/migration history.
 - Complete reference inventory for `conversion_status` and enum-generated methods/scopes, with paths, lines, usage classification, and persistence requirements.
 - Findings on initialization, writes, reads, SQL queries, reload/fresh-find behavior, bang methods, scopes, validations, callbacks, serialization/API exposure, specs, and factories.
+- Explicit distinction between legacy `Structures::AccessPoint` and current `CelestialBodies::Features::AccessPoint`, including their tables, association receivers, intended lifecycle, and documented replacement status.
+- Assessment of every assigned enum value and attribute in write paths (including `installation_pending` and `notes`), with call-path reachability and schema evidence.
 - Criteria-based comparison matrix for persisted and non-persisted representations, with evidence and trade-offs.
 - Historical Rails 7.0 behavior only to the extent established by available source/history evidence; label runtime-dependent claims unverified.
 - Rails 8.1 implications and Rails 8.2 compatibility questions.
-- Recommendation, or a clearly explained unresolved conclusion.
+- Recommendation, or a clearly explained unresolved conclusion. If evidence shows the legacy model/status is unused, superseded, or derivable, state that finding, complete the comparison matrix, and return the architectural applicability/decision to Tracy rather than forcing a persisted-versus-non-persisted choice. This is not a third storage representation.
 - Outstanding repository-owner/human decisions and separately scoped follow-up work.
 
 End with the exact line `Decision (Tracy): pending`.
@@ -275,9 +291,14 @@ End with the exact line `Decision (Tracy): pending`.
 
 ## Acceptance Criteria
 - [ ] HEAD SHA and working-tree state are recorded separately for both the `agent-tasks` and GalaxyGame application repositories; revision differences and any pre-existing changes are explained without switching branches.
+- [ ] The dispatch Step 0 lifecycle evidence is recorded, including task-file tracking/staging if needed, `git mv`, post-move verification, status update, and the one-copy `find` result.
 - [ ] Checked-in schema source and relevant migration history are identified; live database state is not implied.
 - [ ] All relevant `conversion_status` references and enum-generated methods/scopes are inventoried with path, line, owning class, usage type, and persistence requirement; unrelated same-named references are excluded or labeled, dynamic references are recorded where identified, and search commands/scope limitations are stated.
-- [ ] The `where` receiver, relation/collection semantics, and reachability are established; if they remain unresolved, the report explains whether the gap prevents an evidence-based recommendation and records the unresolved point when investigation can continue.
+- [ ] The `where` receiver class, table, relation/collection semantics, association declaration, and reachability (including relevant call graph/eager loading) are established; if they remain unresolved, the report explains whether the gap prevents an evidence-based recommendation and records the unresolved point when investigation can continue.
+- [ ] The complete enum declaration path and mapping are established with evidence, or recorded as unresolved with the reason; every call-site value is checked against that mapping.
+- [ ] The domain meaning and durability requirement for the status are established with evidence, or recorded as unresolved with the reason.
+- [ ] Historical behavior at `0e81666c`, the Rails version history in `Gemfile.lock`, and any Rails 7.0/8.1/8.2 behavior claims are established from read-only source/history/documentation evidence, or recorded as unresolved with the reason.
+- [ ] The legacy `Structures::AccessPoint` model is distinguished from `CelestialBodies::Features::AccessPoint`; their tables, associations, consumers, and documented replacement relationship are assessed.
 - [ ] Initialization, writes, reload/fresh-find behavior, bang methods, scopes, validations, callbacks, serialization/API exposure, specs, and factories are assessed or marked unresolved.
 - [ ] Both alternatives are compared against the stated criteria with evidence-based trade-offs.
 - [ ] The report makes one recommendation if supported, or explains why the decision remains unresolved.
@@ -295,7 +316,7 @@ Stop and report the exact blocker if:
 Do not stop merely because a design decision is needed; making a recommendation is the intended deliverable. Record unresolved questions and request human guidance where appropriate.
 
 ## Commit Instructions
-No application-repository changes are permitted. The only files eligible for a future commit are the investigation report in `projects/galaxyGame/summaries/` and this task file solely for its own lifecycle move and completion/handoff-field updates. No GalaxyGame application code, schema, migration, test, data, or configuration files may be committed. Do not commit or push without reviewer GO and Tracy's explicit authorization for the specific operation. Host Git only; stage that exact report path only, never `git add .`. No new branches or pull requests.
+No application-repository changes are permitted. The only permitted writes during task execution are the canonical dispatch Step 0 lifecycle operations on this task file (including `git add` of this exact file only if it is untracked), creation of the investigation report in `projects/galaxyGame/summaries/`, and task-file completion/handoff-field updates. The only files eligible for a future commit are that investigation report and this task file solely for its own lifecycle move and completion/handoff-field updates. No other agent-tasks files and no GalaxyGame application code, schema, migration, test, data, or configuration files may be modified or committed. Do not commit or push without reviewer GO and Tracy's explicit authorization for the specific operation. Host Git only; stage that exact report path only, never `git add .`. No new branches or pull requests.
 
 ## Dependencies
 **Blocked by**: none. This read-only investigation does not depend on completion of the separate Atmosphere Dust repair.
@@ -339,7 +360,7 @@ No application-repository changes are permitted. The only files eligible for a f
 - [question] — [why unresolved and what evidence/authorization is needed]
 
 ### Recommendation
-- [persisted / non-persisted / insufficient evidence] — [brief rationale]
+- [persisted / non-persisted / no longer applicable because the legacy model/status is superseded, unused, or derivable / insufficient evidence] — [brief rationale; if no longer applicable, complete the matrix and return the architectural applicability decision to Tracy]
 
 ### Follow-up task needed
 [Describe a separately scoped implementation task if Tracy chooses an option. Do not create or dispatch it.]
