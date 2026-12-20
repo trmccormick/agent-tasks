@@ -293,7 +293,7 @@ Before drafting a direct-session prompt, choose the workflow that matches the wo
 - **Formal task:** Larger, independently executable work with defined scope, prerequisites, acceptance criteria, and task lifecycle. Use `TASK_TEMPLATE.md` and follow all applicable review, synthesis, and lifecycle gates.
 - **Task handoff:** Dispatch of an already approved task file. Use `SIMPLE_HANDOFF_TEMPLATE.md` or the applicable handoff template.
 
-A direct session may be delivered as an inline conversational prompt or as a downloadable Markdown prompt file. Downloadable delivery is only a transport method: it does not create a formal task, change the direct-session authority boundaries, or waive required safeguards. Use the same `DIRECT_SESSION_TEMPLATE.md` for both methods; do not create a competing template.
+A direct session may be delivered as an inline conversational prompt or as a downloadable Markdown prompt file. Downloadable delivery is only a transport method: it does not create a formal task, change the direct-session authority boundaries, or waive required safeguards. Use the same `DIRECT_SESSION_TEMPLATE.md` for both methods; do not create a competing template. Prefer the file for more than a few steps, required subagents, a prior stall/loop, or instructions too long or structured for reliable chat; the dispatching web/planning agent produces the artifact, and the human saves/places it once if needed. Keep short continuations and exact-command nudges inline. If a substantial inline job stalls or loops, use a new session and downloadable prompt rather than resending the full job. See `DIRECT_SESSION_TEMPLATE.md` and `rules/WEB_AGENT_HANDOFF.md`.
 
 For direct sessions:
 

@@ -9,7 +9,7 @@
 
 ## 1. The pair
 
-A web agent usually cannot edit the repo, run git or run code. The human works as the go-between, and the **implementation agent is the web agent's hands**: it moves files, edits, runs checks and (when the human approves) commits and pushes. Everything the web agent wants done must therefore reach the implementation agent as a file the human downloads and a prompt the human sends. The web agent writes for the weakest implementation agent it might be paired with.
+A web agent usually cannot edit the repo, run git or run code. The human works as the go-between, and the **implementation agent is the web agent's hands**: it moves files, edits, runs checks and (when the human approves) commits and pushes. The web/planning agent is responsible for producing the complete prompt or other required file artifact; the human may save/place the delivered artifact once and send a short dispatch naming it, but is not expected to copy a long prompt from chat into Downloads. The web agent writes for the weakest implementation agent it might be paired with.
 
 Related: `WEB_AGENT_SESSION_START.md` (role, what you can claim, handing over changes), `rules/GUARDRAILS.md` Rule 26 (no commit or push without the human's explicit approval in the current session) and Rule 28 (never bypass a gitignore boundary).
 
@@ -29,11 +29,12 @@ Related: `WEB_AGENT_SESSION_START.md` (role, what you can claim, handing over ch
 
 ## 3. How to write a prompt for the implementation agent
 
-Deliver the prompt as a file, like any other file. First choose the vehicle:
+The web/planning agent produces the complete prompt artifact; deliver it as a file rather than asking the human to reconstruct it from chat. First choose the existing vehicle that matches the work:
 
-- **Small and single-purpose** (one change, a handful of steps): a short prompt, as set out below.
-- **Anything larger, touching several files, or worth tracking:** a normal task file (see `TASK_TEMPLATE.md`). The prompt then only says to read and execute that task file. The task file is the authoritative execution contract, and implementation agents do better with it than with a long ad hoc prompt.
-- **Never** one long ad hoc prompt holding many separate edits. Split it into focused prompts, or make it a task file.
+- **Small and single-purpose** (one change, a handful of steps): a short inline prompt is fine.
+- **Direct-session work with more than a few discrete steps, required subagents, a prior stall/loop on the same objective, or instructions too long/structured for reliable chat:** produce a downloadable Markdown prompt using `DIRECT_SESSION_TEMPLATE.md`. The human saves/places the artifact once if needed; the receiving agent reads the exact named file from the agreed location, normally ~/Downloads/. This is still the direct-session path, not a third workflow.
+- **Larger, independently executable, or worth tracking as a task:** use a normal task file (see `TASK_TEMPLATE.md`). The dispatch then points to that task file; the task file is the authoritative execution contract.
+- **Never** make the human copy a long ad hoc prompt from chat into Downloads. Do not use a direct-session prompt file to bypass the formal task workflow when the work is task-sized.
 - **Subagents:** the prompt tells the implementation agent to follow `rules/ORCHESTRATION.md` and to give each bounded work package (one move, one edit, one validation) to a subagent where its environment supports them. The implementation agent integrates the results and does the steps that need the human's approval (staging, commit, push) and the final report itself. Reference the policy; do not copy it into the prompt. If the agent has no subagents it says so and works in the same small steps. Subagent results are reported, not verified, until the implementation agent checks the consequential ones (for example with `git diff`).
 
 1. **Self-contained.** Put every exact string, path and command in the prompt. Never write "as in my earlier message" or "the text from step 3 of the previous prompt". The agent may not have that text.
@@ -50,7 +51,8 @@ Deliver the prompt as a file, like any other file. First choose the vehicle:
 
 ## 4. When the agent stalls or hits a surprise
 
-- A stall (it says what it will do, then makes no tool call, or stops partway) gets a short nudge that holds the exact next command, or a "show me the current state, then stop" prompt. Do not resend the whole job.
+- For a short continuation or a stalled step in an otherwise small job, send a short inline nudge with only the exact next command or request to show current state and stop. Do not resend the whole job.
+- If a substantial inline assignment stalls or loops on the same objective, the next assignment should be a **new session with a downloadable Markdown prompt file**. The web/planning agent produces the complete file (or identifies its explicit agreed artifact path); the human should not have to re-copy the full assignment from chat. The receiving agent reads the exact named file from the agreed location, normally ~/Downloads/.
 - If the agent says the work is done but sends no report, check the repo (on GitHub if you can read it, otherwise ask the human for `git log -1` and `git status`) before nudging. The work is probably complete. Then send a short nudge: `Report now: the commit hash, git status, and git diff HEAD~1 --stat.`
 - An agent's report is a claim, not evidence. A hash, a "clean" status or a diff size that does not match what the repo shows means the report is wrong. Trust the repo.
 - A surprise (unrelated changes, a guard that does not match, a rejected push, a file that is not where expected) is reported, not fixed on the agent's own judgment. You decide the next step and write a new prompt. Do not tell the agent to discard or commit someone's unrelated work; ask the human.

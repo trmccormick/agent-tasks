@@ -7,10 +7,13 @@ Use this template when the human is collaborating directly with the coding agent
 
 ## Delivery options
 
-Use either delivery method for the same direct-session contract:
+Choose delivery based on the work; the two methods are not equal defaults:
 
-- **Inline prompt:** provide the completed dispatch prompt in the agent conversation.
-- **Downloadable prompt file:** create a complete Markdown prompt file for the receiving local agent to read from the user's Downloads folder. This is useful when the instructions are too substantial or structured to deliver reliably as conversational text. It is a delivery method, not a separate workflow or a formal task.
+- **Prefer a downloadable Markdown prompt file** when the assignment has more than a few discrete steps, requires subagent use, has stalled or looped on the same objective in a prior session, or is too long or structured for reliable chat delivery.
+- **Use inline chat** for a short, focused start, a brief continuation, or a stall nudge containing only the exact next command or requested status. Do not resend the whole assignment for a small nudge.
+- If a substantial inline assignment stalls or loops, make the next assignment a **new session with a downloadable prompt file**. Do not paste the full job into chat again.
+
+The dispatching web/planning agent produces the complete, ready-to-use prompt file (or gives an explicit artifact path if the file is created in an agreed shared location). The human may need to save or place that artifact once, but is not the copy-paste pipe for a long chat prompt and should not have to recreate the file from chat text. The receiving local agent reads the exact named file from the agreed location, normally ~/Downloads/ under the existing handoff convention. This remains a delivery method, not a separate workflow or a formal task; if the work is independently executable or task-sized, use the formal task workflow instead.
 
 Do not create a second prompt template for the downloadable form. Use the dispatch structure below for both. The prompt file must be self-contained about the objective, scope, project/repository paths, required reading, execution boundaries, verification, and closeout. It must not copy entire guardrail or project-guidance documents into itself; the receiving agent reads the authoritative files directly.
 
@@ -88,7 +91,9 @@ Do not commit or push without explicit human approval. Follow project-specific c
 1. Start from this template; do not invent a new bootstrap format for each project.
 2. Use project-specific guidance for the actual startup reading order and handoff location. Do not assume every project has identical files or paths.
 3. Include only the current objective and the constraints needed to perform it safely. Do not paste the entire project guide into the prompt.
-4. Preserve the fresh-session versus continuation distinction. A continuation must not repeat STEP 0 unless context was lost or the human requests it.
-5. Keep direct work conversational and incremental. Do not convert every small adjustment into a formal task or generate extra documentation by default.
-6. The human controls scope changes, review checkpoints, commits, and pushes.
-7. For downloadable delivery, follow the exact-file reading and cleanup rules in section 6 of the dispatch prompt. Do not invent a separate workflow or delete the prompt before successful completion.
+4. Prefer a downloadable prompt file for multi-step, subagent-enforced, stalled/looping, or unusually long/structured assignments; the dispatching web/planning agent produces the artifact. The human saves/places it once if needed, rather than copying a long prompt from chat.
+5. Use inline chat for short continuations and exact-next-command stall nudges; after a substantial inline job stalls or loops, dispatch a new session with a downloadable prompt file instead of resending the full assignment.
+6. Preserve the fresh-session versus continuation distinction. A continuation must not repeat STEP 0 unless context was lost or the human requests it.
+7. Keep direct work conversational and incremental. Do not convert every small adjustment into a formal task or generate extra documentation by default.
+8. The human controls scope changes, review checkpoints, commits, and pushes.
+9. For downloadable delivery, follow the exact-file reading and cleanup rules in section 6 of the dispatch prompt. Do not invent a separate workflow or delete the prompt before successful completion.
