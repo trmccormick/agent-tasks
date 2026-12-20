@@ -1,6 +1,6 @@
 # Review Documentation
 
-This folder contains the supporting procedures and dispatch materials for review work. The root `REVIEW_AGENT_GUIDE.md` governs reviewer independence, evidence standards, dispositions, and human approval. `DRAFT_REVIEW_PROMPT_TEMPLATE.md` is the single authority for draft-review package contents, supporting review history, transport options, and dispatch prompt.
+This folder contains the supporting procedures and dispatch materials for review work. The root `REVIEW_AGENT_GUIDE.md` governs reviewer independence, evidence standards, dispositions, and human approval. `DRAFT_REVIEW_PROMPT_TEMPLATE.md` is the single authority for initial draft-review package contents (complete task plus current `TASK_TEMPLATE.md`), supporting review history, transport options, and both the shared initial-review prompt and the distinct Git-aware codebase/wiki follow-up prompt.
 
 ## Documents
 
