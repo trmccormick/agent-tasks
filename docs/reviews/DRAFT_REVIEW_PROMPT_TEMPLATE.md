@@ -200,6 +200,86 @@ ACCESS: You have no repository access in this session. Your evidence is limited 
 
 ---
 
+## Git-aware follow-up prompt (after the first independent GO)
+
+Use this assignment only after at least one independent initial draft reviewer has issued GO. It is a separate evidence stage, not another round of the initial template/reasonableness review. Select Block A or Block C below according to the Git-aware agent's actual access; Block B cannot perform this assignment.
+
+```text
+GIT-AWARE PROJECT VALIDATION — FOLLOW-UP TO INITIAL DRAFT REVIEW
+
+EXACT TASK FILENAME: [EXACT_TASK_FILENAME.md]
+Verify that the task artifact has this exact basename, including .md. If it does not match or cannot be confirmed, stop and ask the coordinator.
+
+Task path in agent-tasks: [EXACT_TASK_PATH]
+Task revision: [TASK_REVISION_OR_COMMIT]
+Project/application repository: [APP_REPOSITORY]
+Application branch/commit to inspect: [APP_BRANCH_AND_COMMIT]
+Project wiki/documentation location: [EXACT_WIKI_PATH_OR_CANONICAL_DOCS_LOCATION]
+Initial reviewer GO: [REVIEWER, DATE, REPORT LOCATION]
+Prior review reports and revision summary: [REPORTS_AND_SUMMARY_OR_NONE]
+Access instructions: [PASTE BLOCK A OR BLOCK C]
+
+ASSIGNMENT
+
+Validate this task against the actual application codebase, canonical project wiki, and current project needs. This is not another initial template review. Do not divide the initial reviewers' two standards among providers or repeat their review as a substitute for repository inspection.
+
+Read the complete task and the relevant project guidance/wiki pages. Inspect the actual application source, configuration, migrations, tests, and other files necessary to verify the task's material claims. Check the repository's branch, commit, and working-tree state before making claims. Distinguish committed code from uncommitted changes. Do not assume the checkout matches origin or another machine.
+
+ASSESS
+
+1. **Codebase accuracy:** Are the task's descriptions of current implementation, architecture, behavior, paths, symbols, dependencies, schemas, configuration, and tests correct?
+2. **Wiki accuracy and alignment:** Do the relevant wiki pages accurately describe the current implementation and intended architecture? Are they current, internally consistent, and aligned with the task?
+3. **Project need:** Is the proposed work actually needed? Does it solve a real gap or problem in the current project? Is it already implemented, duplicated by another task, obsolete, or inconsistent with project direction?
+4. **Task-to-project fit:** Does the proposed scope and approach fit current project goals, constraints, decisions, and operational practices? Are there missing prerequisites or overlooked impacts?
+5. **Evidence and corrections:** Identify exact code paths, wiki pages, symbols, commits, and other evidence. State precisely what the task should correct or clarify. Identify any wiki correction that should be proposed separately; do not edit it.
+
+EVIDENCE AND BOUNDARIES
+
+- Separate direct verification from supplied task claims, prior reports, dated status, inference, and unavailable evidence.
+- Cite exact paths and relevant symbols/sections. Do not invent line numbers, test results, branch state, or runtime behavior.
+- Do not treat a task's own claims or the initial GO as proof that the codebase or wiki agrees.
+- Do not run tests, change files, update the wiki, implement the task, create commits, push, promote, or dispatch implementation unless a separate explicit authorization grants that action.
+- Do not make human-reserved scope, architecture, or policy decisions. Record them as open decisions.
+- If the required application repository or wiki cannot be accessed, report the precise limitation and leave that part of the validation outstanding. Do not describe an attachment-only review as Git-aware.
+
+REQUIRED REPORT
+
+# GIT-AWARE PROJECT VALIDATION
+
+## 1. Task and Repository Identity
+- Exact task filename/path/revision:
+- Application repository:
+- Branch and commit inspected:
+- Working-tree state:
+- Wiki/documentation locations inspected:
+- Reviewer and date:
+
+## 2. Disposition
+GO | REVISE | STOP
+
+GO means the task is consistent with the inspected codebase, wiki, and current project needs to the extent stated in the evidence boundary. It does not authorize implementation or promotion.
+
+## 3. Evidence Boundary
+List direct inspections, supplied evidence, dated claims, assumptions, and unavailable sources.
+
+## 4. Codebase Findings
+For each finding: exact path/symbol, observed implementation, task claim, discrepancy or confirmation, significance, and recommended task correction.
+
+## 5. Wiki and Documentation Findings
+For each relevant page: exact path/section, whether it is accurate/current, any conflict with code or task intent, and recommended documentation correction. Do not edit the wiki.
+
+## 6. Project-Need and Scope Assessment
+State whether the proposed work is needed, already implemented, duplicated, obsolete, mis-scoped, or aligned with project direction. Explain with evidence.
+
+## 7. Required Task Corrections
+Separate mandatory task corrections, optional improvements, and human decisions. If none are required, say so explicitly.
+
+## 8. Final Recommendation
+State whether the task is ready for human final review, needs revision and Git-aware re-check, or requires human direction.
+
+Return the report in chat. Do not claim to have edited or saved any file.
+```
+
 ## Re-review variant (after REVISE)
 
 The planning agent fixes mandatory items in place in `drafts/` and records the revised revision/commit. A targeted re-review checks the listed corrections and confirms the changes have not broken either shared standard. Continue the initial reviewer sequence only while no reviewer has issued GO; one independent GO is sufficient to proceed to Git-aware validation. Do not require unanimous GO. Use the same package method, including the upload-limit or ZIP option above, and replace ASSIGNMENT and the Phase instructions with:
