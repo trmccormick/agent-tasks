@@ -79,6 +79,7 @@ The 04-luna-mvp-and-sol-infrastructure folder is divided into related planning a
 - mission-capability-map/ — reconcile the documented mission sequence and extract useful legacy task content.
 - luna-fuel-production/ — plan imported fuel, first-crew PSR mining, water processing, electrolysis, hydrolox, and later methane production.
 - lunar-transport-and-cislunar-infrastructure/ — plan lunar-built transport, mass drivers, L1 and near-LEO depots, and L1 shipyards.
+- access-and-lava-tube-construction/ — keep AccessPoint model/lifecycle, natural openings, engineered entrances, sealing, airlocks, and construction-job architecture together; focused Rails enum compatibility remains a separate workstream.
 
 These are related workstreams, not a forced serial chain. The mission/capability map identifies actual dependencies and concurrency. Fuel production must be considered in the earlier delivery plans: early N₂ and CH₄ come from Earth; PSR ice mining begins with the first human mission; Venus CO₂ and supplemental N₂ arrive later with HLT Mk2; Titan hydrocarbons and N₂ arrive later with HLT Mk3.
 
