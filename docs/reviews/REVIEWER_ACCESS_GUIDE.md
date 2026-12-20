@@ -34,7 +34,7 @@ For Git-aware eligibility, local Haiku and Qwen agents may inspect public or pri
 
 ## Draft-review package and transport
 
-Do not define or duplicate package contents here. Follow `DRAFT_REVIEW_PROMPT_TEMPLATE.md` for the required current artifacts, prior-round reports and revision summary, three-upload fallback, and optional ZIP manifest/contents. This guide selects the access profile only; the canonical prompt template defines what evidence must be supplied and how.
+Do not define or duplicate package contents here. Follow `DRAFT_REVIEW_PROMPT_TEMPLATE.md` for the required materials for each access profile, prior-round reports and revision summary, and optional ZIP transport. This guide selects the access profile only; the canonical prompt template defines what evidence must be supplied and how.
 
 ## How to record the evidence boundary
 
