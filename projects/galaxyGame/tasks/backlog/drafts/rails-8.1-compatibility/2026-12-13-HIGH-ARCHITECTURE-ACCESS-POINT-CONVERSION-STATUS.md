@@ -178,22 +178,60 @@ Confirming a command in an agent's own approval prompt counts as authorization o
 ---
 
 ## Problem Statement
-**Error output (reported at `6f7491cf`; framework mechanism now source-verified, application runtime not re-run):** `Structures::AccessPoint.new` was reported to raise `RuntimeError: Undeclared attribute type for enum 'conversion_status'`. Rails/Active Record 8.1.4.1 source confirms this exception is raised when an enum has only the default attribute type and no database column or explicit typed `attribute` declaration. The exact current application load path remains for the investigating agent to verify without running tests or runtime experiments.
 
-**Current checked-in schema (reverified at `upgrade/rails-8.2` HEAD `87dcff80a915c639de8f11a9a5f56988ba840bfd`):** `galaxy_game/db/schema.rb` defines `access_points` with `name`, `size`, `position`, `access_type`, `lavatube_id`, and timestamps; it has no `conversion_status` or `notes` column. The `adapted_features` table has a string `status` column and no `conversion_status` column. This is checked-in schema evidence only; it does not establish live database state. The investigating agent must reverify against its actual checkout and inspect migration history.
+### Reported failure and framework mechanism
 
-**Expected behavior:** not predetermined. Establish which AccessPoint model and lifecycle the application intends to use, whether conversion state must be durable, and whether the legacy `Structures::AccessPoint` representation remains in scope. The source comparison now strongly supports an upgrade-triggered enum type regression for the legacy model; still distinguish that framework-source conclusion from unperformed application runtime verification.
+**Reported application error (originally reported at `6f7491cf`; application runtime has not been re-run):** `Structures::AccessPoint.new` was reported to raise `RuntimeError: Undeclared attribute type for enum 'conversion_status'`.
 
-**Read-only current-branch recheck (2026-12-20):** GitHub reports `upgrade/rails-8.2` at `87dcff80a915c639de8f11a9a5f56988ba840bfd`. This is a remote branch inspection; the local checkout's HEAD and working-tree state still must be recorded by the investigating agent. `galaxy_game/Gemfile` specifies Rails `~> 8.1.4`, and `galaxy_game/Gemfile.lock` resolves Rails and Active Record to `8.1.4.1`; this remains a Rails 8.1 baseline, not Rails 8.2 compatibility. The current `Structures::AccessPoint` model declares the eight-value `conversion_status` enum without an explicit typed virtual attribute; the current `galaxy_game/db/schema.rb` `access_points` table has `name`, `size`, `position`, `access_type`, `lavatube_id`, and timestamps, but no `conversion_status` or `notes`. The Rails 8.1.4.1 `activerecord/lib/active_record/enum.rb` source raises `Undeclared attribute type for enum` when the enum subtype is the default type, unless a database column or explicit `attribute` type supplies it. This confirms the reported failure mechanism from framework source, but no application runtime was executed.
+**Framework-source finding:** Rails/Active Record 8.1.4.1 raises this exception when an enum has only the default attribute type and neither a database column nor an explicitly typed `attribute` declaration supplies the type. The Rails 7.0.10 source at historical revision `0e81666cd5f4f2ab22b2e55e9b4d49ada3060f51` wraps `attribute(name, **options)` without the explicit default-subtype guard present in 8.1.4.1. This source comparison strongly supports an upgrade-triggered compatibility regression in legacy model loading; it is not an application runtime test. The investigating agent must verify the exact current application load path without running tests or runtime experiments.
 
-`CelestialBodies::Features::AccessPoint` inherits `BaseFeature` and uses `adapted_features`; that table has a persisted string `status`, and `BaseFeature::VALID_STATUSES` is `natural`, `surveyed`, `enclosed`, `pressurized`, and `settlement_established`. `HasNaturalOpenings#create_openings_from_static_data!` and `LavaTubeGenerator` create `CelestialBodies::Features::AccessPoint` records with `status: 'natural'`. The branch has a factory and model spec for the feature model. The legacy `Structures::AccessPoint` factory still sets `conversion_status: 'uncovered'`, but no dedicated `spec/models/structures/access_point_spec.rb` appears in the branch tree; do not infer that the legacy factory is currently usable under Rails 8.1.4.1. `CelestialBodies::Features::LavaTube` includes `HasNaturalOpenings`, whose `access_points` association explicitly selects `CelestialBodies::Features::AccessPoint`. The in-class source call path is `AIManager::Manager` → `AIManager::ProductionManager#manage_resources_for_construction` → `create_construction_jobs` → `create_access_point_construction_requests`; when the construction plan includes `unit_type: 'access_point'`, its `tube.access_points.where(conversion_status: 'uncovered')` targets the feature-model relation/table, not `Structures::AccessPoint`. This proves the conditional source path, not normal production invocation. The active AI Manager wiki's December 9 runtime review says no production `AIManager::Manager.new` / `Manager#advance_time` path was located. `galaxy_game/integration-tests/ai_manager_basic.rb` calls `AIManager::ProductionManager` directly, but its sample construction plan contains no access-point item. The investigating agent must distinguish source-level conditional reachability, integration/manual invocation, and normal production reachability. This is a separate current-source mismatch; do not treat adding a column or virtual attribute to the legacy model as a fix for that query.
+### Current application baseline and checked-in schema
 
-The legacy model is not yet safe to delete solely on the evidence inspected: `Structures::Hangar` still declares an association to `Structures::AccessPoint`, and `Manufacturing::Construction::HangarService` still consumes legacy `access_type` and `lava_tube` attributes and stores the access-point ID in job/operational data. Its conversion-status updates are commented out. The legacy `install_airlock` method refers to `Construction::AccessPointInstallationService`, while the defined service class is `Manufacturing::Construction::AccessPointInstallationService`; the model method constructs a service but does not call `schedule_installation` and returns `false`. The service's `schedule_installation` method assigns `installation_pending` (not in the legacy enum) and `notes` (not a schema column). The exact reachability and all indirect consumers still require a full local repository search; do not infer they are absent from the limited remote inspection.
+**Remote branch evidence (2026-12-20):** GitHub reports `upgrade/rails-8.2` at `87dcff80a915c639de8f11a9a5f56988ba840bfd`. This is a remote branch inspection only; the investigating agent must record the actual local checkout branch, HEAD, and working-tree state. The branch name is historical/misleading: `galaxy_game/Gemfile` specifies Rails `~> 8.1.4`, and `galaxy_game/Gemfile.lock` resolves Rails and Active Record to `8.1.4.1`. This is a Rails 8.1 baseline, not Rails 8.2 compatibility. Rails 7 work has stopped; do not use a Rails 7 branch/revision as the current investigation baseline.
 
-The feature model was introduced in commit `2808426d4302bbaf5a9a695bfd540846fcaf0b51` (2025-12-18). The legacy table was created by `20250124134446_create_access_points.rb` without a `conversion_status` column; `20251227141249_fix_access_points_foreign_key.rb` later points `access_points.lavatube_id` to `adapted_features`. Historical revision `0e81666cd5f4f2ab22b2e55e9b4d49ada3060f51` exists: its `Structures::AccessPoint` still declares `conversion_status` using the Rails 7-era enum syntax, its `galaxy_game/db/schema.rb` still lacks that column, and its `Gemfile.lock` resolves Rails 7.0.10. Rails 7.0.10's `enum.rb` wraps `attribute(name, **options)` without the explicit default-subtype guard present in Rails 8.1.4.1; the 8.1.4.1 source adds that guard and raises the reported error. This source comparison strongly supports a Rails-upgrade compatibility regression in legacy model loading, but it is not an application runtime test. `docs/architecture/simulation/construction_system.md` exists at the repository root on this branch and labels `Structures::AccessPoint` legacy/replaced, with a pending migration/deletion checklist. Treat this as historical design reference, not current authority: the active wiki standards say `docs/architecture/` is retired reference material. The active wiki index exists at root `docs/wiki/README.md`; the task's earlier claim that the index itself was absent was incorrect. The nested `galaxy_game/README.md` is boilerplate, while the repository-root `README.md` links `docs/README.md`, not directly to `docs/wiki/README.md`. Record the documentation/linkage gap without creating or editing application documentation.
+**Checked-in schema evidence (reverified at the remote HEAD above):** `galaxy_game/db/schema.rb` defines `access_points` with `name`, `size`, `position`, `access_type`, `lavatube_id`, and timestamps; it has no `conversion_status` or `notes` column. The `adapted_features` table has a string `status` column and no `conversion_status` column. This does not establish live database state. The investigating agent must reverify the schema against its actual checkout and inspect migration history.
 
-**Additional branch and wiki checks:** GitHub's compare endpoint reports `upgrade/rails-8.2` and `main` as diverged: the feature branch is 23 commits ahead and 221 commits behind `main`. Do not rebase, merge, switch branches, or infer that the branch is current with `main`; record this relationship as context when assessing source history. The active wiki index links `docs/wiki/infrastructure/worldhouse_engineering.md`. That page is labeled `DESIGN INTENT`; it says lava-tube openings/access points may be sealed or converted into controlled access points, but does not define an AccessPoint model mapping or a `conversion_status` state machine. No AccessPoint-specific entry was found in `docs/wiki/NEEDS_REVIEW.md`. Thus, the old `docs/architecture/simulation/construction_system.md` replacement checklist is useful historical evidence, but it is not a substitute for an owner-confirmed current design decision. The candidate `docs/wiki/infrastructure/worldhouse_engineering.md` path exists at repository root; `galaxy_game/docs/wiki/infrastructure/worldhouse_engineering.md` does not.
+### Current feature-model path and conditional AI Manager query
 
+`CelestialBodies::Features::AccessPoint` inherits `BaseFeature` and uses `adapted_features`; that table has a persisted string `status`, and `BaseFeature::VALID_STATUSES` is `natural`, `surveyed`, `enclosed`, `pressurized`, and `settlement_established`. `HasNaturalOpenings#create_openings_from_static_data!` and `LavaTubeGenerator` create feature-model AccessPoint records with `status: 'natural'`. The branch has a factory and model spec for the feature model.
+
+`CelestialBodies::Features::LavaTube` includes `HasNaturalOpenings`, whose `access_points` association explicitly selects `CelestialBodies::Features::AccessPoint`. The in-class source call path is `AIManager::Manager` → `AIManager::ProductionManager#manage_resources_for_construction` → `create_construction_jobs` → `create_access_point_construction_requests`. When the construction plan includes `unit_type: 'access_point'`, its `tube.access_points.where(conversion_status: 'uncovered')` query targets the feature-model relation/table, not `Structures::AccessPoint`.
+
+This establishes a conditional source path, not normal production invocation. The active AI Manager wiki's December 9 runtime review says no production `AIManager::Manager.new` / `Manager#advance_time` path was located. `galaxy_game/integration-tests/ai_manager_basic.rb` calls `AIManager::ProductionManager` directly, but its sample construction plan contains no access-point item. The investigating agent must distinguish source-level conditional reachability, integration/manual invocation, and normal production reachability. Do not treat adding a column or virtual attribute to the legacy model as a fix for the feature-model query.
+
+### Legacy model and remaining consumers
+
+The current `Structures::AccessPoint` model declares the eight-value `conversion_status` enum without an explicit typed virtual attribute. Its factory still sets `conversion_status: 'uncovered'`, but no dedicated `spec/models/structures/access_point_spec.rb` appears in the inspected branch tree; do not infer that the legacy factory is currently usable under Rails 8.1.4.1.
+
+The legacy model is not yet safe to delete solely on the evidence inspected:
+- `Structures::Hangar` still declares an association to `Structures::AccessPoint`.
+- `Manufacturing::Construction::HangarService` still consumes legacy `access_type` and `lava_tube` attributes and stores the access-point ID in job/operational data.
+- Its conversion-status updates are commented out.
+- The legacy `install_airlock` method refers to `Construction::AccessPointInstallationService`, while the defined service class is `Manufacturing::Construction::AccessPointInstallationService`.
+- The model method constructs a service but does not call `schedule_installation` and returns `false`.
+- The service's `schedule_installation` method assigns `installation_pending` (not in the legacy enum) and `notes` (not a schema column).
+
+The exact reachability and all indirect consumers still require a full local repository search. Do not infer they are absent from the limited remote inspection.
+
+### Model and migration history
+
+The feature model was introduced in commit `2808426d4302bbaf5a9a695bfd540846fcaf0b51` (2025-12-18). The legacy table was created by `20250124134446_create_access_points.rb` without a `conversion_status` column; `20251227141249_fix_access_points_foreign_key.rb` later points `access_points.lavatube_id` to `adapted_features`.
+
+Historical revision `0e81666cd5f4f2ab22b2e55e9b4d49ada3060f51` has the same legacy enum declaration and schema omission, while its lockfile resolves Rails 7.0.10. This reinforces the framework-source comparison above, but does not substitute for local application verification.
+
+### Documentation and design-intent evidence
+
+`docs/architecture/simulation/construction_system.md` exists at the repository root on the inspected branch and labels `Structures::AccessPoint` legacy/replaced, with a pending migration/deletion checklist. Treat this as historical design reference, not current authority: the active wiki standards say `docs/architecture/` is retired reference material.
+
+The active wiki index exists at root `docs/wiki/README.md`; the earlier claim that the index itself was absent was incorrect. The nested `galaxy_game/README.md` is boilerplate, while the repository-root `README.md` links `docs/README.md`, not directly to `docs/wiki/README.md`. Record the documentation/linkage gap without creating or editing application documentation.
+
+The active wiki index links `docs/wiki/infrastructure/worldhouse_engineering.md`. That page is labeled `DESIGN INTENT`; it says lava-tube openings/access points may be sealed or converted into controlled access points, but does not define an AccessPoint model mapping or a `conversion_status` state machine. No AccessPoint-specific entry was found in `docs/wiki/NEEDS_REVIEW.md`. The old construction-system replacement checklist is useful historical evidence, but it is not a substitute for an owner-confirmed current design decision. The candidate `docs/wiki/infrastructure/worldhouse_engineering.md` exists at the repository root; `galaxy_game/docs/wiki/infrastructure/worldhouse_engineering.md` does not.
+
+### Branch relationship and evidence boundary
+
+GitHub's compare endpoint reports `upgrade/rails-8.2` and `main` as diverged: the feature branch is 23 commits ahead and 221 commits behind `main`. Do not rebase, merge, switch branches, or infer that the feature branch is current with `main`; record this relationship as context when assessing source history.
+
+All statements above are preliminary remote source/history findings. They are investigation leads, not a substitute for verifying the actual local checkout, full call graph, migration history, and all consumers. The investigation is read-only: do not run tests, runtime experiments, migrations, or deployments. Clearly separate verified local findings, supplied/dated remote evidence, documented intent, inference, and unresolved questions.
 ## Scope
 **Read-only Rails compatibility investigation and narrow recommendation only. No implementation is authorized.**
 
@@ -312,15 +350,30 @@ No application-repository changes are permitted. The only permitted writes durin
 
 ---
 
+## Gemini review and disposition
+
+**Reviewer:** Gemini  
+**Review date:** 2026-12-20  
+**Reviewed task revision:** blob SHA `1b911420581170f36edcf80e43676c68389c40cb`  
+**Review type:** Independent task-specification / technical review; supplied-package-only, without private repository, runtime, test, or deployment access.  
+**Disposition:** **GO**. Phase A template conformance and Phase B content assessment passed. No mandatory corrections or required optional changes were identified. GO recommends human consideration only; it does not authorize promotion, dispatch, implementation, commit, or push.
+
+### Informational observations and disposition
+
+1. **Problem Statement readability — optional improvement.** The original Problem Statement placed several dense paragraphs of remote GitHub checks together, making it slower to distinguish preliminary remote context from the local verification required of the investigator. This section has been reorganized into short, descriptive subsections that separate the reported failure, framework mechanism, branch/schema evidence, current model paths, legacy consumers, history, documentation intent, and evidence limitations. The technical claims and their evidence qualifications are preserved; this is a readability change, not a change in scope or conclusions.
+2. **Step 0 status transition — no change required.** The Agent Dispatch Interface's Step 0 item 4 changes YAML status from `backlog` to `active` when the task is moved for implementation. The task is expected to remain `status: draft` in `backlog/drafts/` during review. This is a normal lifecycle distinction, not a contradiction to fix during review. The designated final checker must update the status and all location-dependent paths during authorized promotion; the implementation agent changes status to `active` only when dispatching the approved backlog task.
+
+**Review boundary:** Gemini did not have private repository or runtime access. Its GO does not verify current repository paths, Git state, code behavior, or the remote findings recorded in the Problem Statement. Those remain explicit obligations of the repository-aware investigator/final checker.
+
 ## Progress / Resume
 
 *Updated by the session whenever it stops before the task is finished (SESSION_CLOSEOUT.md section 2a).*
 
-- **Done so far:**
-- **Next step:**
-- **Last verified fact (with command):**
-- **Local-only commits (`git log --oneline origin/main..HEAD`):**
-- **Owning session / window label:**
+- **Done so far:** Perplexity REVISE findings were incorporated earlier. Gemini completed the second independent review with GO on the task revision identified above. The optional Problem Statement readability observation has been applied; the Step 0 lifecycle observation was correctly left unchanged.
+- **Next step:** Tracy's human final review. Keep this task in `backlog/drafts/` with `status: draft` unless Tracy explicitly sends it to the designated final checker using the final-promotion prompt.
+- **Last verified fact (with command):** Gemini's GO is a supplied review result, not repository verification; local branch, HEAD, working-tree state, schema, and call-path checks remain required when the investigation is dispatched.
+- **Local-only commits (`git log --oneline origin/main..HEAD`):** Not yet checked in the investigating checkout.
+- **Owning session / window label:** Tracy to select the repository-aware investigator/final checker after human review.
 
 ---
 
