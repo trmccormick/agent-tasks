@@ -26,7 +26,7 @@ Every substantive dispatch (investigation, implementation, testing, review, or t
 - Specific file paths or globs (e.g., `src/**/*.ts`, `docs/*.md`)
 - Subsystems or functional areas (e.g., "authentication module", "build pipeline")
 - Do not say "the whole repository" unless that is genuinely required
-- Example: "Inspect `PLANNER_ROLE_BOUNDARIES.md`, `MODEL_SELECTION_GUIDE.md`, `docs/reviews/REVIEW_AGENT_GUIDE.md`, `docs/reviews/GIT_AWARE_REVIEW_GUIDE.md`, and task lifecycle documents"
+- Example: "Inspect `PLANNER_ROLE_BOUNDARIES.md`, `MODEL_SELECTION_GUIDE.md`, `REVIEW_AGENT_GUIDE.md`, `docs/reviews/GIT_AWARE_REVIEW_GUIDE.md`, and task lifecycle documents"
 
 ### 4. **Expected Evidence and Deliverable**
 - What should the agent find or produce? (e.g., a list of files, a report, proposed changes, test results)
@@ -112,5 +112,5 @@ When handing work from one agent to another:
 
 - `MODEL_SELECTION_GUIDE.md` — Agent model selection and capabilities
 - `PLANNER_ROLE_BOUNDARIES.md` — Planning responsibilities and execution boundaries
-- `docs/reviews/REVIEW_AGENT_GUIDE.md` — Initial web draft-review responsibilities
+- `REVIEW_AGENT_GUIDE.md` — Initial web draft-review responsibilities
 - `docs/reviews/GIT_AWARE_REVIEW_GUIDE.md` — Live codebase/wiki validation responsibilities
