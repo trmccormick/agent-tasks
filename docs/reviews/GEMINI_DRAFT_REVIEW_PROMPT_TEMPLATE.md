@@ -47,11 +47,11 @@ ASSIGNMENT
 
 - Activate the installed `draft-task-review` skill for this Gemini session.
 - Load its skill entry point and all mandatory references. Report the exact skill entry point and references successfully loaded.
-- Load the skill's bundled `TASK_TEMPLATE.md` and `REVIEW_AGENT_GUIDE.md`; report exactly what was loaded.
-- If current Project-saved copies of `TASK_TEMPLATE.md` or `REVIEW_AGENT_GUIDE.md` are directly available in this Gemini Project, consult them and prefer them where they differ. Do not attempt Git/blob-SHA verification unless repository access is explicitly available.
-- If Project-saved copies are not accessible, disclose that limitation and proceed using the skill-bundled references. Do not stop solely because the Project-saved copies cannot be independently verified.
-- STOP only if the skill or a mandatory bundled skill reference cannot be loaded, or if the complete task attachment/text is missing.
-- No duplicate reference-file attachments are intended. Attach only the task and assignment-specific review history.
+- Load the skill's bundled `TASK_TEMPLATE.md` and `REVIEW_AGENT_GUIDE.md` as procedural references; report exactly what was loaded.
+- Confirm the current root `TASK_TEMPLATE.md` is available as a complete attachment or a directly accessible, confirmed-current Project reference. A bundled skill copy alone is not sufficient. If neither the current template nor the complete task is available, STOP and request the missing artifact.
+- If current Project-saved `REVIEW_AGENT_GUIDE.md` is directly available, consult it; otherwise disclose that limitation and use the review procedure in this prompt plus the skill's bundled guide as procedural aids.
+- Do not claim that inaccessible or stale references were checked. Do not require Git/blob-SHA verification unless repository access is explicitly available.
+- Avoid duplicate template attachments only when a confirmed-current Project copy is directly accessible. Otherwise the coordinator must attach the current root template. Attach the complete task and assignment-specific review history needed for this review.
 
 2. REVIEW HISTORY — [PREVIOUS REVIEWER / ROUND]
 
