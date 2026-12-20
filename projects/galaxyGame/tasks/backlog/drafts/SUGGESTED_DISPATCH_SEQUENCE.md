@@ -1,7 +1,7 @@
 # Suggested Dispatch Sequence
 
 **Status:** Owner-controlled planning record — not an autonomous dispatch queue  
-**Last reconciled:** 2026-12-14
+**Last reconciled:** 2026-12-20
 
 This document records the current owner-directed development progression. It does not authorize task promotion, dispatch, or implementation. The owner chooses the next piece of work according to the needs of the deployment sequence.
 
@@ -17,41 +17,18 @@ This document records the current owner-directed development progression. It doe
 
 ## Current owner-directed progression
 
-### 1. HLT Prototype deployment and operations — active priority
+1. **Rails 8.1 compatibility — active priority.** The Atmosphere dust fix has landed on `upgrade/rails-8.2` (galaxyGame `69b5e08` and `a5e511e`; focused specs 93 examples, 0 failures in Tracy's run). Its task file `2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md` is still in `tasks/active/` with closeout evidence recorded; one open point is that the tagged-YAML `permitted_classes` list is an unverified guess. The next decision is the AccessPoint conversion status (`tasks/backlog/drafts/rails-8.1-compatibility/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md`). Execute one code task at a time. The branch is named `upgrade/rails-8.2`, but the work claims Rails 8.1 compatibility only.
+2. **JSON equipment data (owner-selected, data only).** As of 2026-12-19 the radiator module correction, the Prototype power chain (data, hull blueprint, manifest v2.8), the Mk2 satellite miner rework and the early satellite and station wiki wording are done. Remaining items are in the `NEEDS_REVIEW.md` addendum dated 2026-12-19. This is not a structure/settlement capacity engine.
+3. **HLT Prototype required blueprints, operational data and manifest.** Proceed only after the relevant data is locked. The Phase 03 Rake is the integrated validation of the prototype mission and runs only when the required equipment data is complete and reviewed, the manifest references the finalized item identifiers, the mass, packed dimensions, payload, cargo envelope and port fit inputs exist, and the mission profile has been reconciled with current code and wiki intent. **The prototype Rake does not require the AI Manager.**
+4. **StarSim system generation and system data.** Work after Rails is calmer; thin old review tasks first. SPEC-04 is closed (`tasks/completed/2026-12/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md`) and is not the HLT blocker.
+5. **EngineV2 / missions_v2 Rake honesty.** Pursue after Rails 8.1 and the required HLT data are in place.
+6. **AI Manager and settlement power/thermal capacity roll-up.** Deferred. The AI Manager becomes relevant when the deployment sequence needs autonomous option selection, scoring or management of flexible buildout options; do not pull it forward because it is available.
 
-The owner-directed active priority is the HLT Prototype deployment/operations path. Continue the selected mission, profile, equipment, blueprint, operational-data, and manifest work needed to make the prototype deployable. This is the current priority; it does not mean the prototype Rake is ready to run.
+After the prototype test, the owner selects the next deployment capability explicitly. Do not assume that every draft folder must run in numeric order.
 
-SPEC-04 review and task closeout are complete. The live task is recorded at `projects/galaxyGame/tasks/completed/2026-12/2026-11-22-HIGH-BUG-FIX-STARSIM-SPEC-04-HYBRID-PRESERVATION.md`. It is not the current HLT blocker. Any requested Claude final review is a separate optional closeout, not a gate on HLT deployment. Further StarSim work remains owner-selected and must not be inferred from this sequence.
+### Hold notice (Nov 27)
 
-### 2. Complete the required equipment blueprints and data
-
-The prototype requires real, usable equipment blueprints and operational data before its Rake test can be meaningful.
-
-- The already-running Grok/Qwen equipment naming pass may finish; do not overlap its active edits.
-- Complete only the blueprints and operational data required by the next deployment and prototype payload.
-- Reconcile manifest identifiers and mission references after the relevant naming decisions and blueprint definitions are settled.
-- Do not start every item in the Phase 02 README or treat the full JSON review list as an automatically parallel work queue. The owner selects the next required item.
-
-### 3. Run the HLT Prototype Rake only after the hardware and mission gates
-
-The Phase 03 Rake is the directed integrated validation of the prototype mission. It is not asserted ready by this planning update. Its entry conditions remain:
-
-- required equipment blueprints and operational data are complete and reviewed;
-- the manifest references the finalized item identifiers;
-- required mass, packed dimensions, payload capacity, cargo envelope, and mounting/port fit inputs are available to the extent needed to define the test;
-- the mission profile and existing execution path have been reconciled against current code and wiki intent.
-
-The Rake must exercise real persisted game entities and report verified effects and gaps. It must not mock missing hardware or report success for unexecuted operations.
-
-**The prototype Rake does not require the AI Manager.** Do not implement AI Manager work as a prerequisite for this test.
-
-### 4. Defer AI Manager until deployment needs it
-
-AI Manager implementation becomes relevant when the deployment sequence requires autonomous option selection, scoring, or management of flexible buildout options. It is later than the directed prototype Rake and must not be pulled forward merely because it is an attractive or available workstream.
-
-### 5. Owner selects the next deployment capability
-
-After the prototype test, use its verified findings and the Luna/Sol deployment requirements to decide what capability is needed next. The owner selects that work explicitly. Do not assume that Phase 04, Phase 05, or every draft folder must be executed in numeric order.
+The Nov 27 power-thermal capacity research and structure/settlement aggregation tasks remain on hold. Unit/craft JSON work does not authorize those research tasks.
 
 ## Later work retained without dispatch priority
 
