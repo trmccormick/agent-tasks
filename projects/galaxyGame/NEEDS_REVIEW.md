@@ -1394,3 +1394,33 @@ The live data folder (gitignored) was cleaned on 2026-12-16 to 2026-12-18: 12 du
 Closed on 2026-12-18 (moved to `tasks/completed/2026-12/`): energy and power folder cleanup, apply reviewed power/thermal/tank/fit drafts, radiator panel blueprint and data.
 
 Items needing owner or ChatGPT attention: (1) confirm the updated Prototype data (RTG in the fit, `landed_power_kw` 3.0, PROPOSED) was placed; (2) Prototype hull blueprint needs the RTG added to compatible units (approval needed); (3) the Prototype cargo manifest needs the small fission unit, hub, charging port and radiator; (4) hub Mk1 vs Mk2 relationship and one charging port id are undefined; (5) 27 blueprints have no data file; (6) value problems listed in the summary, section 5, item 9; (7) radiator panel leftovers (`item_produced.id`, empty dimensions and cost).
+
+### Addendum 2026-12-19 — Placed data, satellite and radiator work, wiki wording, new findings (Claude review/planning)
+
+**Status**: OPEN — the findings below need owner decisions, a ChatGPT review of the placed data, or a code/draft task. JSON data is gitignored; the placed files are in the live data folder only. Final check after all placements: 497 files, 0 parse errors, 0 duplicate ids, 0 `_DRAFT.json` leftovers. Backups of every replaced file are under `_to_delete/` in the data folder.
+
+**Resolves items from the 2026-12-18 entry:** (1) the updated Prototype data is placed (v1.9, RTG in the fit, `landed_power_kw` 3.0, PROPOSED); (2) the Prototype hull blueprint v1.8 now lists `hull_solar_band_mk1` and `radioisotope_thermoelectric_generator_mk1` in `compatible_units`; (3) manifest `hlt_prototype_manifest_v2.json` v2.8 now carries the small fission unit (1,500 kg), the small radiator (400 kg), the hub and the charging port; known cargo about 15.3 t of the 50 t. Item (7) radiator panel leftovers is still open.
+
+**Placed 2026-12-19:**
+- Radiator ladder (CALCULATED, basis 501 W/m2): `radiator_array` module data v1.3 (50 kW corrected to 1.0 kW; 2 m2 face), `radiator_panel_mk1` 3.4 kW, new `deployable_radiator_small_mk1` 40 kW / 400 kg / 80 m2, `deployable_radiator_array_mk1` 250 kW / 2,500 kg / 500 m2.
+- Satellites: the stale `generic_satellite` blueprint, `crypto_mining_satellite` fit data and stale `generic_satellite_mk1` fit data were retired. The old `missions/` (v1) files still use the old ids; the owner says they are reference only, so they were not changed. `missions_v2` is the replacement.
+- Mk2 miner: chassis ids aligned with its fits; new `solar_array_mk2` (150 kW / 5,000 kg / 378 m2) and `satellite_battery_mk2` (25 kWh / 125 kg); `gcc_mining_satellite_mk2` resized to 150 kW draw and 150 kW heat (4 x 35 kW computers plus an ASSUMED 10 kW support load) with one 250 kW radiator array; fitted mass about 10.5 t before battery, thrusters, tank and rigs (CALCULATED). The stabilization fit only had two ids fixed and stays legacy.
+- `advanced_computer` blueprint mass and volume now match its data (130.2 kg, 0.09 m3).
+
+**Wiki (galaxyGame, branch `upgrade/rails-8.2`, commit `9dea173c`):** satellite classes (Mk1 to Mk5) are catalog options the AI manager chooses from; a satellite's job comes from its fit, not its Mk number. Mk3 to Mk5 have no assigned roles; a stabilization-capable class, most likely Mk3, is expected later. Stations and anchors manage the rift (owner-confirmed); satellites may support a station. This replaces an earlier wiki bullet that assigned roles to Mk3, Mk4 and Mk5 without owner confirmation.
+
+**Rule (agent-tasks `731b1ad`):** `rules/WEB_AGENT_HANDOFF.md` item 11, delete the prompt when the work is done. Proven once on 2026-12-19; the delete step goes immediately before the report so the report can state its result.
+
+**New findings (data unless noted):**
+1. `solar_panel` blueprint claims 500 kW from a 35 m2 panel (impossible) and its data file path points at a file that does not exist; the fit ids that used it were replaced for the Mk2.
+2. `advanced_computer` blueprint: `required_materials` does not add up to its mass, and `production_data` power is 25 kW against 35 kW in the data.
+3. `basic_ion_thruster_mk1_data.json` and `fuel_tank_s_mk1_data.json` exist with no blueprints. The `_mk2` thruster and tank ids named in the old fits never existed as files.
+4. The Mk2 miner's `gpu_coprocessor_rig` has no files; the 1,000 GCC/hr mining rate has no real basis; the 10 kW support load is an ASSUMPTION.
+5. The stabilization fit is unsized legacy (125 kW draw, 95 kW heat, RTG power). `wormhole_stabilizer`, `wormhole_stabilizer_rig`, `wormhole_stabilizer_components` and `advanced_sensor` have no files. A Mk3 stabilization fit needs that equipment defined first.
+6. The Mk3 to Mk5 drafts list `radiator_array` under `compatible_units`, but it is a module.
+7. `basic_sensor` and `advanced_sensor` are listed as units on the chassis and as modules in the fits; which is correct is not confirmed.
+8. `missions_v2/profiles/hlt_prototype_demonstration_profile_v2.json`: some values look stale: `payload_capacity_kg` is 800 against the 50 t hull and about 15 t manifest, `craft_id` is `hlt_prototype_mk1` (not checked against the hull id), and the description says the mission delivers no power grid while manifest v2.8 delivers a small fission unit and hub. The mission plan it points to was not seen. Needs a draft task (mission data).
+9. Code finding, not data: `templates/craft_operational_data_v1.9.json` notes that the code does not read `chassis_blueprint_id` yet; satellites use a hard-coded `default_blueprint_id`.
+10. Design idea for the AI manager (owner, 2026-12-19): the early AI manager is trained on a catalog of chassis and fit options for the first run up to the point players enter, and later runs may try other options. A "what is this fit for" tag or capability data on each fit would help it choose. Needs a design and code task; not scoped.
+
+**Still open from earlier entries:** mission tasks to deploy the fission unit and radiator (missions_v2 phase files not seen); SMR-500 data to finish the robot power check; whether `craft_solar_wing_mk1` stays in the hull's `compatible_units`; whether installing the solar frame is a robot task; hub Mk1 vs Mk2 relationship; charging port id spelled three ways; `comms_equipment_compact` needs a data file; 27 blueprints have no data file; staging hub BOM asks for 50 `power_controller` units (module vs unit unclear); value problems listed in the 2026-12-18 summary; far-future: the station and anchor fits list no radiators (CALCULATED need of about 20 to 40 of the 250 kW arrays).
