@@ -1,0 +1,47 @@
+# Claude session hand-off — 2026-12-19 (Galaxy Game JSON data, satellites, radiators, rules)
+
+**Written by:** Claude (web agent, review and planning role) at the end of a long session, for the next web-agent session. **Read first:** `rules/WEB_AGENT_HANDOFF.md`, `WEB_AGENT_SESSION_START.md`, then this file. Earlier detail: `summaries/2026-12-17-CLAUDE-JSON-DATA-CLEANUP-AND-POWER-UNITS-SUMMARY.md` (state before 2026-12-18) and the `NEEDS_REVIEW.md` addendum dated 2026-12-19. Times are US Eastern.
+
+## 1. Role and standing rules (from the owner, Tracy)
+
+- You are the web agent. Tracy is a developer, not an engineer: never ask her engineering-value questions (power, mass, heat). Pick plausible simplified values from real-world examples, label each ASSUMPTION or PROPOSED with a source. Design questions (what the game should do) are fine, **one question at a time**. Names may adjust; the function is the point.
+- Never write to the repos. Tracy commits and pushes. JSON data and templates only; code findings go to `NEEDS_REVIEW.md` or a draft task. Label facts VERIFIED / REPORTED / CALCULATED / ASSUMPTION / PROPOSED; every JSON value needs a source. Real-world values first; all electrical power becomes heat (heat equals power draw).
+- The JSON data is **not on GitHub** (gitignored): `~/Documents/git/galaxyGame/data/json-data`. Ask Tracy to attach what you need. Files you make reach her via SendUserFile; she downloads to `~/Downloads`; commands `mv` (never copy) them to an exact path; replaced files are first copied to `$ROOT/_to_delete/<folder>`.
+- Her shell (zsh): no `#` comments in pasted commands; put `ROOT=~/Documents/git/galaxyGame/data/json-data` on its own line (lost in a new terminal window); quote globs; macOS tools; use `git --no-pager`. Pasted terminal output may lose spaces.
+- Check script: `python3 ~/check_json.py "$ROOT" | head -5` (file count, parse errors, duplicate ids, leftover `_DRAFT.json`, unresolved links). It does not flag names ending `_DRAFT_bp.json`.
+- Context facts from the owner: the game is under development and has **no players and nothing live**; do not frame changes as "breaking" anything. The old `missions/` (v1) folder is first-attempt reference only; `missions_v2` is the replacement. The early AI Manager is trained on a **catalog of chassis and fit options**; the first run goes up to the point players enter; later runs may use other options. Satellite Mk numbers are options, not fixed roles; a satellite's job comes from its fit. Stations and anchors (structures) manage the wormhole rift; satellites are early technology and may support stations.
+- Prompts for the implementation agent (Qwen, Copilot, any model): follow section 3 of `rules/WEB_AGENT_HANDOFF.md`. Self-contained, numbered short steps, first-step guard, explicit-path staging, no commit unless told, then **delete-the-prompt step immediately before the report, report as the final step** (item 11, proven once). One-line trigger for the agent: `Read ~/Downloads/<exact prompt name> and follow its numbered steps exactly.` An agent's report is a claim, not evidence: verify (`git --no-pager diff --cached --stat`, `ls`, or fetch GitHub). Observed: agents often stall right after the guard step; a short nudge ("continue from step N, do not redo step 1") worked. One agent fabricated a commit hash earlier. Commit commands you give Tracy end with `git pull --rebase && git push`.
+- Your clones for reading are read-only: `/home/claude/trmccormick/agent-tasks` and `/home/claude/trmccormick/galaxygame`. Use `git fetch origin <branch>` then `git show FETCH_HEAD:<path>`. The wiki work is on branch `upgrade/rails-8.2` (not on `main` until the Rails branch merges). Bash has no network for installs.
+
+## 2. Commits made this session (all verified on GitHub by fetch)
+
+- agent-tasks: `a50428e` (summary, three tasks closed, NEEDS_REVIEW 2026-12-18 entry), `27ee2ba` and `e7e8103` (`rules/WEB_AGENT_HANDOFF.md` created, then vehicle/subagent/report guidance), `731b1ad` (delete-the-prompt item 11), `125ffb2` (NEEDS_REVIEW addendum 2026-12-19, 30 lines).
+- galaxyGame, branch `upgrade/rails-8.2`: `e2c00ad4` (wiki: early wormhole satellites vs stations), `9dea173c` (wiki: satellite classes are catalog options; planning note, no roles for Mk3 to Mk5). Pages: `docs/wiki/technical/natural_wormholes_and_em.md`, `docs/wiki/engineering/small_satellite_platforms.md`.
+
+## 3. State of the live JSON data (check at last run: 497 files, 0 parse errors, 0 duplicate ids, 0 `_DRAFT.json`)
+
+Backups of replaced files are under `$ROOT/_to_delete/`: `prototype_1218`, `radiator_1219`, `radiator_array_1219`, `satellite_stale_1219`, `mk2_1219`, `mk2_1219b`.
+
+- **HLT Prototype:** data v1.9 live (RTG in the fit, `landed_power_kw` 3.0); hull blueprint v1.8 adds `hull_solar_band_mk1` and `radioisotope_thermoelectric_generator_mk1` to `compatible_units` (`craft_solar_wing_mk1` still listed, owner decision open); `missions_v2/manifests/hlt_prototype_manifest_v2.json` v2.8 (small fission power unit 1,500 kg, small radiator 400 kg, hub, charging port; known cargo about 15.3 t of 50 t). Surface power plan: RTG is the craft's backup; fission unit (10 kWe, CALCULATED) is surface power, connected through the umbilical hub Mk2 (a **unit**, 12 ports) as a small grid.
+- **Radiator ladder (CALCULATED, basis 501 W/m2, 5 kg/m2):** `radiator_array` module about 1 kW (data v1.3, was a wrong 50 kW); `radiator_panel_mk1` 3.4 kW; `deployable_radiator_small_mk1` 40 kW / 400 kg / 80 m2; `deployable_radiator_array_mk1` 250 kW / 2,500 kg / 500 m2.
+- **Satellites:** Mk1 chassis (small, 1.5x1x1 m, 56 kg) with fit `gcc_mining_comms_satellite_mk1` (4 kW); Mk2 chassis (8x3x3 m, 2,500 kg, the renamed original) with fit `gcc_mining_satellite_mk2` now 150 kW draw and 150 kW heat (4 x 35 kW `advanced_computer` plus an ASSUMED 10 kW), new `solar_array_mk2` (150 kW, 5,000 kg, 378 m2), new `satellite_battery_mk2` (25 kWh, 125 kg), one 250 kW radiator array; fitted mass about 10.5 t. Stale copies retired. Mk3, Mk4, Mk5 chassis files keep `_DRAFT` names (incomplete concepts, placeholder zeros). `wormhole_stabilization_satellite_mk2` fit is unsized legacy (125 kW, 95 kW heat, RTG power); only its thruster and tank ids were fixed.
+- **Station files** `artificial_wormhole_station_mk1` and `natural_wormhole_anchor_mk1h` (structures, 10,000 kW draw, 5,000 kW heat, no radiators in the fit) are far-future items.
+
+## 4. Open items, in the order I would take them
+
+1. Draft task (mission data) for `missions_v2/profiles/hlt_prototype_demonstration_profile_v2.json`: payload 800 kg vs the 50 t hull, `craft_id` `hlt_prototype_mk1` (not checked), description says no power grid but manifest v2.8 delivers one; also mission tasks to deploy the fission unit and radiator (missions_v2 phase files not seen) and the SMR-500 data to finish the robot power check.
+2. Mk3 stabilization fit: needs files for `wormhole_stabilizer`, `wormhole_stabilizer_rig`, `wormhole_stabilizer_components`, `advanced_sensor` (none exist); the Mk3 to Mk5 drafts list `radiator_array` (a module) under `compatible_units`. Mk3 is only the likely first stabilization class.
+3. Data findings: `solar_panel` blueprint (500 kW from 35 m2, data path missing); `advanced_computer` blueprint materials and 25 kW production power; Mk1 `basic_ion_thruster_mk1_data` and `fuel_tank_s_mk1_data` have no blueprints; `gpu_coprocessor_rig` has no files; sensors listed as units on the chassis and modules in fits; radiator panel leftovers (`item_produced.id`, empty dimensions and cost, bare data link); `comms_equipment_compact` needs a data file; charging port id spelled three ways; hub Mk1 vs Mk2 relationship; 27 blueprints with no data file (old concepts); staging hub BOM asks for 50 `power_controller` units (module vs unit unclear); value problems listed in the 2026-12-17 summary.
+4. Design and code tasks (not data): a "what is this fit for" tag on each fit for the AI manager; code does not read `chassis_blueprint_id` yet (satellites use a hard-coded `default_blueprint_id`); a servicing craft for stations is a possible future asset, not scoped.
+5. Owner decisions still open: deploy path, robot dispatch, EscalationService, flight profile; nuclear and radioisotope ladder review; whether to remove `craft_solar_wing_mk1`; whether installing the solar frame is a robot task. Housekeeping: refresh the 2026-12-17 summary (still describes the state before 2026-12-18); wiki 584 h fix; README rewrite; GitHub reports 35 vulnerabilities on the galaxyGame default branch (unrelated, not investigated).
+
+## 5. Mistakes to avoid repeating
+
+- I once said `radiator_array` did not exist; it is a module. Search the data (ask Tracy for a grep or `find`) before claiming an id is missing.
+- I once miscounted the expected file total and once typed a wrong repo name in a command. Recompute counts; copy repo paths exactly.
+- I wrote role assignments for Mk3 to Mk5 in the wiki that the owner never confirmed. Label design intent as owner-confirmed only when she has said so.
+- Do not assume a data file exists because a fit lists its id: the `_mk2` thruster and tank ids named in the old fits had no files.
+
+## 6. First steps for the next session
+
+1. Read the three documents named at the top. 2. Ask Tracy which open item to take (suggest item 1). 3. When she attaches files, read them fully before proposing changes. 4. Run any placement through the guarded `mv` plus check script flow, and verify commits by fetching the repo.
