@@ -139,8 +139,8 @@ Return the complete report in chat using these sections:
 1. Task Identification (task/path, project repo/branch, review date, reviewer, package commit, review stage)
 2. Disposition: GO | REVISE | STOP, with rationale
 3. Evidence Boundary (directly inspected, supplied, dated, unavailable)
-4. Phase A — Template Conformance (PASS/FAIL with evidence)
-5. Phase B — Content Assessment (area-by-area findings)
+4. Template Compliance (PASS/FAIL with evidence)
+5. Independent Reasonableness Assessment (area-by-area findings)
 6. Findings (severity, task section, evidence, why it matters, precise correction)
 7. Strengths
 8. Acceptance Criteria Assessment
@@ -158,8 +158,9 @@ Do not say you saved a file. GO recommends readiness for human consideration onl
 ### Block A — repository-read session
 
 ```text
-ACCESS: You may read GitHub repository trmccormick/agent-tasks (read-only) at the specified paths and package commit.
-- Cross-check, at commit [PACKAGE_COMMIT] or later (say which): the project README.md, applicable project guidance, status.md, NEEDS_REVIEW.md, active/backlog tasks for overlap, and paths the draft references.
+ACCESS: You may read GitHub repositories trmccormick/agent-tasks and [APP_REPOSITORY] (read-only) at the specified revisions.
+- Cross-check the agent-tasks repository at commit [PACKAGE_COMMIT] or later (say which): the draft, current TASK_TEMPLATE.md, REVIEW_AGENT_GUIDE.md, project README.md, applicable project guidance, status.md, NEEDS_REVIEW.md, active/backlog tasks for overlap, and paths the draft references.
+- For the Git-aware follow-up, inspect [APP_REPOSITORY] at [APP_BRANCH_OR_COMMIT], including relevant source, configuration, migrations, tests, and the canonical project wiki/documentation. Verify whether task claims match the implementation, whether the wiki is accurate/current, and whether the proposed work is genuinely needed and aligned with project goals and constraints. Identify exact paths and revisions inspected; do not substitute agent-tasks task notes for application code or the project wiki.
 - If any of this cannot be opened, say so under Evidence Boundary. Do not guess its contents.
 - If the repo's current file differs from any supplied copy, report the difference and identify which revision you reviewed.
 - Information that exists only on the project machine (command output, uncommitted files, container state) must be requested from the human as raw output. Do not guess it.
@@ -178,7 +179,7 @@ WRITE LOCK: Your session may allow writing to the repository. You are not author
 ```text
 ACCESS: You are running as a local agent in the user's development environment. The user's Git repositories are cloned/pulled under ~/Documents/git/ on every laptop.
 - Resolve the current home directory and inspect the exact local checkout: ~/Documents/git/agent-tasks/ and ~/Documents/git/[PROJECT_REPOSITORY]/. Do not hard-code an absolute home path from another laptop.
-- Read the draft task, root TASK_TEMPLATE.md, root REVIEW_AGENT_GUIDE.md, and applicable project files directly from the current local agent-tasks checkout. Read relevant project files directly from the corresponding local application checkout when the review requires them.
+- Read the draft task, root TASK_TEMPLATE.md, root REVIEW_AGENT_GUIDE.md, and applicable project files directly from the current local agent-tasks checkout. For Git-aware follow-up, inspect the actual application checkout at ~/Documents/git/[PROJECT_REPOSITORY]/ and its relevant wiki/documentation; verify implementation claims, wiki accuracy, and whether the proposed work meets current project needs.
 - Before reviewing, report the resolved absolute checkout paths, current branch, HEAD commit, and git status --short for each checkout. Identify any uncommitted changes that affect the files being reviewed.
 - Treat the current local files as primary evidence. Do not ask the coordinator to attach files that are already available in the checkout.
 - Do not assume the checkout matches origin or another machine. State whether you checked remotes/fetch state; do not fetch, pull, switch branches, or modify files unless separately authorized.
@@ -201,7 +202,7 @@ ACCESS: You have no repository access in this session. Your evidence is limited 
 
 ## Re-review variant (after REVISE)
 
-The planning agent fixes every mandatory item in place in `drafts/` and records the revised revision/commit. The reviewer re-checks only the listed mandatory corrections against the revised draft. Do not advance the project-specific sequence while those findings remain unresolved. If the targeted re-check passes, resume the project-specific sequence at the point defined by its guide; do not automatically restart all earlier review stages unless that guide explicitly requires a restart. Use the same package method, including the upload-limit or ZIP option above, and replace ASSIGNMENT and the Phase instructions with:
+The planning agent fixes mandatory items in place in `drafts/` and records the revised revision/commit. A targeted re-review checks the listed corrections and confirms the changes have not broken either shared standard. Continue the initial reviewer sequence only while no reviewer has issued GO; one independent GO is sufficient to proceed to Git-aware validation. Do not require unanimous GO. Use the same package method, including the upload-limit or ZIP option above, and replace ASSIGNMENT and the Phase instructions with:
 
 ```text
 TASK UNDER REVIEW — EXACT FILENAME: [EXACT_TASK_FILENAME.md]. Confirm the revised attached/pasted draft has this exact filename before re-review; if not, stop and ask the coordinator.
