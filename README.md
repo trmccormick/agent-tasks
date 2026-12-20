@@ -27,6 +27,8 @@
 ### Why This Matters
 The agent-tasks repository is the **continuity and coordination system**. It preserves current project context, decisions, actionable work, ownership, evidence, and next steps. It must help prevent lost details and stale or duplicate tasks. Every project repository has its wiki at `docs/wiki/`; the root project README links to `docs/wiki/README.md`, which also indexes other documentation kept under `docs/`. The wiki is the long-lived source for design and technical knowledge; task files are thin execution records that link to it. Read the governing rules and the relevant task/handoff rather than assuming every legacy role section applies.
 
+**Keep the boundary one-way for GalaxyGame and galaxy-game-ui:** `agent-tasks` is internal work tracking and agent orchestration, not part of either project's wiki/documentation architecture. Their `docs/wiki/` pages must never link to, name, or otherwise reference this workspace or its file paths. Work records in `agent-tasks` may point to the relevant project wiki pages; project wikis must remain self-contained and must not point back to work-tracking records.
+
 ---
 
 ## File Organization Pattern
