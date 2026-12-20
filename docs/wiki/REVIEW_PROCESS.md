@@ -138,12 +138,12 @@ The standard initial sequences are defined in §2.1 above. Project `SESSION_GUID
 
 ### Gemini — `draft-task-review` Skill
 
-- Gemini is the second independent reviewer in the standard non-WVU/Samvera initial cycle, following Perplexity. In WVU/Samvera work, Gemini follows Copilot and Perplexity. After substantive revisions, repeat the applicable sequence until required reviewers have issued GO and mandatory findings are resolved.
+- Gemini participates in the same configured sequence and applies the same two standards as the other initial reviewers. After substantive revisions, repeat the applicable sequence only while no reviewer has issued GO; one independent GO is sufficient to proceed to Git-aware validation. Do not require every reviewer to issue GO.
 - The reusable Skill is named `draft-task-review` and has a `SKILL.md` entry point with bundled references, including `TASK_TEMPLATE.md` and `REVIEW_AGENT_GUIDE.md`.
 - Those bundled references are procedural aids. They may be stale and must never silently replace the current root template or current project guide required in the review package.
 - The Skill's preflight must verify that the exact Gemini session can load the Skill and mandatory references. It must report what was loaded and pause if required material is unavailable or cannot be reconciled with the current shared source.
 
-### Copilot — Draft Review Assistant (technical-only review)
+### Copilot — Draft Review Assistant
 
 - **Observed setup after the December 15, 2026 skill adjustment:** Copilot's Draft Review Assistant participates in the WVU/Samvera initial sequence when available. It applies the same two standards as Perplexity and Gemini: template compliance and independent reasonableness using its own knowledge. Its skill/session configuration may require small setup accommodations, but does not narrow its review remit or make it a Git-aware reviewer.
 - **Evidence boundary:** when Copilot is used in supplied-package-only mode, it must label repository-specific assertions as supplied/unverified and must not claim live verification of Git state, branches, commits, repository contents, current package versions, or runtime state. A session with actual authorized repository access must report the access and evidence it directly inspected; live repository validation remains the distinct Git-aware stage.
@@ -156,7 +156,7 @@ The preferred initial sequence does not prohibit other reviewers. Claude, Grok, 
 
 ### Implications for other reviewers
 
-Do not copy Copilot's exclusions wholesale into every agent skill. The useful change is **explicit role boundaries and evidence claims**, not making all reviewers technically narrow or forbidding all repository access.
+Do not copy Copilot's exclusions wholesale into every agent skill. The useful change is a common review process with small skill-specific setup accommodations and accurate evidence claims—not different reviewer methodologies or a division of the two standards.
 
 - **Perplexity, Copilot, and Gemini:** all apply the same two standards—template compliance and independent reasonableness. Do not assign one standard to one reviewer or create provider-specific review methodologies. Their differences are limited to skill/Project setup, reference loading, and actual session access.
 - **Git-aware reviewer:** after at least one initial reviewer issues GO, inspect the live codebase and project wiki/guidance. Verify whether the task's implementation claims are accurate, whether the documented architecture and operational context are current, and whether the proposed work is actually needed and aligned with project direction. Report code/wiki discrepancies and recommended task corrections.
