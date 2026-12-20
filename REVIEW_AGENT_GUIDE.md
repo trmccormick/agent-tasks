@@ -134,7 +134,7 @@ Return a substantive, evidence-based report using this structure. A reviewer may
 [Short rationale. GO means ready for human approval; it does not approve backlog movement or authorize dispatch.]
 
 ## 2. Evidence Boundary
-State what was directly inspected, what was supplied in the package or prompt, what was checked in GitHub, and what could not be verified. Do not describe supplied evidence as independent verification.
+State what was directly inspected and what was supplied in the package or prompt. If any GitHub or repository content was accessible and actually inspected, identify it; otherwise state that live repository contents were not verified. Do not describe supplied evidence as independent verification.
 
 ## 3. Phase A — Template Conformance
 - **Result**: PASS | FAIL
