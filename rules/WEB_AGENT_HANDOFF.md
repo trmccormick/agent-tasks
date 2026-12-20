@@ -2,7 +2,7 @@
 
 **Status:** Foundational rule (applies to ALL projects)
 **Applies to:** Web agents (also called review or planning agents in a chat session) and the implementation agent they are paired with.
-**Decided by:** Human project owner (Tracy), 2026-12-18.
+**Decided by:** Human project owner (Tracy), 2026-12-18. Updated 2026-12-19: delete-the-prompt step (section 3, item 11).
 **Model-neutral:** this rule names roles, not models. The web agent may be any model. The implementation agent may be any local or cloud agent, including a small local model.
 
 ---
@@ -19,7 +19,7 @@ Related: `WEB_AGENT_SESSION_START.md` (role, what you can claim, handing over ch
 2. Your reply names the file by its **exact name** and its **exact final path**.
 3. The implementation agent (or a command the human runs) **moves** it (`mv`, never copy) from `~/Downloads/<exact name>` to the final path. Nothing is left in `~/Downloads`.
 
-`Downloads` is a hand-off point, not storage. Any other temporary file goes in the human's `scratch` folder, as set out in `WEB_AGENT_SESSION_START.md`.
+`Downloads` is a hand-off point, not storage. A prompt file delivered there is a hand-off file too, and the prompt deletes it when the work is done (section 3, item 11). Any other temporary file goes in the human's `scratch` folder, as set out in `WEB_AGENT_SESSION_START.md`.
 
 **File names:** only letters, digits, spaces and `. _ -`. No `&`, `#`, apostrophes or parentheses. If a browser adds a number (`name (1).md`) the guard will not find it; the human renames it to the plain name first. Always write the full file name, never a shortened one.
 
@@ -44,8 +44,9 @@ Deliver the prompt as a file, like any other file. First choose the vehicle:
 6. **Checkpoints on long jobs.** After a risky or multi-part step: "show the output, then stop and wait". A long list of edits in one go tends to stall; split it.
 7. **Stage by explicit path only.** Never `git add -A` or `git add .`. The prompt requires `git status` and a diff check before committing, and a stop-and-report if anything outside the expected files changed.
 8. **Commit and push only with approval.** A prompt the human sends that says "commit and push" is the human's approval for that run. Write it as an instruction the human approves by sending, never as something done on your own authority. If the push is rejected: `git pull --rebase`, recheck, push once, then stop and report. No retry loops.
-9. **Make the report its own numbered final step**, not a trailing line: commit hash, final `git status`, the paths touched, and whether subagents were used. Agents that finish the work often stop before an unnumbered report.
+9. **Make the report its own numbered final step**, not a trailing line: commit hash, final `git status`, the paths touched, and whether subagents were used. Agents that finish the work often stop before an unnumbered report. If the prompt has a delete step (item 11), that step comes immediately before the report so the report can state its result.
 10. **Validation.** If you cannot run code yourself, put the check in the prompt (a parse check, a check script, a `git diff`). If you can, validate before delivering.
+11. **Delete the prompt when the work is done.** The prompt's second-to-last step deletes the prompt file, and only if every earlier step succeeded: run exactly `rm ~/Downloads/<exact prompt file name>`, then `ls` the same path and expect "No such file". If any earlier step failed or stopped, do not delete it; leave it for the retry. The report (item 9) stays the final step and states the result of the delete step. Proven once on 2026-12-19. In that run the delete step came after the report, so the agent ran it but left it out of its report; hence the order here.
 
 ## 4. When the agent stalls or hits a surprise
 
