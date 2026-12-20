@@ -15,7 +15,7 @@
 4. **Handle unavailable Project-saved workflow references transparently, without an unnecessary stop.** If current Project-saved copies of `TASK_TEMPLATE.md` or `REVIEW_AGENT_GUIDE.md` cannot be accessed, disclose that in the preflight and proceed using the skill's bundled workflow references plus the complete task and supplied review history. Do not claim that inaccessible references were checked. Stop only if the skill itself or a mandatory bundled skill reference cannot be loaded, or if the actual task draft is missing/incomplete.
 5. **The complete task draft MUST actually be supplied to Gemini.** A filename, repository path, commit SHA, or statement that an attachment is authoritative does not provide the task contents. Before sending the populated prompt, attach the exact revised task file or include its complete text in the prompt. If neither is present, Gemini must STOP. Do not expect Gemini to retrieve a private repository file from a path alone. Prior review reports and a revision summary are supplemental review history, not substitutes for the task itself.
 6. **Avoid duplicate reference attachments.** Do not ask the user to reattach `TASK_TEMPLATE.md` or `REVIEW_AGENT_GUIDE.md` when the installed skill or Gemini Project already supplies them. Attach only the actual task draft and assignment-specific review history needed for this review.
-7. **Follow the established reviewer sequence.** For non-WVU/Samvera projects, Gemini follows Perplexity. For WVU/Samvera projects, Gemini follows Copilot and Perplexity. The coordinator must identify the applicable lane and include the preceding review report(s) and revision summary when this is a follow-up pass. Do not infer that Copilot belongs in a non-WVU/Samvera review.
+7. **Follow the established reviewer sequence.** For non-WVU/Samvera projects, Gemini follows Perplexity. For WVU/Samvera projects, Gemini follows Copilot and Perplexity. All reviewers apply both shared standards; the sequence is a review order, not a division of responsibilities. Repeat after substantive revisions only until at least one independent reviewer issues GO; do not require unanimous GO. The coordinator must include preceding report(s) and a revision summary when reconciliation is requested. Do not infer that Copilot belongs in a non-WVU/Samvera review.
 8. **Respect the supplied access boundary.** Unless the assignment explicitly grants and verifies repository access, treat the task and review history as supplied evidence. Do not inspect the application repository, source files, Git state, local filesystem, database, or runtime environment. Do not claim repository or behavior verification.
 9. **Read-only review.** Do not edit tasks, create files, dispatch implementation, promote tasks, commit, push, or make decisions reserved for the human.
 10. **Reconcile prior findings independently.** When prior reports are supplied, assess each mandatory finding against the actual revised task. Do not accept the revision summary as proof and do not assume a prior review was correct. If a report is missing, state the limitation precisely.
@@ -41,7 +41,7 @@ ASSIGNMENT
 - Application branch referenced by the task (context only; do not inspect unless explicitly authorized): [APPLICATION BRANCH / N/A]
 - Agent-tasks source revision containing this draft and the required current references: [FULL COMMIT SHA]
 - Authoritative task input: [ATTACHED TASK FILE — verify it is actually attached, or paste the complete task text below. A path or filename alone is not sufficient.]
-- Review type: Independent technical/specification review — NOT a code review.
+- Review type: Independent draft review — template compliance AND independent technical reasonableness; NOT Git-aware codebase verification unless this assignment explicitly grants and verifies that access — NOT a code review.
 
 1. SKILL AND REFERENCE PREFLIGHT
 
@@ -133,10 +133,10 @@ For every supplied prior finding:
 - Mandatory issue still unresolved?
 - Evidence in the revised task (quote section/requirement).
 
-## 5. Template and Workflow Conformance
+## 5. Template Compliance
 Assess required template sections, draft status/lifecycle, dispatch/review boundaries, approval authority, and consistency with project-specific facts and decisions stated in the task.
 
-## 6. Independent Technical Assessment
+## 6. Independent Reasonableness Assessment
 Assess each task-specific technical focus area. Distinguish facts from assumptions and identify the exact repository/runtime evidence needed for any unresolved question.
 
 ## 7. Findings
