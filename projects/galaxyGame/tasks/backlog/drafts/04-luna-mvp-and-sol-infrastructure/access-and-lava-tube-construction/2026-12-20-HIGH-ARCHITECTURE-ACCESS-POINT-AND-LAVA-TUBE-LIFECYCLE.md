@@ -284,13 +284,36 @@ Stop and report the exact limitation if the authorized checkout is unclear, the 
 **Blocks:** approved AccessPoint/lava-tube construction design and any implementation tasks for engineered entrances, sealing, airlocks, or construction lifecycle.  
 **Scheduling note:** The focused Rails 8.1 AccessPoint enum compatibility task was sequenced separately and is not a hard prerequisite. Do not use a Rails 7 checkout as the baseline; the current development branch is `upgrade/rails-8.2` (Rails 8.1.4.1 as previously verified).
 
+## Perplexity review and revision record
+
+**Review disposition:** REVISE. The findings below are addressed in this revised draft unless explicitly identified as a deliberate scope boundary.
+
+| # | Perplexity finding | Revision and disposition |
+|---|---|---|
+| 1 | Canonical Agent Dispatch Interface must remain exact. | **Verified.** The dispatch block was compared with the current `TASK_TEMPLATE.md`; it retains the canonical text with only the documented project, workstream-folder, and filename substitutions. Draft-location paths are intentionally retained during independent review. |
+| 2 | Required task-template sections were missing. | **Addressed.** Added/retained the Human Draft Review Checklist, Task Readiness Checklist, Agent Assignment, Prerequisites, Critical Information / Gotchas, Review Gate, Commit Instructions, and Completion Report sections. |
+| 3 | The authoritative branch/revision was unclear. | **Addressed.** The task identifies `upgrade/rails-8.2` as the current authoritative branch, explicitly says Rails 7 work has stopped, distinguishes the branch name from the actual Rails/Active Record 8.1.4.1 version, and requires recording the exact local HEAD before investigation. |
+| 4 | Reachability wording conflicted with the no-runtime rule. | **Addressed.** Reachability is limited to static source, call-graph, configuration, and entry-point inspection. If static evidence is insufficient, the investigator must mark the result unresolved and specify separately authorized runtime evidence without running it. |
+| 5 | Reviewer identity and review sequence were too prescriptive/inconsistent. | **Addressed.** The task uses the GalaxyGame Perplexity-then-Gemini sequence and leaves the repository-aware reviewer to Tracy's selection based on actual access and capability. |
+| 6 | Pressure, atmosphere, airlock, habitat/settlement, power, and life-support inspection targets were missing. | **Addressed.** These systems are explicitly included in investigation question 5, the evidence inventory, deliverable, and acceptance criteria. |
+| 7 | Lifecycle coverage omitted important failure and recovery cases. | **Addressed.** The task explicitly covers cancellation, partial progress, failure, resumption/retry, concurrent jobs, breach/depressurization, reversal, and decommissioning. |
+| 8 | The AI Manager construction-to-operations handoff was underspecified. | **Addressed.** Investigation question 7 requires identifying the completion/readiness trigger, persisted state or record, and the system that observes or publishes the operational transition. |
+| 9 | Open decisions needed viable alternatives and trade-offs; the Rails task was incorrectly framed as a blocker. | **Addressed.** The deliverable requires at least two genuinely viable options with evidence, trade-offs, risks, and decision owner where alternatives exist. Dependencies now state no hard blocker and retain the Rails compatibility task only as a separate scheduling/context note. |
+| 10 | Acceptance criteria and closeout evidence needed to be more explicit. | **Addressed.** The criteria require every question and preliminary finding to be classified, concept-to-model mapping, evidence labels, documented limits, and closing `git status --short` / `git diff --stat` evidence for both checkouts. The report must state that no application changes, tests, runtime commands, migrations, or deployments were performed. |
+| 11 | Report persistence must not imply commit/push authorization. | **Addressed.** The Review Gate and Commit Instructions permit saving the report but explicitly prohibit commit and push absent separate, specific human authorization for each operation. |
+
+**Intentional boundaries retained:** This remains a read-only architecture investigation. It does not implement the architecture, decide Tracy-owned gameplay questions, modify the wiki, create follow-up task files, run runtime checks, or authorize commits/pushes. Any unresolved design choices are to be recorded for Tracy rather than guessed.
+
+**Revision verification:** Re-read the complete revised task after incorporating the findings; checked consistency across scope, investigation questions, evidence targets, deliverable, acceptance criteria, stop conditions, dependencies, and review/promotion boundaries. The task remains in the documented workstream's `backlog/drafts/` location with `status: draft`.
+
 ## Progress / resume
 
-- **Done so far:** Preliminary remote source/history findings recorded above.
-- **Next step:** Complete independent Perplexity review, revise this draft for mandatory findings, then complete Gemini review. After Tracy's final review, a repository-aware reviewer selected by Tracy verifies the actual `upgrade/rails-8.2` checkout and completes the report.
-- **Last verified fact:** Preliminary remote branch evidence at `87dcff80a915c639de8f11a9a5f56988ba840bfd`; the authoritative branch selection is `upgrade/rails-8.2`, with Rails 7 work stopped. The exact checkout HEAD must be reverified during investigation.
-- **Owning session:** Pending Tracy selection.
+- **Done so far:** Preliminary source/history leads recorded; Perplexity independent review completed with REVISE; mandatory findings incorporated into this same draft and recorded above.
+- **Next step:** Send this revised task, the Perplexity review report, and this finding-by-finding revision record to Gemini for the second independent review. Do not promote or dispatch. After Gemini's review and any required revisions, Tracy performs the human final review and selects the repository-aware reviewer/final-pass sequence.
+- **Authoritative investigation baseline:** `upgrade/rails-8.2`; Rails 7 work has stopped. The previously verified Rails/Active Record version is 8.1.4.1. The investigating agent must record the exact local checkout HEAD and working-tree state; preliminary remote evidence at `87dcff80a915c639de8f11a9a5f56988ba840bfd` is not a substitute.
+- **Current task revision:** Blob SHA `974b79df9d5d5c4565e7b296b4afc562e3d3783c` is the pre-edit revision being updated here; record the new blob SHA after this edit for Gemini's review packet.
+- **Owning session:** Tracy to select the repository-aware reviewer after independent review and human review.
 
 ## Handoff summary
 
-HANDOFF SUMMARY: Preliminary AccessPoint model/lifecycle conflicts and construction/AI Manager gaps recorded | Luna workstream draft held for later Claude Git-aware review | focused Rails compatibility task remains next.
+HANDOFF SUMMARY: Perplexity REVISE findings incorporated and mapped in the task's review record | draft remains in backlog/drafts with status: draft | Gemini is the next independent reviewer | no promotion, dispatch, implementation, commit, or push authorized.
