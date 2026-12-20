@@ -299,3 +299,6 @@ For each: FIXED / NOT FIXED / NEW PROBLEM, with quoted evidence. Do not reopen a
 - The reviewer returns the report in chat. The human or planning agent saves it to `projects/<project>/summaries/YYYY-MM-DD-REVIEW-<topic>.md`.
 - Reviewer GO is not promotion authorization. The task remains in `drafts/` through all independent reviews and the human's final-pass handoff. During authorized promotion, the designated final checker updates the dispatch Task path, all Step 0 and verification paths, status note, footer, and any other references to the approved post-promotion location. After reviewing the consolidated findings and revised task, Tracy sends it to the designated final checker using `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`. That handoff authorizes the checker to promote on PASS; the checker performs the `drafts/` → `backlog/` move. No second approval is required.
 - Never use `git add .` or `git add -A` when committing the saved report.
+
+
+For the distinct follow-up after an initial reviewer issues GO, use the Git-aware prompt in this document together with `GIT_AWARE_REVIEW_GUIDE.md`. The Git-aware assignment validates the live application codebase, project wiki, and actual project need; it is not another supplied-material template review.
