@@ -232,7 +232,7 @@ No application code, schema, migrations, tests, factories, fixtures, seeds, oper
 7. What is the narrowest compatibility recommendation: explicit typed attribute, schema-backed attribute, a narrowly scoped alternative, or defer because the legacy class is not on the required path? State prerequisites and risks without selecting a domain lifecycle architecture.
 8. Which Rails 8.2 confirmation remains outstanding? Do not claim Rails 8.2 compatibility from Rails 8.1 evidence.
 
-## Architectural Decision Framework — Persisted vs Non-Persisted Status
+## Compatibility Remediation Boundary
 This task does **not** compare persisted versus non-persisted domain status as an architectural choice. It verifies the Rails enum type-inference failure and identifies a narrowly bounded compatibility remedy. If a proposed remedy requires a database column, record that as an unresolved dependency and do not prescribe a migration/default/backfill. The separate Luna architecture draft owns lifecycle semantics and storage decisions.
 
 Do not recommend deleting or removing `Structures::AccessPoint` merely because a newer feature model exists. Record the legacy model's remaining consumers as compatibility context and defer model-retirement decisions.
@@ -270,31 +270,28 @@ Create one Markdown report in `projects/galaxyGame/summaries/`. Include:
 End with `Decision (Tracy): pending`. The deliverable is a recommendation only; any implementation requires a separate authorized task.
 
 ## Acceptance Criteria
-- [ ] HEAD SHA and working-tree state are recorded separately for both the `agent-tasks` and GalaxyGame application repositories; revision differences and any pre-existing changes are explained without switching branches.
-- [ ] The dispatch Step 0 lifecycle evidence is recorded, including task-file tracking/staging if needed, `git mv`, post-move verification, status update, and the one-copy `find` result.
-- [ ] Checked-in schema source and relevant migration history are identified; live database state is not implied.
-- [ ] All relevant `conversion_status` references and enum-generated methods/scopes are inventoried with path, line, owning class, usage type, and persistence requirement; unrelated same-named references are excluded or labeled, dynamic references are recorded where identified, and search commands/scope limitations are stated.
-- [ ] The `where` receiver class, table, relation/collection semantics, association declaration, and reachability (including relevant call graph/eager loading) are established; if they remain unresolved, the report explains whether the gap prevents an evidence-based recommendation and records the unresolved point when investigation can continue.
-- [ ] The complete enum declaration path and mapping are established with evidence, or recorded as unresolved with the reason; every call-site value is checked against that mapping.
-- [ ] The domain meaning and durability requirement for the status are established with evidence, or recorded as unresolved with the reason.
-- [ ] Historical behavior at `0e81666c`, the Rails version history in `Gemfile.lock`, and any Rails 7.0/8.1/8.2 behavior claims are established from read-only source/history/documentation evidence, or recorded as unresolved with the reason.
-- [ ] The legacy `Structures::AccessPoint` model is distinguished from `CelestialBodies::Features::AccessPoint`; their tables, associations, consumers, and documented replacement relationship are assessed.
-- [ ] The existence and branch/revision provenance of the project wiki index and candidate architecture pages are verified; missing pages are recorded as documentation gaps without creating or editing them.
-- [ ] Initialization, writes, reload/fresh-find behavior, bang methods, scopes, validations, callbacks, serialization/API exposure, specs, and factories are assessed or marked unresolved.
-- [ ] The Rails compatibility alternatives are compared only to the extent needed to recommend a narrow fix; domain lifecycle/storage alternatives are out of scope.
-- [ ] The report makes one narrow Rails compatibility recommendation if supported, or explains why it remains unresolved.
-- [ ] Application-specific evidence, general Rails behavior, and unverified assumptions are distinguished; Rails 8.2 implications are addressed.
-- [ ] No application, schema, migration, test, factory, fixture, seed, data, or configuration changes are made.
-- [ ] The report ends with `Decision (Tracy): pending`; Tracy retains the design decision.
+- [ ] HEAD SHA and working-tree state are recorded separately for both repositories; pre-existing changes are preserved.
+- [ ] Rails and Active Record versions are verified from the actual inspected Gemfile and lockfile.
+- [ ] The enum declaration, checked-in schema, and relevant migration history are verified.
+- [ ] Rails 8.1.4.1 source evidence explains whether and why this declaration triggers the reported undeclared-attribute-type error.
+- [ ] Historical Rails 7.0.10 behavior is compared from source/history evidence; Rails 8.2 implications and unverified points are stated accurately.
+- [ ] Static class-load/eager-load relevance and current source references are documented without claiming runtime execution.
+- [ ] The recommendation is limited to the Rails compatibility issue and does not decide model retirement, domain lifecycle, or durable status architecture.
+- [ ] Any schema change dependency is identified but not designed or implemented.
+- [ ] No application, schema, migration, test, factory, fixture, seed, data, or configuration changes are made; no tests or runtime experiments are run.
+- [ ] The report ends with `Decision (Tracy): pending`.
+
 
 ## Stop / Escalation Conditions
+
 Stop and report the exact blocker if:
 - The authorized checkout is unclear or repository state makes read-only findings unreliable.
 - Required evidence is unavailable without switching branches, modifying files, running tests, accessing a live database, or performing another unauthorized action.
-- The `where` receiver or relevant execution path cannot be established from source inspection **and** that gap prevents any evidence-based recommendation. If the receiver or execution path remains unresolved but the investigation can still support a bounded recommendation, record it as unresolved, explain the limitation, and continue.
-- A broader architectural issue materially changes this task's scope.
+- The class-load/eager-load relevance cannot be established statically and the remaining uncertainty prevents a bounded compatibility recommendation.
+- A proposed remedy would require a schema or broader architecture decision; record the dependency and defer it rather than expanding scope.
 
-Do not stop merely because a design decision is needed; making a recommendation is the intended deliverable. Record unresolved questions and request human guidance where appropriate.
+Do not stop merely because Tracy must authorize a later implementation. Record unresolved questions and keep the recommendation bounded to Rails compatibility.
+
 
 ## Commit Instructions
 No application-repository changes are permitted. The only permitted writes during task execution are the canonical dispatch Step 0 lifecycle operations on this task file (including `git add` of this exact file only if it is untracked), creation of the investigation report in `projects/galaxyGame/summaries/`, and task-file completion/handoff-field updates. The only files eligible for a future commit are that investigation report and this task file solely for its own lifecycle move and completion/handoff-field updates. No other agent-tasks files and no GalaxyGame application code, schema, migration, test, data, or configuration files may be modified or committed. Do not commit or push without reviewer GO and Tracy's explicit authorization for the specific operation. Host Git only; stage that exact report path only, never `git add .`. No new branches or pull requests.
@@ -341,7 +338,7 @@ No application-repository changes are permitted. The only permitted writes durin
 - [question] — [why unresolved and what evidence/authorization is needed]
 
 ### Recommendation
-- [persisted / non-persisted / no longer applicable because the legacy model/status is superseded, unused, or derivable / insufficient evidence] — [brief rationale; if no longer applicable, complete the matrix and return the architectural applicability decision to Tracy]
+- [explicit typed attribute / schema-backed change requiring a separate task / no current compatibility impact / insufficient evidence] — [brief rationale and limits]
 
 ### Follow-up task needed
 [Describe a separately scoped implementation task if Tracy chooses an option. Do not create or dispatch it.]
