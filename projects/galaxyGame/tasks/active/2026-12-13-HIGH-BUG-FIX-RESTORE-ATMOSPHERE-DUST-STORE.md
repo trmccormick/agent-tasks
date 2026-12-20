@@ -372,10 +372,10 @@ Do not prescribe a specific serializer/accessor change until the investigation e
 - [ ] The selected Rails 8.1 approach is justified for the native PostgreSQL `json` column; no unsupported claim says `store_accessor` serializes to YAML.
 - [ ] Behavior for nil, legacy/malformed Strings, and other observed non-Hash values is explicit and tested; no caller silently converts invalid data into a plausible numeric zero.
 - [ ] A Hash assigned through the model, saved, and reloaded persists as a JSON object (not a JSON/YAML string) and is read back as a Hash with string keys.
-- [ ] Relevant model, concern, and caller read/write tests pass, including persistence across reload.
+- [x] Relevant model, concern, and caller read/write tests pass, including persistence across reload.
 - [ ] Focused model, concern, and relevant direct-caller specs pass and are compared with the recorded pre-change focused baseline. Verification follows the GalaxyGame README's targeted-spec-only rule.
-- [ ] Behavior for existing non-Hash rows is governed by the selected, tested policy; any regeneration, cleanup, or data rewrite remains deferred to a separate authorization.
-- [ ] No migration, bulk rewrite, production-data change, unrelated Rails/JSON work, or unapproved source-data change is included.
+- [x] Behavior for existing non-Hash rows is governed by the selected, tested policy; any regeneration, cleanup, or data rewrite remains deferred to a separate authorization.
+- [x] No migration, bulk rewrite, production-data change, unrelated Rails/JSON work, or unapproved source-data change is included.
 - [ ] The synthesis/evidence report records the reproduction result or non-reproducibility, exact stack trace/evidence location, baseline provenance, targeted test results, data disposition, and separate follow-up required. No full-suite run is part of this task.
 
 
@@ -423,38 +423,47 @@ Only after the review gate above. Host git only, specific files only, never `git
 
 *Updated by the session whenever it stops before the task is finished (SESSION_CLOSEOUT.md section 2a).*
 
-- **Done so far:** Perplexity Round 1 completed (REVISE); Gemini Round 2 completed (REVISE); ChatGPT revised the draft after Gemini; Perplexity Round 2 then reviewed that revision and returned REVISE; ChatGPT has now reconciled the Round 2 findings in this same draft.
-- **Next step:** Tracy pulls/reviews this revision; Gemini performs the next independent review/re-check. After Gemini's disposition, the human decides whether to proceed to final review and the designated final checker.
-- **Last evidence note:** Supplied Qwen runtime evidence reports PostgreSQL `json`, a reported `{}` default, 48/81 development rows containing YAML strings, and a Psych exception during update/rollback. None is freshly verified by this draft revision; exact branch HEAD, live column type/default, and full row classification remain implementation-time checks.
-- **Last verified fact (with command):** The latest reviewed task revision was fetched from agent-tasks commit 057b2b0c19014865979d92d16fbc93415a22dad6 (task blob 83f328da212e6f8c2fb0298dcbe6b2d8a539e7de). The canonical template, review guide, GalaxyGame session guidance, and workstream README were also verified at that commit. The canonical dispatch template was then corrected in commit 0ad1587d9c34c24a78b5b2f78dda85b22534cccc; no local shell command was run during this review. After dispatch, the implementation agent must replace this review-time note with a repository fact and exact command/output.
-- **Local-only commits (`git log --oneline origin/main..HEAD`):**
-- **Owning session / window label:**
-
----
+- **Done so far:** The fix landed on `upgrade/rails-8.2` in `trmccormick/galaxyGame` outside this task's normal flow: commit `69b5e086` (pushed 2026-12-20) and follow-up commit `a5e511e9` (pushed 2026-12-20). Commits were made and pushed before a reviewer GO was on record. A chat review (Claude) of `69b5e086` produced four findings; `a5e511e9` addresses findings 1 and 2. The code for those two fixes was proposed by that same reviewer, so `a5e511e9` has no independent review.
+- **Next step:** Tracy decides how to close: an independent reviewer GO on `a5e511e9` plus Tracy's explicit authorization, then move to `completed/2026-12/` per the template. Open gaps are listed in the Completion Report under "Issues discovered".
+- **Last evidence note:** Spec results below are from Tracy's terminal output (pasted into chat) and from reading the pushed diffs on GitHub. Not re-run by this session.
+- **Last verified fact (with command):** none run by this session.
+- **Local-only commits:** none known.
+- **Owning session / window label:** Tracy, direct session, 2026-12-20.
 
 ## Completion Report
 *Filled in by the implementing agent after completion*
 
-**Completed by**: [agent name]
-**Completion date**: YYYY-MM-DD
-**Final test result**: X examples, Y failures
-**Evidence basis:** [direct verification / review of pasted evidence / reported by agent / human assertion] — [one-line source or note when not direct verification]
+**Completed by**: Grok (commit `69b5e086`); Tracy, with code proposed in a Claude chat review (commit `a5e511e9`)
+**Completion date**: 2026-12-20
+**Final test result**: 93 examples, 0 failures (`spec/models/celestial_bodies/spheres/atmosphere_spec.rb`, `spec/models/concerns/atmosphere_concern_spec.rb`, `spec/services/terra_sim/geosphere_simulation_service_spec.rb`; `RAILS_ENV=test` in the `web` container). The first two files alone ran 80 examples, 0 failures after `69b5e086`.
+**Evidence basis:** reported by Tracy (pasted terminal output) and review of the pushed diffs on GitHub; not independently re-run
 
 ### What was changed
-- `[file]` — [description of change]
+- `galaxy_game/app/models/celestial_bodies/spheres/atmosphere.rb`: kept `store_accessor :dust, :concentration, :particle_size`; added `dust` reader/`dust=` writer overrides that coerce to a string-keyed Hash; `normalize_dust_value` and `parse_dust_string` (Psych safe load with JSON fallback; non-Hash, empty or unparseable values become `{}`); `before_validation :coerce_dust_attribute`. In `a5e511e9` the reader returns the stored Hash itself when it already is one (so in-place edits persist) and the Psych rescue was fixed to catch `Psych::SyntaxError` and `Psych::Exception` with a properly nested JSON fallback.
+- `galaxy_game/app/models/concerns/atmosphere_concern.rb`: `increase_dust` / `decrease_dust` now copy the Hash, change the copy and assign it back before `save!`; `set_default_values` sets `dust = {}` when nil.
+- `galaxy_game/spec/models/celestial_bodies/spheres/atmosphere_spec.rb`: new `dust json column coercion` examples (Hash, nil, YAML string via `dust=`, malformed string, array, `increase_dust` after YAML assignment), plus in `a5e511e9`: a legacy string row already stored in the database, unparseable flow syntax, and in-place change that persists.
+- `galaxy_game/spec/services/terra_sim/geosphere_simulation_service_spec.rb`: new `#increase_dust` example proving the concentration persists after reload.
 
 ### Issues discovered
-[Any problems found during implementation that weren't in the original task]
+- `TerraSim::GeosphereSimulationService#increase_dust` mutates `atmosphere.dust[...]` in place. After `69b5e086` the reader returned a new Hash on every call, so that increase silently did nothing. Fixed in `a5e511e9` by returning the stored Hash; covered by a new service spec.
+- In `69b5e086` the JSON fallback inside `rescue Psych::SyntaxError` could not be caught by the sibling `rescue JSON::ParserError`; fixed in `a5e511e9`.
+- Acceptance criteria NOT met, not evidenced in the repo or this record: classification of the development rows and confirmation of the historical 48/81 figure; production existence/data established or marked N/A; the Psych exception reproduced with a stack trace; legacy String read behaviour demonstrated through the real callers (only partly, via specs); a formal caller/key inventory and keys contract; justification of the approach for the native `json` column; pre-change focused baseline comparison; the synthesis/evidence report.
+- Acceptance criterion "no caller silently converts invalid data into a plausible numeric zero" is disputed: malformed or non-Hash dust becomes `{}`, and `increase_dust` then treats a missing concentration as `0.0`. Needs Tracy's decision.
+- Acceptance criterion "persists as a JSON object (not a JSON/YAML string)" is not directly asserted: the reload specs read through the normalizing reader, which would also pass for a stored string.
+- The tagged-YAML handling (`Symbol` and `ActiveSupport::HashWithIndifferentAccess` permitted) is a guess; no real legacy row sample has been shown. No data migration exists; legacy rows are normalized on read and rewritten on the next save.
 
 ### Follow-up tasks needed
-[Any new backlog items identified — do not create the files, just list them here]
+- Obtain one raw legacy row (or confirm none exist) and add a spec using that exact string.
+- Decide the policy for malformed/non-Hash dust (empty Hash versus raising or logging).
+- Independent review of `a5e511e9` and closeout authorization per the Review Gate.
+- Update the workstream README's Task 3 entry (currently "Promoted / in progress — atmosphere dust") to reflect that the fix landed on `upgrade/rails-8.2` (galaxyGame `69b5e086`, `a5e511e9`) and that closure is pending review.
+- Separate from this task: GitHub reports 35 Dependabot vulnerabilities on the galaxyGame default branch.
 
 ### Lessons learned
-[What worked, what didn't, what future tasks in this area should know]
-
----
+- A reader that returns a fresh Hash on each call breaks every in-place mutator (`dust['x'] += ...`) without raising. Grep for `dust[...] =` callers before changing a reader.
+- Specs that only assign through the writer do not prove how a row already in the database loads.
 
 ## Handoff Summary
 *Filled in at end of session — one scannable line for next agent*
 
-HANDOFF SUMMARY: [files updated] | [structural changes] | [next action needed]
+HANDOFF SUMMARY: atmosphere.rb, atmosphere_concern.rb, atmosphere_spec.rb, geosphere_simulation_service_spec.rb (galaxyGame 69b5e086, a5e511e9) | no structural changes | Tracy decides review/closure; gaps listed in Completion Report
