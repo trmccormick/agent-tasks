@@ -6,14 +6,14 @@ type: architecture
 system_domain: OTHER
 mvp_alignment: OTHER
 local_worker_safe: true
-last_updated: 2026-11-27
+last_updated: 2026-12-19
 ---
 
 # Structure and settlement engineering aggregation — design research
 
 ## Agent Dispatch Interface
 
-**DRAFT ONLY — NOT DISPATCHABLE.** Suggested first-pass research assignment for Qwen after the installed-equipment data audit. Human review and approval are required before dispatch. No implementation is authorized.
+**DEFERRED — NOT DISPATCHABLE.** Owner must select later. No implementation. Research/design boundaries only.
 
 ## Objective
 
@@ -26,7 +26,7 @@ This task defines the aggregation boundaries and outputs; it does not implement 
 
 ## Prerequisite
 
-Complete and review 2026-11-27-MEDIUM-ARCHITECTURE-INSTALLED-EQUIPMENT-DATA-AUDIT.md first. Use its verified field inventory. If that audit is unavailable, stop after identifying the missing prerequisite; do not invent a schema.
+Use verified fields from the current unit/structure JSON and wiki. If required fields are missing, stop and list the gaps — do not invent a schema.
 
 ## Scope
 
@@ -77,11 +77,11 @@ Create a design report in projects/galaxyGame/summaries/ describing:
 
 ## Dependencies
 
-**Blocked by:** Installed-equipment data audit.  
+**Blocked by:** Installed-equipment data audit (when it completes).  
 **Blocks:** Power/thermal capacity research and downstream UI data-contract work.
+
+> **Note:** Rails 8.1 platform work and unit JSON data work do not complete or authorize this task. No code on `upgrade/rails-8.2` implements this aggregation.
 
 ## Progress / Resume
 
-- **Done so far:** Aggregation boundaries captured from owner-confirmed discussion.
-- **Next step:** Human review; dispatch only after the prerequisite audit is complete and reviewed.
-- **Status:** Draft; not approved for dispatch.
+- Moved to `drafts/04-luna-mvp-and-sol-infrastructure/`; deferred; not approved for dispatch.
