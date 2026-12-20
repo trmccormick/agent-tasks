@@ -1,6 +1,7 @@
 ---
 status: draft
 resume: false
+creator: Claude
 priority: HIGH
 type: architecture
 system_domain: OTHER
@@ -136,7 +137,7 @@ Draft location during review: `projects/galaxyGame/tasks/backlog/drafts/rails-8.
 **Priority**: HIGH
 **Type**: architecture
 **Created**: 2026-12-13
-**Last Updated**: 2026-12-17
+**Last Updated**: 2026-12-20
 
 ## Context
 This task belongs to the Rails compatibility workstream. Rails 8.1.4.1 is the intermediate compatibility baseline; Rails 8.2 remains the intended upgrade target. The application branch is named `upgrade/rails-8.2`, but the branch name alone does not establish Rails 8.2 compatibility. The December 13 review evidence was recorded at `6f7491cf` and is historical, not fresh verification of the current branch tip. Read `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/README.md` for current phase boundaries and exit criteria. The report must identify recommendations that depend on Rails 8.1-specific behavior and any confirmation still needed for Rails 8.2.
@@ -186,7 +187,10 @@ The canonical dispatch bootstrap labels the recipient "Implementation Agent" and
 
 ## Prerequisites and Assignment
 - **Prerequisites:** Read the GalaxyGame project README and `SESSION_GUIDANCE.md`, this Rails compatibility phase README, and the linked compatibility review summary before investigating. These provide standing context but do not replace direct evidence.
-- **Agent assignment:** Selected by Tracy at dispatch. The assigned worker must have read-only access to the GalaxyGame application repository and Git history. If that access is unavailable, report the limitation; do not guess.
+- **Creator:** Claude (recorded from Tracy's recollection; verify against the original drafting history if it becomes available).
+- **Current task editor:** ChatGPT, explicitly delegated by Tracy because Claude is unavailable. This is a temporary editorial assignment; it does not change creator attribution.
+- **Review independence:** The creator and anyone making substantive revisions are excluded from independently reviewing the affected draft revision. ChatGPT is acting as editor/coordinator, not as an independent reviewer. Substantive changes made during this delegated edit must be re-reviewed by independent reviewers under `rules/TASK_REVIEW.md` and the GalaxyGame sequence; metadata-only attribution changes do not require a new technical review.
+- **Agent assignment:** Selected by Tracy at dispatch. The assigned investigator must have read-only access to the GalaxyGame application repository and Git history. If that access is unavailable, report the limitation; do not guess.
 - **Relevant architecture documentation:** Consult any GalaxyGame wiki/design pages relevant to AccessPoint, access types, construction, and AI Manager. Do not create or modify architecture documentation. If no relevant documentation exists, record the gap.
 
 ## Files and Evidence to Inspect
