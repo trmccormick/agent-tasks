@@ -2,7 +2,7 @@
 
 **Status:** Foundational rule (applies to ALL projects)
 **Applies to:** Web agents (also called review or planning agents in a chat session) and the implementation agent they are paired with.
-**Decided by:** Human project owner (Tracy), 2026-12-18. Updated 2026-12-19: delete-the-prompt step (section 3, item 11).
+**Decided by:** Human project owner (Tracy), 2026-12-18. Updated 2026-12-19: delete-the-prompt step (section 3, item 11). Updated 2026-12-20: summary versus handoff (section 6).
 **Model-neutral:** this rule names roles, not models. The web agent may be any model. The implementation agent may be any local or cloud agent, including a small local model.
 
 ---
@@ -68,3 +68,5 @@ What you can see decides what you may claim:
 ## 6. After the work
 
 List any files you caused to be created in `scratch`, by full path, marked "safe to delete". Record durable decisions where the project keeps them (`NEEDS_REVIEW.md`, task files, summaries), and close tasks that are finished even when they are only drafts.
+
+**Summary or handoff?** A **summary** (`projects/<project>/summaries/`) is a saved point about one specific thing that needs recording for a reason, for example to share with another agent. It can be written at any point in a session. A **handoff** (`projects/<project>/handoffs/<agent>/<date>-<topic>-CLOSEOUT.md`) is written when the session closes and covers the whole session, so the next session can pick up. Look for the folder before choosing a path (`WEB_AGENT_SESSION_START.md` points to `handoffs/<agent>/`); never assume one from memory or from where the last file went. Decided by the human project owner, 2026-12-20.
