@@ -9,7 +9,7 @@
 
 ## Gemini-specific requirements
 
-1. **Activate the installed skill in the assigned Gemini session.** The first instruction in every populated prompt must explicitly tell Gemini to activate `draft-task-review` and perform the assigned review.
+1. **Activate the installed skill in the assigned Gemini session.** The first instruction in every populated prompt must explicitly tell Gemini to activate `draft-task-review` and perform the assigned review. Immediately after that instruction, prominently state the exact draft-task filename, including its full date/priority/type/descriptive name and `.md` extension. Require Gemini to confirm that the attached/pasted task has that exact filename before reviewing; if it differs or cannot be confirmed, Gemini must STOP and ask which artifact is intended.
 2. **Load the skill entry point and every mandatory reference.** Gemini must report what it actually loaded in that session. Do not infer successful activation from prior sessions or from the presence of a skill name in this prompt.
 3. **Use the skill's bundled workflow references as the working baseline.** Load and apply the `TASK_TEMPLATE.md` and `REVIEW_AGENT_GUIDE.md` references supplied by the installed `draft-task-review` skill. Report which copies were actually loaded. If the Gemini Project also exposes current Project-saved copies, consult them and treat them as authoritative where they differ. Do not require Git access, blob-SHA checks, or independent proof of reference-file currency when the session does not have repository access.
 4. **Handle unavailable Project-saved workflow references transparently, without an unnecessary stop.** If current Project-saved copies of `TASK_TEMPLATE.md` or `REVIEW_AGENT_GUIDE.md` cannot be accessed, disclose that in the preflight and proceed using the skill's bundled workflow references plus the complete task and supplied review history. Do not claim that inaccessible references were checked. Stop only if the skill itself or a mandatory bundled skill reference cannot be loaded, or if the actual task draft is missing/incomplete.
@@ -30,8 +30,12 @@ Replace every bracketed placeholder. Remove optional sections that do not apply,
 ```text
 Activate your `draft-task-review` skill and perform the [REVIEW ROUND / ASSIGNMENT] independent technical/specification review of this task.
 
+TASK UNDER REVIEW — EXACT FILENAME: [EXACT_TASK_FILENAME.md]
+Before reviewing, verify that the attached/pasted draft's actual filename matches this exact filename character-for-character, including the .md extension. If it does not match or cannot be confirmed, STOP and ask the coordinator; do not review the mismatched artifact.
+
 ASSIGNMENT
 
+- Exact task filename: [EXACT_TASK_FILENAME.md]
 - Task: [TASK FILENAME]
 - Project: [PROJECT NAME]
 - Application branch referenced by the task (context only; do not inspect unless explicitly authorized): [APPLICATION BRANCH / N/A]
@@ -169,6 +173,8 @@ Do not claim to have saved a report or changed any repository file.
 ## Coordinator pre-send checklist
 
 - [ ] The populated prompt explicitly starts by telling Gemini to activate `draft-task-review`.
+- [ ] The exact task filename is prominently stated near the beginning of the populated prompt, including the .md extension.
+- [ ] The exact filename stated in the prompt matches the actual attached/pasted task artifact character-for-character; mismatch or uncertainty means do not dispatch.
 - [ ] The exact task revision and agent-tasks source commit are identified.
 - [ ] The complete revised task file is actually attached or its full text is embedded in the prompt; a path/filename alone is not accepted.
 - [ ] The installed skill and its mandatory bundled references are available to Gemini.
