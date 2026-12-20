@@ -8,7 +8,7 @@
 
 ## Sequence and status
 
-1. The focused Rails 8.1 AccessPoint enum compatibility investigation remains the next selected task in `../rails-8.1-compatibility/`.
+1. The focused Rails 8.1 AccessPoint enum compatibility investigation remains the next selected task in `../../rails-8.1-compatibility/`.
 2. This broader architecture investigation is held as a draft for later Git-aware review with Claude when available.
 3. Do not dispatch implementation or treat this folder as an implementation phase until Tracy reviews the findings and decides the architecture.
 4. Before committing to lava-tube settlement construction, engineered entrances, sealing, pressure boundaries, or airlocks, establish and approve the relevant AccessPoint lifecycle and follow-up task boundaries.
