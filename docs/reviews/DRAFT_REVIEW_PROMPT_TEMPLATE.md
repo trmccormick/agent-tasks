@@ -9,12 +9,11 @@
 ## Rules (apply to every agent)
 
 1. **One draft task per review.** Two drafts means two reviews, run in dependency order.
-2. **Three required current artifacts for every draft review**:
-   1. the complete draft task under review
-   2. the current root `TASK_TEMPLATE.md`
-   3. the current applicable project guide (for GalaxyGame: `projects/galaxyGame/SESSION_GUIDANCE.md`)
+2. **Required materials depend on the actual access profile.**
+   - **Supplied-package-only / non-Git-aware review:** exactly two required current artifacts: (a) the complete draft task under review and (b) the current root `TASK_TEMPLATE.md`. The reviewer uses its own technical knowledge and the review procedure included in this prompt. Do not require, request, mention, or wait for project session guidance or other repository files. Missing project guidance is never a preflight blocker for this profile.
+   - **Repository-read or local-checkout / Git-aware review:** read the draft, current root `TASK_TEMPLATE.md`, root `REVIEW_AGENT_GUIDE.md`, and applicable project files directly from the repository/checkout. Read project-specific guidance when relevant; do not ask the coordinator to attach files already accessible in the repository.
 
-   If the project has no applicable project guide, use the current root `REVIEW_AGENT_GUIDE.md` as the third artifact. All three must come from the same agent-tasks commit. Repository-capable reviewers read the named files directly; supplied-package-only reviewers must receive the actual current files. A Skill's bundled copies are procedural aids only and never substitute for these current artifacts. A missing or unreadable required artifact makes the package incomplete: pause template certification and request it.
+   The root review procedure and report format are defined by `REVIEW_AGENT_GUIDE.md` and this prompt. Skill-bundled copies are procedural aids only; they do not replace current repository files when the reviewer has repository access. A supplied-package-only reviewer does not need repository guidance to perform template and technical specification review.
 
    **Prior-round history is supplemental, not part of the three-file count.** When the reviewer is asked to reconcile earlier findings, provide every relevant preceding report and a concise finding-by-finding revision summary. Identify each report's reviewer, date, and reviewed task revision. If the reviewer accepts only three file uploads, attach the three required current artifacts and paste the prior reports and revision summary into the review chat. Alternatively, use one ZIP containing the three required artifacts, the relevant prior reports, the revision summary, and a manifest identifying source/revision for each item. Do not omit history while still asking the reviewer to reconcile it. If a prior report is unavailable, the reviewer may assess the current draft independently but must explicitly limit its reconciliation claims.
 
@@ -53,11 +52,11 @@ Tier A and B use the same package. The only difference is how much the reviewer 
 ## Pre-send checklist (human or planning agent)
 
 - [ ] Exactly one draft task is under review.
-- [ ] The draft task, `TASK_TEMPLATE.md`, and applicable project guide are available from the same `[PACKAGE_COMMIT]` (directly in GitHub/local checkout or in the supplied package).
+- [ ] Access profile is correct: supplied-package-only has the draft and current `TASK_TEMPLATE.md`; Git-aware has direct repository/checkout access to the current review and project files.
 - [ ] Every `[PLACEHOLDER]` below is filled. Check: `grep -nE '\[[A-Z_]+\]' <prompt file>` returns nothing.
 - [ ] Exactly one access profile kept, matching the actual session.
 - [ ] Assigned skill preflight completed in this exact session; bundled skill references are not counted among the three current review artifacts.
-- [ ] Confirmed all three required current artifacts are actually readable through the selected access method.
+- [ ] Confirmed the required materials for the selected access profile are actually readable.
 - [ ] Established decisions are separated from open questions.
 - [ ] If this is a later review round, every preceding report whose findings must be reconciled and the finding-by-finding revision summary are available either in chat or in the ZIP; the revised task revision/commit is identified.
 
@@ -76,7 +75,7 @@ ASSIGNMENT
 - Draft under review: [TASK_FILE] (path in repo: [TASK_PATH])
 - Agent-tasks repository: trmccormick/agent-tasks
 - Project: [PROJECT]; main application repo and branch: [APP_REPO_AND_BRANCH]
-- Package commit (all three artifacts come from it): [PACKAGE_COMMIT]
+- Package/repository revision: [PACKAGE_COMMIT OR SUPPLIED REVISION]
 - Review stage / sequence position: [ROUND_AND_REVIEWER_ROLE]
 - Prior review reports and dispositions (include every preceding round whose findings must be reconciled): [ALL_PRIOR_REVIEW_REPORTS_OR_NONE]
 - Mandatory prior findings incorporated before this review (if later round): [REVISION_SUMMARY_OR_NONE]
@@ -90,20 +89,18 @@ SESSION SKILL PREFLIGHT — NOT PART OF THE REVIEW PACKAGE
 - A pre-dispatch status check verifies skill access only; it is not the review.
 - Skill-bundled references are procedural resources. They do not count as, or substitute for, the current task, root TASK_TEMPLATE.md, or current project guide required below. Verify each independently.
 
-PACKAGE (available directly at the named repository paths/commit, in a local checkout, or attached as files/a ZIP; do not review from memory or from an unverified link)
-1. [TASK_FILE]
-2. TASK_TEMPLATE.md
-3. [PROJECT_GUIDE_PATH — or REVIEW_AGENT_GUIDE.md if the project has no guide]
-4. Prior review reports and revision summary, when reconciliation is requested. If the session accepts only three file uploads, paste these into the review chat; alternatively include them in the ZIP with a manifest.
-5. Other supporting context only when materially necessary; identify its source/date/revision.
-
-If any of the three required current artifacts is missing, unreadable, or incomplete in the actual session, ask for it and STOP template certification; do not substitute a Skill-bundled copy. Do not claim an artifact was attached merely because the prompt lists it. For a later-round reconciliation, if a prior report is missing, explicitly limit the comparison and do not claim its findings were evaluated. A supplied-package-only reviewer is not expected to verify live Git, repository state, branches, commit existence, current alerts, or runtime state; a supplied commit hash is identification context unless the selected access profile actually permits verification. Lack of live repository access alone is not a STOP when the complete required current artifacts are supplied. Do not use web search as a substitute for private repository evidence. The review procedure and required report format are specified below. Disposition is GO, REVISE or STOP only. State the package commit as supplied/verified according to the evidence actually available.
+PACKAGE AND ACCESS RULES
+- **Supplied-package-only / non-Git-aware:** the required package is only (1) `[TASK_FILE]` and (2) the current root `TASK_TEMPLATE.md`. The reviewer applies its own technical knowledge and the review procedure in this prompt. Do not ask for, refer to, or wait for project session guidance, project repository files, or any third artifact. Do not use web search as a substitute for private repository evidence. Lack of repository access is an evidence boundary, not a reason to stop.
+- **Repository-read / local-checkout / Git-aware:** read the draft, current `TASK_TEMPLATE.md`, `REVIEW_AGENT_GUIDE.md`, and applicable project files directly from the specified repository or checkout. Do not request attachments for files that can be read directly.
+- Do not review from memory or an unverified link. Do not claim an artifact was attached merely because the prompt lists it.
+- For a later-round reconciliation, if a prior report is missing, explicitly limit the comparison and do not claim its findings were evaluated. A supplied-package-only reviewer is not expected to verify live Git, repository state, branches, commit existence, current alerts, or runtime state; a supplied commit hash is identification context unless the selected access profile actually permits verification.
+- The review procedure and required report format are specified in this prompt. State the package/repository revision as supplied or verified according to the evidence actually available. Do not use web search as a substitute for private repository evidence. The review procedure and required report format are specified below. Disposition is GO, REVISE or STOP only. State the package commit as supplied/verified according to the evidence actually available.
 
 REVIEW REQUIREMENTS
 A. Template compliance (mandatory): Read the supplied/current TASK_TEMPLATE.md and compare every required section against the draft. Verify YAML fields (status, resume, priority, type, system_domain, mvp_alignment, local_worker_safe), DRAFT STATUS NOTE, HUMAN DRAFT REVIEW CHECKLIST, the full Agent Dispatch Interface, Task Readiness Checklist, review gate, and task-specific required sections. Distinguish required content from exact heading wording: report heading differences as mandatory only when the template requires that exact heading or the difference obscures/misplaces required content; otherwise classify them as optional consistency improvements. Flag missing or materially altered requirements as REVISE. Do not GO if the template is non-compliant.
 B. Agent Dispatch Interface: compare the entire block line by line with the canonical template after authorized project/path substitutions. Draft-location paths are expected while status is draft and are NOT a defect. The final checker updates all path references during authorized promotion. Do not require path rewrites during review.
 C. Content: assess technical correctness, bounded scope, dependencies, architecture alignment, contradictions, paths where accessible, testing strategy, gotchas, evidence capture, review gates, stop conditions, and closeout. Separate facts, supplied evidence, dated claims, assumptions, and human decisions.
-D. Source identity: identify the agent-tasks revision used for the three current artifacts. If their source revisions differ or cannot be established, report the package limitation; do not certify template conformance.
+D. Source identity: for a supplied package, identify the draft revision and the source/revision of `TASK_TEMPLATE.md` if provided. If the template's current status cannot be established, disclose that limitation. For Git-aware review, identify the repository revision actually inspected. Do not claim verification beyond the selected access profile.
 
 REVIEW ROUND CONTROL
 - Follow the project's documented reviewer sequence. This assignment is [ROUND_AND_REVIEWER_ROLE].
@@ -153,9 +150,9 @@ Do not say you saved a file. GO recommends readiness for human consideration onl
 
 ```text
 ACCESS: You may read GitHub repository trmccormick/agent-tasks (read-only) at the specified paths and package commit.
-- Cross-check, at commit [PACKAGE_COMMIT] or later (say which): the project README.md, SESSION_GUIDANCE.md, status.md, NEEDS_REVIEW.md, active/backlog tasks for overlap, and paths the draft references.
+- Cross-check, at commit [PACKAGE_COMMIT] or later (say which): the project README.md, applicable project guidance, status.md, NEEDS_REVIEW.md, active/backlog tasks for overlap, and paths the draft references.
 - If any of this cannot be opened, say so under Evidence Boundary. Do not guess its contents.
-- If the repo's current file differs from the attached package file, report the difference. Review the attached copy.
+- If the repo's current file differs from any supplied copy, report the difference and identify which revision you reviewed.
 - Information that exists only on the project machine (command output, uncommitted files, container state) must be requested from the human as raw output. Do not guess it.
 ```
 
@@ -172,7 +169,7 @@ WRITE LOCK: Your session may allow writing to the repository. You are not author
 ```text
 ACCESS: You are running as a local agent in the user's development environment. The user's Git repositories are cloned/pulled under ~/Documents/git/ on every laptop.
 - Resolve the current home directory and inspect the exact local checkout: ~/Documents/git/agent-tasks/ and ~/Documents/git/[PROJECT_REPOSITORY]/. Do not hard-code an absolute home path from another laptop.
-- Read the draft task, root TASK_TEMPLATE.md, and applicable project guide directly from the current local agent-tasks checkout. Read relevant project files directly from the corresponding local application checkout when the review requires them.
+- Read the draft task, root TASK_TEMPLATE.md, root REVIEW_AGENT_GUIDE.md, and applicable project files directly from the current local agent-tasks checkout. Read relevant project files directly from the corresponding local application checkout when the review requires them.
 - Before reviewing, report the resolved absolute checkout paths, current branch, HEAD commit, and git status --short for each checkout. Identify any uncommitted changes that affect the files being reviewed.
 - Treat the current local files as primary evidence. Do not ask the coordinator to attach files that are already available in the checkout.
 - Do not assume the checkout matches origin or another machine. State whether you checked remotes/fetch state; do not fetch, pull, switch branches, or modify files unless separately authorized.
@@ -183,9 +180,9 @@ ACCESS: You are running as a local agent in the user's development environment. 
 ### Block B — supplied-package-only session
 
 ```text
-ACCESS: You have no repository access in this session. Your evidence is limited to the three required review artifacts, this prompt, and any optional supporting files explicitly listed in the supplied package manifest.
+ACCESS: You have no repository access in this session. Your evidence is limited to the complete draft task, the current TASK_TEMPLATE.md, this prompt, and any optional supporting review history explicitly supplied.
 - Describe conclusions as "review of supplied evidence." Do not claim to have checked file paths, status.md, other tasks, or the application repo.
-- Mark every path, method name and cross-task dependency you cannot confirm as [FILL IN: needs repo check].
+- Mark every path, method name and cross-task dependency you cannot confirm as requiring repository verification.
 - If a finding depends on repo state you cannot see, list it under Evidence Boundary and identify the exact file or command the repository-aware final checker/implementer should check. Do not turn this limitation alone into a STOP disposition.
 - Treat package commit hashes and repository paths as supplied identifiers unless they are included in accessible evidence. Do not claim to have verified them.
 - Do not browse or search the web in place of the repo. Web results are not a substitute for the package commit.
