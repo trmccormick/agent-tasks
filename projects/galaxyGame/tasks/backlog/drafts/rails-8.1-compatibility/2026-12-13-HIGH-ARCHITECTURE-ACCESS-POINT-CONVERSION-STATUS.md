@@ -296,7 +296,7 @@ No application-repository changes are permitted. The only files eligible for a f
 ## Dependencies
 **Blocked by**: none. This read-only investigation does not depend on completion of the separate Atmosphere Dust repair.
 **Blocks**: a separately scoped implementation task, only after Tracy makes the design decision and explicitly authorizes that follow-up.
-**Related tasks**: Atmosphere Dust repair is handled in a separate session on the shared application branch. Do not edit, stage, commit, or interfere with its files or work. Do not assume it is complete. Keep this task read-only.
+**Related tasks**: The Atmosphere Dust repair (Task 3) is closed; its task file is in `tasks/completed/2026-12/` and its follow-ups are in NEEDS_REVIEW. Do not edit, stage, commit, or interfere with its files. Keep this task read-only.
 
 ## Workstream / Phase Context
 **Phase folder**: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/`
