@@ -46,6 +46,14 @@ Choose the workflow to match the size and autonomy of the work. The universal di
 The shared template supplies the prompt structure; this file supplies Galaxy Game UI-specific startup reading, handoff location, and project constraints. A direct session prompt should not repeat the full project guidance or become a multi-step formal task specification. A continued-session prompt should not repeat startup reading.
 ---
 
+## 3. Documentation and work-tracking boundary
+
+The Galaxy Game UI wiki in this repository (`docs/wiki/`) documents durable UI/product intent, design rationale, architecture, and verified implementation context. `agent-tasks` is the separate internal workspace for task tracking, review queues, planning, status records, and agent handoffs; it is not part of this project's documentation architecture.
+
+**Keep references one-way:** UI tasks and handoffs in `agent-tasks` may link to relevant GalaxyGame or galaxy-game-ui wiki pages. Neither project's wiki may link to, name, or otherwise reference the `agent-tasks` repository or its paths. Keep the wiki self-contained; do not add task-queue or work-status pointers to it.
+
+---
+
 ## 3. UI choices come from the wiki (project rule)
 
 Galaxy Game main is consolidating its documentation into the live wiki at `docs/wiki/` in the `galaxyGame` repo. That wiki is where design intent lives. Any UI choice made in this prototype must trace to it.
