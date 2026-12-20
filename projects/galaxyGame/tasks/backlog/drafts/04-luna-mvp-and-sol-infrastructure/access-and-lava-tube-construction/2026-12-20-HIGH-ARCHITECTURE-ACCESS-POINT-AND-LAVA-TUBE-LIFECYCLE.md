@@ -14,32 +14,32 @@ local_worker_safe: false
 **This section is MANDATORY and NON-NEGOTIABLE. Do not edit, abbreviate, paraphrase, or summarize.**
 Agents receive this exact text as the startup contract. Every word matters.
 
-**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `[project_name]`, `[project]`, `[BACKLOG_FOLDER]` and `[FILENAME]` when drafting the task. Use `current` as the default `[BACKLOG_FOLDER]`; use the exact existing workstream/phase folder only when its README defines the sequence. Preserve any documented project-specific layout. At dispatch, the only substitution is `<agent-tasks>`. Change nothing else.
+**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `GalaxyGame`, `galaxyGame`, `04-luna-mvp-and-sol-infrastructure/access-and-lava-tube-construction` and `2026-12-20-HIGH-ARCHITECTURE-ACCESS-POINT-AND-LAVA-TUBE-LIFECYCLE` when drafting the task. Use `current` as the default `04-luna-mvp-and-sol-infrastructure/access-and-lava-tube-construction`; use the exact existing workstream/phase folder only when its README defines the sequence. Preserve any documented project-specific layout. At dispatch, the only substitution is `<agent-tasks>`. Change nothing else.
 
 ```
 You are **Implementation Agent**.
 
 Project: GalaxyGame
-Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/drafts/04-luna-mvp-and-sol-infrastructure/access-and-lava-tube-construction/2026-12-20-HIGH-ARCHITECTURE-ACCESS-POINT-AND-LAVA-TUBE-LIFECYCLE.md
+Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/04-luna-mvp-and-sol-infrastructure/access-and-lava-tube-construction/2026-12-20-HIGH-ARCHITECTURE-ACCESS-POINT-AND-LAVA-TUBE-LIFECYCLE.md
 
 STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
   Run from the agent-tasks repository root.
 
   1. Inspect the source Git state:
-       git status --short -- projects/galaxyGame/tasks/backlog/drafts/04-luna-mvp-and-sol-infrastructure/access-and-lava-tube-construction/2026-12-20-HIGH-ARCHITECTURE-ACCESS-POINT-AND-LAVA-TUBE-LIFECYCLE.md
-       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/drafts/04-luna-mvp-and-sol-infrastructure/access-and-lava-tube-construction/2026-12-20-HIGH-ARCHITECTURE-ACCESS-POINT-AND-LAVA-TUBE-LIFECYCLE.md
+       git status --short -- projects/galaxyGame/tasks/backlog/04-luna-mvp-and-sol-infrastructure/access-and-lava-tube-construction/2026-12-20-HIGH-ARCHITECTURE-ACCESS-POINT-AND-LAVA-TUBE-LIFECYCLE.md
+       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/04-luna-mvp-and-sol-infrastructure/access-and-lava-tube-construction/2026-12-20-HIGH-ARCHITECTURE-ACCESS-POINT-AND-LAVA-TUBE-LIFECYCLE.md
      If the source is not tracked, stage the source first:
-       git add projects/galaxyGame/tasks/backlog/drafts/04-luna-mvp-and-sol-infrastructure/access-and-lava-tube-construction/2026-12-20-HIGH-ARCHITECTURE-ACCESS-POINT-AND-LAVA-TUBE-LIFECYCLE.md
+       git add projects/galaxyGame/tasks/backlog/04-luna-mvp-and-sol-infrastructure/access-and-lava-tube-construction/2026-12-20-HIGH-ARCHITECTURE-ACCESS-POINT-AND-LAVA-TUBE-LIFECYCLE.md
      Preserve all pre-existing changes; do not discard or overwrite them.
 
   2. Move the task:
-       git mv projects/galaxyGame/tasks/backlog/drafts/04-luna-mvp-and-sol-infrastructure/access-and-lava-tube-construction/2026-12-20-HIGH-ARCHITECTURE-ACCESS-POINT-AND-LAVA-TUBE-LIFECYCLE.md \
+       git mv projects/galaxyGame/tasks/backlog/04-luna-mvp-and-sol-infrastructure/access-and-lava-tube-construction/2026-12-20-HIGH-ARCHITECTURE-ACCESS-POINT-AND-LAVA-TUBE-LIFECYCLE.md \
               projects/galaxyGame/tasks/active/2026-12-20-HIGH-ARCHITECTURE-ACCESS-POINT-AND-LAVA-TUBE-LIFECYCLE.md
 
   3. Verify the move:
        git status --short
        git ls-files --error-unmatch projects/galaxyGame/tasks/active/2026-12-20-HIGH-ARCHITECTURE-ACCESS-POINT-AND-LAVA-TUBE-LIFECYCLE.md
-       test ! -e projects/galaxyGame/tasks/backlog/drafts/04-luna-mvp-and-sol-infrastructure/access-and-lava-tube-construction/2026-12-20-HIGH-ARCHITECTURE-ACCESS-POINT-AND-LAVA-TUBE-LIFECYCLE.md && test -f projects/galaxyGame/tasks/active/2026-12-20-HIGH-ARCHITECTURE-ACCESS-POINT-AND-LAVA-TUBE-LIFECYCLE.md
+       test ! -e projects/galaxyGame/tasks/backlog/04-luna-mvp-and-sol-infrastructure/access-and-lava-tube-construction/2026-12-20-HIGH-ARCHITECTURE-ACCESS-POINT-AND-LAVA-TUBE-LIFECYCLE.md && test -f projects/galaxyGame/tasks/active/2026-12-20-HIGH-ARCHITECTURE-ACCESS-POINT-AND-LAVA-TUBE-LIFECYCLE.md
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
   4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
@@ -60,7 +60,7 @@ READ FIRST (after Step 0), in this order:
   1. <agent-tasks>/rules/GUARDRAILS.md
   2. <agent-tasks>/projects/galaxyGame/README.md
   3. <agent-tasks>/projects/galaxyGame/SESSION_GUIDANCE.md (if the project has one)
-  4. Read the access-and-lava-tube-construction folder's README.md and follow its recorded review/dispatch order.
+  4. If 04-luna-mvp-and-sol-infrastructure/access-and-lava-tube-construction is not current, read that folder's README.md and follow its dispatch/deployment sequence.
   5. Read <project-repo>/docs/wiki/README.md first; it is the required project wiki and documentation index. Follow relevant links into docs/wiki/ and other docs/ material before acting. The project repository's root README.md must link to this index.
   6. The task file. It holds what is specific to this task; the files above hold standing rules and project knowledge.
 
@@ -73,22 +73,13 @@ IF A SYNTHESIS/HANDOFF REPORT IS REQUIRED BY THIS TASK: Save it as a Markdown fi
 Closeout: follow SESSION_CLOSEOUT.md only.
 ```
 
-**IMPORTANT: Do not modify or abbreviate the text above.**
-Copy it exactly as-is when dispatching this task to an agent.
-This is the startup contract — every element is required.
-
-Everything else (details, gotchas, acceptance criteria, implementation steps) is in the sections below.
-The dispatch interface above is ONLY the bootstrap instructions.
-
----
-
 ## 🟡 DRAFT STATUS NOTE
 
-**Current State:** Draft in `projects/galaxyGame/tasks/backlog/drafts/04-luna-mvp-and-sol-infrastructure/access-and-lava-tube-construction/`. This is a separate Luna settlement/construction architecture investigation, not part of the Rails enum compatibility fix.
+**Current State:** Draft in `projects/galaxyGame/tasks/backlog/drafts/04-luna-mvp-and-sol-infrastructure/access-and-lava-tube-construction/`. This is a separate Luna settlement/construction architecture investigation, not part of the Rails enum compatibility task.
 
-**Scheduling:** The focused Rails 8.1 AccessPoint compatibility investigation remains the next selected task. This broader lifecycle draft is held for later repository-aware review with Claude when Claude is available. Do not dispatch it, promote it, or treat it as a prerequisite to unrelated Luna work until Tracy selects it.
+**Review sequence:** Per GalaxyGame `SESSION_GUIDANCE.md`, complete the independent review sequence in order: Perplexity first, revise this same draft for mandatory findings, then Gemini. After the human's final review, a repository-aware review is performed by an agent selected by Tracy based on actual checkout access and capability. The task remains a draft throughout these stages.
 
-**Review note:** Claude should inspect the actual GalaxyGame repository and Git history. Any independent non-Git-aware review, if later requested, must not be asked to verify source facts it cannot access.
+**Promotion/dispatch:** Do not promote or dispatch this task until the independent reviews and human final review are complete and the designated final checker receives the authorized final-pass handoff. Do not treat this draft as an implementation authorization.
 
 # TASK: Establish the AccessPoint and lava-tube entrance lifecycle architecture
 
@@ -97,6 +88,84 @@ The dispatch interface above is ONLY the bootstrap instructions.
 **Type:** architecture  
 **Created:** 2026-12-20  
 **Last Updated:** 2026-12-20
+
+## 📝 HUMAN DRAFT REVIEW CHECKLIST
+
+- [ ] Acceptance criteria are clear and measurable.
+- [ ] Scope is bounded and separate from the Rails enum compatibility task.
+- [ ] Dependencies are correctly distinguished as hard blockers versus scheduling notes.
+- [ ] No contradictions remain between the task, project guidance, and workstream README.
+- [ ] Independent review disposition is GO.
+- [ ] Tracy has reviewed the consolidated findings and authorizes the final-pass handoff.
+
+## 🔴 CRITICAL: Task Readiness Checklist
+
+Completed by the designated final checker after Tracy's final-pass handoff. Do not treat reviewer GO as promotion authorization.
+
+- [ ] Canonical Agent Dispatch Interface matches the current `TASK_TEMPLATE.md` with only documented substitutions.
+- [ ] Step 0 paths and lifecycle commands are correct for this task's current draft location.
+- [ ] All concrete paths and the workstream README are verified.
+- [ ] The authoritative GalaxyGame branch is stated as `upgrade/rails-8.2`; Rails 7 is not used as the baseline.
+- [ ] Acceptance criteria and scope are measurable and consistent.
+- [ ] Dependencies identify no false hard blocker.
+- [ ] Promotion destination and every location-dependent path/reference are updated and verified during the authorized final pass.
+
+## Agent Assignment (Human-filled)
+
+**Assigned To:** Selected by Tracy after review and final-pass authorization.  
+**Why This Agent:** Requires local access to the GalaxyGame checkout, including gitignored operational data, plus read-only source/history analysis.  
+**Local attempts before cloud:** Not applicable unless Tracy selects a local agent.  
+**Supervision Level:** Watched carefully for first dispatch.
+
+## Prerequisites — READ FIRST
+
+1. Read `rules/GUARDRAILS.md`, `rules/WIKI.md`, and `rules/TASK_REVIEW.md`.
+2. Read `projects/galaxyGame/README.md` and `projects/galaxyGame/SESSION_GUIDANCE.md`.
+3. Read the GalaxyGame project wiki index at `<galaxyGame>/docs/wiki/README.md` and relevant linked pages.
+4. Read this task in full.
+5. Verify that the local GalaxyGame checkout is on `upgrade/rails-8.2`; record HEAD and working-tree state. Do not switch branches or use a Rails 7 checkout. If the selected checkout is not on the authoritative branch, stop and report the mismatch.
+
+## Critical Information / Gotchas
+
+- The current development branch is `upgrade/rails-8.2`; its name does not mean Rails 8.2 is installed. The previously verified lockfile baseline is Rails/Active Record 8.1.4.1.
+- Rails 7 work has stopped. Do not compare against or base conclusions on a Rails 7 branch as the current application state.
+- `data/json-data/` is gitignored and must be inspected from the GalaxyGame repository root when available. Never stage, force-add, or modify anything under `data/`.
+- Static source reachability is not proof of normal production invocation. Runtime proof is explicitly outside this task.
+- Existing code, documented intent, inferred options, and Tracy-owned decisions must remain visibly distinct.
+- Do not infer that an existing status enum is the desired domain lifecycle.
+
+## 🔴 REVIEW GATE — STOP BEFORE COMMITTING
+
+This is a read-only investigation. No application code or data changes are authorized. The only intended artifacts are the investigation report and task handoff fields permitted by scope. Do not commit or push either artifact without separate explicit human authorization for the specific Git operation. A reviewer disposition does not grant commit/push authority.
+
+## Commit Instructions
+
+**No commit or push is authorized by this task.** Save the report in the permitted summaries location and present its path and findings. If Tracy later wants the report committed, obtain explicit authorization for commit and separate explicit authorization for push. Do not commit or push the application repository.
+
+## Completion Report
+
+Filled by the investigating agent at closeout.
+
+**Completed by:** [agent/session]  
+**Completion date:** YYYY-MM-DD  
+**Evidence basis:** Direct inspection of the named local checkout and read-only operational data; identify any supplied or dated evidence separately.
+
+### What was investigated
+- [Summarize verified model, lifecycle, service, data, and AI Manager findings.]
+
+### Unresolved decisions
+- [List Tracy-owned decisions and information needed.]
+
+### Follow-up tasks
+- [List justified follow-up boundaries; do not create task files.]
+
+### Verification and limitations
+- [Record branch, HEAD, working-tree state, closing status/diff evidence, and all unverified areas.]
+- [Confirm no application files, tests, runtime commands, migrations, or deployments were changed/run.]
+
+## Handoff Summary
+
+HANDOFF SUMMARY: [report path] | [key architecture findings] | [Tracy decisions remaining]
 
 ## Context
 
@@ -111,7 +180,7 @@ The Rails 8.1 enum-loading issue is handled separately by the focused task in `r
 - Inspect GalaxyGame source, schema, migrations, tests, data, documentation, and Git history read-only.
 - Do not edit GalaxyGame code, schema, migrations, tests, factories, fixtures, seeds, JSON, blueprints, operational data, wiki, or other documentation.
 - Do not delete, rename, consolidate, or migrate either AccessPoint model or any service/association.
-- Do not run tests, runtime experiments, migrations, or deployments.
+- Do not run tests, runtime experiments, migrations, or deployments. Determine call-path reachability only through static source, call-graph, configuration, and entry-point inspection; do not run Rails console commands, scripts, Rake tasks, game ticks, or integration harnesses.
 - Do not decide unresolved gameplay choices on Tracy's behalf.
 - Record findings, evidence, unresolved questions, dependencies, and recommended follow-up task boundaries in the report.
 - The only permitted agent-tasks writes are the canonical Step 0 task lifecycle operations, this task's own handoff/completion fields, and one report under `projects/galaxyGame/summaries/`.
@@ -120,7 +189,7 @@ The Rails 8.1 enum-loading issue is handled separately by the focused task in `r
 
 The following are preliminary remote source/history findings recorded on 2026-12-20. They are investigation leads, not substitutes for verifying the actual checkout and full call graph.
 
-1. The remote `upgrade/rails-8.2` branch was inspected at `87dcff80a915c639de8f11a9a5f56988ba840bfd`. Its Gemfile specifies Rails `~> 8.1.4`; the lockfile resolves Rails and Active Record `8.1.4.1`. This is a Rails 8.1 baseline, not proof of Rails 8.2 compatibility.
+1. **Authoritative application branch:** `upgrade/rails-8.2` is the current GalaxyGame development branch selected by Tracy. Rails 7 work has stopped; do not use a Rails 7 branch/revision as the investigation baseline. The branch name is historical/misleading: the previously inspected commit `87dcff80a915c639de8f11a9a5f56988ba840bfd` had Gemfile constraint Rails `~> 8.1.4` and lockfile Rails/Active Record `8.1.4.1`. At the start of the investigation, verify the actual local checkout branch, HEAD, and working-tree state. If the checkout is not `upgrade/rails-8.2`, stop and report the mismatch rather than silently switching branches. Record the exact HEAD actually inspected; do not describe this baseline as Rails 8.2.
 2. Legacy `Structures::AccessPoint` declares an eight-value `conversion_status` enum. The checked-in `access_points` table has `name`, `size`, `position`, `access_type`, `lavatube_id`, and timestamps, but no `conversion_status` or `notes`.
 3. Newer `CelestialBodies::Features::AccessPoint` inherits `BaseFeature` and uses `adapted_features`, whose persisted string field is `status`. `BaseFeature::VALID_STATUSES` was observed as `natural`, `surveyed`, `enclosed`, `pressurized`, and `settlement_established`.
 4. `CelestialBodies::Features::LavaTube` includes `HasNaturalOpenings`; its `access_points` association selects `CelestialBodies::Features::AccessPoint`. Static-data opening creation and `LavaTubeGenerator` create feature AccessPoints with `status: 'natural'`.
@@ -137,9 +206,9 @@ The following are preliminary remote source/history findings recorded on 2026-12
 2. Which model/table is authoritative for each concept? Are the two AccessPoint models intended to represent different lifecycles, a completed migration, or an unfinished/partially overlapping transition?
 3. What is the authoritative lifecycle and state machine? Identify transitions, actors, prerequisites, reversibility, and whether each state is persisted, derived, or operational/transient. Do not invent states merely to fit existing enum names.
 4. How should natural openings discovered/generated from static data relate to engineered construction? Is construction an evolution of the same feature, a linked structure, or another domain object? Compare options and recommend only where evidence supports it.
-5. What is the intended relationship among lava tubes, openings, access points, sealing, pressure boundaries, airlocks, and settlement habitability?
-6. Which construction services/jobs own the physical work, material consumption, progress, completion, failure, and operational readiness? What is the actual job lifecycle and how do construction plans identify targets?
-7. What should AI Manager own? Identify which decisions belong to deterministic mission/Rake setup, construction job execution, and later autonomous management. Establish whether the conditional AccessPoint query is reachable through a real production tick path.
+5. What is the intended relationship among lava tubes, openings, access points, sealing, pressure boundaries, airlocks, and settlement habitability? Inspect existing atmosphere and pressure simulation, airlock units/blueprints, habitat and settlement models, power and life-support dependencies, and relevant services/data. Determine where a pressure boundary belongs (opening/entrance, tube volume, habitat, or a combination), how a tube is represented as an enclosed volume, and how multiple openings on one tube affect sealing, pressurization, isolation, and airlock operation. Do not assume these capabilities already exist.
+6. Which construction services/jobs own the physical work, material consumption, progress, completion, failure, and operational readiness? What is the actual job lifecycle and how do construction plans identify targets? Trace cancellation and failure mid-construction, partial progress, resumption/retry, multiple jobs targeting one opening, post-completion breach or depressurization, reversal, and decommissioning. For each case, state whether current code supports it, contradicts it, or has no implementation; 'not handled' is an acceptable finding.
+7. What should AI Manager own? Identify which decisions belong to deterministic mission/Rake setup, construction job execution, and later autonomous management. Determine whether the conditional AccessPoint query is reachable through a normal production tick path using static call-graph, configuration, and entry-point analysis only. Do not run a console, script, test, tick, or other runtime experiment. If static evidence cannot establish reachability, mark it unresolved and specify what separately authorized runtime evidence would be needed. Identify the trigger/state/record that marks construction complete and an entrance operationally available, and which system observes or publishes that transition.
 8. What code, JSON/operational data, mission/Rake, specs, factories, UI/API, and documentation currently depend on either model or its attributes? Include gitignored `data/json-data/` and other non-Git-tracked operational data in the read-only inventory.
 9. Which mismatches are real defects, dead/inactive paths, stale docs, or incomplete migrations? Distinguish verified evidence from inference.
 10. What decisions must Tracy make before implementation? What can be researched/recommended by the agent without owner input?
@@ -159,13 +228,15 @@ Start with, but do not limit the investigation to:
 - `galaxy_game/app/services/ai_manager/production_manager.rb`
 - `galaxy_game/app/services/manufacturing/construction/hangar_service.rb`
 - `galaxy_game/app/services/manufacturing/construction/access_point_installation_service.rb`
+- Existing atmosphere/pressure simulation models and services; airlock units, models, and blueprints; habitat/settlement models; power and life-support systems and their operational data
+- Relevant construction-job state/progress models, services, workers, and target associations
 - `galaxy_game/db/schema.rb` and all relevant migrations
 - All relevant specs, factories, jobs, controllers, serializers, API code, Rake tasks, JSON data, blueprints, manifests, and mission/task files
 - `data/json-data/` and other gitignored operational data roots (read-only; do not force-add)
 - `docs/wiki/README.md`, relevant linked wiki pages, `docs/wiki/NEEDS_REVIEW.md`, and any retired architecture material (label its authority accurately)
 - Git history for model introductions, migrations, association changes, service changes, and relevant task/data history
 
-Record exact paths, line numbers, commit SHAs, search commands, and search limitations. Do not claim a repository-wide absence based on a partial search. Record local HEAD and working-tree state separately from remote branch observations.
+Record exact paths, line numbers, commit SHAs, search commands, and search limitations. Do not claim a repository-wide absence based on a partial search. Record local HEAD and working-tree state separately from remote branch observations. For the authoritative baseline, inspect `upgrade/rails-8.2` only; Rails 7 is no longer an active baseline. Reachability conclusions must be static-analysis-only.
 
 ## Deliverable
 
@@ -178,6 +249,7 @@ Create one report under `projects/galaxyGame/summaries/` containing:
 - Evidence-based lifecycle/state-machine recommendation, or an explicit unresolved conclusion.
 - Decision table separating existing behavior, documented intent, inferred options, and Tracy decisions.
 - Concrete open decisions and the minimum information needed to settle each.
+- For each open architecture decision, at least two viable options where alternatives genuinely exist, with evidence basis, trade-offs, risks, and the decision owner. Do not manufacture alternatives where the code/domain evidence supports only one.
 - Follow-up task breakdown with dependencies and sequencing; do not create implementation tasks unless separately authorized.
 - Documentation gaps and recommended wiki pages/updates (do not edit wiki).
 - Explicit statement that no GalaxyGame files, tests, runtime commands, migrations, or deployments were changed/run.
@@ -193,8 +265,13 @@ End with `Decision (Tracy): pending`.
 - [ ] Current wiki authority is distinguished from retired/reference documents and code behavior.
 - [ ] Gitignored JSON/operational data is included in the search scope, without modifying or staging it.
 - [ ] Findings, assumptions, and unresolved decisions are clearly separated.
+- [ ] Every investigation question (1–11) is answered or explicitly marked unresolved, with the evidence needed to resolve it.
+- [ ] Every preliminary Known finding (1–10) is classified as confirmed, refuted, or unresolved, with supporting evidence and exact inspected revision.
+- [ ] The report contains a concept-to-model/table/association mapping for every concept in question 1; each conclusion is labeled as verified behavior, documented intent, inference, or Tracy decision.
+- [ ] Pressure/atmosphere, airlock, habitat/settlement, power, and life-support systems are inspected or their absence/access limitations are documented.
+- [ ] Lifecycle coverage explicitly addresses partial/cancelled/failed construction, resumption, concurrent jobs, breach/depressurization, reversal, and decommissioning.
 - [ ] Tracy's open decisions and follow-up task boundaries are explicit and actionable.
-- [ ] No application changes, tests, runtime experiments, migrations, or deployments are performed.
+- [ ] No application changes, tests, runtime experiments, migrations, or deployments are performed; report closing `git status --short` and `git diff --stat` evidence for the application checkout and agent-tasks checkout.
 - [ ] Report ends with `Decision (Tracy): pending`.
 
 ## Stop conditions
@@ -203,15 +280,15 @@ Stop and report the exact limitation if the authorized checkout is unclear, the 
 
 ## Dependencies and sequencing
 
-**Blocked by:** completion of the focused Rails 8.1 AccessPoint enum compatibility investigation is preferred so the two questions remain cleanly separated; this architecture investigation may be reviewed later with Claude when available.  
+**Blocked by:** none (hard blocker). The focused Rails 8.1 AccessPoint enum compatibility task is a separate workstream; its findings may be cross-referenced where relevant but do not block this architecture investigation.  
 **Blocks:** approved AccessPoint/lava-tube construction design and any implementation tasks for engineered entrances, sealing, airlocks, or construction lifecycle.  
-**Related:** focused Rails task `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md`.
+**Scheduling note:** The focused Rails 8.1 AccessPoint enum compatibility task was sequenced separately and is not a hard prerequisite. Do not use a Rails 7 checkout as the baseline; the current development branch is `upgrade/rails-8.2` (Rails 8.1.4.1 as previously verified).
 
 ## Progress / resume
 
 - **Done so far:** Preliminary remote source/history findings recorded above.
-- **Next step:** When selected, Claude performs the Git-aware read-only verification and completes the report.
-- **Last verified fact:** Preliminary remote branch evidence at `87dcff80a915c639de8f11a9a5f56988ba840bfd`; must be reverified at the authorized checkout.
+- **Next step:** Complete independent Perplexity review, revise this draft for mandatory findings, then complete Gemini review. After Tracy's final review, a repository-aware reviewer selected by Tracy verifies the actual `upgrade/rails-8.2` checkout and completes the report.
+- **Last verified fact:** Preliminary remote branch evidence at `87dcff80a915c639de8f11a9a5f56988ba840bfd`; the authoritative branch selection is `upgrade/rails-8.2`, with Rails 7 work stopped. The exact checkout HEAD must be reverified during investigation.
 - **Owning session:** Pending Tracy selection.
 
 ## Handoff summary
