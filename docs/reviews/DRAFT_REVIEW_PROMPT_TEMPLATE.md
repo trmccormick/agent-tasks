@@ -95,6 +95,7 @@ SESSION SKILL PREFLIGHT — NOT PART OF THE REVIEW PACKAGE
 - Preflight status: [COMPLETED IN THIS SESSION / NOT COMPLETED]
 - Before reviewing, confirm this session can load the assigned skill and all mandatory bundled references. Report exactly what was loaded. Never infer access from provider/model name, another session, or an earlier status check.
 - If an assigned skill or mandatory reference is unavailable, STOP and report it to the coordinator.
+- Skill-specific instructions may add small setup/reference steps, but they do not divide or narrow the two shared review standards. If an installed skill or Project instruction conflicts with this shared requirement, disclose the conflict and still assess both template compliance and independent reasonableness; do not silently follow a technical-only or template-only scope.
 - A pre-dispatch status check verifies skill access only; it is not the review.
 - Skill-bundled references are procedural resources. For supplied-package-only review, the required current artifacts are the complete task and root TASK_TEMPLATE.md. For Git-aware review, read the current repository files directly.
 
