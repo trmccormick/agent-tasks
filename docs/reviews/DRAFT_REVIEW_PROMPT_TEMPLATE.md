@@ -52,6 +52,8 @@ Tier A and B use the same package. The only difference is how much the reviewer 
 ## Pre-send checklist (human or planning agent)
 
 - [ ] Exactly one draft task is under review.
+- [ ] The populated prompt names the exact task filename, including the full date/priority/type/name and .md extension, near the beginning.
+- [ ] The exact filename in the prompt matches the actual attached/pasted draft filename character-for-character; mismatch means stop and correct the package before dispatch.
 - [ ] Access profile is correct: supplied-package-only has the draft and current `TASK_TEMPLATE.md`; Git-aware has direct repository/checkout access to the current review and project files.
 - [ ] Every `[PLACEHOLDER]` below is filled. Check: `grep -nE '\[[A-Z_]+\]' <prompt file>` returns nothing.
 - [ ] Exactly one access profile kept, matching the actual session.
@@ -69,10 +71,15 @@ Use a ZIP only when a supplied-package-only reviewer needs a convenient transpor
 ## THE PROMPT (copy from here)
 
 ```text
+TASK UNDER REVIEW — EXACT FILENAME: [EXACT_TASK_FILENAME.md]
+The attached/pasted draft must have this exact filename. Before reviewing, verify that the supplied artifact's filename matches this value exactly, including date, priority, type, descriptive name, and .md extension. If it does not match or cannot be established, STOP and ask the coordinator; do not review a different task.
+
 You are an INDEPENDENT REVIEW agent. The task creator normally does not participate in follow-up reviews. If you created or materially authored this task, stop and tell the coordinator; do not present your assessment as independent unless the human explicitly directs an exception, in which case disclose the overlap and do not count it as independent coverage. Task-specification review only. Do not execute the task, edit or create any file, commit, push, dispatch work, or write a replacement task. Return the review as text in this chat.
 
 ASSIGNMENT
+- Exact task filename (must match the attached/pasted artifact exactly): [EXACT_TASK_FILENAME.md]
 - Draft under review: [TASK_FILE] (path in repo: [TASK_PATH])
+- Attachment identity check: [CONFIRMED MATCH / NOT CONFIRMED — do not dispatch until confirmed]
 - Agent-tasks repository: trmccormick/agent-tasks
 - Project: [PROJECT]; main application repo and branch: [APP_REPO_AND_BRANCH]
 - Package/repository revision: [PACKAGE_COMMIT OR SUPPLIED REVISION]
@@ -195,6 +202,7 @@ ACCESS: You have no repository access in this session. Your evidence is limited 
 The planning agent fixes every mandatory item in place in `drafts/` and records the revised revision/commit. The reviewer re-checks only the listed mandatory corrections against the revised draft. Do not advance the project-specific sequence while those findings remain unresolved. If the targeted re-check passes, resume the project-specific sequence at the point defined by its guide; do not automatically restart all earlier review stages unless that guide explicitly requires a restart. Use the same package method, including the upload-limit or ZIP option above, and replace ASSIGNMENT and the Phase instructions with:
 
 ```text
+TASK UNDER REVIEW — EXACT FILENAME: [EXACT_TASK_FILENAME.md]. Confirm the revised attached/pasted draft has this exact filename before re-review; if not, stop and ask the coordinator.
 RE-REVIEW: Round [1 or 2]. Previous disposition: REVISE on [DATE], package commit [OLD_COMMIT]. Revised draft is from [NEW_COMMIT].
 Re-check ONLY these listed items: [PASTE THE MANDATORY CORRECTIONS LIST]
 For each: FIXED / NOT FIXED / NEW PROBLEM, with quoted evidence. Do not reopen accepted items or raise new optional improvements. Disposition: GO if all fixed, else REVISE for the remaining items. A second failed re-check means STOP: Tracy decides.
