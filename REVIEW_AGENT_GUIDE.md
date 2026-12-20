@@ -39,7 +39,7 @@ The coordinator records each reviewer/creator/reviser/final-checker role, model/
 
 ## Session Activities, Not Permanent Identities
 
-Planning, research, implementation, technical/specification review, Git-aware review, and final checking are responsibilities or authorized session activities, not permanent identities attached to particular agents. A session may perform any combination supported by its actual capabilities, access, context, and authorization. Do not require one role per session. When a responsibility requires access the session lacks, obtain the evidence through a handoff or assign that specific verification to an appropriately equipped session.
+Planning, research, implementation, technical/specification review, Git-aware review, and final checking are responsibilities or authorized session activities, not permanent identities attached to particular agents. However, in the formal draft-review workflow, initial draft review and Git-aware project validation are distinct handoffs: after the first independent GO, assign codebase/wiki validation to an independent Git-aware agent. Do not collapse these stages merely because one session could technically access both sets of evidence. Other workflows may combine activities when authorized. When a responsibility requires access the session lacks, obtain the evidence through a handoff or assign that specific verification to an appropriately equipped session.
 
 ---
 
