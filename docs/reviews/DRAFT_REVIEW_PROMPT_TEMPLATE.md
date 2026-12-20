@@ -2,7 +2,7 @@
 
 **Applies To**: Any human or planning agent coordinating an independent draft-task review
 **Purpose**: Shared package, evidence, and review baseline for every draft-review dispatch. Use the reviewer-specific prompt template when one exists; select access instructions by the actual session capabilities, not by model/provider name.
-**Authority**: This file is the single authoritative definition of draft-review package contents, prior-round supporting material, upload-limit handling, and optional ZIP transport. Reviewer responsibilities, evidence standards, and dispositions live in the root `REVIEW_AGENT_GUIDE.md`; actual-session access-profile selection lives in `REVIEWER_ACCESS_GUIDE.md`. Reviewer-specific prompt templates may add required skill activation, provider/session preflight, and role-specific instructions, but must preserve these shared package and authority rules. Gemini's skill-aware template is `docs/reviews/GEMINI_DRAFT_REVIEW_PROMPT_TEMPLATE.md`.
+**Authority**: This file is the single authoritative definition of draft-review package contents, prior-round supporting material, upload-limit handling, and optional ZIP transport. All initial draft reviewers apply the same two standards: template compliance and independent reasonableness using their own knowledge. Reviewer-specific setup differences are limited to small skill/reference/access accommodations. Reviewer responsibilities, evidence standards, and dispositions live in the root `REVIEW_AGENT_GUIDE.md`; actual-session access-profile selection lives in `REVIEWER_ACCESS_GUIDE.md`. Reviewer-specific prompt templates may add required skill activation, provider/session preflight, and role-specific instructions, but must preserve these shared package and authority rules. Gemini's skill-aware template is `docs/reviews/GEMINI_DRAFT_REVIEW_PROMPT_TEMPLATE.md`.
 
 ---
 
@@ -10,8 +10,8 @@
 
 1. **One draft task per review.** Two drafts means two reviews, run in dependency order.
 2. **Required materials depend on the actual access profile.**
-   - **Supplied-package-only / non-Git-aware review:** exactly two required current artifacts: (a) the complete draft task under review and (b) the current root `TASK_TEMPLATE.md`. The reviewer uses its own technical knowledge and the review procedure included in this prompt. Do not require, request, or wait for additional repository files or project documentation. No additional project files are prerequisites for this profile.
-   - **Repository-read or local-checkout / Git-aware review:** read the draft, current root `TASK_TEMPLATE.md`, root `REVIEW_AGENT_GUIDE.md`, and applicable project files directly from the repository/checkout. Read project-specific guidance when relevant; do not ask the coordinator to attach files already accessible in the repository.
+   - **Supplied-package-only / non-Git-aware review:** exactly two required current artifacts: (a) the complete draft task under review and (b) the current root `TASK_TEMPLATE.md`. Every reviewer uses both shared standards: assess compliance with that template and independently assess whether the task is technically reasonable using its own knowledge and expertise. Do not require, request, or wait for additional repository files or project documentation. No additional project files are prerequisites for this profile.
+   - **Repository-read or local-checkout / Git-aware review:** read the draft, current root `TASK_TEMPLATE.md`, root `REVIEW_AGENT_GUIDE.md`, and relevant project wiki/guidance directly from the repository/checkout. Inspect the actual codebase and project documentation needed to verify task claims and determine whether the proposed work is appropriate for current project needs. Record repository, branch/commit, working-tree state, and exact evidence inspected. Do not ask the coordinator to attach files already accessible in the repository.
 
    The root review procedure and report format are defined by `REVIEW_AGENT_GUIDE.md` and this prompt. Skill-bundled copies are procedural aids only; they do not replace current repository files when the reviewer has repository access. A supplied-package-only reviewer does not need repository guidance to perform template and technical specification review.
 
@@ -21,7 +21,7 @@
 3. **The prompt is pasted into chat, never uploaded.** It is not a review artifact.
 4. **Approval target is `backlog/`**, not `active/`. Moving to `active/` happens at dispatch, Step 0 of the Agent Dispatch Interface.
 5. **Draft paths remain in place during review.** The task stays in `tasks/backlog/drafts/` with `status: draft` through all review rounds and the human final-pass handoff. Do not demand premature path rewrites. The designated final checker updates every path reference to the approved post-promotion location as part of promotion.
-6. **Follow project-specific review order.** The project guide may define a sequential reviewer workflow. Do not send a later-round review until all mandatory findings from the preceding round have been incorporated into the draft and verified.
+6. **Follow project-specific reviewer order, with a one-GO threshold.** Use the configured sequence and re-review substantive revisions as needed. Stop the initial draft-review cycle once any independent reviewer issues GO; do not require every reviewer to issue GO. Carry material unresolved findings into Git-aware validation and human review.
 7. **Reviewers are read-only**, whatever their session permits.
 8. **Route local agents to local checkouts first.** All pulled/cloned repositories are under `~/Documents/git/` on every laptop. A local agent should inspect the exact local checkout directly; do not use an attachment-only prompt just because the repository is private. External reviewers without private-repository access use Block B.
 9. **Pick the ACCESS PROFILE by the actual session environment.** Do not infer local filesystem access from a model name. If the expected local checkout is missing/unreadable, report the exact path and use Block B only if the human chooses that fallback.
@@ -37,7 +37,7 @@
 
 These are access profiles, not model categories. Ollama models, web agents, and GitHub Copilot models may fit different profiles in different sessions. Copilot offers multiple models; premium availability is controlled by Tracy. Never assume a particular model is available.
 
-Tier A and B use the same package. The only difference is how much the reviewer may claim to have verified.
+All initial draft reviewers use the same two standards and, for supplied-package-only review, the same required package: the complete task plus the current `TASK_TEMPLATE.md`. The only difference between access profiles is what evidence the reviewer can directly verify. The later Git-aware stage uses direct repository access and also inspects relevant project wiki/context.
 
 ---
 
@@ -60,6 +60,8 @@ Tier A and B use the same package. The only difference is how much the reviewer 
 - [ ] Assigned skill preflight completed in this exact session; bundled skill references are procedural aids, not substitutes for the required current materials.
 - [ ] Confirmed the required materials for the selected access profile are actually readable.
 - [ ] Established decisions are separated from open questions.
+- [ ] The prompt asks the reviewer to assess both template compliance and independent technical reasonableness, not a provider-specific subset.
+- [ ] The package contains the complete current task and current root `TASK_TEMPLATE.md`; any additional files are supplemental only unless the selected Git-aware stage requires direct repository inspection.
 - [ ] If this is a later review round, every preceding report whose findings must be reconciled and the finding-by-finding revision summary are available either in chat or in the ZIP; the revised task revision/commit is identified.
 
 ---
@@ -106,7 +108,7 @@ PACKAGE AND ACCESS RULES
 REVIEW REQUIREMENTS
 A. Template compliance (mandatory): Read the supplied/current TASK_TEMPLATE.md and compare every required section against the draft. Verify YAML fields (status, resume, priority, type, system_domain, mvp_alignment, local_worker_safe), DRAFT STATUS NOTE, HUMAN DRAFT REVIEW CHECKLIST, the full Agent Dispatch Interface, Task Readiness Checklist, review gate, and task-specific required sections. Distinguish required content from exact heading wording: report heading differences as mandatory only when the template requires that exact heading or the difference obscures/misplaces required content; otherwise classify them as optional consistency improvements. Flag missing or materially altered requirements as REVISE. Do not GO if the template is non-compliant.
 B. Agent Dispatch Interface: compare the entire block line by line with the canonical template after authorized project/path substitutions. Draft-location paths are expected while status is draft and are NOT a defect. The final checker updates all path references during authorized promotion. Do not require path rewrites during review.
-C. Content: assess technical correctness, bounded scope, dependencies, architecture alignment, contradictions, paths where accessible, testing strategy, gotchas, evidence capture, review gates, stop conditions, and closeout. Separate facts, supplied evidence, dated claims, assumptions, and human decisions.
+C. Independent reasonableness (mandatory): using your own knowledge and expertise, assess technical correctness, assumptions, bounded scope, dependencies, architecture alignment, contradictions, testing strategy, gotchas, evidence capture, review gates, stop conditions, closeout, and whether the proposed work is sensible and feasible. Do not limit yourself to a provider-specific checklist. Clearly label repository-dependent claims that cannot be verified in this access profile. Separate facts, supplied evidence, dated claims, assumptions, and human decisions.
 D. Source identity: for a supplied package, identify the draft revision and the source/revision of `TASK_TEMPLATE.md` if provided. If the template's current status cannot be established, disclose that limitation. For Git-aware review, identify the repository revision actually inspected. Do not claim verification beyond the selected access profile.
 
 REVIEW ROUND CONTROL
