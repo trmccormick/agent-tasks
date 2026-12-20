@@ -94,6 +94,6 @@ After findings are addressed, the human reviews the revised task and consolidate
 ## Related Procedures
 
 - `rules/TASK_REVIEW.md` — canonical review policy and stage ordering.
-- `docs/reviews/REVIEW_AGENT_GUIDE.md` — initial web draft-review procedure.
+- `../../REVIEW_AGENT_GUIDE.md` — initial web draft-review procedure.
 - `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md` — review package and dispatch instructions.
 - `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md` — final readiness/promotion handoff.
