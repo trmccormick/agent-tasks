@@ -2,7 +2,7 @@
 
 **Scope:** Practical cross-project review workflow and lessons for task specifications.
 
-**Authority:** `rules/TASK_REVIEW.md` is the canonical review policy; `rules/GUARDRAILS.md` defines universal authority and lifecycle boundaries. This page records how the workflow is applied and what recurring lessons have been learned. Reviewer operating instructions and report formats remain in `REVIEW_AGENT_GUIDE.md` and `docs/reviews/`.
+**Authority:** `rules/TASK_REVIEW.md` is the canonical review policy; `rules/GUARDRAILS.md` defines universal authority and lifecycle boundaries. This page records how the workflow is applied and what recurring lessons have been learned. Initial web-review instructions are in `docs/reviews/REVIEW_AGENT_GUIDE.md`; Git-aware codebase/wiki validation instructions are in `docs/reviews/GIT_AWARE_REVIEW_GUIDE.md`; prompts and report formats remain in `docs/reviews/`.
 
 ## 1. Why the review process matters
 
@@ -26,7 +26,7 @@ Drafting and review of a later task may proceed while an already-dispatched task
 - **WVU/Samvera projects:** Copilot first, then Perplexity, then Gemini.
 - **Common standards:** Every reviewer in either sequence evaluates both template compliance and independent technical reasonableness using its own knowledge. The order does not divide the two standards among reviewers; skill-specific adjustments are limited to small setup/reference accommodations.
 - **Convergence:** Repeat the applicable sequence after substantive revisions only while no reviewer has issued GO. One independent reviewer GO is sufficient to proceed to Git-aware validation when required; do not require unanimous GO or a GO from every reviewer.
-- **Git-aware follow-up:** after the draft-review cycle reaches GO, the designated Git-aware agent checks the task against the actual codebase, project wiki, and current project needs. This is a separate evidence responsibility, not another template-only review.
+- **Git-aware follow-up:** after the draft-review cycle reaches GO, the designated Git-aware agent follows `docs/reviews/GIT_AWARE_REVIEW_GUIDE.md` to check the task against the actual codebase, project wiki, and current project needs. This is a separate evidence responsibility, not another template-only review.
 - A project `SESSION_GUIDANCE.md` may document an explicit variation or specialist reviewer. Optional reviewers may supplement the preferred sequence when useful, but are not a standing mandatory stage. The first independent GO ends the initial draft-review cycle; reviewers later in the configured sequence are not dispatched unless the human requests additional coverage or a material discrepancy requires another independent opinion. Report availability/access adjustments; do not silently reorder the sequence before the GO threshold is met.
 
 These are the established preferred lanes, not an exclusive list of usable reviewers. Optional additional reviewers may be brought in when their perspective or capabilities add value; they are not required on every task and do not replace the preferred sequence by default. Current optional candidates include Claude, Grok, GitHub Copilot models (including Haiku), and Qwen. Select them deliberately for relevant expertise, repository access, independent challenge, or a task-specific need. The human may explicitly direct an assignment-specific adjustment.
@@ -190,7 +190,8 @@ The incident chronology and original prompt failures are preserved in [the Decem
 ## 7. Relationship to operational documentation
 
 - `rules/GUARDRAILS.md` — cross-project execution and authority constraints.
-- `REVIEW_AGENT_GUIDE.md` — reviewer responsibilities, evidence standards, and review authority.
+- `docs/reviews/REVIEW_AGENT_GUIDE.md` — initial web reviewer responsibilities, evidence boundaries, and report format.
+- `docs/reviews/GIT_AWARE_REVIEW_GUIDE.md` — live codebase, wiki, and project-need validation.
 - `docs/reviews/REVIEW_AGENT_WORKFLOW.md` — operational review sequence and procedure.
 - `docs/reviews/REVIEWER_ACCESS_GUIDE.md` — actual-session access profiles.
 - `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md` — reusable draft-review dispatch prompt.
