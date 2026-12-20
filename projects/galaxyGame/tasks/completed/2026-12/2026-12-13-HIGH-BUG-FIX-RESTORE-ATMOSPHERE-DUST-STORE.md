@@ -423,8 +423,8 @@ Only after the review gate above. Host git only, specific files only, never `git
 
 *Updated by the session whenever it stops before the task is finished (SESSION_CLOSEOUT.md section 2a).*
 
-- **Done so far:** The fix landed on `upgrade/rails-8.2` in `trmccormick/galaxyGame` outside this task's normal flow: commit `69b5e086` (pushed 2026-12-20) and follow-up commit `a5e511e9` (pushed 2026-12-20). Commits were made and pushed before a reviewer GO was on record. A chat review (Claude) of `69b5e086` produced four findings; `a5e511e9` addresses findings 1 and 2. The code for those two fixes was proposed by that same reviewer, so `a5e511e9` has no independent review.
-- **Next step:** Tracy decides how to close: an independent reviewer GO on `a5e511e9` plus Tracy's explicit authorization, then move to `completed/2026-12/` per the template. Open gaps are listed in the Completion Report under "Issues discovered".
+- **Done so far:** The fix landed on `upgrade/rails-8.2` in `trmccormick/galaxyGame` outside this task's normal flow: commit `69b5e086` (pushed 2026-12-20) and follow-up commit `a5e511e9` (pushed 2026-12-20). Commits were made and pushed before a reviewer GO was on record. A chat review (Claude) of `69b5e086` produced four findings; `a5e511e9` addresses findings 1 and 2. The code for those two fixes was proposed by that same reviewer, so `a5e511e9` has no independent review. Closed 2026-12-20 per the Closure disposition in the Completion Report.
+- **Next step:** None for this task. Follow-ups are in projects/galaxyGame/NEEDS_REVIEW.md, entry "Atmosphere dust follow-ups — 2026-12-20".
 - **Last evidence note:** Spec results below are from Tracy's terminal output (pasted into chat) and from reading the pushed diffs on GitHub. Not re-run by this session.
 - **Last verified fact (with command):** none run by this session.
 - **Local-only commits:** none known.
@@ -463,7 +463,19 @@ Only after the review gate above. Host git only, specific files only, never `git
 - A reader that returns a fresh Hash on each call breaks every in-place mutator (`dust['x'] += ...`) without raising. Grep for `dust[...] =` callers before changing a reader.
 - Specs that only assign through the writer do not prove how a row already in the database loads.
 
+### Closure disposition (planning agent, 2026-12-20)
+
+**Disposition:** Closed as completed with recorded gaps. The fix landed (`69b5e086`, `a5e511e9`). The checked acceptance criteria are evidenced by the focused specs (93 examples, 0 failures; REPORTED from Tracy's terminal run, not re-run by the closing session).
+
+**Why closed with unchecked criteria:** the investigate-first path (reproduction, row classification, baseline) was bypassed when the fix landed outside the normal flow, and the reproduction draft was dropped as unneeded (agent-tasks `8f46b20d`). The unchecked criteria are evidence and inventory artifacts of that path, not known defects. They were not performed and are NOT claimed as met.
+
+**Not met, not evidenced (deferred):** development-row classification and the historical 48/81 figure; production data existence or N/A; Psych exception reproduction with stack trace; caller and key inventory and keys contract; justification of the approach for the native `json` column; pre-change focused baseline comparison; the synthesis/evidence report; the direct assertion that a saved Hash persists as a JSON object rather than a string; the "no plausible numeric zero" criterion (disputed, see Issues discovered).
+
+**Review limitation:** `a5e511e9` has no independent reviewer GO, because its code was proposed by the chat reviewer. No GO is recorded. An independent read is an OPEN item in NEEDS_REVIEW.
+
+**Where the gaps live now:** `projects/galaxyGame/NEEDS_REVIEW.md`, entry "Atmosphere dust follow-ups — 2026-12-20".
+
 ## Handoff Summary
 *Filled in at end of session — one scannable line for next agent*
 
-HANDOFF SUMMARY: atmosphere.rb, atmosphere_concern.rb, atmosphere_spec.rb, geosphere_simulation_service_spec.rb (galaxyGame 69b5e086, a5e511e9) | no structural changes | Tracy decides review/closure; gaps listed in Completion Report
+HANDOFF SUMMARY: atmosphere.rb, atmosphere_concern.rb, atmosphere_spec.rb, geosphere_simulation_service_spec.rb (galaxyGame 69b5e086, a5e511e9) | task moved active to completed/2026-12; README, dispatch sequence, AccessPoint draft and status.md updated | follow-ups in NEEDS_REVIEW (independent read of a5e511e9, legacy row, malformed-dust policy, persistence assertion)
