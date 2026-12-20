@@ -176,9 +176,9 @@ Confirming a command in an agent's own approval prompt counts as authorization o
 ---
 
 ## Problem Statement
-**Error output (reported, not reverified):** `Structures::AccessPoint.new` raises `RuntimeError: Undeclared attribute type for enum 'conversion_status'` in the December 13 review at `6f7491cf`.
+**Error output (reported at `6f7491cf`; framework mechanism now source-verified, application runtime not re-run):** `Structures::AccessPoint.new` was reported to raise `RuntimeError: Undeclared attribute type for enum 'conversion_status'`. Rails/Active Record 8.1.4.1 source confirms this exception is raised when an enum has only the default attribute type and no database column or explicit typed `attribute` declaration. The exact current application load path remains for the investigating agent to verify without running tests or runtime experiments.
 
-**Current behavior (reported at that historical revision; not a current-HEAD claim):** the `access_points` table was reported to contain `id, name, size, position, access_type, lavatube_id, created_at, updated_at`, with no `conversion_status` column. Verify the checked-in schema and migration history at the actual branch HEAD; do not infer live database state.
+**Current checked-in schema (reverified at `upgrade/rails-8.2` HEAD `87dcff80a915c639de8f11a9a5f56988ba840bfd`):** `galaxy_game/db/schema.rb` defines `access_points` with `name`, `size`, `position`, `access_type`, `lavatube_id`, and timestamps; it has no `conversion_status` or `notes` column. The `adapted_features` table has a string `status` column and no `conversion_status` column. This is checked-in schema evidence only; it does not establish live database state. The investigating agent must reverify against its actual checkout and inspect migration history.
 
 **Expected behavior:** not predetermined. Establish which AccessPoint model and lifecycle the application intends to use, whether conversion state must be durable, and whether the legacy `Structures::AccessPoint` representation remains in scope. Do not assume the reported exception is an upgrade regression until the model, schema, history, and relevant Rails-version behavior have been inspected.
 
