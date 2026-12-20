@@ -21,6 +21,14 @@ Evidence label: everything below is **REPORTED** (carried over from the original
 
 ---
 
+## 2. Documentation and work-tracking boundary
+
+The GalaxyGame wiki at `<galaxyGame>/docs/wiki/` is the project's durable knowledge base for design intent, architecture, technical explanations, and verified implementation context. `agent-tasks` is a separate internal workspace for task tracking, review queues, planning, status records, and agent handoffs. It is not part of the GalaxyGame documentation architecture.
+
+**Keep references one-way:** tasks and handoffs in `agent-tasks` may link to relevant GalaxyGame wiki pages. GalaxyGame wiki pages must not link to, name, or otherwise reference `agent-tasks`, its repository, or its paths. Do not add work-queue/status links to the wiki; keep the wiki self-contained and focused on project knowledge.
+
+---
+
 ## 2. Paths
 
 `<galaxyGame>` is the root of the Galaxy Game code repo and `<agent-tasks>` is the root of this repo, wherever each is checked out on the machine you are on. Never use another machine's absolute path.
