@@ -11,12 +11,15 @@
 ```text
 Finalize and promote this already-reviewed task.
 
+EXACT TASK FILENAME: [EXACT_TASK_FILENAME.md]
+Verify that the file at the stated Task path has this exact basename, including the .md extension. If the filename and path do not match, stop and report the mismatch; do not promote a different task.
+
 Read the task and follow the canonical review/readiness and promotion instructions in:
 - rules/GUARDRAILS.md
 - rules/TASK_REVIEW.md
 - the project's SESSION_GUIDANCE.md, if present
 
-Task: [EXACT DRAFT TASK PATH]
+Task: [EXACT DRAFT TASK PATH — basename must equal EXACT TASK FILENAME above]
 Destination: [EXACT APPROVED BACKLOG DESTINATION — normally the project's tasks/backlog/current/; use another destination only when its workstream/phase README or project guidance documents it]
 Project checkout: [PROJECT REPOSITORY PATH, resolved for this machine/session]
 
@@ -51,7 +54,7 @@ Return a concise report with the final path, completed readiness/checklist items
 
 - [ ] Required independent reviews and revisions are complete.
 - [ ] Human has completed the final review and intends this handoff to authorize promotion on PASS.
-- [ ] Exact draft path, destination, and project checkout are supplied; destination defaults to the documented `tasks/backlog/current/` unless a project-specific workstream/phase destination is established.
+- [ ] Exact task filename (including .md), draft path, destination, and project checkout are supplied and mutually consistent; destination defaults to the documented `tasks/backlog/current/` unless a project-specific workstream/phase destination is established.
 
 ## Operating principle
 
