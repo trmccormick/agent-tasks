@@ -113,7 +113,7 @@ The final-pass handoff authorizes promotion on PASS; no redundant approval is ne
 - `rules/ORCHESTRATION.md` defines planner/subagent delegation boundaries.
 - `TASK_TEMPLATE.md` defines the task record and readiness checklist.
 - `docs/wiki/REVIEW_PROCESS.md` explains the practical workflow and lessons.
-- `docs/reviews/REVIEW_AGENT_GUIDE.md` contains the initial web-review procedure; `docs/reviews/GIT_AWARE_REVIEW_GUIDE.md` contains the separate live codebase/wiki validation procedure; the remaining files in `docs/reviews/` contain reusable prompts and supporting procedures.
+- `REVIEW_AGENT_GUIDE.md` contains the initial web-review procedure; `docs/reviews/GIT_AWARE_REVIEW_GUIDE.md` contains the separate live codebase/wiki validation procedure; the remaining files in `docs/reviews/` contain reusable prompts and supporting procedures.
 - Project `SESSION_GUIDANCE.md` defines project-specific reviewer preferences, order, expertise, and access.
 
 If guidance conflicts, follow the controlling authority hierarchy in `rules/GUARDRAILS.md`; project-specific reviewer preferences cannot weaken this policy's independence, evidence, or human-approval requirements.
