@@ -176,13 +176,13 @@ Confirming a command in an agent's own approval prompt counts as authorization o
 ---
 
 ## Problem Statement
-    Structures::AccessPoint.new: RuntimeError: Undeclared attribute type for enum 'conversion_status'
-
 **Error output (reported, not reverified):** `Structures::AccessPoint.new` raises `RuntimeError: Undeclared attribute type for enum 'conversion_status'` in the December 13 review at `6f7491cf`.
 
 **Current behavior (reported at that historical revision; not a current-HEAD claim):** the `access_points` table was reported to contain `id, name, size, position, access_type, lavatube_id, created_at, updated_at`, with no `conversion_status` column. Verify the checked-in schema and migration history at the actual branch HEAD; do not infer live database state.
 
 **Expected behavior:** not predetermined. Establish which AccessPoint model and lifecycle the application intends to use, whether conversion state must be durable, and whether the legacy `Structures::AccessPoint` representation remains in scope. Do not assume the reported exception is an upgrade regression until the model, schema, history, and relevant Rails-version behavior have been inspected.
+
+**Additional current-source leads to verify at the actual branch HEAD:** the current `LavaTube` model includes `HasNaturalOpenings`, whose `access_points` association declares `class_name: 'CelestialBodies::Features::AccessPoint'`; that class inherits `BaseFeature` and uses the `adapted_features` table, whose checked-in schema has a `status` column but no `conversion_status` column. The construction architecture documentation describes `Structures::AccessPoint` as legacy and being replaced by `CelestialBodies::Features::AccessPoint`. Consequently, `tube.access_points.where(conversion_status: 'uncovered')` may query the new feature model/table rather than the legacy model that declares the enum. Separately, the legacy installation service assigns `conversion_status: 'installation_pending'` and `notes`; the legacy enum mapping does not include `installation_pending`, and the checked-in `access_points` schema has no `notes` column. These are read-only source leads from this review, not a final diagnosis: reverify them at the actual branch HEAD and establish call-path reachability.
 
 ## Scope
 **Read-only investigation and recommendation only. No implementation is authorized by this task.** Tracy makes the design choice.
