@@ -12,9 +12,9 @@
 - **Coordinator**: prepares the review, selects available reviewers, tracks evidence and dispositions, and identifies uncovered verification requirements.
 - **Human authority**: Tracy decides reviewer availability where user-controlled access is involved and retains lifecycle and dispatch approvals.
 
-Select reviewers by the capabilities of the actual session, not by model name: GitHub repository access (repository/branch/commit); local workspace access (checkout and working-tree state); ability to run commands/tests if required; relevant context; current availability and usage/premium constraints. The pool may include different local Ollama model instances, web agents with GitHub access, and models offered through GitHub Copilot in VS Code. Copilot includes multiple models (including Haiku); do not hardcode a roster or assume premium availability. Tracy alone decides whether a premium Copilot model is available. A model's capabilities must be confirmed per session.
+For initial supplied-package reviewers, select for relevant technical knowledge, independence, availability, and the ability to read the supplied task and current template. Do not evaluate or request repository, local-workspace, branch, commit, or command access for this role. Assess those capabilities only when selecting a separate Git-aware reviewer. The pool may include different local Ollama model instances, web agents with GitHub access, and models offered through GitHub Copilot in VS Code. Copilot includes multiple models (including Haiku); do not hardcode a roster or assume premium availability. Tracy alone decides whether a premium Copilot model is available. A model's capabilities must be confirmed per session.
 
-The creator's own assessment cannot count as independent review, even if it opens a separate review prompt. If the human explicitly directs creator participation because no suitable alternative is available, record the overlap and do not count it toward independent review coverage. Record creator, reviser, reviewer, and final-checker roles separately, along with reviewer instance, model/provider if known, environment, access, exact evidence/commit inspected, and individual disposition.
+The creator's own assessment cannot count as independent review, even if it opens a separate review prompt. If the human explicitly directs creator participation because no suitable alternative is available, record the overlap and do not count it toward independent review coverage. Record creator, reviser, reviewer, and final-checker roles separately, along with reviewer instance, model/provider if known, the supplied materials reviewed, and individual disposition.
 
 ## Procedure
 
@@ -24,13 +24,13 @@ Confirm what is being reviewed and the decision requested. Do not broaden scope.
 
 ### 2. Read relevant evidence
 
-Use actual session capabilities (GitHub access, local workspace access, execution tools, or supplied evidence). When repository access is available, provide repository paths and branch/commit references; do not require uploads of files the reviewer can read directly. Start with the latest relevant handoff; consult older material only where ongoing work needs context. Do not assume written status is current — verify claims against live evidence when possible.
+For an initial technical review, supply the complete task and current TASK_TEMPLATE.md; include prior reports only when findings must be reconciled. Do not add repository paths, local paths, branch names, commit identifiers, or Git-state checks. Start with the latest relevant task/review material; consult older material only where needed to understand a decision. Live project validation is a separate Git-aware assignment.
 
 ### 3. Review for consequential issues
 
 Check for:
 - Scope adherence and architectural conflicts
-- Verification adequacy (test results, manual checks, commit evidence)
+- Verification adequacy (whether the proposed tests and evidence would demonstrate the task's acceptance criteria)
 - Risks that could affect downstream work
 
 Request only specific missing evidence that could change the disposition. Do not demand universal synthesis or additional reviewers without concrete need.
@@ -50,10 +50,10 @@ For sessions without filesystem access, provide the artifact text for an authori
 - **Where to save**: `projects/[PROJECT]/summaries/YYYY-MM-DD-REVIEW-[TOPIC].md`
 - **Required sections**:
   1. **Assignment** (one sentence: what reviewed, what decision requested)
-  2. **Evidence Basis** (which files reviewed, which commands/runs; label each claim as `(VERIFIED)` or `(REPORTED)` — see REVIEW_AGENT_GUIDE § "Evidence Standards")
+  2. **Evidence Basis** (which supplied task and reference materials were reviewed; distinguish supplied statements from technical knowledge and assumptions)
   3. **Findings** (2–5 key issues, each with evidence reference)
   4. **Open Concerns** (optional: unresolved questions or edge cases)
-  5. **Disposition** (`PROCEED` | `PROCEED WITH CAUTION` | `STOP` — must choose one)
+  5. **Disposition** (`GO` | `REVISE` | `STOP` — must choose one)
   6. **Rationale** (one paragraph explaining why)
   7. **Recommendations** (optional: future work or decisions for human/planning agent)
 - **Length**: 1–2 pages max (concise, not comprehensive audit)
