@@ -12,7 +12,7 @@ local_worker_safe: false
 **This section is MANDATORY and NON-NEGOTIABLE. Do not edit, abbreviate, paraphrase, or summarize.**
 Agents receive this exact text as the startup contract. Every word matters.
 
-**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `ACDA Portal`, `hydra_acda_portal_public`, `current` and `2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md` when drafting the task. Use `current` as the default `current`; use the exact existing workstream/phase folder only when its README defines the sequence. Preserve any documented project-specific layout. At dispatch, the only substitution is `<agent-tasks>`. Change nothing else.
+**Dispatch substitution:** replace only `<agent-tasks>` with the absolute path of the agent-tasks clone on the implementation machine (run `pwd` from that repository root). The project name, repository name, `current` lifecycle folder, and exact task filename below are already filled in and must remain unchanged. No other substitution is needed. Change nothing else.
 
 ```
 You are **Implementation Agent**.
@@ -93,9 +93,9 @@ This task has been approved by independent review and the human's final review, 
 
 See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
 
-## 📝 HUMAN DRAFT REVIEW CHECKLIST (before authorizing the final readiness check)
+## Human draft-review record (historical; task is already promoted)
 
-**Applies only while `status: draft`. This records the human's substantive review; it does not direct the human to move the file. The final checker performs the authorized promotion after the human sends the final-pass handoff.**
+This section is retained as workflow history only. The task is now `status: backlog` in `tasks/backlog/current/`; the draft-review checklist does not govern its current dispatch readiness.
 
 After review agent has returned assessment:
 
@@ -110,33 +110,32 @@ After review agent has returned assessment:
 
 ---
 
-## 🔴 CRITICAL: Task Readiness Checklist (final repository verification before promotion; reconfirm before implementation dispatch)
+## Task Readiness Checklist (reconciled after promotion; dispatch gate)
 
-**The checklist is completed by the designated final checker with repository access after the human's review and final-pass handoff, before the task moves out of drafts. The checker owns this verification record: do not leave a box unchecked merely because the author did not check it. Verify each item against direct evidence; correct safe in-scope defects and re-verify. Human authorization or reviewer GO does not itself prove an item passes. The human's handoff of the revised task for the final pass authorizes promotion if all checks pass; no second approval is required.**
+**This checklist is a dispatch-readiness record for the already-promoted backlog task. Grok's read-only review at agent-tasks/main commit `25601a146b090a2210572802391d3332c58f2746` found the dispatch interface and task scope substantially complete, but identified stale draft wording and an unresolved checklist contradiction. The contradiction is resolved here: the checklist below records the verified current state; it does not retroactively undo promotion. Recheck live application branch tips and the development-VM checkout at dispatch time.**
 
-- [ ] Agent Dispatch Interface section above is complete and accurate (no placeholders)
-- [ ] All Step 0-N instructions are clear and actionable (not vague)
-- [ ] A synthesis/evidence report template is provided only if this task's risk or workflow requires one; otherwise mark N/A
-- [ ] No unresolved placeholders remain in any included task-specific steps
-- [ ] All concrete paths claimed as existing files/directories are verified; investigation leads are labeled as unverified
-- [ ] Relevant architecture constraints are linked to the project wiki and any task-specific gotchas are concise
-- [ ] Acceptance criteria are measurable and proportionate to the task
-- [ ] Dependencies and Blocked/Blocks relationships are stated only where they are real; otherwise mark none
+- [x] Agent Dispatch Interface section is complete; the sole dispatch-time substitution is the local absolute `<agent-tasks>` path.
+- [x] Step 0-N lifecycle instructions are actionable and preserve the task's explicit Git safeguards.
+- [x] The task requires a synthesis/evidence report and supplies its required evidence fields; no template is missing.
+- [x] No unresolved task-specific fill-in placeholders remain; the documented `<agent-tasks>` substitution is intentional.
+- [x] Referenced project paths and task lifecycle locations were checked against the public `agent-tasks/main` snapshot; live application checkout and branch tips remain dispatch-time checks, not assumed facts.
+- [x] Architecture and dependency boundaries are linked to the ACDA project documentation and task-specific constraints.
+- [x] Acceptance criteria and evidence requirements are measurable and proportionate to a dependency-security audit.
+- [x] Dependencies and sequencing are explicit; the Dependabot remediation is a separate task and must not be duplicated here.
 
-**Verification rule:** The designated final checker, using a session with the required repository access, checks each item against the actual task and repository. Mark a box complete when supported by direct evidence, even if the author left it unchecked. If a defect is safely correctable within the task's existing scope, correct it and re-verify before checking the box. If an item genuinely remains failed or unverifiable, report the exact gap and hold for human decision. If all items pass, dispatch under the authorization already conveyed by the human's final-pass handoff; do not request another approval.
-
-**Task is NOT READY for promotion or implementation dispatch until all checkboxes are completed.**
+**Verification rule:** The completed boxes above reflect the independent read-only review and repository evidence at the cited snapshot. They do not establish the live ACDA application baseline. Before dispatch, verify current `develop` and `main` tips, confirm which commit the development VM runs, and recheck the working tree. If those checks reveal a conflict, stop and return the evidence for human decision. This task remains undispatched until Tracy explicitly authorizes dispatch.
 
 ---
 
 ---
 
 
-# Draft Task: Audit and Update ACDA Gems on the Rails 7 Baseline
+# Approved Backlog Task: Audit and Update ACDA Gems on the Rails 7 Baseline
 
 **Project:** ACDA Portal — `hydra_acda_portal_public`  
 **Created:** 2026-12-03  
-**Status:** Draft — Ruby 3.3.14 rollout is owner-reported complete on both Dev and production VMs (2026-12-03); do not dispatch until Tracy approves and the current deployed branch/dependency baseline is rechecked.
+**Lifecycle:** Promoted to `tasks/backlog/current/` on 2026-12-16; YAML `status: backlog`.  
+**Status:** Approved backlog task awaiting explicit human dispatch. Ruby 3.3.14 rollout is owner-reported complete on both Dev and production VMs (2026-12-03). At dispatch, verify the live application branch/dependency baseline and the exact commit used by the development VM.
 
 ## Objective
 
