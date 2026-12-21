@@ -1,4 +1,4 @@
-> **Historical role reference — not current authority (2026-12-04).** This document duplicates older planner/executor boundaries. Follow `rules/GUARDRAILS.md`, `REVIEW_AGENT_GUIDE.md`, the selected task, and current project guidance instead. Responsibilities may overlap in one session; human dispatch and approval authority is not delegated by role labels.
+> **HISTORICAL REFERENCE — NOT CURRENT POLICY.** This document preserves an older planner/executor role-boundary design. Do not use it to assign fixed model roles, restrict planning-agent delegation, or determine task-lifecycle authority. Current delegation and orchestration policy is `rules/ORCHESTRATION.md`; task-review independence and reviewer authority are in `rules/TASK_REVIEW.md`; lifecycle and human approval gates are in `rules/GUARDRAILS.md`. The selected task and project `SESSION_GUIDANCE.md` govern project-specific work.
 
 # Planner Role Boundaries
 
