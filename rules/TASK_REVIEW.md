@@ -62,6 +62,12 @@ A supplied file, pasted excerpt, screenshot, or repository URL is not proof of l
 
 Reviewers should cite concrete paths, symbols, commands, or task sections. Do not invent line numbers, file paths, test results, or repository state. If evidence cannot be inspected, say so and assess whether the gap is material.
 
+### Task identity and review-scope integrity
+
+Before any review is counted toward a task's required review coverage, the coordinator and reviewer must verify the task's **complete exact filename**, including date, priority/type, descriptive basename, and extension. The filename in the prompt must match the actual attachment or directly inspected repository file character-for-character. They must also verify that the prompt title, background, objective, review criteria, project/repository, requested review stage, task contents, and any prior reports all refer to that same work item. A filename match alone does not establish that the review assignment is correctly scoped.
+
+If the prompt mixes tasks/workstreams, or if a prior report concerns a different task or revision, stop and correct the assignment. A mis-scoped report may be retained as an audit artifact but does not count as review coverage and cannot satisfy a review gate. Do not infer intent from a path, a nearby task, or whichever filename appears last in the prompt. Use the complete filename in all review and final-pass handoffs; include the repository path only as additional location information.
+
 ## 5. Required assessment areas
 
 Assess what is applicable to the task, including:
