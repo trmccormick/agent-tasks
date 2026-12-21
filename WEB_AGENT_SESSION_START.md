@@ -24,42 +24,56 @@ These roles are not interchangeable. A reviewer should not take on coordinator d
 
 ---
 
-## Repository Access
+## Access-based startup packets
 
-**You can read the public repository directly.** The agent-tasks repo is public at:
-- **GitHub URL:** https://github.com/trmccormick/agent-tasks (read-only access)
-- **What you can do:** Read files, view commit history, check branches, see recent changes
-- **What you cannot do:** Write, commit, push, or modify anything. Only the human commits and pushes (GUARDRAILS Rule 26).
+The coordinator must send only the startup material appropriate to the assigned role and the actual capabilities confirmed for this session. Do not send one combined packet to every web agent.
 
-**How to use this:**
-- Read files from GitHub instead of asking the human to paste them
-- Check `git log` and branches via GitHub's UI
-- Verify commit hashes and timestamps
-- See what the current state of the repo is without waiting for the human to run commands
+### Packet A — supplied-package reviewer (no application-repository access required)
 
-**When to use GitHub vs. pasted content:**
-- Use GitHub for: task files, status.md, handoff files, git history, recent commits
-- Ask for pasted content only when you need: live terminal output, the human's local uncommitted changes, or output not yet pushed
+Send:
+- This session-start file, limited to the role and general conduct sections.
+- The complete task draft, with its exact filename.
+- The current root `TASK_TEMPLATE.md`.
+- The supplied-package review prompt from `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md`.
+- The initial-review guide `REVIEW_AGENT_GUIDE.md` and only the reviewer skill/reference materials required by that reviewer's configured skill.
+- Prior review reports and a finding-by-finding revision summary only when this is a re-review.
+
+Do not send or request application-repository URLs, repository paths, local filesystem paths, branch names, commit SHAs, Git status, worktree information, project `SESSION_GUIDANCE.md`, code, wiki pages, status files, or unrelated project records. Do not ask this reviewer to test repository access. The reviewer assesses the task as a technical specification using supplied materials and its own knowledge. Do not add operational context that it cannot act on.
+
+### Packet B — Git-aware follow-up reviewer (actual application-repository access)
+
+Send:
+- This session-start file, limited to the role and general conduct sections.
+- The complete task draft and exact filename.
+- The initial review disposition and relevant review reports/revision history.
+- `docs/reviews/GIT_AWARE_REVIEW_GUIDE.md`.
+- `docs/reviews/REVIEWER_ACCESS_GUIDE.md`.
+- The project/repository identity and access details appropriate to the confirmed session (repository URL or local checkout location, and the revision/working-tree scope to inspect).
+- The relevant project wiki/documentation locations and project-specific `SESSION_GUIDANCE.md`.
+
+Before assigning this packet, confirm that this session can actually read the application repository and relevant project documentation. For local sessions, confirm the checkout is present and readable. For external web sessions, confirm authenticated/public repository access and wiki access. If either essential access is missing, do not label the assignment Git-aware; request access or reassign it. A supplied-package review is not a substitute.
+
+### Packet C — coordinator / planning web agent
+
+Send:
+- `rules/WEB_AGENT_HANDOFF.md`.
+- The exact canonical prompt/template governing the requested operation.
+- Applicable project `SESSION_GUIDANCE.md`, task history, review reports, and project status materials needed for coordination.
+- Repository access details only if the coordinator's specific operation requires them and the session has that access.
+
+A coordinator prepares and routes the right packet; it does not assume that its own access profile applies to the reviewers it dispatches.
 
 ---
 
 ## What to read at session start
 
-First identify your assigned session role; do not apply one startup checklist to every reviewer.
+First identify the assigned role and packet. Read only the materials in that packet and the common conduct instructions below.
 
-- **Independent supplied-package reviewer:** Activate the specifically assigned installed review skill and follow its bundled reviewer instructions. Read the supplied complete task and current root `TASK_TEMPLATE.md`, plus the reviewer guide/reference material explicitly required by that skill or prompt. The canonical package rules are in `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md`. Do not require GitHub/repository access, project `SESSION_GUIDANCE.md`, application code, or agent-tasks paths for this review. Do not read extra project files merely because they are available; stay within the supplied evidence boundary. All initial reviewers assess both template compliance and independent technical reasonableness.
-- **Git-aware follow-up reviewer:** Read `docs/reviews/GIT_AWARE_REVIEW_GUIDE.md` and `docs/reviews/REVIEWER_ACCESS_GUIDE.md`; verify actual repository access for this session; then inspect the application repository, relevant project wiki/guidance, and exact revision required by the assignment. Do not substitute a supplied-package review if repository access is unavailable.
-- **Coordinator / planning web agent:** Read `rules/WEB_AGENT_HANDOFF.md` and the exact canonical prompt/template governing the operation. For draft reviews, use `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md` and the applicable reviewer-specific template. For final promotion, use `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`. Also read the applicable project `SESSION_GUIDANCE.md` when coordinating project work. Do not reconstruct workflows from memory or reuse an earlier prompt without checking its governing source. State the governing document paths in your handoff.
+- **Packet A / supplied-package reviewer:** do not read repository materials or the generic project-file checklist. The complete task and current root template are the review inputs. Follow the supplied-package prompt and initial-review guide.
+- **Packet B / Git-aware reviewer:** read the Git-aware guide and access guide, then inspect the assigned application repository and project documentation within the confirmed access boundary.
+- **Packet C / coordinator:** read the handoff guide and the exact operation-specific template. Read project session guidance and history when coordinating that project.
 
-The role-specific instructions above override the generic project-file reading list below. In particular, an independent supplied-package reviewer must not be told to read `NEEDS_REVIEW.md`, project session guidance, status files, handoffs, or other repository materials unless the assignment explicitly changes its role and access profile.
-
-1. The project's `NEEDS_REVIEW.md` first, if it has one. It is the main interface: everything currently waiting on a second opinion.
-2. `projects/<project>/SESSION_GUIDANCE.md`, if it exists. It has that project's paths and rules.
-3. The first screen of the project's `status.md` (header and project state). The planning agent keeps it curated, so read further only if `NEEDS_REVIEW.md` points there or the human asks about overall state.
-4. Individual task files, code or transcripts only when the `NEEDS_REVIEW.md` entry does not give enough to decide. Ask for the specific thing, not "paste the whole session."
-5. **Check handoff files** from other agents: `projects/<project>/handoffs/<agent>/<date>-*-CLOSEOUT.md` (these contain cross-agent context the planning agent may need)
-
----
+The project `NEEDS_REVIEW.md`, `SESSION_GUIDANCE.md`, `status.md`, task histories, and handoffs are not universal reviewer prerequisites. They are coordinator or Git-aware materials only when the assigned operation requires them.
 
 ## What not to do
 
