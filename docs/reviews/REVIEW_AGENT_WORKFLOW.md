@@ -1,7 +1,9 @@
 # Review Agent Workflow
 
-**Applies To**: Any agent performing a review session  
-**Purpose**: Concise review procedure — assignment → evidence → targeted review → disposition
+**Applies To**: General implementation/change review sessions that are not the supplied-package draft-task review defined by `REVIEW_AGENT_GUIDE.md`.  
+**Purpose**: Concise procedure for other review work — assignment → evidence → targeted review → disposition.
+
+**Important:** Initial task-draft reviewers must follow `REVIEW_AGENT_GUIDE.md` and `DRAFT_REVIEW_PROMPT_TEMPLATE.md` instead. Do not apply this document's repository-access, command, commit, or implementation-review procedures to the first supplied-package technical review.
 
 ---
 
