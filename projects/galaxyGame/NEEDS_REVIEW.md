@@ -1771,3 +1771,21 @@ The August 21 user design note is now represented in docs/wiki/engineering/mars_
 3. The investigator must establish full consumer reachability and whether the legacy class is on the required production/compatibility load path, using static evidence within the task's read-only limits.
 4. Any residual eager-load/Zeitwerk issues outside this narrow task must be reported and scoped separately; do not silently expand the investigation.
 **Status**: OPEN — task is ready for a Tracy-authorized, repository-aware read-only dispatch. No dispatch or implementation is yet authorized. At dispatch, record actual local HEAD and working-tree state and finish the required static load-path/consumer analysis. Keep `Decision (Tracy): pending` in the investigation report until Tracy decides.
+
+### 2026-12-21 — Database-backed astronomical reference data — architectural intent for review
+
+**What happened**: Tracy proposed that GalaxyGame investigate retrieving astronomical reference information from suitable external APIs and importing it into GalaxyGame's own database, rather than depending on external services whenever map or spatial views are requested. The local database would hold a validated, normalized reference dataset, and GalaxyGame would expose it through its own read APIs.
+
+**What I already checked**: This is a design direction from discussion only. The existing draft `2026-12-21-HIGH-FEATURE-GALAXY-REFERENCE-DATA-API.md` in the Travel and Transit workstream already investigates external sources and a GalaxyGame read API, but the database-import and synchronization approach should be considered explicitly. No provider, schema, import mechanism, or implementation has been selected.
+
+**What needs a second opinion / owner review**:
+1. Determine whether authoritative external APIs can supply the needed astronomical objects, classifications, constellation membership, coordinates, and related reference information.
+2. Assess whether one provider is sufficient or multiple sources are needed, including coverage, stable identifiers, licensing, attribution, and provider limits.
+3. Consider a repeatable import/synchronization process that validates, normalizes, deduplicates, and records provenance and source-update information in GalaxyGame database tables.
+4. Keep relatively stable astronomical reference data separate from dynamic simulation state (craft positions, missions, assets, and simulated movement) and from any external live data.
+5. Confirm coordinate systems, units, reference frames, and how astronomical constellations differ from GalaxyGame-defined map groupings.
+6. Decide whether the database should be the locally authoritative copy for map/UI reads, with external providers serving as data sources rather than runtime dependencies.
+
+**Desired direction**: GalaxyGame should own and maintain a locally queryable astronomical reference dataset, associate simulation entities with real astronomical entities where appropriate, and serve reference information through its own APIs. This is an architectural intent to investigate, not approval of a particular provider, schema, or implementation.
+
+**Status**: OPEN — retain for later project/architecture review. No implementation or task dispatch is authorized by this entry.
