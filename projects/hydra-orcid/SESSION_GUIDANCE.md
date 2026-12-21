@@ -49,4 +49,4 @@ Follow the shared WVU Hydra application branch workflow documented in `<agent-ta
 - Merge `develop` into `main` only when the integrated changes have passed required testing and are release-ready.
 - Never develop directly on the three long-lived branches.
 
-Do not assume ORCID's branch renames have happened. The agreed intended mapping is existing `main` → `rails5-deprecated`, `rails7_upgrade` → `main`, and `feature/orcid-ruby-and-fedora7-alignment` → `develop`. Inspect refs, ancestry, working-tree state, upstreams, default-branch settings, protection, and CI/deployment references before executing the separately authorized normalization task.
+ORCID's branch normalization has already been completed and verified locally/remotely: the former `main` (Rails 5) is `rails5-deprecated`, the former `rails7_upgrade` is `main`, and the existing `feature/orcid-ruby-and-fedora7-alignment` branch is `develop`. Preserve these branches and histories; do not repeat the normalization. For any future branch operation, inspect refs, ancestry, working-tree state, upstreams, default-branch settings, protection, and CI/deployment references first.
