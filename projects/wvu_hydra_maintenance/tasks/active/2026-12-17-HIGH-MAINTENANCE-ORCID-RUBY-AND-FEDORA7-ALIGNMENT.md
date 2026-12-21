@@ -19,39 +19,24 @@ Agents receive this exact text as the startup contract. Every word matters.
 You are **Implementation Agent**.
 
 Project: ORCID Hydra Head
-Task: <agent-tasks>/projects/wvu_hydra_maintenance/tasks/backlog/current/2026-12-17-HIGH-MAINTENANCE-ORCID-RUBY-AND-FEDORA7-ALIGNMENT.md
+Task: <agent-tasks>/projects/wvu_hydra_maintenance/tasks/active/2026-12-17-HIGH-MAINTENANCE-ORCID-RUBY-AND-FEDORA7-ALIGNMENT.md
 
-STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
+STEP 0 — VERIFY THE EXISTING ACTIVE TASK:
   Run from the agent-tasks repository root.
 
-  1. Inspect the source Git state:
-       git status --short -- projects/wvu_hydra_maintenance/tasks/backlog/current/2026-12-17-HIGH-MAINTENANCE-ORCID-RUBY-AND-FEDORA7-ALIGNMENT.md
-       git ls-files --error-unmatch projects/wvu_hydra_maintenance/tasks/backlog/current/2026-12-17-HIGH-MAINTENANCE-ORCID-RUBY-AND-FEDORA7-ALIGNMENT.md
-     If the source is not tracked, stage the source first:
-       git add projects/wvu_hydra_maintenance/tasks/backlog/current/2026-12-17-HIGH-MAINTENANCE-ORCID-RUBY-AND-FEDORA7-ALIGNMENT.md
-     Preserve all pre-existing changes; do not discard or overwrite them.
-
-  2. Move the task:
-       git mv projects/wvu_hydra_maintenance/tasks/backlog/current/2026-12-17-HIGH-MAINTENANCE-ORCID-RUBY-AND-FEDORA7-ALIGNMENT.md \
-              projects/wvu_hydra_maintenance/tasks/active/2026-12-17-HIGH-MAINTENANCE-ORCID-RUBY-AND-FEDORA7-ALIGNMENT.md
-
-  3. Verify the move:
-       git status --short
+  1. Confirm the canonical task file is present and tracked:
+       git status --short -- projects/wvu_hydra_maintenance/tasks/active/2026-12-17-HIGH-MAINTENANCE-ORCID-RUBY-AND-FEDORA7-ALIGNMENT.md
        git ls-files --error-unmatch projects/wvu_hydra_maintenance/tasks/active/2026-12-17-HIGH-MAINTENANCE-ORCID-RUBY-AND-FEDORA7-ALIGNMENT.md
-       test ! -e projects/wvu_hydra_maintenance/tasks/backlog/current/2026-12-17-HIGH-MAINTENANCE-ORCID-RUBY-AND-FEDORA7-ALIGNMENT.md && test -f projects/wvu_hydra_maintenance/tasks/active/2026-12-17-HIGH-MAINTENANCE-ORCID-RUBY-AND-FEDORA7-ALIGNMENT.md
-     Confirm the source is absent, destination exists, and Git tracks the destination.
 
-  4. Open the active task file and change YAML status from approved to active. Verify the updated status.
+  2. Confirm there is exactly one copy under the shared maintenance task tree:
+       find projects/wvu_hydra_maintenance/tasks -name "2026-12-17-HIGH-MAINTENANCE-ORCID-RUBY-AND-FEDORA7-ALIGNMENT.md"
 
-  5. Record Git-state inspection, any staging command, git mv, verification outputs, and YAML status change in the task handoff or evidence record.
+  3. Preserve all existing modifications and session evidence. Do not move, duplicate, stage, commit, or otherwise alter task lifecycle state as part of this dispatch. Migration into the ORCID project workspace is a separate, history-preserving handoff decision; do not perform it without explicit authorization and owner/session coordination.
 
 LIFECYCLE: draft → backlog (approved) → active → completed
-  - Tracked file: git mv.
-  - New/untracked file: git add the source first, then git mv the source to the destination.
+  - This task is already active. Do not repeat a backlog-to-active move.
   - Never use plain mv or cp for task lifecycle moves.
-  - Never leave stale copies in the source folder.
-  - Verify with: find <agent-tasks>/projects/wvu_hydra_maintenance/tasks -name "2026-12-17-HIGH-MAINTENANCE-ORCID-RUBY-AND-FEDORA7-ALIGNMENT.md"
-    Exactly ONE result should exist.
+  - Never leave stale copies after an explicitly authorized move.
 
 READ FIRST (after Step 0), in this order:
   1. <agent-tasks>/rules/GUARDRAILS.md
@@ -71,21 +56,17 @@ This is the startup contract — every element is required.
 
 Everything else (details, gotchas, acceptance criteria, implementation steps) is in the task sections below.
 
-## ✅ APPROVED STATUS NOTE
+## Current Task State
 
-This task has been reviewed, approved, and promoted from `tasks/backlog/drafts/` to `tasks/backlog/current/`. It is approved for implementation dispatch.
-
-**Current state:** `tasks/backlog/current/` (approved)
-**Next step:** Implementation dispatch → completion → promotion to `tasks/active/` → closeout.
-**Do not implement** until the task is explicitly dispatched per its Agent Dispatch Interface instructions above.
+This task is already dispatched and recorded as `status: active` in `projects/wvu_hydra_maintenance/tasks/active/`. Do not treat it as a draft or approved-backlog item, and do not repeat the promotion or dispatch lifecycle. Continue only within the scope and guardrails below. The task's eventual move into `projects/hydra-orcid/tasks/active/` is a separate tracking-workspace migration and must preserve the existing file, history, owner, and session references; do not duplicate or move it during implementation.
 
 ## Objective
 
 Assess and address the remaining Ruby runtime and Fedora 6.4→7 compatibility blockers in `hydra_orcid` (openreg.lib.wvu.edu), using the completed Folklife runtime-alignment work as the primary, recent working baseline.
 
-ORCID is a hybrid metadata-and-media application. It stores JSON metadata and maintains associated media objects and files through Fedora. Its existing functionality includes media records, main files, and associated image, thumbnail, PDF, audio, and video content.
+ORCID is a metadata-only application. Its scope is metadata records and their JSON representation; media objects, binary files, main files, thumbnails, and image, PDF, audio, or video workflows are not part of this application task.
 
-Preserve and validate this existing architecture while aligning the Ruby runtime and addressing concrete Fedora 6.4-to-7 compatibility issues. Use the completed Folklife implementation as the primary runtime baseline, but do not import Folklife-specific content-processing architecture or dependencies without evidence that ORCID requires them.
+Preserve the existing metadata behavior while aligning the Ruby runtime and addressing concrete Fedora 6.4-to-7 compatibility issues that are actually relevant to ORCID. Use the completed Folklife implementation as the primary runtime baseline for shared runtime/container concerns only; do not import Folklife-specific media, file-processing, or content-processing architecture or dependencies.
 
 ## Guardrails
 
@@ -93,42 +74,29 @@ Preserve and validate this existing architecture while aligning the Ruby runtime
 - Inspect the actual application repository and deployed/runtime evidence. Distinguish checked-in configuration from deployed state; record unknowns rather than guessing.
 - Treat the completed Folklife implementation as the primary technical baseline for this task. Inspect the actual Folklife repository and the work completed yesterday, not merely its task description or older report. Compare ORCID's core runtime and Docker configuration directly against the resulting working files. Reuse/copy the Folklife Dockerfiles and Compose setup wherever applicable; make only ORCID-specific substitutions and document every deviation with evidence. PEC, WVCP, Storer, and Strother are secondary comparison evidence when a specific difference needs checking; do not treat the five applications as interchangeable or assume every one has the same deployment state.
 - Keep Fedora 7 work focused on concrete Fedora 6.4→7 breaking changes present in this application. Do not conduct a generic Fedora 7 compatibility study.
-- Preserve ORCID's existing JSON metadata and associated media functionality.
-- Inspect the actual `Orcid`, `MediaObject`, and `MainFile` models, their associations, storage configuration, and relevant controllers/services/jobs.
-- Establish how JSON imports associate metadata with media objects and how files are stored, retrieved, and presented.
-- Verify the existing image, thumbnail, PDF, audio, and video handling paths. Establish which operations use Fedora and whether any additional services or processing dependencies are involved.
-- Do not assume that ORCID has no binary-file workflow.
-- Do not introduce new Folklife-specific import, extraction, processing, MFCS, or other dependencies unless ORCID's existing architecture demonstrably requires them.
+- Preserve ORCID's existing metadata-only behavior and JSON metadata representation.
+- Inspect the actual ORCID metadata models, metadata associations, import paths, controllers, services, and jobs relevant to metadata ingestion, persistence, retrieval, and presentation.
+- Do not add or retain media-object, main-file, binary-storage, thumbnail, image, PDF, audio, or video investigation or acceptance scope; these are not ORCID requirements.
+- Do not introduce Folklife-specific media, import, extraction, processing, MFCS, or other dependencies.
 - Keep changes limited to preserving existing functionality and resolving verified runtime/Fedora compatibility issues.
 - Reuse the working Folklife Docker/Compose foundation rather than redesigning it. Keep only necessary ORCID-specific differences, and do not assume ORCID must adopt PostgreSQL or other application architecture.
 - No production changes, deployment, destructive data operations, branch changes, commits, or pushes without explicit authorization.
 - Do not repeat the completed broad Hydra application inventory. This task is limited to the named application.
 
-## Application-Specific Note: Active-Fedora Gem Tracking Strategy
+## Application-Specific Note: Active-Fedora Gem Tracking Strategy — Resolved Decision
 
-**ORCID tracks the live Samvera branch; other WVU Hydra applications use the WVU-preserved snapshot:**
+The accepted strategy is intentional and must not be reopened as an unresolved design investigation:
 
-- **ORCID:** `github.com/samvera/active_fedora.git` branch `fedora6-cjcolvar-rebase` (tracks upstream Samvera repository)
-- **Other WVU Hydra applications, including Folklife:** `wvulibraries/active_fedora` fork, commit `9b5352009407a6254b9e3db408d2c9554efeaf55` (preserved snapshot of the same Samvera branch after it was merged and deleted upstream)
+- **ORCID:** tracks the live Samvera repository, `github.com/samvera/active_fedora.git`, branch `fedora6-cjcolvar-rebase`.
+- **Other WVU Hydra applications, including Folklife:** use the WVU-preserved `wvulibraries/active_fedora` snapshot at commit `9b5352009407a6254b9e3db408d2c9554efeaf55`, preserving the same Samvera branch after it was merged and deleted upstream.
 
-**Investigation required:**
-
-1. Confirm whether ORCID's reliance on the live Samvera branch (versus the WVU-preserved fork) is intentional.
-2. Determine whether the two sources have diverged since the WVU fork snapshot was created. If Samvera's branch has received Fedora 7 compatibility updates beyond the snapshot, verify whether the WVU fork should be updated for consistency.
-3. Document the tracking strategy decision and any maintenance implications in the implementation handoff.
-4. Do not automatically migrate ORCID's gem source; validate that the upstream branch remains compatible and maintained before making a change decision.
+This is a known difference in dependency tracking, not a requirement to migrate ORCID to the WVU fork. Preserve ORCID's existing source unless direct implementation evidence identifies a concrete Fedora 7 blocker. Do not spend task scope re-deciding whether the strategy is intentional or synchronizing the fork. At closeout, record the actual Gemfile source/ref and any concrete compatibility issue encountered; any proposed source change requires separate evidence and approval.
 
 ## Required investigation and work
 
-1. Establish the repository baseline: default/working branch, commit, Ruby and Rails versions, Gemfile/lockfile state, Docker images, Compose configuration, Fedora/Solr versions, and relevant deployment configuration.
-2. Inspect the existing metadata-to-media relationship and trace representative paths through:
-   - JSON metadata ingestion and association with media objects.
-   - Main-file creation and Fedora persistence.
-   - Retrieval and delivery of associated files.
-   - Image and thumbnail handling.
-   - PDF, audio, and video handling where supported by the existing application.
-   Document the actual paths, relevant models/services, Fedora interactions, and any external dependencies. Distinguish confirmed behavior from unverified or unavailable runtime behavior.
-3. Investigate the active-fedora gem tracking strategy: determine whether ORCID's reliance on the live Samvera branch (versus the WVU-preserved fork used by other applications) is intentional, and verify whether upstream changes (particularly Fedora 7 compatibility updates) exist beyond the WVU snapshot. Document the decision and any maintenance implications.
+1. Establish the repository baseline: default/working branch, commit, Ruby and Rails versions, Gemfile/lockfile state, Docker images, Compose configuration, Fedora/Solr versions, and relevant deployment configuration. Ruby 3.3.5 has been reported as verified on both `main` and `develop`; record the exact evidence/commands and confirm that runtime alignment work has not yet begun. Treat Ruby 3.3.5 as the starting baseline, not as an implemented upgrade.
+2. Inspect ORCID's metadata-only behavior. Trace JSON metadata ingestion, validation, persistence, retrieval, and presentation through the actual metadata models, controllers, services, and jobs. Document relevant Fedora interactions and external dependencies only where they are part of metadata behavior. Distinguish confirmed behavior from unverified or unavailable runtime behavior. Do not investigate media or binary-file workflows.
+3. Preserve the accepted ActiveFedora tracking decision stated above. Verify the actual Gemfile source/ref as part of baseline capture and note any concrete compatibility blocker if encountered; do not reopen the tracking-strategy decision or plan a source migration absent a separate approved change.
 4. Perform a direct, file-by-file comparison with the completed Folklife implementation from yesterday. Inspect the actual current `hydra_folklife` and `hydra_orcid` repositories. Compare core Ruby and Rails versions, `Gemfile`, `Gemfile.lock`, `Dockerfile`, `Dockerfile.dev`, and the exact development/production local Compose files. Record exact paths and relevant version/configuration differences.
 5. Use Folklife's working Dockerfiles and Compose setup as the copy/reuse baseline. Determine which files can be copied directly and which require only ORCID-specific substitutions (service/container names, ports, database settings, mounts, environment, and application-specific commands as applicable). Avoid redesigning the working setup. Any deviation from Folklife must be tied to a verified ORCID requirement; do not add unnecessary services or dependencies.
 6. Extract the concrete Fedora 7 changes and gotchas encountered and resolved in yesterday's Folklife work. Check ORCID for the same conditions, including Fedora image/runtime selection, service networking/name resolution, authentication and client behavior, startup/readiness, and any relevant API/configuration differences. Apply only the changes that are applicable to ORCID; clearly distinguish shared Fedora 7 requirements from Folklife-specific import behavior.
@@ -139,25 +107,22 @@ Preserve and validate this existing architecture while aligning the Ruby runtime
 
 ## Acceptance criteria
 
-- ORCID's hybrid metadata-and-media architecture is documented from actual application code and runtime evidence.
-- JSON metadata ingestion and persistence are validated.
-- Metadata-to-media associations are validated.
-- Main-file storage and retrieval through Fedora are tested.
-- Representative existing media functionality is tested, including applicable image/thumbnail, PDF, audio, and video paths.
-- Any media functionality that cannot be tested locally is explicitly identified, with the required deployment validation documented.
-- No existing media functionality is inadvertently removed or broken.
+- ORCID's metadata-only scope is confirmed against actual application code; no media or binary-file workflow is included in this task.
+- JSON metadata ingestion, validation, persistence, retrieval, and presentation paths are documented, and targeted metadata operations are validated.
+- Fedora connectivity and any Fedora-backed metadata persistence behavior relevant to ORCID are tested.
+- No media-object, main-file, binary-storage, thumbnail, image, PDF, audio, or video acceptance criterion is included.
 - No unnecessary Folklife-specific services, dependencies, mounts, or processing workflows are introduced.
 - Retain the existing Ruby, Rails, Docker, Compose, Fedora, ActiveFedora, Solr, and deployment acceptance criteria.
 
 - The current repository and deployed runtime baselines are recorded with evidence.
-- The active-fedora gem tracking strategy (live Samvera branch versus WVU-preserved fork) is investigated and documented, including whether upstream changes beyond the WVU snapshot are relevant to Fedora 7 compatibility.
+- ORCID's existing ActiveFedora source/ref is recorded and preserved in accordance with the accepted live Samvera branch strategy. A source change is out of scope unless a concrete Fedora 7 blocker is demonstrated and separately approved.
 - The task includes an evidence-backed, direct comparison of ORCID with yesterday's completed Folklife implementation, covering Ruby/Rails, Gemfile/lockfile, Dockerfiles, and development/production local Compose configuration, with exact paths and relevant versions recorded.
 - Folklife's Dockerfiles and Compose setup are reused/copied wherever applicable; every ORCID-specific substitution or deviation is identified and justified. No unnecessary service, package, dependency, mount, or architecture is introduced.
 - Fedora 7 changes and gotchas discovered and resolved during the Folklife work are checked against ORCID. Shared applicable corrections are reused; Folklife-only behavior is excluded.
 - The Ruby target and any required changes are justified against ORCID's own dependency graph and the working Folklife baseline; secondary reference applications are used only for specific comparisons.
 - Every Fedora 6.4→7 incompatibility addressed is tied to a verified application-specific cause; unresolved items are explicitly listed.
 - ORCID's actual database architecture and deployment configuration are established; assumptions imported from other applications are explicitly flagged as such.
-- Targeted container tests/smoke checks cover application boot, Fedora connectivity, JSON metadata operations, media object associations, and catalog/search behavior affected by the change, to the extent the local environment supports them.
+- Targeted container tests/smoke checks cover application boot, Fedora connectivity, JSON metadata operations, and catalog/search behavior affected by the change, to the extent the local environment supports them. Do not include media-object association tests.
 - Results and any deployment-only validation still required are documented.
 
 - All changes remain limited to this application and the approved runtime/Fedora compatibility scope.
@@ -185,10 +150,14 @@ These are reference applications, not a claim that all five have identical or fu
 - ACDA is a separate architectural workstream (PostgreSQL-based); do not apply ACDA patterns to ORCID without explicit justification.
 - No dependency on changing the five reference applications or the WVU-preserved active-fedora fork unless unresolved Fedora 7 compatibility requires it.
 
-## 📝 HUMAN DRAFT REVIEW CHECKLIST (Completed by Final Checker)
+## 📝 HUMAN TASK-SPECIFICATION REVIEW CHECKLIST (Re-review Required)
 
-- [x] Scope is limited to the named application and its verified runtime/Fedora blockers. — PASS: Task scoped to `hydra_orcid` only. Explicit exclusions prevent scope creep (Folklife-specific architecture, ACDA patterns, USSWV findings, reference applications).
-- [x] Acceptance criteria are measurable and testable. — PASS: 16 specific verifiable requirements covering Fedora connectivity, media testing, dependency tracking, handoff deliverables, deployment boundaries. Each criterion is either directly testable or requires explicit documentation.
-- [x] Application baseline and deployment evidence requirements are clear. — PASS: Investigation step 1 requires commit, Ruby/Rails versions, Gemfile/lockfile, Docker images, Compose config, Fedora/Solr versions. Step 8 requires actual database architecture from repository/runtime evidence.
-- [x] No overlap with an existing active task. — PASS: No active ORCID or USSWV tasks exist. Working tree clean. Only active WVU task is Folklife (`projects/hydra_folklife/tasks/active/2026-12-14-HIGH-MAINTENANCE-RUBY-UPGRADE-AND-RUNTIME-ALIGNMENT.md`), which serves as baseline, not overlap.
-- [x] Independent reviewer disposition is GO. — PASS: Task iterated through review corrections (commits bd32a769, be56ca8f, 42e02f4b, edc35634, 18b41b0d). Folklife baseline committed and available. No unresolved review issues.
+The previous checklist disposition is stale: it described media scope that does not belong to ORCID, asserted a clean working tree and no overlapping active task without current evidence, and marked all items passed before the current corrections were incorporated. Do not carry forward the former PASS/GO claims. Re-run the independent specification review after these corrections; this checklist does not report implementation/runtime test results.
+
+- [ ] Scope is limited to metadata-only ORCID runtime/Fedora maintenance; no media/binary workflow remains.
+- [ ] Acceptance criteria are measurable and testable for metadata-only behavior.
+- [ ] Baseline accurately records Ruby 3.3.5 on `main` and `develop` as the starting state, with direct evidence captured; runtime alignment is not represented as started or completed.
+- [ ] ActiveFedora's accepted live Samvera branch strategy is stated as resolved, not an open investigation.
+- [ ] Task status, canonical path, dispatch path, and lifecycle instructions consistently identify the task as already active.
+- [ ] No claim about working-tree cleanliness, absence of overlap, runtime validation, or implementation completion is made without fresh evidence.
+- [ ] Independent reviewers have re-reviewed this corrected specification and their actual dispositions are recorded.
