@@ -28,6 +28,12 @@ A standalone, SimEarth-inspired planetary macro-simulation game focused on inter
 
 New tasks begin in `tasks/backlog/drafts/` with `status: draft`, undergo independent review and human final review, and are promoted only through the canonical final-pass gate. Approved tasks remain in backlog until explicitly dispatched.
 
+## Initial inspection findings
+
+A read-only source review has now covered the principal simulation services, tick orchestration, telemetry path, selected models, and focused RSpec files. It identified candidate correctness and architecture issues that need human review and targeted runtime verification before implementation is planned. These are not yet recorded as confirmed runtime failures because no local commands or tests have been run.
+
+The repository also contains generated runtime/cache artifacts despite ignore patterns, and the project documentation entry point is incomplete. The project owner has confirmed that committed environment/key values are placeholders; no credential rotation or history rewrite is currently indicated.
+
 ## Next action
 
-Complete a focused, evidence-based baseline assessment of the existing prototype: map implemented subsystems, compare documentation with code, inspect test coverage and obvious correctness risks, identify unverified behavior, and report findings before proposing implementation tasks.
+Review the code-level findings with the project owner, then decide which bounded diagnostic or corrective task should be drafted first. Do not dispatch implementation until the draft has passed the required review and promotion gates.
