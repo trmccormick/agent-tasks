@@ -12,6 +12,7 @@
 Finalize and promote this already-reviewed task.
 
 EXACT TASK FILENAME: [EXACT_TASK_FILENAME.md]
+The task filename, task contents, project/repository, review history, and human final-pass request must all identify this same work item. Verify that every required review report actually names this exact task filename and the revision it reviewed. A report whose prompt or evaluation criteria concerned another task/workstream is mis-scoped: retain it as an audit artifact, do not count it as review coverage, and do not use it to satisfy a required review gate. If the target identity, task purpose, required review coverage, or human authorization is inconsistent or uncertain, STOP and ask Tracy; do not promote.
 Verify that the file at the stated Task path has this exact basename, including the .md extension. If the filename and path do not match, stop and report the mismatch; do not promote a different task.
 
 Read the task and follow the canonical review/readiness and promotion instructions in:
