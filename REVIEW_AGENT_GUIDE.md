@@ -93,7 +93,7 @@ Read TASK_TEMPLATE.md and compare every required section against the draft task 
   - Lifecycle rules (backlog → active → completed) documented
   - Summaries path specified
   - Synthesis contract included
-  - No unintended bracketed placeholders remain in the block. Inspect the complete supplied dispatch block for placeholders; if shell access to the supplied file is available, run the documented `grep -nE` check and include its raw output. Otherwise quote every matching line from the supplied text and state that the check was performed by inspection. Expected: exactly one line, the "One allowed substitution" sentence at the head of the block. Any other line is a FAIL (a leftover `[FILL IN]` means the fill pass was skipped). Only `<agent-tasks>` may remain until dispatch.
+  - No unintended bracketed placeholders remain in the block. Inspect the complete supplied dispatch block directly and quote any matching lines. Expected: exactly one line, the "One allowed substitution" sentence at the head of the block. Any other line is a FAIL (a leftover `[FILL IN]` means the fill pass was skipped). Only `<agent-tasks>` may remain until dispatch. Expected: exactly one line, the "One allowed substitution" sentence at the head of the block. Any other line is a FAIL (a leftover `[FILL IN]` means the fill pass was skipped). Only `<agent-tasks>` may remain until dispatch.
   - READ FIRST lists `rules/GUARDRAILS.md`, the project's `README.md` and `SESSION_GUIDANCE.md` (if the project has one), then the task file. A task drafted before 2026-11-05 that still has the earlier one-line READ FIRST passes this item; a new draft must use the current block
 - **Task Readiness Checklist** section present
 
@@ -108,7 +108,7 @@ Assess all applicable areas using the task and supplied materials. Clearly disti
 
 - **Acceptance criteria:** Are they clear, measurable, specific, and verifiable?
 - **Task scope:** Is the task appropriately bounded? Does it imply unapproved scope or conflict with other work explicitly described in the supplied materials?
-- **Dependencies:** Are prerequisites and known blocked/blocks relationships identified? Mark anything that cannot be verified from supplied materials.
+- **Dependencies:** Are stated prerequisites and sequencing clear? Identify dependencies that are omitted or internally inconsistent in the supplied task.
 - **Technical and architectural reasonableness:** Does the proposed approach make sense based on your expertise and supplied context? Identify assumptions or material claims that should be checked in the later project-validation stage.
 - **Contradictions:** Do task instructions, gotchas, acceptance criteria, permissions, test requirements, and closeout steps agree?
 - **References:** Are references described clearly enough for the implementation agent, and are references within the task internally consistent? Do not attempt to verify whether project files or paths exist.
