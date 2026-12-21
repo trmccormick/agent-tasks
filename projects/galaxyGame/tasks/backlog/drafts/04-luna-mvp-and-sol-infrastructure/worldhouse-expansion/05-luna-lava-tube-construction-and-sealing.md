@@ -1,6 +1,7 @@
 ---
 date: 2026-12-07
 status: draft
+review_state: final_consolidated
 priority: MEDIUM
 type: planning
 project: GalaxyGame
@@ -8,7 +9,7 @@ project: GalaxyGame
 
 # Plan Construction, Sealing, and Pressure Validation of the Marius Hills Lava Tube
 
-**Status:** Draft — planning only; not approved for promotion or dispatch.
+**Status:** Final consolidated planning specification. It is not awaiting another independent draft-review round. Implementation and mission changes remain subject to Tracy's dispatch authorization.
 
 ## Objective
 
@@ -27,6 +28,10 @@ Use the uploaded v1 mission packages as historical design inputs, not as automat
 - **Mars Settlement** — especially `mars_genesis_phase4_worldhouse_construction.json`. It separates structural framework, panel/enclosure installation, seal-integrity testing, and subsequent pressurization. Its Valles Marineris scale, canyon-spanning dual-panel arrangement, material quantities, pressure values, atmospheric recipe, and construction durations are Mars-specific historical proposals; do not copy them into the lunar lava-tube design.
 
 Record which source elements are reusable, location-specific, inconsistent with current wiki intent, or unsupported by current code/data.
+
+## AccessPoint architecture prerequisite
+
+Use the feature/structure boundary established in `2026-12-20-HIGH-ARCHITECTURE-ACCESS-POINT-AND-LAVA-TUBE-LIFECYCLE.md` and the active Worldhouse Engineering wiki. Natural openings are `CelestialBodies::Features::AccessPoint` records; airlocks, seals, hangars, connector tunnels, supports, and other engineered hardware are structures associated with the relevant feature. Construction operations belong to jobs/services. Do not use or preserve the legacy `Structures::AccessPoint` / `conversion_status` model. Complete that code migration before implementing construction consumers that depend on it. This is a development-stage code/schema migration; there is no persisted production data to convert or backfill. Reconcile only actual development fixtures, seeds, and operational-data references found.
 
 ## Established design constraints
 
