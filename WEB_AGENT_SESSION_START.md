@@ -130,9 +130,11 @@ Pick the delivery method from the kind of change, say in one line which you chos
 
 | Kind of change | How you deliver it |
 |---|---|
-| A new file, or a whole file replaced | One finished file. The human clicks download, so it lands in `~/Downloads`. The implementation-agent prompt moves it (`mv`, not copy) from `~/Downloads/<exact file name>` to its exact repo path, unchanged, and stops and reports if the file is not there. The human diffs it against the local copy, then commits. Full rule: `rules/WEB_AGENT_HANDOFF.md`. |
-| A small edit to one file | The exact command or the exact text to paste. One at a time, then the human checks `git diff --stat`. |
-| Edits that span several files, or need the repo read, a test run or a command on the project machine first | A prompt for an implementation agent. Review its pasted diff before anything is committed. |
+| A file change in a personal GitHub repository owned by `trmccormick`, using ChatGPT with its connected GitHub integration | If Tracy requests the exact file change, update/create the file directly through GitHub. Do not make Tracy download a file, run a terminal command, or route a simple repository-documentation edit through an implementation agent. The API write creates a commit; follow GUARDRAILS Rule 26 and report/verify the commit and exact path. |
+| A file change in a WVU/Samvera or other organization-owned repository, or a session without direct GitHub write capability | Use the appropriate authorized workflow and hand-off. Do not infer write permission from read access. |
+| A new file or whole-file replacement that must be applied to a local working tree | Deliver the finished file and use the implementation-agent/download hand-off below. |
+| A small local working-tree edit | Give the exact command or exact text to apply, one change at a time; have the human check `git diff --stat`. |
+| Edits requiring local repo state, tests, Docker, or project-machine commands | Prepare a prompt for an implementation agent. Review its evidence/diff before any commit or push. |
 
 ### Temporary files on the human's machine
 
@@ -153,7 +155,7 @@ Before drafting a task, check: does it change one file, with no change to behavi
 - If a one-file change needs a second round of corrections, stop. Do not keep revising a task file; deliver the file or the exact text.
 - A task file is for work that touches several files, behavior, data, containers or security, or that must carry on in another session.
 
-Approval does not change: the human approves, commits and pushes.
+Approval does not change: for ordinary local/shell workflows, the human approves, commits and pushes. The explicit ChatGPT personal-GitHub file-write exception is defined by GUARDRAILS Rule 26; do not apply that exception to organization-owned repositories.
 
 **No scripts.** Do not hand the human a bash or Python script that edits several files. It hides each change and runs code that was not reviewed. Give a script only when the human asks for one.
 
