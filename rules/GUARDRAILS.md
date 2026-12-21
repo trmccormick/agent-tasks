@@ -1,5 +1,5 @@
 # Operational Guardrails
-**Last Updated**: 2026-12-17
+**Last Updated**: 2026-12-20
 **Maintained By**: Session Strategist (Claude)
 
 > Read before every task. These rules are non-negotiable.
@@ -29,137 +29,71 @@
 
 ## Core Execution Rules
 
-### Rule 1 — Containerized Development Commands
+### Rule 1 — Project-Defined Execution Environments
 
-When a project's guidance requires commands to run in Docker, execute them inside the designated container, never directly on the host. Use the container name and working-directory/environment conventions documented in that project's `SESSION_GUIDANCE.md`.
+Use the execution environment required by the selected task and the project's current `SESSION_GUIDANCE.md`. Do not assume that commands belong on the host, in a container, on a remote machine, or in a particular IDE/runtime. If project guidance requires a designated environment, run the command there rather than substituting another environment.
 
-Generic command form:
+The project guide owns environment-specific command syntax, service/container names, working directories, environment variables, and exceptions. Do not copy those details into this cross-project file.
 
-```bash
-docker exec -it <container-name> bash -c '<project-approved command>'
-```
+### Rule 1a — Execution-Environment Lifecycle Safety
 
-Use direct container execution (`docker exec -it <container-name>`) rather than `docker compose exec`, unless the project's current guidance explicitly requires a different method. Do not assume every project uses a container named `web`, the same working directory, or the same environment-variable prefix. Project-specific container names, paths, command examples, and exceptions belong in that project's `SESSION_GUIDANCE.md`.
+Do not start, stop, restart, rebuild, recreate, or tear down a project's containers, services, environments, or persistent volumes unless the selected task or an explicit human instruction authorizes that operation. These actions can disrupt shared development environments and other active sessions.
 
-Never run Rails, RSpec, or other tools inside the container-required toolchain directly on the host. The project guide/task determines which commands must be containerized (for example, `bundle`, `rails`, `rake`, `rspec`, `node`, or asset tooling).
+If an operation fails, use only the read-only diagnostics permitted by the project's guidance. Do not attempt lifecycle changes as an improvised fix; report the failure and evidence to the human.
 
-### Rule 1a — Container Lifecycle Safety
+Read-only status and log commands are permitted when they do not change environment or application state and are allowed by the project's guidance.
 
-Do not start, stop, restart, rebuild, recreate, or tear down a project's containers or volumes unless the selected task or an explicit human instruction authorizes that operation. These actions can disrupt shared development environments and other active sessions.
+### Rule 2 — Schema and Data Migrations
 
-If a container command fails, use only the read-only diagnostics permitted by the project's guidance. Do not attempt lifecycle changes as an improvised fix; report the failure and evidence to the human.
+Create, modify, or run schema/data migrations only when they are within the selected task's scope and authorization. Follow the project's documented migration-generation and execution workflow; do not assume a framework, generator, command, environment, or sequencing convention.
 
-Read-only status and log commands (for example, `docker ps`, `docker logs`, or the project's documented Compose status/log commands) are permitted when they do not change container state.
+If a migration becomes necessary but is outside the selected task's scope or authorization, stop and report it before proceeding. Project-specific migration procedures belong in the project's `SESSION_GUIDANCE.md` and task instructions.
 
-### Rule 2 — Database Migrations
+### Rule 3 — Targeted Test Execution
 
-For Rails projects, generate migration files with the Rails migration generator in the project's designated container; do not hand-author timestamped migration files unless the task or human explicitly authorizes that exception. Use the container name, working directory, and environment setup from the project's `SESSION_GUIDANCE.md`.
+Agents should run tests targeted to the behavior changed by the task. Do not run a full test suite, broad test selection, or background test process unless the task or an explicit human instruction authorizes it.
 
-Generic command shape:
+If full-suite or broader validation is needed but is not authorized, stop and ask the human. Follow the project's documented test commands, environment, selection conventions, and any quarantine or sequencing policy.
 
-```bash
-docker exec -it <container-name> bash -c '<project-approved Rails migration generator command>'
-```
+### Rule 3a — Mandatory Test Preflight
 
-A migration may require project-specific sequencing, environment, or verification. Follow the task and project guidance. If a migration becomes necessary but is outside the selected task's scope or authorization, stop and report it before proceeding.
-
----
-### Rule 3 — RSpec Execution: AGENTS MUST NEVER RUN FULL SUITES
-
-**CRITICAL**: Agents execute ONLY targeted specs for the feature/service being implemented. Never run the full RSpec suite (for example, `bundle exec rspec` with no file argument) during feature work.
-
-**Why**: Full-suite runs can consume substantial time and output, interfere with concurrent work, and may be reserved for human-directed or batch validation.
-
-**What agents CAN run** (targeted only):
-- `rspec path/to/a_specific_spec_file_spec.rb` (single spec file)
-- `rspec path/to/a_specific_spec_directory/` (a targeted spec directory, when appropriate)
-- `rspec path/to/a_specific_spec_file_spec.rb:42` (a specific example/line)
-
-**What agents CANNOT run**:
-- `rspec` (full suite — FORBIDDEN)
-- Full-suite runs redirected to a file (FORBIDDEN)
-- Background RSpec processes (FORBIDDEN)
-- Broad exclusion-pattern runs spanning multiple services (FORBIDDEN)
-
-**If the human wants a full run**: They will ask explicitly and provide exact instructions. Use the project's documented log location when reviewing an existing run; log paths and full-suite procedures are project-specific and belong in `SESSION_GUIDANCE.md`.
-
-If you encounter a need for full-suite validation, STOP and escalate to the human.
-
-### Rule 3a — MANDATORY PRE-EXECUTION CHECK (CRITICAL INCIDENT PREVENTION)
-**Before running ANY RSpec command, you MUST explicitly perform this check and state the result:**
+Before running a test command, explicitly identify:
 
 ```
-✅ PRE-RSPEC EXECUTION CHECK:
-- Command: [EXACT command you are about to run]
-- Scope: [single file | directory | specific line]
-- Targeted: YES | NO
-- File path: [path to spec file]
-- NOT a full suite: YES | NO
+TEST EXECUTION CHECK:
+- Exact command:
+- Scope: [specific test | file | focused directory | full suite]
+- Targeted to this task: YES | NO
+- Execution environment:
+- Full suite: YES | NO
+- Authorized by task/project guidance/human: YES | NO
 - Ready to execute: YES | NO
 ```
 
-**If ANY answer is NO or unclear, STOP and ask the human before proceeding.**
+If the command is broad, its scope is unclear, or authorization is missing, stop and ask the human before proceeding. Never disguise a full-suite run by redirecting its output, running it in the background, or using broad exclusion patterns.
 
-**Example of REQUIRED output BEFORE executing the command:**
-```
-✅ PRE-RSPEC EXECUTION CHECK:
-- Command: docker exec -it <container-name> bash -c '<project-approved targeted RSpec command>'
-- Scope: single file
-- Targeted: YES
-- File path: path/to/a_specific_spec_file_spec.rb
-- NOT a full suite: YES
-- Ready to execute: YES
-```
+### Rule 7 — Test Output and Evidence
 
-**Critical Incident Prevention Rule**: If you are about to run a command that looks like a full suite (no file argument, `--exclude-pattern`, background process `&`, output redirect to file), STOP immediately. State what you almost did, why it would violate Rule 3, and ask the human for permission before proceeding. Do not assume you have permission.
+Preserve the relevant failure messages, stack traces, and test summary when reporting test results. Do not truncate or summarize away evidence needed to diagnose a failure unless explicitly asked. For large outputs, use the project's documented logging/capture approach; do not assume a particular path, command, or test framework.
+
+Never claim a test passed or failed unless the result was observed in the current session or supplied as evidence. Distinguish direct execution from analysis of pasted output or another agent's report under Rule 20a.
 
 ---
 
-### Rule 7 — RSpec Output
-- All failure messages verbatim
-- Full stack traces
-- Summary line (X examples, Y failures, Z pending)
-Never summarize or truncate RSpec output unless explicitly told to.
-For large suites redirect to a log file:
-```bash
-docker exec -it web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec [spec] 2>&1 | tee /tmp/rspec_output.log && tail -30 /tmp/rspec_output.log'
-```
-
-### Rule 10 — Host vs. Container Path Prefixes
+### Rule 10 — Execution-Context Path Awareness
 **Applies to all agents on all projects.**
 
-Any project using Docker volume mounts will have paths that look different
-depending on where a command runs — the same file can appear at one prefix
-on the host and a different prefix inside a container. Neither prefix is
-"wrong"; they're relative to different vantage points, and mixing them in
-the same command, or citing one context's path while running in the other,
-is a common agent error (and a specific source of confusion when a
-project's `docker-compose.yml` mounts a data directory into the container
-under a DIFFERENT name than it has on the host — see below).
+A file may appear at different paths depending on whether a command runs on the host, inside a container, on a remote machine, or in a restricted workspace. Do not assume that one path convention applies everywhere.
 
-**Before citing or acting on any file path:**
-1. Confirm which context you're actually in — a host shell, or
-   `docker exec`/`docker compose exec` into a specific container.
-2. Check that project's path-mapping reference (each project's own
-   `SESSION_GUIDANCE.md` in `projects/<project>/`) for its actual
-   host↔container mount table before assuming a path is missing.
-3. Use that context's prefix consistently for the rest of the command —
-   don't blend host-relative and container-relative segments.
-4. Task files generally use container paths for commands (matching the
-   working directory a command actually executes in) and host paths for
-   git operations (since git runs on the host regardless of container
-   state) — check the specific project's convention if unsure.
+**Before citing or acting on a file path:**
+1. Confirm the execution context in which the command or file operation will run.
+2. Check the selected project's `SESSION_GUIDANCE.md` for any documented path mappings, mounts, remote locations, or workspace boundaries.
+3. Use paths valid in that context consistently; do not mix host, container, and remote prefixes.
+4. Confirm which context runs Git operations and use paths valid there.
 
-**If a search/grep/find comes back empty**, consider whether you're
-searching the wrong prefix for your current context before concluding a
-file doesn't exist.
+If a search or file lookup returns no result, verify that you searched the correct execution context and path before concluding that the file is missing.
 
-**Why this matters**: agents that assume one universal path convention
-report real files as missing, producing incorrect STATUS SYNTHESIS reports
-and wasted implementation cycles. This has happened on multiple projects —
-the fix is checking context each time, not memorizing one project's
-specific mapping into general habit.
-
+Project-specific path maps, mount tables, and command examples belong in the applicable project's `SESSION_GUIDANCE.md`, not in this cross-project file.
 ---
 
 ## Documentation Rules
@@ -333,10 +267,9 @@ Do not place one project's financial constants, domain assumptions, or calculati
 
 ## Safety Rules
 
-### Rule 16 — No Parallel RSpec Runners
-Only ONE implementation agent runs RSpec at a time.
-Task creation, documentation, and research can run in parallel.
-Implementation cannot.
+### Rule 16 — No Parallel Test Runners
+Only ONE implementation agent runs the project's tests at a time unless the human or project guidance explicitly authorizes parallel execution.
+Task creation, documentation, and research can run in parallel when their work is otherwise independent.
 
 ### Rule 17 — Project-Defined Synthesis Gates
 
