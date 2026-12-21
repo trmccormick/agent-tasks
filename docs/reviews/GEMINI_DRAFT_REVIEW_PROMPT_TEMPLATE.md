@@ -17,10 +17,10 @@ If the prompt mixes workstreams, names one task but supplies review criteria for
 
 1. **Activate the installed skill in the assigned Gemini session.** The first instruction in every populated prompt must explicitly tell Gemini to activate `draft-task-review` and perform the assigned review. Immediately after that instruction, prominently state the exact draft-task filename, including its full date/priority/type/descriptive name and `.md` extension. Require Gemini to confirm that the attached/pasted task has that exact filename before reviewing; if it differs or cannot be confirmed, Gemini must STOP and ask which artifact is intended.
 2. **Load the skill entry point and every mandatory reference.** Gemini must report what it actually loaded in that session. Do not infer successful activation from prior sessions or from the presence of a skill name in this prompt.
-3. **Apply the two shared review standards.** Assess both (a) compliance with the current task template and required workflow structure, and (b) whether the task is technically sound, reasonable, complete, feasible, and appropriately scoped using your own knowledge and expertise. Do not treat these as separate reviewer roles or omit either standard. The complete task and current root `TASK_TEMPLATE.md` are both required review inputs. The current template must be available as an actual attachment or as a directly accessible, confirmed-current Project reference; a skill-bundled copy alone is not a substitute. Use the skill's bundled workflow references for skill preflight and procedural assistance.
-4. **Handle reference availability transparently.** If a confirmed-current Project copy of root `TASK_TEMPLATE.md` is accessible, use it and report how it was confirmed current. Otherwise the coordinator must attach the current root `TASK_TEMPLATE.md`. If neither is available, STOP because template compliance cannot be assessed. If the Project-saved `REVIEW_AGENT_GUIDE.md` is unavailable, disclose that limitation and use the review procedure in this prompt plus the skill's bundled guidance as procedural aids; that guide is not an additional required artifact for supplied-package-only review. Stop if the skill or a mandatory bundled skill reference cannot be loaded, or if the complete task draft is missing/incomplete.
+3. **Apply the two shared review standards.** Assess both (a) compliance with the supplied current root `TASK_TEMPLATE.md` and required workflow structure, and (b) whether the task is technically sound, reasonable, complete, feasible, and appropriately scoped using your own knowledge and expertise. Do not treat these as separate reviewer roles or omit either standard. The complete task and current root `TASK_TEMPLATE.md` must both be supplied as review inputs. A skill-bundled copy may help explain the review procedure, but it does not replace the supplied current template.
+4. **Handle reference availability transparently.** The coordinator must supply the current root `TASK_TEMPLATE.md` as an attachment or complete text. If it is missing, STOP because template compliance cannot be assessed. Load the skill's mandatory bundled references and report what was actually loaded. The supplied-package reviewer does not need Project-saved copies, repository access, or live project files. Stop if the skill or a mandatory bundled skill reference cannot be loaded, or if the complete task draft is missing/incomplete.
 5. **The complete task draft MUST actually be supplied to Gemini.** A filename or path alone does not provide the task contents. Before sending the populated prompt, attach the exact revised task file or include its complete text in the prompt. If neither is present, Gemini must STOP. Do not expect Gemini to retrieve a task from a path alone. Prior review reports and a revision summary are supplemental review history, not substitutes for the task itself.
-6. **Avoid duplicate attachments only when the current source is confirmed available.** Do not reattach `TASK_TEMPLATE.md` when a confirmed-current Project copy is directly accessible; otherwise attach the current root template. The skill-bundled template alone does not satisfy this requirement. Attach the complete task draft and assignment-specific review history needed for this review.
+6. **Supply the complete review package.** Attach the complete task draft and the current root `TASK_TEMPLATE.md`. Add prior reports and the finding-by-finding revision summary only when this is a re-review. Do not substitute skill-bundled material for the current root template.
 7. **Follow the established reviewer sequence and first-GO stop rule.** For non-WVU/Samvera projects, Gemini follows Perplexity. For WVU/Samvera projects, Gemini follows Copilot and Perplexity. All reviewers apply both shared standards; the sequence is a review order, not a division of responsibilities. Dispatch Gemini only if the preceding reviewer has not issued GO after the applicable revision/re-check. The first independent GO ends the initial draft-review cycle; do not dispatch later reviewers or require unanimous GO unless the human explicitly requests additional coverage. The coordinator must include preceding report(s) and a revision summary when reconciliation is requested. Do not infer that Copilot belongs in a non-WVU/Samvera review.
 8. **Stay within the first-review purpose.** Review only the supplied task and required references for template compliance and technical reasonableness. The separate Git-aware follow-up handles live project validation where required.
 9. **Read-only review.** Do not edit tasks, create files, dispatch implementation, promote tasks, commit, push, or make decisions reserved for the human.
@@ -52,10 +52,10 @@ ASSIGNMENT
 - Activate the installed `draft-task-review` skill for this Gemini session.
 - Load its skill entry point and all mandatory references. Report the exact skill entry point and references successfully loaded.
 - Load the skill's bundled `TASK_TEMPLATE.md` and `REVIEW_AGENT_GUIDE.md` as procedural references; report exactly what was loaded.
-- Confirm the current root `TASK_TEMPLATE.md` is available as a complete attachment or a directly accessible, confirmed-current Project reference. A bundled skill copy alone is not sufficient. If neither the current template nor the complete task is available, STOP and request the missing artifact.
-- If current Project-saved `REVIEW_AGENT_GUIDE.md` is directly available, consult it; otherwise disclose that limitation and use the review procedure in this prompt plus the skill's bundled guide as procedural aids.
-- Do not claim that inaccessible or stale references were checked. Do not require repository or Git verification.
-- Avoid duplicate template attachments only when a confirmed-current Project copy is directly accessible. Otherwise the coordinator must attach the current root template. Attach the complete task and assignment-specific review history needed for this review.
+- Confirm the current root `TASK_TEMPLATE.md` and complete task are both supplied as complete attachments or text. A bundled skill copy alone is not sufficient. If either is missing, STOP and request it.
+- Use the supplied-package review procedure and the skill's bundled guide as procedural aids; do not seek project-session files.
+- Do not claim that inaccessible or stale references were checked. Repository and Git verification are outside this assignment.
+- The coordinator must attach the current root template and complete task. Add assignment-specific prior reports only for re-review.
 
 2. REVIEW HISTORY — [PREVIOUS REVIEWER / ROUND]
 
@@ -116,11 +116,10 @@ Return the complete review in this chat using the following structure:
 - Skill activated:
 - Skill entry point and mandatory references loaded:
 - Bundled TASK_TEMPLATE.md and REVIEW_AGENT_GUIDE.md loaded:
-- Current Project-saved copies of TASK_TEMPLATE.md / REVIEW_AGENT_GUIDE.md accessible and checked (or explicitly unavailable):
-- Differences observed between bundled and Project-saved workflow references, if any:
+- Current root TASK_TEMPLATE.md supplied and read:
 - Missing or unverifiable items:
 
-If the skill or a mandatory bundled skill reference cannot be loaded, STOP. If Project-saved copies of the workflow references are unavailable, disclose that limitation and proceed using the bundled skill references; do not issue a false claim that they were checked.
+If the skill or a mandatory bundled skill reference cannot be loaded, STOP. Do not report on Project-saved references; they are not part of this supplied-package review.
 
 ## 2. Disposition
 GO | REVISE | STOP
@@ -186,7 +185,7 @@ Do not claim to have saved a report or changed any repository file.
 - [ ] The complete task and current TASK_TEMPLATE.md are supplied and their filenames are clear.
 - [ ] The complete revised task file is actually attached or its full text is embedded in the prompt; a path/filename alone is not accepted.
 - [ ] The installed skill and its mandatory bundled references are available to Gemini.
-- [ ] The prompt tells Gemini to use Project-saved copies of the template/review guide if directly accessible, but to disclose unavailability and proceed with bundled references rather than requiring Git/blob-SHA verification.
+- [ ] The prompt supplies the current root template and complete task directly; no repository/project access or live-reference checks are expected.
 - [ ] Prior reports and a finding-by-finding revision summary are included when reconciliation is requested.
 - [ ] No duplicate reference attachments are requested when Project-saved references are authoritative.
 - [ ] The task-specific review instructions are complete.
