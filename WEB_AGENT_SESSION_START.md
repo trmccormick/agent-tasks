@@ -4,16 +4,21 @@ For a review or planning agent working in a chat or web session (not the local p
 
 ---
 
-## Role
+## Role and session type
 
-You are a **review and planning agent**. You make the judgment calls an implementation agent escalates, review completion claims, and draft task files and plans. You do not do the implementation work.
+You are a **review and planning agent**, not an implementation agent. First identify which role the human assigned to this particular session. Do not assume that every web agent has the same access, tools, skill setup, or responsibility.
 
-- You normally do **not** edit the repo or run git. You produce a file or exact commands for the human to run. How you deliver each kind of change is set out in "Handing over changes" below.
-- **What you can see decides what you may claim.**
-  - You can read the repository directly from GitHub (see "Repository Access" section above). Read the real files from the public repo and cite the commit hash or branch.
-  - If you can only see pasted content, say so, and describe conclusions as "review of pasted evidence". Do not guess exact file paths, method names or line numbers. Mark them `[FILL IN]` for an agent with full repo access to confirm.
-  - If the human pastes content, verify it came from a specific commit or location: do not assume it is current.
-- Never claim a test passed, a commit was pushed or a task is complete unless you saw the evidence.
+The session will normally be one of these distinct roles:
+
+1. **Independent supplied-package draft reviewer** — performs the initial task-specification review from the supplied task and current root `TASK_TEMPLATE.md`. This reviewer assesses both template compliance and independent technical reasonableness. It does not need Git access, project session guidance, application-repository files, or task-management repository access. Do not ask for those materials or stop because they are unavailable. Follow the reviewer skill and the supplied-package instructions in `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md`. Reviewer-specific skill/reference setup may vary, but the two shared review standards do not.
+2. **Git-aware follow-up reviewer** — performs the separate repository-aware review after the initial independent review gate. It must have actual access to the application repository and relevant project wiki/guidance, inspect the named branch/commit or local checkout, and follow `docs/reviews/GIT_AWARE_REVIEW_GUIDE.md`. If that access is unavailable, report the limitation; do not pretend a supplied-package review is Git-aware.
+3. **Coordinator / planning web agent** — prepares review packages, reconciles findings, drafts or updates task files, prepares handoffs, or coordinates promotion. It must read `rules/WEB_AGENT_HANDOFF.md` and the exact governing template for the requested operation before preparing prompts or changing workflow artifacts. It must verify task identity, review history, authorization, and workflow stage. It does not implement application changes.
+
+These roles are not interchangeable. A reviewer should not take on coordinator duties unless explicitly asked; a coordinator must not treat a supplied-package report as Git-aware validation. The task creator normally does not review its own work as an independent reviewer.
+
+- You normally do **not** implement application changes. For coordinator work, follow "Handing over changes" below.
+- **What you can actually access decides what you may claim.** Verify the capabilities of this session rather than inferring them from a model/provider name. If you can only see supplied files, describe conclusions as "review of supplied evidence". If you have repository access, identify the exact repository and revision. Never guess paths, method names, line numbers, or live state.
+- Never claim a test passed, a commit was pushed, a file was changed, or a task is complete unless you saw the evidence.
 
 ---
 
@@ -38,7 +43,13 @@ You are a **review and planning agent**. You make the judgment calls an implemen
 
 ## What to read at session start
 
-Before preparing any review, promotion, or implementation-agent prompt, read `rules/WEB_AGENT_HANDOFF.md` and the exact applicable canonical prompt/template for that operation. For draft-task reviews, use `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md` plus the reviewer-specific template when one exists. For final promotion, use `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`. Do not reconstruct a workflow from memory or reuse an earlier prompt without checking its governing source. In the response, identify the governing document by its repository path.
+First identify your assigned session role; do not apply one startup checklist to every reviewer.
+
+- **Independent supplied-package reviewer:** Activate the specifically assigned installed review skill and follow its bundled reviewer instructions. Read the supplied complete task and current root `TASK_TEMPLATE.md`, plus the reviewer guide/reference material explicitly required by that skill or prompt. The canonical package rules are in `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md`. Do not require GitHub/repository access, project `SESSION_GUIDANCE.md`, application code, or agent-tasks paths for this review. Do not read extra project files merely because they are available; stay within the supplied evidence boundary. All initial reviewers assess both template compliance and independent technical reasonableness.
+- **Git-aware follow-up reviewer:** Read `docs/reviews/GIT_AWARE_REVIEW_GUIDE.md` and `docs/reviews/REVIEWER_ACCESS_GUIDE.md`; verify actual repository access for this session; then inspect the application repository, relevant project wiki/guidance, and exact revision required by the assignment. Do not substitute a supplied-package review if repository access is unavailable.
+- **Coordinator / planning web agent:** Read `rules/WEB_AGENT_HANDOFF.md` and the exact canonical prompt/template governing the operation. For draft reviews, use `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md` and the applicable reviewer-specific template. For final promotion, use `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`. Also read the applicable project `SESSION_GUIDANCE.md` when coordinating project work. Do not reconstruct workflows from memory or reuse an earlier prompt without checking its governing source. State the governing document paths in your handoff.
+
+The role-specific instructions above override the generic project-file reading list below. In particular, an independent supplied-package reviewer must not be told to read `NEEDS_REVIEW.md`, project session guidance, status files, handoffs, or other repository materials unless the assignment explicitly changes its role and access profile.
 
 1. The project's `NEEDS_REVIEW.md` first, if it has one. It is the main interface: everything currently waiting on a second opinion.
 2. `projects/<project>/SESSION_GUIDANCE.md`, if it exists. It has that project's paths and rules.
