@@ -176,6 +176,21 @@ The ACDA review exposed a package/access mismatch and a later overcorrection. Pr
 
 The incident chronology and original prompt failures are preserved in [the December 15 Gemini/ACDA review workflow incident summary](../../projects/agent-tasks/summaries/2026-12-15-REVIEW-WORKFLOW-GEMINI-ACDA-PACKAGE-INCIDENT.md). The canonical package procedure is maintained in `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md`.
 
+### Reusable lessons from the December 20, 2026 task-identity mismatch
+
+A review prompt was prepared with the Documentation Boundary title, background, and evaluation questions but identified the new AccessPoint/Lava Tube task by filename. The reviewer followed the mixed assignment and returned a report that was not a valid review of the named task. The filename alone did not protect against a prompt whose substantive instructions described another workstream.
+
+Required safeguards now apply across prompt preparation, initial review, later-round reconciliation, and final promotion:
+
+1. State the complete exact task filename prominently, including date, priority/type, descriptive basename, and extension. A shortened title or path alone is insufficient.
+2. Cross-check the prompt title, background, objective, evaluation questions, project/repository, requested review stage, task attachment, and prior reports against the same task's actual purpose and scope.
+3. Confirm that the attachment filename matches character-for-character and that its contents match the assignment. Filename agreement alone is not enough.
+4. Verify every prior report being counted as review coverage names the same complete task filename and revision. Mis-scoped reports remain audit artifacts; they do not count as a completed review and must not drive task changes without independent validation.
+5. If any identity or scope check fails, stop before dispatch/review/promotion and correct the package. Do not choose between conflicting prompt sections or infer intent from whichever task name appears last.
+6. Use the canonical prompt template and pre-send checklist. The coordinator identifies the governing document path in the handoff rather than recreating the process from memory.
+
+The December 20 incident also reinforced that the final-promotion prompt is an administrative cleanup/readiness gate, not a substitute for missing independent reviews. It may be used only after the required review coverage and human final review are actually complete for that exact task.
+
 ### Shared skill/configuration safeguards
 
 1. Skill or Project configuration access is a preflight check, separate from the actual task review.
