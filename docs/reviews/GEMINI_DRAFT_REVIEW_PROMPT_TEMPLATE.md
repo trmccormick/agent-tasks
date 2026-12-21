@@ -54,7 +54,7 @@ ASSIGNMENT
 - Load the skill's bundled `TASK_TEMPLATE.md` and `REVIEW_AGENT_GUIDE.md` as procedural references; report exactly what was loaded.
 - Confirm the current root `TASK_TEMPLATE.md` is available as a complete attachment or a directly accessible, confirmed-current Project reference. A bundled skill copy alone is not sufficient. If neither the current template nor the complete task is available, STOP and request the missing artifact.
 - If current Project-saved `REVIEW_AGENT_GUIDE.md` is directly available, consult it; otherwise disclose that limitation and use the review procedure in this prompt plus the skill's bundled guide as procedural aids.
-- Do not claim that inaccessible or stale references were checked. Do not require Git/blob-SHA verification unless repository access is explicitly available.
+- Do not claim that inaccessible or stale references were checked. Do not require repository or Git verification.
 - Avoid duplicate template attachments only when a confirmed-current Project copy is directly accessible. Otherwise the coordinator must attach the current root template. Attach the complete task and assignment-specific review history needed for this review.
 
 2. REVIEW HISTORY — [PREVIOUS REVIEWER / ROUND]
@@ -85,7 +85,7 @@ Clearly separate:
 - Assumptions and questions that require later project validation.
 - Human decisions that remain open.
 
-Do not claim to have verified application behavior or repository facts when they were not available to you.
+Do not claim to have verified live application behavior or project facts.
 
 5. BOUNDARIES AND AUTHORITY
 
