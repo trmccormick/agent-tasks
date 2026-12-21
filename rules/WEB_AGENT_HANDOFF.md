@@ -2,7 +2,7 @@
 
 **Status:** Foundational rule (applies to ALL projects)
 **Applies to:** Web agents (also called review or planning agents in a chat session) and the implementation agent they are paired with.
-**Decided by:** Human project owner (Tracy), 2026-12-18. Updated 2026-12-19: delete-the-prompt step (section 3, item 11). Updated 2026-12-20: summary versus handoff (section 6).
+**Decided by:** Human project owner (Tracy), 2026-12-18. Updated 2026-12-19: delete-the-prompt step (section 3, item 11). Updated 2026-12-20: summary versus handoff (section 6). Updated 2026-12-21: clarified direct GitHub file writes versus local Downloads hand-offs.
 **Model-neutral:** this rule names roles, not models. The web agent may be any model. The implementation agent may be any local or cloud agent, including a small local model.
 
 ---
@@ -21,12 +21,17 @@ Do not mix the packets or send the coordinator's project context to a package-on
 
 A web agent's capabilities are session-specific. Many web agents cannot edit a repository, run Git, or execute code; in those sessions the human and implementation agent provide the hand-off described below. **ChatGPT with the connected GitHub integration is an explicit exception:** it can read and create/update files directly in accessible repositories owned by Tracy's personal GitHub account (`trmccormick`). When Tracy names the personal repository and requests a file change, ChatGPT should perform that edit through GitHub rather than defaulting to a download, terminal command, or implementation-agent hand-off. The GitHub Contents API creates a commit as part of the write; follow GUARDRAILS Rule 26 for the exact authorization boundary. This authority does not extend to WVU/Samvera or other organization-owned repositories without explicit repository-specific authorization. ChatGPT has no local working tree, shell, Docker, or test execution. For sessions without direct write capability, the implementation-agent hand-off below remains the default.
 
-Related: `WEB_AGENT_SESSION_START.md` (role, what you can claim, handing over changes), `rules/GUARDRAILS.md` Rule 26 (no commit or push without the human's explicit approval in the current session) and Rule 28 (never bypass a gitignore boundary).
+Related: `WEB_AGENT_SESSION_START.md` (role, what you can claim, handing over changes), `rules/GUARDRAILS.md` Rule 26 (shell-based commits/pushes require explicit human approval; its specific GitHub Contents API exception authorizes the named personal-repository file write and its inherent commit) and Rule 28 (never bypass a gitignore boundary).
 
 ## 2. How a file reaches the repo
 
-1. You create the file and deliver it. The human clicks download. **It lands in `~/Downloads`. That is the only hand-off point.**
-2. Your reply names the file by its **exact name** and its **exact final path**.
+Choose the route by the actual destination and capabilities of this session:
+
+**Direct GitHub file write — personal repositories.** When ChatGPT has a working connected GitHub integration and Tracy requests an exact file change in a repository owned by `trmccormick`, ChatGPT reads the current file, creates or updates it directly through the GitHub Contents API, verifies the resulting file, and reports the exact path and commit SHA. Do not create a download, ask Tracy to copy a file, or route a simple tracking/documentation edit through an implementation agent. The API write creates the commit; this is authorized by the explicit file-change request under GUARDRAILS Rule 26. It does not authorize branches, separate pushes, application implementation, or unrelated edits.
+
+**Local working-tree hand-off — when a local file is actually required.** Use the Downloads procedure below only when the destination is a local working tree, the session lacks authorized direct write capability, or the human explicitly requests a downloadable artifact. In that case:
+1. Create the file and deliver it. The human clicks download. **It lands in `~/Downloads`. That is the only hand-off point.**
+2. Name the file by its **exact name** and its **exact final path**.
 3. The implementation agent (or a command the human runs) **moves** it (`mv`, never copy) from `~/Downloads/<exact name>` to the final path. Nothing is left in `~/Downloads`.
 
 `Downloads` is a hand-off point, not storage. A prompt file delivered there is a hand-off file too, and the prompt deletes it when the work is done (section 3, item 11). Any other temporary file goes in the human's `scratch` folder, as set out in `WEB_AGENT_SESSION_START.md`.
