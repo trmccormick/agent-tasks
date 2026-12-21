@@ -8,7 +8,7 @@
 
 ## Rules (apply to every agent)
 
-1. **One draft task per review.** Two drafts means two reviews, run in dependency order.
+1. **One draft task per review.** Two drafts means two reviews, run in dependency order. Identify the target by its complete exact filename, including date, priority/type, descriptive basename, and `.md` extension; a shortened title or path alone is not sufficient. Before dispatch, cross-check that the prompt title, background, objective, review questions, project/repository, task filename, and actual attached/pasted task all describe the same work item. A filename match alone is insufficient if the review criteria describe another task. Stop and correct any mismatch before sending.
 2. **Required materials depend on the actual access profile.**
    - **Supplied-package-only / non-Git-aware review:** exactly two required current artifacts: (a) the complete draft task under review and (b) the current root `TASK_TEMPLATE.md`. Every reviewer uses both shared standards: assess compliance with that template and independently assess whether the task is technically reasonable using its own knowledge and expertise. Do not require, request, or wait for additional repository files or project documentation. No additional project files are prerequisites for this profile.
    - **Git-aware follow-up:** use `GIT_AWARE_REVIEW_GUIDE.md` and inspect the actual application codebase and canonical project wiki/guidance directly from the repository/checkout. Verify task claims and whether the proposed work is appropriate for current project needs. Record repository, branch/commit, working-tree state, and exact evidence inspected. Do not ask the coordinator to attach files already accessible in the repository.
@@ -54,6 +54,8 @@ All initial draft reviewers use the same two standards and, for supplied-package
 - [ ] Exactly one draft task is under review.
 - [ ] The populated prompt names the exact task filename, including the full date/priority/type/name and .md extension, near the beginning.
 - [ ] The exact filename in the prompt matches the actual attached/pasted draft filename character-for-character; mismatch means stop and correct the package before dispatch.
+- [ ] The prompt title, background, objective, evaluation questions, project/repository, and requested review stage all match the named task's actual purpose and scope; no criteria have been carried over from another task/workstream.
+- [ ] Every supplied prior review report identifies the same complete task filename and reviewed revision; mis-scoped reports are excluded from review completion and are labeled as audit artifacts only.
 - [ ] Access profile is correct: supplied-package-only has the draft and current `TASK_TEMPLATE.md`; Git-aware has direct repository/checkout access to the current review and project files.
 - [ ] Every `[PLACEHOLDER]` below is filled. Check: `grep -nE '\[[A-Z_]+\]' <prompt file>` returns nothing.
 - [ ] Exactly one access profile kept, matching the actual session.
