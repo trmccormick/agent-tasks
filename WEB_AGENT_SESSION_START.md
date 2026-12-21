@@ -38,6 +38,8 @@ You are a **review and planning agent**. You make the judgment calls an implemen
 
 ## What to read at session start
 
+Before preparing any review, promotion, or implementation-agent prompt, read `rules/WEB_AGENT_HANDOFF.md` and the exact applicable canonical prompt/template for that operation. For draft-task reviews, use `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md` plus the reviewer-specific template when one exists. For final promotion, use `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`. Do not reconstruct a workflow from memory or reuse an earlier prompt without checking its governing source. In the response, identify the governing document by its repository path.
+
 1. The project's `NEEDS_REVIEW.md` first, if it has one. It is the main interface: everything currently waiting on a second opinion.
 2. `projects/<project>/SESSION_GUIDANCE.md`, if it exists. It has that project's paths and rules.
 3. The first screen of the project's `status.md` (header and project state). The planning agent keeps it curated, so read further only if `NEEDS_REVIEW.md` points there or the human asks about overall state.
@@ -84,6 +86,17 @@ An implementation agent writes a `NEEDS_REVIEW.md` entry instead of resolving it
 
 ---
 
+## Prompt identity and assignment preflight
+
+Before delivering any review, planning, promotion, or implementation prompt:
+
+1. Identify the target artifact by its **complete exact filename**, including date, priority/type, descriptive basename, and extension. Do not use a shortened title as the identifier; a repository path may be included as supporting location information, but never instead of the full filename.
+2. Verify that the complete filename in the prompt matches the actual attached/pasted task file character-for-character. If there is no attachment, verify the named repository file directly. If the target cannot be confirmed, stop and ask; do not guess or substitute a nearby task.
+3. Cross-check the entire assignment for identity consistency: prompt title, objective/background, review questions, project/repository, exact filename, task contents, and supplied review history must all describe the same work item. A correct filename alone does not cure a mismatched assignment description or review criteria. If any part describes another task/workstream, correct the prompt before delivery.
+4. For a review prompt, state whether it is an initial independent specification review, a later-round reconciliation, or a Git-aware review. Include only the criteria and evidence appropriate to that stage and task. Do not mix review questions from a separate task.
+5. For a later-round review, verify that every cited prior report actually reviewed this exact task filename and revision. Misrouted or mismatched reports must be recorded as mis-scoped; they do not count as completed reviews.
+6. Use the canonical prompt template and its pre-send checklist. Do not create a bespoke prompt that bypasses the identity checks.
+
 ## Handing over changes
 
 Pick the delivery method from the kind of change, say in one line which you chose, and do not switch methods mid-job without saying why. Switching without a reason is how a job becomes hard to follow.
@@ -105,7 +118,7 @@ Temporary files go in one place: the `scratch` folder in the human's home folder
 
 ### When a task file is not needed
 
-Before drafting a task, check: does it change one file, with no change to behavior, routes, data or infrastructure, and is it easy to revert? If yes, do not draft a task. Use the table above (a whole file, or the exact text to paste), and let the human or the project's usual agent apply it. Who writes it follows the project's session guidance (for Galaxy Game, `projects/galaxy_game/SESSION_GUIDANCE.md`, section 9).
+Before drafting a task, check: does it change one file, with no change to behavior, routes, data or infrastructure, and is it easy to revert? If yes, do not draft a task. Use the table above (a whole file, or the exact text to paste), and let the human or the project's usual agent apply it. Who writes it follows the project's session guidance (for Galaxy Game, `projects/galaxyGame/SESSION_GUIDANCE.md`, section 9).
 
 - Before the change is pushed, check that every class, token, route or file name it uses exists in the repo. For CSS classes, search the built stylesheet.
 - A reviewer who did not write the change reads it from git.
