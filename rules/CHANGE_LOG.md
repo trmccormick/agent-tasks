@@ -2,7 +2,7 @@
 
 **Applies to:** All project repositories using the agent-tasks workflow  
 **Canonical policy:** `agent-tasks/rules/CHANGE_LOG.md`  
-**Purpose:** Preserve a concise, evidence-based history of significant project changes—their motivation, decisions, outcomes, and verification—without turning every task into a changelog exercise.
+**Purpose:** Maintain a concise, evidence-based engineering history of meaningful application updates—their motivation, decisions, outcomes, and verification. This is routine project-maintenance documentation, not a release-management process.
 
 ## 1. Relationship to the project wiki
 
@@ -15,13 +15,17 @@ A change record is historical context, not the canonical source for current oper
 
 See [WIKI.md](WIKI.md) for the required `docs/wiki/` location, index, and general documentation rules.
 
-## 1a. Relationship to release notes and other changelogs
+## 1a. Relationship to releases and other changelogs
 
-`docs/changes/` is an engineering history for maintainers; it is not automatically a user-facing release changelog. It complements rather than replaces an established `CHANGELOG.md`, release notes, version history, migration notes, or schema/data-format-specific changelogs. Preserve each existing artifact's purpose and update the appropriate one when the task and project convention call for it. Do not create competing records or duplicate the same content across systems without a clear reason.
+`docs/changes/` is an engineering history for maintainers, not a release log. It is useful even when a project does not publish formal releases—particularly WVU/Samvera applications that receive ongoing maintenance while awaiting migration or retirement. A change record does **not** imply a release, deployment, version tag, production promotion, or user-facing announcement. Record deployment/production status only when it was explicitly in scope and directly verified.
+
+It complements rather than replaces an established `CHANGELOG.md`, release notes, version history, migration notes, or schema/data-format-specific changelogs. Preserve each artifact's purpose and do not create competing records or duplicate content without a clear reason. Do not invent release numbers, release dates, or release headings for engineering-history entries.
 
 ## 2. When a change record is warranted
 
-Create a dated change record when the work produces a significant, durable change or captures rationale that future maintainers are likely to need. Examples include:
+**Default expectation:** For application implementation work, create a dated change record when the task changes application code, dependencies, runtime/framework versions, configuration, data/import behavior, integrations, security posture, or operational procedures in a way that a future maintainer would benefit from understanding. This includes maintenance and modernization work on WVU/Samvera legacy applications, even when no formal application release is planned. The record is an engineering summary of the work completed; it does not mean that the application was released, deployed, tagged, or promoted.
+
+Create a record for these meaningful updates and decisions. Examples include:
 
 - Framework, language, runtime, or substantial dependency upgrades.
 - Architecture, data model, integration, or major behavior changes.
@@ -30,9 +34,9 @@ Create a dated change record when the work produces a significant, durable chang
 - Major bug fixes where the root cause, trade-offs, or prevention guidance matter beyond the task.
 - Significant migration, replacement, or retirement work.
 
-Usually do not create a record for routine maintenance, small isolated fixes, formatting, documentation-only corrections, or work whose useful outcome is fully represented by the current wiki and ordinary task completion record.
+Usually do not create a record for task planning/review without implementation, formatting-only edits, routine typo or wording corrections, small mechanical changes with no durable rationale, or work whose useful outcome is fully represented by the current wiki and ordinary task completion record. For documentation-only work, use judgment: create a record when it establishes or materially reorganizes durable project knowledge; do not create one for routine wiki maintenance.
 
-Use judgment. A task's size alone does not determine significance. Do not create a change record simply to satisfy a checklist or preserve every investigation artifact.
+Use the value to future maintainers—not task size or release status—as the test. A coherent task or related batch of changes normally gets one dated record; do not create one file per commit or preserve every investigation artifact. If no record is warranted, state **not applicable** and why in the completion report.
 
 ## 3. Location and organization
 
@@ -80,16 +84,16 @@ Use links to relevant tasks, pull requests, commits, source files, and current w
 
 ## 6. Completion workflow
 
-For each authorized task:
+For each authorized implementation task:
 
-1. Consider whether the outcome meets the significance criteria in Section 2.
-2. If warranted, create or update the relevant dated record under `docs/changes/`.
+1. Determine whether the task produced a meaningful application update under Section 2. For code, dependency, runtime, configuration, integration, security, data/import, or operational changes, a concise `docs/changes/` record is the default expectation.
+2. If warranted, create or update the relevant dated record under `docs/changes/`. Summarize the coherent task outcome, not every commit. Clearly separate implemented work from deferred/proposed items.
 3. Update the current wiki pages for any durable facts or procedures that changed.
 4. Update `docs/changes/README.md` and `docs/wiki/README.md` when adding, renaming, or retiring records.
 5. Verify links, paths, dates, and claims against available repository and test evidence.
-6. Mention the change-record decision in the task completion report: give the path when created or updated, or briefly state **not applicable** when no record is warranted. Identify the wiki pages updated, or state that none required changes. If relevant historical facts could not be verified, call that out rather than presenting them as established.
+6. Mention the change-record path in the task completion report, or state **not applicable** with a brief reason. Identify wiki pages updated, or state none. Flag material historical facts that could not be verified.
 
-Do not treat an unchecked documentation checkbox as an automatic blocker when no change record is warranted. State briefly in the completion report that a record was not applicable when the decision might otherwise be unclear.
+A record is part of the normal documentation closeout for qualifying implementation work, but it does not authorize extra implementation, release, deployment, commit, or push activity. If no record is warranted, document that decision rather than creating a low-value entry.
 
 ## 7. Ownership and scope
 
