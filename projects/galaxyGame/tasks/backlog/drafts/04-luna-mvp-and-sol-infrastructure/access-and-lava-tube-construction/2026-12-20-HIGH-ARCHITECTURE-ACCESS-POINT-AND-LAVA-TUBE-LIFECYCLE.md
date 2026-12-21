@@ -281,12 +281,30 @@ Stop and report the exact limitation if the authorized checkout is unclear, the 
 
 **Revision verification:** Re-read the complete revised task after incorporating the findings; checked consistency across scope, investigation questions, evidence targets, deliverable, acceptance criteria, stop conditions, dependencies, and review/promotion boundaries. The task remains in the documented workstream's `backlog/drafts/` location with `status: draft`.
 
+## Gemini review package reconciliation — 2026-12-20
+
+**Review disposition:** The Gemini report received for this task is retained as an audit artifact, but it is **not a valid independent review** of this task. The review prompt's title, background, and evaluation questions assigned the *GalaxyGame Documentation Boundary* review, while its Task Identification section named `2026-12-20-HIGH-ARCHITECTURE-ACCESS-POINT-AND-LAVA-TUBE-LIFECYCLE.md`. The package therefore combined two different review assignments. Gemini reviewed the supplied task attachment, but the requested criteria were for a different workstream.
+
+**Reconciliation against the current canonical `TASK_TEMPLATE.md` and this workstream's `README.md`:**
+
+| Gemini observation | Disposition for this task |
+|---|---|
+| Agent Dispatch Interface READ FIRST step 5 points to the project wiki index. | **Retain.** The current canonical dispatch interface contains this same wiki-index instruction. A task may point to relevant project wiki knowledge; this is consistent with the one-way documentation boundary. The workstream README also requires the investigator to read the application repository's wiki index. This is not a task-to-wiki boundary defect. |
+| The task is missing `Decision (Tracy): pending` as its final line. | **Do not add.** The task's Deliverable section requires the *investigation report* to end with that decision marker. The canonical task template does not require that marker as the final line of a task file; the task already has its own Handoff Summary closeout. |
+| Section ordering differs from the template. | **No reorder justified by the report.** Rechecked the current root `TASK_TEMPLATE.md`: the task has the required dispatch interface immediately after frontmatter, followed by draft/review and readiness material, prerequisites/context and task-specific scope, review/commit constraints, investigation and acceptance material, progress, completion report, and handoff summary. The report's claim that the Review Gate appears after the Completion Report and Handoff Summary does not match this task's contents. No section-order edit is warranted on that evidence. |
+| GalaxyGame wiki-cleanup evidence and galaxy-game-ui materials were not supplied. | **Out of scope for this task.** Those materials belong to the separate GalaxyGame Documentation Boundary review. Their absence cannot be treated as a defect in this AccessPoint/lava-tube architecture investigation. |
+| Add a wiki-boundary acceptance criterion or boundary reminder. | **Defer to the separate Documentation Boundary workstream.** Do not expand this architecture task or mix its acceptance criteria with the documentation-boundary review. |
+
+**What is and is not established:** The report's template observations were checked against the current canonical template and the workstream README. The report does not establish a technical defect in the AccessPoint/lava-tube architecture specification, because its substantive evaluation criteria were directed at the separate documentation-boundary assignment. Its REVISE verdict must not be counted as a completed Gemini review or used as a technical disposition for this task.
+
+**Correct next review action:** Reissue the Gemini review using a task-specific prompt that names this complete filename prominently and verifies that the attached task has the identical filename before review. The prompt must assess the AccessPoint/lava-tube architecture investigation, its scope, evidence requirements, technical assumptions, dependencies, acceptance criteria, and compliance with the canonical task template. It must not include the Documentation Boundary review questions. Keep this task in `backlog/drafts/`; do not promote or dispatch it on the basis of the mis-scoped report.
+
 ## Progress / resume
 
-- **Done so far:** Preliminary source/history leads recorded; Perplexity independent review completed with REVISE; mandatory findings incorporated into this same draft and recorded above.
-- **Next step:** Send this revised task, the Perplexity review report, and this finding-by-finding revision record to Gemini for the second independent review. Do not promote or dispatch. After Gemini's review and any required revisions, Tracy performs the human final review and selects the repository-aware reviewer/final-pass sequence.
+- **Done so far:** Preliminary source/history leads recorded; Perplexity independent review completed with REVISE; mandatory Perplexity findings incorporated and mapped above. A Gemini report was received, but its prompt mixed the Documentation Boundary assignment with this task's filename; the report is reconciled above and does not count as this task's Gemini review.
+- **Next step:** Send this revised task, the Perplexity review report, and the finding-by-finding revision record to Gemini with a corrected, task-specific prompt. The prompt must prominently name `2026-12-20-HIGH-ARCHITECTURE-ACCESS-POINT-AND-LAVA-TUBE-LIFECYCLE.md` and stop if the attached filename does not match. Do not include Documentation Boundary review questions. Do not promote or dispatch. After a valid Gemini review and any required revisions, Tracy performs the human final review and selects the repository-aware reviewer/final-pass sequence.
 - **Authoritative investigation baseline:** `upgrade/rails-8.2`; Rails 7 work has stopped. The previously verified Rails/Active Record version is 8.1.4.1. The investigating agent must record the exact local checkout HEAD and working-tree state; preliminary remote evidence at `87dcff80a915c639de8f11a9a5f56988ba840bfd` is not a substitute.
-- **Current task revision:** Blob SHA `974b79df9d5d5c4565e7b296b4afc562e3d3783c` is the pre-edit revision being updated here; record the new blob SHA after this edit for Gemini's review packet.
+- **Current task revision:** The previously recorded pre-review blob SHA was `974b79df9d5d5c4565e7b296b4afc562e3d3783c`. This reconciliation update is being made in place; use the resulting blob SHA for the corrected Gemini review packet.
 - **Owning session:** Tracy to select the repository-aware reviewer after independent review and human review.
 
 ## Completion Report
