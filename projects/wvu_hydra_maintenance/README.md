@@ -24,11 +24,13 @@ Shared inventory, cross-application maintenance findings, and reusable operation
 
 ## Documentation and Tracking Boundaries
 
-This project is the shared WVU Hydra maintenance and setup knowledge base. Keep reusable, cross-application documentation here, including backend setup, Ruby/Rails runtime conventions, shared gems and dependency guidance, Fedora, Solr, Docker/Compose, deployment conventions, and common maintenance procedures.
+This project is the **shared WVU Hydra maintenance reference and cross-application coordination project**. Keep reusable guidance and findings here: common backend setup, Ruby/Rails runtime conventions, shared gems and dependency guidance, Fedora, Solr, Docker/Compose, deployment conventions, and maintenance procedures that apply across multiple applications.
 
-**Each application retains its own project directory and independent task tracking** under `projects/<repository-name>/`. That application directory owns its `SESSION_GUIDANCE.md`, application-specific wiki and operational knowledge, task lifecycle folders, review history, implementation progress, outstanding issues, and completion records. Do not put an application's individual work queue in this shared project.
+**Every Hydra Head application is also an independent project.** Each application has its own directory under `projects/<application-project-name>/` and owns its project guidance, canonical application-specific documentation/wiki, task lifecycle folders (drafts, approved backlog, active, completed), review history, decisions, handoffs, implementation progress, outstanding issues, and completion records. This shared project must not be used as the task tracker for an individual application's work.
 
-Application projects should reference shared setup documentation rather than copy it. Keep application-specific differences, exceptions, and verified configuration in the individual application project.
+An application project may and should link to relevant material in this shared folder. Shared guidance is a reference that individual projects consume; it does not replace their project identity, application-specific guidance, decisions, or task tracking. Do not copy shared technical material into each application project; document only application-specific differences and link back here.
+
+The shared project's own `tasks/` folder is reserved for genuinely cross-application work (for example, inventory, comparative analysis, or coordination affecting multiple applications). If a task's implementation and acceptance criteria belong to one application, it belongs in that application's project even when it references shared findings.
 
 ### Repository and project-folder naming
 
@@ -50,11 +52,7 @@ Apply this consistently when each repository is renamed. Update the correspondin
 - **[BACKPORT_RECOMMENDATIONS.md](BACKPORT_RECOMMENDATIONS.md)** — Folklife maintenance analysis; backport categories, priorities, and 5-phase implementation sequence; outstanding questions
 
 ### Project Management
-- `tasks/` — Approved and draft work following the standard task lifecycle
-  - `backlog/drafts/` — New coordinating and implementation tasks (awaiting review)
-  - `backlog/current/` — Approved tasks (ready for assignment)
-  - `active/` — In-progress work
-  - `completed/` — Finished tasks
+`tasks/` — Only cross-application coordination tasks, following the standard task lifecycle. Application-specific tasks remain in the corresponding application's project directory.
 - `reports/` — Dated cross-application findings and incident reports
 
 ## Maintenance Phases (Revised: 7 Active Apps)
@@ -101,10 +99,7 @@ Apply this consistently when each repository is renamed. Update the correspondin
 
 ## Application-Specific Projects
 
-Existing application projects in agent-tasks:
-- [projects/hydra_folklife](../hydra_folklife/) — Folklife maintenance work (reference)
-- [projects/hydra_acda_portal_public](../hydra_acda_portal_public/) — ACDA Portal public instance
-- [projects/active_fedora](../active_fedora/) — WVU ActiveFedora fork maintenance
+Application-specific tracking lives in each application's own project directory (for example, [Hydra ORCID](../hydra-orcid/)). Each application's README and session guidance define its project-specific documentation, task tracking, and links to shared references. The WVU ActiveFedora fork remains a separate technical project; it is not a substitute for tracking work in the consuming applications.
 
 Distinguish repository configuration from deployed runtime state, and distinguish service connectivity from end-to-end operational capability (including import, recovery, and migration workflows). Mark unverified deployment details and test-environment scope explicitly.
 
