@@ -48,6 +48,8 @@ Send:
 
 Do not send or request application-repository URLs, repository paths, local filesystem paths, branch names, commit SHAs, Git status, worktree information, project `SESSION_GUIDANCE.md`, code, wiki pages, status files, or unrelated project records. Do not ask this reviewer to test repository access. The reviewer assesses the task as a technical specification using supplied materials and its own knowledge. Do not add operational context that it cannot act on.
 
+**Configured independent reviewers are distinct sessions, not one generic Copilot/web-agent profile.** Copilot (web), Perplexity (web), and Gemini (web) each use their own configured review skills/reference setup in addition to the supplied task, current `TASK_TEMPLATE.md`, canonical review guide/instructions, and their own knowledge. Load/use the receiving reviewer's actual configured skill and references; do not substitute another reviewer's bundle or assume the three setups are identical. Follow the applicable project's named reviewer sequence. The first independent GO is sufficient to end the initial-review cycle and advance to Packet B; unanimous GO is not required.
+
 ### Packet B — Git-aware follow-up reviewer (actual application-repository access)
 
 Send:
@@ -60,6 +62,8 @@ Send:
 - The relevant project wiki/documentation locations and project-specific `SESSION_GUIDANCE.md`.
 
 Before assigning this packet, confirm that this session can actually read the application repository and relevant project documentation. For local sessions, confirm the checkout is present and readable. For external web sessions, confirm authenticated/public repository access and wiki access. If either essential access is missing, do not label the assignment Git-aware; request access or reassign it. A supplied-package review is not a substitute.
+
+**Preferred Git-aware reviewer selection:** when the application repository is public and the current sessions can read both the repository and relevant project wiki/guidance, use Grok (web) or Claude (web). If those web reviewers are unavailable, use a model through the GitHub Copilot VS Code plugin, which can inspect the pulled local application-repository checkout. For private repositories, or whenever web access is unavailable, use the GitHub Copilot VS Code local-checkout route when available. In that VS Code session, verify the actual workspace and checkout; record the resolved local path, branch, HEAD commit, and working-tree status, and explicitly include uncommitted changes in the review scope. The selected model does not determine repository access: the VS Code workspace does. If no eligible session can inspect the repository and project wiki/guidance, stop and report the access gap.
 
 ### Packet C — coordinator / planning web agent
 
