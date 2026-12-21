@@ -100,6 +100,7 @@ If an agent stalls, loops, lacks access, or produces weak results, diagnose the 
 ## 9. Relationship to other guidance
 
 - `rules/GUARDRAILS.md` governs universal authority and safety.
+- `rules/BRANCH_LIFECYCLE.md` governs the standardized application branch topology, transition preflight, task integration, and separate release promotion.
 - `rules/TASK_REVIEW.md` governs independent review and readiness.
 - `rules/SUBAGENT_POLICY.md` may provide narrower read-only investigation practices where compatible; it must not be interpreted as a blanket prohibition on the bounded delegation authorized under this policy.
 - Project `SESSION_GUIDANCE.md` may define project-specific orchestration conventions but cannot expand authority beyond the human's assignment or override universal safeguards.
