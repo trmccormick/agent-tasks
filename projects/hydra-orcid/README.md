@@ -31,4 +31,4 @@ ORCID follows the shared WVU Hydra branch workflow:
 - `develop`: ongoing integration branch; task-specific feature branches start from its verified tip.
 - `rails5-deprecated`: preserved Rails 5 history, not a development target.
 
-Reviewed feature branches merge into `develop`. Test the integrated state on `develop`; merge `develop` into `main` only after it is tested and release-ready. The current ORCID branch mapping remains pending execution: `main` → `rails5-deprecated`, `rails7_upgrade` → `main`, and `feature/orcid-ruby-and-fedora7-alignment` → `develop`.
+Reviewed feature branches merge into `develop`. Test the integrated state on `develop`; promote to `main` only after the integrated state is tested and release-ready. ORCID's agreed branch normalization has been completed and the local/remote branch names and upstream tracking were verified: the former Rails 5 `main` is now `rails5-deprecated`, `rails7_upgrade` was promoted to `main`, and the existing feature branch was renamed `develop`.
