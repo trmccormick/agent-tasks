@@ -2,6 +2,8 @@
 
 For a review or planning agent working in a chat or web session (not the local planning agent). Give this file to the agent at the start of a session, before any task-specific context. It is model-neutral. Paths are relative to the agent-tasks repo root.
 
+For the role definitions and documentation index, see `docs/web-agents/README.md` and `docs/web-agents/WEB_AGENT_ROLES.md`. The role guide defines the access and authority distinctions; this file provides the operational session instructions.
+
 ---
 
 ## Role and session type
