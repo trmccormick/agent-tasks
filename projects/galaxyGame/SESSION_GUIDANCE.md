@@ -31,16 +31,16 @@ The GalaxyGame wiki at `<galaxyGame>/docs/wiki/` is the project's durable knowle
 
 The GalaxyGame application repository uses this explicit branch topology:
 
-- `main-deprecated`: preserved previous `main` history; historical baseline only.
-- `main`: current release/default branch. The existing `upgrade/rails-8.2` line is the intended source for the Rails-upgraded `main` after the branch transition is completed and verified.
-- `develop`: shared development and integration branch, created from the promoted `main`.
+- `rails7-deprecated`: preserved previous `main` history (the Rails 7 baseline); historical baseline only.
+- `main`: current release/default branch, promoted from the existing `upgrade/rails-8.2` branch.
+- `develop`: shared development and integration branch, created from the promoted Rails-upgraded `main`.
 - Task branches: one isolated branch per implementation task, created from the current `develop` tip.
 
 **Required task workflow:** Every new implementation task must name its exact task branch, base branch, starting SHA, and PR/integration target. Create the task branch from the verified current `develop` tip; never implement directly on `develop` or `main`. Implement and run task-scoped verification on the task branch. Obtain the required independent review and explicit human approval for integration. Only then merge the approved task branch into `develop`, using the project's authorized PR/merge process. Verify the resulting code and relevant tests on `develop`.
 
 **Release workflow:** Promoting `develop` to `main` is a separate release decision and requires separate explicit human authorization after integration verification. A task-branch review or approval to merge into `develop` does not authorize a release to `main`.
 
-**Branch transition safety:** The intended normalization is to preserve the old `main` tip as `main-deprecated`, promote the existing `upgrade/rails-8.2` tip to `main`, and create `develop` from that promoted `main`. Preserve all other existing branches unless the human explicitly authorizes their disposition. Before performing the transition, inspect local and remote branch lists, current checkout, working-tree status, branch tips, unique commits, default-branch settings, and protections. Do not reset, force-push, discard, or silently delete any branch or commit. If the transition cannot be performed as a true rename with the available tools, report the exact limitation and use a verified, history-preserving procedure; do not claim the old branch was renamed merely because a new branch points to the same commit.
+**Branch transition safety:** The intended normalization is to rename the old `main` branch to `rails7-deprecated` (preserving its Rails 7 baseline history), promote the existing `upgrade/rails-8.2` branch to `main`, and create `develop` from that promoted Rails-upgraded `main`. This follows the same branch-role convention used for the Hydra heads: the previous Rails-major baseline is explicitly named for its deprecated Rails version. Preserve all other existing branches unless the human explicitly authorizes their disposition. Before performing the transition, inspect local and remote branch lists, current checkout, working-tree status, branch tips, unique commits, default-branch settings, and protections. Do not reset, force-push, discard, or silently delete any branch or commit. If the transition cannot be performed as a true rename with the available tools, report the exact limitation and use a verified, history-preserving procedure; do not claim the old branch was renamed merely because a new branch points to the same commit.
 
 
 ---
