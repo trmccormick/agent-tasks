@@ -1,10 +1,10 @@
 # Galaxy Game — Project Status & Task Tracking
-**Last Updated:** 2026-12-17 — planning closeout recorded at `handoffs/chatgpt-free-web/2026-12-17-PLANNING-CLOSEOUT.md`. AccessPoint final-readiness/promotion is deferred to 2026-12-18; the historical Current Snapshot dated 2026-12-09 remains unreconciled.
+**Last Updated:** 2026-12-20 — AccessPoint conversion-status investigation promoted to `backlog/current/`; the historical Current Snapshot dated 2026-12-09 remains unreconciled.
 
 > **NOTE**: Session narrative belongs in handoff docs, not here. This file is a fast snapshot only. Historical investigations below are not current task assignments; verify their relevance before acting.
 
-### Next-session reminder — 2026-12-18
-- **Promote the AccessPoint conversion-status investigation task tomorrow.** Qwen is unavailable/busy tonight, and it is late; defer the final readiness check and authorized promotion to the next session. The task is `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md`. Keep it in `drafts/` with `status: draft` until Qwen completes the authorized final-readiness workflow. This is a scheduling reminder, not authorization to implement the investigation's recommendation or make application changes.
+### Next-session reminder
+- **AccessPoint conversion-status investigation is promoted and awaiting dispatch.** Task: `projects/galaxyGame/tasks/backlog/current/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md` (`status: backlog`). Tracy selects the repository-aware investigator. Promotion does not authorize implementation.
 
 ### Current Snapshot (2026-12-09)
 
