@@ -16,7 +16,8 @@
 - The ORCID application repository's `docs/wiki/` is the application-specific technical knowledge base. Preserve and update it for verified ORCID architecture, dependencies, configuration, operations, and known issues. Do not confuse it with this project-tracking workspace.
 - Use the actual repository and runtime as evidence. Mark supplied reports and dated claims as such; do not present them as current direct verification.
 - Treat Folklife as the primary recent technical reference for the ORCID runtime-alignment work, but verify its actual implementation and use only the parts applicable to ORCID. Do not copy Folklife-only import/content-processing architecture.
-- Preserve ORCID's existing JSON metadata and associated media functionality. Do not assume it has no binary-file workflow or that it should adopt another application's database architecture.
+- ORCID is metadata-only. Preserve its existing JSON metadata behavior; do not add media, binary-file, main-file, thumbnail, or content-processing workflows.
+- Do not import another application's database architecture without direct evidence that ORCID requires it.
 - Keep legacy maintenance focused on service continuity and migration support to WVU Knapsack (Hyku), not broad modernization.
 
 ## Task and review workflow
