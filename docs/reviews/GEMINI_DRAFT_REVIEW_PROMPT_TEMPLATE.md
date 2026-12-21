@@ -7,6 +7,12 @@
 
 ---
 
+## Task identity and scope lock (mandatory)
+
+Every populated Gemini prompt must prominently identify the target using its **complete exact filename**, including date, priority/type, descriptive basename, and `.md` extension. The prompt's title, background, objective, technical review focus, evaluation questions, project/repository, and attached task must all concern that same work item. Confirm the attached artifact's filename character-for-character and inspect enough of its opening/context to confirm its actual purpose matches the assignment. A matching filename alone is not sufficient if the prompt describes a different task.
+
+If the prompt mixes workstreams, names one task but supplies review criteria for another, or the attachment identity/purpose cannot be confirmed, STOP before reviewing and ask the coordinator to correct the assignment. Do not choose which conflicting instruction to follow and do not issue a disposition. A report for a different task is not prior-review coverage for this task.
+
 ## Gemini-specific requirements
 
 1. **Activate the installed skill in the assigned Gemini session.** The first instruction in every populated prompt must explicitly tell Gemini to activate `draft-task-review` and perform the assigned review. Immediately after that instruction, prominently state the exact draft-task filename, including its full date/priority/type/descriptive name and `.md` extension. Require Gemini to confirm that the attached/pasted task has that exact filename before reviewing; if it differs or cannot be confirmed, Gemini must STOP and ask which artifact is intended.
@@ -173,6 +179,9 @@ Do not claim to have saved a report or changed any repository file.
 ---
 
 ## Coordinator pre-send checklist
+
+- [ ] The prompt title, background, objective, technical review focus, evaluation questions, project/repository, and requested disposition all match the named task's actual purpose; no other task/workstream's review criteria are included.
+- [ ] Every prior report supplied for reconciliation names this same complete task filename and reviewed revision; mis-scoped reports are excluded and clearly labeled.
 
 - [ ] The populated prompt explicitly starts by telling Gemini to activate `draft-task-review`.
 - [ ] The exact task filename is prominently stated near the beginning of the populated prompt, including the .md extension.
