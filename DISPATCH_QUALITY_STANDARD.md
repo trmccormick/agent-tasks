@@ -51,13 +51,13 @@ Every substantive dispatch (investigation, implementation, testing, review, or t
 Before dispatching investigation work:
 
 1. **Check session history**: has another agent already investigated this question in this session?
-2. **Review prior findings**: if Qwen already produced evidence for the same repository and question, use that result instead of re-investigating
+2. **Review prior findings**: if a subagent already produced evidence for the same repository and question, use that result instead of re-investigating
 3. **State upfront**: if you are intentionally re-investigating (e.g., for independent verification), say so and explain why
 4. **Narrow scope**: if only part of a prior investigation is needed, ask for that subset, not the entire prior work
 
 Example:
-- ❌ "Qwen, investigate whether the PLANNER_ROLE_BOUNDARIES.md file is complete" (already done in this session)
-- ✅ "Qwen, using the findings from your prior inspection, propose the specific wording changes needed for PLANNER_ROLE_BOUNDARIES.md" (builds on existing work)
+- ❌ "Investigate whether the orchestration policy is complete" (already done in this session)
+- ✅ "Using the prior inspection, propose the specific wording changes needed in the canonical orchestration policy" (builds on existing work)
 
 ---
 
@@ -76,7 +76,7 @@ Do not invent or carry forward budget percentages, reset dates, model versions, 
 When dispatching work, record these details when available:
 
 - **Agent name or identifier**: who/what is being assigned
-- **Model identifier** (if known): e.g., "Qwen 2.5-32B", "Claude 3.5 Sonnet"
+- **Model identifier** (if known): e.g., the exact local or hosted model identifier reported by the agent
 - **Provider/runtime**: "local Ollama", "GitHub Copilot", "web session"
 - **Execution type**: foreground (wait for completion) or background (async)
 - **Assignment objective**: the bounded work package (see "Required Dispatch Package Fields" above)
@@ -86,7 +86,7 @@ When dispatching work, record these details when available:
 
 Example report:
 ```
-Assigned: Qwen 2.5-32B (local Ollama), background async
+Assigned: local implementation agent (runtime/model verified in session), background async
 Objective: Inspect workflow documentation and identify gaps
 Deliverable: Report with files inspected, findings, and recommendations
 Status: Completed; 1 file truncated, full output saved to temp file
@@ -99,7 +99,7 @@ Premium impact: None (local execution)
 
 When handing work from one agent to another:
 
-- **Reference prior findings**: "Per Qwen's inspection at [commit/time], the following files were identified..."
+- **Reference prior findings**: "Per the subagent's inspection at [commit/time], the following files were identified..."
 - **Quote relevant evidence**: include key findings or excerpts, not full reports
 - **State the next step**: what should the new agent do with this evidence?
 - **Avoid re-investigation**: do not ask the new agent to re-inspect if the prior evidence is sufficient
