@@ -84,4 +84,4 @@ Therefore the residual-root-file finding is a false alarm against current `main`
 - No new `NEEDS_REVIEW.md` entry is warranted. The 2026-12-19 direct-session downloadable-prompt workflow entry remains OPEN and is separate from this completed governance cleanup.
 - The cleanup is accepted as complete. No further action is required unless a future review identifies a concrete defect.
 
-Latest verified remote `main` head: `572434ddc11d72a0d7b258411aa0ba10091a041d`. Local working-tree state was not inspected.
+Governance-cleanup snapshot head before closeout-record commits: `572434ddc11d72a0d7b258411aa0ba10091a041d`. The status and handoff records were committed afterward. Local working-tree state was not inspected.
