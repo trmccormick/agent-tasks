@@ -1,11 +1,8 @@
 # Hollow Documentary — Needs Review
 
-## Node.js vulnerability assessment
+This file tracks deferred questions only. The Node.js vulnerability assessment completed on 2026-12-21 is recorded in `status.md` and does not require follow-up.
 
-- **Status:** RESOLVED — no action required on the basis of this assessment.
-- **Disposition date:** 2026-12-21
-- **Finding:** The Node.js advisory's affected-version range does not include the application's Node 8 runtime.
-- **Decision:** This vulnerability does not apply to the Node 8 runtime. No remediation, dependency change, or Node upgrade is warranted on this basis.
-- **Scope:** Assessment only. No application changes or further investigation authorized.
-- **Follow-up:** The assessment is closed for now. Revisit only if new evidence changes the applicability finding or the user explicitly reopens the work.
+## Deferred / revisit only when prioritized
 
+- Revisit the Node.js assessment only if new evidence changes the affected-version analysis or the user explicitly reopens it.
+- Any broader dependency, runtime, or security review remains outside the scope of today's assessment and should be planned as a separate task if prioritized.
