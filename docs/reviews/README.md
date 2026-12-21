@@ -1,6 +1,6 @@
 # Review Documentation
 
-This folder contains the supporting procedures and dispatch materials for review work. Web-agent sessions use three distinct startup packets defined in `../../WEB_AGENT_SESSION_START.md`: Packet A for supplied-package technical reviewers, Packet B for Git-aware project-validation reviewers, and Packet C for coordinators. `../../REVIEW_AGENT_GUIDE.md` and `DRAFT_REVIEW_PROMPT_TEMPLATE.md` govern Packet A. `GIT_AWARE_REVIEW_GUIDE.md` and `REVIEWER_ACCESS_GUIDE.md` govern Packet B. Coordinators use the applicable canonical prompt and project workflow materials, not either reviewer packet wholesale.
+This folder contains the supporting procedures and dispatch materials for review work. Web-agent sessions use three distinct startup packets defined in `../../WEB_AGENT_SESSION_START.md`: Packet A for supplied-package technical reviewers, Packet B for Git-aware project-validation reviewers, and Packet C for coordinators. `../../REVIEW_AGENT_GUIDE.md` and `DRAFT_REVIEW_PROMPT_TEMPLATE.md` govern Packet A. Together, these are the canonical initial-review procedure; there is no separate initial-review skill document to install or dispatch. `GIT_AWARE_REVIEW_GUIDE.md` and `REVIEWER_ACCESS_GUIDE.md` govern Packet B. Coordinators use the applicable canonical prompt and project workflow materials, not either reviewer packet wholesale.
 
 ## Documents
 
