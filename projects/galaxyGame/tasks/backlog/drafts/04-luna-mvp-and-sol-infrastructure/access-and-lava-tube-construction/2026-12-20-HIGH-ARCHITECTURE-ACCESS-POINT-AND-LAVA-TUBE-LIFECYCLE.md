@@ -156,10 +156,6 @@ The Rails 8.1 enum-loading issue is handled separately by the focused task in `r
 
 This is a read-only investigation. No application code or data changes are authorized. The only intended artifacts are the investigation report and task handoff fields permitted by scope. Do not commit or push either artifact without separate explicit human authorization for the specific Git operation. A reviewer disposition does not grant commit/push authority.
 
-## Commit Instructions
-
-**No commit or push is authorized by this task.** Save the report in the permitted summaries location and present its path and findings. If Tracy later wants the report committed, obtain explicit authorization for commit and separate explicit authorization for push. Do not commit or push the application repository.
-
 ## Known findings to verify against the actual checkout
 
 The following are preliminary remote source/history findings recorded on 2026-12-20. They are investigation leads, not substitutes for verifying the actual checkout and full call graph.
@@ -253,6 +249,10 @@ End with `Decision (Tracy): pending`.
 
 Stop and report the exact limitation if the authorized checkout is unclear, the repository state cannot be inspected read-only, or required evidence would require an unauthorized edit, runtime execution, test, migration, or deployment. Do not stop merely because a design decision belongs to Tracy; record the decision and continue the remaining investigation.
 
+## Commit Instructions
+
+**No commit or push is authorized by this task.** Save the report in the permitted summaries location and present its path and findings. If Tracy later wants the report committed, obtain explicit authorization for commit and separate explicit authorization for push. Do not commit or push the application repository.
+
 ## Dependencies and sequencing
 
 **Blocked by:** none (hard blocker). The focused Rails 8.1 AccessPoint enum compatibility task is a separate workstream; its findings may be cross-referenced where relevant but do not block this architecture investigation.  
@@ -291,7 +291,7 @@ Stop and report the exact limitation if the authorized checkout is unclear, the 
 |---|---|
 | Agent Dispatch Interface READ FIRST step 5 points to the project wiki index. | **Retain.** The current canonical dispatch interface contains this same wiki-index instruction. A task may point to relevant project wiki knowledge; this is consistent with the one-way documentation boundary. The workstream README also requires the investigator to read the application repository's wiki index. This is not a task-to-wiki boundary defect. |
 | The task is missing `Decision (Tracy): pending` as its final line. | **Do not add.** The task's Deliverable section requires the *investigation report* to end with that decision marker. The canonical task template does not require that marker as the final line of a task file; the task already has its own Handoff Summary closeout. |
-| Section ordering differs from the template. | **No reorder justified by the report.** Rechecked the current root `TASK_TEMPLATE.md`: the task has the required dispatch interface immediately after frontmatter, followed by draft/review and readiness material, prerequisites/context and task-specific scope, review/commit constraints, investigation and acceptance material, progress, completion report, and handoff summary. The report's claim that the Review Gate appears after the Completion Report and Handoff Summary does not match this task's contents. No section-order edit is warranted on that evidence. |
+| Section ordering differs from the template. | **Limited correction applied.** The report's specific claim that the Review Gate appears after the Completion Report and Handoff Summary does not match this task. However, the task's `Commit Instructions` section was ahead of the investigation, acceptance, and stop-condition sections; it has been moved after `Stop conditions` to match the canonical template's ordering. The Review Gate remains after the context/scope/critical-information material, where the template places it. |
 | GalaxyGame wiki-cleanup evidence and galaxy-game-ui materials were not supplied. | **Out of scope for this task.** Those materials belong to the separate GalaxyGame Documentation Boundary review. Their absence cannot be treated as a defect in this AccessPoint/lava-tube architecture investigation. |
 | Add a wiki-boundary acceptance criterion or boundary reminder. | **Defer to the separate Documentation Boundary workstream.** Do not expand this architecture task or mix its acceptance criteria with the documentation-boundary review. |
 
