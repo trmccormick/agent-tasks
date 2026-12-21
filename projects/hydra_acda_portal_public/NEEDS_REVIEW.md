@@ -456,3 +456,43 @@ Before either ACDA task creates its feature branch, the agent must verify that t
 
 **Current disposition**: PROMOTED — task is in `tasks/backlog/current/` with `status: backlog`, `resume: false`. Await explicit owner dispatch before implementation.
 
+### 2026-12-20 — Grok read-only review: Rails 7 gem audit and Dependabot remediation
+
+**Review evidence:** Grok reviewed the public `trmccormick/agent-tasks` repository on `main` at commit `25601a146b090a2210572802391d3332c58f2746` (2026-12-21T04:18:49Z). It confirmed access to both task files and the ACDA project README, drafts README, `TASK_TEMPLATE.md`, `REVIEW_AGENT_GUIDE.md`, and `rules/GUARDRAILS.md`. This was a read-only review of the public planning repository; it did not inspect the private ACDA application repository, the development VM, or Tracy's local checkout. No task dispatch or implementation was performed.
+
+#### Task 1 — Rails 7 gem security audit
+
+**Exact file:** `tasks/backlog/current/2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md`  
+**Reviewed blob:** `257e1f8cefe9ffabbdcf8d37ac78232543dace30`  
+**Grok disposition:** READY WITH NOTES, subject to reconciling the task's internal readiness contradiction.
+
+**What Grok verified:** YAML status was `backlog`, `resume: false`, priority HIGH; the task had been promoted to `current/`; the dispatch interface, scope boundaries, branch strategy, acceptance criteria, and human approval/commit gates were substantially complete. The intended task branch is based on verified live `develop`, with PR target `develop`; the dated 2026-12-16 branch-divergence snapshot is historical and must not be treated as current. Dependabot remediation remains a separate work item.
+
+**Contradiction found and corrected:** The promoted task still contained a draft title/status and an unchecked readiness checklist whose final statement said it was NOT READY for promotion or implementation dispatch until every box was checked. The task is already promoted, so this was not merely cosmetic: the task's own dispatch gate contradicted its lifecycle state and Grok's verdict. On 2026-12-20, the task was updated to remove stale draft wording, clarify the single dispatch-time path substitution, and replace the obsolete promotion checklist with a completed dispatch-readiness record. The record explicitly distinguishes verified planning-file evidence from live application/VM state.
+
+**Remaining dispatch-time checks:** Verify current remote `develop` and `main` tips, confirm the exact commit used by the ACDA development VM, and inspect the application checkout/working tree before creating the task branch. If those facts conflict with the task's stated topology or make the base ambiguous, stop and return the evidence for human decision.
+
+**Status:** Reconciled as an approved backlog task, but **NOT DISPATCHED**. Tracy must explicitly authorize dispatch. No dependency changes, commits, push, PR, VM update, branch synchronization, or deployment is authorized by this review.
+
+#### Task 2 — Dependabot critical remediation
+
+**Exact file:** `tasks/backlog/current/2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md`  
+**Reviewed blob:** `ce01dafa982b35167d50a5b1320d65d2da6d5374`  
+**Grok disposition:** READY FOR DISPATCH AS WRITTEN.
+
+**What Grok verified:** YAML status `backlog`, `resume: false`, priority CRITICAL; promotion note records 2026-12-16 and promotion commit `af7b38cd`; readiness checklist is complete. The task requires read-only Stage-2 evidence gathering before any dependency edit, followed by an explicit approval checkpoint. Its feature/hotfix branch and PR handling must follow the task's verified branch/alert evidence; critical priority does not silently authorize changing the task's base branch or synchronizing `main` and `develop`.
+
+**Remaining investigation evidence:** At dispatch, identify the exact Dependabot alert IDs, packages, CVEs/advisories, affected resolved versions, fixed versions, current alert states, and branches on which the alerts apply. Verify live branch tips and determine whether a safe remediation exists under the current ignored-lockfile policy. The Stage-2 report must present the evidence and decisions for approval before edits.
+
+**Status:** Ready for human dispatch, but **NOT DISPATCHED**. Tracy must explicitly authorize dispatch. No dependency edits are permitted before the Stage-2 evidence report and approval. No branch synchronization, VM update, PR merge, or deployment is authorized.
+
+#### Cross-task decisions and guardrails still open
+
+1. Decide the implementation sequence between the critical Dependabot remediation and the broader Rails 7 gem audit. Coordinate inventories to avoid duplicate changes, but preserve the tasks as separate work.
+2. Keep the ignored `hydra/Gemfile.lock` policy unresolved until its build/CI/deployment behavior is investigated. Do not force-add it or change the ignore rule under either task.
+3. Do not infer live application branch state or VM deployment state from the planning repository's dated snapshots.
+4. Do not merge, rebase, cherry-pick, or otherwise synchronize `main` and `develop` without a separate explicit decision.
+5. Neither review is permission to dispatch. Both tasks remain in `backlog/current/` until Tracy explicitly authorizes a dispatch.
+
+**Status:** Grok review findings recorded; Task 1's internal readiness contradiction corrected in the task file. Task 1 is approved backlog / awaiting dispatch-time verification; Task 2 is ready / awaiting dispatch. Both remain undispatched.
+
