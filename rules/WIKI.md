@@ -56,7 +56,7 @@ Do not create ad hoc root-level README, plan, status, inventory, reference, or t
 
 ## 4. Significant change history
 
-When authorized work makes a significant, durable project change, consider whether it warrants a historical record under the project's `docs/changes/` directory. This is selective—not every task needs a changelog entry. Follow [CHANGE_LOG.md](CHANGE_LOG.md) for inclusion criteria, record structure, evidence standards, and indexing. A change record preserves why and when work happened; update the current wiki separately whenever the change alters durable application knowledge or operating procedures. Do not create empty change-log directories or preserve temporary investigation artifacts as permanent history.
+When authorized implementation work makes a meaningful application update—code, dependencies, runtime, configuration, integration, security, data/import behavior, or operations—a dated summary under the project's `docs/changes/` is the standard closeout expectation. This applies to maintenance of WVU/Samvera applications even when no formal release or deployment is being performed. The record is engineering history, not release notes. Small mechanical fixes, planning/review-only work, and routine wording corrections may be marked not applicable. Follow [CHANGE_LOG.md](CHANGE_LOG.md) for the record structure, evidence standards, and indexing. Update the current wiki separately when durable current-state knowledge or procedures change. Do not preserve temporary investigation artifacts as permanent history or create empty change-log directories.
 
 ## 5. Keep tasks and handoffs thin
 
