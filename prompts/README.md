@@ -15,6 +15,7 @@ Use this procedure for every agent handoff, dispatch, review request, final-chec
 ### Pre-send checklist
 
 - [ ] **Classify the assignment:** identify the objective, agent role, required access (local/repository-capable or web/supplied-materials), authorized actions, and stop conditions.
+- [ ] **Verify task identity:** when a prompt concerns a saved task, state its complete exact filename (date, priority/type, descriptive basename, and extension), not a shortened title or path alone. Confirm the filename matches the actual attachment/repository file and cross-check the prompt title, background, objective, review questions, project/repository, and requested action against that task's actual purpose. A filename match does not excuse mismatched review criteria. Verify any prior reports concern the same filename and revision.
 - [ ] **Find the canonical template:** use this index and the linked workflow documentation. Search the existing prompt/template locations before deciding that a template is missing.
 - [ ] **Read the actual template:** open the complete current file from the active `agent-tasks` checkout or verified `main` revision. Read the governing instructions and references it names. Do not rely on remembered filenames, prior generated prompts, search snippets, or assumptions about template contents.
 - [ ] **Adapt, do not reinvent:** preserve the template's workflow, role boundaries, approval gates, and output requirements. Fill its placeholders with the project/task-specific values; add only necessary project-specific constraints and evidence.
