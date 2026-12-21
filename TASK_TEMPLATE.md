@@ -59,12 +59,14 @@
 #   thin: objective, bounded scope, dependencies, verified entry points, acceptance
 #   criteria, targeted verification, and handoff. Do not create parallel/ad hoc docs.
 #   See rules/WIKI.md for documentation placement, maintenance, and legacy-app guidance.
-#   Consider whether significant authorized changes warrant a historical record under
-#   rules/CHANGE_LOG.md. If so, create/update docs/changes/ and its README index,
-#   update the current wiki separately, and link the change history from docs/wiki/README.md.
-#   Routine or minor tasks do not need change records; do not create empty directories
-#   or preserve scratch investigation artifacts. Follow the project's existing changelog
-#   convention when one is already established.
+#   For meaningful application implementation updates (code, dependencies, runtime,
+#   configuration, integrations, data/import behavior, security, or operations), create
+#   a dated engineering-history summary in docs/changes/ as standard closeout, including
+#   for WVU maintenance work with no formal release. This is not release notes and does
+#   not imply deployment or promotion. Index it from docs/changes/README.md and
+#   docs/wiki/README.md; update current wiki facts separately. Mark not applicable for
+#   planning/review-only work, routine mechanical fixes, or trivial wording changes.
+#   Follow rules/CHANGE_LOG.md; do not preserve scratch investigation artifacts.
 #   Keep approved work in backlog until the human dispatches it; active/ means work
 #   has actually started. Split a goal only when distinct deliverables or dependencies
 #   make separate tasks clearer. Agent/model selection is capability- and access-based,
