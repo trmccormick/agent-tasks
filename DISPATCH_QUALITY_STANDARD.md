@@ -1,7 +1,7 @@
 # Dispatch Quality Standard
 
 **Effective**: 2026-12-17  
-**Applies To**: All work dispatches to Qwen or other subagents  
+**Applies To**: All substantive work dispatches to subagents  
 **Purpose**: Establish clear, bounded work packages that prevent duplicate investigation, reduce coordination overhead, and enable efficient execution and reporting.
 
 ---
@@ -26,7 +26,7 @@ Every substantive dispatch (investigation, implementation, testing, review, or t
 - Specific file paths or globs (e.g., `src/**/*.ts`, `docs/*.md`)
 - Subsystems or functional areas (e.g., "authentication module", "build pipeline")
 - Do not say "the whole repository" unless that is genuinely required
-- Example: "Inspect `PLANNER_ROLE_BOUNDARIES.md`, `MODEL_SELECTION_GUIDE.md`, `REVIEW_AGENT_GUIDE.md`, `docs/reviews/GIT_AWARE_REVIEW_GUIDE.md`, and task lifecycle documents"
+- Example: "Inspect `rules/ORCHESTRATION.md`, `rules/TASK_REVIEW.md`, `REVIEW_AGENT_GUIDE.md`, `docs/reviews/GIT_AWARE_REVIEW_GUIDE.md`, and task lifecycle documents"
 
 ### 4. **Expected Evidence and Deliverable**
 - What should the agent find or produce? (e.g., a list of files, a report, proposed changes, test results)
@@ -61,15 +61,13 @@ Example:
 
 ---
 
-## Cost Awareness
+## Capability, Access, and Cost Selection
 
-**Premium Budget Consideration**: Track remaining premium allowance for the current period (reset date, typical allowance, current usage percentage). When choosing an agent:
+Select subagents according to the actual work package, required capability, repository and tool access, context capacity, reliability, independence needs, risk, availability, and coordination cost. Consider usage cost among eligible choices, but do not use a fixed model/provider ladder or assume that a named model has particular tools.
 
-- **Use Qwen/Ollama for**: routine investigation, file inspection, mechanical edits, testing, verification, comparisons
-- **Use premium agents selectively for**: difficult design decisions, high-risk code review, independent verification, final reasoning
-- **Record the choice**: when you select a premium agent over Qwen, note the reason (e.g., "needs independent review", "Ollama unavailable", "complex architectural decision")
+When a suitable local execution agent (including Qwen/Ollama where actually available) can perform a bounded assignment with the required access and verification capability, using it may preserve premium capacity. This is a selection consideration, not a mandatory Qwen-first rule. Use another eligible agent when the task's requirements, access, reliability, or independent-evidence needs make that the better choice.
 
-**Current budget status** (if known): Premium usage ~70% as of 2026-12-17; reset 2026-12-31. Treat as temporary operational context, not hardcoded value.
+Do not invent or carry forward budget percentages, reset dates, model versions, or capability claims. Record cost impact only when it is known from the current session.
 
 ---
 
@@ -110,7 +108,7 @@ When handing work from one agent to another:
 
 ## References
 
-- `MODEL_SELECTION_GUIDE.md` — Agent model selection and capabilities
-- `PLANNER_ROLE_BOUNDARIES.md` — Planning responsibilities and execution boundaries
+- `rules/ORCHESTRATION.md` — Current delegation authority, capability-based selection, and planner responsibilities
+- `notes/AGENT_NOTES.md` — Dated agent capability observations; verify them against the current session
 - `REVIEW_AGENT_GUIDE.md` — Initial web draft-review responsibilities
 - `docs/reviews/GIT_AWARE_REVIEW_GUIDE.md` — Live codebase/wiki validation responsibilities
