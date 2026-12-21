@@ -125,48 +125,6 @@ Completed by the designated final checker after Tracy's final-pass handoff. Do n
 4. Read this task in full.
 5. Verify that the local GalaxyGame checkout is on `upgrade/rails-8.2`; record HEAD and working-tree state. Do not switch branches or use a Rails 7 checkout. If the selected checkout is not on the authoritative branch, stop and report the mismatch.
 
-## Critical Information / Gotchas
-
-- The current development branch is `upgrade/rails-8.2`; its name does not mean Rails 8.2 is installed. The previously verified lockfile baseline is Rails/Active Record 8.1.4.1.
-- Rails 7 work has stopped. Do not compare against or base conclusions on a Rails 7 branch as the current application state.
-- `data/json-data/` is gitignored and must be inspected from the GalaxyGame repository root when available. Never stage, force-add, or modify anything under `data/`.
-- Static source reachability is not proof of normal production invocation. Runtime proof is explicitly outside this task.
-- Existing code, documented intent, inferred options, and Tracy-owned decisions must remain visibly distinct.
-- Do not infer that an existing status enum is the desired domain lifecycle.
-
-## 🔴 REVIEW GATE — STOP BEFORE COMMITTING
-
-This is a read-only investigation. No application code or data changes are authorized. The only intended artifacts are the investigation report and task handoff fields permitted by scope. Do not commit or push either artifact without separate explicit human authorization for the specific Git operation. A reviewer disposition does not grant commit/push authority.
-
-## Commit Instructions
-
-**No commit or push is authorized by this task.** Save the report in the permitted summaries location and present its path and findings. If Tracy later wants the report committed, obtain explicit authorization for commit and separate explicit authorization for push. Do not commit or push the application repository.
-
-## Completion Report
-
-Filled by the investigating agent at closeout.
-
-**Completed by:** [agent/session]  
-**Completion date:** YYYY-MM-DD  
-**Evidence basis:** Direct inspection of the named local checkout and read-only operational data; identify any supplied or dated evidence separately.
-
-### What was investigated
-- [Summarize verified model, lifecycle, service, data, and AI Manager findings.]
-
-### Unresolved decisions
-- [List Tracy-owned decisions and information needed.]
-
-### Follow-up tasks
-- [List justified follow-up boundaries; do not create task files.]
-
-### Verification and limitations
-- [Record branch, HEAD, working-tree state, closing status/diff evidence, and all unverified areas.]
-- [Confirm no application files, tests, runtime commands, migrations, or deployments were changed/run.]
-
-## Handoff Summary
-
-HANDOFF SUMMARY: [report path] | [key architecture findings] | [Tracy decisions remaining]
-
 ## Context
 
 GalaxyGame has two AccessPoint model concepts and partially overlapping construction terminology. The legacy `Structures::AccessPoint` model uses the `access_points` table and declares `conversion_status`; the newer `CelestialBodies::Features::AccessPoint` inherits `BaseFeature` and uses `adapted_features.status`. LavaTube natural-opening associations and generation use the newer feature model. Existing construction and hangar code still contains references to the legacy model and its attributes. Current design intent discusses sealing and controlling natural openings but does not define the authoritative model mapping or full lifecycle.
@@ -184,6 +142,23 @@ The Rails 8.1 enum-loading issue is handled separately by the focused task in `r
 - Do not decide unresolved gameplay choices on Tracy's behalf.
 - Record findings, evidence, unresolved questions, dependencies, and recommended follow-up task boundaries in the report.
 - The only permitted agent-tasks writes are the canonical Step 0 task lifecycle operations, this task's own handoff/completion fields, and one report under `projects/galaxyGame/summaries/`.
+
+## Critical Information / Gotchas
+
+- The current development branch is `upgrade/rails-8.2`; its name does not mean Rails 8.2 is installed. The previously verified lockfile baseline is Rails/Active Record 8.1.4.1.
+- Rails 7 work has stopped. Do not compare against or base conclusions on a Rails 7 branch as the current application state.
+- `data/json-data/` is gitignored and must be inspected from the GalaxyGame repository root when available. Never stage, force-add, or modify anything under `data/`.
+- Static source reachability is not proof of normal production invocation. Runtime proof is explicitly outside this task.
+- Existing code, documented intent, inferred options, and Tracy-owned decisions must remain visibly distinct.
+- Do not infer that an existing status enum is the desired domain lifecycle.
+
+## 🔴 REVIEW GATE — STOP BEFORE COMMITTING
+
+This is a read-only investigation. No application code or data changes are authorized. The only intended artifacts are the investigation report and task handoff fields permitted by scope. Do not commit or push either artifact without separate explicit human authorization for the specific Git operation. A reviewer disposition does not grant commit/push authority.
+
+## Commit Instructions
+
+**No commit or push is authorized by this task.** Save the report in the permitted summaries location and present its path and findings. If Tracy later wants the report committed, obtain explicit authorization for commit and separate explicit authorization for push. Do not commit or push the application repository.
 
 ## Known findings to verify against the actual checkout
 
@@ -313,6 +288,27 @@ Stop and report the exact limitation if the authorized checkout is unclear, the 
 - **Authoritative investigation baseline:** `upgrade/rails-8.2`; Rails 7 work has stopped. The previously verified Rails/Active Record version is 8.1.4.1. The investigating agent must record the exact local checkout HEAD and working-tree state; preliminary remote evidence at `87dcff80a915c639de8f11a9a5f56988ba840bfd` is not a substitute.
 - **Current task revision:** Blob SHA `974b79df9d5d5c4565e7b296b4afc562e3d3783c` is the pre-edit revision being updated here; record the new blob SHA after this edit for Gemini's review packet.
 - **Owning session:** Tracy to select the repository-aware reviewer after independent review and human review.
+
+## Completion Report
+
+Filled by the investigating agent at closeout.
+
+**Completed by:** [agent/session]  
+**Completion date:** YYYY-MM-DD  
+**Evidence basis:** Direct inspection of the named local checkout and read-only operational data; identify any supplied or dated evidence separately.
+
+### What was investigated
+- [Summarize verified model, lifecycle, service, data, and AI Manager findings.]
+
+### Unresolved decisions
+- [List Tracy-owned decisions and information needed.]
+
+### Follow-up tasks
+- [List justified follow-up boundaries; do not create task files.]
+
+### Verification and limitations
+- [Record branch, HEAD, working-tree state, closing status/diff evidence, and all unverified areas.]
+- [Confirm no application files, tests, runtime commands, migrations, or deployments were changed/run.]
 
 ## Handoff summary
 
