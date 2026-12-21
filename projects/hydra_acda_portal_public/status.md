@@ -1,5 +1,5 @@
 # ACDA Portal — Project Status & Task Tracking
-**Last Updated:** 2026-12-17 — planning closeout recorded at `handoffs/chatgpt-free-web/2026-12-17-PLANNING-CLOSEOUT.md`; migration-branch audit, Dependabot alert inspection, Ruby alignment, Blacklight conversion, and Bulkrax release decision remain separate follow-ups.
+**Last Updated:** 2026-12-20 — Grok completed a read-only review of the two current ACDA maintenance tasks at `agent-tasks/main` commit `25601a146b090a2210572802391d3332c58f2746`. Both remain undispatched; see the 2026-12-20 handoff and `NEEDS_REVIEW.md`.
 
 **Repository:** https://github.com/wvulibraries/hydra_acda_portal_public  
 **Current maintenance branch:** `develop`  
@@ -30,7 +30,7 @@ The immediate ACDA maintenance work is being performed on `develop`, following t
 - The next maintenance work is a security and compatibility audit of gems on the existing Rails 7 baseline. Do not combine this with Rails 8 or the PostgreSQL/ActiveRecord modernization.
 - ACDA uses PostgreSQL, not MySQL. The Library Directory MySQL version/update must not be attributed to ACDA.
 
-See [tasks/backlog/drafts/README.md](tasks/backlog/drafts/README.md) for the controlling sequence and [the Rails 7 gem audit draft](tasks/backlog/drafts/2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md).
+See [tasks/backlog/drafts/README.md](tasks/backlog/drafts/README.md) for the controlling sequence and [the Rails 7 gem audit task](tasks/backlog/current/2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md).
 
 
 ## Source of project intent
@@ -335,3 +335,13 @@ The task remains a draft for later review and scheduling. No remediation, depend
 
 - The owner approved promotion after the session log above. The task is now in `tasks/backlog/current/` with `status: backlog`.
 - Not yet dispatched; no ACDA application changes.
+
+
+## Task review reconciliation — 2026-12-20
+
+Grok completed a substantive, read-only review of the two ACDA maintenance tasks using the public `agent-tasks` repository at commit `25601a146b090a2210572802391d3332c58f2746`. The review did not inspect the private application repository or local working tree, and it made no changes.
+
+- **Rails 7 gem security audit:** `tasks/backlog/current/2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md`. Grok found the task scope and dispatch interface substantially complete, but the task had retained draft language and an unchecked readiness checklist that explicitly prohibited dispatch. The task has now been reconciled: stale draft wording was removed, the checklist was converted into a completed dispatch-readiness record with its evidence limits stated, and the live application/development-VM baseline remains a required dispatch-time verification. This task is **not dispatched**; explicit human authorization is still required.
+- **Dependabot critical remediation:** `tasks/backlog/current/2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md`. Grok found it **ready for dispatch as written**, with its investigation-first Stage-2 evidence checkpoint and approval gate intact. This task is also **not dispatched**; explicit human authorization is required. No dependency edits may occur before its Stage-2 report and approval.
+
+The two tasks remain separate. Do not synchronize `main` and `develop`, change the ignored `hydra/Gemfile.lock` policy, update a VM, merge a PR, or deploy under either task without the task-specific authorization. Exact review findings, snapshot SHA, task blob SHAs, and remaining decisions are recorded in `NEEDS_REVIEW.md` and the 2026-12-20 ChatGPT Free Web handoff.
