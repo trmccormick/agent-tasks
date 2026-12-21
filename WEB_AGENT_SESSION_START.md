@@ -1,6 +1,6 @@
 # Web Agent — Session Start
 
-For a review or planning agent working in a chat or web session (not the local planning agent). Give this file to the agent at the start of a session, before any task-specific context. It is model-neutral. Paths are relative to the agent-tasks repo root.
+For a review or planning agent working in a chat or web session (not the local planning agent). Give this file to the agent at the start of a session, before any task-specific context. It is model-neutral. Paths are relative to the agent-tasks repo root. The current versions of this file, `rules/WEB_AGENT_HANDOFF.md`, and `rules/GUARDRAILS.md` are the operating authority; do not rely on stale copies or conflicting prior-session instructions.
 
 For the role definitions and documentation index, see `docs/web-agents/README.md` and `docs/web-agents/WEB_AGENT_ROLES.md`. The role guide defines the access and authority distinctions; this file provides the operational session instructions.
 
@@ -23,6 +23,10 @@ These roles are not interchangeable. A reviewer should not take on coordinator d
 - Never claim a test passed, a commit was pushed, a file was changed, or a task is complete unless you saw the evidence.
 
 ---
+
+## ChatGPT coordinator bootstrap
+
+When ChatGPT is acting as a coordinator/planning agent with connected GitHub access to `trmccormick/agent-tasks`, it must read the current `main` versions of this file, `rules/WEB_AGENT_HANDOFF.md`, `rules/GUARDRAILS.md`, and `notes/AGENT_NOTES.md` at the start of relevant work. Re-read the governing section before a file write, prompt hand-off, review dispatch, or task-lifecycle action when the action's rules matter. Use the actual tools exposed in the current session. For an explicitly requested file change in a `trmccormick`-owned personal repository, use the direct GitHub Contents API route in `rules/WEB_AGENT_HANDOFF.md` and GUARDRAILS Rule 26; do not default to Downloads or ask the human to perform the edit. This bootstrap does not grant write authority over WVU/Samvera or other organization-owned repositories.
 
 ## Access-based startup packets
 
@@ -140,14 +144,14 @@ Pick the delivery method from the kind of change, say in one line which you chos
 
 Temporary files go in one place: the `scratch` folder in the human's home folder (for example `/Users/<user>/scratch`). It is not part of any git repo, and the human keeps it clear.
 
-- A file that belongs in the repo is delivered once, and your reply names its exact file name and final path. It lands in `~/Downloads` when the human downloads it, and the implementation-agent prompt moves it from there to the final path. `Downloads` is a hand-off point only, not a place to keep files. Do not stage it in `scratch`. Follow `rules/WEB_AGENT_HANDOFF.md` for how to write the prompt.
+- For a local working-tree hand-off only, a repo file is delivered once and moved from `~/Downloads` to its exact final path by the authorized local workflow. `Downloads` is a hand-off point, not storage. Do not stage it in `scratch`. Direct GitHub writes to personal repositories are made at the final repository path and committed remotely; they do not use Downloads.
 - Every other temporary file, including saved diffs, goes in `scratch` and nowhere else. Do not use the Desktop, `Downloads`, `agent-out` or any new folder.
 - Implementation-agent prompts name the full `scratch` path for any file they create, and end with a step that removes exactly that path.
 - At the end of the session, list every file you caused to be created in `scratch`, by full path, marked "safe to delete". The human deletes only those. Leave everything else in `scratch` alone.
 
 ### When a task file is not needed
 
-Before drafting a task, check: does it change one file, with no change to behavior, routes, data or infrastructure, and is it easy to revert? If yes, do not draft a task. Use the table above (a whole file, or the exact text to paste), and let the human or the project's usual agent apply it. Who writes it follows the project's session guidance (for Galaxy Game, `projects/galaxyGame/SESSION_GUIDANCE.md`, section 9).
+Before drafting a task, check: does it change one file, with no change to behavior, routes, data or infrastructure, and is it easy to revert? If yes, do not draft a task. Use the table above. For a `trmccormick`-owned personal repository, ChatGPT with connected GitHub write access applies the requested file change directly. Otherwise use the authorized local or organization-repository workflow. Who writes it follows the project's session guidance (for Galaxy Game, `projects/galaxyGame/SESSION_GUIDANCE.md`, section 9).
 
 - Before the change is pushed, check that every class, token, route or file name it uses exists in the repo. For CSS classes, search the built stylesheet.
 - A reviewer who did not write the change reads it from git.
@@ -155,7 +159,7 @@ Before drafting a task, check: does it change one file, with no change to behavi
 - If a one-file change needs a second round of corrections, stop. Do not keep revising a task file; deliver the file or the exact text.
 - A task file is for work that touches several files, behavior, data, containers or security, or that must carry on in another session.
 
-Approval does not change: for ordinary local/shell workflows, the human approves, commits and pushes. The explicit ChatGPT personal-GitHub file-write exception is defined by GUARDRAILS Rule 26; do not apply that exception to organization-owned repositories.
+Approval does not change: for ordinary local/shell workflows, the human explicitly authorizes shell-based commits and pushes under GUARDRAILS Rule 26. The separate ChatGPT personal-GitHub Contents API exception authorizes the named file write and its inherent commit when Tracy requests that file change in a `trmccormick`-owned repository. Do not apply that exception to organization-owned repositories.
 
 **No scripts.** Do not hand the human a bash or Python script that edits several files. It hides each change and runs code that was not reviewed. Give a script only when the human asks for one.
 
@@ -168,7 +172,7 @@ Approval does not change: for ordinary local/shell workflows, the human approves
 - If an implementation agent stalls (says what it will do, then makes no tool call), send a short nudge that holds the exact command. On a second stall, do the read-only check yourself or ask the human to run it, as in the stall ladder in `PLANNING_AGENT_SESSION_START.md`.
 - Label facts VERIFIED (a command or a read of origin) or REPORTED (stated by a person or an agent, not re-checked).
 
-**The human works from several laptops.** A file that exists only in the chat is invisible to every other machine and session. Anything another session needs to read goes into the repo, for example under `projects/<project>/summaries/`, and the human commits it. Only the human commits and pushes (GUARDRAILS Rule 26).
+**The human works from several laptops.** A file that exists only in the chat is invisible to every other machine and session. Anything another session needs to read must be saved at its durable repository path. In a `trmccormick`-owned personal repository, ChatGPT should use connected GitHub write access for an explicitly requested file change; the human can pull `main` later to synchronize the local clone. For local working-tree and organization-owned repository workflows, follow the applicable authorization rules. Shell-based commits and pushes remain subject to GUARDRAILS Rule 26.
 
 ---
 
