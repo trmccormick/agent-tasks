@@ -30,7 +30,7 @@
 
 ## Repository naming
 
-The intended application repository name and this project directory must match: `hydra-orcid`. Keep references consistent after the repository rename is completed. Do not assume the rename or local checkout/remote updates have happened until verified.
+The project directory is `hydra-orcid`; the GitHub application repository remains `hydra_orcid` for now. The repository rename is deferred until current application updates have been tested and Tracy explicitly approves it. Do not change local checkout names, remotes, CI/deployment references, or repository identity before that approval.
 
 ## Shared reference
 
