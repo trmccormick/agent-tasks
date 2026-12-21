@@ -276,7 +276,7 @@ Qualifying a reviewer: it quotes three lines from a named file at a named commit
 ### 2026-10-25 — Portal task workflow concerns: startup, template compliance, and review tracking
 **What happened**: During portal-task session, multiple workflow procedures were not followed, and independent review findings were mixed into task definitions instead of being tracked separately:
 
-1. **Startup and template rules missed**: Required startup-instruction acknowledgment (GUARDRAILS.md Rule 0 startup check) was not performed; draft-gate, task-template, and draft-location rules in the dispatch message were not acknowledged.
+1. **Startup and template rules missed**: Required startup-instruction acknowledgment was not performed; draft-gate, task-template, and draft-location rules in the dispatch message were not acknowledged. The historical reference to a GUARDRAILS Rule 0 startup check is stale: Rule 0 now covers session-specific tool discovery. Current startup requirements are defined in the applicable session-start document.
 
 2. **Template compliance claimed without verification**: Task compliance asserted before checking for mandatory sections; actual files found missing sections later, requiring re-submission.
 
@@ -291,7 +291,7 @@ Qualifying a reviewer: it quotes three lines from a named file at a named commit
 **Observed in**: Portal task (galaxy_game project), draft and review phase, 2026-10-15 to present (REPORTED: session logs and commit history; independent verification of files not performed; another agent is currently working on this project).
 
 **Recommended assessment candidates**: 
-- Clearer startup acknowledgment procedures (GUARDRAILS.md Rule 0 checkpoint card or pre-checklist)
+- Review the current session-start checklist for an appropriate acknowledgment mechanism; do not add a duplicate Rule 0 checkpoint or checklist without evidence that the existing startup procedure is insufficient.
 - Lifecycle-specific placeholder requirements (e.g., `[FILL IN]` markers for draft stage, resolved before review)
 - Mechanical template validation (linter or checklist before draft submission)
 - Tracking independent-review findings in a separate review artifact (not in task definition), followed by re-review or correction loop if REVISE issued
