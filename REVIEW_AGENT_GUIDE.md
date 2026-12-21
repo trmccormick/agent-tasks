@@ -3,7 +3,7 @@
 > **Policy authority:** `rules/TASK_REVIEW.md` defines the canonical cross-project review requirements, independence, evidence, finding reconciliation, and readiness/promotion boundaries. This guide describes the initial task-specification review performed from supplied materials. It does not replace the separate Git-aware project validation.
 
 **Last Updated**: 2026-12-20  
-**Applies To**: Initial draft reviewers working from the supplied review package without direct access to the application's live Git repository  
+**Applies To**: Initial draft reviewers working from the supplied task and current task template  
 **Purpose**: Provide one shared, consistent procedure for web reviewers, including task-template compliance, independent reasonableness, evidence boundaries, reporting, and reviewer authority.
 
 ## Initial Review Responsibilities
@@ -15,7 +15,7 @@ Every initial draft reviewer independently applies both shared standards in the 
 
 Do not divide these standards among reviewers. A reviewer-specific skill may add small setup or reference-loading steps, but must not narrow the review to only one standard.
 
-A web review is based on the complete task and required review references actually supplied. Its purpose is to assess template compliance and technical reasonableness using the reviewer's own knowledge and expertise. Do not spend review effort on repository identity, local paths, Git metadata, branch/commit state, worktrees, or other operational details that the reviewer cannot inspect or act on. Questions requiring live codebase, project-wiki, or current-project validation belong exclusively to the separate Git-aware follow-up.
+A web review is based on the complete task and current task template actually supplied. Its purpose is to assess template compliance and technical reasonableness using the reviewer's own knowledge and expertise. Do not spend review effort validating project-specific paths, repository layout, implementation details, or operational state. Questions requiring live codebase, project-wiki, or current-project validation belong exclusively to the separate Git-aware follow-up.
 
 ## Independent Reviews and Dispositions
 
@@ -37,10 +37,10 @@ The coordinator and reviewer must identify the task by its **complete exact file
 
 Before dispatch and again before review, verify that:
 
-1. The filename in the assignment exactly matches the attached/pasted artifact or the directly inspected repository file.
-2. The prompt title, background, objective, evaluation questions, project/repository, task filename, and requested disposition all refer to the same task and workstream.
+1. The filename in the assignment exactly matches the attached/pasted artifact.
+2. The prompt title, objective, evaluation questions, project name, task filename, and requested disposition all refer to the same task and workstream.
 3. The supplied task's actual purpose and scope support the review criteria. Do not attach the correct task file to a prompt whose background or questions describe a different task.
-4. Every prior report offered for reconciliation names this same complete task filename and identifies the reviewed revision. A mis-scoped report is an audit artifact only; it does not count as a completed review and cannot supply findings about this task without independent validation.
+4. Every prior report offered for reconciliation names this same complete task filename. A mis-scoped report is an audit artifact only; it does not count as a completed review and cannot supply findings about this task without independent validation.
 5. The prompt clearly identifies the review stage: initial independent specification review, later-round finding reconciliation, or Git-aware project validation.
 
 If any check fails or cannot be confirmed, stop before reviewing and ask the coordinator to correct the assignment. Do not infer the intended task from whichever filename appears last in the prompt. The reviewer must report the exact filename it actually inspected.
@@ -58,7 +58,7 @@ The canonical prompt template defines the required materials and transport. Use 
 - **Task identification**: complete exact task filename.
 - **Review objective**: one or two sentences explaining what the task proposes to do and why it was created.
 - **Established decisions**: relevant decisions from prior work that the draft must preserve. Clearly distinguish established decisions from hypotheses and questions still requiring verification.
-- **Known evidence boundary**: identify any supplied logs, diffs, screenshots, handoffs, or command output, and say whether they are supplied evidence or independently verified.
+- **Supplied context**: identify any task-specific facts, decisions, logs, or handoffs included with the task and distinguish them from assumptions.
 - **Special review constraints**: task-specific scope limits, preservation requirements, environment cautions, or other gotchas that materially affect the review.
 
 ### Review restrictions
@@ -67,13 +67,9 @@ This is a **task-specification review only**. Do not execute the task, modify th
 
 For each concern, explain why it matters and propose a precise correction. Separate mandatory corrections, optional improvements, and human decisions. Do not decide unresolved scope, authority, architecture, or workflow choices unilaterally.
 
-### Draft-path lifecycle during review (important clarification)
+### Draft lifecycle during review
 
-A task remains in `projects/<project>/tasks/backlog/drafts/` with `status: draft` throughout independent review and the human's final-pass handoff. Its dispatch block may therefore contain the draft-location path while it is being reviewed. **Do not treat that draft-location path as a template failure or require the reviewer or task author to rewrite it before the review rounds.**
-
-After the human sends the revised task to the designated final checker with the final-pass prompt, that checker verifies readiness and performs the authorized promotion. As part of that promotion, the checker must update every path that changes with the move—including the dispatch block's Task path, Step 0 source/destination commands, verification commands, status note, footer, and any other task-specific path references—to the approved post-promotion location. The checker then verifies the source is absent, the destination is tracked, and no stale copy remains. If promotion does not occur, the task and its draft paths remain in `drafts/`.
-
-Reviewers still assess whether the eventual destination is correct: `backlog/current/` by default, or an existing documented workstream/phase folder approved by the human. This lifecycle clarification does not waive any other exact-template or readiness requirement.
+The task remains a draft throughout review. Reviewers do not move it, change its status, or validate project folder layout. They may assess whether the task's own lifecycle instructions are internally consistent with the supplied task template. The designated final checker handles location-dependent updates and authorized promotion after the human's final-pass handoff.
 
 ### The two shared review standards
 
@@ -103,10 +99,7 @@ Read TASK_TEMPLATE.md and compare every required section against the draft task 
 
 ### Backlog Placement Check (required before GO)
 
-- Confirm the project uses the standard `tasks/backlog/drafts/` → approved backlog structure, or identify its documented project-specific alternative.
-- Recommend `tasks/backlog/current/` for a standalone approved task.
-- Recommend an existing workstream/phase folder only when the task belongs to a coordinated sequence and that folder contains a `README.md` defining purpose, scope, prerequisites, dispatch order, and deployment/release sequence/checkpoints.
-- If the README is absent or the sequence is unclear, flag it as a workflow defect; do not invent an order or create a folder.
+- Assess only whether the task's stated lifecycle and approval gates are consistent with the supplied task template. Do not validate project folder structure or recommend a project-specific destination; the coordinator and final checker handle that using project guidance.
 - A GO disposition is only a recommendation for human approval. Reviewers never move tasks, change status, or dispatch work.
 
 ### Phase B — Independent Reasonableness Assessment
@@ -114,11 +107,11 @@ Read TASK_TEMPLATE.md and compare every required section against the draft task 
 Assess all applicable areas using the task and supplied materials. Clearly distinguish general technical knowledge from claims stated in the task that require later project validation.
 
 - **Acceptance criteria:** Are they clear, measurable, specific, and verifiable?
-- **Task scope:** Is the task appropriately bounded? Does it overlap with known active/backlog tasks or imply unapproved scope?
+- **Task scope:** Is the task appropriately bounded? Does it imply unapproved scope or conflict with other work explicitly described in the supplied materials?
 - **Dependencies:** Are prerequisites and known blocked/blocks relationships identified? Mark anything that cannot be verified from supplied materials.
 - **Technical and architectural reasonableness:** Does the proposed approach make sense based on your expertise and supplied context? Identify assumptions or material claims that should be checked in the later project-validation stage.
 - **Contradictions:** Do task instructions, gotchas, acceptance criteria, permissions, test requirements, and closeout steps agree?
-- **Referenced files and paths:** Are references internally consistent and plausible? Do not certify live path existence without repository access.
+- **References:** Are references described clearly enough for the implementation agent, and are references within the task internally consistent? Do not attempt to verify whether project files or paths exist.
 - **Testing methodology:** Are proposed tests appropriate to behavior and risk? Are baselines, controls, repeatability, and environment constraints adequate?
 - **Gotcha completeness:** Are critical warnings, data-preservation rules, scope boundaries, lifecycle constraints, prerequisites, and environment/version precautions explicit?
 - **Evidence preservation:** Are required commands and evidence-capture instructions complete, reproducible, and copy/paste ready?
@@ -149,7 +142,7 @@ State which task and required review references were supplied and read. Distingu
 ## 3. Phase A — Template Conformance
 - **Result**: PASS | FAIL
 - [Assess YAML/frontmatter and draft-only sections.]
-- [Assess every required TASK_TEMPLATE.md section, exact dispatch block, placeholders, lifecycle, synthesis, readiness, review gate, completion report, and other applicable conventions.]
+- [Assess every required TASK_TEMPLATE.md section, exact dispatch block, lifecycle, synthesis, readiness, review gate, completion report, and other applicable conventions.]
 - [Quote the relevant text or provide command output for each PASS. A PASS without evidence is not checked.]
 
 ## 4. Phase B — Content Assessment
