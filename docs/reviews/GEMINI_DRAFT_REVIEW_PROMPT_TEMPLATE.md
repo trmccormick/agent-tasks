@@ -19,13 +19,13 @@ If the prompt mixes workstreams, names one task but supplies review criteria for
 2. **Load the skill entry point and every mandatory reference.** Gemini must report what it actually loaded in that session. Do not infer successful activation from prior sessions or from the presence of a skill name in this prompt.
 3. **Apply the two shared review standards.** Assess both (a) compliance with the current task template and required workflow structure, and (b) whether the task is technically sound, reasonable, complete, feasible, and appropriately scoped using your own knowledge and expertise. Do not treat these as separate reviewer roles or omit either standard. The complete task and current root `TASK_TEMPLATE.md` are both required review inputs. The current template must be available as an actual attachment or as a directly accessible, confirmed-current Project reference; a skill-bundled copy alone is not a substitute. Use the skill's bundled workflow references for skill preflight and procedural assistance.
 4. **Handle reference availability transparently.** If a confirmed-current Project copy of root `TASK_TEMPLATE.md` is accessible, use it and report how it was confirmed current. Otherwise the coordinator must attach the current root `TASK_TEMPLATE.md`. If neither is available, STOP because template compliance cannot be assessed. If the Project-saved `REVIEW_AGENT_GUIDE.md` is unavailable, disclose that limitation and use the review procedure in this prompt plus the skill's bundled guidance as procedural aids; that guide is not an additional required artifact for supplied-package-only review. Stop if the skill or a mandatory bundled skill reference cannot be loaded, or if the complete task draft is missing/incomplete.
-5. **The complete task draft MUST actually be supplied to Gemini.** A filename, repository path, commit SHA, or statement that an attachment is authoritative does not provide the task contents. Before sending the populated prompt, attach the exact revised task file or include its complete text in the prompt. If neither is present, Gemini must STOP. Do not expect Gemini to retrieve a private repository file from a path alone. Prior review reports and a revision summary are supplemental review history, not substitutes for the task itself.
+5. **The complete task draft MUST actually be supplied to Gemini.** A filename or path alone does not provide the task contents. Before sending the populated prompt, attach the exact revised task file or include its complete text in the prompt. If neither is present, Gemini must STOP. Do not expect Gemini to retrieve a private repository file from a path alone. Prior review reports and a revision summary are supplemental review history, not substitutes for the task itself.
 6. **Avoid duplicate attachments only when the current source is confirmed available.** Do not reattach `TASK_TEMPLATE.md` when a confirmed-current Project copy is directly accessible; otherwise attach the current root template. The skill-bundled template alone does not satisfy this requirement. Attach the complete task draft and assignment-specific review history needed for this review.
 7. **Follow the established reviewer sequence and first-GO stop rule.** For non-WVU/Samvera projects, Gemini follows Perplexity. For WVU/Samvera projects, Gemini follows Copilot and Perplexity. All reviewers apply both shared standards; the sequence is a review order, not a division of responsibilities. Dispatch Gemini only if the preceding reviewer has not issued GO after the applicable revision/re-check. The first independent GO ends the initial draft-review cycle; do not dispatch later reviewers or require unanimous GO unless the human explicitly requests additional coverage. The coordinator must include preceding report(s) and a revision summary when reconciliation is requested. Do not infer that Copilot belongs in a non-WVU/Samvera review.
-8. **Respect the supplied access boundary.** Unless the assignment explicitly grants and verifies repository access, treat the task and review history as supplied evidence. Do not inspect the application repository, source files, Git state, local filesystem, database, or runtime environment. Do not claim repository or behavior verification.
+8. **Stay within the first-review purpose.** Review the supplied task and required references for template compliance and technical reasonableness. Do not investigate repository access, local paths, Git metadata, branches, commits, worktrees, databases, or runtime state. Those operational checks are outside this review and belong to the separate Git-aware follow-up where relevant.
 9. **Read-only review.** Do not edit tasks, create files, dispatch implementation, promote tasks, commit, push, or make decisions reserved for the human.
 10. **Reconcile prior findings independently.** When prior reports are supplied, assess each mandatory finding against the actual revised task. Do not accept the revision summary as proof and do not assume a prior review was correct. If a report is missing, state the limitation precisely.
-11. **Distinguish technical facts from repository-dependent assumptions.** General framework/language knowledge may be used. Clearly identify which claims are established technical facts and which require application-repository or runtime evidence unavailable in this review.
+11. **Distinguish technical knowledge from task assertions and assumptions.** Use general technical knowledge and the supplied task context. Identify substantive claims that need later project validation without trying to perform that validation here.
 
 ---
 
@@ -44,8 +44,6 @@ ASSIGNMENT
 - Exact task filename: [EXACT_TASK_FILENAME.md]
 - Task: [TASK FILENAME]
 - Project: [PROJECT NAME]
-- Application branch referenced by the task (context only; do not inspect unless explicitly authorized): [APPLICATION BRANCH / N/A]
-- Agent-tasks source revision containing this draft and the required current references: [FULL COMMIT SHA]
 - Authoritative task input: [ATTACHED TASK FILE — verify it is actually attached, or paste the complete task text below. A path or filename alone is not sufficient.]
 - Review type: Independent draft review — template compliance AND independent technical reasonableness; NOT Git-aware codebase verification unless this assignment explicitly grants and verifies that access — NOT a code review.
 
@@ -92,7 +90,7 @@ Do not claim to have verified application behavior or repository facts when they
 5. BOUNDARIES AND AUTHORITY
 
 - Review the supplied task, the workflow references loaded through the skill or directly available in the Gemini Project, and explicitly supplied review history.
-- Do not inspect the application repository, source files, branch, commits, local filesystem, database, or Docker/runtime environment unless this assignment explicitly grants that access and identifies the permitted scope.
+- Do not investigate repository identity, local filesystem paths, Git state, branches, commits, worktrees, database state, or runtime environment. These are outside the first-review assignment.
 - Do not edit the task or create files.
 - Do not implement anything or dispatch implementation work.
 - Do not promote or move the task.
@@ -110,7 +108,6 @@ Return the complete review in this chat using the following structure:
 ## Task Identification
 - Task:
 - Project:
-- Task revision/source commit (as supplied or independently established):
 - Review date:
 - Reviewer: Gemini
 - Review type: Independent technical/specification review
@@ -186,7 +183,7 @@ Do not claim to have saved a report or changed any repository file.
 - [ ] The populated prompt explicitly starts by telling Gemini to activate `draft-task-review`.
 - [ ] The exact task filename is prominently stated near the beginning of the populated prompt, including the .md extension.
 - [ ] The exact filename stated in the prompt matches the actual attached/pasted task artifact character-for-character; mismatch or uncertainty means do not dispatch.
-- [ ] The exact task revision and agent-tasks source commit are identified.
+- [ ] The complete task and current TASK_TEMPLATE.md are supplied and their filenames are clear.
 - [ ] The complete revised task file is actually attached or its full text is embedded in the prompt; a path/filename alone is not accepted.
 - [ ] The installed skill and its mandatory bundled references are available to Gemini.
 - [ ] The prompt tells Gemini to use Project-saved copies of the template/review guide if directly accessible, but to disclose unavailability and proceed with bundled references rather than requiring Git/blob-SHA verification.
