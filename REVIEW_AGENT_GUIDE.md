@@ -15,7 +15,7 @@ Every initial draft reviewer independently applies both shared standards in the 
 
 Do not divide these standards among reviewers. A reviewer-specific skill may add small setup or reference-loading steps, but must not narrow the review to only one standard.
 
-A web review is based on the task and reference materials actually supplied. You may challenge technical assumptions using your expertise and supplied evidence, but must not claim to have verified live repository contents, current code paths, branches, commits, runtime state, or wiki accuracy unless you actually have authorized direct access and inspected them. The separate Git-aware review is responsible for that verification.
+A web review is based on the complete task and required review references actually supplied. Its purpose is to assess template compliance and technical reasonableness using the reviewer's own knowledge and expertise. Do not spend review effort on repository identity, local paths, Git metadata, branch/commit state, worktrees, or other operational details that the reviewer cannot inspect or act on. Questions requiring live codebase, project-wiki, or current-project validation belong exclusively to the separate Git-aware follow-up.
 
 ## Independent Reviews and Dispositions
 
@@ -55,7 +55,7 @@ This guide governs reviewer responsibilities, evidence standards, review restric
 
 The canonical prompt template defines the required materials and transport. Use its context fields to summarize the task's objective, established decisions, evidence boundaries, and material constraints:
 
-- **Task identification**: draft filename and path, agent-tasks repository, main application repository, and branch under review.
+- **Task identification**: complete exact task filename. Include a path only when needed to distinguish the supplied artifact.
 - **Review objective**: one or two sentences explaining what the task proposes to do and why it was created.
 - **Established decisions**: relevant decisions from prior work that the draft must preserve. Clearly distinguish established decisions from hypotheses and questions still requiring verification.
 - **Known evidence boundary**: identify any supplied logs, diffs, screenshots, handoffs, or command output, and say whether they are supplied evidence or independently verified.
@@ -111,7 +111,7 @@ Read TASK_TEMPLATE.md and compare every required section against the draft task 
 
 ### Phase B — Independent Reasonableness Assessment
 
-Assess all applicable areas using the task and supplied materials. Clearly distinguish general technical knowledge from facts that require live repository verification.
+Assess all applicable areas using the task and supplied materials. Clearly distinguish general technical knowledge from claims stated in the task that require later project validation.
 
 - **Acceptance criteria:** Are they clear, measurable, specific, and verifiable?
 - **Task scope:** Is the task appropriately bounded? Does it overlap with known active/backlog tasks or imply unapproved scope?
@@ -134,12 +134,8 @@ Return a substantive, evidence-based report using this structure. A reviewer may
 
 ## Task Identification
 - **Task**: [filename]
-- **Task path**: [repository path]
-- **Project repository**: [repository]
-- **Branch / revision reviewed**: [branch or commit, if known]
 - **Review date**: YYYY-MM-DD
 - **Reviewer**: [agent]
-- **Package revision**: [agent-tasks source revision identified in the dispatch prompt]
 - **Review type**: Task-specification review only
 
 ## 1. Disposition
@@ -148,7 +144,7 @@ Return a substantive, evidence-based report using this structure. A reviewer may
 [Short rationale. GO means ready for human approval; it does not approve backlog movement or authorize dispatch.]
 
 ## 2. Evidence Boundary
-State what was directly inspected and what was supplied in the package or prompt. If any GitHub or repository content was accessible and actually inspected, identify it; otherwise state that live repository contents were not verified. Do not describe supplied evidence as independent verification.
+State which task and required review references were supplied and read. Distinguish text present in the supplied materials from general technical knowledge, assumptions, and questions that require later project validation. Do not turn unavailable repository access into a review defect.
 
 ## 3. Phase A — Template Conformance
 - **Result**: PASS | FAIL
@@ -197,8 +193,8 @@ When you receive **REVISE** feedback on a draft task:
 
 1. **Task stays in `drafts/`** — do not move the file; the task creator or another designated planning agent revises it in place.
 2. **Fix all mandatory items** listed in the reviewer's report (marked as "Mandatory corrections before approval").
-3. **Commit/push revisions only when the human authorizes those Git operations.**
-4. **Re-submit the revised task for review** with the updated commit/revision identified. The original reviewer may re-check its findings for continuity when available; another reviewer may be assigned for an independent cross-check or when the original reviewer is unavailable.
+3. Revise the supplied draft in place through the designated task author or editor; reviewers do not edit the task.
+4. **Re-submit the revised task for review** with the complete revised task supplied again. The original reviewer may re-check its findings for continuity when available; another reviewer may be assigned for an independent cross-check or when the original reviewer is unavailable.
 5. **Re-check every mandatory correction** against the updated task. Do not limit the check to superficial wording if a correction affects other sections or acceptance criteria.
 6. **If all mandatory findings pass:** the reviewer updates the disposition to GO, subject to any other required review responsibility and human approval.
 7. **If findings remain unresolved:** issue REVISE with the remaining items. After two unsuccessful re-check cycles, stop and ask the human how to proceed.
@@ -218,7 +214,7 @@ Use `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md` for every independent draft-r
 
 ## Reviewer Authority
 
-A GO is a recommendation that the draft is ready for human consideration; it does not approve backlog movement, authorize implementation, or authorize Git operations. Reviewers do not move tasks, change status, dispatch work, modify project files, or commit/push.
+A GO is a recommendation that the draft is ready for human consideration; it does not approve backlog movement or authorize implementation. Reviewers do not move tasks, change status, dispatch work, or modify files.
 
 The task creator normally does not participate in follow-up reviews. If you discover that you created or materially authored the task, disclose the overlap and do not present the assessment as independent.
 
