@@ -4,7 +4,7 @@
 > **NOTE**: Session narrative belongs in handoff docs, not here. This file is a fast snapshot only. Historical investigations below are not current task assignments; verify their relevance before acting.
 
 ### Next-session reminder
-- **AccessPoint conversion-status investigation is promoted and awaiting dispatch.** Task: `projects/galaxyGame/tasks/backlog/current/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md` (`status: backlog`). Tracy selects the repository-aware investigator. Promotion does not authorize implementation.
+- **AccessPoint conversion-status investigation — READY FOR READ-ONLY DISPATCH (2026-12-20 independent recheck: PASS WITH NOTES).** Task: `projects/galaxyGame/tasks/backlog/current/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md` (`status: backlog`). Grok independently compared the promoted task and review summaries with `trmccormick/galaxyGame` branch `upgrade/rails-8.2` at `87dcff80a915c639de8f11a9a5f56988ba840bfd`; Rails 8.1.4.1, the legacy enum/schema mismatch, dual-model distinction, and read-only scope were supported. No mandatory task-content revisions were identified. **Tomorrow:** Tracy may authorize dispatch of this exact task to a repository-aware investigator with read-only access. Before dispatch, update the Rails 8.1 workstream README's stale task-location/tip references. Dispatch is not authorized until Tracy explicitly approves it; promotion and PASS WITH NOTES do not authorize implementation. Record unresolved design/remediation decisions in `NEEDS_REVIEW.md`.
 
 ### Current Snapshot (2026-12-09)
 
