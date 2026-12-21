@@ -28,9 +28,8 @@ External/web sessions may qualify for Git-aware review only when actual access t
 | **Repository read** | Read the named repository paths at the specified branch/commit. Use live repository content directly; do not ask the coordinator to upload files already accessible. | State the exact repository and revision inspected. Do not claim access to local-only files, uncommitted changes, containers, or command output. |
 | **Repository read/write** | Work exactly as repository-read, but treat the review as strictly read-only. Do not create, edit, move, commit, push, or open a PR. Use the write-lock block in the prompt. | Same as repository-read. Write permission is not review authorization. |
 | **Local checkout** | Inspect the named local checkout. Record its absolute or otherwise unambiguous location, branch, commit, and working-tree state. Distinguish committed files from uncommitted changes. | Do not imply that the checkout matches origin or another machine unless checked. |
-| **Supplied files/package only** | Review the files attached or pasted by the coordinator. A ZIP may be used as an optional transport container; use the supplied-package-only block. | Conclusions are a review of supplied evidence. Do not claim live path, branch, commit, dependency, or application-code verification unless the relevant evidence is actually included and identified. |
 
-For Git-aware eligibility, local Haiku and Qwen agents may inspect public or private repositories when the repository is present in the local checkout and accessible to that session. Claude, Grok, and ChatGPT may inspect a repository when it is public and accessible to the session, or when they have authorized access to a private repository. These are capability/access conditions, not guarantees based solely on model name. The task creator normally stays out of follow-up reviews, regardless of access profile. The creator may revise the draft in response to findings, but does not count as an independent reviewer. If no suitable alternative is available, ask the human before using the creator in a review role and disclose the overlap. Reviewers remain read-only for the review assignment.
+For Git-aware eligibility, evaluate the exact session and environment: confirm it can read the named application repository and relevant project wiki/guidance. Do not infer capability from a model, provider, product label, or another session using the same model. A local checkout, connected repository integration, or authenticated web session may qualify only when access is actually confirmed. The task creator normally stays out of follow-up reviews, regardless of access profile. The creator may revise the draft in response to findings, but does not count as an independent reviewer. If no suitable alternative is available, ask the human before using the creator in a review role and disclose the overlap. Reviewers remain read-only for the review assignment.
 
 ## Draft-review package and transport
 
@@ -45,7 +44,7 @@ Every Git-aware review should make clear:
 - Which claims were directly verified, supplied by the coordinator, or taken from dated status/handoff material.
 - Which relevant files, paths, commands, or runtime facts could not be checked.
 
-If the session has less access than expected, stop relying on the stronger profile and continue only within the narrower evidence boundary. Do not fill gaps by guessing.
+If required repository or wiki access is missing, stop the Git-aware assignment and report the limitation. Do not silently downgrade Packet B into Packet A; a supplied-package review is a separate review stage with its own prompt and package.
 
 ## Related documents
 
