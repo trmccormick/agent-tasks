@@ -2,7 +2,7 @@
 
 Project-specific guidance for any agent working on Galaxy Game, read at startup once the project is named. Universal rules live in `rules/GUARDRAILS.md` and `SESSION_CLOSEOUT.md`; this file does not repeat them.
 
-Moved and adjusted from `GALAXY_GAME_CONTEXT.md` (last updated 2026-07-08). The original is preserved verbatim at `projects/galaxy_game/archive/GALAXY_GAME_CONTEXT-2026-07-08.md`, including the sections not carried over (dated state, machine and model setup, tool-use troubleshooting).
+Moved and adjusted from `GALAXY_GAME_CONTEXT.md` (last updated 2026-07-08). The original is preserved verbatim at `projects/galaxyGame/archive/GALAXY_GAME_CONTEXT-2026-07-08.md`, including the sections not carried over (dated state, machine and model setup, tool-use troubleshooting).
 
 Evidence label: everything below is **REPORTED** (carried over from the original, from the former `CLAUDE_SESSION_START.md` for the path-mapping table, or from the former `GROK_SESSION_START.md` for section 8; both former docs are in git history) unless an agent re-checks it and says so. Where this file and the live repo disagree, the live repo wins; report the difference.
 
@@ -11,7 +11,7 @@ Evidence label: everything below is **REPORTED** (carried over from the original
 ## 1. Startup
 
 1. Do the universal startup in your session-start doc.
-2. Read this file, then `projects/galaxy_game/README.md`, `projects/galaxy_game/status.md`, and the latest handoff in `projects/galaxy_game/handoffs/`.
+2. Read this file, then `projects/galaxyGame/README.md`, `projects/galaxyGame/status.md`, and the latest handoff in `projects/galaxyGame/handoffs/`.
 3. **Test log check.**
    - Find the latest completed full-suite test log. The usual host location is `<galaxyGame>/data/logs/` (`log/` inside the container; see section 2).
    - If the logs are not there, read the Docker Compose configuration and volume mappings to find them. Do not ask first.
@@ -38,11 +38,11 @@ The GalaxyGame wiki at `<galaxyGame>/docs/wiki/` is the project's durable knowle
 | App code | `<galaxyGame>/galaxy_game/` |
 | JSON data root | `<galaxyGame>/data/json-data/` (at the repo root, not inside `galaxy_game/`) |
 | V2 mission files | `<galaxyGame>/data/json-data/missions_v2/` (gitignored; local and Time Machine only) |
-| Task files | `<agent-tasks>/projects/galaxy_game/tasks/` (`backlog/`, `active/`, `completed/`) |
-| Status | `<agent-tasks>/projects/galaxy_game/status.md` |
-| Context docs | `<agent-tasks>/projects/galaxy_game/context/` (including `PATTERNS.md`) |
-| Handoffs | `<agent-tasks>/projects/galaxy_game/handoffs/` |
-| Docker commands | `<agent-tasks>/projects/galaxy_game/DOCKER_COMMAND_GUIDE.md` |
+| Task files | `<agent-tasks>/projects/galaxyGame/tasks/` (`backlog/`, `active/`, `completed/`) |
+| Status | `<agent-tasks>/projects/galaxyGame/status.md` |
+| Context docs | `<agent-tasks>/projects/galaxyGame/context/` (including `PATTERNS.md`) |
+| Handoffs | `<agent-tasks>/projects/galaxyGame/handoffs/` |
+| Docker commands | `<agent-tasks>/projects/galaxyGame/DOCKER_COMMAND_GUIDE.md` |
 | RSpec | Full suite: `docker exec web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec > /home/galaxy_game/log/rspec_full_$(date +%s).log 2>&1'` — Specific file: same, with path before `>`. Inspect with `tail -50` on the log; do not paste the full log into chat. Host log dir is `data/logs/` (container `log/`). |
 | Git | On the host only, never inside Docker |
 
@@ -131,7 +131,7 @@ Path constants in `game_data_paths.rb`: `MISSIONS_V2_PATH`, `MISSIONS_V2_PROFILE
 
 ## 7. Code patterns
 
-Source of truth: `projects/galaxy_game/context/PATTERNS.md`. The short list carried over from the original:
+Source of truth: `projects/galaxyGame/context/PATTERNS.md`. The short list carried over from the original:
 
 - Unit subclasses follow the Robot/Battery pattern: inherit `Units::BaseUnit`, no `attr_accessor`, no `initialize` override, all configuration from `operational_data`.
 - Sphere data separation: geosphere is ground volatiles only, atmosphere is gases, hydrosphere is liquids.
@@ -173,6 +173,9 @@ REPORTED (Tracy, 2026-10-31). A preference, not a fixed assignment, like section
 ---
 
 ## 10. GalaxyGame draft-review sequence
+
+**Task identity safeguard:** Every review, revision, final-check, or dispatch prompt must name the complete exact task filename, including date, priority/type, descriptive basename, and `.md` extension. The prompt's title, objective, background, review criteria, project/repository, attachment, and prior review reports must all refer to that same task. Verify the attached filename and its actual contents before dispatch. If a prompt combines another workstream's review questions with this task's filename, stop and correct it; the resulting report is mis-scoped and does not count as review coverage. Use the canonical prompt template and report its path in the handoff.
+
 
 For GalaxyGame task drafts, use this standing review sequence unless the human explicitly changes it. Every initial draft reviewer applies the same two standards in the same review:
 
