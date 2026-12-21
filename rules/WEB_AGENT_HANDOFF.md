@@ -27,6 +27,21 @@ Related: `WEB_AGENT_SESSION_START.md` (role, what you can claim, handing over ch
 
 **Gitignored data** (for example a project's JSON data folder): the same `mv` applies, but the human or a command the human runs places the file, backups go to the project's backup folder (Galaxy Game: `_to_delete/<same relative path>` inside the data folder), and the file is **never** staged, committed or force-added.
 
+## 2a. Exact task identity in every prompt
+
+Whenever a prompt reviews, promotes, dispatches, or otherwise acts on a saved task, identify that task by its **complete exact filename** (including date, priority/type, descriptive basename, and extension). Never rely on a shortened title or a path alone. A path may accompany the filename as location information.
+
+Before sending the prompt, verify all of the following against the actual task artifact:
+
+- The filename stated in the prompt matches the attachment or repository file character-for-character.
+- The prompt title, objective, background, review questions, project/repository, and requested outcome all describe that same task—not a different task whose name or context appeared elsewhere in the conversation.
+- Any prior review report being supplied actually identifies the same complete task filename and reviewed revision. A report for another task is mis-scoped and cannot satisfy this task's review stage.
+- The attachment is the complete intended artifact, not merely a similarly named or adjacent task.
+
+If any identity check fails or cannot be established, stop and correct the prompt/package before dispatch. Do not improvise, infer intent from the path, or let a task filename embedded in an otherwise unrelated prompt determine the review scope.
+
+For review prompts, also state the review stage and use the canonical review prompt template. The review criteria must be derived from the named task's objective and scope; do not copy criteria from another workstream.
+
 ## 3. How to write a prompt for the implementation agent
 
 The web/planning agent produces the complete prompt artifact; deliver it as a file rather than asking the human to reconstruct it from chat. First choose the existing vehicle that matches the work:
