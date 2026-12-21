@@ -2,6 +2,20 @@
 
 Give this file to a planning or review agent at the start of a session, then tell it the project and assignment. It is model-neutral. For a fresh session, read `rules/GUARDRAILS.md`, `rules/WIKI.md`, `rules/TASK_REVIEW.md`, and `rules/ORCHESTRATION.md` as applicable before project-specific guidance. These canonical rules govern; this file is an operational startup checklist. Paths are relative to the agent-tasks repo root; run commands from there. Never use another machine's absolute path.
 
+
+## Authority and Document Ownership
+
+Use this map to identify the governing source; do not assemble a competing workflow from historical files:
+
+- **Human instruction** defines the assignment, top-level dispatch, and any action-specific authorization. Never infer authorization from a task's existence or a reviewer's GO.
+- **`rules/GUARDRAILS.md`** contains universal operational, safety, lifecycle, and authorization constraints. If the selected task conflicts with a guardrail, stop and escalate.
+- **The selected task** defines the authorized objective, scope, acceptance criteria, and stop conditions. The project's **`SESSION_GUIDANCE.md`** owns project-specific procedures, environments, paths, and constraints. If they conflict or leave a consequential ambiguity, stop and ask.
+- **Canonical shared policies** own their respective workflows: `rules/ORCHESTRATION.md` for planner/subagent delegation; `rules/TASK_REVIEW.md` for review independence and review gates; `rules/WIKI.md` for durable knowledge and documentation placement.
+- **The project wiki/README** supplies durable project facts and architecture. Status files, handoffs, and prior reports provide dated context, not authority to override current instructions.
+- **Historical or archived documents** are reference material only. Do not follow their model ladders, tool assumptions, role restrictions, or lifecycle instructions when they conflict with the current sources above.
+
+Read only the additional materials required by the assigned role and task, but do not skip a governing source that applies to the work.
+
 ---
 
 ## Agent Terminology (Read First)
