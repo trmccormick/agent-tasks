@@ -60,7 +60,7 @@ The Ruby runtime rollout is complete according to the owner. Proceed with baseli
 - Investigate the ignored lockfile policy before changing it; see the matching open item in `NEEDS_REVIEW.md`.
 - Update and test dependencies in controlled groups. Do not combine this with a Rails major-version upgrade.
 
-Draft task: [Rails 7 gem security and compatibility audit](2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md).
+Approved backlog task: [Rails 7 gem security and compatibility audit](../current/2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md).
 
 ### 3. Re-establish the modernization branch baseline (PRIORITY: Audit before Sequence 2.5+)
 
