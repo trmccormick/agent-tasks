@@ -7,6 +7,16 @@
 
 ---
 
+## 0. Select the correct web-agent session packet
+
+Before preparing or dispatching a web-agent session, classify the recipient by the capabilities of that exact session and send only the materials for its assigned role. Follow `WEB_AGENT_SESSION_START.md` as the packet authority:
+
+- **Packet A — supplied-package reviewer:** send the complete task with its exact filename, the current root `TASK_TEMPLATE.md`, the supplied-package draft-review prompt, and the initial-review guide/required reviewer skill references. For re-review, add the relevant prior reports and finding-by-finding revision summary. Do not send application-repository URLs or paths, local paths, branches, SHAs, Git status, project wiki/session guidance, source files, runtime details, or access-testing instructions. This reviewer uses the supplied task, template, and own technical knowledge; it does not validate the live project.
+- **Packet B — Git-aware follow-up reviewer:** only after confirming that this exact session can access the actual application repository and relevant project wiki/guidance, send the task, initial disposition and relevant reports, `GIT_AWARE_REVIEW_GUIDE.md`, `REVIEWER_ACCESS_GUIDE.md`, and the repository/revision/wiki details needed for live validation. If access cannot be confirmed, do not call the session Git-aware.
+- **Packet C — coordinator/planning agent:** send this handoff rule, the exact canonical prompt/template for the operation, and the project workflow/task-history/status materials needed to coordinate it. Include repository details only when the coordinator's specific operation requires them and its session has that access.
+
+Do not mix the packets or send the coordinator's project context to a package-only reviewer. Capability is session/environment-specific, not inferred from a model or provider name. The same provider may have both package-only and repository-connected sessions. A reviewer must never be asked to perform checks outside its confirmed evidence boundary.
+
 ## 1. The pair
 
 A web agent usually cannot edit the repo, run git or run code. The human works as the go-between, and the **implementation agent is the web agent's hands**: it moves files, edits, runs checks and (when the human approves) commits and pushes. The web/planning agent is responsible for producing the complete prompt or other required file artifact; the human may save/place the delivered artifact once and send a short dispatch naming it, but is not expected to copy a long prompt from chat into Downloads. The web agent writes for the weakest implementation agent it might be paired with.
