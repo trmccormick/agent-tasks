@@ -14,7 +14,7 @@ Model- and tool-specific facts live here and nowhere else. The universal docs (s
 |---|---|---|
 | Local Qwen | Copilot's local-model feature, served by Ollama on the Ryzen 7 and the M4 MacBook | qwen3.6 in use (27B and 35B sizes exist for qwen3.6 only); qwen3.8 in testing. The 2014 and 2018 laptops run no models; they connect to those two machines. |
 | Claude (web) | Chat session; reads the public repos by calling `add_repo` and cloning (plain GitHub URLs and `gh` are blocked in the session). Cannot write to the repo unless GitHub is linked to the account | Planning and review. No shell on the project machine, Docker or tests. See the 2026-10-09 entry on where work goes. |
-| ChatGPT (web) | Chat session with a connected GitHub integration: can read and write repo files directly. No local shell, project filesystem, Docker or test execution | Galaxy image-asset prompt and image-bible work with Qwen; comments on task design; edits repo files when Tracy names the files and action (Rule 26). Image-generation capacity is limited. |
+| ChatGPT (web) | Chat session with connected GitHub integration: can read and directly update files in accessible personal repositories. No local shell, local working tree, Docker or test execution | For repositories owned by Tracy's personal GitHub account (`trmccormick`), including `agent-tasks`, directly creates/updates named files when Tracy requests the repository, path and action. GitHub Contents API writes create a commit; they do not provide an uncommitted local edit. This authority does not extend to WVU/Samvera or other organization repositories without separate, explicit repository-specific authorization. |
 | Grok (web only) | Chat session; Copilot access was removed | Preferred for Galaxy AI Manager design work, but usable like any web agent. |
 | Gemini | Not re-confirmed | Earlier: document analysis, design passes, adversarial task review. |
 | Perplexity | Not re-confirmed | Earlier: research handoffs. |
@@ -110,3 +110,13 @@ Current operating guidance (REPORTED by the human, 2026-12-04):
 - This is not a Qwen-only rule. Apply the same reassessment to any agent, model, or tool.
 
 This is a flexible operating principle, not a fixed model ranking or mandatory escalation sequence.
+
+
+## 2026-12-21 — ChatGPT direct GitHub write authority clarified
+
+The human explicitly confirms that ChatGPT's connected GitHub integration is intended to write directly to Tracy's personal GitHub repositories; this is a core reason the `agent-tasks` repository is maintained on that account. This supersedes any interpretation that ChatGPT must hand every repository edit to a local implementation agent or ask Tracy to apply it manually.
+
+- For repositories owned by Tracy's personal GitHub account (`trmccormick`), ChatGPT should use the connected GitHub integration to create or update the exact repository files when Tracy names the repository/file and requests the edit. For `agent-tasks`, this is the expected workflow for authorized tracking and workflow-document changes.
+- A direct GitHub Contents API write creates a Git commit as part of the operation. A clear instruction to create or update the named file in the named personal repository authorizes that file-level API write and its inherent commit; do not ask for a redundant separate "yes, commit" confirmation. Do not interpret it as authorization to push separately, create branches, deploy, or modify unrelated files.
+- This standing authority is limited to repositories owned by `trmccormick`. It does **not** grant write authority over WVU, Samvera, employer, client, or other organization-owned repositories. Those require explicit authorization for the specific repository and action.
+- ChatGPT still has no access to Tracy's local working tree, local shell, Docker, or test execution. Be clear that a GitHub API update is a committed remote change, not an uncommitted local working-tree edit.
