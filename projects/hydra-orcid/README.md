@@ -20,7 +20,7 @@ Project workspace for the WVU Hydra ORCID application (openreg.lib.wvu.edu).
 
 ## Scope
 
-ORCID is a legacy WVU Hydra Head maintained as needed for service continuity and migration support to WVU Knapsack (Hyku). Preserve its existing hybrid metadata-and-media behavior. Keep maintenance bounded; do not import architecture or dependencies from sibling applications without evidence that ORCID requires them.
+ORCID is a legacy WVU Hydra Head maintained as needed for service continuity and migration support to WVU Knapsack (Hyku). ORCID is metadata-only. Preserve its existing JSON metadata behavior; do not add media, binary-file, or content-processing workflows. Keep maintenance bounded; do not import architecture or dependencies from sibling applications without evidence that ORCID requires them.
 
 
 ## Branch workflow
