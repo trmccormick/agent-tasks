@@ -140,3 +140,21 @@ This entry records the concrete session setups discussed and exercised on 2026-1
 **Grok workflow-audit outcome (2026-12-20):** the end-to-end audit returned **PASS WITH MINOR ISSUES** after the governance cleanup. Its only concrete defect claim was that a root PLANNER_ROLE_BOUNDARIES.md remained. A direct check of the live GitHub tree showed the root file absent (404), the replacement preserved under archive/historical/PLANNER_ROLE_BOUNDARIES-root-2026-12-21.md with an archived/non-policy banner, and docs/PLANNER_ROLE_BOUNDARIES.md explicitly marked historical/non-authoritative. The root-file finding was therefore a false alarm; no corrective edit was needed. The audit snapshot/cleanup is recorded in projects/agent-tasks/handoffs/chatgpt-free-web/2026-12-20-CHATGPT-FREE-WEB-CLOSEOUT.md.
 
 **Operating rule:** capability profiles are evidence to help select and configure a session, not permission grants and not permanent assignments. Before every handoff, record the actual session's role, tools, repository/wiki visibility, permitted actions, evidence boundary, and expected output. Send Packet A, B, or C accordingly; do not combine them or leak Git-aware context into a package-only review.
+
+## 2026-12-21 — Review-agent setup and Git-aware fallback clarified
+
+The human reconfirmed the configured two-stage review workflow. These are setup-specific operating facts, not a fixed model-routing ladder; verify the actual session and follow the project guidance.
+
+**Packet A — independent supplied-package draft reviewers:**
+- **Copilot (web), Perplexity (web), and Gemini (web)** are three distinct reviewer sessions. Each has its own configured review skills/reference setup. Each review applies the supplied complete task, current root `TASK_TEMPLATE.md`, canonical review guide/instructions, its own configured reviewer skill/reference materials, and its own knowledge.
+- Do not treat Copilot (web) as GitHub Copilot (VS Code). Do not assume the three web reviewers have identical skill bundles or access.
+- For WVU/Samvera initial external draft reviews, preserve the sequence: **Copilot (web) → Perplexity (web) → Gemini (web)**. This is project-specific.
+- **One GO from any one of the three is sufficient** to advance to the separate Packet B Git-aware review. Do not require unanimous GO. Follow the configured sequence until the first GO unless the human requests broader coverage.
+
+**Packet B — Git-aware follow-up:**
+- For a public application repository, use **Grok (web)** or **Claude (web)** when the specific session can access the repository and relevant project wiki/guidance.
+- If those web sessions are unavailable, use **GitHub Copilot (VS Code plugin)** with the pulled local application-repository checkout. This is a distinct environment from Copilot (web). Any model available through the configured VS Code plugin may be used, including available premium agents and configured local/network Ollama models; the VS Code workspace and its tools provide the repository access, not the model identity.
+- GitHub Copilot (VS Code) can inspect the local working tree, including uncommitted changes. The reviewer must record the resolved checkout path, branch, HEAD commit, and working-tree status, and clearly distinguish committed content from uncommitted changes. Do not imply the checkout matches origin or another machine unless checked.
+- For private repositories or unavailable web access, use the VS Code local-checkout route when available. If no independent session can inspect both the application repository and relevant project wiki/guidance, stop and report the access gap.
+
+All Packet B reviewers remain read-only for the review assignment. A GO at either review stage is a review disposition only; it does not itself authorize task promotion or implementation.
