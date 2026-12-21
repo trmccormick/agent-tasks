@@ -9,8 +9,10 @@ Use this template for review artifacts per `docs/reviews/REVIEW_AGENT_WORKFLOW.m
 
 **Assignment**: [One sentence: what was reviewed, what decision requested.]
 
-**Evidence Basis**:
-- [File/commit/command checked] — (VERIFIED) or (REPORTED)
+**Materials Reviewed**:
+- [Complete task filename]
+- [Current TASK_TEMPLATE.md]
+- [Prior reports, if reconciliation was requested]
 
 **Findings**:
 1. [Finding 1 with evidence reference]
@@ -20,7 +22,7 @@ Use this template for review artifacts per `docs/reviews/REVIEW_AGENT_WORKFLOW.m
 **Open Concerns** (optional; omit if none):
 - [Unresolved question or edge case]
 
-**Disposition**: PROCEED | PROCEED WITH CAUTION | STOP (choose one)
+**Disposition**: GO | REVISE | STOP (choose one)
 
 **Rationale**: [One paragraph explaining why.]
 
@@ -56,5 +58,5 @@ Use this template for review artifacts per `docs/reviews/REVIEW_AGENT_WORKFLOW.m
 
 **Notes:**
 - Sections 1–6 are mandatory; 4 (Open Concerns) and 7 (Recommendations) are optional if none apply.
-- Every claim must be labeled `(VERIFIED)` or `(REPORTED)`. Never state unverified facts as truth.
+- Distinguish what the supplied task states, what follows from general technical knowledge, and what remains an assumption or later project-validation question.
 - For full guidance, see `REVIEW_AGENT_WORKFLOW.md` § "Standard Review Artifact Format".
