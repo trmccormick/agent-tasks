@@ -9,7 +9,7 @@
 
 ## Task identity and scope lock (mandatory)
 
-Every populated Gemini prompt must prominently identify the target using its **complete exact filename**, including date, priority/type, descriptive basename, and `.md` extension. The prompt's title, background, objective, technical review focus, evaluation questions, project/repository, and attached task must all concern that same work item. Confirm the attached artifact's filename character-for-character and inspect enough of its opening/context to confirm its actual purpose matches the assignment. A matching filename alone is not sufficient if the prompt describes a different task.
+Every populated Gemini prompt must prominently identify the target using its **complete exact filename**, including date, priority/type, descriptive basename, and `.md` extension. The prompt's title, objective, technical review focus, evaluation questions, project name, and attached task must all concern that same work item. Confirm the attached artifact's filename character-for-character and inspect enough of its opening/context to confirm its actual purpose matches the assignment. A matching filename alone is not sufficient if the prompt describes a different task.
 
 If the prompt mixes workstreams, names one task but supplies review criteria for another, or the attachment identity/purpose cannot be confirmed, STOP before reviewing and ask the coordinator to correct the assignment. Do not choose which conflicting instruction to follow and do not issue a disposition. A report for a different task is not prior-review coverage for this task.
 
@@ -45,7 +45,7 @@ ASSIGNMENT
 - Task: [TASK FILENAME]
 - Project: [PROJECT NAME]
 - Authoritative task input: [ATTACHED TASK FILE — verify it is actually attached, or paste the complete task text below. A path or filename alone is not sufficient.]
-- Review type: Independent draft review — template compliance AND independent technical reasonableness; NOT Git-aware codebase verification unless this assignment explicitly grants and verifies that access — NOT a code review.
+- Review type: Independent supplied-package draft review — template compliance AND independent technical reasonableness.
 
 1. SKILL AND REFERENCE PREFLIGHT
 
@@ -82,7 +82,7 @@ B. Independent reasonableness: using your own knowledge and expertise, assess te
 Clearly separate:
 - Established technical facts based on general language/framework knowledge.
 - Facts stated in the supplied task or review history.
-- Assumptions that require private repository, source, Git, database, or runtime evidence.
+- Assumptions and questions that require later project validation.
 - Human decisions that remain open.
 
 Do not claim to have verified application behavior or repository facts when they were not available to you.
@@ -142,7 +142,7 @@ For every supplied prior finding:
 Assess required template sections, draft status/lifecycle, dispatch/review boundaries, approval authority, and consistency with project-specific facts and decisions stated in the task.
 
 ## 6. Independent Reasonableness Assessment
-Assess each task-specific technical focus area. Distinguish facts from assumptions and identify the exact repository/runtime evidence needed for any unresolved question.
+Assess each task-specific technical focus area. Distinguish technical knowledge from task assertions and assumptions; identify substantive questions reserved for later project validation.
 
 ## 7. Findings
 Number each finding and include:
