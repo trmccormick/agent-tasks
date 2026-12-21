@@ -4,6 +4,39 @@
 
 ---
 
+## Session Log — 2026-12-20 (Workflow Governance Cleanup and Independent Verification)
+
+**Objective**: Reconcile cross-project workflow guidance after the read-only audit, quarantine obsolete model-specific routing/role material, and verify that current policy and human approval gates remain coherent.
+
+**Completed Work**:
+- Made 15 documentation commits directly on `agent-tasks/main` (from baseline `619f3d0` through `572434d`); no branch was created.
+- Kept `rules/GUARDRAILS.md` cross-project and environment-agnostic. Removed the remaining project-specific Fedora/Solr example; confirmed no Rails, RSpec, Docker, Fedora, or Solr procedure references remain in the global guardrails.
+- Confirmed Rule 0 uses current-session tool discovery and does not assume a fixed editor, provider, model, or tool manifest.
+- Marked `rules/AGENT_ROUTING.md`, `docs/PLANNER_ROLE_BOUNDARIES.md`, and the archived root planner-role copy as historical/non-authoritative. Preserved the former root document at `archive/historical/PLANNER_ROLE_BOUNDARIES-root-2026-12-21.md`.
+- Updated `DISPATCH_QUALITY_STANDARD.md` to select subagents by actual capability, access, reliability, context capacity, risk, availability, and coordination cost. Local Ollama/Qwen remains an option when available and suitable, not a mandatory routing tier.
+- Added the authority/document-ownership map to `PLANNING_AGENT_SESSION_START.md`.
+- Reconciled stale Rule 0 findings and startup-checklist wording in `projects/agent-tasks/NEEDS_REVIEW.md`; left unrelated genuinely open workflow questions open.
+- Obtained Grok's independent read-only result: PASS WITH MINOR ISSUES. Follow-up inspection of live `main` established that Grok's claimed residual root `PLANNER_ROLE_BOUNDARIES.md` does not exist; the archived copy and the intentionally retained, bannered `docs/` historical reference do exist. No further code or documentation change was warranted.
+
+**Workflow / Authorization State**:
+- No task was promoted, dispatched, or moved to active.
+- Human review, explicit promotion, and separate implementation authorization remain unchanged.
+- No application repository, project-specific `SESSION_GUIDANCE.md`, or application code was changed.
+- `agent-tasks` remains a one-branch repository; the only branch is `main`.
+
+**Review Backlog**:
+- No new `NEEDS_REVIEW.md` entry was warranted by this cleanup.
+- The existing 2026-12-19 direct-session downloadable-prompt workflow review remains OPEN; today's governance cleanup does not resolve that separate review.
+- Grok's residual-root-file finding is a false alarm against the verified current tree, not an outstanding action.
+
+**Verification / Repository State**:
+- Latest verified `main` commit: `572434ddc11d72a0d7b258411aa0ba10091a041d`.
+- Verified root `PLANNER_ROLE_BOUNDARIES.md` returns not found; archive copy and `docs/` historical copy are present.
+- Verified branch inventory contains only `main`.
+- These checks concern GitHub remote state; no claim is made about any local working tree.
+
+---
+
 ## 📝 Session Log — 2026-12-04 (Workflow Audit & Retention Review)
 
 **Objective**: Continue the agent-tasks workflow audit, align shared guidance with the current wiki-first / thin-task / backlog-first approach, and record the unresolved artifact-retention question.
