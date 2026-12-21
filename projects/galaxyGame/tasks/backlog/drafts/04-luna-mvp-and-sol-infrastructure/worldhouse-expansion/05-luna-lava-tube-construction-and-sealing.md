@@ -46,6 +46,29 @@ Use the feature/structure boundary established in `2026-12-20-HIGH-ARCHITECTURE-
 - Inflatable habitats and other independently life-supported spaces retain their own pressure boundaries. The shared Worldhouse environment and each internal structure remain distinct assets and operating contexts.
 - Reuse the existing generic structure and operational-data templates, Worldhouse/WorldhouseSegment and geological-feature models, construction jobs, covering services, and lava-tube pressurization facilities where they fit. Do not create a competing enclosure abstraction without evidence that the current model cannot represent the requirement.
 
+## Panel, lighting, and manufacturing design direction
+
+- The natural geology supplies most of the enclosure. Do not assume every opening or Worldhouse segment needs transparent glazing; opaque regolith panels, structural/armored covers, controlled-access structures, solar-generating panel assemblies, and sound natural rock boundaries may be more appropriate depending on function.
+- Regolith printers produce basic regolith panels for broad construction uses and I-beams/other supported printed components. These are reusable across surface facilities, orbital structures, and spacecraft when the relevant blueprint calls for them; they are not Worldhouse-only products. Feedstock is relatively straightforward on Luna, but application-specific additives or constituents may be required. Do not assume one universal recipe.
+- Transparent glazing is a separate glass-and-metal product, not a regolith-printer output. For selected Luna sections, the first transparent layer is a basic lunar-glass-and-metal panel system. Its installation depends on verified glass and metal feedstocks, smelting/material recovery where required, processing, fabrication, assembly, power, transport, and installation capabilities. Site preparation and suitable regolith component production can proceed independently where safe; do not make the entire Worldhouse project wait for transparent-panel capability.
+- The planned transparent-panel upgrade has two stages: install and validate the basic first layer, then add a higher-quality second transparent layer with an inter-layer air gap. This applies only to selected transparent sections. The air gap belongs to the panel assembly, not the shared Worldhouse atmosphere; do not assume it is sealed, evacuated, pressurized, occupied, or connected to the tube atmosphere. Determine whether existing panel/array patterns can represent the second layer with separate mounting/spacing components or whether a specific representation gap exists.
+- Photovoltaic panel assemblies generate settlement electricity; passive daylight-collection surfaces capture and redirect natural light through fiber-optic distribution. These are separate functions from transparent glazing and from each other unless an explicitly supported integrated design is found. Plan their electrical and optical distribution interfaces separately.
+- The long-term lighting direction is to route collected natural daylight and artificial light through a shared optical distribution network where practical, with independent source control and zone-level blending/scheduling. Artificial lighting supports a managed interior day/night cycle during Luna's long night or when natural light is insufficient. Direct fixtures remain appropriate where more suitable. Treat this as reusable settlement infrastructure adapted to local daylight, terrain, and rotation; Mars' near-Earth day length is a useful comparison, not a reason to omit the capability elsewhere.
+- Do not assume one panel specification applies across all worlds or even every section of this tube. Select materials and variants based on the actual host environment and use; do not transfer Mars-specific quantities, materials, pressure values, or schedules into the Luna design.
+
+## Existing hardware and blueprint candidates to audit
+
+These are candidate assets, not proof that the complete assemblies or workflows are implemented:
+
+- `basic_transparent_crater_tube_cover_array` — modular transparent cover concept with glazing, frame/support, and sealing materials. Printed/regolith elements are structural only; transparent glazing requires glass manufacture/fabrication.
+- `basic_crater_tube_cover_array` — concept combining regolith-printed structural members with separately manufactured reinforced transparent panels, anchoring, monitoring, and repair support. Verify schema and implementation; do not treat stated dimensions/capacities as validated.
+- `transparent_cover_panel` — glass/metal panel concept with multiple variants. An enhanced-clarity variant may be a candidate for a later layer, but is not defined as that layer by the source.
+- `sealed_lava_tube_cover` — entrance/access-control concept with framework, airlocks, hangar/cargo access, and utilities. Treat it as an entrance interface, not as a replacement for broad skylight/opening cover arrays.
+- `3d_printed_ibeam_mk5` and `3d_printed_regolith_panel_mk5` — advanced printed structural examples with additional material/technology prerequisites; do not assume they are early Luna capabilities.
+- `basic_structural_components_bp` — candidate basic aluminum structural elements; verify how the generic component blueprint is consumed.
+
+The candidate assets do not by themselves establish a complete two-layer installation or the inter-layer air-gap representation. Confirm the actual code/data path before creating a new assembly abstraction.
+
 ## Work required
 
 1. **Audit current implementation and data.**
