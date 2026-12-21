@@ -34,9 +34,9 @@ The shared project's own `tasks/` folder is reserved for genuinely cross-applica
 
 ### Repository and project-folder naming
 
-For WVU Hydra application repositories being renamed, replace underscores with hyphens in the repository name. The matching `agent-tasks` project directory must use **exactly the same name** as the Git repository. For example, repository `hydra_orcid` becomes `hydra-orcid`, and its tracking directory becomes `projects/hydra-orcid/`.
+Use hyphenated names for WVU Hydra application project directories (for example, ORCID is tracked in `projects/hydra-orcid/`). Project-directory naming is an `agent-tasks` organization convention and is independent of the GitHub repository's current name. A project directory may therefore use `hydra-orcid` while the application repository remains `hydra_orcid`.
 
-Apply this consistently when each repository is renamed. Update the corresponding project directory and all task paths, indexes, links, and references together; preserve existing task content, review history, and Git history. Do not rename the shared maintenance coordination project merely because its current directory name contains underscores: it is not an application repository being renamed under this convention.
+A GitHub repository rename is a separate administrative decision. Do not infer approval to rename a repository from the project-directory name. Before and after any approved repository rename, verify local remotes, VM `origin` URLs, CI/deployment automation, webhooks, and other references. The rename itself does not modify a checked-out VM working tree or interrupt a running application. Preserve project/task history when changing project paths. Do not rename the shared maintenance coordination project merely because its directory name contains underscores.
 
 ## Scope
 
@@ -135,6 +135,6 @@ For ORCID, the explicitly agreed mapping is:
 - existing `rails7_upgrade` (Rails 7 baseline) → `main`
 - existing `feature/orcid-ruby-and-fedora7-alignment` → `develop`
 
-These are intended renames of the existing branches, preserving their histories; they are not instructions to create replacement branches. ORCID's repository rename from `hydra_orcid` to `hydra-orcid` is a separate pending operation.
+These are intended renames of the existing branches, preserving their histories; they are not instructions to create replacement branches. ORCID's proposed GitHub repository rename from `hydra_orcid` to `hydra-orcid` is deferred until current application updates have been tested and Tracy explicitly approves it.
 
 This convention applies to the WVU Hydra application workstream only; it does not impose a release model on unrelated repositories or the `agent-tasks` repository. Application repositories are locally checked out under `/Users/tam0013/Documents/git/`; inspect and follow the applicable project's authorization and local-worktree safety rules before changing them.
