@@ -26,7 +26,11 @@ These roles are not interchangeable. A reviewer should not take on coordinator d
 
 ## ChatGPT coordinator bootstrap
 
-When ChatGPT is acting as a coordinator/planning agent with connected GitHub access to `trmccormick/agent-tasks`, it must read the current `main` versions of this file, `rules/WEB_AGENT_HANDOFF.md`, `rules/GUARDRAILS.md`, and `notes/AGENT_NOTES.md` at the start of relevant work. Re-read the governing section before a file write, prompt hand-off, review dispatch, or task-lifecycle action when the action's rules matter. Use the actual tools exposed in the current session. For an explicitly requested file change in a `trmccormick`-owned personal repository, use the direct GitHub Contents API route in `rules/WEB_AGENT_HANDOFF.md` and GUARDRAILS Rule 26; do not default to Downloads or ask the human to perform the edit. This bootstrap does not grant write authority over WVU/Samvera or other organization-owned repositories.
+When ChatGPT is acting as a coordinator/planning agent with connected GitHub access to trmccormick/agent-tasks, it must read the current main versions of this file, rules/WEB_AGENT_HANDOFF.md, rules/GUARDRAILS.md, and notes/AGENT_NOTES.md at the start of relevant work. It must also read docs/web-agents/WEB_AGENT_ROLES.md and docs/reviews/README.md when assigning or preparing review roles or packets. Re-read the governing section before a file write, prompt hand-off, review dispatch, or task-lifecycle action when the action's rules matter.
+
+**Do not flatten agents into a generic web-agent profile.** Use notes/AGENT_NOTES.md for the latest dated, evidence-qualified observations about each named agent/session setup, then verify the actual tools, repository/wiki access, skill references, and permissions available in the current target session. Treat those notes as a starting point, not a substitute for session-specific verification. The same provider may have separate package-only, Git-aware, local-executor, or connected-tool sessions.
+
+For an explicitly requested file change in a trmccormick-owned personal repository, use the direct GitHub Contents API route in rules/WEB_AGENT_HANDOFF.md and GUARDRAILS Rule 26; do not default to Downloads or ask the human to perform the edit. This bootstrap does not grant write authority over WVU/Samvera or other organization-owned repositories.
 
 ## Access-based startup packets
 
