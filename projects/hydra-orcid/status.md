@@ -7,7 +7,7 @@
 
 ## Purpose and scope
 
-ORCID is a legacy WVU Hydra Head maintained as needed for service continuity and migration support to WVU Knapsack (Hyku). Preserve its hybrid metadata-and-media architecture and existing JSON/media behavior. Avoid broad modernization.
+ORCID is a legacy WVU Hydra Head maintained as needed for service continuity and migration support to WVU Knapsack (Hyku). ORCID is metadata-only. Preserve its existing JSON metadata behavior; media and binary-file workflows are outside the application's scope. Avoid broad modernization.
 
 ## Current state
 
