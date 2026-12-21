@@ -6,7 +6,7 @@
 
 The initial supplied-package reviewer does not need a repository-access profile. Do not test or discuss repository access for that role. Choose a repository-access profile only when assigning the separate Git-aware follow-up.
 
-For Git-aware follow-up only, distinguish repository-read access from local command/test execution when relevant.
+This guide is exclusively for Packet B Git-aware follow-up. It is not part of Packet A's supplied-package reviewer materials. For Git-aware follow-up only, distinguish repository-read access from local command/test execution when relevant.
 
 ## Local checkout convention (Git-aware follow-up only)
 
@@ -19,7 +19,7 @@ For local agents running on the user's laptops, use the local checkout as the pr
 - Assume a local review agent can inspect the local repositories when it is running in the user's local development environment. If it cannot, report the exact failed path and explain the limitation before switching to supplied files.
 - Do not send local agents an attachment-only prompt merely because the repository is private. Private-repository restrictions apply to external reviewers without authenticated access, not to local agents with the checkout.
 
-External/web reviewers who cannot access a private repository use the supplied-files profile and must receive the required attachments. Public repositories may be available to external Git-aware reviewers, but verify access in the actual session. Do not infer that a WVU repository is private or that a Samvera/WVU repository is public from its project label; check the individual repository. Keep repository-aware and supplied-files prompt paths distinct.
+External/web sessions may qualify for Git-aware review only when actual access to the named repository and relevant project wiki/guidance is confirmed in that session. If access is unavailable, do not use this guide to downgrade the assignment into Packet A; reassign or provide a correctly scoped supplied-package review as a separate stage. Public/private status and provider identity do not establish access. Keep Packet A and Packet B dispatches distinct.
 
 ## Access profiles for Git-aware follow-up
 
