@@ -337,14 +337,38 @@ and each project documents its own paths and mount mappings.
 ### Rule 26 — No Autonomous Git Commit or Push
 **Applies to all agents, all roles, all supervision tiers.**
 
-Agents may `git add` (stage) changes. Agents may NOT run `git commit` or
-`git push` without an explicit human approval message in the current chat
-session — not implied by supervision, not implied by task completion,
-not implied by a prior session's approval.
+For shell-based Git operations, agents may `git add` (stage) changes.
+Agents may NOT run `git commit` or `git push` without an explicit human
+approval message in the current chat session — not implied by supervision,
+not implied by task completion, not implied by a prior session's approval.
 
-"Under human supervision" (per README.md Hard Rules) means: present the
-diff or commit message in chat and STOP. Wait for an explicit "yes,
-commit" / "approved" message before running the command.
+**Specific exception — authorized GitHub file-content API writes:**
+ChatGPT's connected GitHub integration may create or update an exact file
+in a repository owned by Tracy's personal GitHub account (`trmccormick`)
+when Tracy explicitly requests that file-level change and identifies the
+repository/path (or the target is unambiguous in the current request).
+The GitHub Contents API necessarily creates a commit. The explicit request
+to create/update that named file is sufficient authorization for this
+specific API operation and its inherent commit; do not ask for a redundant
+second "yes, commit" confirmation. This exception is limited to the named
+file(s) and the personal-account repository. It does not authorize a
+separate push, branch creation, deployment, application implementation,
+or unrelated edits.
+
+This exception does **not** apply to WVU, Samvera, employer, client, or
+other organization-owned repositories. Those require explicit
+repository-specific authorization in the current chat for the requested
+write. Never infer authority from access alone.
+
+A GitHub API file write is a committed remote change, not an uncommitted
+local working-tree edit. Report the repository, exact path(s), commit SHA,
+and verify the resulting file after writing. If the user requests an
+uncommitted local edit, explain that the GitHub connector cannot create
+one; do not substitute a remote commit.
+
+"Under human supervision" for shell-based Git work means: present the
+diff or commit message in chat and STOP. Wait for explicit approval before
+running the command.
 
 **Confirmed violation, 2026-06-26**: Both Claude Haiku 4.5 (cloud) and
 qwen3.6:35b (local) self-committed and one self-pushed, without approval,
