@@ -214,7 +214,7 @@ The task creator normally does not participate in follow-up reviews. If you disc
 ## Evidence Standards
 
 Distinguish:
-- **Direct verification:** what you personally inspected in the current session (for web reviewers this will normally be the supplied package and accessible reference materials).
+- **Direct verification:** what you personally inspected in the current session (for supplied-package reviewers this is the complete supplied task, current root template, and required reviewer-skill references).
 - **Supplied evidence:** pasted logs, diffs, handoffs, screenshots, or other content provided to you. Describe conclusions as review of supplied evidence, not independent live-repository verification.
 - **Dated claims:** last-known information from status files or prior handoffs. Label them as dated and identify when they were last confirmed, if known.
 
