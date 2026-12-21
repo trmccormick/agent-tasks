@@ -1,14 +1,14 @@
 # Reviewer Access Guide
 
-**Purpose:** Help the coordinator select review instructions based on what the reviewer session can actually access. This is an operational companion to the root `REVIEW_AGENT_GUIDE.md` for initial supplied-material reviews and `GIT_AWARE_REVIEW_GUIDE.md` for the separate repository/wiki follow-up.
+**Purpose:** Separate the supplied-package technical-review lane from the Git-aware project-validation lane. Initial reviewers need only the complete task and current task template; repository access profiles apply only to the later project-validation work.
 
 ## Core rule
 
-Choose the access profile from the capabilities available in the specific session—not the model, provider, subscription label, or what another session could do. If access is uncertain, test the named repository/path first and downgrade to the narrower profile if it fails.
+The initial supplied-package reviewer does not need a repository-access profile. Do not test or discuss repository access for that role. Choose a repository-access profile only when assigning the separate Git-aware follow-up.
 
-Access to repository files and ability to execute commands are separate capabilities. A reviewer may be able to read GitHub without a terminal, or run commands in a local checkout without being able to inspect GitHub. Record both independently when relevant.
+For Git-aware follow-up only, distinguish repository-read access from local command/test execution when relevant.
 
-## Local checkout convention
+## Local checkout convention (Git-aware follow-up only)
 
 For local agents running on the user's laptops, use the local checkout as the primary source. All repositories pulled/cloned for this workflow are kept under `~/Documents/git/` on every laptop.
 
@@ -21,7 +21,7 @@ For local agents running on the user's laptops, use the local checkout as the pr
 
 External/web reviewers who cannot access a private repository use the supplied-files profile and must receive the required attachments. Public repositories may be available to external Git-aware reviewers, but verify access in the actual session. Do not infer that a WVU repository is private or that a Samvera/WVU repository is public from its project label; check the individual repository. Keep repository-aware and supplied-files prompt paths distinct.
 
-## Access profiles
+## Access profiles for Git-aware follow-up
 
 | Actual session access | How the reviewer works | Evidence boundary |
 |---|---|---|
@@ -36,9 +36,9 @@ For Git-aware eligibility, local Haiku and Qwen agents may inspect public or pri
 
 Do not define or duplicate package contents here. Follow `DRAFT_REVIEW_PROMPT_TEMPLATE.md` for the required materials for each access profile, prior-round reports and revision summary, and optional ZIP transport. This guide selects the access profile only; the canonical prompt template defines what evidence must be supplied and how.
 
-## How to record the evidence boundary
+## How to record the Git-aware evidence boundary
 
-Every review should make clear:
+Every Git-aware review should make clear:
 
 - Which access profile actually applied.
 - Which repository, branch, commit, local checkout, or package manifest was inspected.
