@@ -187,7 +187,7 @@ Do not claim to have saved a report or changed any repository file.
 - [ ] The installed skill and its mandatory bundled references are available to Gemini.
 - [ ] The prompt supplies the current root template and complete task directly; no repository/project access or live-reference checks are expected.
 - [ ] Prior reports and a finding-by-finding revision summary are included when reconciliation is requested.
-- [ ] No duplicate reference attachments are requested when Project-saved references are authoritative.
+- [ ] The complete current root TASK_TEMPLATE.md is supplied; no repository or project-session references are requested.
 - [ ] The task-specific review instructions are complete.
 - [ ] The supplied access boundary and read-only authority are explicit.
 - [ ] The applicable reviewer lane is identified: Perplexity → Gemini for non-WVU/Samvera, or Copilot → Perplexity → Gemini for WVU/Samvera.
