@@ -37,15 +37,15 @@ Use this template for review artifacts per `docs/reviews/REVIEW_AGENT_WORKFLOW.m
 ```markdown
 ### Review: Task File Drafting Standards
 
-**Assignment**: Review draft TASK_TEMPLATE.md; approve for commit.
+**Assignment**: Review the supplied draft task for template compliance and technical reasonableness.
 
 **Evidence Basis**:
-- TASK_TEMPLATE.md text — (REPORTED)
-- `grep -r "PLACEHOLDER" projects/agent-tasks/tasks/` — (VERIFIED): no placeholders found
+- Complete task draft — supplied and reviewed
+- Current TASK_TEMPLATE.md — supplied and reviewed
 
 **Findings**:
-1. Acceptance Criteria section uses `[ ]` checkboxes — not finalized (from file, REPORTED).
-2. Findings lack evidence labels — inconsistent with REVIEW_AGENT_GUIDE (grep verified, VERIFIED).
+1. Acceptance Criteria section omits measurable outcome thresholds — Major.
+2. The proposed verification does not demonstrate one required acceptance criterion — Major.
 
 **Disposition**: PROCEED WITH CAUTION
 
