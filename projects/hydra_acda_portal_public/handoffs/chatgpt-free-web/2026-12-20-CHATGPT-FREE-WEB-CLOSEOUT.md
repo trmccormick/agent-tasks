@@ -64,3 +64,53 @@ Grok is instructed to work read-only, verify exact paths/revisions, cite evidenc
 - No task was dispatched in this session.
 - No VM or deployment action was taken.
 - This handoff was committed directly to `agent-tasks/main`; it records remote task/planning state and does not claim the user's local working tree was inspected.
+
+---
+
+## Addendum — Grok ACDA task review and reconciliation (2026-12-20)
+
+### Review snapshot and access correction
+
+Grok completed a substantive read-only review of the public repository `https://github.com/trmccormick/agent-tasks`, branch `main`, at commit `25601a146b090a2210572802391d3332c58f2746` (2026-12-21T04:18:49Z). It confirmed access to both task files and the supporting project/template/review/guardrail documents. This corrects the earlier failed review attempt, which supplied private/local paths and therefore did not provide accessible evidence. The review did not inspect the private ACDA application repository or local working tree.
+
+### Task 1 — Rails 7 gem security audit
+
+Actual path (the earlier prompt incorrectly named `drafts/`):
+`projects/hydra_acda_portal_public/tasks/backlog/current/2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md`
+
+Reviewed blob SHA: `257e1f8cefe9ffabbdcf8d37ac78232543dace30`.
+
+Grok disposition: READY WITH NOTES. The task's scope, dispatch interface, acceptance criteria, branch plan, and human approval gates were substantially complete. However, it still called itself a draft and contained an unchecked readiness checklist that explicitly prohibited promotion/dispatch. That internal contradiction was material and has now been reconciled in the task file. The task now has a completed dispatch-readiness record, corrected backlog wording, and a clear statement of the remaining live checks. The drafts README link/inventory was also corrected to point to the task in `current/`.
+
+Remaining before dispatch: verify live application `develop`/`main` tips, confirm which exact commit the development VM runs, and inspect the application checkout/working tree. Do not dispatch until Tracy explicitly authorizes it.
+
+### Task 2 — Dependabot critical remediation
+
+Path:
+`projects/hydra_acda_portal_public/tasks/backlog/current/2026-12-15-CRITICAL-MAINTENANCE-REMEDIATE-DEPENDABOT-HIGH-VULNERABILITIES.md`
+
+Reviewed blob SHA: `ce01dafa982b35167d50a5b1320d65d2da6d5374`.
+
+Grok disposition: READY FOR DISPATCH AS WRITTEN. The task's completed readiness checklist, Stage-2 read-only evidence checkpoint, and approval-before-edits gate were verified. It remains undispatched pending Tracy's explicit authorization. At dispatch, collect exact alert IDs, packages, advisories/CVEs, affected and fixed versions, current alert states, and affected branches. No dependency edits before Stage-2 evidence and approval.
+
+### Decisions and restrictions preserved
+
+- The Rails audit and Dependabot remediation remain separate tasks; decide their execution order and avoid duplicate dependency changes.
+- Keep the ignored `hydra/Gemfile.lock` policy open; do not force-add it or change the ignore rule.
+- Do not synchronize `main` and `develop`, update VMs, merge PRs, or deploy under either task without separate explicit authorization.
+- Planning-repository review evidence does not prove live application or development-VM state.
+- Neither Grok verdict authorizes dispatch by itself.
+
+### agent-tasks/main updates made
+
+All changes were committed directly to `agent-tasks/main`; no branch was created.
+
+| File | Commit |
+|---|---|
+| `projects/hydra_acda_portal_public/tasks/backlog/current/2026-12-03-HIGH-RAILS7-GEM-SECURITY-AUDIT-AND-UPDATE.md` | `095ca09c382c3afbb2dafdb58bd49365841c8a3f` |
+| `projects/hydra_acda_portal_public/status.md` | `97942859b203b67422e341205fc377324dccc5b0` |
+| `projects/hydra_acda_portal_public/NEEDS_REVIEW.md` | `14ba845257a285c29c9a2f0a849c1d78ccb2fab2` |
+| `projects/hydra_acda_portal_public/tasks/backlog/drafts/README.md` | `7b8ab7345abf7ef73528a199ffefa0de5dcc5b74` |
+
+This handoff addendum is the final record update. Both tasks remain in `backlog/current/` and undispatched. No ACDA application code, dependencies, branches, VMs, or deployments were changed.
+
