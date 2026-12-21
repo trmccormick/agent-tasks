@@ -28,7 +28,7 @@
 
 **Must not:**
 - Demand repository or project-session files that are not part of this role's package.
-- Claim live repository, code, branch, runtime, or test verification.
+- Investigate or request repository paths, local paths, branches, commits, source files, runtime state, or live project verification.
 - Modify the task, coordinate other reviewers, promote it, or dispatch implementation.
 
 Reviewer-specific skills and reference bundles may differ. The common review standards do not require identical skill setup.
@@ -88,7 +88,7 @@ Before starting, establish:
 1. **Role:** Which of the three roles above is assigned?
 2. **Target:** What exact task or artifact is in scope? For saved tasks, state the complete exact filename, including date, priority/type, descriptive basename, and extension.
 3. **Stage:** Is this an initial review, later-round re-check, Git-aware follow-up, coordination, or final-promotion handoff?
-4. **Evidence boundary:** Which files, repository, branch/commit, checkout, skill, or attachments are actually available?
+4. **Evidence boundary:** Which task, current template, skill references, and prior reports are actually supplied? For Git-aware follow-up, use the separate Git-aware access instructions.
 5. **Authority:** Is the assignment read-only, drafting/revision, coordination, or an explicitly authorized lifecycle action?
 6. **Output:** What report, prompt, revised artifact, or handoff is required?
 
