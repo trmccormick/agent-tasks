@@ -8,23 +8,11 @@
 
 ---
 
-## Tool Availability (Rule 0 — Critical for All Models)
+## Tool Availability (Rule 0 — Session-Specific)
 
-**You have access to these tools ONLY:**
-- `run_in_terminal` — Execute shell commands and Docker operations
-- `file_search`, `grep_search`, `semantic_search` — Find files and search codebase  
-- `read_file`, `replace_string_in_file`, `list_dir`, `create_file` — Manipulate files
-- `run_task` — Execute VS Code tasks
+Use only tools actually exposed and usable in the current session. Verify the available tool names and capabilities from the current session's tool list or authoritative runtime documentation.
 
-**You do NOT have access to:**
-- `run_script` — Use `run_in_terminal` instead
-- `search_codebase` — Use `file_search`, `grep_search`, or `semantic_search` instead
-- Any other tools — They cannot be provided
-
-**Why this matters**: Larger language models sometimes request unavailable tools due to context truncation or incomplete tool manifests. If you ask for a tool not listed above, you will not receive it. Always use only the tools available above.
-
-**If you encounter "tools not available" message mid-session**: This indicates your tool manifest was not fully loaded. Request the user explicitly enable the tools listed above by telling you: "You have full access to run_in_terminal, file_search, grep_search, semantic_search, read_file, replace_string_in_file, list_dir, create_file."
-
+Never infer tool access from a model, provider, product name, editor, or another session's capabilities. If a required tool is unavailable, state the limitation and identify what authorized access or evidence is needed. Do not invent tool names, claim access that has not been verified, or assume that asking the human to enable a tool will make it available.
 ---
 
 ## Core Execution Rules
@@ -288,24 +276,18 @@ Stop immediately and report to human if:
 - Any architectural decision is required
 - Fix requires changing more files than the task specifies
 
-### Rule 20 — Local Model Fabrication Prohibition
-**Applies to all local models running via Continue.**
+### Rule 20 — No Fabricated Execution or State
+**Applies to all agents, regardless of model, provider, or runtime.**
 
-Local models CANNOT execute terminal commands, Docker, RSpec, or git.
-Local models CAN read files and create/edit files via Continue.
+Never report command output, test results, Git state, file contents, database state, or other observations that were not actually observed in the current session or supplied as evidence.
 
-If a task requires command execution:
-- Ask the human to run the command and paste the output
-- Never fabricate what the output would look like
-- Never mix real file data with invented command results
+- Do not invent test failures from filenames, code patterns, or assumptions.
+- Do not infer runtime behavior or successful execution solely from reading source code.
+- If you cannot execute a required command, say so and request the output or an authorized session that can run it.
+- Distinguish static inspection from execution and verification.
+- Tool and execution capabilities are session-specific; verify them under Rule 0.
 
-If asked to analyze test failures:
-- Only report failures that were provided as input
-- Never invent failure lists from directory listings
-- State clearly: "I cannot run tests. Please provide the test output."
-
-Fabricated output that looks real is more dangerous than obvious failure.
-A model that says "I can't do this" is always preferable to one that invents results.
+Fabricated output that looks real is more dangerous than an obvious limitation.
 
 ### Rule 20a — Evidence Basis for Material Claims
 **Applies to all agents, all roles, and all supervision tiers.**
@@ -319,97 +301,11 @@ When reporting a material claim about repository state, source or diff scope, Gi
 
 This rule concerns how evidence is characterized; it does not change Rule 20's prohibition on fabrication, MAG-2 human authority, or any other governing rule. If an unverified claim is material to safe task execution and no authorized basis exists to proceed, stop and escalate rather than represent it as verified.
 
-### Rules 21–24 — Historical Model/Tool Routing (Retired)
+### Rules 21–24 — Retired Model/Tool Routing
 
-> **Non-operative historical material (reviewed 2026-12-04).** The following Qwen3.5, Continue, local-first escalation, and Perplexity routing rules describe a previous tool/model lineup. They are retained as historical context only and MUST NOT be used as current assignments, capability assumptions, mandatory review stages, or escalation order. Confirm actual access and tools in each session. The human selects agents using task requirements, capabilities, repository/local access, evidence needs, urgency, availability, cost, reliability, and coordination effort. See `MODEL_SELECTION_GUIDE.md`, `notes/AGENT_NOTES.md`, and MAG-3/MAG-5 below.
+The former model-specific tool limits, fixed local/cloud escalation ladder, and provider-specific review-routing instructions are retired. They are not current policy and must not be used to assign work, infer capabilities, or prescribe a reviewer sequence.
 
-When Qwen3.5 is triaging task files, it MUST:
-1. Add frontmatter fields: `status`, `priority`, `type`, `system_domain`, `mvp_alignment`, `local_worker_safe`
-2. Add "Local Worker Triage Report" section with:
-   - Template Conformance: PASS/FAIL
-   - Docker Wrapper Check: PASS/FAIL/N/A
-   - MVP Alignment: VALID/STALE/OBSOLETE
-   - MVP Impact Note: one-line connection to goal
-   - Action Line: READY FOR CLOUD HANDOFF | NEEDS MANUAL REVIEW | OBSOLETE
-3. Verify Agent Assignment is present with "Why This Agent" rationale
-4. Add implementation steps if not present or enhance if incomplete
-5. Add code examples/PORO patterns where applicable
-6. Cross-reference DECISIONS.md and GUARDRAILS.md
-
-**Triage Phase Output Quality**: Task file should be 100% ready for cloud agent handoff with no additional human specification needed.
-
-### Rule 22 — Continue Model Scope Limits (RETIRED — historical only)
-**Applies to all Continue agents (any model/size).**
-
-Continue models have these fixed constraints:
-- ✅ CAN read task files, model definitions, service code, specs
-- ✅ CAN understand Rails patterns and Ruby syntax
-- ✅ CAN generate code examples and PORO patterns
-- ✅ CAN verify template conformance structurally
-- ❌ CANNOT execute terminal commands or shell scripts
-- ❌ CANNOT run Docker, RSpec, or rails commands
-- ❌ CANNOT execute git commands
-- ❌ CANNOT verify code actually works
-- ❌ CANNOT access the live database
-- ❌ CANNOT see which tests are currently failing
-
-When a Continue model hits these limits:
-- ✅ CORRECT: "I cannot run this test. Please paste the RSpec output and I'll analyze it."
-- ✅ CORRECT: "This code requires database verification. Please check the schema."
-- ❌ WRONG: Inventing what the test output would be
-- ❌ WRONG: Assuming database schema based on Rails conventions
-
-### Rule 23 — Token Conservation (RETIRED — historical local-first strategy)
-**Applies to all agents in the planning/triage/implementation chain.**
-
-Token conservation is THE core constraint. Local agents are always preferred.
-Cloud agents are fallback only — never first choice.
-
-**Escalation ladder (always follow in order):**
-
-1. **Local Tier (Always Use First — 0 cost)**
-   - Qwen3.5-9B (Copilot) — planning, triage, task file updates, doc edits
-   - Qwen3.5-27B (Copilot, fresh session) — implementation, spec fixes, targeted edits
-   - If tool execution failure in a running session → open a NEW local session first
-     before escalating to cloud. Long sessions cause instability, not capability gaps.
-
-2. **Cloud Fallback Tier (0.33x — only after two local failures)**
-   - Claude Haiku 4.5 / GPT-5 mini / Raptor mini (GitHub Copilot)
-   - Use for focused, well-specified tasks only
-   - Never send full codebase — snippets only
-   - Two local failures means two genuine attempts in fresh sessions,
-     not two retries in the same session
-
-3. **Premium Tier (Reserve — use sparingly)**
-   - Claude Sonnet (this web session) — architecture decisions, complex diagnosis,
-     session strategy, task file drafting, handoff document creation
-   - Target: end of month premium quota still available
-   - If a task can be completed locally, using premium is a workflow bug
-
-**Golden Rule**: Local first. Cloud second. Premium last.
-Spare quota at month end can be used for accelerated implementation sprints.
-
-### Rule 24 — Perplexity Workflow Integration (RETIRED — historical only)
-**Applies to task validation phase before cloud agent handoff.**
-
-Perplexity's role in the workflow:
-
-1. **Task Clarity Validation**: "Is this task clear enough for the assigned agent?"
-   - Review Qwen3.5 output for ambiguities
-   - Flag if acceptance criteria are testable
-   - Verify docker commands are correct and follow Rule 1
-
-2. **Routing Verification**: "Is this task routed to the right agent?"
-   - Confirm task complexity level matches agent tier
-   - Check if parallelization is safe
-   - Suggest re-routing if needed
-
-3. **Workflow Management**: "Can we run these tasks in parallel?"
-   - Review task dependencies
-   - Identify blocking relationships
-   - Optimize execution order
-
-**Perplexity does NOT replace task creation** — it validates Qwen3.5 output before handoff.
+Select agents for each task using the requirements, actual session capabilities and access, evidence needs, risk, availability, reliability, coordination cost, and budget. The human controls assignment and approval. Consult current selection guidance where useful; do not treat historical model names or examples in archived records as current routing instructions.
 
 ### Rule 25 — No File Recreation From Scratch
 **Applies to all agents.**
