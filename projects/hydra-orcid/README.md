@@ -8,7 +8,7 @@ Project workspace for the WVU Hydra ORCID application (openreg.lib.wvu.edu).
 - The application repository has its own documentation and wiki under `docs/`; preserve that material there. Do not duplicate the application wiki in this tracking directory.
 - Shared WVU Hydra backend/runtime/setup knowledge remains in [WVU Hydra Maintenance](../wvu_hydra_maintenance/README.md). Reference that material rather than copying it.
 - ORCID-specific architecture, operational differences, verified configuration, task history, reviews, handoffs, and status belong here.
-- The intended matching application repository name is `hydra-orcid`; the existing GitHub repository rename and local checkout/remotes/configuration updates are still pending verification/completion.
+- The project directory is `hydra-orcid`; the GitHub application repository remains `hydra_orcid` for now. The proposed repository rename is deferred until current application updates have been tested and Tracy explicitly approves it. A GitHub rename does not change a running VM checkout or process; after approval, update and verify VM `origin` URLs and any deployment automation that embeds the old URL.
 
 ## Project files
 
