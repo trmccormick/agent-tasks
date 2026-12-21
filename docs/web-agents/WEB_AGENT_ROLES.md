@@ -31,7 +31,7 @@
 - Investigate or request repository paths, local paths, branches, commits, source files, runtime state, or live project verification.
 - Modify the task, coordinate other reviewers, promote it, or dispatch implementation.
 
-Reviewer-specific skills and reference bundles may differ. The common review standards do not require identical skill setup.
+Reviewer-specific skills and reference bundles may differ. The common review standards do not require identical skill setup. **In the configured external-review workflow, Copilot (web), Perplexity (web), and Gemini (web) each have their own review-skill/reference setup.** Each applies the supplied task, current task template, canonical review guide/instructions, its own configured skill references, and its own knowledge. Do not treat Copilot (web) as GitHub Copilot (VS Code), or copy one reviewer's skill bundle to another.
 
 ### 2. Git-aware follow-up reviewer
 
@@ -53,6 +53,8 @@ Reviewer-specific skills and reference bundles may differ. The common review sta
 - Describe a supplied-package-only review as Git-aware validation.
 - Infer access from a model or provider name.
 - Modify files, commit, push, promote, or dispatch work as part of a review assignment.
+
+For public application repositories, Grok (web) and Claude (web) are the preferred Git-aware web reviewers when actual repository and project-wiki access is confirmed. If those sessions are unavailable, GitHub Copilot (VS Code) is an eligible Git-aware reviewer using the pulled local checkout; any model available through that plugin may be selected. The local workspace, not the selected model name, supplies repository access. Review scope includes uncommitted local changes when present, and the reviewer must record branch, HEAD, working-tree status, and resolved checkout path.
 
 If the required repository or wiki access is unavailable, report the limitation and stop or request reassignment; do not silently downgrade and present the result as Git-aware.
 
