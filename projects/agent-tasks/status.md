@@ -30,7 +30,7 @@
 - Grok's residual-root-file finding is a false alarm against the verified current tree, not an outstanding action.
 
 **Verification / Repository State**:
-- Latest verified `main` commit: `572434ddc11d72a0d7b258411aa0ba10091a041d`.
+- Governance-cleanup snapshot head before closeout-record commits: `572434ddc11d72a0d7b258411aa0ba10091a041d`.
 - Verified root `PLANNER_ROLE_BOUNDARIES.md` returns not found; archive copy and `docs/` historical copy are present.
 - Verified branch inventory contains only `main`.
 - These checks concern GitHub remote state; no claim is made about any local working tree.
