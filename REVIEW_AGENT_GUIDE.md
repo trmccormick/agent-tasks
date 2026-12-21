@@ -33,7 +33,7 @@ The coordinator records each reviewer/creator/reviser/final-checker role, model/
 
 ### Exact task identity and scope consistency (mandatory preflight)
 
-The coordinator and reviewer must identify the task by its **complete exact filename**, including date, priority/type, descriptive basename, and extension. A shortened title or repository path alone is insufficient. The path may be included in addition to the filename.
+The coordinator and reviewer must identify the task by its **complete exact filename**, including date, priority/type, descriptive basename, and extension. A shortened title is insufficient. Do not require a repository path.
 
 Before dispatch and again before review, verify that:
 
@@ -55,7 +55,7 @@ This guide governs reviewer responsibilities, evidence standards, review restric
 
 The canonical prompt template defines the required materials and transport. Use its context fields to summarize the task's objective, established decisions, evidence boundaries, and material constraints:
 
-- **Task identification**: complete exact task filename. Include a path only when needed to distinguish the supplied artifact.
+- **Task identification**: complete exact task filename.
 - **Review objective**: one or two sentences explaining what the task proposes to do and why it was created.
 - **Established decisions**: relevant decisions from prior work that the draft must preserve. Clearly distinguish established decisions from hypotheses and questions still requiring verification.
 - **Known evidence boundary**: identify any supplied logs, diffs, screenshots, handoffs, or command output, and say whether they are supplied evidence or independently verified.
@@ -116,7 +116,7 @@ Assess all applicable areas using the task and supplied materials. Clearly disti
 - **Acceptance criteria:** Are they clear, measurable, specific, and verifiable?
 - **Task scope:** Is the task appropriately bounded? Does it overlap with known active/backlog tasks or imply unapproved scope?
 - **Dependencies:** Are prerequisites and known blocked/blocks relationships identified? Mark anything that cannot be verified from supplied materials.
-- **Technical and architectural reasonableness:** Does the proposed approach make sense based on your expertise and supplied context? Identify assumptions that require Git-aware validation.
+- **Technical and architectural reasonableness:** Does the proposed approach make sense based on your expertise and supplied context? Identify assumptions or material claims that should be checked in the later project-validation stage.
 - **Contradictions:** Do task instructions, gotchas, acceptance criteria, permissions, test requirements, and closeout steps agree?
 - **Referenced files and paths:** Are references internally consistent and plausible? Do not certify live path existence without repository access.
 - **Testing methodology:** Are proposed tests appropriate to behavior and risk? Are baselines, controls, repeatability, and environment constraints adequate?
@@ -149,7 +149,7 @@ State which task and required review references were supplied and read. Distingu
 ## 3. Phase A — Template Conformance
 - **Result**: PASS | FAIL
 - [Assess YAML/frontmatter and draft-only sections.]
-- [Assess every required TASK_TEMPLATE.md section, exact dispatch block, placeholders, lifecycle, synthesis, readiness, review gate, commit instructions, completion report, and other applicable conventions.]
+- [Assess every required TASK_TEMPLATE.md section, exact dispatch block, placeholders, lifecycle, synthesis, readiness, review gate, completion report, and other applicable conventions.]
 - [Quote the relevant text or provide command output for each PASS. A PASS without evidence is not checked.]
 
 ## 4. Phase B — Content Assessment
