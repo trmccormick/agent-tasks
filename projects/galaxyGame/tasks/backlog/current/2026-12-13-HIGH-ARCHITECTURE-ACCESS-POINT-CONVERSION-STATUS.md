@@ -1,5 +1,5 @@
 ---
-status: draft
+status: backlog
 resume: false
 creator: Claude
 priority: HIGH
@@ -20,26 +20,26 @@ Agents receive this exact text as the startup contract. Every word matters.
 You are **Implementation Agent**.
 
 Project: GalaxyGame
-Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md
+Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/current/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md
 
 STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
   Run from the agent-tasks repository root.
 
   1. Inspect the source Git state:
-       git status --short -- projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md
-       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md
+       git status --short -- projects/galaxyGame/tasks/backlog/current/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md
+       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/current/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md
      If the source is not tracked, stage the source first:
-       git add projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md
+       git add projects/galaxyGame/tasks/backlog/current/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md
      Preserve all pre-existing changes; do not discard or overwrite them.
 
   2. Move the task:
-       git mv projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md \
+       git mv projects/galaxyGame/tasks/backlog/current/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md \
               projects/galaxyGame/tasks/active/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md
 
   3. Verify the move:
        git status --short
        git ls-files --error-unmatch projects/galaxyGame/tasks/active/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md
-       test ! -e projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md && test -f projects/galaxyGame/tasks/active/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md
+       test ! -e projects/galaxyGame/tasks/backlog/current/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md && test -f projects/galaxyGame/tasks/active/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
   4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
@@ -60,7 +60,7 @@ READ FIRST (after Step 0), in this order:
   1. <agent-tasks>/rules/GUARDRAILS.md
   2. <agent-tasks>/projects/galaxyGame/README.md
   3. <agent-tasks>/projects/galaxyGame/SESSION_GUIDANCE.md (if the project has one)
-  4. If drafts/rails-8.1-compatibility is not current, read that folder's README.md and follow its dispatch/deployment sequence.
+  4. If current is not current, read that folder's README.md and follow its dispatch/deployment sequence.
   5. Read <project-repo>/docs/wiki/README.md first; it is the required project wiki and documentation index. Follow relevant links into docs/wiki/ and other docs/ material before acting. The project repository's root README.md must link to this index.
   6. The task file. It holds what is specific to this task; the files above hold standing rules and project knowledge.
 
@@ -82,58 +82,31 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 ---
 
-## 🟡 DRAFT STATUS NOTE (for tasks in tasks/backlog/drafts/)
+## 🟢 BACKLOG STATUS NOTE
 
-**This section applies ONLY if status: draft above.**
+Promoted from draft to approved backlog (`projects/galaxyGame/tasks/backlog/current/`) on 2026-12-20. Awaiting human dispatch. Promotion does not authorize implementation.
 
-This task is in draft status and awaiting independent review and the human's final review. It has NOT yet been approved for promotion or dispatch.
-
-**Current State**: In `tasks/backlog/drafts/rails-8.1-compatibility/` during independent and human review.  
-**Next Step**: Independent review → human final review → final-pass handoff to the designated checker → checker verifies and promotes on PASS to the approved backlog destination (normally `tasks/backlog/current/`, unless project guidance documents another destination). Before moving the file, the checker updates all task and dispatch path references.  
-**Do NOT dispatch implementation** until the designated checker has completed the authorized final pass and the task is in its approved backlog location with `status: backlog`. Approval does not itself dispatch or move the task to `active/`; it remains in backlog until the human dispatches it.
-
-See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
-
-## 📝 HUMAN DRAFT REVIEW CHECKLIST (before authorizing the final readiness check)
-
-**Applies only while `status: draft`. This records the human's substantive review; it does not direct the human to move the file. The final checker performs the authorized promotion after the human sends the final-pass handoff.**
-
-After review agent has returned assessment:
-
-- [ ] Acceptance Criteria are clear and measurable (no ambiguity)
-- [ ] Task scope is well-bounded (not too broad, not overlapping with active tasks)
-- [ ] Dependencies listed and verified against status.md (all prerequisites exist)
-- [ ] No contradictions in the task specification
-- [ ] Architecture aligns with current codebase patterns (review agent verified)
-- [ ] Review agent disposition is GO (not REVISE or STOP)
-
-**Once satisfied:** Send the revised task to the designated final checker with `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`. That handoff authorizes promotion on PASS. Do not perform a separate manual move or require a second approval after PASS.
-
----
+**Review record (summary):** Perplexity REVISE findings were incorporated; Gemini returned GO on task revision blob `1b911420581170f36edcf80e43676c68389c40cb` (supplied-package review; it did not verify repository paths, Git state, code behavior or the remote findings, which remain the repository-aware investigator's obligations); Haiku GO and the human's final review were reported in the final-pass request. The full review-round text is in git history (task blob `f8cec9b73b6d055aad599ff58783ed65d1c602fe`).
 
 ## 🔴 CRITICAL: Task Readiness Checklist (final repository verification before promotion; reconfirm before implementation dispatch)
 
-**The checklist is completed by the designated final checker with repository access after the human's review and final-pass handoff, before the task moves out of drafts. The checker owns this verification record: do not leave a box unchecked merely because the author did not check it. Verify each item against direct evidence; correct safe in-scope defects and re-verify. Human authorization or reviewer GO does not itself prove an item passes. The human's handoff of the revised task for the final pass authorizes promotion if all checks pass; no second approval is required.**
+- [x] Agent Dispatch Interface section above is complete and accurate (no placeholders) — *Evidence: Dispatch block filled and read in full; all task paths now point at `backlog/current/`; no template placeholders remain (only the intended `<agent-tasks>` substitution).*
+- [x] All Step 0-N instructions are clear and actionable (not vague) — *Evidence: Step 0 and the seven numbered investigation steps each name a concrete action and the evidence to record.*
+- [x] A synthesis/evidence report template is provided only if this task's risk or workflow requires one; otherwise mark N/A — *Evidence: Investigation Completion Report section is present at the end of the task.*
+- [x] No unresolved placeholders remain in any included task-specific steps — *Evidence: Searched for `[FILL IN]`, `TBD`, `TODO` and unfilled dispatch tokens: none; the Completion Report fields are for the investigator by design.*
+- [x] All concrete paths claimed as existing files/directories are verified; investigation leads are labeled as unverified — *Evidence: Existence re-checked 2026-12-20: model, schema, Gemfile, Gemfile.lock, wiki index, `construction_system.md`, `worldhouse_engineering.md` at galaxyGame `87dcff80`; rules/templates and Task-3 completed folder on agent-tasks `8ed8af2`. `access_point_spec.rb` is stated absent and is absent (404). Remaining remote findings are labeled unverified for the investigator.*
+- [x] Relevant architecture constraints are linked to the project wiki and any task-specific gotchas are concise — *Evidence: Task points the investigator at `docs/wiki/README.md` (exists at galaxyGame `87dcff80`) and requires recording any wiki gap.*
+- [x] Acceptance criteria are measurable and proportionate to the task — *Evidence: All 11 criteria are evidence-based and testable (named evidence, Gemfile/lockfile, enum mapping, Rails 8.1.4.1 source, `Decision (Tracy): pending`).*
+- [x] Dependencies and Blocked/Blocks relationships are stated only where they are real; otherwise mark none — *Evidence: Blocked by: none; Atmosphere Dust repair confirmed closed (`tasks/completed/2026-12/` exists); Blocks: a separate follow-up task only after Tracy's decision.*
 
-- [ ] Agent Dispatch Interface section above is complete and accurate (no placeholders)
-- [ ] All Step 0-N instructions are clear and actionable (not vague)
-- [ ] A synthesis/evidence report template is provided only if this task's risk or workflow requires one; otherwise mark N/A
-- [ ] No unresolved placeholders remain in any included task-specific steps
-- [ ] All concrete paths claimed as existing files/directories are verified; investigation leads are labeled as unverified
-- [ ] Relevant architecture constraints are linked to the project wiki and any task-specific gotchas are concise
-- [ ] Acceptance criteria are measurable and proportionate to the task
-- [ ] Dependencies and Blocked/Blocks relationships are stated only where they are real; otherwise mark none
+Final readiness verified 2026-12-20 (read-only, by Claude web agent) against agent-tasks `main` `8ed8af2` and galaxyGame `upgrade/rails-8.2` `87dcff80`. Reconfirm the investigation checkout before dispatch.
 
-**Verification rule:** The designated final checker, using a session with the required repository access, checks each item against the actual task and repository. Mark a box complete when supported by direct evidence, even if the author left it unchecked. If a defect is safely correctable within the task's existing scope, correct it and re-verify before checking the box. If an item genuinely remains failed or unverifiable, leave it unchecked, report the exact gap, and leave the task in `tasks/backlog/drafts/rails-8.1-compatibility/` with `status: draft`. If all items pass, promote under the authorization already conveyed by the human's final-pass handoff; do not request another approval.
-
-**Task is NOT READY for promotion or implementation dispatch until all checkboxes are completed.**
-
-Draft location during review: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/`. Approved promotion destination: `projects/galaxyGame/tasks/backlog/current/`, unless the final checker confirms another destination explicitly documented for this workstream. The final checker updates all task and dispatch path references before moving the file. Draft-location paths are intentional during review and must not be rewritten prematurely.
+**Task location:** `projects/galaxyGame/tasks/backlog/current/`
 
 ---
 
 # TASK: Verify the Rails 8.1 AccessPoint enum compatibility failure and define the narrow remediation boundary
-**Status**: DRAFT
+**Status**: BACKLOG (promoted from draft on 2026-12-20)
 **Priority**: HIGH
 **Type**: architecture
 **Created**: 2026-12-13
@@ -244,8 +217,6 @@ No application code, schema, migrations, tests, factories, fixtures, seeds, oper
 ## Prerequisites and Assignment
 - **Prerequisites:** Read the GalaxyGame project README, `SESSION_GUIDANCE.md`, `rules/DECISIONS.md`, the project wiki index at repository-root `docs/wiki/README.md`, relevant linked wiki/design pages, this Rails compatibility phase README, and the linked compatibility review summary before investigating. If the wiki index or a candidate design page is absent from the actual branch, record that documentation gap and continue with available source evidence; do not create or edit documentation under this task's read-only scope. These sources provide context but do not replace direct evidence.
 - **Creator:** Claude (recorded from Tracy's recollection; verify against the original drafting history if it becomes available).
-- **Current task editor:** ChatGPT, explicitly delegated by Tracy because Claude is unavailable. This is a temporary editorial assignment; it does not change creator attribution.
-- **Review independence:** The creator and anyone making substantive revisions are excluded from independently reviewing the affected draft revision. ChatGPT is acting as editor/coordinator, not as an independent reviewer. Substantive changes made during this delegated edit must be re-reviewed by independent reviewers under `rules/TASK_REVIEW.md` and the GalaxyGame sequence; metadata-only attribution changes do not require a new technical review.
 - **Agent assignment:** Selected by Tracy at dispatch. The assigned investigator must have read-only access to the GalaxyGame application repository and Git history. If that access is unavailable, report the limitation; do not guess.
 - **Relevant architecture documentation:** Consult any GalaxyGame wiki/design pages relevant to AccessPoint, access types, construction, and AI Manager. Do not create or modify architecture documentation. If no relevant documentation exists, record the gap.
 
@@ -345,35 +316,21 @@ No application-repository changes are permitted. The only permitted writes durin
 ## Workstream / Phase Context
 **Phase folder**: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/`
 **Phase README**: `projects/galaxyGame/tasks/backlog/drafts/rails-8.1-compatibility/README.md`
+**Task location**: `projects/galaxyGame/tasks/backlog/current/`
 **Feature branch**: `upgrade/rails-8.2` (existing)
 **Base/integration branch**: `main`
 
 ---
 
-## Gemini review and disposition
-
-**Reviewer:** Gemini  
-**Review date:** 2026-12-20  
-**Reviewed task revision:** blob SHA `1b911420581170f36edcf80e43676c68389c40cb`  
-**Review type:** Independent task-specification / technical review; supplied-package-only, without private repository, runtime, test, or deployment access.  
-**Disposition:** **GO**. Phase A template conformance and Phase B content assessment passed. No mandatory corrections or required optional changes were identified. GO recommends human consideration only; it does not authorize promotion, dispatch, implementation, commit, or push.
-
-### Informational observations and disposition
-
-1. **Problem Statement readability — optional improvement.** The original Problem Statement placed several dense paragraphs of remote GitHub checks together, making it slower to distinguish preliminary remote context from the local verification required of the investigator. This section has been reorganized into short, descriptive subsections that separate the reported failure, framework mechanism, branch/schema evidence, current model paths, legacy consumers, history, documentation intent, and evidence limitations. The technical claims and their evidence qualifications are preserved; this is a readability change, not a change in scope or conclusions.
-2. **Step 0 status transition — no change required.** The Agent Dispatch Interface's Step 0 item 4 changes YAML status from `backlog` to `active` when the task is moved for implementation. The task is expected to remain `status: draft` in `backlog/drafts/` during review. This is a normal lifecycle distinction, not a contradiction to fix during review. The designated final checker must update the status and all location-dependent paths during authorized promotion; the implementation agent changes status to `active` only when dispatching the approved backlog task.
-
-**Review boundary:** Gemini did not have private repository or runtime access. Its GO does not verify current repository paths, Git state, code behavior, or the remote findings recorded in the Problem Statement. Those remain explicit obligations of the repository-aware investigator/final checker.
-
 ## Progress / Resume
 
 *Updated by the session whenever it stops before the task is finished (SESSION_CLOSEOUT.md section 2a).*
 
-- **Done so far:** Perplexity REVISE findings were incorporated earlier. Gemini completed the second independent review with GO on the task revision identified above. The optional Problem Statement readability observation has been applied; the Step 0 lifecycle observation was correctly left unchanged.
-- **Next step:** Tracy's human final review. Keep this task in `backlog/drafts/` with `status: draft` unless Tracy explicitly sends it to the designated final checker using the final-promotion prompt.
-- **Last verified fact (with command):** Gemini's GO is a supplied review result, not repository verification; local branch, HEAD, working-tree state, schema, and call-path checks remain required when the investigation is dispatched.
+- **Done so far:** Not started; promoted to backlog 2026-12-20.
+- **Next step:** Human dispatch; Tracy selects the repository-aware investigator.
+- **Last verified fact (with command):** None yet.
 - **Local-only commits (`git log --oneline origin/main..HEAD`):** Not yet checked in the investigating checkout.
-- **Owning session / window label:** Tracy to select the repository-aware investigator/final checker after human review.
+- **Owning session / window label:** Tracy to select the investigator at dispatch.
 
 ---
 
