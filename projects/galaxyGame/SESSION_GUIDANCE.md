@@ -27,6 +27,22 @@ The GalaxyGame wiki at `<galaxyGame>/docs/wiki/` is the project's durable knowle
 
 **Keep references one-way:** tasks and handoffs in `agent-tasks` may link to relevant GalaxyGame wiki pages. GalaxyGame wiki pages must not link to, name, or otherwise reference `agent-tasks`, its repository, or its paths. Do not add work-queue/status links to the wiki; keep the wiki self-contained and focused on project knowledge.
 
+### GalaxyGame branch lifecycle
+
+The GalaxyGame application repository uses this explicit branch topology:
+
+- `main-deprecated`: preserved previous `main` history; historical baseline only.
+- `main`: current release/default branch. The existing `upgrade/rails-8.2` line is the intended source for the Rails-upgraded `main` after the branch transition is completed and verified.
+- `develop`: shared development and integration branch, created from the promoted `main`.
+- Task branches: one isolated branch per implementation task, created from the current `develop` tip.
+
+**Required task workflow:** Every new implementation task must name its exact task branch, base branch, starting SHA, and PR/integration target. Create the task branch from the verified current `develop` tip; never implement directly on `develop` or `main`. Implement and run task-scoped verification on the task branch. Obtain the required independent review and explicit human approval for integration. Only then merge the approved task branch into `develop`, using the project's authorized PR/merge process. Verify the resulting code and relevant tests on `develop`.
+
+**Release workflow:** Promoting `develop` to `main` is a separate release decision and requires separate explicit human authorization after integration verification. A task-branch review or approval to merge into `develop` does not authorize a release to `main`.
+
+**Branch transition safety:** The intended normalization is to preserve the old `main` tip as `main-deprecated`, promote the existing `upgrade/rails-8.2` tip to `main`, and create `develop` from that promoted `main`. Preserve all other existing branches unless the human explicitly authorizes their disposition. Before performing the transition, inspect local and remote branch lists, current checkout, working-tree status, branch tips, unique commits, default-branch settings, and protections. Do not reset, force-push, discard, or silently delete any branch or commit. If the transition cannot be performed as a true rename with the available tools, report the exact limitation and use a verified, history-preserving procedure; do not claim the old branch was renamed merely because a new branch points to the same commit.
+
+
 ---
 
 ## 2. Paths
