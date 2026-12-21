@@ -31,6 +31,20 @@ The coordinator records each reviewer/creator/reviser/final-checker role, model/
 
 **Your role**: Assess whether the draft task is ready for human approval to move from `tasks/backlog/drafts/` to `tasks/backlog/current/` by default, or to a documented workstream/phase folder. You provide a GO/REVISE/STOP disposition that informs human approval decision.
 
+### Exact task identity and scope consistency (mandatory preflight)
+
+The coordinator and reviewer must identify the task by its **complete exact filename**, including date, priority/type, descriptive basename, and extension. A shortened title or repository path alone is insufficient. The path may be included in addition to the filename.
+
+Before dispatch and again before review, verify that:
+
+1. The filename in the assignment exactly matches the attached/pasted artifact or the directly inspected repository file.
+2. The prompt title, background, objective, evaluation questions, project/repository, task filename, and requested disposition all refer to the same task and workstream.
+3. The supplied task's actual purpose and scope support the review criteria. Do not attach the correct task file to a prompt whose background or questions describe a different task.
+4. Every prior report offered for reconciliation names this same complete task filename and identifies the reviewed revision. A mis-scoped report is an audit artifact only; it does not count as a completed review and cannot supply findings about this task without independent validation.
+5. The prompt clearly identifies the review stage: initial independent specification review, later-round finding reconciliation, or Git-aware project validation.
+
+If any check fails or cannot be confirmed, stop before reviewing and ask the coordinator to correct the assignment. Do not infer the intended task from whichever filename appears last in the prompt. The reviewer must report the exact filename it actually inspected.
+
 ### Review Package and Dispatch Prompt
 
 Use `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md` as the single authoritative source for the required current review artifacts, supplemental prior-round reports and revision summaries, upload-limit handling, optional ZIP transport, and copy/paste dispatch prompt. Do not maintain a competing package definition in this guide or another prompt fragment.
