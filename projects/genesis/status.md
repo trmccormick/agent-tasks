@@ -31,7 +31,7 @@ A small standalone experiment in recreating the accessible planetary-management 
 
 The source wiki is the detailed record of implementation status and the GalaxyGame comparison. This public tracking workspace contains only high-level project context; it must not expose private source locations, repository identifiers, or detailed implementation findings.
 
-Any future tasks belong in `tasks/backlog/drafts/` with `status: draft`, must follow the canonical task template, and require independent review plus human review before promotion. Drafts are not authorization to implement.
+Three initial future-work drafts now exist in `tasks/backlog/drafts/`: validate known-world baselines/import, reconcile simulation advance/preview paths, and wire a minimal SimEarth-style application entry. They remain `status: draft`, are not approved for promotion or dispatch, and must complete independent review plus human review before the final readiness gate. Drafts are not authorization to implement.
 
 ## Next action
 
