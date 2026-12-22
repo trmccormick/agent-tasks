@@ -1896,3 +1896,21 @@ The August 21 user design note is now represented in docs/wiki/engineering/mars_
 6. Recommend which functions should be dedicated vehicles, attachments, or facility equipment, and rank them by demonstrated construction demand.
 
 **Status**: OPEN — capability assessment needed before adding further craft families or detailed specifications. No designs or implementation are authorized by this entry.
+
+### 2026-12-21 — Real-world construction analogies versus practical gameplay scope
+
+**What happened**: Tracy clarified that Earth construction-site equipment and real-world lunar engineering should inform GalaxyGame's equipment design, but the game does not need to reproduce every real-world machine or model every construction operation in detail. The purpose is to identify credible capabilities and useful equipment-role distinctions, then simplify them to suit practical gameplay.
+
+**What I already checked**: The live wiki now distinguishes the established RH bulldozer/earthmoving role, the RS-100 sintering craft and its attached microwave unit, and candidate additional construction capabilities such as hauling, excavation, loading, fine grading, compaction, material handling, screening, and survey/inspection. Existing entries separately flag the haul-vehicle gap and the broader capability assessment. The wiki's equipment-role list is a real-world-informed reference, not an implementation checklist.
+
+**What needs review / owner decision**:
+1. Identify which construction and material-handling functions create meaningful gameplay decisions or support important simulation loops (for example, logistics, site preparation, construction, and infrastructure readiness).
+2. Decide which functions warrant distinct craft, which can be combined into a multi-role vehicle or attachment, which belong in fixed facilities, and which should be abstracted as a game operation.
+3. Keep the RH series bulldozer-inspired and focused on earthmoving; do not turn RH-100 into the bulk-hauling truck.
+4. Keep RS-100 as the sintering craft with its microwave unit as an attachment; do not require sintering across every prepared surface.
+5. Prioritize a small, coherent set of equipment capabilities that supports the intended gameplay over exhaustive terrestrial equipment coverage. Record any deliberately abstracted or omitted functions so later design work does not mistake them for accidental gaps.
+
+**Guardrails**: These are design-review questions, not approval to create every candidate vehicle. Do not create blueprints, operational data, craft specifications, or implementation solely because an Earth analogue exists. Any selected capability still needs an explicit gameplay rationale and owner review.
+
+**Status**: OPEN — practical gameplay abstraction and fleet scope require review before additional equipment families are designed or implemented.
+
