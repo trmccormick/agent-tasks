@@ -1847,3 +1847,52 @@ The August 21 user design note is now represented in docs/wiki/engineering/mars_
 
 **Status**: OPEN  
 **Does not block**: RS-100 first-draft work or HLT Prototype demonstrator (which uses RH-100 only)
+
+### 2026-12-21 — Lunar construction equipment families and role boundaries
+
+**What happened**: Owner clarified the intended equipment-family model for lunar construction. The RH series is modeled on bulldozers and earthmoving machinery; RH-100 moves regolith and levels areas. RS-100 is a separate sintering craft based on microwave-regolith-sintering prototype research, with the microwave sintering unit as an attachment mounted on the craft. Earth construction-site equipment provides analogies for additional capabilities that may require distinct craft or equipment families.
+
+**What I already checked**: The live GalaxyGame wiki has a canonical HLT Prototype page and a robots page, but the equipment-family intent and broader construction fleet role map were not captured in a dedicated live-wiki topic. Existing planning material includes lava-tube construction and regolith handling, but does not by itself settle the machine roles. A new topic page, `docs/wiki/engineering/lunar_construction_equipment.md`, records the owner's design intent and keeps individual designs open.
+
+**What needs review / design work**:
+1. Establish the required lunar construction fleet capability map, keeping bulldozer/earthmoving (RH), sintering (RS plus attached microwave unit), hauling, excavation, loading, fine grading, compaction, lifting/material handling, screening, and survey/inspection roles distinct.
+2. Evaluate a dedicated dump-truck/articulated-hauler craft. It should transport suitable depleted regolith from PVE/TEU processing or stockpiles into the lava tube and unload it at selected floor locations. RH-100 is not the bulk-hauling truck.
+3. Assess whether excavation and loading require separate vehicles (excavator, wheel loader, or combined machine/attachments), and whether fine grading and compaction need dedicated equipment or can be handled by attachments or existing craft.
+4. Verify the composition, physical properties, availability, and construction-fill suitability of the depleted-regolith stream before treating it as interchangeable with raw or otherwise processed regolith.
+5. Map the lava-tube floor workflow and interfaces: haul, unload, spread/rough-level with RH-series earthmoving equipment, fine-grade if needed, selectively sinter with RS-100's microwave attachment, then survey and verify.
+6. Determine which capabilities should be dedicated craft, interchangeable attachments, or shared infrastructure. Use Earth equipment as functional analogies only; do not copy terrestrial specifications or invent lunar masses, payloads, power, throughput, dimensions, speeds, or performance targets.
+
+**Guardrails**: Do not rename or repurpose RH-100 as a dump truck. Do not conflate RS-100 with its microwave attachment. Do not revive the older standalone LSPU architecture as a substitute for RS-100 plus attachment. Do not create blueprints, operational data, or implementation from this review entry alone.
+
+**Status**: OPEN — design intent recorded in the live wiki; equipment-family capability assessment and individual machine requirements remain for review. No craft designs or implementation are authorized by this entry.
+
+### 2026-12-21 — Lunar depleted-regolith haul vehicle requirement
+
+**What happened**: The lava-tube floor-preparation concept requires bulk movement of suitable depleted regolith from PVE/TEU processing or stockpiles into the tube. RH-series equipment is bulldozer-like and intended for pushing, spreading, grading, and leveling; it should not be assumed to provide truck-style bulk transport.
+
+**What I already checked**: The owner explicitly identified the need for a dump-truck-like craft. The live wiki now records this as a distinct candidate construction-equipment role. No approved vehicle designation, blueprint, operational data, payload, dimensions, unloading mechanism, or performance specification has been established here.
+
+**What needs review**:
+1. Define the transport duty cycle and routes from PVE/TEU processing/stockpiles to the lava-tube work face.
+2. Compare dump-truck and articulated-hauler analogues, including payload container, unloading method, traction, turning envelope, slope capability, dust control, autonomy, and maintenance access.
+3. Establish how the hauler interfaces with loaders/excavators at the source and RH-series earthmoving equipment at the receiving area.
+4. Verify whether depleted regolith is suitable fill and whether it needs screening, conditioning, or blending before transport/use.
+5. Decide whether this is a dedicated craft family or a vehicle configuration within an existing family only after capability requirements are understood.
+
+**Status**: OPEN — new haul-vehicle capability required for evaluation; no designation or specification selected and no design/implementation authorized.
+
+### 2026-12-21 — Additional lunar excavation, loading, grading, and compaction capabilities
+
+**What happened**: Comparing the lunar construction workflow with Earth civil-engineering and mining sites identified several functions not covered merely by a bulldozer-like RH craft, a sintering-focused RS craft, and a future dump truck.
+
+**What I already checked**: Candidate analogues include excavators, wheel loaders, motor graders, compactors/rollers, cranes/material handlers, screening plants, and survey/inspection vehicles. These are functional categories for assessment, not approved lunar vehicle designs. Existing ECR-300 lava-tube construction robot capabilities must be considered before proposing duplicate equipment.
+
+**What needs review**:
+1. Identify actual excavation, trenching, slope-cutting, and loading requirements for landing sites and lava-tube construction.
+2. Determine whether a loader is needed independently of an excavator or whether loading can be handled through interchangeable tools.
+3. Determine whether RH-series grading is sufficient for final floor tolerances or whether a dedicated fine grader/attachment is justified.
+4. Establish whether placed regolith requires mechanical compaction, sintering, both in selected applications, or neither; do not assume these processes are interchangeable.
+5. Review lifting/material-handling, screening/sizing, and survey/inspection requirements against existing robots, craft, and infrastructure.
+6. Recommend which functions should be dedicated vehicles, attachments, or facility equipment, and rank them by demonstrated construction demand.
+
+**Status**: OPEN — capability assessment needed before adding further craft families or detailed specifications. No designs or implementation are authorized by this entry.
