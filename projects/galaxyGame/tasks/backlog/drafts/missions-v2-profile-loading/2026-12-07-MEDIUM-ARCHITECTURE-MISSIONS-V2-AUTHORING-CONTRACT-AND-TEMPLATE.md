@@ -38,17 +38,18 @@ This task exists because recent mission authoring produced inconsistent structur
    - Mission plan: phase organization/order and references to phase definitions.
    - Phase: bounded stage definition, task references, and phase-level conditions/dependencies.
    - Manifest: supported hardware, resource, capability and execution requirements.
-   - Task: reusable operation definition and its supported inputs/effects.
+   - Task: reusable operation definition, declared inputs/parameters, validation rules, effects, and expected outcomes. A task should receive mission-specific values through its inputs rather than hardcode a particular asset variant.
    Verify or correct these descriptions against real code and data; do not simply accept the proposed descriptions as schema.
 3. Confirm the V2 profile is a single JSON file directly under `missions_v2/profiles/`, not a one-file subfolder/package. The current Rake resolves profiles by joining a filename directly to `MISSIONS_V2_PROFILES_PATH`; no recursive folder discovery is present. Classify inline `phases` as legacy compatibility, an alternative, or invalid for the current file-based V2 flow using code and tests.
 4. Clarify the relationship between `missions/tasks_v2` and `missions_v2/tasks`. They must not be merged, treated as synonyms, or redefined without tracing their consumers and intended roles.
 5. Identify which file owns mission sequencing and which component resolves references. Explicitly distinguish declarative mission structure from runtime orchestration and mission-specific Rake setup.
-6. Check naming, metadata/version, path, reference and validation conventions. Do not add version suffixes to filenames where the established convention stores version in JSON metadata.
+7. **Parameter passing and task reuse:** inspect the actual task definitions and consumers to establish how a mission supplies values to a reusable task. Determine which values may come from the profile, mission plan, phase, manifest, assigned craft/asset, target context, or outputs of prerequisite tasks; how required/optional values, defaults, types, validation, and unresolved values are represented; and whether the current engine resolves runtime placeholders/interpolation or only passes literal fields. Use a generic equipment example: a deployment task receives the exact tank unit identifier from the manifest and uses the same routine for Mk1/Mk2/Mk3 variants. Do not hardcode a variant in the task and do not assume interpolation is implemented merely because the authoring contract declares parameters. If the contract is supportable but the engine cannot pass/resolve a required value, record that as a separate engine follow-up rather than expanding the loader task silently.
+8. Identify any template fields that invite duplicated phase/task content, unsupported keys, inline mission-specific implementation details, or ambiguous references.
 7. Identify any template fields that invite duplicated phase/task content, unsupported keys, inline mission-specific implementation details, or ambiguous references.
 
 ## Deliverables
 
-- A concise source-backed schema/ownership matrix for profile, plan, phase, manifest and task.
+- A concise source-backed schema/ownership matrix for profile, plan, phase, manifest and task, including declared task parameters and the supported value-binding sources.
 - A compatibility note explaining legacy/inline phase handling and the supported current V2 loading path.
 - A revised active template (or templates, if the project intentionally has distinct profile and plan templates) with short field-level guidance and a minimal valid example grounded in actual code.
 - Updates to the active mission profiles/tasks/execution wiki page and, only where appropriate, the AI Manager wiki. Link the durable design rather than copying lengthy schema descriptions into task files.
@@ -70,6 +71,7 @@ This task exists because recent mission authoring produced inconsistent structur
 - [ ] The profile/plan/phase/manifest/task relationship is unambiguous to an agent authoring a new mission.
 - [ ] Inline phase support is explicitly classified with evidence and compatibility guidance.
 - [ ] The two task directories' roles and consumers are distinguished.
+- [ ] Reusable task inputs/parameters and their supported mission/manifest binding sources are documented; no unsupported runtime interpolation is claimed.
 - [ ] The template's example parses and resolves through the supported current loading path, or is explicitly labelled illustrative/non-executable.
 - [ ] Wiki guidance matches the actual agreed contract and points to the correct templates.
 - [ ] The engine and profile correction tasks have a stable contract to follow.
