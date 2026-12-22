@@ -14,7 +14,7 @@ local_worker_safe: true
 **This section is MANDATORY and NON-NEGOTIABLE. Do not edit, abbreviate, paraphrase, or summarize.**
 Agents receive this exact text as the startup contract. Every word matters.
 
-**One allowed substitution:** before dispatch, replace <agent-tasks> with the absolute path of the agent-tasks clone on the machine that will run the task (run pwd from the repo root). Fill [project_name], [project], [BACKLOG_FOLDER] and 2026-12-21-MEDIUM-DATA-VALIDATE-KNOWN-WORLD-BASELINES-AND-IMPORT.md when drafting the task. Use current as the default [BACKLOG_FOLDER]; use the exact existing workstream/phase folder only when its README defines the sequence. Preserve any documented project-specific layout. At dispatch, the only substitution is <agent-tasks>. Change nothing else.
+**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `Project Genesis`, `genesis`, `drafts` and `2026-12-21-MEDIUM-DATA-VALIDATE-KNOWN-WORLD-BASELINES-AND-IMPORT.md` when drafting the task. Use `current` as the default `drafts`; use the exact existing workstream/phase folder only when its README defines the sequence. Preserve any documented project-specific layout. At dispatch, the only substitution is `<agent-tasks>`. Change nothing else.
 
 ```
 You are **Implementation Agent**.
@@ -46,7 +46,7 @@ STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
 
   5. Record Git-state inspection, any staging command, git mv, verification outputs, and YAML status change in the task handoff or evidence record. If this task requires a synthesis report, record the Step 0 evidence there before proceeding.
 
-If the task YAML has resume: true, read the Progress / Resume block first, continue from Next step, and set resume: false when moving the file to active/. Do not restart the task.
+If the task YAML has `resume: true`, read the Progress / Resume block first, continue from "Next step", and set `resume: false` when moving the file to `active/`. Do not restart the task.
 
 LIFECYCLE: backlog → active → completed
   - Tracked file: git mv.
@@ -74,12 +74,14 @@ Closeout: follow SESSION_CLOSEOUT.md only.
 ```
 
 **IMPORTANT: Do not modify or abbreviate the text above.**
-Copy it exactly as-is when dispatching this task.
+Copy it exactly as-is when dispatching this task to an agent.
 This is the startup contract — every element is required.
 
-Everything else (details, gotchas, acceptance criteria, implementation steps) is in the task file sections below.
+Everything else (details, gotchas, acceptance criteria, implementation steps) is in the sections below.
 The dispatch interface above is ONLY the bootstrap instructions.
 
+
+---
 
 ## 🟡 DRAFT STATUS NOTE (for tasks in tasks/backlog/drafts/)
 
