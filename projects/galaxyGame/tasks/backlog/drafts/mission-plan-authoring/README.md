@@ -25,6 +25,7 @@ The wiki is the durable design authority. These task files should remain thin an
 - Reusable definitions and saved profiles are not active mission runs. Runtime state and outcomes remain authoritative simulation state.
 - A craft may execute an already-loaded plan autonomously within its onboard capabilities and authority. Remote commands and acknowledgments are subject to communications delay.
 - Inventory visibility is not cargo teleportation. Physical cargo transfers require logistics capacity and time. Exact pacing and balance remain open for later gameplay tuning.
+- Inventory inspection and cargo-transfer controls are adjacent logistics UI, not part of the mission-plan builder task. Mission plans may invoke supported logistics tasks, but this package does not build the inventory UI or logistics simulation.
 
 ## Work sequence and gates
 
