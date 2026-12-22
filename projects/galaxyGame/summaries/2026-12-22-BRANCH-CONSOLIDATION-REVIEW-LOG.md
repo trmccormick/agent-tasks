@@ -42,7 +42,7 @@ The remote inventory contained 17 branches:
 | `test/recover-marketplace-npc-matching-coverage` | Preserve; PR review pending | Open PR #6; tests-only recovery from historical Marketplace behavior. Focused Docker RSpec validation still required. |
 | `chore/remove-application-needs-review-register` | **Reviewed — content reconciled** | Its sole change deleted `docs/wiki/NEEDS_REVIEW.md`. PR #3 is merged; deletion is reflected in current history. No code or documentation needs moving. Do not delete branch yet. |
 | `docs/harvest-multi-settlement-resource-coordination` | **Reviewed — all net content reconciled** | Branch-vs-`main` comparison shows exactly two branch-side file changes: the 205-line `docs/wiki/services/multi_settlement_resource_coordination.md` page and its 2-line cross-link in `docs/wiki/services/ai_manager.md`. Both files have identical blob SHAs on the branch and `main` (`3cc529e…` and `6397c6b…`, respectively). The coordination page explicitly records that its design was harvested from `docs/multi-system-resource-coordination` on 2026-12-22. No remaining net branch content needs transplanting. This completes content review only; branch remains untouched and is not approved for deletion. |
-| `docs/harvest-worldhouse-gameplay-intent` | Not yet reviewed | Three unique commits reported; inspect actual changed content against current wiki. |
+| `docs/harvest-worldhouse-gameplay-intent` | **Reviewed — all net content reconciled** | Branch-vs-`main` comparison reports three branch-side paths: `docs/wiki/infrastructure/README.md`, `docs/wiki/infrastructure/worldhouse_engineering.md`, and `docs/wiki/infrastructure/worldhouse_settlement_gameplay_intent.md`. Each was fetched from both refs and has an identical blob SHA (`811d1cb…`, `dd17c5b…`, `ef68116…`). The 178-line gameplay-intent page and both index/engineering edits are already byte-for-byte represented in `main`; no content move is needed. Branch remains untouched; retirement not approved. |
 | `docs/multi-system-resource-coordination` | Not yet reviewed | Three unique commits reported, old/diverged ancestry. The canonical resource-coordination page on `main` says it harvested design from this branch; verify whether anything useful remains outside that harvest. |
 | `docs/worldhouse-settlement-gameplay-intent` | Not yet reviewed | Seven unique commits reported; current Worldhouse gameplay intent page is on `main`, but inspect all remaining branch content and history. |
 | `reconcile/rails7-docs-into-rails8` | Not yet reviewed | One unique commit reported; comparison showed 54 changed files. Inspect for any still-useful documentation or source material before deciding. |
@@ -80,13 +80,27 @@ The remote inventory contained 17 branches:
 - The branch's older infrastructure index and Worldhouse engineering page snapshots differ from current `main`, but are older content, not branch-side additions to transplant. Current `main` carries later Worldhouse material.
 - **Conclusion:** all net useful content from this branch is already represented in `main`; no move or code change is needed. Content review is complete. The GalaxyGame branch itself has not been merged, renamed, or deleted; retirement remains unapproved.
 
+## Review notes: third branch completed
+
+### `docs/harvest-worldhouse-gameplay-intent`
+
+- Branch-vs-`main` comparison reports three commits ahead and one behind the merge base, with exactly three branch-side changed paths:
+  - `docs/wiki/infrastructure/README.md` (+6 / -1)
+  - `docs/wiki/infrastructure/worldhouse_engineering.md` (+4)
+  - `docs/wiki/infrastructure/worldhouse_settlement_gameplay_intent.md` (+178)
+- Each path was fetched from both refs. All three have identical blob SHAs and byte-for-byte identical content on the branch and current `main`:
+  - Infrastructure index: `811d1cbe0fa3c8ed5a67eea813ab601d938f0d84`
+  - Worldhouse engineering: `dd17c5b4fb09ba83ec6f9490e21fca7d20138b6e`
+  - Worldhouse gameplay intent: `ef68116d5b5bbb65e08707dd803c071900c6d01e`
+- The branch-side gameplay-intent page is not missing from the canonical wiki; its entire current content is already in `main`. The index and engineering-file changes are likewise already represented.
+- **Conclusion:** all net content reported by the comparison is already reconciled into `main`; no move or code change is indicated. The GalaxyGame branch has not been merged, renamed, or deleted. Retirement remains unapproved.
+
 ## Next review sequence
 
 Continue with documentation branches first, because their content may have been harvested into the canonical wiki:
 
-1. `docs/harvest-worldhouse-gameplay-intent`.
-2. `docs/multi-system-resource-coordination` (source lineage for the already-harvested resource-coordination page; verify any remaining unique content).
-3. `docs/worldhouse-settlement-gameplay-intent`.
+1. `docs/multi-system-resource-coordination` (source lineage for the already-harvested resource-coordination page; verify any remaining unique content).
+2. `docs/worldhouse-settlement-gameplay-intent`.
 4. Then review `reconcile/rails7-docs-into-rails8`, `main-backup-old`, `original-incomplete-java-version`, and `worktree-2025-12-18T01-13-33`.
 5. Finally audit the apparently stale/behind branches and `upgrade/rails-8.2`.
 
