@@ -14,6 +14,12 @@ local_worker_safe: true
 
 This draft does not authorize implementation. The human must review and approve the task, move it through the prescribed lifecycle, and complete dispatch details before any agent begins work.
 
+## Review disposition — 2026-12-22
+
+The mission-specific distinction between reusable saved profiles/plans and active execution/run state is now explicitly established in the GalaxyGame [Mission Profiles, Templates, Tasks, and Execution wiki](https://github.com/trmccormick/galaxyGame/blob/develop/docs/wiki/ui/07_mission_profiles_tasks_and_execution.md). Do not duplicate that work in a new generic persistence abstraction or fold this review into the Player mission-plan builder UI.
+
+This older review also raises a broader, separate question about remembered UI preferences versus reusable user-owned configurations. That question is not required to implement the shared mission-plan architecture discussed on 2026-12-22. Retain this draft in the review archive; do not promote or dispatch it unless a concrete, current UI-state requirement remains after checking the existing Player UI work.
+
 ## Draft status
 
 This is a review-only draft. It is not approved for backlog or implementation dispatch.
