@@ -1,23 +1,26 @@
 # Project Genesis
 
-Project workspace for the SimEarth-inspired planetary macro-simulation game.
+Tracking workspace for a small standalone SimEarth recreation experiment.
 
 ## Project intent
 
-Build a scientifically grounded planetary simulation in which global environmental systems interact over time. Preserve the existing prototype and its prior work; planning and implementation must begin with repository evidence, not assumptions or a rewrite.
+Genesis began as a discussion and test application: could an agent use selected capabilities already developed in GalaxyGame to create a modern, standalone SimEarth-like experience, while correcting some of the original game's shortcomings?
 
-Core design constraints:
+Keep the scope deliberately small. The goal is to streamline and adapt existing planetary system generation, planetary simulation, and UI capabilities—not build a second GalaxyGame or a comprehensive scientific simulator.
 
-- Model atmosphere, hydrosphere, geosphere, and biosphere as interacting systems.
-- Preserve physical accounting: matter has an origin, transfers and transformations must be traceable, and the simulation must not create material from nothing.
-- Keep orbital/spatial mechanics (StarSim) and planetary/environmental simulation (TerraSim) as clear domain boundaries.
-- Prefer bounded, independently verifiable tasks over broad rewrites.
-- Distinguish documented design intent, code that exists, and behavior verified by tests or runtime evidence.
+Design constraints:
+
+- Prefer reuse/adaptation of existing capabilities over rebuilding them.
+- Use credible starting conditions for known worlds.
+- Simplify planetary processes for gameplay, but make material sources, destinations, and limits understandable.
+- Do not reproduce GalaxyGame's full logistics, economy, settlement, or industrial simulation.
+- Distinguish design intent, implementation, test coverage, and runtime verification.
+- Consider common gems only after a shared module has proven useful in both applications.
 
 ## Tracking layout
 
 - `status.md` — concise current snapshot and next action.
-- `SESSION_GUIDANCE.md` — project execution and environment constraints.
+- `SESSION_GUIDANCE.md` — project execution and scope constraints.
 - `tasks/backlog/drafts/` — unapproved task drafts only.
 - `tasks/backlog/current/` — approved tasks awaiting human dispatch.
 - `tasks/active/` — tasks actually dispatched and in progress.
@@ -27,4 +30,4 @@ Core design constraints:
 
 New tasks must follow the canonical `TASK_TEMPLATE.md`, `rules/GUARDRAILS.md`, and review/promotion gates in the agent-tasks workspace. A draft is not authorization to implement.
 
-The source project is maintained separately from this tracking workspace. Keep private source locations, repository identifiers, credentials, and detailed source-specific implementation findings out of this public tracking repository.
+The source project is maintained separately. Keep private source locations, repository identifiers, credentials, and detailed source-specific implementation findings out of this public tracking workspace.
