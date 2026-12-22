@@ -50,6 +50,11 @@ The Admin task may be planned while the shared engine work proceeds, but it must
 | `tasks/backlog/drafts/missions-v2-profile-loading/` | Existing current draft package retained as the prerequisite for authoring/loading/execution contracts. Its parameter-binding investigation is updated; do not duplicate its loader or data-correction work here. |
 | `tasks/backlog/drafts/l1-large-craft-construction/` | Existing future construction package retained separately. Its reusable mission-task pattern is a useful example of parameterized generic tasks, but craft construction is not part of this UI workstream. |
 
+| `tasks/review/phase08-shipyards/2026-05-27-HIGH-ARCHITECTURE-VERIFY-TASK-EXECUTION-ENGINE-TASKS-V2.md` | Superseded by the newer read-only [TaskExecutionEngineV2/Rake readiness audit](../missions-v2-profile-loading/2026-12-10-HIGH-ARCHITECTURE-TASK-EXECUTION-ENGINE-V2-READINESS-AUDIT.md). The old task targets the legacy TaskExecutionEngine and obsolete `app/data` paths; do not dispatch it. |
+| `tasks/review/oldest-tasks-to-check/backlog_april_2026/review_ai_mission_json_configuration.md` | Not pulled forward. It proposes broad legacy mission types, validators, and adaptive AI behavior without the current V2 profile/plan/task separation. Reassess only against current AI Manager strategy and the shared V2 contract. |
+| `tasks/review/phase05-luna-calibration/2026-06-17-LUNA-SIMULATION-LOOP.md` | Not pulled forward as written. It is an older NPC expansion-decision proposal, assumes an L1 settlement exists, and emits a generic task artifact. Reconcile it separately against current NPC plan generation, current world state, and the V2 plan/task contract before reuse. |
+| `tasks/review/phase16-eden-expansion/2026-07-15-HIGH-FEATURE-MISSION-PLANNER-TIER3-SOURCING.md` | Not pulled forward. This is a resource-sourcing/connectivity behavior task, not mission-plan authoring; keep it separate and revalidate against current sourcing design. |
+
 Only the Player automation task's reusable UI intent was pulled forward from the review folder. The other items were not silently promoted or merged because they represent different systems or stale proposals.
 
 ## Boundaries
