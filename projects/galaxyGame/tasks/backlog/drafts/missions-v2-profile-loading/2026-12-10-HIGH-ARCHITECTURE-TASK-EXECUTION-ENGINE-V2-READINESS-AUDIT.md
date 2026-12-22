@@ -106,6 +106,7 @@ Inspect source and tests for:
 - Task-library loading and distinct roles of `TASKS_V2_PATH`, `MISSIONS_V2_TASKS_PATH`, `MISSIONS_PATH`, and other `MISSIONS_V2_*` constants
 - Profile → mission plan → phase → task reference resolution (what the **engine** does vs what **Rakes** inject)
 - Manifest handling
+- **Manifest-to-task parameter flow:** determine whether a mission can pass a manifest-supplied equipment/unit identifier and other configured values into a generic task/effect at runtime; trace the actual source, binding, validation, and resolution path. Confirm whether the engine supports only literal task values or also runtime parameter interpolation/resolution. Use the inflatable-tank family as a generic example: one task should consume the exact tank unit identifier supplied by the manifest and use the same routine for Mk1/Mk2/Mk3 variants. Do not assume this capability exists; if it is missing, report it as a separately bounded engine follow-up rather than expanding the loader task or changing mission data in this audit.
 - Ordering / dependency behavior if any
 
 State precisely what the generic engine loads versus what each Rake resolves itself. Do not assume remote tracked mission JSON matches the owner’s current local/ignored data.
