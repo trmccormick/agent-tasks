@@ -35,6 +35,21 @@ The wiki is the durable design authority. These task files should remain thin an
 
 The Admin task may be planned while the shared engine work proceeds, but it must not invent or simulate unsupported backend capabilities. The Player builder is explicitly downstream of a usable task catalog and execution contract.
 
+## Review-folder reconciliation (2026-12-22)
+
+| Existing review item | Disposition |
+|---|---|
+| `tasks/review/oldest-tasks-to-check/player_automation_systems.md` | Superseded as a broad/separate Player automation framework. Its useful Player plan-builder intent is carried forward in the thin Player UI draft in this package. The historical file is marked superseded. |
+| `tasks/review/old-drafts/2026-11-05-MEDIUM-ARCHITECTURE-PLAYER-PLANS-UI-STATE-SIMULATION-STATE-REVIEW.md` | Retained in the review archive. The mission-profile versus active-run distinction is already covered by the current wiki; the remaining remembered-UI-state question is separate and not a prerequisite for this workstream. |
+| `tasks/review/phase08-shipyards/2026-04-17-ADVANCED-CLAUDE-OPTIMIZE-MISSION-PLANS-AI-TRAINING.md` | Not pulled forward. It targets old mission-template/AI-training metadata and legacy data paths, not the shared authoring interfaces. Reassess separately against current AI learning design if still wanted. |
+| `tasks/review/phase08-shipyards/2026-04-17-ADVANCED-CLAUDE-REFINE-MISSION-AI-MANAGER-ALIGNMENT.md` | Not pulled forward. Its bootstrap-to-operational transition and escalation scope is distinct from reusable mission-plan authoring and needs its own current-state review. |
+| `tasks/review/phase16-eden-expansion/2026-05-29-HIGH-ARCHITECTURE-MISSION-PROFILE-RECOMMENDATION-ENGINE-V2.md` | Not pulled forward. Strategic mission recommendation/scoring is distinct from authoring and executing a selected mission plan; its assumptions and code references need a separate re-audit. |
+| `tasks/review/deferred-cleanup/2026-07-05-LOW-ARCHITECTURE-EMERGENCY-MISSION-SYSTEM-DESIGN.md` and `2026-07-15-HIGH-FEATURE-FULL-PRECURSOR-MISSION-VALIDATION.md` | Left in their existing work areas. Emergency response and precursor integration validation are separate operational concerns, not plan-authoring UI tasks. |
+| `tasks/backlog/drafts/missions-v2-profile-loading/` | Existing current draft package retained as the prerequisite for authoring/loading/execution contracts. Its parameter-binding investigation is updated; do not duplicate its loader or data-correction work here. |
+| `tasks/backlog/drafts/l1-large-craft-construction/` | Existing future construction package retained separately. Its reusable mission-task pattern is a useful example of parameterized generic tasks, but craft construction is not part of this UI workstream. |
+
+Only the Player automation task's reusable UI intent was pulled forward from the review folder. The other items were not silently promoted or merged because they represent different systems or stale proposals.
+
 ## Boundaries
 
 - No new mission engine, NPC-only task runner, Player-only task runner, or duplicate task definitions.
