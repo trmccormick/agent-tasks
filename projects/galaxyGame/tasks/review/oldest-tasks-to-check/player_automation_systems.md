@@ -1,50 +1,27 @@
 ---
 name: "Implement Player Automation Systems"
-priority: HIGH
-phase: 9
+priority: MEDIUM
+phase: future-mission-plan-ui
 created: 2026-06-21
-status: backlog
+status: superseded
 type: feature
 ---
 
-# TASK: Implement Player-Programmable Automation Systems
+# Historical task disposition — Player Automation Systems
 
-**Priority**: HIGH  
-**Phase**: 9  
-**Type**: feature  
-**Created**: 2026-06-21  
+**Disposition (2026-12-22): SUPERSEDED by the shared mission-plan architecture and the new thin Player UI draft.**
 
-## Problem Statement
+Original intent retained for history: let Players create reusable mission programs for their own spacecraft/assets, with task sequences, conditions, contingencies, and operational monitoring.
 
-Real-time strategy requires player automation without constant micromanagement. Need system where players create mission programs executed autonomously by spacecraft/settlements (similar to AI Manager expansion, but player-controlled).
+The original proposal incorrectly treated Player automation as a separate framework, proposed new mission-program/executor classes before reconciling the shared V2 mission system, and bundled task execution, navigation, harvesting, logistics, contingency behavior, and UI into one broad task.
 
-**Current**: No player automation framework  
-**Expected**: Mission programs with task sequences, conditions, and fallback logic
+The owner-confirmed design is now:
 
-## Acceptance Criteria
+- NPC AI and Players author plans for their respective assets using the same mission-plan representation, reusable task definitions, parameters, and execution system.
+- NPC plans are the initial practical use cases while the task system is being developed.
+- The Player receives a simple plan-building UI later, after the shared task catalog, parameter contract, and execution path are ready.
+- Admin has separate authorized access to NPC plans and behavior controls; it does not create a third execution system.
 
-- [ ] Mission program structure supporting task sequences
-- [ ] Autonomous execution with conditional logic
-- [ ] Navigation and interplanetary transfer automation
-- [ ] Resource harvesting and logistics automation
-- [ ] Condition evaluation and timeout handling
-- [ ] Fallback logic and error recovery
-- [ ] Player-accessible UI for mission creation
+**Superseded by:** `projects/galaxyGame/tasks/backlog/drafts/mission-plan-authoring/2026-12-22-MEDIUM-FEATURE-PLAYER-MISSION-PLAN-BUILDER-UI.md`.
 
-## Implementation Steps
-
-1. Design Mission Program data structure with task sequences
-2. Create mission execution service
-3. Implement conditional logic and timeout handling
-4. Add navigation/transfer automation
-5. Build resource harvesting automation
-6. Implement fallback and error recovery
-7. Create player-facing mission builder UI
-8. Add comprehensive mission logging and monitoring
-
-## Commit Instructions
-
-```bash
-git add galaxy_game/app/models/mission_program.rb galaxy_game/app/services/mission_executor.rb galaxy_game/app/controllers/missions_controller.rb
-git commit -m "feat: add player-programmable automation systems for missions and settlement operations"
-```
+Do not dispatch this historical file, create a separate Player mission engine, or implement the old proposed `MissionProgram` / `MissionExecutor` architecture. The active design authority is the GalaxyGame wiki page [Mission Profiles, Templates, Tasks, and Execution](https://github.com/trmccormick/galaxyGame/blob/develop/docs/wiki/ui/07_mission_profiles_tasks_and_execution.md).
