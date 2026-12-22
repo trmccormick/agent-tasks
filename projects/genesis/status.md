@@ -1,39 +1,38 @@
 # Project Genesis — Project Status
 
-**Last updated:** 2026-12-21 — initial tracking workspace created and source repository inspected at a high level.
+**Last updated:** 2026-12-21 — initial wiki index and source-comparison documentation added.
 
-> This is a concise project snapshot, not a session diary. Keep detailed evidence in dated summaries or handoffs stored in an appropriately private location.
+> This is a concise project snapshot, not a session diary. Keep detailed source-specific evidence in the private source repository's wiki or an appropriately private handoff.
 
 ## Project purpose
 
-A standalone, SimEarth-inspired planetary macro-simulation game focused on interconnected planetary systems and scientifically grounded environmental change.
+A small standalone experiment in recreating the accessible planetary-management experience of SimEarth with modern technology, using and adapting selected capabilities already developed in GalaxyGame. The objective is to simplify the experience and correct implausible starting conditions and opaque mechanics, not expand Genesis into a second GalaxyGame.
 
 ## Current snapshot
 
-- **Existing prototype:** A Rails application and substantial supporting documentation already exist. This is continuation work, not a greenfield build.
-- **Source inspection:** Repository structure and selected implementation/spec files have been inspected through the available repository view. No commands or tests have been executed in the local Docker environment during this inspection.
-- **Prior project history:** Earlier planning records identify a telemetry implementation milestone and a subsequent simulation-tick/conservation workstream. These are leads to verify against the current source, not assumed completion claims.
-- **Documentation gap:** The source repository has domain/design wiki pages, but the required wiki index and root README entry point were not present in the inspected root tree.
-- **Verification state:** Runtime behavior, current test status, and full mass/energy conservation behavior remain unverified.
+- **Existing prototype:** A Rails application, planetary models, StarSim generation/import code, TerraSim services, simulation orchestration, telemetry components, and design documentation already exist.
+- **Wiki:** A wiki index, implementation-status page, and GalaxyGame relationship comparison have been added. The existing design pages now identify their intent/implementation limitations.
+- **Source comparison:** Initial read-only comparison completed. The two applications share lineage and concepts, but their current service boundaries and implementations are not interchangeable.
+- **Application experience:** The prototype contains UI and telemetry pieces, but a complete user-facing application flow has not been verified.
+- **Verification:** No local commands, imports, simulations, or RSpec tests were executed during this review. Runtime behavior and numerical correctness remain unverified.
 
-## Governing design constraints
+## Governing constraints
 
+- Keep Genesis a small SimEarth-style demo and agent experiment.
+- Prefer adapting existing capabilities over rebuilding them.
+- Use credible starting data for known worlds.
+- Simplify processes without introducing unexplained material sources or unlimited generators.
+- Do not reproduce GalaxyGame's full logistics, economy, settlement, or industrial systems.
+- Do not extract a gem unless a stable shared module is demonstrated to benefit both applications.
 - Preserve existing implementation until it has been assessed.
-- Every material transfer or transformation must have an accountable source and destination; no creation of matter from nothing.
-- Keep StarSim, TerraSim, simulation orchestration, and presentation responsibilities appropriately separated.
-- Do not treat design documents or test doubles as proof that physical behavior is correct.
-- Use targeted verification; do not start, stop, rebuild, or recreate containers without explicit authorization.
+- Distinguish design intent, code present, tests, and runtime evidence.
 
-## Task lifecycle
+## Tracking state
 
-New tasks begin in `tasks/backlog/drafts/` with `status: draft`, undergo independent review and human final review, and are promoted only through the canonical final-pass gate. Approved tasks remain in backlog until explicitly dispatched.
+The source wiki is the detailed record of implementation status and the GalaxyGame comparison. This public tracking workspace contains only high-level project context; it must not expose private source locations, repository identifiers, or detailed implementation findings.
 
-## Initial inspection findings
-
-A read-only source review has now covered the principal simulation services, tick orchestration, telemetry path, selected models, and focused RSpec files. It identified candidate correctness and architecture issues that need human review and targeted runtime verification before implementation is planned. These are not yet recorded as confirmed runtime failures because no local commands or tests have been run.
-
-The repository also contains generated runtime/cache artifacts despite ignore patterns, and the project documentation entry point is incomplete. The project owner has confirmed that committed environment/key values are placeholders; no credential rotation or history rewrite is currently indicated.
+Any future tasks belong in `tasks/backlog/drafts/` with `status: draft`, must follow the canonical task template, and require independent review plus human review before promotion. Drafts are not authorization to implement.
 
 ## Next action
 
-Review the code-level findings with the project owner, then decide which bounded diagnostic or corrective task should be drafted first. Do not dispatch implementation until the draft has passed the required review and promotion gates.
+Review the wiki and comparison with the project owner. Decide which, if any, bounded follow-up tasks are worth retaining. No implementation is currently authorized.
