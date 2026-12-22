@@ -47,7 +47,7 @@ The remote inventory contained 17 branches:
 | `docs/worldhouse-settlement-gameplay-intent` | **Reviewed — gameplay content reconciled; migration-log entry needs move** | Seven branch-side commits and seven changed paths. The `worldhouses.md` page is represented by the renamed/current `worldhouse_settlement_gameplay_intent.md`; substantive content matches, with only title/status/boundary wording revised. Settlement infrastructure, Terraforming Seeds, Player View, and wiki/index content are carried forward in current pages or related current pages. The branch's added 2026-11-22 Worldhouse harvest/provenance entry in `docs/wiki/migration-log.md` is missing from current `docs/wiki/migration_log.md`; recommend transplanting/adapting that record. No application-repo edit made pending approval. Branch remains untouched; retirement not approved. |
 | `reconcile/rails7-docs-into-rails8` | **Reviewed — all content represented in current main** | Fresh comparison shows one branch-side commit and 42 changed paths (documentation/reference only). Of those, 38 files have identical blob SHAs on branch and `main`, including the 1,375-line migration log and new `lunar_construction_equipment.md`. The four differing files are earlier snapshots; current `main` retains the branch content and adds later material. The few old UI07 Admin/Player lines were superseded by the current three-part Admin mission-tooling model and current Player mission-profile policy. No missing content or code was identified. Branch remains untouched; retirement not approved. |
 | `main-backup-old` | **Reviewed — code represented; one legacy fee note needs owner disposition** | ResourceDeposit model/migration/factory/spec are already in current `main` (migration/factory/spec exact; model differs only in Rails 8 enum syntax). Marketplace branch code is older than main; main has safer nil-price handling and separates lookup from condition creation. Most historical Marketplace regression coverage is in open PR #6, which tests synthetic NPC order attributes, cap, zero/nil bids, buy-side no-match, and enum-backed sell matching. The old misnamed `Logistics-and-Hauling.md` is actually a PLEX/market-fee note; its 0.5%/0.3%/3.37% schedule is not in current canonical market pages, though it appears in guardrail/archive docs. Do not migrate until owner confirms whether this old fee schedule remains intended. Other old wiki docs have current canonical counterparts. Branch remains untouched; retirement not approved. |
-| `original-incomplete-java-version` | Not yet reviewed; preserve for now | Two unique commits reported. Historical source; inspect what it contains before deciding. |
+| `original-incomplete-java-version` | **Reviewed — formatting-only legacy Java history** | Two unique commits modify only whitespace/formatting in `src/fileManager/readSAV.java` and `src/galaxy/sun.java`; no functional code changes. The files are 2015-era Java/FreeCiv SAV parsing and star data classes, absent from current `main` and unrelated to the active Rails implementation. No logic or documentation needs migration. Preserve as historical provenance until overall branch-retirement review; branch untouched. |
 | `worktree-2025-12-18T01-13-33` | Not yet reviewed | One unique commit reported, titled “removal of old backup files”; inspect exact diff and history. |
 | `backup-lost-main` | Candidate only — no content audit yet | No commits ahead of `main`, 689 behind in prior comparison. Verify content/tree and local references before any disposition. |
 | `docs-planetary-phase1` | Candidate only — no content audit yet | No commits ahead of `main`, 2403 behind in prior comparison. Verify content/tree and local references before any disposition. |
@@ -147,12 +147,24 @@ The remote inventory contained 17 branches:
 - Other older pages contain assumptions now explicitly superseded or marked legacy: e.g. the old 0.80 warehouse threshold versus the current 0.70 code-verified cap, a fixed Earth import price used as a universal ceiling, and stale AI/system-command status claims. The current wiki marks the old resource/market notes as supporting/legacy and identifies the canonical market page as authority.
 - **Conclusion:** no application code needs moving from this branch. The one possible content recovery is the old fee schedule, pending owner decision. The branch has not been merged, renamed, or deleted; retirement remains unapproved.
 
+## Review notes: eighth branch completed
+
+### `original-incomplete-java-version`
+
+- Branch-vs-`main` comparison reports two commits ahead and 3,296 behind, with exactly two changed paths: `src/fileManager/readSAV.java` and `src/galaxy/sun.java`.
+- Neither file exists on current `main`. The SAV reader is legacy Java code dated December 8, 2015, parsing FreeCiv SAV map rows into the old Java `galaxy.map`/biome types. The `sun` class is a small Java star-data holder.
+- The two unique commits were inspected:
+  - `ef611b1dd5999e6cb1b538b3b80071e8c54d7a07` (“Update readSAV.java”) changes indentation/whitespace and the final newline only.
+  - `21c93bc2ffab3d07c239b65f04fa225164728880` (“Update sun.java”) changes formatting and line layout only.
+- No functional code changes, current Rails implementation dependency, or unique design documentation was identified. There is no reason to transplant these files into the active Rails application.
+- **Conclusion:** no content move is needed. The branch is historical Java provenance only; it has not been merged, renamed, or deleted. Whether to retire it can be considered only in the later branch-retirement phase after local state checks and explicit approval.
+
 ## Next review sequence
 
 Continue with documentation branches first, because their content may have been harvested into the canonical wiki:
 
 1. Finish the migration-log disposition for `docs/worldhouse-settlement-gameplay-intent` (transplant the 2026-11-22 record into `docs/wiki/migration_log.md` after approval).
-4. `original-incomplete-java-version` and `worktree-2025-12-18T01-13-33`.
+4. `worktree-2025-12-18T01-13-33`.
 5. Finally audit the apparently stale/behind branches and `upgrade/rails-8.2`.
 
 Update this file after each branch review with evidence, exact content disposition, unresolved questions, and any proposed next action. Do not convert a candidate into a deletion decision merely because it is behind or has no unique commits.
