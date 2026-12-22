@@ -1,7 +1,7 @@
 [MOVED_FROM: projects/galaxy_game/tasks/backlog/phase5+/2026-05-27-HIGH-ARCHITECTURE-VERIFY-TASK-EXECUTION-ENGINE-TASKS-V2.md]
 [RATIONALE: Orbital structure verification / HLT payload research — shipyard/craft work belongs in Phase 8]
 ---
-status: backlog
+status: superseded
 priority: HIGH
 type: architecture
 system_domain: AI_MANAGER
@@ -10,6 +10,14 @@ local_worker_safe: false
 relocated_from: reorganization_attempt_3
 relocated_reason: "Luna simulation rake task actively referencing TaskExecutionEngineV2; verification checkpoint for tasks_v2 library integration"
 codebase_status_2026_06_22: "TaskExecutionEngineV2 reads from GalaxyGame::Paths::TASKS_V2_PATH; tasks_v2 library exists and populated with 100+ extracted task JSON files; rake luna_mission:execute runs successfully"
+---
+
+## Disposition — 2026-12-22: SUPERSEDED
+
+This historical verification task targeted the legacy `TaskExecutionEngine` and obsolete `app/data/json-data` paths. Its broad purpose is superseded by the current read-only [TaskExecutionEngineV2 and Luna/HLT Rake readiness audit](../../backlog/drafts/missions-v2-profile-loading/2026-12-10-HIGH-ARCHITECTURE-TASK-EXECUTION-ENGINE-V2-READINESS-AUDIT.md), which reconciles historical engine work against current EngineV2 source, tests, mission paths, and Rake entry points.
+
+Do not dispatch this file or repeat its old implementation recipe. Retain it as historical evidence only; the newer audit determines whether any specific capability remains missing.
+
 ---
 
 # TASK: Verify TaskExecutionEngine Reads tasks_v2 Library
