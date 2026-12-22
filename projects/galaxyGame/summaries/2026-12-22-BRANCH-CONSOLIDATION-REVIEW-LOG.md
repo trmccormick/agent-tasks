@@ -43,7 +43,7 @@ The remote inventory contained 17 branches:
 | `chore/remove-application-needs-review-register` | **Reviewed — content reconciled** | Its sole change deleted `docs/wiki/NEEDS_REVIEW.md`. PR #3 is merged; deletion is reflected in current history. No code or documentation needs moving. Do not delete branch yet. |
 | `docs/harvest-multi-settlement-resource-coordination` | **Reviewed — all net content reconciled** | Branch-vs-`main` comparison shows exactly two branch-side file changes: the 205-line `docs/wiki/services/multi_settlement_resource_coordination.md` page and its 2-line cross-link in `docs/wiki/services/ai_manager.md`. Both files have identical blob SHAs on the branch and `main` (`3cc529e…` and `6397c6b…`, respectively). The coordination page explicitly records that its design was harvested from `docs/multi-system-resource-coordination` on 2026-12-22. No remaining net branch content needs transplanting. This completes content review only; branch remains untouched and is not approved for deletion. |
 | `docs/harvest-worldhouse-gameplay-intent` | **Reviewed — all net content reconciled** | Branch-vs-`main` comparison reports three branch-side paths: `docs/wiki/infrastructure/README.md`, `docs/wiki/infrastructure/worldhouse_engineering.md`, and `docs/wiki/infrastructure/worldhouse_settlement_gameplay_intent.md`. Each was fetched from both refs and has an identical blob SHA (`811d1cb…`, `dd17c5b…`, `ef68116…`). The 178-line gameplay-intent page and both index/engineering edits are already byte-for-byte represented in `main`; no content move is needed. Branch remains untouched; retirement not approved. |
-| `docs/multi-system-resource-coordination` | Not yet reviewed | Three unique commits reported, old/diverged ancestry. The canonical resource-coordination page on `main` says it harvested design from this branch; verify whether anything useful remains outside that harvest. |
+| `docs/multi-system-resource-coordination` | **Reviewed — useful content harvested; older snapshot superseded** | Branch-vs-`main` reports three commits ahead and 928 behind, with two changed paths: `ai_manager.md` and `multi_settlement_resource_coordination.md`. The latter's 197-line branch version is retained in the 206-line canonical `main` page, with added current-status/evidence-boundary notes and historical labels. The 777-line branch AI Manager snapshot is an earlier version of the current 1,104-line page; line comparison shows the old material is carried forward except a few statements replaced by newer, more accurate status/mission wording. No unique content requiring a transplant was identified. Branch remains untouched; retirement not approved. |
 | `docs/worldhouse-settlement-gameplay-intent` | Not yet reviewed | Seven unique commits reported; current Worldhouse gameplay intent page is on `main`, but inspect all remaining branch content and history. |
 | `reconcile/rails7-docs-into-rails8` | Not yet reviewed | One unique commit reported; comparison showed 54 changed files. Inspect for any still-useful documentation or source material before deciding. |
 | `main-backup-old` | Not yet reviewed; preserve for now | Two unique commits reported. Historical source for PR #6's recovered Marketplace regression tests; inspect all remaining code/docs before disposition. |
@@ -95,12 +95,21 @@ The remote inventory contained 17 branches:
 - The branch-side gameplay-intent page is not missing from the canonical wiki; its entire current content is already in `main`. The index and engineering-file changes are likewise already represented.
 - **Conclusion:** all net content reported by the comparison is already reconciled into `main`; no move or code change is indicated. The GalaxyGame branch has not been merged, renamed, or deleted. Retirement remains unapproved.
 
+## Review notes: fourth branch completed
+
+### `docs/multi-system-resource-coordination`
+
+- Branch-vs-`main` comparison reports three commits ahead and 928 behind the merge base, with exactly two branch-side changed paths: `docs/wiki/services/ai_manager.md` (+7 / -5) and `docs/wiki/services/multi_settlement_resource_coordination.md` (+196).
+- The resource-coordination reference on this branch is 197 lines / 18,805 characters. The canonical `main` version is 206 lines / 20,641 characters. The main version explicitly records that its design was harvested from this branch on 2026-12-22. A line-level comparison shows the substantive requirements and safety constraints carried forward; `main` adds a current-status/evidence-boundary section and relabels the old source findings as historical and requiring revalidation. The removed “source verified” labels are appropriately qualified rather than lost content.
+- The branch's AI Manager page is a 777-line / 79,925-character earlier snapshot; current `main` is 1,104 lines / 138,482 characters. Line-level comparison shows the earlier page's substantive content is carried into the current page, with the few old lines not carried forward replaced by newer, more accurate wording (including updated strategic/inter-settlement status, corrected cross-link paths, later HLT sequencing, and more precise Rake framing). Current `main` also contains later owner-confirmed design, EngineV2 sequencing, and source-reconciliation notes.
+- The branch version of the resource page and the old AI Manager snapshot have different blob SHAs from current `main`, but this is expected: `main` contains the harvested content plus later edits. No unique useful content requiring a separate transplant was identified in the branch-side net diff.
+- **Conclusion:** useful design content from this branch has been harvested and reconciled; older source-status assertions are superseded by explicit historical/evidence boundaries. No move or code change is indicated. The branch has not been merged, renamed, or deleted; retirement remains unapproved.
+
 ## Next review sequence
 
 Continue with documentation branches first, because their content may have been harvested into the canonical wiki:
 
-1. `docs/multi-system-resource-coordination` (source lineage for the already-harvested resource-coordination page; verify any remaining unique content).
-2. `docs/worldhouse-settlement-gameplay-intent`.
+1. `docs/worldhouse-settlement-gameplay-intent`.
 4. Then review `reconcile/rails7-docs-into-rails8`, `main-backup-old`, `original-incomplete-java-version`, and `worktree-2025-12-18T01-13-33`.
 5. Finally audit the apparently stale/behind branches and `upgrade/rails-8.2`.
 
