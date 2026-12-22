@@ -212,6 +212,12 @@ The remote inventory contained 17 branches:
 - `planetary-view-phase1` adds an `AiDecision` class that is explicitly an in-memory placeholder with hardcoded Mars/Europa sample decisions, not an ActiveRecord model; the canvas `surface_view.js` is an older nine-tile image renderer; the `.current` monitor view and SCSS are UI snapshots; the large `public/tilesets` collection is a legacy Freeciv-style asset set. These are superseded by current UI architecture and are not current runtime dependencies.
 - **Conclusion:** no active code, current mission definition, or required documentation needs transplanting from either branch. The old mission/data/UI content remains in Git history because both branch tips are ancestors of `main`. Branches remain untouched; retirement can be considered only in the final retirement phase after local-state checks and explicit authorization.
 
+## Owner clarification — settlement and colony taxation (2026-12-22)
+
+The EVE Online PLEX fee schedule (0.5% surcharge, 0.3% broker fee, 3.37% sales tax) is an illustrative example only, not fixed GalaxyGame policy and not a set of rates to copy into the game. The underlying intended model is configurable settlement-level fees administered through the AI Manager. A corporation that owns a settlement may set fees or taxes across its settlements. A colony is analogous to a government and may impose colony-level taxes; a settlement's charges are analogous to local taxes or service fees. Keep colony/government taxation distinct from settlement/corporate local fees. The exact rates and detailed configuration/authority rules remain to be designed; do not infer them from the EVE example.
+
+This supersedes any overly broad reading of the earlier note that all settlement-fee concepts were rejected: the fixed EVE rates are not canonical, but configurable local settlement fees and separate colony taxation are intended design direction. Existing application documentation containing the example rates has not been edited; cleanup/reconciliation should preserve this underlying design distinction and requires a separately scoped documentation change.
+
 ## Remaining review / disposition items
 
 1. Decide whether to transplant the 2026-11-22 Worldhouse harvest/provenance entry from `docs/worldhouse-settlement-gameplay-intent` into current `docs/wiki/migration_log.md`, updating the canonical page path.
