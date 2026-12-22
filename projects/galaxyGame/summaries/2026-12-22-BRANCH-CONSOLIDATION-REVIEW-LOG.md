@@ -48,7 +48,7 @@ The remote inventory contained 17 branches:
 | `reconcile/rails7-docs-into-rails8` | **Reviewed — all content represented in current main** | Fresh comparison shows one branch-side commit and 42 changed paths (documentation/reference only). Of those, 38 files have identical blob SHAs on branch and `main`, including the 1,375-line migration log and new `lunar_construction_equipment.md`. The four differing files are earlier snapshots; current `main` retains the branch content and adds later material. The few old UI07 Admin/Player lines were superseded by the current three-part Admin mission-tooling model and current Player mission-profile policy. No missing content or code was identified. Branch remains untouched; retirement not approved. |
 | `main-backup-old` | **Reviewed — code represented; one legacy fee note needs owner disposition** | ResourceDeposit model/migration/factory/spec are already in current `main` (migration/factory/spec exact; model differs only in Rails 8 enum syntax). Marketplace branch code is older than main; main has safer nil-price handling and separates lookup from condition creation. Most historical Marketplace regression coverage is in open PR #6, which tests synthetic NPC order attributes, cap, zero/nil bids, buy-side no-match, and enum-backed sell matching. The old misnamed `Logistics-and-Hauling.md` is actually a PLEX/market-fee note; its 0.5%/0.3%/3.37% schedule is not in current canonical market pages, though it appears in guardrail/archive docs. Do not migrate until owner confirms whether this old fee schedule remains intended. Other old wiki docs have current canonical counterparts. Branch remains untouched; retirement not approved. |
 | `original-incomplete-java-version` | **Reviewed — formatting-only legacy Java history** | Two unique commits modify only whitespace/formatting in `src/fileManager/readSAV.java` and `src/galaxy/sun.java`; no functional code changes. The files are 2015-era Java/FreeCiv SAV parsing and star data classes, absent from current `main` and unrelated to the active Rails implementation. No logic or documentation needs migration. Preserve as historical provenance until overall branch-retirement review; branch untouched. |
-| `worktree-2025-12-18T01-13-33` | Not yet reviewed | One unique commit reported, titled “removal of old backup files”; inspect exact diff and history. |
+| `worktree-2025-12-18T01-13-33` | **Reviewed — backup artifacts only** | One branch-side commit; nine added files all have `.old`, `.old2`, or `.new` backup suffixes. They are obsolete controller/model/migration/seed/spec/TerraSim snapshots. Current equivalents or successor architecture exist for simulation controller, Item specs, TerraSim Simulator and its service specs; old Resource, Domes, and TerraSim prototypes have no active counterpart. No unique active behavior or design content needs recovery. Branch remains untouched; retirement not approved. |
 | `backup-lost-main` | Candidate only — no content audit yet | No commits ahead of `main`, 689 behind in prior comparison. Verify content/tree and local references before any disposition. |
 | `docs-planetary-phase1` | Candidate only — no content audit yet | No commits ahead of `main`, 2403 behind in prior comparison. Verify content/tree and local references before any disposition. |
 | `planetary-view-phase1` | Candidate only — no content audit yet | No commits ahead of `main`, 2401 behind in prior comparison. Verify content/tree and local references before any disposition. |
@@ -159,12 +159,32 @@ The remote inventory contained 17 branches:
 - No functional code changes, current Rails implementation dependency, or unique design documentation was identified. There is no reason to transplant these files into the active Rails application.
 - **Conclusion:** no content move is needed. The branch is historical Java provenance only; it has not been merged, renamed, or deleted. Whether to retire it can be considered only in the later branch-retirement phase after local state checks and explicit approval.
 
+## Review notes: ninth branch completed
+
+### `worktree-2025-12-18T01-13-33`
+
+- Branch-vs-`main` comparison reports one branch-side commit, 3,087 behind, with nine added backup-artifact paths. Every path has a `.old`, `.old2`, or `.new` suffix:
+  - `simulation_controller.rb.old`
+  - `resource.rb.old`
+  - `terra_sim.rb.new`, `terra_sim.rb.old`, `terra_sim.rb.old2`
+  - `20240915001138_create_domes.rb.old`
+  - `seeds copy.rb.old`
+  - `item_spec.rb.old`
+  - `terra_sim_spec.rb.old`
+- `simulation_controller.rb.old` is a small Plant/Environment simulation controller; current `simulation_controller.rb` is a much newer celestial-body/TerraSim controller.
+- `resource.rb.old` is an old Colony-owned resource model with random market pricing; no current `Resource` model exists. Current inventory/item/resource-deposit architecture is different.
+- The three TerraSim snapshots are older prototype implementations. `terra_sim.rb.new` is a simple `TerraSim::Simulator` prototype, superseded by the current `galaxy_game/app/services/terra_sim/simulator.rb` and the current sphere-specific simulation services. The two `.old` variants are earlier, incompatible APIs. The old service spec targets `TerraSim` and its old instance-variable setters; current specs target `TerraSim::Simulator` and its component services.
+- `create_domes.rb.old` creates a legacy `domes` table tied to `colony`; no matching current migration exists. Current Worldhouse/structure architecture is distinct. Do not restore this migration.
+- `seeds copy.rb.old` is a manually assembled celestial-body dataset and helper implementation. Current `db/seeds.rb` builds Sol and Gaia through `StarSim::SystemBuilderService` from JSON. The old file is not the current source of truth and should not be merged into seeds.
+- `item_spec.rb.old` is an older spec snapshot with commented-out examples and outdated setup. Current `item_spec.rb` has newer base-craft/inventory relationships and updated assertions; no unique active test behavior was identified.
+- **Conclusion:** the branch contains only historical backup snapshots, not missing active code or design documentation. No file should be restored or transplanted. The branch has not been merged, renamed, or deleted; retirement remains unapproved pending the final branch inventory and local-state checks.
+
 ## Next review sequence
 
 Continue with documentation branches first, because their content may have been harvested into the canonical wiki:
 
 1. Finish the migration-log disposition for `docs/worldhouse-settlement-gameplay-intent` (transplant the 2026-11-22 record into `docs/wiki/migration_log.md` after approval).
-4. `worktree-2025-12-18T01-13-33`.
+4. Review the apparently stale/behind branches: `backup-lost-main`, `docs-planetary-phase1`, `planetary-view-phase1`, and `upgrade/rails-8.2`.
 5. Finally audit the apparently stale/behind branches and `upgrade/rails-8.2`.
 
 Update this file after each branch review with evidence, exact content disposition, unresolved questions, and any proposed next action. Do not convert a candidate into a deletion decision merely because it is behind or has no unique commits.
