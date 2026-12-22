@@ -1811,3 +1811,39 @@ The August 21 user design note is now represented in docs/wiki/engineering/mars_
 12. Two laptops: the 2018 laptop still holds manifest v2.3, the old profile and the old `hlt_prototype_*` plan and six tasks. They are not to be copied forward.
 
 **Still open:** batch 2 of the demonstrator mission files; `surface_prep_unit_mk1` design; `comms_equipment_compact` data; precursor mission rework (robots inherited, two crafts, tank farm and storage options); L1 relay before continuous comms; items still open in the 2026-12-19 addendum.
+
+### 2026-12-21 — RH family operational data consistency (OPEN)
+
+**Scope**: `rh100` … `rh400` craft operational data files
+
+**Findings**
+- Only **RH-100** is fourth-pass and source-documented:
+  - Cat D1 power anchor (~60 kW)
+  - heat = electrical power rule applied
+  - average_power_kw and mobility_type present
+  - battery as separate generic unit (`battery_pack_l_mk1`)
+  - undefined `regolith_bucket_loader` removed
+  - spurious `rare_minerals` output removed
+- **RH-200 / RH-300 / RH-400** still carry earlier draft state:
+  - Peak power (16 / 21 / 25 kW) is **lower** than RH-100 (60 kW) — inverted family scaling
+  - Still list the undefined `regolith_bucket_loader` in recommended_fit
+  - Still emit `rare_minerals` output
+  - Missing average_power_kw and mobility_type
+  - Almost no design_notes / real-basis labeling
+
+**Impact**
+- Power progression across the family is currently broken.
+- recommended_fit on the three larger variants points at a unit that has no definition.
+- Only RH-100 is safe to treat as a quality reference for new craft (e.g. RS-100).
+
+**Recommendation**
+- Leave RH-200/300/400 as-is for now (they are not on the critical demonstrator path).
+- When next touched, bring them to the RH-100 standard:
+  1. Remove `regolith_bucket_loader`
+  2. Remove `rare_minerals` output
+  3. Re-scale power / heat with real-basis or explicit game-scale notes
+  4. Add average_power_kw + mobility_type
+  5. Add source-labeled design_notes
+
+**Status**: OPEN  
+**Does not block**: RS-100 first-draft work or HLT Prototype demonstrator (which uses RH-100 only)
