@@ -173,7 +173,6 @@ The owner-confirmed architecture is documented in [Mission Profiles, Templates, 
 - Allow assignment to assets owned by or authorized to the Player, using existing application services and permissions.
 - Show task prerequisites, asset/capability requirements, and validation errors in terms the Player can understand.
 - Keep remote execution, command delivery, and returned status subject to the established communications model; do not imply instant remote control.
-- Make inventory inspection and cargo-transfer requests accessible through the UI where supported, while displaying real inventory locations and asynchronous transfer status.
 
 ## Exclusions
 
