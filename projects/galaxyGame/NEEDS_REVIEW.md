@@ -1789,3 +1789,25 @@ The August 21 user design note is now represented in docs/wiki/engineering/mars_
 **Desired direction**: GalaxyGame should own and maintain a locally queryable astronomical reference dataset, associate simulation entities with real astronomical entities where appropriate, and serve reference information through its own APIs. This is an architectural intent to investigate, not approval of a particular provider, schema, or implementation.
 
 **Status**: OPEN — retain for later project/architecture review. No implementation or task dispatch is authorized by this entry.
+
+### Addendum 2026-12-21 — Demonstrator mission files, generic task design, engine needs, data renames (Claude review/planning)
+
+**Status**: OPEN — code needs for the 2018 laptop, owner decisions for batch 2, and data follow-ups. Data findings are on the 2014 laptop only (gitignored). Final check after today's placements: 496 files, 0 parse errors, 0 duplicate ids, 0 `_DRAFT.json` leftovers
+
+**Code needs (CALCULATED from reading `galaxy_game` on `upgrade/rails-8.2`; nothing was run):**
+1. `TaskExecutionEngineV2#parameterize_task` only replaces `$target_body`, and only inside a task's `steps`. The phase `parameters` block is never passed into a task, and `execute_task` runs `effects` as written. The new generic tasks (`task_deploy_unit`, `task_deploy_power_source`, `task_deploy_radiator`, `task_release_satellite`) use `$unit`, `$count`, `$slot_location`, `$hub`, `$hub_port`, `$source_port`, `$heat_source`, `$heat_port`, `$satellite`, `$carrier`, `$orbit_type`, `$target_body` placeholders. The engine must substitute phase parameters into effects, preconditions and completion criteria. Owner direction: the engine is updated to fit the JSON.
+2. New effect actions are proposed and unknown to the code: `release_satellite`, and `connect_units` with a radiator heat port (`heat_rejection`, PROPOSED). Batch 2 will also need an install-module action (charging ports are modules in hub slots).
+3. No code releases a satellite from a carrying craft (2026-12-07 note, still open). The HLT Prototype variant would become a plain `BaseCraft` (not run).
+4. Task reference resolution in `luna_mission.rake`: `tasks_v2/<name>.json` becomes `tasks/<name>_v2.json`. `phases/initial_hlt_landings_v2.json` writes `tasks_v2/<name>_v2.json`, which would resolve to `<name>_v2_v2.json` and not be found. `power_comms_v2.json` uses names without `_v2` (works) but points at tasks that are not all present. New phase files use the form without `_v2`.
+
+**Data findings:**
+5. Existing generic tasks hard-code units and counts: `task_deploy_car_robots` (2 CAR-300), `task_deploy_comms_equipment` ("Comms Equipment Mk1"), `task_deploy_robot_charging_port` (1 "Robot Charging Port"), `task_deploy_puh_and_ppmu` (always adds a PPMU, which the demonstrator does not carry), `task_deploy_solar_rig` (old Solar Expansion Rig). They are early drafts and are not retargeted one by one.
+6. `phases/gcc_mining_v2.json` says Earth orbit, slot `earth_l1_orbit`, and calls the ISRU stockpile task. The precursor plan's `manifest_ref` points at an old `missions/manifests_v2/..._DRAFT.json` path.
+7. `phase_registry.json` and `task_index/all_tasks.json` do not list the new phases and tasks yet.
+8. The check script does not verify manifest ids. Manifest ids with no file: `surface_prep_unit_mk1` (no blueprint or data under any name) and `comms_relay_mk1`. `comms_equipment_compact` has a blueprint (now in `units/communication`) and no data file; its `required_materials` ids do not match anything in `components/electronics` (not searched elsewhere).
+9. `navigation_unit` is now a unit (new blueprint and data). The HLT hull draft lists it as compatible; the live hull was not checked. The navigation computer L1 data file has the id `navigation_computer_l1_v1_data` while its blueprint id is probably `navigation_computer_l1_v1` (not confirmed).
+10. Six probe fits and the generic probe blueprint now install `long_range_comms_unit_mk2` (5 kW, 40 kg, the old oversized comms device). Whether probes should use a smaller class is open. `cost_calculation_system.json` has its key renamed; whether code reads it by id was not checked.
+11. A stray `car_300_deployment_robot_mk1_bp.json.bak.2026-12-11` sits in the live blueprints folder (harmless, not `.json`). `templates/missions/v2/luna_precursor_mission_plan/` holds another copy of tasks and a registry, not reviewed.
+12. Two laptops: the 2018 laptop still holds manifest v2.3, the old profile and the old `hlt_prototype_*` plan and six tasks. They are not to be copied forward.
+
+**Still open:** batch 2 of the demonstrator mission files; `surface_prep_unit_mk1` design; `comms_equipment_compact` data; precursor mission rework (robots inherited, two crafts, tank farm and storage options); L1 relay before continuous comms; items still open in the 2026-12-19 addendum.
