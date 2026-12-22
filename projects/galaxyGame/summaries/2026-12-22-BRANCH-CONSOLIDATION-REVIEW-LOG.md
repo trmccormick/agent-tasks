@@ -49,7 +49,7 @@ The remote inventory contained 17 branches:
 | `main-backup-old` | **Reviewed — code represented; one legacy fee note needs owner disposition** | ResourceDeposit model/migration/factory/spec are already in current `main` (migration/factory/spec exact; model differs only in Rails 8 enum syntax). Marketplace branch code is older than main; main has safer nil-price handling and separates lookup from condition creation. Most historical Marketplace regression coverage is in open PR #6, which tests synthetic NPC order attributes, cap, zero/nil bids, buy-side no-match, and enum-backed sell matching. The old misnamed `Logistics-and-Hauling.md` is actually a PLEX/market-fee note; its 0.5%/0.3%/3.37% schedule is not in current canonical market pages, though it appears in guardrail/archive docs. Do not migrate until owner confirms whether this old fee schedule remains intended. Other old wiki docs have current canonical counterparts. Branch remains untouched; retirement not approved. |
 | `original-incomplete-java-version` | **Reviewed — formatting-only legacy Java history** | Two unique commits modify only whitespace/formatting in `src/fileManager/readSAV.java` and `src/galaxy/sun.java`; no functional code changes. The files are 2015-era Java/FreeCiv SAV parsing and star data classes, absent from current `main` and unrelated to the active Rails implementation. No logic or documentation needs migration. Preserve as historical provenance until overall branch-retirement review; branch untouched. |
 | `worktree-2025-12-18T01-13-33` | **Reviewed — backup artifacts only** | One branch-side commit; nine added files all have `.old`, `.old2`, or `.new` backup suffixes. They are obsolete controller/model/migration/seed/spec/TerraSim snapshots. Current equivalents or successor architecture exist for simulation controller, Item specs, TerraSim Simulator and its service specs; old Resource, Domes, and TerraSim prototypes have no active counterpart. No unique active behavior or design content needs recovery. Branch remains untouched; retirement not approved. |
-| `backup-lost-main` | Candidate only — no content audit yet | No commits ahead of `main`, 689 behind in prior comparison. Verify content/tree and local references before any disposition. |
+| `backup-lost-main` | **Reviewed — old task files are completed/cancelled and current intent is preserved** | Tree comparison finds nine files removed from current `main`: five completed Shell/Seal Printing task records and four cancelled Job-model-unification tasks. The cancellation decision is preserved in current `docs/agent/tasks/TASK_OVERVIEW.md` and architecture docs; completed work is reflected in current code/history. No unique active code or design needs transplanting. Branch remains untouched; retirement not approved. |
 | `docs-planetary-phase1` | Candidate only — no content audit yet | No commits ahead of `main`, 2403 behind in prior comparison. Verify content/tree and local references before any disposition. |
 | `planetary-view-phase1` | Candidate only — no content audit yet | No commits ahead of `main`, 2401 behind in prior comparison. Verify content/tree and local references before any disposition. |
 | `upgrade/rails-8.2` | Candidate only — no content audit yet | No unique commits and 16 behind `main` in prior comparison. Branch name is historical; inspect actual tip/content and local state before any disposition. |
@@ -179,12 +179,32 @@ The remote inventory contained 17 branches:
 - `item_spec.rb.old` is an older spec snapshot with commented-out examples and outdated setup. Current `item_spec.rb` has newer base-craft/inventory relationships and updated assertions; no unique active test behavior was identified.
 - **Conclusion:** the branch contains only historical backup snapshots, not missing active code or design documentation. No file should be restored or transplanted. The branch has not been merged, renamed, or deleted; retirement remains unapproved pending the final branch inventory and local-state checks.
 
+## Review notes: tenth branch completed
+
+### `backup-lost-main`
+
+- Tree comparison from this 689-commit-behind snapshot to current `main` identifies nine files that existed on the backup tree but were removed from current `main`:
+  - Five completed Shell/Seal Printing task records (ConstructionJob geometry columns; service migration; two factory/status fixes; one moved-to-done stub).
+  - Four cancelled May 1 Job-model-unification tasks (add construction types, migrate columns, replace ConstructionJob references, drop construction_jobs).
+- The four cancelled tasks explicitly say the proposed unification was architecturally wrong: `ConstructionJob` is a permanent separate model for surface construction, while `Job` remains for manufacturing/processing. This decision is preserved in current `docs/agent/tasks/TASK_OVERVIEW.md`, `docs/architecture/simulation/construction_system.md`, and `docs/wiki/infrastructure/regolith_construction_and_printed_enclosures.md`.
+- The completed Shell/Seal Printing records are historical task reports for work now reflected in the active ConstructionJob/service implementation and commit history. They do not contain missing current design or code.
+- **Conclusion:** no transplant needed. All nine branch-only task records are completed or cancelled history; the durable architectural decision remains in current main. The branch has not been changed or deleted.
+
+## Review notes: eleventh branch completed
+
+### `upgrade/rails-8.2`
+
+- Current `main` is 16 commits ahead; the branch has no unique commits. The only file still present in this branch tree but removed from current `main` is `docs/wiki/NEEDS_REVIEW.md` (404 lines).
+- The old register's 404 lines were compared with `agent-tasks/projects/galaxyGame/NEEDS_REVIEW.md` (1,921 lines). All but one 2026-12-20 travel/movement section are exact line matches in the external register.
+- That remaining section is now represented in current `docs/wiki/engineering/travel_and_movement.md` and `agent-tasks/projects/galaxyGame/tasks/backlog/drafts/travel-and-transit/2026-12-19-HIGH-ARCHITECTURE-TRAVEL-AND-MOVEMENT-CAPABILITY-REVIEW.md`. The current page preserves the three distinct movement domains, authoritative-state boundary, open implementation questions, HLT responsibility boundary, and explicit no-dispatch status.
+- **Conclusion:** the old application-repo review register was externalized to agent-tasks; its final travel/movement content was reconciled into the current wiki and draft. No additional transplant needed. The branch has not been changed or deleted.
+
 ## Next review sequence
 
 Continue with documentation branches first, because their content may have been harvested into the canonical wiki:
 
 1. Finish the migration-log disposition for `docs/worldhouse-settlement-gameplay-intent` (transplant the 2026-11-22 record into `docs/wiki/migration_log.md` after approval).
-4. Review the apparently stale/behind branches: `backup-lost-main`, `docs-planetary-phase1`, `planetary-view-phase1`, and `upgrade/rails-8.2`.
+4. Finish the old-snapshot review of `docs-planetary-phase1` and `planetary-view-phase1`: account for the 44 task files without exact basename matches and decide whether the obsolete v1 mission JSONs/generated AOL-732356 data or UI/tileset assets need archival retention.
 5. Finally audit the apparently stale/behind branches and `upgrade/rails-8.2`.
 
 Update this file after each branch review with evidence, exact content disposition, unresolved questions, and any proposed next action. Do not convert a candidate into a deletion decision merely because it is behind or has no unique commits.
