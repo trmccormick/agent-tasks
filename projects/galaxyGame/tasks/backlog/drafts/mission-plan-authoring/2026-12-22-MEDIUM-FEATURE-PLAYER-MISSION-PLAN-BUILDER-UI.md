@@ -129,7 +129,7 @@ After review agent has returned assessment:
 
 ---
 
-# Player mission-plan builder UI
+# Player mission-plan builder UI\n\n## Agent Assignment (Human-filled, not seen by agents)\n\n**Assigned To**: Not assigned; the human selects the agent/session for dispatch.\n**Why This Agent**: This is future Player UI work, blocked on a usable shared task catalog, parameter contract, mission-plan execution path, and assignment APIs. The human selects the implementing agent and environment after review.\n**Local attempts before cloud**: Not specified; decide based on actual task readiness and agent access.\n**Supervision Level**: Watched carefully on first dispatch.\n\n## Prerequisites — READ FIRST (Sequential Order)\n\n1. Read agent-tasks README.md and rules/GUARDRAILS.md.\n2. Read rules/WIKI.md and rules/TASK_REVIEW.md; read rules/ORCHESTRATION.md if coordinating agents.\n3. Read projects/galaxyGame/README.md and SESSION_GUIDANCE.md.\n4. Read the project docs/wiki/README.md, then the mission-plan, Admin AI Manager, AI Manager, and communications pages linked from this task.\n5. Read the missions-v2-profile-loading package README and reconcile its current task/engine status before proposing implementation.\n6. Read this task in full.\n\n## Critical Information for This Task\n\n- The shared mission-plan architecture is the authority; do not create a second execution model.\n- Distinguish reusable definitions, configured profiles, active runs, and authoritative simulation state.\n- Verify current code/API behavior rather than treating prototype fixtures or design intent as implemented capability.\n- No credentials are required by the current scope.\n\n
 
 ## Objective
 
