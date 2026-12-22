@@ -1866,6 +1866,8 @@ The August 21 user design note is now represented in docs/wiki/engineering/mars_
 
 **Status**: OPEN — design intent recorded in the live wiki; equipment-family capability assessment and individual machine requirements remain for review. No craft designs or implementation are authorized by this entry.
 
+**Addendum 2026-12-21**: Owner further clarified the family boundaries. RH-100 through RH-400 are all bulldozer craft; the foundational RH requirement is moving and positioning regolith around the worksite, including delivering material to TEU/PVE feedstock stockpiles. Pushing, spreading, redistributing, rough-grading, and leveling are natural bulldozer functions. The RS series is smaller than the RH series and is a modular craft chassis/platform for optional equipment attachments. The microwave sintering unit is one optional RS attachment, not the craft's identity or a required RS configuration; other RS uses remain open for future gameplay-driven discovery. This clarification supersedes any wording above that describes the RS series as a sintering craft. Individual RH variant specifications remain unestablished; bulk long-distance hauling remains a separate capability to evaluate.
+
 ### 2026-12-21 — Lunar depleted-regolith haul vehicle requirement
 
 **What happened**: The lava-tube floor-preparation concept requires bulk movement of suitable depleted regolith from PVE/TEU processing or stockpiles into the tube. RH-series equipment is bulldozer-like and intended for pushing, spreading, grading, and leveling; it should not be assumed to provide truck-style bulk transport.
@@ -1913,4 +1915,6 @@ The August 21 user design note is now represented in docs/wiki/engineering/mars_
 **Guardrails**: These are design-review questions, not approval to create every candidate vehicle. Do not create blueprints, operational data, craft specifications, or implementation solely because an Earth analogue exists. Any selected capability still needs an explicit gameplay rationale and owner review.
 
 **Status**: OPEN — practical gameplay abstraction and fleet scope require review before additional equipment families are designed or implemented.
+
+**Addendum 2026-12-21**: Equipment-family clarification: RH-100 through RH-400 are bulldozers; RS is a smaller modular craft chassis that may carry optional attachments. The microwave sintering unit is one possible RS attachment, not a defining sintering-craft role. Keep future RS uses open and select them only when justified by gameplay and operational needs.
 
