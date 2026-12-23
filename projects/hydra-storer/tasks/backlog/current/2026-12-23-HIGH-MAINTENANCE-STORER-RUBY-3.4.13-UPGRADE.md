@@ -182,3 +182,16 @@ git push origin develop
 - Working baseline: `/Users/tam0013/Documents/git/hydra-usswv/` (3.4.13, all gems correct, Docker fully configured)
 - Ruby 3.4 migration guide: https://ruby-doc.org/3.4.0/
 - Mutex_m and base64 (std-lib removal in 3.4): https://github.com/ruby/ruby/commit/d9f4b1d6c8
+
+## Additional Gotchas from ORCID Implementation
+
+The ORCID Ruby 3.4.13 upgrade (completed Dec 22) encountered these additional issues beyond basic Ruby/gem updates:
+
+1. **Quirks Mode Parameter Error**: Rails SearchBar component in newer versions broke backward compatibility with Blacklight 7.39.0's `render_search_bar` helper (passes specific parameters, not all). Fixed by ensuring Gemfile.lock resolved to compatible versions (rails-dom-testing 2.2.0, loofah 2.22.0).
+
+2. **ActiveFedora Branch Reference**: ORCID was pointing to a deleted upstream samvera branch (`fedora6-cjcolvar-rebase`). Fixed by switching to `wvulibraries/active_fedora` fork at commit `9b5352009407a6254b9e3db408d2c9554efeaf55` (same as other WVU Hydra sites use).
+
+3. **Navigation Template Issue**: ORCID's `app/views/shared/_navigation.html.erb` required minor updates for Rails 7 compatibility.
+
+**For storer**: Monitor for similar issues. If `bundle install` or Docker startup fails with parameter errors, check if Gemfile.lock needs regeneration to resolve transitive dependencies correctly (don't edit manually). If tests show navigation or SearchBar rendering issues, verify Blacklight compatibility with active Rails/gem versions.
+
