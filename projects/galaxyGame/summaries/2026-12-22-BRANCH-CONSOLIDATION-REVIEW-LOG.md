@@ -273,3 +273,57 @@ The same refresh shows `develop` is now four commits behind `main` (zero ahead).
 PR #6 (`test/recover-marketplace-npc-matching-coverage`) remains open and unchanged, with the same one-file tests-only scope and validation request. A fresh comparison against current `main` shows its head is one commit ahead and two behind; keep it separate from `fix/factory-before-build` and preserve it pending focused Docker RSpec validation/review.
 
 The refreshed remote branch inventory still includes the protected historical branches `rails7-deprecated` and `original-incomplete-java-version`. The original audit rows remain historical findings; re-check any branch head or PR state before a later disposition decision. GitHub cannot establish local clone/worktree/uncommitted state.
+
+
+## Authoritative remote refresh and disposition matrix — 2026-12-23
+
+This section supersedes earlier branch-count, ref-SHA, ahead/behind, and pending-Worldhouse-provenance statements above wherever they differ. The GitHub branch endpoint currently returns **18 remote branches**. Current canonical refs are:
+
+- `main`: `f1841256e8b47db460da2d2536c2b8d99430f9f5`
+- `develop`: `23c25464508df8f3ece4ff75ad5f37b628483acc`
+- `fix/factory-before-build`: `f71ba79563f070bd8c23cc4ec1fc2174f1674d16`
+- `test/recover-marketplace-npc-matching-coverage`: `6319188d3a6a863962ceaa046431ef5e601608ce`
+
+### Refreshed alignment and active work
+
+- **`develop` → `main`:** directional comparison confirms `develop` is an ancestor of `main`, now **five commits behind** and zero ahead. The five main-only commits touch eight documentation paths: `docs/wiki/infrastructure/README.md`, `docs/wiki/infrastructure/worldhouse_engineering.md`, `docs/wiki/infrastructure/worldhouse_settlement_gameplay_intent.md`, `docs/wiki/logistics/financial_engine.md`, `docs/wiki/migration_log.md`, `docs/wiki/services/ai_manager.md`, `docs/wiki/services/multi_settlement_resource_coordination.md`, and `docs/wiki_reorganization/economy/05-launch-and-operational-fees.md`. The fifth commit is the 2026-12-23 Worldhouse provenance restoration (`f1841256...`). This remains a clean remote fast-forward candidate, not an approved or performed operation.
+- **`fix/factory-before-build`:** unchanged at the recorded tip; six commits ahead of `develop`, zero behind, with the same ten changed paths. It remains known, authorized, active Claude RSpec-fix work. Preserve untouched until the fixes are complete, then conduct the planned independent guideline-based review. Do not merge, delete, or treat it as an orphan.
+- **PR #6 / `test/recover-marketplace-npc-matching-coverage`:** PR remains open, unmerged, and mergeable; one tests-only file (`galaxy_game/spec/models/market/marketplace_spec.rb`, +58/-13). The branch is one commit ahead and now three behind current `main`. Its stated Docker Compose focused RSpec run remains outstanding; preserve it separately from the Claude RSpec-fix branch.
+- **`main`:** canonical supported Rails 8 branch; preserve.
+- **`rails7-deprecated`:** preserve as the Rails 7 historical baseline.
+- **`original-incomplete-java-version`:** permanently preserve as early Java-era project history.
+
+### Branch disposition matrix
+
+| Remote branch | Current disposition | Evidence / remaining gate |
+|---|---|---|
+| `main` | **Canonical — preserve** | Current supported Rails 8 branch. |
+| `develop` | **Integration branch — alignment pending** | Ancestor of `main`; five commits behind, zero ahead. Fast-forward only with explicit owner approval and local safety checks. |
+| `fix/factory-before-build` | **Active work — preserve** | Authorized ongoing RSpec-fix branch. Independent code/spec review after work completes. |
+| `test/recover-marketplace-npc-matching-coverage` | **Open PR — preserve** | PR #6; focused Docker RSpec validation and review pending. |
+| `rails7-deprecated` | **Protected historical baseline** | Preserve; do not merge into Rails 8. |
+| `original-incomplete-java-version` | **Permanently protected history** | Preserve; no harvesting or deletion. |
+| `backup-lost-main` | **Content reconciled; retirement candidate only** | Old completed/cancelled task records are represented in current task/architecture documentation. Verify local state and obtain approval before any retirement. |
+| `chore/remove-application-needs-review-register` | **Content reconciled; retirement candidate only** | PR #3 merged; its sole register deletion is reflected in current history. |
+| `docs/harvest-multi-settlement-resource-coordination` | **Content reconciled; retirement candidate only** | Wiki page and AI Manager cross-link are represented in current `main`. |
+| `docs/harvest-worldhouse-gameplay-intent` | **Content reconciled; retirement candidate only** | Gameplay-intent page and index/engineering links are represented in current `main`. |
+| `docs/multi-system-resource-coordination` | **Source harvest complete; historical snapshot** | Useful resource-coordination design is carried into the current wiki; no unique transplant identified. |
+| `docs/worldhouse-settlement-gameplay-intent` | **Content and provenance reconciled; retirement candidate only** | Canonical gameplay-intent page and related links are current. The missing 2026-11-22 provenance record was restored to `docs/wiki/migration_log.md` in commit `f1841256...`; original obsolete page link was corrected. |
+| `reconcile/rails7-docs-into-rails8` | **Content reconciled; retirement candidate only** | Historical documentation content is represented in current `main`; differing snapshots are superseded. |
+| `main-backup-old` | **Historical source; disposition review not fully closed** | No application code transplant needed. Legacy EVE-derived fee tables still need careful policy wording reconciliation; player-provider/tenant space-rental distinction remains an explicit design question only if owner wants it. Do not treat old rates as policy. |
+| `worktree-2025-12-18T01-13-33` | **Backup artifacts only; retirement candidate only** | Nine old/new backup-suffix files reviewed; no unique active behavior or design content identified. |
+| `docs-planetary-phase1` | **Historical v1 mission/UI snapshot; retirement candidate only** | Old task and v1 mission/contract/market packages reviewed; current Missions V2 guidance treats them as historical examples, not one-for-one active definitions. |
+| `planetary-view-phase1` | **Legacy UI prototype; retirement candidate only** | Placeholder model, old canvas/tileset/UI snapshots and assets; no active content to transplant identified. |
+| `upgrade/rails-8.2` | **Historical review-register snapshot; retirement candidate only** | Its old application review register is represented in agent-tasks/current docs; no remaining content transplant identified. |
+
+“Retirement candidate only” means content review currently shows no known active content requiring transplantation. It is **not** deletion authorization or a claim that local state is safe. Before any branch retirement: inspect local clone/worktree references, uncommitted and unpublished work, confirm the exact remote ref and its latest content, then obtain Tracy's explicit approval. No branch has been deleted, renamed, merged, or otherwise retired as part of this refresh.
+
+### Worldhouse provenance closeout
+
+The former pending item asking whether to restore the 2026-11-22 provenance entry is complete. The entry is now at the top of current `docs/wiki/migration_log.md`, with the canonical page reference corrected to `infrastructure/worldhouse_settlement_gameplay_intent.md`. The change preserves documentation history and explicitly does not claim the described simulation/automation capabilities are implemented. GalaxyGame commit: `f1841256e8b47db460da2d2536c2b8d99430f9f5`.
+
+### Next audit sequence
+
+1. Keep the two active test efforts separate: await completion of `fix/factory-before-build` and its later independent review; separately await PR #6's focused Docker RSpec validation.
+2. Leave the `develop` → `main` fast-forward as a distinct owner-approved alignment decision.
+3. If proceeding toward branch retirement, first resolve the remaining `main-backup-old` fee-table wording/design question, then perform local safety checks for each proposed candidate and request explicit approval. Do not batch-delete branches based solely on this remote matrix.
