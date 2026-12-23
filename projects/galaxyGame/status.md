@@ -1148,3 +1148,16 @@ This section preserves session records, known issues, and completed work from pr
 - **Committed:** agent-tasks `ec53d9ca`, `68bc5a7c`, `dedf984c`, `74d08996`, `00130444`, `d9d13ceb`, all pushed to `main` (VERIFIED by `git log --oneline 81f1c57d..d9d13ceb`). The fix itself is galaxyGame `69b5e086` and `a5e511e9` on `upgrade/rails-8.2` (REPORTED, not changed this session).
 - **Not committed:** this entry, until Tracy commits it. Untracked `projects/galaxyGame/chat-logs/claude-12-18-2026.md` predates this session and was left alone (`git status --short`).
 - **Stop condition:** none for the task: closed with recorded gaps, not claimed complete against every acceptance criterion (see its Closure disposition). Limits: `a5e511e9` has no independent reviewer GO; focused specs 93 examples, 0 failures are REPORTED from Tracy's terminal run and were not re-run. Next actions: Tracy assigns the independent reader and decides the malformed-dust policy (`NEEDS_REVIEW.md`, "Atmosphere dust follow-ups", items 1 and 3); the resolved 2026-12-16 "next draft-review candidate" entry still needs archiving to `archive/NEEDS_REVIEW_RESOLVED_2026-12.md`. Owner: Tracy.
+
+---
+
+## RSpec Failure-Fix Progress — 2026-12-22
+
+- **Working branch:** `fix/factory-before-build`.
+- **Failure inventory:** The broader RSpec report contains approximately 304 listed failure entries.
+- **Progression:** Work began at entry #1 and proceeded sequentially down the list. The initial 103 entries were investigated and addressed through updates.
+- **Shared root causes and wider impact:** Multiple entries shared underlying causes. Fixes made while working through the first 103 entries may also resolve entries elsewhere in the broader inventory. The work completed on the first 103 entries must not be interpreted as meaning only those entries were affected.
+- **Full-suite verification:** No full RSpec rerun has yet been performed after these updates. The number of failures now resolved, the remaining failure count, and the overall post-fix suite result are therefore **NOT YET VERIFIED**.
+- **Tracking rule:** Keep entries investigated/addressed distinct from failures confirmed resolved by a post-fix full-suite run. Preserve original report numbering and group entries by shared root cause where evidence supports it. Do not report 103 as the current remaining-failure count, and do not assume the impact is confined to entries #1–103.
+- **Next verification:** Run the full RSpec suite in the repository Docker environment, retain the complete output, and reconcile the original inventory against the new results.
+
