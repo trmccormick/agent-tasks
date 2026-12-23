@@ -1166,53 +1166,6 @@ Removed three `//` comments (they made the file invalid JSON); moved `capacity.s
 
 **Status**: OPEN. Draft files only; commit and push are Tracy's. Next data step once the decisions above are made: physical properties, ports and the remaining v1.5 fields.
 
-### Addendum 2026-12-13 - Tank family, power and harvester findings (Claude review/planning)
-
-Labels: VERIFIED (read in a file) / REPORTED / CALCULATED / ASSUMPTION / PROPOSED. Nothing was written to either repo. All drafts are in the JSON working copy only.
-
-**Working rule agreed with Tracy:** real-world examples guide the numbers, the game only needs plausible and simplified values. Tracy is not an engineer, so agents choose the engineering values, label them ASSUMPTION or PROPOSED, and give the source.
-
-#### 1. Decisions taken in this session (owner direction)
-- Gas storage near the landing pads: an inflatable tank farm. Imported Venus gas and TEU/PVE output go to a mixed inflatable gas storage. Fuel cryo tanks hold one fluid each (LOX, CH4, H2) to refuel craft near the pad.
-- The multi-purpose cryogenic tank ships N2 and later forms the lava-tube tank farm.
-- The multi-purpose tank becomes a family: Mk1, Mk2 (HLT Mk2 Venus harvester), Mk3 (HLT Mk3 Titan harvester). Mk2 and Mk3 store the harvested gas mixed, with each constituent's mass tracked separately (matches wiki: logistics/skimmer_and_mixed_volatiles.md).
-- Mk2 and Mk3 may use cryocoolers, as long as the extra electrical power and the heat it produces are accounted for.
-- Venus harvester moves to HLT Mk2 and Titan harvester to HLT Mk3.
-- Luna needs the Venus harvester (CO2 for lunar methane). Titan is optional (N2 and hydrocarbons to reduce Earth N2 imports).
-
-#### 2. Drafts delivered (scratchpad)
-- `multi_purpose_cryogenic_storage_tank_mk2_data_DRAFT.json` and `_bp_DRAFT.json`: boil-off 0.05 %/day (PROPOSED), power 30.5 kW, mixed fill, CO and CO2 added as gas-phase.
-- `multi_purpose_cryogenic_storage_tank_mk3_data_DRAFT.json` and `_bp_DRAFT.json`: boil-off 0.01 %/day (PROPOSED), power 31 kW, two cryocoolers (one redundant).
-- `compact_solar_panel_mk2_data_DRAFT.json` and `_bp_DRAFT.json`: 30 % cells, 4.1 kW, 41 kg (CALCULATED from NASA small-spacecraft power chapter, ROSA 100 W/kg).
-- `deployable_solar_wing_mk1_data_DRAFT.json` and `_bp_DRAFT.json`: 21 x 4 m, 34.3 kW, 343 kg, single power feed. Size guided by the reported Starship HLS wings.
-- Earlier: Mk1 tank drafts (`..._mk1_data_DRAFT.json`, `..._bp_DRAFT.json`), unchanged.
-
-#### 3. Calculated results
-- Venus to Luna about 146 days (Hohmann), Titan to Luna about 6 years (about 2,200 days). Loss: Mk2 at 0.15 %/day loses about 20 %; Mk3 at 0.07 %/day loses about 78 % over 6 years (CALCULATED).
-- A 6-year trip needs about 0.005 to 0.013 %/day for 10 to 25 % loss, so Titan only works with cryocoolers (zero-boil-off class). NASA cryocooler studies (Meyer NTRS 20230000361; Sheehy NAC 2016) support this as near-term technology (REPORTED).
-- Mk2 Venus harvester load: 1,470 kW process + 122 kW for four tanks = about 1,592 kW, all of it heat. CO2 splitting alone needs about 650 kW at minimum (CALCULATED, enthalpy from memory).
-- With the real-basis Mk2 panel: about 187 panels, 7.7 t at Venus (CALCULATED). With the wing: about 23 wings at Venus, about 43 near Earth or Luna.
-- Hull-mounted panels on the HLT Mk2 could give about 100 kW at 1 AU (rough, CALCULATED): enough for cryocoolers and housekeeping in transit, not for harvesting.
-- The Prototype's listed 130 kW draw (earlier entry: no stated basis) matches 4 wings (137 kW). The 4-panel frame gives only about 12 kW. PROPOSED: the Prototype carries 4 wings.
-
-#### 4. Findings to fix (data)
-1. `pre_player_era_logistics_pipeline.md` L91: Earth-Venus leg 584 h (about 24 days) is labelled a Hohmann placeholder. A real Hohmann leg is about 146 days. It hides the boil-off problem. (CALCULATED)
-2. `heavy_lift_transport_harvester_venus_data.json`: waste_heat 822 kW against 1,470 kW power; project rule says heat equals power. Should be 1,470 (plus tanks). Neither harvester file names its hull.
-3. `heavy_lift_transport_harvester_titan_data.json`: `gas_handling_policy` has no `policy_mode` (Venus has it).
-4. Both harvester fits use plain `lox_tank` and `methane_tank` while the Mk2/Mk3 hulls list `_mk2`/`_mk3` ids. Boil-off notes still say 0.15 % and 0.07 %.
-5. `heavy_lift_transport_mk3_bp.json`: no `cooling_ports` and no `cooling_system` (Mk2 has both), although Mk3 is the advanced-cooling hull.
-6. Mk2 variants still use the old uncorrected `solar_panel` (500 kW / 35 m2) and `compact_solar_panel` (150 kW / 10 m2), about 33 times too strong per kg (from the 2026-12-06 review).
-7. `compact_solar_panel_mk1_bp.json`: `volume_m3` 0.4 against 5 x 2 x 0.08 = 0.8 m3 (CALCULATED); empty reference URLs. `solar_expansion_frame_mk1.json`: empty URL, value 8000 with no currency, frame mass sized as 20 % of 4 x 150 kg panels, and only compact_solar_panel_mk1 is listed as compatible.
-8. Inflatable tanks: `inflatable_cryo_tank_bp.json` is not valid JSON (two // comments, lines 29 and 34); its -196 C minimum cannot hold liquid H2 (-252.9 C); 50,000 kg methane needs 118 m3 against a 96 m3 envelope. `inflatable_pressure_tank_bp.json` lists 30,000 kg in 45 m3 at 10 bar (about 667 kg/m3, impossible as gas). `inflatable_gas_storage_bp.json` lists methane, oxygen and hydrogen as compatible together with CO2 and N2 (mixed fuel and oxidizer), uses a third ports format, and holds only about 0.9 t CO2 or 0.6 t N2 at 10 bar (CALCULATED).
-9. PROPOSED: `inflatable_gas_storage` is the mixed-gas buffer (fits the owner's wording), limited to CO2, N2 and inert or process gases; `inflatable_pressure_tank` is retired or merged into it. A pad hydrogen cryo tank is still missing.
-
-#### 5. Open
-- Need a cryocooler unit (no blueprint exists) and a radiator sizing for the Mk2 hull (about 1,700 to 3,500 m2 for 1.6 MW, CALCULATED, 300 K assumed).
-- Mk2 hull needs a large single-feed power solution or more ports (23 to 43 wings).
-- Liquefaction power per kg is not sourced.
-- Lunar night: arrays give nothing for about 14 days; the Prototype's night keep-alive is still undecided.
-- Owner decisions (a) deploy path, (b) robot dispatch, (c) EscalationService, (d) Prototype flight profile remain open from the 2026-12-12 addendum.
-
 ### 2026-12-13 — HLT Prototype missions_v2 bootstrap → AI Manager handoff
 
 **Status**: OPEN — research complete; implementation not started  
@@ -1282,65 +1235,6 @@ Establish the HLT Prototype demonstrator as a **tracked craft path** from Cape C
 
 **Addendum 2026-12-13 — owner sequence correction**: The earlier wording above ("run missions_v2 / TaskExecutionEngineV2 deploy tasks, then hand control to AIManager::Manager") must not be read as a standalone V2 deployment pass before Manager takeover. Tracy clarified that after HLT landing and named-settlement initialization, the AI Manager takes operational responsibility for directing equipment deployment from settlement inventory and subsequent robot operations. The bootstrap Rake is finite setup/validation and exits. Whether Manager invokes or coordinates TaskExecutionEngineV2, what service bridges the path, and what production runtime continues Manager ticks remain open architecture questions. See the focused draft package at `tasks/backlog/drafts/03-hlt-prototype-launch/bootstrap-and-manager-handoff/README.md`. The Grok capability summary remains source-backed review input for the bootstrap mechanics, not authority to override this owner sequence.
 
-### Addendum 2026-12-13 (b) - Changes after the first 2026-12-13 addendum (Claude review/planning)
-
-Labels: VERIFIED (read in a file) / REPORTED / CALCULATED / ASSUMPTION / PROPOSED. Nothing was written to either repo. This addendum corrects and extends the "Tank family, power and harvester findings" entry above it.
-
-#### 1. Corrections to the first 2026-12-13 addendum
-- **Tank power (replaces section 2 and 3 values):** the Mk2 and Mk3 multi-purpose tanks now draw only their cryocoolers: Mk2 0.5 kW (one `cryocooler_mk1`), Mk3 1.0 kW (two). The carried-over 30 kW baseline had no source and four tanks at 30 kW would exceed a 40 kW reactor. Pumping and compression are charged to the harvester load. Heat equals power (project rule). (PROPOSED)
-- **Wing id:** the wing draft is `craft_solar_wing_mk1`, matching the placeholder already in the Prototype fit. A blueprint `craft_solar_wing_mk1_bp.json` (2026-12-10) already exists in the `power` folder; the draft would replace it. Compare before accepting (existing file not yet seen).
-- **Radiator array:** resized from 800 kW (1,600 m2, 8 t) to 250 kW (500 m2, 2.5 t). The earlier size assumed continuous 1.5 MW; the harvesters actually dip, run on batteries, then recharge in orbit.
-
-#### 2. Operating concept (owner direction, 2026-12-13)
-- Hull blueprints are chassis data (dimensions, ports). Fits and mission-driven equipment belong in the variant operational data (`recommended_fit`).
-- Hull-mounted solar is an option only for craft that never enter an atmosphere (the Prototype). Craft that enter atmospheres (Venus Mk2, Titan Mk3) use stowable wings and radiators, protected during entry.
-- Harvesters dip into the atmosphere, harvest on batteries, return to orbit and recharge; several dips happen while waiting for the launch window. Harvest is incremental, so some onboard gas processing is possible between dips. The Prototype lands once and stays on Luna; its solar frame and compact panels are installed by robots (mission cargo).
-
-#### 3. Drafts delivered since the first addendum (scratchpad)
-- `heavy_lift_transport_harvester_venus_data_DRAFT.json`: hull `heavy_lift_transport_mk2`; 4 `craft_solar_wing_mk1`; 20 `battery_pack_l_mk1` (3,000 kWh); 1 `deployable_radiator_array_mk1`; waste heat 1,470 kW; `harvest_cycle` block (2 h dip, ASSUMPTION).
-- `heavy_lift_transport_harvester_titan_data_DRAFT.json`: hull `heavy_lift_transport_mk3`; no solar; `fission_power_unit_mk1` replaces the RTG; 4 `battery_pack_l_mk1`; 1 radiator array; `policy_mode` added; `harvest_cycle` block.
-- `heavy_lift_transport_prototype_data_DRAFT.json`: wings removed; optional `hull_solar_band_mk1`; sustained power 30 kW (waste heat 30 kW), new field `peak_power_kw` 130 for landing and setup, covered by `battery_pack_l_mk1` (150 kWh, about 1.1 h at 130 kW, CALCULATED).
-- New units (blueprint and data each): `craft_solar_wing_mk1` (21 x 4 m, 34.3 kW, 343 kg), `compact_solar_panel_mk2` (4.1 kW, 41 kg), `hull_solar_band_mk1` (about 15 kW, 1,330 kg), `fission_power_unit_mk1` (40 kW, about 10 t), `cryocooler_mk1` (0.5 kW, about 61 W of cooling at 90 K), `deployable_radiator_array_mk1`.
-
-#### 4. Numbers and sources
-- Fission unit sized after NASA's 40 kWe Fission Surface Power design: about 250 kWth, about 10 t (NTRS 20220004670) (REPORTED). Radiator basis is the owner's `radiator_panel_mk1`: 501 W/m2, 5 kg/m2 (VERIFIED); a plain T^4 calculation at 350 K and emissivity 0.9 gives about 766 W/m2, so 501 is conservative (CALCULATED).
-- Titan at 40 kW runs the 235 kW harvester about 17 % of the time (about 170 kg/h average); four 50 t tanks fill in about 49 days (CALCULATED). Venus recharge of 2,940 kWh takes about 11 h on four wings (CALCULATED).
-- `nuclear_micro_reactor_v1` (NMR-25): 25,000 kW in 22 t is about 1,140 W/kg against about 4 W/kg for the NASA design; waste heat of about 34.5 MW would need about 69,000 m2 of radiators at 501 W/m2. It is a settlement-scale unit, not a craft unit. It has no `real_basis`.
-
-#### 5. Folder structure findings
-- Unit folders `energy` and `power` overlapped. PROPOSED rule: `power` = generate or control; `energy` = store. Duplicate files: `solar_panel_mk1_bp.json` (both folders), `power_controller_bp.json` (two versions), RTG twice (`radioisotope_thermoelectric_generator_mk1` and `rtg_power_unit`). Cleanup task: `tasks/backlog/drafts/02-json-data-review/2026-12-13-MEDIUM-JSON-ENERGY-POWER-FOLDER-CLEANUP.md`.
-- A `thermal` folder exists (only `radiator_panel_mk1`), but `UnitLookupService` has no thermal path (`game_data_paths.rb`, read at `24bc606`; the Rails 8 branch may differ). Cryocooler and radiator drafts use `thermal`.
-
-#### 6. Wiki and data errors still to fix
-- `pre_player_era_logistics_pipeline.md` L91: Earth-Venus leg 584 h. A real Hohmann leg is about 146 days; the 584 is probably the 584-day synodic period with the wrong unit.
-- `heavy_lift_transport_mk3_bp.json`: no `cooling_ports` or `cooling_system` (Mk2 has both); compatible units do not list the reactor, battery or radiator.
-- Inflatable tank blueprints (cryo, gas storage, pressure): see the first 2026-12-13 addendum, section 4, item 8 and 9.
-
-#### 7. Open
-- Mk2 Venus needs 20 battery packs but the hull has 8 unit ports: a larger battery unit or more ports is needed.
-- Liquefaction power per kg is unsourced.
-- Owner decisions from the 2026-12-12 addendum, (a) to (d), remain open.
-
-### Addendum 2026-12-13 (c) - Prototype power under Manager-directed deployment (Claude review/planning)
-
-Labels: VERIFIED (read in a file) / CALCULATED / PROPOSED. Nothing was written to either repo. This addendum corrects one line of addendum (b), section 2.
-
-#### Correction
-Addendum (b) says the Prototype's solar frame and compact panels are "installed by robots (mission cargo)". Under the owner sequence recorded on 2026-12-13 (bootstrap Rake exits after landing, named-settlement initialization and inventory handoff; the AI Manager then directs deployment of the approved equipment from settlement inventory and the robot work), the robots install the frame and panels **under Manager direction after landing**, not as part of a pre-deployment pass. (VERIFIED in the 03-hlt-prototype-launch draft updates of 2026-12-13.)
-
-#### What this means for the Prototype power data (PROPOSED)
-- Between landing and the first completed frame install the craft has no robot-installed power. It runs on `battery_pack_l_mk1` (150 kWh) and, if fitted, the always-on `hull_solar_band_mk1` (about 15 kW, rated).
-- After the install the frame adds about 12 kW (4 panels x 3 kW; CALCULATED). The sustained load of 30 kW in the Prototype draft is therefore only met once both the frame and the hull band produce (about 27 kW; CALCULATED), so the hull band is part of the case for keeping the sustained load near 30 kW.
-- The 150 kWh battery covers the 130 kW landing and setup peak for about 1.1 h (CALCULATED). Whether the Manager's first deployment steps fit inside that window depends on the Manager's task timing and is not modelled in the data.
-- The night keep-alive (0.1 kW, RTG-class, hibernate) is unchanged.
-
-#### Open
-- Whether the hull band stays in the Prototype fit is still an owner decision (hull-mounted solar was described as an option, not a requirement).
-- The Prototype's hull dimensions are not in the data, so the 100 m2 band patch remains a guess.
-- This addendum changes no data file; it corrects the description of when the install happens.
-
-
-
 ### 2026-12-13 — Agent orchestration, subagent capability, and session closeout
 
 **What happened**: Closing the AI Manager runtime entrypoint investigation exposed a stale lifecycle state: the investigation had been completed and committed, but its task remained under `tasks/active/` with `status: active` despite having no running agent session. The task was corrected and pushed in agent-tasks commit `8cf27300`, moving it to `tasks/completed/2026-12/` and setting `status: completed`. This reinforces that `active` should represent work currently owned by an identifiable agent with an ongoing session, not simply work that has not yet been filed away. It also raises an open question about whether Qwen can act as a local planning/orchestration agent by dispatching and supervising Ollama subagents rather than doing all work itself.
@@ -1371,46 +1265,6 @@ Status: FINDING, read-only; extends the 2026-12-05 entry "Market bootstrap / EAP
 
 **Why it matters now:** methane and N2 delivered from the Venus and Titan harvesters are valued at EAP. With current config, methane EAP at Luna is about 101.5 GCC/kg (CALCULATED: 1.5 spot + 100 transport). The Mk2 and Mk3 tank boil-off targets hold under any of the three launch costs.
 
-
-### 2026-12-18 — JSON data cleanup, power units and umbilical hubs (Claude review/planning)
-
-**Status**: OPEN — open items need owner decisions and a ChatGPT review of the placed data.
-
-The live data folder (gitignored) was cleaned on 2026-12-16 to 2026-12-18: 12 duplicate ids resolved, 10 parse failures fixed, 25 broken data links fixed, and new units added (small fission power unit Mk1, umbilical hub Mk1 data, umbilical hub Mk2 as a unit). Final check: 494 files, 0 parse errors, 0 duplicate ids, 0 drafts, 27 links unresolved (old concepts with no data file). Full detail and the open-item list are in `summaries/2026-12-17-CLAUDE-JSON-DATA-CLEANUP-AND-POWER-UNITS-SUMMARY.md`.
-
-Closed on 2026-12-18 (moved to `tasks/completed/2026-12/`): energy and power folder cleanup, apply reviewed power/thermal/tank/fit drafts, radiator panel blueprint and data.
-
-Items needing owner or ChatGPT attention: (1) confirm the updated Prototype data (RTG in the fit, `landed_power_kw` 3.0, PROPOSED) was placed; (2) Prototype hull blueprint needs the RTG added to compatible units (approval needed); (3) the Prototype cargo manifest needs the small fission unit, hub, charging port and radiator; (4) hub Mk1 vs Mk2 relationship and one charging port id are undefined; (5) 27 blueprints have no data file; (6) value problems listed in the summary, section 5, item 9; (7) radiator panel leftovers (`item_produced.id`, empty dimensions and cost).
-
-### Addendum 2026-12-19 — Placed data, satellite and radiator work, wiki wording, new findings (Claude review/planning)
-
-**Status**: OPEN — the findings below need owner decisions, a ChatGPT review of the placed data, or a code/draft task. JSON data is gitignored; the placed files are in the live data folder only. Final check after all placements: 497 files, 0 parse errors, 0 duplicate ids, 0 `_DRAFT.json` leftovers. Backups of every replaced file are under `_to_delete/` in the data folder.
-
-**Resolves items from the 2026-12-18 entry:** (1) the updated Prototype data is placed (v1.9, RTG in the fit, `landed_power_kw` 3.0, PROPOSED); (2) the Prototype hull blueprint v1.8 now lists `hull_solar_band_mk1` and `radioisotope_thermoelectric_generator_mk1` in `compatible_units`; (3) manifest `hlt_prototype_manifest_v2.json` v2.8 now carries the small fission unit (1,500 kg), the small radiator (400 kg), the hub and the charging port; known cargo about 15.3 t of the 50 t. Item (7) radiator panel leftovers is still open.
-
-**Placed 2026-12-19:**
-- Radiator ladder (CALCULATED, basis 501 W/m2): `radiator_array` module data v1.3 (50 kW corrected to 1.0 kW; 2 m2 face), `radiator_panel_mk1` 3.4 kW, new `deployable_radiator_small_mk1` 40 kW / 400 kg / 80 m2, `deployable_radiator_array_mk1` 250 kW / 2,500 kg / 500 m2.
-- Satellites: the stale `generic_satellite` blueprint, `crypto_mining_satellite` fit data and stale `generic_satellite_mk1` fit data were retired. The old `missions/` (v1) files still use the old ids; the owner says they are reference only, so they were not changed. `missions_v2` is the replacement.
-- Mk2 miner: chassis ids aligned with its fits; new `solar_array_mk2` (150 kW / 5,000 kg / 378 m2) and `satellite_battery_mk2` (25 kWh / 125 kg); `gcc_mining_satellite_mk2` resized to 150 kW draw and 150 kW heat (4 x 35 kW computers plus an ASSUMED 10 kW support load) with one 250 kW radiator array; fitted mass about 10.5 t before battery, thrusters, tank and rigs (CALCULATED). The stabilization fit only had two ids fixed and stays legacy.
-- `advanced_computer` blueprint mass and volume now match its data (130.2 kg, 0.09 m3).
-
-**Wiki (galaxyGame, branch `upgrade/rails-8.2`, commit `9dea173c`):** satellite classes (Mk1 to Mk5) are catalog options the AI manager chooses from; a satellite's job comes from its fit, not its Mk number. Mk3 to Mk5 have no assigned roles; a stabilization-capable class, most likely Mk3, is expected later. Stations and anchors manage the rift (owner-confirmed); satellites may support a station. This replaces an earlier wiki bullet that assigned roles to Mk3, Mk4 and Mk5 without owner confirmation.
-
-**Rule (agent-tasks `731b1ad`):** `rules/WEB_AGENT_HANDOFF.md` item 11, delete the prompt when the work is done. Proven once on 2026-12-19; the delete step goes immediately before the report so the report can state its result.
-
-**New findings (data unless noted):**
-1. `solar_panel` blueprint claims 500 kW from a 35 m2 panel (impossible) and its data file path points at a file that does not exist; the fit ids that used it were replaced for the Mk2.
-2. `advanced_computer` blueprint: `required_materials` does not add up to its mass, and `production_data` power is 25 kW against 35 kW in the data.
-3. `basic_ion_thruster_mk1_data.json` and `fuel_tank_s_mk1_data.json` exist with no blueprints. The `_mk2` thruster and tank ids named in the old fits never existed as files.
-4. The Mk2 miner's `gpu_coprocessor_rig` has no files; the 1,000 GCC/hr mining rate has no real basis; the 10 kW support load is an ASSUMPTION.
-5. The stabilization fit is unsized legacy (125 kW draw, 95 kW heat, RTG power). `wormhole_stabilizer`, `wormhole_stabilizer_rig`, `wormhole_stabilizer_components` and `advanced_sensor` have no files. A Mk3 stabilization fit needs that equipment defined first.
-6. The Mk3 to Mk5 drafts list `radiator_array` under `compatible_units`, but it is a module.
-7. `basic_sensor` and `advanced_sensor` are listed as units on the chassis and as modules in the fits; which is correct is not confirmed.
-8. `missions_v2/profiles/hlt_prototype_demonstration_profile_v2.json`: some values look stale: `payload_capacity_kg` is 800 against the 50 t hull and about 15 t manifest, `craft_id` is `hlt_prototype_mk1` (not checked against the hull id), and the description says the mission delivers no power grid while manifest v2.8 delivers a small fission unit and hub. The mission plan it points to was not seen. Needs a draft task (mission data).
-9. Code finding, not data: `templates/craft_operational_data_v1.9.json` notes that the code does not read `chassis_blueprint_id` yet; satellites use a hard-coded `default_blueprint_id`.
-10. Design idea for the AI manager (owner, 2026-12-19): the early AI manager is trained on a catalog of chassis and fit options for the first run up to the point players enter, and later runs may try other options. A "what is this fit for" tag or capability data on each fit would help it choose. Needs a design and code task; not scoped.
-
-**Still open from earlier entries:** mission tasks to deploy the fission unit and radiator (missions_v2 phase files not seen); SMR-500 data to finish the robot power check; whether `craft_solar_wing_mk1` stays in the hull's `compatible_units`; whether installing the solar frame is a robot task; hub Mk1 vs Mk2 relationship; charging port id spelled three ways; `comms_equipment_compact` needs a data file; 27 blueprints have no data file; staging hub BOM asks for 50 `power_controller` units (module vs unit unclear); value problems listed in the 2026-12-18 summary; far-future: the station and anchor fits list no radiators (CALCULATED need of about 20 to 40 of the 250 kW arrays).
 
 ### 2026-12-20 — Atmosphere dust follow-ups (Claude review/planning)
 
@@ -1790,28 +1644,6 @@ The August 21 user design note is now represented in docs/wiki/engineering/mars_
 
 **Status**: OPEN — retain for later project/architecture review. No implementation or task dispatch is authorized by this entry.
 
-### Addendum 2026-12-21 — Demonstrator mission files, generic task design, engine needs, data renames (Claude review/planning)
-
-**Status**: OPEN — code needs for the 2018 laptop, owner decisions for batch 2, and data follow-ups. Data findings are on the 2014 laptop only (gitignored). Final check after today's placements: 496 files, 0 parse errors, 0 duplicate ids, 0 `_DRAFT.json` leftovers
-
-**Code needs (CALCULATED from reading `galaxy_game` on `upgrade/rails-8.2`; nothing was run):**
-1. `TaskExecutionEngineV2#parameterize_task` only replaces `$target_body`, and only inside a task's `steps`. The phase `parameters` block is never passed into a task, and `execute_task` runs `effects` as written. The new generic tasks (`task_deploy_unit`, `task_deploy_power_source`, `task_deploy_radiator`, `task_release_satellite`) use `$unit`, `$count`, `$slot_location`, `$hub`, `$hub_port`, `$source_port`, `$heat_source`, `$heat_port`, `$satellite`, `$carrier`, `$orbit_type`, `$target_body` placeholders. The engine must substitute phase parameters into effects, preconditions and completion criteria. Owner direction: the engine is updated to fit the JSON.
-2. New effect actions are proposed and unknown to the code: `release_satellite`, and `connect_units` with a radiator heat port (`heat_rejection`, PROPOSED). Batch 2 will also need an install-module action (charging ports are modules in hub slots).
-3. No code releases a satellite from a carrying craft (2026-12-07 note, still open). The HLT Prototype variant would become a plain `BaseCraft` (not run).
-4. Task reference resolution in `luna_mission.rake`: `tasks_v2/<name>.json` becomes `tasks/<name>_v2.json`. `phases/initial_hlt_landings_v2.json` writes `tasks_v2/<name>_v2.json`, which would resolve to `<name>_v2_v2.json` and not be found. `power_comms_v2.json` uses names without `_v2` (works) but points at tasks that are not all present. New phase files use the form without `_v2`.
-
-**Data findings:**
-5. Existing generic tasks hard-code units and counts: `task_deploy_car_robots` (2 CAR-300), `task_deploy_comms_equipment` ("Comms Equipment Mk1"), `task_deploy_robot_charging_port` (1 "Robot Charging Port"), `task_deploy_puh_and_ppmu` (always adds a PPMU, which the demonstrator does not carry), `task_deploy_solar_rig` (old Solar Expansion Rig). They are early drafts and are not retargeted one by one.
-6. `phases/gcc_mining_v2.json` says Earth orbit, slot `earth_l1_orbit`, and calls the ISRU stockpile task. The precursor plan's `manifest_ref` points at an old `missions/manifests_v2/..._DRAFT.json` path.
-7. `phase_registry.json` and `task_index/all_tasks.json` do not list the new phases and tasks yet.
-8. The check script does not verify manifest ids. Manifest ids with no file: `surface_prep_unit_mk1` (no blueprint or data under any name) and `comms_relay_mk1`. `comms_equipment_compact` has a blueprint (now in `units/communication`) and no data file; its `required_materials` ids do not match anything in `components/electronics` (not searched elsewhere).
-9. `navigation_unit` is now a unit (new blueprint and data). The HLT hull draft lists it as compatible; the live hull was not checked. The navigation computer L1 data file has the id `navigation_computer_l1_v1_data` while its blueprint id is probably `navigation_computer_l1_v1` (not confirmed).
-10. Six probe fits and the generic probe blueprint now install `long_range_comms_unit_mk2` (5 kW, 40 kg, the old oversized comms device). Whether probes should use a smaller class is open. `cost_calculation_system.json` has its key renamed; whether code reads it by id was not checked.
-11. A stray `car_300_deployment_robot_mk1_bp.json.bak.2026-12-11` sits in the live blueprints folder (harmless, not `.json`). `templates/missions/v2/luna_precursor_mission_plan/` holds another copy of tasks and a registry, not reviewed.
-12. Two laptops: the 2018 laptop still holds manifest v2.3, the old profile and the old `hlt_prototype_*` plan and six tasks. They are not to be copied forward.
-
-**Still open:** batch 2 of the demonstrator mission files; `surface_prep_unit_mk1` design; `comms_equipment_compact` data; precursor mission rework (robots inherited, two crafts, tank farm and storage options); L1 relay before continuous comms; items still open in the 2026-12-19 addendum.
-
 ### 2026-12-21 — RH family operational data consistency (OPEN)
 
 **Scope**: `rh100` … `rh400` craft operational data files
@@ -1919,25 +1751,6 @@ The August 21 user design note is now represented in docs/wiki/engineering/mars_
 **Addendum 2026-12-21**: Equipment-family clarification: RH-100 through RH-400 are bulldozers; RS is a smaller modular craft chassis that may carry optional attachments. The microwave sintering unit is one possible RS attachment, not a defining sintering-craft role. Keep future RS uses open and select them only when justified by gameplay and operational needs.
 
 
-### Addendum 2026-12-22 — RS-100 sintering rover, site construction phase, tank farm gap, HLT variants (Claude review/planning)
-
-**Status**: OPEN — code needs for the 2018 laptop, owner decisions, and data follow-ups. Data findings are on the 2014 laptop only (gitignored). Final check after today's placements: 501 files, 0 parse errors, 0 duplicate ids, 0 `_DRAFT.json` leftovers. The check script does not scan `missions_v2` or verify manifest or phase ids
-
-**Code needs (CALCULATED from reading `galaxy_game` on `upgrade/rails-8.2` earlier; nothing was run):**
-1. New proposed effect actions and a precondition type are unknown to the code: `work_area` (new `task_work_area` with `$robot`, `$operation`, `$area`, `$area_type`, `$result_flag`), `install_module`, `survey_area`, `release_satellite`, `connect_units` on a radiator heat port, and a `status_flag` precondition with an `optional` field. Placeholder substitution from phase parameters is the same open need as the 2026-12-21 addendum item 1.
-2. The RS-100 uses wheels. The earlier note says the code reads only wheels and legs for `mobility_type`. `chassis_blueprint_id` is not read by code (already noted for the RH-100).
-
-**Data findings:**
-3. The precursor plan (`luna_precursor_mission_plan_v2.json`) does not schedule `isru_deployment` or `gas_processing`, so the inflatable tank deployment and shell printing never run. No task prepares the tank-farm ground. `task_print_inflatable_tank_shells_v2` hard-codes "Surface Prep Unit LSPU". The old `deploy_lspu` task and the id `surface_prep_unit_mk1` are obsolete now that the RS-100 exists; the precursor needs a rework (robots and ports inherited from the demonstrator, two crafts, new storage options).
-4. `high_temperature_ceramics` in the microwave blueprint is not confirmed as a real material id (resources has a `processed/ceramic` folder, its contents not listed). Materials `aluminum`, `steel`, `copper` and `electronics` do exist. `battery_pack_l_mk1` mass is unknown. The RS-100 and microwave data use provisional numbers (0.1 m2/h, 8 kW); the unverified lab energy figure of 2 to 3 kWh/kg underlies the check.
-5. The check script should also scan `missions_v2` and verify manifest ids and phase `task_ref` resolution (including the `tasks_v2/<name>.json` to `tasks/<name>_v2.json` rule), because it missed unmatched ids such as `surface_prep_unit_mk1` and `comms_relay_mk1`.
-6. HLT variant review (five live variant data files read 2026-12-21: base, lunar, landing, cargo, landing_cargo): four are near-copies (power 120, 125, 130, 120 kW; reserve thresholds 10 to 12 percent). `landing_cargo` is the odd one: `methane_engine`, no navigation unit or power distribution unit, no `operational_flags`, resources or deployment, plus `cryogenic_storage_unit` x2 and `byproduct_intake_valve`. Fuel balancing names `lunar_tank`, `landing_tank` and `main_tank`, which do not exist (owner confirmed; only lox and methane tanks run the craft, plus storage tanks). Several module ids had no files in the 12-08 review (base, lunar, landing and autonomous control modules, lunar surface system, landing gear system, cargo management system). The early `starship_cargo.json` record already used a `recommended_*` list pattern. The hull blueprint empty mass (163,000 kg) against 85,000 kg in that record is still undecided.
-7. `navigation_unit` (now a unit with blueprint and data; id unchanged) is listed by four live variants. The HLT Prototype fit does not list it yet (not checked live).
-8. Grok's RS-100 README lists as still to do: retarget the manifest (done 2026-12-22) and a NEEDS_REVIEW note on RH-200, RH-300 and RH-400 operational-data inconsistencies (not reviewed here).
-9. Robots in transit: PROPOSED that they launch fully charged, stowed unpowered, and take their first charge at the hub after landing. The craft's ~3 kW load could not charge a 150 kWh battery in transit (about 50 h at full output, CALCULATED). Not yet confirmed by the owner; the inventory-to-active-unit deploy path is still open.
-
-**Still open:** optional solar frame and panels; pad, road and floor sizes (only the 15 m x 25 mm landing disc is provisional); items still open in the 2026-12-19 and 2026-12-21 addenda.
-
 ### 2026-12-23 — RS-100 / microwave unit material ids and alumina-silica liner: review result and open items (Claude review/planning)
 
 **Review result**: The id fix is correct. VERIFIED against the live materials listing and the attached files: `aluminum`, `electronics`, `steel`, `copper` and `alumina` exist; `high_temperature_ceramics` did not and is replaced by 2x `alumina_silica_liner` (component, `blueprints/components/specialized`). The liner file matches `component_blueprint_v1.4`. REPORTED (Tracy, 2026-12-23): `check_json.py` shows 502 files, 0 parse errors, nothing unresolved. The 2026-12-22 entry on this topic is answered by this review and removed. Nothing below is closed until the owner or the code owner says so; remove each item when it is.
@@ -1957,3 +1770,35 @@ The August 21 user design note is now represented in docs/wiki/engineering/mars_
 8. NASA's public records (NTRS 20205010871, 20230014145, the LSIC poster) name no lining material, so the liner is not tied to a real prototype.
 
 **Status**: OPEN. Items 1-4 await the code owner; items 5-8 await the owner.
+
+### 2026-12-23 — Claude open items, consolidated (replaces my addenda of 2026-12-13 (a), (b), (c), 2026-12-18, 2026-12-19, 2026-12-21 and 2026-12-22) (Claude review/planning)
+
+Open items only. History, decisions and placed-file lists are in `summaries/` and git. Labels: VERIFIED / REPORTED / CALCULATED / ASSUMPTION / PROPOSED. Code items were read on `galaxy_game` `upgrade/rails-8.2` or `main`, never run; the owner states the engine will be updated to match the JSON. Remove each item when it is closed.
+
+**Code (for the engine and the 2018 laptop)**
+1. `TaskExecutionEngineV2#parameterize_task` replaces only `$target_body`, and only inside `steps`. Phase `parameters` never reach a task, so the `$placeholder` values in the generic tasks (`task_deploy_unit`, `_deploy_power_source`, `_deploy_radiator`, `_release_satellite`, `_install_module`, `_survey_area`, `_work_area`) are not substituted into effects, preconditions or completion criteria.
+2. Actions unknown to code: `release_satellite`, `connect_units` on a radiator `heat_rejection` port (PROPOSED), `install_module`, `survey_area`, `work_area`, and a `status_flag` precondition with `optional`. No code releases a satellite from a carrying craft.
+3. `luna_mission.rake` turns `tasks_v2/<name>.json` into `tasks/<name>_v2.json`, so `initial_hlt_landings_v2.json` (which writes `tasks_v2/<name>_v2.json`) would look for `<name>_v2_v2.json`.
+4. `mobility_type` reads only wheels and legs. `chassis_blueprint_id` is not read (satellites use a hard-coded `default_blueprint_id`). `UnitLookupService` had no `thermal` path when read at `24bc606` (status on the Rails 8 branch unknown).
+5. The inventory-to-active-unit deploy path is still open (see the 2026-12-11 entry).
+
+**Mission and craft data**
+6. The Luna precursor plan does not schedule `isru_deployment` or `gas_processing`, so tank deployment and shell printing never run. No task prepares tank-farm ground. `task_print_inflatable_tank_shells_v2` hard-codes "Surface Prep Unit LSPU". `deploy_lspu` is obsolete now that the RS-100 exists. The precursor needs a rework: robots and charging ports inherited from the demonstrator, two crafts, new storage options.
+7. Early generic tasks hard-code units and counts (`task_deploy_car_robots`, `task_deploy_comms_equipment`, `task_deploy_robot_charging_port`, `task_deploy_puh_and_ppmu`, `task_deploy_solar_rig`). `phases/gcc_mining_v2.json` uses `earth_l1_orbit` and an old `manifest_ref` path. Continuous comms coverage needs an L1 relay or L1 stations. `templates/missions/v2/luna_precursor_mission_plan/` is an unreviewed second copy.
+8. Five HLT variant data files (base, lunar, landing, cargo, landing_cargo) need a review. `landing_cargo` differs (methane engine, no navigation unit or power distribution unit, no flags or resources). Fuel-balance names `lunar_tank`, `landing_tank`, `main_tank` do not exist (owner confirmed). Several module ids have no files (base, lunar, landing and autonomous control modules, lunar surface system, landing gear system, cargo management system). Hull blueprint empty mass 163,000 kg against 85,000 kg in the early record is undecided.
+9. `navigation_unit` is not in the HLT Prototype fit and the live hull was not checked. The navigation computer L1 data id (`navigation_computer_l1_v1_data`) may not match its blueprint id (not confirmed). Whether probes should keep the 5 kW `long_range_comms_unit_mk2` or use a smaller class is open.
+10. `check_json.py` does not scan `missions_v2` or verify manifest ids and phase `task_ref` resolution (it missed `surface_prep_unit_mk1` and `comms_relay_mk1`). Stray `car_300_deployment_robot_mk1_bp.json.bak.2026-12-11` in live blueprints.
+
+**Status not verified against live data (check each, then remove or keep)**
+11. From 2026-12-13: harvester waste heat 822 kW against 1,470 kW; Titan harvester `policy_mode`; harvester fits using plain `lox_tank`/`methane_tank`; Mk3 hull without cooling ports; Mk2 variants still using the old `solar_panel`/`compact_solar_panel`; `compact_solar_panel_mk1` volume and empty URLs; `solar_expansion_frame_mk1` value and compatibility; the three inflatable tank blueprints (`inflatable_cryo_tank_bp.json` invalid JSON and -196 C minimum, `inflatable_pressure_tank_bp.json` 667 kg/m3, `inflatable_gas_storage_bp.json` mixed fuel and oxidizer); wiki `pre_player_era_logistics_pipeline.md` L91 (Earth-Venus 584 h against about 146 days).
+12. From 2026-12-18 and 2026-12-19: hub Mk1 versus Mk2 relationship; charging port id spelled three ways; 27 blueprints with no data file; `solar_panel` blueprint (500 kW from 35 m2, broken data path); `advanced_computer` materials and power; `basic_ion_thruster_mk1_data.json` and `fuel_tank_s_mk1_data.json` with no blueprints; `gpu_coprocessor_rig` with no files and a 1,000 GCC/hr rate with no basis; stabilization fit unsized and `wormhole_stabilizer*`/`advanced_sensor` with no files; `radiator_array` listed as a unit though it is a module; `basic_sensor`/`advanced_sensor` unit-versus-module; `hlt_prototype_demonstration_profile_v2.json` `payload_capacity_kg` 800 and `craft_id` unchecked; radiator panel leftovers (`item_produced.id`, empty dimensions and cost).
+13. Owner decisions from the 2026-12-12 addendum, (a) deploy path, (b) robot dispatch, (c) EscalationService, (d) Prototype flight profile; staging hub BOM asking for 50 `power_controller` units (module or unit).
+
+**Design and numbers (owner)**
+14. Optional solar frame and panels: is installing the frame a robot task? Does the Prototype keep `hull_solar_band_mk1`? Prototype hull dimensions are not in the data.
+15. Sizes for the pad, roads, tank-farm pad and lava-tube floor are open; only the 15 m disc x 25 mm landing pad is provisional (timing of HLT Mk1 launch undecided; resupply about every 6 months is the owner intent). `battery_pack_l_mk1` mass is unknown.
+16. Robots in transit: confirmed for Luna (launch charged, stowed unpowered). Destinations further away probably need powered or trickle-charged robots; not designed.
+17. Mk2 Venus harvester needs 20 battery packs but the hull has 8 unit ports; no cryocooler-class radiator sizing for Mk2 (about 1,700 to 3,500 m2, CALCULATED); liquefaction power per kg is unsourced; lunar-night keep-alive undecided.
+18. Design idea (owner, 2026-12-19): the AI manager needs a "what is this fit for" tag or capability data on each chassis and fit; not scoped.
+
+**Status**: OPEN. Items 1-5 await the code owner; 6-10 and 14-18 the owner; 11-13 need a check against the live data first.
