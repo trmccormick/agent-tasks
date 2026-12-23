@@ -75,87 +75,73 @@ Everything else (details, gotchas, acceptance criteria, implementation steps) is
 
 Upgrade Ruby runtime from 3.3.0.preview2 to 3.4.13 in `hydra-storer` on a new `develop` branch (created from `rails_7_fcrepo_6_solr_9`) to address critical Ruby security vulnerability.
 
-**Current state:**
-- Ruby: 3.3.0.preview2 (VULNERABLE)
-- Current branch: rails_7_fcrepo_6_solr_9
-- Missing gems: mutex_m, base64 (required for Ruby 3.4+)
-- Reference implementation: hydra-wvcp (3.4.13, all gems correct)
-- Related completed work: hydra-usswv, hydra-orcid already at 3.4.13
+**This is the 7th of 8 WVU Hydra sites to be updated. The pattern is proven:**
+- hydra-wvcp ✅ 3.4.13
+- hydra_strother ✅ 3.4.13
+- hydra-orcid ✅ 3.4.13
+- hydra_folklife ✅ 3.4.13
+- hydra-usswv ✅ 3.4.13
+- hydra-pec ✅ 3.4.13
+- hydra_acda_portal_public ✅ 3.3.14
+- **hydra-storer** ← this task (3.3.0.preview2 → 3.4.13)
 
-**Storer is a Fedora/metadata repository focused on institutional data storage.** It follows the standard Hydra Head architecture with Dublin Core metadata, Fedora backend, and Solr indexing.
+**Reference implementation:** `/Users/tam0013/Documents/git/hydra-usswv/` (3.4.13, all Docker/Gemfile changes already proven)
 
-## Acceptance Criteria
+## REQUIRED CHANGES — Apply All Four Steps Below
 
-✅ New `develop` branch created from `rails_7_fcrepo_6_solr_9`  
-✅ Ruby version upgraded to 3.4.13 in Gemfile  
-✅ mutex_m and base64 gems added to Gemfile  
-✅ Dockerfile and Dockerfile.dev updated to Ruby 3.4.13 (match hydra-usswv pattern)  
-✅ Gemfile.lock regenerated and committed  
-✅ Docker build succeeds without errors  
-✅ All services (Fedora, Solr, app, db) start and report healthy status  
-✅ Application responds with 200 OK on catalog endpoint  
-✅ Changes committed and pushed to `develop` branch  
-
-## Implementation Steps
-
-### 0. Branch workflow - Create develop from rails_7_fcrepo_6_solr_9
+### STEP 1: Create develop branch from rails_7_fcrepo_6_solr_9
 ```bash
 cd /path/to/hydra-storer
-
-# Verify current state
-git branch -a | grep rails_7_fcrepo_6_solr_9
-
-# Check out rails_7_fcrepo_6_solr_9 and pull latest
 git checkout rails_7_fcrepo_6_solr_9
 git pull origin rails_7_fcrepo_6_solr_9
-
-# Create new develop branch from rails_7_fcrepo_6_solr_9
 git checkout -b develop
-
-# Verify you're on develop
-git branch
-# Should show: * develop
-
-# Push develop to origin
 git push -u origin develop
 ```
 
-### 1. Update Gemfile
-- Change `ruby '3.3.0.preview2'` → `ruby '3.4.13'`
-- Add `gem 'mutex_m'` and `gem 'base64'` near other system gems (after line ~18-20, same location as hydra-usswv)
-- Reference: `/Users/tam0013/Documents/git/hydra-usswv/hydra/Gemfile` lines 1-20
+### STEP 2: Update Gemfile — Exact Changes Required
+```bash
+cd /path/to/hydra-storer/hydra
+# Edit Gemfile:
+#   Line 3: change ruby '3.3.0.preview2' → ruby '3.4.13'
+#   After line ~18-20 (with other system gems), add:
+#     gem 'mutex_m'
+#     gem 'base64'
+```
 
-### 2. Update Dockerfile and Dockerfile.dev
-- Change base image: `FROM ruby:3.3.0.preview2` → `FROM ruby:3.4.13`
-- Ensure all system dependencies match hydra-usswv's pattern (gnupg2, libyaml-dev, pkg-config, libxml2-dev, libxslt-dev, libffi-dev, zlib1g-dev, liblzma-dev, libgmp-dev)
-- Verify JEMALLOC configuration matches hydra-usswv
-- Reference: `/Users/tam0013/Documents/git/hydra-usswv/Dockerfile`
+**Reference:** `/Users/tam0013/Documents/git/hydra-usswv/hydra/Gemfile` lines 1-25
 
-### 3. Regenerate Gemfile.lock
+### STEP 3: Update Dockerfiles — Copy Pattern from hydra-usswv
+**Two files to update:**
+1. `Dockerfile`
+2. `Dockerfile.dev`
+
+**Changes in both files:**
+- Line 1 (FROM): Change `FROM ruby:3.3.0.preview2` → `FROM ruby:3.4.13`
+- RUN apt-get install line: Ensure it includes these system dependencies (copy from hydra-usswv if missing):
+  ```
+  gnupg2 libyaml-dev pkg-config libxml2-dev libxslt-dev libffi-dev zlib1g-dev liblzma-dev libgmp-dev
+  ```
+- JEMALLOC section: Verify it matches hydra-usswv pattern (copy if needed)
+
+**Reference:** `/Users/tam0013/Documents/git/hydra-usswv/Dockerfile` (entire file)
+
+### STEP 4: Regenerate Gemfile.lock and Test
 ```bash
 cd /path/to/hydra-storer/hydra
 bundle update
-# or if that fails: bundle install --redownload
-```
 
-### 4. Test Docker build
-```bash
+# Test Docker build
 cd /path/to/hydra-storer
 docker-compose build
 docker-compose up -d
-# Wait 30-60 seconds for services to initialize
-docker-compose ps  # Verify all services healthy
-curl -s http://localhost:3000/ | head -20  # Verify 200 OK response
+sleep 30
+docker-compose ps  # All services should report healthy
+curl -s http://localhost:3000/ | head -20  # Should return 200 OK
 ```
 
-### 5. Commit and push to develop
+### STEP 5: Commit and Push to develop
 ```bash
 cd /path/to/hydra-storer
-
-# Verify you're on develop branch
-git branch
-# Should show: * develop
-
 git add hydra/Gemfile hydra/Gemfile.lock Dockerfile Dockerfile.dev
 git commit -m "Ruby 3.3.0.preview2 → 3.4.13: add mutex_m, base64 gems; update Docker dependencies
 
@@ -164,34 +150,36 @@ git commit -m "Ruby 3.3.0.preview2 → 3.4.13: add mutex_m, base64 gems; update 
 - Updated Dockerfile/Dockerfile.dev with necessary system dependencies
 - Regenerated Gemfile.lock with updated dependencies"
 
-# Push to develop branch (created in Step 0)
 git push origin develop
 ```
 
-## Gotchas & Notes
+## Acceptance Criteria (All Required)
 
-- **Branch creation:** You MUST create `develop` as a new branch from `rails_7_fcrepo_6_solr_9`, not checkout an existing develop. Use `git checkout -b develop` to create it fresh.
-- **Preview version warning:** 3.3.0.preview2 is a release candidate, not stable. This upgrade to 3.4.13 is mandatory.
-- **Gemfile.lock:** May be large (200+ gems). Do not edit manually; let bundler regenerate it.
-- **Bundle failures:** If `bundle install` fails, try `bundle update` to resolve transitive dependencies.
-- **Docker build time:** Initial build takes 5-10 minutes; subsequent builds are faster if layers are cached.
-- **Services startup:** Fedora and Solr typically take 20-30 seconds to initialize. If `docker-compose ps` shows services starting, wait and retry rather than failing immediately.
+✅ New `develop` branch created from `rails_7_fcrepo_6_solr_9`  
+✅ Ruby version: `ruby '3.4.13'` in Gemfile  
+✅ Gemfile includes: `gem 'mutex_m'` and `gem 'base64'`  
+✅ Dockerfile and Dockerfile.dev: base image `ruby:3.4.13`, system dependencies present, JEMALLOC configured  
+✅ Gemfile.lock regenerated (no manual edits)  
+✅ Docker build succeeds without errors  
+✅ All services healthy: `docker-compose ps` shows all running  
+✅ 200 OK response from http://localhost:3000/  
+✅ All changes committed and pushed to `develop` branch  
+
+## Potential Additional Issues (Monitor But Not Required)
+
+Based on ORCID implementation (Dec 22), watch for:
+
+1. **Parameter error during bundle/startup**: If you see `ArgumentError: unknown keyword: quirks_mode`, it means Gemfile.lock resolved incorrectly. Run `bundle update` to force clean resolution.
+
+2. **ActiveFedora branch reference**: Check `hydra/Gemfile` for ActiveFedora source. If it points to a deleted upstream branch, switch to `wvulibraries/active_fedora` fork (same as other sites use).
+
+3. **Navigation template errors**: If Rails startup fails with template render errors, minor updates to `app/views/shared/_navigation.html.erb` may be needed.
+
+**Most likely:** These will not appear. The 6 prior successful upgrades followed this exact pattern. Report any issues with full error traces in your closeout handoff.
 
 ## References
 
-- Working baseline: `/Users/tam0013/Documents/git/hydra-usswv/` (3.4.13, all gems correct, Docker fully configured)
-- Ruby 3.4 migration guide: https://ruby-doc.org/3.4.0/
-- Mutex_m and base64 (std-lib removal in 3.4): https://github.com/ruby/ruby/commit/d9f4b1d6c8
-
-## Additional Gotchas from ORCID Implementation
-
-The ORCID Ruby 3.4.13 upgrade (completed Dec 22) encountered these additional issues beyond basic Ruby/gem updates:
-
-1. **Quirks Mode Parameter Error**: Rails SearchBar component in newer versions broke backward compatibility with Blacklight 7.39.0's `render_search_bar` helper (passes specific parameters, not all). Fixed by ensuring Gemfile.lock resolved to compatible versions (rails-dom-testing 2.2.0, loofah 2.22.0).
-
-2. **ActiveFedora Branch Reference**: ORCID was pointing to a deleted upstream samvera branch (`fedora6-cjcolvar-rebase`). Fixed by switching to `wvulibraries/active_fedora` fork at commit `9b5352009407a6254b9e3db408d2c9554efeaf55` (same as other WVU Hydra sites use).
-
-3. **Navigation Template Issue**: ORCID's `app/views/shared/_navigation.html.erb` required minor updates for Rails 7 compatibility.
-
-**For storer**: Monitor for similar issues. If `bundle install` or Docker startup fails with parameter errors, check if Gemfile.lock needs regeneration to resolve transitive dependencies correctly (don't edit manually). If tests show navigation or SearchBar rendering issues, verify Blacklight compatibility with active Rails/gem versions.
-
+- **Working baseline:** `/Users/tam0013/Documents/git/hydra-usswv/hydra/Gemfile` and `/Users/tam0013/Documents/git/hydra-usswv/Dockerfile` (use as copy reference)
+- **ORCID notes:** `/Users/tam0013/Documents/git/hydra-orcid/docs/changes/2026-12-orcid-runtime-alignment.md` (reference implementation document)
+- **Ruby 3.4 migration guide:** https://ruby-doc.org/3.4.0/
+- **Mutex_m and base64 (std-lib removal in 3.4):** https://github.com/ruby/ruby/commit/d9f4b1d6c8
