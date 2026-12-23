@@ -73,11 +73,11 @@ Everything else (details, gotchas, acceptance criteria, implementation steps) is
 
 ## Objective
 
-Upgrade Ruby runtime from 3.3.0.preview2 to 3.4.13 in `hydra-storer` on the `rails_7_fcrepo_6_solr_9` branch to address critical Ruby security vulnerability.
+Upgrade Ruby runtime from 3.3.0.preview2 to 3.4.13 in `hydra-storer` on a new `develop` branch (created from `rails_7_fcrepo_6_solr_9`) to address critical Ruby security vulnerability.
 
 **Current state:**
 - Ruby: 3.3.0.preview2 (VULNERABLE)
-- Branch: rails_7_fcrepo_6_solr_9
+- Current branch: rails_7_fcrepo_6_solr_9
 - Missing gems: mutex_m, base64 (required for Ruby 3.4+)
 - Reference implementation: hydra-wvcp (3.4.13, all gems correct)
 - Related completed work: hydra-usswv, hydra-orcid already at 3.4.13
@@ -86,6 +86,7 @@ Upgrade Ruby runtime from 3.3.0.preview2 to 3.4.13 in `hydra-storer` on the `rai
 
 ## Acceptance Criteria
 
+✅ New `develop` branch created from `rails_7_fcrepo_6_solr_9`  
 ✅ Ruby version upgraded to 3.4.13 in Gemfile  
 ✅ mutex_m and base64 gems added to Gemfile  
 ✅ Dockerfile and Dockerfile.dev updated to Ruby 3.4.13 (match hydra-usswv pattern)  
@@ -93,9 +94,31 @@ Upgrade Ruby runtime from 3.3.0.preview2 to 3.4.13 in `hydra-storer` on the `rai
 ✅ Docker build succeeds without errors  
 ✅ All services (Fedora, Solr, app, db) start and report healthy status  
 ✅ Application responds with 200 OK on catalog endpoint  
-✅ Changes committed and pushed to rails_7_fcrepo_6_solr_9 branch  
+✅ Changes committed and pushed to `develop` branch  
 
 ## Implementation Steps
+
+### 0. Branch workflow - Create develop from rails_7_fcrepo_6_solr_9
+```bash
+cd /path/to/hydra-storer
+
+# Verify current state
+git branch -a | grep rails_7_fcrepo_6_solr_9
+
+# Check out rails_7_fcrepo_6_solr_9 and pull latest
+git checkout rails_7_fcrepo_6_solr_9
+git pull origin rails_7_fcrepo_6_solr_9
+
+# Create new develop branch from rails_7_fcrepo_6_solr_9
+git checkout -b develop
+
+# Verify you're on develop
+git branch
+# Should show: * develop
+
+# Push develop to origin
+git push -u origin develop
+```
 
 ### 1. Update Gemfile
 - Change `ruby '3.3.0.preview2'` → `ruby '3.4.13'`
@@ -125,9 +148,14 @@ docker-compose ps  # Verify all services healthy
 curl -s http://localhost:3000/ | head -20  # Verify 200 OK response
 ```
 
-### 5. Commit and push
+### 5. Commit and push to develop
 ```bash
 cd /path/to/hydra-storer
+
+# Verify you're on develop branch
+git branch
+# Should show: * develop
+
 git add hydra/Gemfile hydra/Gemfile.lock Dockerfile Dockerfile.dev
 git commit -m "Ruby 3.3.0.preview2 → 3.4.13: add mutex_m, base64 gems; update Docker dependencies
 
@@ -135,11 +163,14 @@ git commit -m "Ruby 3.3.0.preview2 → 3.4.13: add mutex_m, base64 gems; update 
 - Added mutex_m and base64 gems (required for Ruby 3.4+)
 - Updated Dockerfile/Dockerfile.dev with necessary system dependencies
 - Regenerated Gemfile.lock with updated dependencies"
-git push origin rails_7_fcrepo_6_solr_9
+
+# Push to develop branch (created in Step 0)
+git push origin develop
 ```
 
 ## Gotchas & Notes
 
+- **Branch creation:** You MUST create `develop` as a new branch from `rails_7_fcrepo_6_solr_9`, not checkout an existing develop. Use `git checkout -b develop` to create it fresh.
 - **Preview version warning:** 3.3.0.preview2 is a release candidate, not stable. This upgrade to 3.4.13 is mandatory.
 - **Gemfile.lock:** May be large (200+ gems). Do not edit manually; let bundler regenerate it.
 - **Bundle failures:** If `bundle install` fails, try `bundle update` to resolve transitive dependencies.
