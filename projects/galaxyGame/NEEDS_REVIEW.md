@@ -1938,12 +1938,22 @@ The August 21 user design note is now represented in docs/wiki/engineering/mars_
 
 **Still open:** optional solar frame and panels; pad, road and floor sizes (only the 15 m x 25 mm landing disc is provisional); items still open in the 2026-12-19 and 2026-12-21 addenda.
 
-### 2026-12-22 — RS-100 / microwave unit material ids and alumina-silica liner
+### 2026-12-23 — RS-100 / microwave unit material ids and alumina-silica liner: review result and open items (Claude review/planning)
 
-**What happened**: First-draft RS-100 chassis and microwave sintering unit used a non-existent material id (`high_temperature_ceramics`). Live catalog check confirmed the gap. New live material `silica` (raw/geological/mineral) and new component `alumina_silica_liner` (blueprints/components/specialized) were added. Microwave unit required_materials now lists 2× `alumina_silica_liner` instead of the old ceramics id. RS-100 chassis materials already used live ids only.
+**Review result**: The id fix is correct. VERIFIED against the live materials listing and the attached files: `aluminum`, `electronics`, `steel`, `copper` and `alumina` exist; `high_temperature_ceramics` did not and is replaced by 2x `alumina_silica_liner` (component, `blueprints/components/specialized`). The liner file matches `component_blueprint_v1.4`. REPORTED (Tracy, 2026-12-23): `check_json.py` shows 502 files, 0 parse errors, nothing unresolved. The 2026-12-22 entry on this topic is answered by this review and removed. Nothing below is closed until the owner or the code owner says so; remove each item when it is.
 
-**What I already checked**: material_ids.txt listing; silica only existed in old-json-data; unit blueprints may list finished components (see planetary_i_beam_printing_unit); alumina already live under processed/ceramic.
+**Open, code (CALCULATED from reading origin/main, nothing run; owner states the engine will be updated to match the JSON)**:
+1. `manufacturing/cost_calculator.rb`: every `required_materials` key needs a price in the EAP hash from `Tier1PriceModeler`, which reads a material file's `pricing` block, then config, then rarity. A component blueprint has no `pricing` block, so the liner has no price source; a missing price makes the COGS infinite. The code also multiplies `amount` by a per-kg price, so `2` with `unit: "unit"` is priced as 2 kg, not 56 kg.
+2. `manufacturing/assembly_service.rb` `check_material_availability`: matches inventory items by `name` and ignores `unit`. A component works only if an inventory item is named exactly `alumina_silica_liner`.
+3. `models/blueprint.rb` (lines 15-16) reads `amount` only and ignores `unit`.
 
-**What needs a second opinion**: None required for the id fix. Remaining open items (pad size / sintering rate, power numbers, manifest retarget) stay for later design decisions.
+**Open, convention (owner and code owner)**:
+4. Materials should be raw; finished things should be items or components. Several blueprints list both in one assembly list (`electronics` is a component counted in kg; the unit now counts a component in units). Decide the rule, then review how code resolves each kind. Grok's entry cited `planetary_i_beam_printing_unit` as a precedent for listing components; REPORTED, not checked.
 
-**Status**: OPEN (documentation only — fix already applied in the draft files)
+**Open, data (owner decisions)**:
+5. `alumina_silica_liner` requires Surface Harvesting Technology although it is made on Earth. Keep as a gate or clear it?
+6. Liner waste is 5 percent (1.5 kg) but 2 kg is lost between 30 kg in and 28 kg out (efficiency 0.93); one number should change.
+7. Liner production time (12 h), efficiency, quality scores and the 60:40 alumina:silica ratio carry no ASSUMPTION label; the ratio is unverified. The liner is dense (about 2.3 g/cm3), not fiber.
+8. NASA's public records (NTRS 20205010871, 20230014145, the LSIC poster) name no lining material, so the liner is not tied to a real prototype.
+
+**Status**: OPEN. Items 1-4 await the code owner; items 5-8 await the owner.
