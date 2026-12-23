@@ -21,12 +21,13 @@
 
 Latest refs from the remote audit:
 
-- `main`: `20a5e4faef4abe601d0c0729479885178139ce6d`
-- `develop`: `23c25464508df8f3ece4ff75ad5f37b628483acc`
+- `main`: `137b17a6ab45ee8dbc18d24f81248082d5d64655` (refreshed 2026-12-22)
+- `develop`: `23c25464508df8f3ece4ff75ad5f37b628483acc` (unchanged at refresh)
+- `fix/factory-before-build`: `f71ba79563f070bd8c23cc4ec1fc2174f1674d16` (new branch; review pending)
 - `rails7-deprecated`: exists; preserve.
 - `test/recover-marketplace-npc-matching-coverage`: open PR #6; preserve pending validation/review.
 
-At the time of the audit, `develop` was two commits behind `main` and had no unique commits relative to it. A fast-forward is a possible later alignment action, but it has **not** been performed.
+At the initial audit, `develop` was two commits behind `main`. A later remote refresh on 2026-12-22 shows it is now **four commits behind `main`**, with zero commits ahead and no changed-file divergence in the compare result. A fast-forward is a possible later alignment action, but it has **not** been performed. The new `fix/factory-before-build` branch is based on `develop`, six commits ahead of it, and four commits behind current `main`; it has not yet received the same full content-reconciliation review as the older branches.
 
 Remote GitHub state is not a substitute for checking local clones, worktrees, and uncommitted changes.
 
@@ -37,7 +38,8 @@ The remote inventory contained 17 branches:
 | Branch | Current review status | Content / disposition notes |
 |---|---|---|
 | `main` | Canonical | Active Rails 8 branch; preserve. |
-| `develop` | **Baseline checked — alignment pending** | Fresh comparison confirms zero commits ahead and two behind `main`; no changed-file divergence. A fast-forward is possible but has not been performed and remains a separate user-approved operation. |
+| `develop` | **Baseline checked — alignment pending** | Refreshed comparison confirms zero commits ahead and four behind current `main`; no changed-file divergence. A fast-forward is possible but has not been performed and remains a separate user-approved operation. |
+| `fix/factory-before-build` | **New branch — review pending; preserve** | Remote comparison against `develop` shows six commits ahead and zero behind, with ten changed paths (five application files and five spec/factory files). The six-commit sequence begins with `Fix nil errors from before(:build) in planet factories` and includes targeted fixes to Map Studio size averaging, Brown Dwarf properties, terrestrial-planet name validation, mission-planner parameters, an Item spec fixture, `ResourcePlanner#prioritize_oxygen_refill` visibility, a NetworkOptimizer fixture, and a final extra-line adjustment. This is active RSpec-fix work; no file-level content reconciliation or runtime validation is implied by the branch comparison. It is four commits behind current `main`, because `main` has advanced independently. Preserve; do not merge or delete. |
 | `rails7-deprecated` | **Preserve — intentional historical baseline** | Fresh comparison confirms a separate, diverged history (247 commits ahead and 42 behind `main`), with the expected older Rails 7-era source/docs. It is not a cleanup/deletion candidate; do not merge its application code into Rails 8 `main`. |
 | `test/recover-marketplace-npc-matching-coverage` | **Reviewed — tests-only; PR #6 validation pending** | One commit ahead, zero behind, and one changed file: `galaxy_game/spec/models/market/marketplace_spec.rb` (+58/-13). The tests cover synthetic NPC order attributes, 1,000-unit cap, zero/nil bid handling, buy-side no-match, and enum-backed sell matching. PR #6 is open; source-level review is complete, but focused Docker RSpec has not been run. Preserve until validation/review and user decision. |
 | `chore/remove-application-needs-review-register` | **Reviewed — content reconciled** | Its sole change deleted `docs/wiki/NEEDS_REVIEW.md`. PR #3 is merged; deletion is reflected in current history. No code or documentation needs moving. Do not delete branch yet. |
@@ -223,7 +225,18 @@ This clarification supersedes any overly broad reading of the earlier note that 
 1. Decide whether to transplant the 2026-11-22 Worldhouse harvest/provenance entry from `docs/worldhouse-settlement-gameplay-intent` into current `docs/wiki/migration_log.md`, updating the canonical page path.
 2. Conduct a substantive tax/fee design review around the owner's current candidate mechanics: sales tax (% of market transaction value), market listing fee (% of listing value), lease/port charge for player-owned assets kept connected to a port, and reprocessing/refining fee (% of material value processed). Treat personal income tax as optional and, if considered at all, potentially limited to a player's designated home location; it is not a core candidate. Clarify who sets and receives each charge (colony, settlement/AI Manager, corporation), valuation, timing/recurrence, exemptions, and economic effects. Use real-world tax/service models as references, not templates; do not copy EVE's PLEX schedule or rates. Review existing references in `docs/GUARDRAILS.md` and `docs/wiki_reorganization/economy/05-launch-and-operational-fees.md` in that context; do not edit GalaxyGame documentation until separately authorized.
 3. Complete focused Docker RSpec validation for open PR #6 (`test/recover-marketplace-npc-matching-coverage`) before any merge decision.
-4. Keep `rails7-deprecated` as the preserved Rails 7 baseline and `original-incomplete-java-version` as permanently protected historical Java-era provenance. `develop` is two commits behind `main`; fast-forward alignment is separate and has not been performed.
+4. Keep `rails7-deprecated` as the preserved Rails 7 baseline and `original-incomplete-java-version` as permanently protected historical Java-era provenance. `develop` is four commits behind current `main`; fast-forward alignment is separate and has not been performed. The newly observed `fix/factory-before-build` branch is six commits ahead of `develop` and four behind `main`; its content review is pending.
 5. Only after the remaining disposition decisions, discuss other branch retirement candidates. Before any deletion, verify local clone/worktree/uncommitted state and obtain explicit user approval. No GalaxyGame branch has been deleted, merged, or renamed during this audit.
 
 Update this file after each branch review with evidence, exact content disposition, unresolved questions, and any proposed next action. Do not convert a candidate into a deletion decision merely because it is behind or has no unique commits.
+
+
+## Remote refresh — 2026-12-22 (after initial branch inventory)
+
+A fresh GitHub read found **18 remote branches**, one more than the original 17-branch inventory. The additional branch is `fix/factory-before-build` (`f71ba79563f070bd8c23cc4ec1fc2174f1674d16`). Its current tip is six commits ahead of `develop` (`23c25464508df8f3ece4ff75ad5f37b628483acc`) and zero behind `develop`; comparison with current `main` (`137b17a6ab45ee8dbc18d24f81248082d5d64655`) shows six commits ahead and four behind. The branch contains ten changed paths relative to `develop`: five application files and five spec/factory files. Its commit sequence addresses the planet-factory `before(:build)` nil errors and several RSpec failures/fixtures, plus related application fixes. This is active work and is **not** a cleanup candidate. Full file-by-file reconciliation and runtime validation are still pending; do not infer either from the commit list or compare summary.
+
+The same refresh shows `develop` is now four commits behind `main` (zero ahead; compare reports no changed-file divergence). The previous two-commit figure was accurate for the earlier snapshot but is stale. No branch was changed, merged, renamed, or deleted during this refresh.
+
+PR #6 (`test/recover-marketplace-npc-matching-coverage`) remains open and unchanged, with the same one-file tests-only scope and validation request. A fresh comparison against current `main` shows its head is one commit ahead and two behind; keep it separate from `fix/factory-before-build` and preserve it pending focused Docker RSpec validation/review.
+
+The refreshed remote branch inventory still includes the protected historical branches `rails7-deprecated` and `original-incomplete-java-version`. The original audit rows remain historical findings; re-check any branch head or PR state before a later disposition decision. GitHub cannot establish local clone/worktree/uncommitted state.
