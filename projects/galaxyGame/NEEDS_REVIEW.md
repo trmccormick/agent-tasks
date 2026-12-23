@@ -1937,3 +1937,13 @@ The August 21 user design note is now represented in docs/wiki/engineering/mars_
 9. Robots in transit: PROPOSED that they launch fully charged, stowed unpowered, and take their first charge at the hub after landing. The craft's ~3 kW load could not charge a 150 kWh battery in transit (about 50 h at full output, CALCULATED). Not yet confirmed by the owner; the inventory-to-active-unit deploy path is still open.
 
 **Still open:** optional solar frame and panels; pad, road and floor sizes (only the 15 m x 25 mm landing disc is provisional); items still open in the 2026-12-19 and 2026-12-21 addenda.
+
+### 2026-12-22 — RS-100 / microwave unit material ids and alumina-silica liner
+
+**What happened**: First-draft RS-100 chassis and microwave sintering unit used a non-existent material id (`high_temperature_ceramics`). Live catalog check confirmed the gap. New live material `silica` (raw/geological/mineral) and new component `alumina_silica_liner` (blueprints/components/specialized) were added. Microwave unit required_materials now lists 2× `alumina_silica_liner` instead of the old ceramics id. RS-100 chassis materials already used live ids only.
+
+**What I already checked**: material_ids.txt listing; silica only existed in old-json-data; unit blueprints may list finished components (see planetary_i_beam_printing_unit); alumina already live under processed/ceramic.
+
+**What needs a second opinion**: None required for the id fix. Remaining open items (pad size / sintering rate, power numbers, manifest retarget) stay for later design decisions.
+
+**Status**: OPEN (documentation only — fix already applied in the draft files)
