@@ -134,7 +134,7 @@ After review agent has returned assessment:
 ---
 
 # TASK: Demonstrator Rake runs the mission plan and reports real failures
-**Status**: BACKLOG
+**Status**: DRAFT
 **Priority**: HIGH
 **Type**: bug-fix
 **Created**: 2026-12-24
