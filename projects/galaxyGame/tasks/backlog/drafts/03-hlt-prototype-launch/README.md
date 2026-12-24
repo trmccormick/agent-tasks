@@ -140,8 +140,8 @@ The latest status report records a nine-phase run with 20 tasks (11 passed, 9 fa
 
 The previous single broad Rake task is split into two bounded drafts:
 
-1. **Read-only baseline and failure triage** — [`2026-12-24-HIGH-ARCHITECTURE-DEMONSTRATOR-EXECUTION-BASELINE-AND-FAILURE-TRIAGE.md`](`2026-12-24-HIGH-ARCHITECTURE-DEMONSTRATOR-EXECUTION-BASELINE-AND-FAILURE-TRIAGE.md`). Identify the exact run/source revision, reconcile the status report with the working checkout, and trace the nine reported failures. No code, data, database, or Rake execution.
-2. **Truthful Rake failure status** — [`2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md`](`2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md`). After task 1 and the owner's scope decision, correct only result aggregation and process exit status. Do not attempt to repair the runtime prerequisites in this task.
+1. **Read-only baseline and failure triage** — [`2026-12-24-HIGH-ARCHITECTURE-DEMONSTRATOR-EXECUTION-BASELINE-AND-FAILURE-TRIAGE.md`](2026-12-24-HIGH-ARCHITECTURE-DEMONSTRATOR-EXECUTION-BASELINE-AND-FAILURE-TRIAGE.md). Identify the exact run/source revision, reconcile the status report with the working checkout, and trace the nine reported failures. No code, data, database, or Rake execution.
+2. **Truthful Rake failure status** — [`2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md`](2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md). After task 1 and the owner's scope decision, correct only result aggregation and process exit status. Do not attempt to repair the runtime prerequisites in this task.
 
 ### Owner decision before work that crosses the handoff boundary
 
