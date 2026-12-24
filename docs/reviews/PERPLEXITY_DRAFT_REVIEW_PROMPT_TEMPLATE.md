@@ -13,7 +13,7 @@ The coordinator sends **only**:
 1. This populated prompt.
 2. The complete task draft as an attachment, with its exact filename.
 
-Do not request or expect `TASK_TEMPLATE.md` or `REVIEW_AGENT_GUIDE.md) as attachments. They must already be present in the configured Perplexity Project references. Before reviewing, confirm that the Project references are accessible and load the current template and guide. Report their actual names and any available version/date. If either is missing, inaccessible, or evidently stale, STOP and report the configuration problem; do not silently reconstruct the reference or proceed with an incomplete review.
+Do not request or expect `TASK_TEMPLATE.md` or `REVIEW_AGENT_GUIDE.md` as attachments. They must already be present in the configured Perplexity Project references. Before reviewing, confirm that the Project references are accessible and load the current template and guide. Report their actual names and any available version/date. If either is missing, inaccessible, or evidently stale, STOP and report the configuration problem; do not silently reconstruct the reference or proceed with an incomplete review.
 
 For a re-review, include the relevant prior report findings and a concise finding-by-finding revision summary in the populated prompt text. The task draft remains the only attachment.
 
