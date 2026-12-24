@@ -232,7 +232,7 @@ The implementation agent must verify each relevant claim against the actual base
 | `data/json-data/missions_v2/**` | read only; gitignored | Local mission plan, profile, manifest, phases, and referenced task files |
 | `docs/changes/YYYY-MM-DD-*.md` | create | Dated engineering-history summary |
 | `docs/changes/README.md` | create/update | Index the dated change summary; create this index if it does not exist |
-| `docs/wiki/README.md` | update | Add the engineering-history index to the wiki's documentation navigation |
+| `docs/wiki/README.md` | read only pending owner decision | Its current wiki standard says not to link outside `docs/wiki/`; the root task template separately says to index engineering-history summaries from this file. Do not edit it unless the owner resolves this conflict |
 
 No migration is authorized or expected.
 
@@ -240,7 +240,7 @@ No migration is authorized or expected.
 
 **Application code:** edit `galaxy_game/lib/tasks/missions_v2_demonstrator.rake` only.
 
-**Explicitly permitted documentation closeout:** one dated file under `galaxy_game/docs/changes/`, `galaxy_game/docs/changes/README.md` (create if absent), and the corresponding index link in `galaxy_game/docs/wiki/README.md`. These documentation files are explicitly in scope and are not a reason to stop.
+**Explicitly permitted documentation closeout:** one dated file under `galaxy_game/docs/changes/` and `galaxy_game/docs/changes/README.md` (create if absent). The root `TASK_TEMPLATE.md` also says to index this history from `docs/wiki/README.md`, but the current GalaxyGame wiki standard says "No links out of the wiki." This is an unresolved documentation-policy conflict: treat `docs/wiki/README.md` as read-only and ask the owner before making any change there.
 
 **Out of scope:** any second application source file, engine change, schema/migration change, JSON edit, `luna_mission.rake`, `hlt_prototype_bootstrap.rake`, new effect action, database reset/reseed, concurrency, or wider AI Manager redesign.
 
@@ -323,8 +323,8 @@ Use the `GalaxyGame::Paths::MISSIONS_V2_*` constants for application paths. Take
 ### Step 7 — Documentation closeout
 
 1. Add a dated engineering-history summary under `galaxy_game/docs/changes/` describing the Rake behavior change, the truthful limits of the demonstrator, and the verification result.
-2. Index that summary in `galaxy_game/docs/changes/README.md` (create the index if absent) and add the appropriate documentation-index link in `galaxy_game/docs/wiki/README.md`.
-3. Do not edit topic-page design intent or other wiki content as part of this task.
+2. Index that summary in `galaxy_game/docs/changes/README.md` (create the index if absent).
+3. Do not edit `docs/wiki/README.md` or any topic page in this task. The root task template asks for an index link from `docs/wiki/README.md`, while the current wiki standard prohibits links out of `docs/wiki/`. Record this conflict in the evidence summary and request the owner's decision; do not choose which standard to override.
 
 ### Step 8 — Evidence summary and review handoff
 
@@ -358,7 +358,7 @@ Do not create additional scratch reports. In chat, provide only the evidence-sum
 - [ ] "Complete" appears only after every planned task was invoked successfully and is accompanied by the caveat that preconditions and completion criteria were not evaluated.
 - [ ] Luna/settlement setup is safe to rerun without duplicate records; mission task effects are not repeated unsafely.
 - [ ] The evidence summary contains the complete output, captured exit code, branch/base SHA, Step 0 evidence, and verification limits.
-- [ ] The dated engineering-history summary and both documentation indexes are updated as specified.
+- [ ] The dated engineering-history summary and `docs/changes/README.md` index are updated. The `docs/wiki/README.md` conflict is explicitly recorded for owner decision and is not changed without that decision.
 
 ## Stop Conditions — escalate to the owner immediately if:
 
@@ -369,6 +369,7 @@ Do not create additional scratch reports. In chat, provide only the evidence-sum
 - Luna/settlement setup cannot be made safely idempotent within the single Rake file, or a safe repeat would require an unapproved reset.
 - Required baseline records are missing and no approved seed/setup procedure is documented; do not invent or run a seed/reset command.
 - The change requires any additional application source file, engine, schema, migration, or mission JSON edit.
+- A documentation-index change in `docs/wiki/README.md` is requested before the owner resolves its conflict with the wiki's no-outbound-links rule.
 - An architectural decision is required.
 - The same implementation failure persists after two attempts.
 
@@ -386,7 +387,7 @@ Do not create additional scratch reports. In chat, provide only the evidence-sum
 Run Git commands on the host, not inside Docker, as required by GalaxyGame `SESSION_GUIDANCE.md`.
 
 ```bash
-git add galaxy_game/lib/tasks/missions_v2_demonstrator.rake docs/changes/2026-12-24-demonstrator-rake-mission-plan.md docs/changes/README.md docs/wiki/README.md
+git add galaxy_game/lib/tasks/missions_v2_demonstrator.rake docs/changes/2026-12-24-demonstrator-rake-mission-plan.md docs/changes/README.md
 git commit -m "bug-fix: make demonstrator Rake run mission plan and report failures"
 git push origin fix/demonstrator-rake-mission-plan
 ```
@@ -397,7 +398,7 @@ On completion, move the task file with `git mv` from `tasks/active/` to `tasks/c
 
 - [ ] Create/update `docs/changes/YYYY-MM-DD-demonstrator-rake-mission-plan.md` with the implementation summary and validation outcome.
 - [ ] Create/update `docs/changes/README.md` to index the dated summary.
-- [ ] Update `docs/wiki/README.md` to link the engineering-history index.
+- [ ] Record the unresolved `docs/wiki/README.md` index-policy conflict in the evidence summary; do not edit that file without owner direction.
 - [ ] No other wiki/topic-page edits are in scope.
 
 ## Dependencies
