@@ -1890,3 +1890,25 @@ The latest full-suite run completed in 20 minutes 15 seconds (files took 59.3 se
 - VERIFIED: the unit lookup spec parses the first file under `ROBOTS_DEPLOYMENT_UNITS_PATH`, so the duplicate `interfaces` key is in robot data (gitignored). ASSUMPTION: `check_json.py` misses it because Python's `json` accepts duplicate keys.
 
 **Status**: OPEN — current reported baseline is 14 failures; review/planning and bounded fixes only. Redesign remains out of scope.
+
+### 2026-12-24 — Demonstrator Rake mission-plan task: Perplexity first review
+
+**Source**: Perplexity first independent draft-task review of `tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md` (2026-12-24). Disposition: **REVISE**. This is a task-specification review only; Perplexity did not inspect application code, the local gitignored mission JSON, or the current `SESSION_GUIDANCE.md`. The creator-reported code claims remain unverified by this review.
+
+**Required before the draft is sent for another review**:
+1. Make preflight atomic: list every detected gap and exit non-zero without running any task if any gap exists. Run tasks only for a gap-free plan, then stop at the first runtime failure.
+2. Define a non-brittle way to determine engine-supported effect actions, the exact input expected by `execute_task`, and whether the Rake can pass a loaded task without changing the engine. If the engine exposes no supported-action contract or cannot accept the Rake-loaded task, stop and escalate; do not hard-code an action list or expand scope into engine changes.
+3. Resolve the one-file scope conflict with the required `docs/changes/` summary and index update: either explicitly permit and stage the documentation files, or mark documentation N/A with a reason.
+4. Define the Luna record identifier field, the exact seed command from `SESSION_GUIDANCE.md`, and safe re-run/reset behavior to prevent duplicate records.
+5. Name the evidence artifact under `projects/galaxyGame/summaries/` and require it to contain the complete command output, captured exit code, Step 0 Git evidence, branch, and base commit. Clarify which acceptance criteria a preflight-failure run can demonstrate and whether a no-effects task is a gap or warning.
+6. Restore the current template's full Step 0, pre-commit checks, dispatch preamble, and confirm the Completion Report section against the complete current template. Run the placeholder grep mechanically. Give `git push` an explicit branch.
+7. Replace the non-existent “Blocks: engine gap fixes” dependency with `none` or an informational follow-up statement. Add a stop condition for missing or mismatched local mission JSON.
+
+**Human decisions / inputs still needed**:
+- Perplexity recommends that any preflight gap prevents all task execution; no partial run.
+- Decide whether the dated `docs/changes/` summary is in scope or explicitly N/A.
+- Supply the current `SESSION_GUIDANCE.md` and package commit/hash for the next independent review, so the seed and Docker instructions and review-package version can be checked.
+
+**Boundary**: Keep the task in `tasks/backlog/drafts/03-hlt-prototype-launch/` with `status: draft`. Do not promote, dispatch, or treat reviewer GO as overriding template conformance. A Git-aware final check must separately verify the creator-reported code claims in the task. No application code, mission data, wiki, or task-file edits are authorized by this review record.
+
+**Status**: OPEN — draft requires revision and another review; no implementation dispatch.
