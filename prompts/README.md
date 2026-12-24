@@ -84,11 +84,11 @@ Fill in:
 
 **Final readiness and promotion:** `../docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md` — the single reusable handoff for the designated final checker after independent reviews and the human's final review. Fill in the exact draft task path, approved destination (normally the project's `tasks/backlog/current/`), and project checkout. Sending the completed prompt is authorization to complete the final check and promote on PASS; no second approval is required. The checker completes verified readiness boxes from existing evidence; unchecked boxes alone are not blockers.
 
-**Canonical draft-review prompt:** `../docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md` — use for repository-capable and supplied-package-only sessions. `templates/TASK_COMPLIANCE_REVIEW.md` is a superseded compatibility pointer; do not dispatch from it.
+**Canonical shared draft-review prompt:** `../docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md`. For GalaxyGame, use `../docs/reviews/PERPLEXITY_DRAFT_REVIEW_PROMPT_TEMPLATE.md` for Perplexity and `../docs/reviews/GEMINI_DRAFT_REVIEW_PROMPT_TEMPLATE.md` for Gemini. Each reviewer receives only its populated prompt and the complete task draft; its configured references supply the template and guide. `templates/TASK_COMPLIANCE_REVIEW.md` is a superseded compatibility pointer; do not dispatch from it.
 
 Use when:
 - The reviewer cannot read the source repository in the current session
-- The coordinator will attach the complete draft task, root `TASK_TEMPLATE.md`, and applicable project guide
+- The coordinator will attach only the complete draft task and populated prompt; the reviewer's configured Project/Skill references must supply the current `TASK_TEMPLATE.md` and `REVIEW_AGENT_GUIDE.md`
 - The review must distinguish supplied evidence from repository/runtime facts that remain unverified
 - A later review round must verify that prior mandatory findings were incorporated into the actual revised draft
 
@@ -98,7 +98,7 @@ Before dispatch:
 - Follow the canonical prompt template for required materials and transport; skill-bundled copies do not replace current source files.
 - Put repository and branch details in the prompt as coordinator-supplied context, not as instructions to fetch files
 - Paste the completed prompt into the reviewer chat; do not use commit hashes as a substitute for attachments
-- Verify each required attachment is actually present and readable; never describe a file as attached just because the prompt names it
+- Verify the complete task attachment is actually present and readable. Separately verify the reviewer's configured Project/Skill references provide the current template and guide; do not request those as attachments.
 
 **Project-specific restriction:** GalaxyGame currently reserves Copilot for WVU/Samvera work. Its project guide controls that boundary; the generic template's reviewer list does not override it.
 
