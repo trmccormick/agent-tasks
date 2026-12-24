@@ -115,8 +115,8 @@ Return the complete review in this chat using the following structure:
 ## 1. Skill and Reference Preflight
 - Skill activated:
 - Skill entry point and mandatory references loaded:
-- Bundled TASK_TEMPLATE.md and REVIEW_AGENT_GUIDE.md loaded:
-- Current root TASK_TEMPLATE.md supplied and read:
+- TASK_TEMPLATE.md and REVIEW_AGENT_GUIDE.md loaded from configured Skill references:
+- Current TASK_TEMPLATE.md loaded from configured Skill references:
 - Missing or unverifiable items:
 
 If the skill or a mandatory bundled skill reference cannot be loaded, STOP. Do not report on Project-saved references; they are not part of this supplied-package review.
@@ -190,5 +190,5 @@ Do not claim to have saved a report or changed any repository file.
 - [ ] The current TASK_TEMPLATE.md and REVIEW_AGENT_GUIDE.md load successfully from the configured Skill references; no template/guide attachments are requested.
 - [ ] The task-specific review instructions are complete.
 - [ ] The supplied access boundary and read-only authority are explicit.
-- [ ] The applicable reviewer lane is identified: Perplexity → Gemini for non-WVU/Samvera, or Copilot → Perplexity → Gemini for WVU/Samvera.
+- [ ] Follow the project's explicit reviewer lane. For GalaxyGame, the only initial supplied-package reviewers are Perplexity and Gemini; Copilot is not used.
 - [ ] The task remains in drafts; no promotion or implementation is authorized.
