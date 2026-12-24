@@ -31,7 +31,7 @@
 - Investigate or request repository paths, local paths, branches, commits, source files, runtime state, or live project verification.
 - Modify the task, coordinate other reviewers, promote it, or dispatch implementation.
 
-Reviewer-specific skills and reference bundles may differ. The common review standards do not require identical skill setup. **In the configured external-review workflow, Copilot (web), Perplexity (web), and Gemini (web) each have their own review-skill/reference setup.** Each applies the supplied task, current task template, canonical review guide/instructions, its own configured skill references, and its own knowledge. Do not treat Copilot (web) as GitHub Copilot (VS Code), or copy one reviewer's skill bundle to another.
+Reviewer-specific skills and reference bundles may differ. The common review standards do not require identical skill setup. **For GalaxyGame, Perplexity and Gemini are the two initial supplied-package reviewers.** Each applies the supplied task, the current task template and review guide loaded from its own configured Project/Skill references, and its own knowledge. Send only the populated prompt and complete task draft; do not attach the template or guide. Do not copy one reviewer's configuration to another. Other projects may define a different reviewer lane.
 
 ### 2. Git-aware follow-up reviewer
 
