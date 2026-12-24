@@ -1854,3 +1854,47 @@ Open items only. History, decisions and placed-file lists are in `summaries/` an
 5. After the implementation agents report completion, independently review their changes and the fresh full-suite results before recommending merge.
 
 **Status**: OPEN — review/planning only. No new implementation task is assigned by this entry.
+
+
+**Addendum 2026-12-24 — fresh full-suite result (REPORTED, Tracy, local Docker run)**
+
+The latest full-suite run completed in 20 minutes 15 seconds (files took 59.3 seconds to load): **5,064 examples, 14 failures, 55 pending**. Compared with the previous reported 37-failure snapshot, this is 23 fewer failures. The 14 failures below are the current reported baseline; the earlier 37-failure distribution above is retained as historical context.
+
+**Remaining failures and diagnostic evidence**:
+
+| Area | Count | Current evidence from the failure output |
+|---|---:|---|
+| Logistics contracts | 2 | Both fail at `Logistics::Contract.create!` with `PG::InFailedSqlTransaction`. This is a secondary transaction-aborted error; the initiating SQL/database error is not present in the supplied excerpt and must be captured before assigning a root cause. |
+| Craft lookup | 3 | Invalid-path handling raises `Errno::ENOTDIR`; initialization does not contain an injected `StandardError`; folder-structure lookup returns nil where data files are present. Review path validation, exception boundaries, and the actual data-file discovery convention. |
+| Unit lookup | 1 | The test's direct JSON parse reports duplicate key `interfaces`. Determine whether the source JSON is malformed or the test is selecting/reading an unexpected file. |
+| Luna operations | 2 | I-beam production yields zero items despite the expectation of production; import-gate test expects `IMPORT` but receives `LOCAL_ONLY`. The output establishes expectation mismatches, not their shared cause. |
+| Manufacturing component production | 2 | Both fail material availability checks for regolith (150 kg and 75 kg). Compare test inventory setup, material identifiers, and the service's material lookup before changing production behavior. |
+| TransitEngine | 2 | MVP transfer-window test expects true but receives false; topology characterization unexpectedly invokes `fallback_transfer_window`. Keep these as a separate deferred review area unless the owner reprioritizes them. |
+| Procedural generation | 2 | Hybrid output leaves Proxima Centauri b and c without identifiers; integration output has an atmosphere field but the failing assertion checks a symbol key against a hash shown with string keys. Verify the intended output-key contract before changing generation behavior. |
+
+**Exact failing examples**:
+1. `spec/services/logistics/contract_service_repro_spec.rb:8` — repro: `create_internal_transfer` returns nil.
+2. `spec/services/logistics/contract_service_spec.rb:23` — valid settlements should create an internal-transfer logistics contract.
+3. `spec/services/lookup/craft_lookup_service_spec.rb:185` — invalid path errors.
+4. `spec/services/lookup/craft_lookup_service_spec.rb:221` — initialization with filesystem errors.
+5. `spec/services/lookup/craft_lookup_service_spec.rb:257` — finding crafts by folder structure.
+6. `spec/services/lookup/unit_lookup_service_spec.rb:80` — finding robot units by ID.
+7. `spec/services/luna_operations_simulation_service_spec.rb:142` — daily tick produces I-beam via printer when regolith is available.
+8. `spec/services/luna_operations_simulation_service_spec.rb:203` — import-gate decision when stockpile covers the transit window.
+9. `spec/services/manufacturing/component_production_integration_spec.rb:82` — creates a production job from the real I-beam blueprint.
+10. `spec/services/manufacturing/component_production_integration_spec.rb:94` — consumes depleted regolith from inventory.
+11. `spec/services/mission/transit_engine_spec.rb:107` — MVP `transfer_window_open?` always returns true.
+12. `spec/services/mission/transit_engine_spec.rb:238` — eligible parentless same-system planet pair stays on the dynamic path.
+13. `spec/services/star_sim/procedural_generator_output_contract_spec.rb:134` — hybrid completion gives every terrestrial planet a non-empty identifier.
+14. `spec/services/star_sim/procedural_generator_spec.rb:474` — integration generates a complete, valid system.
+
+**Review notes / next steps**:
+- Treat the supplied full failure output as the diagnostic baseline. For Logistics, obtain the first database error before the transaction becomes aborted; do not treat `InFailedSqlTransaction` itself as the root cause.
+- Review CraftLookupService and UnitLookupService alongside their actual JSON/file layout, distinguishing code error handling from malformed or unexpectedly selected data.
+- Compare Luna production and Manufacturing inventory/material lookup paths, but do not assume the two clusters share a root cause until traced.
+- Check whether the ProceduralGenerator symbol/string key discrepancy is a test-contract mismatch or a production output defect; preserve the established output contract rather than normalizing keys speculatively.
+- Keep TransitEngine deferred as previously agreed.
+- Claude/Grok remain the primary RSpec implementation agents. ChatGPT may implement a clear, minimal fix when appropriate, particularly when those agents are unavailable, subject to Tracy's approval. Any redesign or change to architecture, responsibilities, interfaces, schema, or broader behavior must go through the draft/review process.
+- The AccessPoint enum/factory edits previously made by ChatGPT are not represented in these 14 failure descriptions. This run alone does not establish whether those edits caused any failures to disappear; do not attribute the reduction to them without comparative evidence.
+
+**Status**: OPEN — current reported baseline is 14 failures; review/planning and bounded fixes only. Redesign remains out of scope.
