@@ -1931,4 +1931,4 @@ The exact draft remains in `tasks/backlog/drafts/03-hlt-prototype-launch/` with 
 
 **Still open for Gemini / owner**: assess the remaining wiki-index policy conflict and any other issues in the revised task. The task's creator-reported code findings have not been Git-aware verified. Perplexity's original REVISE remains the recorded independent disposition until Gemini completes its own review.
 
-**Revision commit**: agent-tasks `61a44e5576f3b2512d5a5c326baa6b0a27354b46` (latest task revision at time of this addendum).
+**Revision commit**: agent-tasks `969a8558e43b7f783bda8c25ed117669b118afd8` (latest task revision at time of this addendum).
