@@ -132,3 +132,23 @@ The communications/AI Manager readiness draft now covers the satellite-mediated 
 The earlier dependency summary above treated the AI Manager loop as a later stage after the surface equipment had already been deployed. Tracy has clarified that the AI Manager is required **after HLT landing and settlement initialization to direct equipment deployment and run the robots**. Therefore, do not assume that a standalone `TaskExecutionEngineV2` deployment pass completes all equipment deployment before Manager takeover.
 
 The exact Manager → V2/deployment → robot execution relationship, and the production runtime that continues Manager ticks after the finite bootstrap Rake exits, are not yet established. They are being reconciled in the [bootstrap and Manager handoff review package](bootstrap-and-manager-handoff/README.md). The package is a read-only review input; it does not authorize implementation or unpark the broader AI Manager strategy/teaching workstream.
+
+
+## 2026-12-24 demonstrator execution follow-up — revised task sequence
+
+The latest status report records a nine-phase run with 20 tasks (11 passed, 9 failed) but an overall Rake exit code of 0. Treat this as reported execution evidence, not yet a verified match to the committed source: the exact command, Rake entry point, branch, and Qwen working-tree changes must be reconciled first.
+
+The previous single broad Rake task is split into two bounded drafts:
+
+1. **Read-only baseline and failure triage** — [`2026-12-24-HIGH-ARCHITECTURE-DEMONSTRATOR-EXECUTION-BASELINE-AND-FAILURE-TRIAGE.md`](`2026-12-24-HIGH-ARCHITECTURE-DEMONSTRATOR-EXECUTION-BASELINE-AND-FAILURE-TRIAGE.md`). Identify the exact run/source revision, reconcile the status report with the working checkout, and trace the nine reported failures. No code, data, database, or Rake execution.
+2. **Truthful Rake failure status** — [`2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md`](`2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md`). After task 1 and the owner's scope decision, correct only result aggregation and process exit status. Do not attempt to repair the runtime prerequisites in this task.
+
+### Owner decision before work that crosses the handoff boundary
+
+The phase guidance describes a finite bootstrap Rake that exits after landing, settlement initialization, and inventory handoff; the AI Manager owns post-landing equipment deployment and robot operations. The HLT demonstration wiki also calls for an integrated mission-profile test harness. The proposed direction is to keep these as distinct responsibilities: a finite bootstrap entry point and, if needed, a separate integration-test harness that exercises the real AI Manager-directed post-landing path. The owner must confirm that this is the intended split after reviewing the baseline report. No agent may decide this by changing phase order or wiring a parallel pre-Manager deployment pass.
+
+### Follow-up implementation tasks are deliberately deferred
+
+Do not create generic EngineV2 workflow, parameter-substitution, unsupported-action, satellite-release, inventory, port, or foundation repair tasks in advance. The baseline report must establish which code path is actually used and which failure causes are shared. After the owner reviews that evidence, create small implementation tasks only for confirmed blockers. Keep the nine task failures separate where their causes differ; combine them only where source evidence proves a common root cause.
+
+All items remain drafts. This README and the task files authorize no implementation, Rake execution, promotion, or dispatch.
