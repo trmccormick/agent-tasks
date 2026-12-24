@@ -1971,3 +1971,19 @@ The exact draft remains in `tasks/backlog/drafts/03-hlt-prototype-launch/` with 
 **Not changed:** GalaxyGame application code, mission JSON, wiki pages, branch state, task location/status, and phase/workstream files. No promotion, implementation dispatch, or owner architectural decision was made. The wiki index-policy conflict remains open.
 
 **Next review:** Continue the agreed alternating cycle by sending this complete repaired draft to Gemini for its next independent task-specification review. Do not advance to Git-aware final verification until both Perplexity and Gemini have independently reached GO.
+
+### 2026-12-24 — Demonstrator Rake mission-plan task: Gemini Round 3 GO
+
+**Source**: Gemini independent task-specification re-review of the updated demonstrator task. Gemini returned **GO** for the supplied attachment `2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN_2.md`, identifying the canonical target as `2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md`. The attachment's suffixed filename is an upload/duplicate name, not the tracked task path. The canonical GitHub draft was separately fetched and checked before this update; it remains the sole tracked draft target.
+
+**Gemini's assessment**:
+- Template conformance and content assessment: PASS. Gemini found the earlier duplication/truncation defects resolved and judged the 13 acceptance criteria, atomic preflight, failure reporting, rerun restrictions, evidence requirements, scope boundaries, and review gates sound as a task specification.
+- No mandatory corrections were identified.
+- Minor note: the Markdown header said `Status: BACKLOG` while YAML remained `status: draft`. This was corrected to `Status: DRAFT` in the canonical GitHub draft for consistency. The dispatch preamble's literal template tokens remain intentionally present; filled project values belong in the dispatch code block.
+- Gemini did not inspect Git, application code, mission JSON, runtime behavior, or the cited project guidance. All repository/API/runtime assertions remain subject to the later Git-aware final checker. The wiki-index policy conflict and conditional HLT bootstrap/AI Manager boundary decision remain isolated as previously recorded.
+
+**Canonical draft verification before this addendum**: fetched from `projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md`; blob SHA `0a3e30824a0f4058a0d68bdd17a344eb6522e300`; 502 lines; YAML `status: draft`; one canonical task file remains in the draft location. Implementation Step 0, complete Step 3, non-TTY Docker command, and `PIPESTATUS` capture were present. No task move, promotion, dispatch, application-code, mission-data, or wiki change was made.
+
+**Task header alignment commit**: `bfdecc8b4c6556740f27e662bdb8e9681ac8b3cc`.
+
+**Review-cycle state / next step**: Per the agreed alternating Perplexity/Gemini cycle, the next reviewer is **Perplexity**. Send the current canonical draft under its exact tracked filename for the next independent review. Gemini's GO does not end the cycle: both reviewers must independently return GO before human final review and the designated Git-aware final readiness check. Do not promote or dispatch on the strength of this GO alone.
