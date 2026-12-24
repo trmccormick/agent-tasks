@@ -329,7 +329,7 @@ This task remains in `tasks/backlog/drafts/` with YAML `status: draft` throughou
    rake_exit=${pipeline_status[0]}
    capture_exit=${pipeline_status[1]}
    printf '\nRake exit code: %s\n' "$rake_exit" | tee -a "$evidence_capture_file"
-   printf 'Output capture exit code: %s\\n' "$capture_exit"
+   printf 'Output capture exit code: %s\n' "$capture_exit"
    ```
    If the capture command fails, do not claim complete output was recorded; report the limitation.
 4. Record the exact command, complete unabridged terminal output, and captured Rake exit code in the evidence summary. A pasted output without the exit code is insufficient.
