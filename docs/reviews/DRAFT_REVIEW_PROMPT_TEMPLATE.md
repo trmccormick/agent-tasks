@@ -35,7 +35,7 @@ The reviewer must:
 
 ## Optional ZIP transport
 
-A ZIP may contain the complete task and current `TASK_TEMPLATE.md`, plus prior reports/revision summary when needed. Include no unrelated project files or repository artifacts. A ZIP is only a convenient way to deliver the supplied review materials.
+A ZIP is not needed for the standard reviewer package. Send the populated prompt and complete task draft only; the reviewer's configured Project/Skill references supply the current template and guide.
 
 ## Coordinator pre-send checklist
 
@@ -43,7 +43,7 @@ A ZIP may contain the complete task and current `TASK_TEMPLATE.md`, plus prior r
 - [ ] The complete exact task filename is stated near the beginning of the prompt.
 - [ ] The attached/pasted task has that exact filename and its contents match the assignment.
 - [ ] The complete task draft is attached. The reviewer’s configured Project/Skill references provide the current `TASK_TEMPLATE.md` and `REVIEW_AGENT_GUIDE.md`; confirm they load and report their identity/version.
-- [ ] Prior reports and a finding-by-finding revision summary are supplied when reconciliation is requested.
+- [ ] If re-review reconciliation is requested, include prior findings and a concise revision summary in the prompt text; no extra reference attachments are required.
 - [ ] The reviewer is independent of the task creator, or any exception is disclosed and handled as directed by the human.
 - [ ] The prompt asks for both template compliance and independent technical reasonableness.
 - [ ] No repository paths, local paths, branch names, commit SHAs, Git-state checks, or source-inspection expectations are included.
