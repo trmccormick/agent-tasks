@@ -1932,3 +1932,20 @@ The exact draft remains in `tasks/backlog/drafts/03-hlt-prototype-launch/` with 
 **Still open for Gemini / owner**: assess the remaining wiki-index policy conflict and any other issues in the revised task. The task's creator-reported code findings have not been Git-aware verified. Perplexity's original REVISE remains the recorded independent disposition until Gemini completes its own review.
 
 **Revision commit**: agent-tasks `969a8558e43b7f783bda8c25ed117669b118afd8` (latest task revision at time of this addendum).
+
+
+### 2026-12-24 — Demonstrator Rake mission-plan task: Gemini second review and integrity repair
+
+**Source**: Gemini independent task-specification review of `2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md` after the Perplexity REVISE round. Gemini disposition: **REVISE**. Gemini found the substantive technical/procedural corrections satisfactory on paper, but identified two mandatory document-integrity defects: duplicated task content and a truncated Step 3 bullet. Gemini did not perform Git, codebase, or runtime verification.
+
+**Independent Git-aware inspection and repair**:
+- Inspected the current tracked draft in `agent-tasks`. The file contained a malformed 289-line leading fragment ending mid-bullet, immediately followed by the full task body; the second body's opening YAML delimiter had been absorbed into that truncated bullet. This was not a clean pair of two complete copies.
+- Retained the complete task body, restored the opening YAML frontmatter delimiter, removed the malformed leading fragment, and restored the Step 3 bullet as: `- Unresolved or malformed placeholders in fields used by the task execution path`.
+- Mechanical integrity checks after repair: exactly one YAML frontmatter/status marker, exactly one Agent Dispatch Interface heading, and the restored Step 3 bullet present. The file remains in `tasks/backlog/drafts/03-hlt-prototype-launch/` with `status: draft`.
+- No application code, mission data, wiki content, task promotion, or implementation dispatch was changed.
+
+**Repair commit**: `4027868c9ce687c98c2df0f1298d1a4122805982`.
+
+**Remaining review path**: Human review of the repaired draft, then the normal Git-aware final verification of the reported engine/API and repository claims. The wiki-index policy conflict remains isolated as an owner decision; the HLT bootstrap-to-AI-Manager boundary remains an explicit stop/escalation check. Gemini's informational note about later engine verification is not a new scope request.
+
+**Status**: OPEN — integrity repair complete; do not promote or dispatch until the human review and required Git-aware verification gates are satisfied.
