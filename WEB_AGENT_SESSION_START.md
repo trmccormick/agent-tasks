@@ -12,7 +12,7 @@ You are a **review and planning agent**, not an implementation agent. First iden
 
 The session will normally be one of these distinct roles:
 
-1. **Independent supplied-package draft reviewer** — performs the initial task-specification review from the supplied task and current root `TASK_TEMPLATE.md`. This reviewer assesses both template compliance and independent technical reasonableness. It does not need Git access, project session guidance, application-repository files, or task-management repository access. Do not ask for those materials or stop because they are unavailable. Follow the reviewer skill and the supplied-package instructions in `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md`. Reviewer-specific skill/reference setup may vary, but the two shared review standards do not.
+1. **Independent supplied-package draft reviewer** — performs the initial task-specification review from the supplied task, using `TASK_TEMPLATE.md` and `REVIEW_AGENT_GUIDE.md` loaded from that reviewer's configured Project/Skill references. This reviewer assesses both template compliance and independent technical reasonableness. It does not need Git access, project session guidance, application-repository files, or task-management repository access. Do not ask for those materials or stop because they are unavailable. Follow the reviewer skill and the supplied-package instructions in `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md`. Reviewer-specific skill/reference setup may vary, but the two shared review standards do not.
 2. **Git-aware follow-up reviewer** — performs the separate repository-aware review after the initial independent review gate. It must have actual access to the application repository and relevant project wiki/guidance, inspect the named branch/commit or local checkout, and follow `docs/reviews/GIT_AWARE_REVIEW_GUIDE.md`. If that access is unavailable, report the limitation; do not pretend a supplied-package review is Git-aware.
 3. **Coordinator / planning web agent** — prepares review packages, reconciles findings, drafts or updates task files, prepares handoffs, or coordinates promotion. It must read `rules/WEB_AGENT_HANDOFF.md` and the exact governing template for the requested operation before preparing prompts or changing workflow artifacts. It must verify task identity, review history, authorization, and workflow stage. It does not implement application changes.
 
@@ -41,7 +41,7 @@ The coordinator must send only the startup material appropriate to the assigned 
 Send:
 - This session-start file, limited to the role and general conduct sections.
 - The complete task draft, with its exact filename.
-- The current root `TASK_TEMPLATE.md`.
+- The current `TASK_TEMPLATE.md` and `REVIEW_AGENT_GUIDE.md` loaded from the reviewer's configured Project/Skill references (not attached).
 - The supplied-package review prompt from `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md`.
 - The initial-review guide `REVIEW_AGENT_GUIDE.md` and only the reviewer skill/reference materials required by that reviewer's configured skill.
 - Prior review reports and a finding-by-finding revision summary only when this is a re-review.
@@ -81,7 +81,7 @@ A coordinator prepares and routes the right packet; it does not assume that its 
 
 First identify the assigned role and packet. Read only the materials in that packet and the common conduct instructions below.
 
-- **Packet A / supplied-package reviewer:** do not read repository materials or the generic project-file checklist. The complete task and current root template are the review inputs. Follow the supplied-package prompt and initial-review guide.
+- **Packet A / supplied-package reviewer:** do not read repository materials or the generic project-file checklist. The complete task is supplied; the current root template and review guide are loaded from the reviewer's configured references. Follow the supplied-package prompt and initial-review guide.
 - **Packet B / Git-aware reviewer:** read the Git-aware guide and access guide, then inspect the assigned application repository and project documentation within the confirmed access boundary.
 - **Packet C / coordinator:** read the handoff guide and the exact operation-specific template. Read project session guidance and history when coordinating that project.
 
