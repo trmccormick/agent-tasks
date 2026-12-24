@@ -15,7 +15,7 @@ Every initial draft reviewer independently applies both shared standards in the 
 
 Do not divide these standards among reviewers. A reviewer-specific skill may add small setup or reference-loading steps, but must not narrow the review to only one standard.
 
-A web review is based on the complete task and current task template actually supplied. Its purpose is to assess template compliance and technical reasonableness using the reviewer's own knowledge and expertise. Do not spend review effort validating project-specific paths, repository layout, implementation details, or operational state. Questions requiring live codebase, project-wiki, or current-project validation belong exclusively to the separate Git-aware follow-up.
+A web review is based on the complete task supplied by the coordinator and the current task template/review guide loaded from the reviewer's configured Project or Skill references. Its purpose is to assess template compliance and technical reasonableness using the reviewer's own knowledge and expertise. Do not spend review effort validating project-specific paths, repository layout, implementation details, or operational state. Questions requiring live codebase, project-wiki, or current-project validation belong exclusively to the separate Git-aware follow-up.
 
 ## Independent Reviews and Dispositions
 
@@ -214,7 +214,7 @@ The task creator normally does not participate in follow-up reviews. If you disc
 ## Evidence Standards
 
 Distinguish:
-- **Direct verification:** what you personally inspected in the current session (for supplied-package reviewers this is the complete supplied task, current root template, and required reviewer-skill references).
+- **Direct verification:** what you personally inspected in the current session (for supplied-package reviewers this is the complete supplied task and the current root template/review guide loaded from configured reviewer references).
 - **Supplied evidence:** pasted logs, diffs, handoffs, screenshots, or other content provided to you. Describe conclusions as review of supplied evidence, not independent live-repository verification.
 - **Dated claims:** last-known information from status files or prior handoffs. Label them as dated and identify when they were last confirmed, if known.
 
