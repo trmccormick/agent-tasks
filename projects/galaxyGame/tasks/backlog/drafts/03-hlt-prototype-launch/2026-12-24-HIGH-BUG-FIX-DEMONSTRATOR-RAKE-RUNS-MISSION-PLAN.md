@@ -163,6 +163,8 @@ The `missions_v2:demonstrator` Rake task is intended to load and execute the HLT
 
 The creator-reported source findings below were read against `develop` at `4b674c5a` but were not runtime-tested by the creator. The implementation agent must re-check them against the actual task branch base before changing code. This task is deliberately limited to the demonstrator Rake entry point. It does not authorize engine, schema, or mission-data changes.
 
+The phase README at `projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/README.md` distinguishes the finite bootstrap Rake from post-landing operations: the bootstrap establishes landing, settlement, and inventory handoff, then exits; the AI Manager owns subsequent equipment deployment and robot operations. This task must preserve that boundary. Before running the mission plan, map its phases/tasks against that handoff. If the plan would make this Rake perform post-landing equipment deployment or robot operations that belong to the AI Manager, stop and ask the owner whether this Rake is a separate test-only harness or whether the task's intended execution boundary is wrong. Do not resolve that architectural question by changing mission data or wiring the Manager.
+
 ### Relevant Architecture Docs
 
 - `galaxyGame/docs/wiki/services/ai_manager.md` — mission execution responsibilities and AI Manager boundaries.
@@ -177,6 +179,7 @@ The creator-reported source findings below were read against `develop` at `4b674
 - `execute_task` is reported to execute effects only; this task must state plainly that preconditions and completion criteria are not evaluated.
 - A Rake-created Luna and settlement must be reused safely on a rerun; do not create duplicate records.
 - The mission task effects themselves may not be idempotent. Do not rerun a plan after task execution unless repeat safety is established or the owner authorizes a reset procedure.
+- The HLT Prototype phase README reserves post-landing equipment deployment and robot operations to the AI Manager. The demonstrator Rake must not silently become a pre-Manager or permanent deployment loop.
 
 ## 🔴 REVIEW GATE — STOP BEFORE COMMITTING (MANDATORY)
 
@@ -275,17 +278,18 @@ Use the `GalaxyGame::Paths::MISSIONS_V2_*` constants for application paths. Take
 
 ### Step 3 — Load the plan and preflight the complete task set
 
-1. Load the mission plan, then all referenced phases in the plan's listed order, then every task referenced by each phase, using the `GalaxyGame::Paths::MISSIONS_V2_*` constants.
-2. Build and print the complete ordered phase/task inventory before any task effects can run. Missing or malformed phase/task files must be collected rather than causing the first error to hide later gaps.
-3. Preflight every loaded task without executing effects. Collect all detected gaps into one consolidated report, including:
+1. Read the HLT Prototype phase README and map the mission plan's phases/tasks against its bootstrap-to-AI-Manager handoff. The bootstrap Rake is finite and exits after landing/settlement/inventory handoff; post-landing equipment deployment and robot operations belong to the AI Manager. If the plan would cross that boundary, stop before task execution and ask the owner to resolve whether this Rake is a separate test-only harness. Do not alter the plan or wire the Manager under this task.
+2. Load the mission plan, then all referenced phases in the plan's listed order, then every task referenced by each phase, using the `GalaxyGame::Paths::MISSIONS_V2_*` constants.
+3. Build and print the complete ordered phase/task inventory before any mission task effects can run. Missing or malformed phase/task files must be collected rather than causing the first error to hide later gaps.
+4. Preflight every loaded task without executing effects. Collect all detected gaps into one consolidated report, including:
    - Missing plan, phase, or task files/references
    - Malformed or unsupported phase/task structures
    - Unknown or unsupported effect actions
    - Unresolved `$` placeholders in fields used by the task execution path
    - Any phase/task that cannot be interpreted or parameterized safely
    - Inability to establish the engine's supported-action contract
-4. After the Rake has established/reused Luna and its settlement, construct the engine and verify its settlement reader as described in Step 4. Determine supported effect actions only from an authoritative, programmatically accessible contract exposed by the engine (for example, an engine registry or explicit supported-actions interface). Do not hard-code a second action list in the Rake and do not parse engine source text to infer support. If the engine exposes no such contract, record that as a preflight gap.
-5. If any preflight gap exists, print the entire ordered phase/task inventory and the complete consolidated gap list, exit non-zero, and execute **zero** mission tasks. Do not partially run the plan up to the first gap. The preflight decision is made before execution.
+5. After the Rake has established/reused Luna and its settlement, construct the engine and verify its settlement reader as described in Step 4. Determine supported effect actions only from an authoritative, programmatically accessible contract exposed by the engine (for example, an engine registry or explicit supported-actions interface). Do not hard-code a second action list in the Rake and do not parse engine source text to infer support. If the engine exposes no such contract, record that as a preflight gap.
+6. If any preflight gap exists, print the entire ordered phase/task inventory and the complete consolidated gap list, exit non-zero, and execute **zero** mission tasks. Do not partially run the plan up to the first gap. The preflight decision is made before execution.
 
 ### Step 4 — Confirm task-execution compatibility before execution
 
@@ -348,6 +352,7 @@ Do not create additional scratch reports. In chat, provide only the evidence-sum
 ## Acceptance Criteria
 
 - [ ] The output identifies every phase and task in mission-plan order, including when preflight finds gaps.
+- [ ] The mission plan is shown to respect the phase README's finite bootstrap/AI Manager handoff; otherwise the Rake stops before mission-task execution and requests an owner decision.
 - [ ] Preflight evaluates the complete loaded plan before any mission task executes.
 - [ ] All detected gaps appear in one consolidated list; if any gap exists, zero mission tasks execute and the Rake exits non-zero.
 - [ ] Supported actions come from an authoritative engine-exposed contract; no duplicated hard-coded action list or source-text parsing is used.
@@ -363,6 +368,7 @@ Do not create additional scratch reports. In chat, provide only the evidence-sum
 ## Stop Conditions — escalate to the owner immediately if:
 
 - Any required local mission JSON file is missing, malformed, or inconsistent with the expected references/fields.
+- The mission plan crosses the phase README's bootstrap-to-AI-Manager handoff boundary and the owner has not clarified the intended Rake role.
 - The engine exposes no authoritative supported-action contract.
 - The engine settlement reader is absent/inaccessible or resolves to a different settlement.
 - `execute_task` cannot accept the Rake-loaded task without engine changes.
