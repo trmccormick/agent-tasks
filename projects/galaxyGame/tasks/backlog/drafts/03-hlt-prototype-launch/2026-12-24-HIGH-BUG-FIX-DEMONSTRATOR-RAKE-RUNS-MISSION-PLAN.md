@@ -131,6 +131,7 @@ After review agent has returned assessment:
 
 ---
 
+
 # TASK: Make the demonstrator Rake return failure when mission tasks fail
 **Status**: DRAFT  
 **Priority**: HIGH  
@@ -138,66 +139,75 @@ After review agent has returned assessment:
 **Created**: 2026-12-24  
 **Last Updated**: 2026-12-24
 
-## Objective
+## Agent Assignment
 
-Correct the Rake process result so it exits non-zero whenever the intended demonstrator run contains a failed, errored, skipped, missing, or otherwise incomplete required phase/task. It may exit zero only when the complete expected run has been executed and every required task has an accepted passing result.
+**Assigned To**: Human-selected implementation agent with access to the confirmed Phase 03 application branch  
+**Supervision Level**: watched carefully  
+**Authority**: One focused Rake result-status correction only. No runtime prerequisite repairs.
 
-This task is deliberately limited to truthful result aggregation and process exit status. It does not repair the mission's nine runtime failures.
-
-## Prerequisites
+## Prerequisites — READ FIRST (Sequential Order)
 
 1. Complete `2026-12-24-HIGH-ARCHITECTURE-DEMONSTRATOR-EXECUTION-BASELINE-AND-FAILURE-TRIAGE.md` and review its evidence report.
-2. Confirm the exact Rake entry point and source revision that produced the 2026-12-24 run.
-3. Confirm the owner-approved role of that Rake entry point. This task must not turn the finite bootstrap into a post-landing deployment loop or change the AI Manager handoff boundary.
-
-If the baseline report cannot identify the Rake/source that produced the run, stop. Do not guess which Rake file to edit.
+2. Obtain the owner's decision on the Rake's intended role relative to the finite bootstrap and AI Manager handoff.
+3. Read GalaxyGame `SESSION_GUIDANCE.md`, `DOCKER_COMMAND_GUIDE.md`, relevant wiki pages, and the exact Rake source identified by the baseline report.
+4. Verify the actual application branch, base SHA, and working-tree state at dispatch.
 
 ## Context
 
-The current status report records 20 task outcomes (11 passed, 9 failed) across a reported nine-phase run, but the Rake process exited with code 0. The run therefore cannot be used reliably by automation or an operator to distinguish a fully successful demonstration from a partial/failed one.
+The current status report records 20 task outcomes (11 passed, 9 failed) across a reported nine-phase run, but the Rake process exited with code 0. The process result therefore cannot reliably distinguish a complete successful demonstration from a partial or failed run.
 
-The exact Rake source and working-tree revision must be taken from the baseline reconciliation report, not inferred from a similarly named committed Rake task.
+The exact Rake source and working-tree revision must come from the baseline reconciliation report, not from a similarly named committed Rake task.
 
-## Architecture constraints
+## Critical Information for This Task
 
-- The Rake must report the result of the workflow it actually executes; do not invent a second mission execution path.
-- A phase that is missing, skipped, or failed cannot be treated as a successful complete run.
-- A task that returns false, raises, is skipped, cannot be loaded, or fails post-execution verification must contribute to the failed result.
+- Correct the result of the Rake workflow that actually ran; do not create a second execution path.
+- A missing, skipped, or failed required phase cannot be treated as a successful complete run.
+- A task that returns false, raises, is skipped, cannot be loaded, or fails its existing post-execution verification must contribute to the failed aggregate result.
 - Do not convert rescued exceptions into success.
-- Print the final summary before returning a non-zero process status, preserving the task/phase failure details.
-- Preserve the existing mission order and execution semantics. Do not change task selection, task definitions, mission data, inventory seeding, hardware requirements, engine behavior, or AI Manager ownership.
+- Print the final summary and failure details before returning a non-zero process status.
+- Preserve existing mission order and execution semantics.
+- Do not change task selection, task definitions, mission data, inventory seeding, hardware requirements, engine behavior, or AI Manager ownership.
+- The finite bootstrap remains finite; post-landing equipment deployment and robot operations remain the AI Manager's responsibility.
+
+## 🔴 REVIEW GATE — STOP BEFORE COMMITTING (MANDATORY)
+
+Do not commit or push. Present the focused diff and targeted test evidence for independent review. A reviewer GO does not authorize commit or push; each requires explicit human authorization under the project guardrails.
+
+## Problem Statement
+
+The reported run reached task execution and produced mixed task outcomes, but the Rake returned a successful process status. Automation and operators therefore cannot trust the exit code. This task fixes only aggregate result handling and process exit status.
 
 ## Files Involved
 
 | File | Access | Purpose |
 |---|---|---|
-| Exact Rake source identified by the baseline report | edit | Correct aggregate result and process exit status; do not select a different Rake by guesswork |
-| Existing focused Rake/task spec location, if present | edit | Add or update a targeted regression test for mixed pass/fail/skip outcomes |
-| `docs/changes/YYYY-MM-DD-demonstrator-rake-failure-status.md` | create | Record the behavior correction and targeted verification |
+| Exact Rake source identified by the baseline report | edit | Correct aggregate result and process exit status |
+| Existing focused Rake/task spec location, if present | edit | Add targeted regression coverage for mixed pass/fail/skip outcomes |
+| `docs/changes/2026-12-24-demonstrator-rake-failure-status.md` | create | Record behavior correction and targeted verification |
 | `docs/changes/README.md` | create/update | Index the engineering-history summary |
 
 No engine, model, schema, migration, mission JSON, manifest, profile, phase, task-definition, blueprint, or operational-data file is in scope.
 
 ## Implementation Steps
 
-### Step 1 — Reconfirm the target and baseline
+### Step 0 — Confirm the approved target
 
-- Read the completed baseline reconciliation report.
-- Verify the application branch, base SHA, working-tree state, and exact Rake file at dispatch.
-- Compare the task's target Rake file with the inspected run source.
-- If the file or behavior has changed since the report, stop and request a refreshed read-only check. Do not silently retarget the task.
+- Read the baseline report and owner decision.
+- Verify the exact Rake file, application branch, base SHA, and working-tree state.
+- Confirm that the current source still matches the inspected execution path.
+- If the file or behavior differs materially, stop and request a refreshed read-only check. Do not silently retarget the task.
 
-### Step 2 — Correct aggregate result handling
+### Step 1 — Correct aggregate result handling
 
-- Inspect how the Rake currently records phase and task outcomes.
+- Inspect how the Rake records phase and task outcomes.
 - Define success from the complete expected phase/task set, not merely from the absence of an uncaught exception or the number of tasks that passed.
 - Ensure failed, errored, skipped, missing, and incomplete required phases/tasks make the aggregate result fail.
 - Ensure an empty or partially loaded plan cannot be reported as a successful complete run.
-- Print the full summary and relevant failure details, then exit non-zero when the aggregate result is not fully successful.
+- Print the complete summary and relevant failure details, then exit non-zero when the aggregate result is not fully successful.
 - Preserve a zero exit code only when every expected phase and required task completed and passed.
-- Do not modify how tasks are executed or how their underlying runtime prerequisites are satisfied.
+- Do not modify how tasks execute or how their runtime prerequisites are satisfied.
 
-### Step 3 — Add focused regression coverage
+### Step 2 — Add focused regression coverage
 
 - Inspect existing Rake-task test conventions before choosing a test location.
 - Add the smallest targeted regression coverage for:
@@ -207,18 +217,12 @@ No engine, model, schema, migration, mission JSON, manifest, profile, phase, tas
   - no tasks / incomplete plan → failure, where that state is possible in the actual contract.
 - If no safe focused test seam exists without expanding application scope, stop and report the smallest additional testability change needed. Do not create a generic execution framework.
 
-### Step 4 — Targeted verification and documentation
+### Step 3 — Targeted verification and documentation
 
 - Run only the focused spec(s) for the result aggregation change, following GalaxyGame's mandatory test preflight.
 - Do not run the mission Rake; it mutates persisted game state. A Rake run requires separate explicit owner authorization.
 - Add the dated engineering-history summary and index it in `docs/changes/README.md`.
 - Do not edit `docs/wiki/README.md` while its no-outbound-links rule conflicts with the task-template index instruction; record the conflict for owner decision rather than choosing a policy.
-
-## Review and authorization gate
-
-- Do not commit or push.
-- Present the focused diff and targeted test evidence for independent review.
-- A reviewer GO does not authorize commit or push. Each requires explicit human authorization under the project guardrails.
 
 ## Acceptance Criteria
 
@@ -232,9 +236,8 @@ No engine, model, schema, migration, mission JSON, manifest, profile, phase, tas
 - [ ] Only the target Rake, its focused regression spec, and the stated engineering-history files are changed.
 - [ ] No Rake execution, database reset, full RSpec suite, commit, or push occurs without separate explicit authorization.
 
-## Stop Conditions
+## Stop Conditions — escalate to the owner immediately if
 
-Stop and report if:
 - The baseline report does not identify the exact Rake file/source revision.
 - The current source differs materially from the baseline and requires a new investigation.
 - Correct exit semantics require changes to EngineV2, mission data, schema, or AI Manager runtime behavior.
@@ -242,23 +245,69 @@ Stop and report if:
 - The work would cross the finite bootstrap / AI Manager handoff boundary.
 - The required test command is broad, unclear, or not targeted.
 
+## Commit Instructions
+
+No commit or push is authorized by this task. After targeted verification, provide the diff and test evidence for independent review and await separate human authorization for each Git operation.
+
+## Documentation
+
+- Create `docs/changes/2026-12-24-demonstrator-rake-failure-status.md`.
+- Create/update `docs/changes/README.md` to index the dated summary.
+- Do not edit `docs/wiki/README.md` while the documented no-outbound-links rule conflicts with the task-template indexing instruction. Record the conflict for owner decision.
+
 ## Dependencies
 
-**Blocked by**: `2026-12-24-HIGH-ARCHITECTURE-DEMONSTRATOR-EXECUTION-BASELINE-AND-FAILURE-TRIAGE.md`  
+**Blocked by**: `2026-12-24-HIGH-ARCHITECTURE-DEMONSTRATOR-EXECUTION-BASELINE-AND-FAILURE-TRIAGE.md` and the owner's Rake-scope decision.  
 **Blocks**: none — runtime prerequisite corrections are separate follow-up tasks created only after the baseline report and human review.  
 **Related**: `projects/galaxyGame/status.md`; HLT Prototype phase README; `docs/wiki/services/ai_manager.md`.
 
-## Branch Setup
+## Git Branch Setup
 
-- **Base branch**: `develop`; verify the actual branch tip and working tree at dispatch.
-- **Task branch**: `fix/demonstrator-rake-failure-status`.
+- **Base branch**: Use the verified base established by the baseline report; recheck branch tip and working tree at dispatch.
+- **Task branch**: Use the owner-confirmed Phase 03 implementation branch. Do not create a separate task branch if the Phase 03 workstream already has an active shared branch.
 - **Integration target**: `develop`, only after independent review and explicit human approval.
 - Do not commit, push, merge, or release without separate human authorization.
 
-## Verification
+## Workstream / Phase Context
 
-Targeted regression spec(s) only. No full suite. No mission Rake run unless the owner separately authorizes the exact command and run.
+**Phase folder**: `drafts/03-hlt-prototype-launch`. This is the second task in the revised demonstrator follow-up sequence and is blocked by the baseline reconciliation and owner scope decision.
+
+## Development and Review Path
+
+Baseline report + owner decision → focused implementation → targeted regression spec → independent review → explicit human authorization for commit/push. No mission Rake run is included.
+
+## Progress / Resume
+
+- **Done so far**: Task narrowed to aggregate result handling and process exit status.
+- **Next step**: Wait for baseline triage and owner scope decision.
+- **Last verified fact**: `status.md` reports 11 passed / 9 failed with process exit code 0; exact producing source remains to be reconciled.
+- **Local-only commits**: N/A at draft stage.
+- **Owning session**: Human-selected implementation agent.
+
+## Completion Report
+
+**Completed by**: [agent]  
+**Completion date**: YYYY-MM-DD  
+**Final test result**: [focused regression spec and result]
+
+### What was changed
+- [Exact Rake file and aggregate-status behavior]
+
+### Issues discovered
+- [Any out-of-scope runtime blockers; do not fix them here]
+
+### Follow-up tasks needed
+- [List evidence-backed runtime fixes; do not create them]
+
+### Authorization record
+- Independent reviewer disposition:
+- Human commit authorization:
+- Human push authorization:
+
+## Handoff Summary
+
+HANDOFF SUMMARY: Corrected demonstrator aggregate exit status | focused regression coverage and engineering-history entry | await independent review and explicit Git authorization.
 
 ## Synthesis
 
-N/A — the focused regression spec, engineering-history summary, and completion report are sufficient. Do not create a separate synthesis report.
+N/A — focused regression coverage, engineering-history summary, and completion report are sufficient. Do not create a separate synthesis report.
