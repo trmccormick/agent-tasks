@@ -131,133 +131,13 @@ After review agent has returned assessment:
 
 ---
 
+
 # TASK: Reconcile the demonstrator execution baseline and triage reported failures
 **Status**: DRAFT  
 **Priority**: HIGH  
 **Type**: architecture / read-only investigation  
 **Created**: 2026-12-24  
 **Last Updated**: 2026-12-24
-
-## Objective
-
-Establish which Rake task and exact code/worktree produced the latest reported HLT demonstrator run, reconcile that run with the committed source, and classify the reported task failures into evidence-backed root-cause groups. This is a read-only investigation. Its output will define the smallest valid follow-up implementation tasks.
-
-## Why this task comes first
-
-The current `projects/galaxyGame/status.md` reports that Qwen ran a nine-phase mission-plan sequence on 2026-12-24: 20 tasks, 11 passed, 9 failed, while the Rake process still exited with code 0.
-
-The reported failure categories are:
-- ISRU stockpile initiation: PVE deployment prerequisite not met.
-- PUH/PPMU deployment: PMU has no available internal ports.
-- Solar-rig deployment: inventory shortage.
-- Volatiles-storage deployment: foundation prerequisite not met.
-- Inflatable tank-shell printing: LSPU not yet deployed.
-- Inflatable-tank deployment: foundation prerequisite not met.
-- Thermal-extraction deployment: inventory shortage.
-- PVE deployment: PVE has no available internal ports.
-- Gas-separator deployment: inventory shortage.
-
-Those results are important, but the exact execution target and source state need reconciliation. The checked-in `luna_mission:execute` and `missions_v2:demonstrator` Rake entry points are distinct. The currently visible committed versions do not, by themselves, establish that either produced the nine-phase/20-task result. Qwen also reported uncommitted local Rake changes. Do not assume the status summary and committed source describe the same revision.
-
-## Read first
-
-1. `projects/galaxyGame/status.md` and the latest HLT demonstrator handoff/evidence available in the agent-tasks repository.
-2. `projects/galaxyGame/SESSION_GUIDANCE.md` and `projects/galaxyGame/DOCKER_COMMAND_GUIDE.md`.
-3. `projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/README.md`.
-4. GalaxyGame `docs/wiki/README.md`, then:
-   - `docs/wiki/engineering/hlt_prototype_demonstration.md`
-   - `docs/wiki/services/ai_manager.md`
-   - relevant current mission-plan / task-execution documentation.
-5. The exact Rake source, engine source, mission profile/plan, phases, and referenced task JSON from the working checkout that produced the reported run.
-6. The matching Git branch, commit, and working-tree diff. Local mission JSON under `data/json-data/` is gitignored and read-only; never stage or modify it.
-
-## Scope
-
-Read-only inspection of:
-- The exact Rake command and Rake file used for the reported run.
-- The application repository, branch, HEAD SHA, and working-tree state at the time of the run.
-- The mission profile/plan and ordered phase/task files actually loaded.
-- The task execution engine methods and result semantics actually called.
-- The complete task-level output/evidence for the reported 20 tasks, if available.
-- The documented bootstrap / AI Manager handoff boundary.
-
-For each of the nine reported failures, trace the task reference and relevant effect/requirement to the source that determines the observed prerequisite, inventory, port, or foundation condition. Distinguish a confirmed root cause from a reported symptom or an unverified hypothesis. Group failures only when the evidence shows a shared cause.
-
-## Explicit exclusions
-
-- No application-code, spec, wiki, task JSON, profile, manifest, blueprint, operational-data, or database changes.
-- Do not run either Rake task; the mission harness mutates persisted game state.
-- Do not seed, reset, clean, or otherwise modify the database.
-- Do not repair failures or create follow-up task files.
-- Do not infer that the finite bootstrap Rake may execute post-landing equipment deployment or robot operations.
-
-## Required owner decision to surface
-
-The current workstream documentation distinguishes a finite bootstrap Rake—which establishes the tracked craft/landing/settlement/inventory handoff and exits—from post-landing equipment deployment and robot operations owned by the AI Manager. The HLT demonstration documentation also describes an integrated mission-profile test harness.
-
-After inspecting the actual Rake entry points, present the owner with this precise distinction:
-- Should the finite bootstrap and the integrated mission-plan test remain separate Rake entry points?
-- If a separate integration harness is intended, does it test the real AI Manager-directed post-landing path rather than running a competing pre-Manager deployment loop?
-
-Do not answer this on the owner's behalf. Record the evidence and the decision needed. Do not let this question block read-only inspection.
-
-## Deliverable
-
-Create one evidence-based report:
-
-`projects/galaxyGame/summaries/2026-12-24-RESEARCH-DEMONSTRATOR-EXECUTION-BASELINE-AND-FAILURE-TRIAGE.md`
-
-Include:
-- Exact application repository, branch, commit SHA, and working-tree state.
-- Exact Rake command, Rake file, and source revision that produced the reported output—or a clear statement that this cannot be established.
-- The ordered phases and tasks actually loaded, with reported status for each where evidence exists.
-- A nine-row failure table: task, observed failure, source evidence, confirmed root cause / reported symptom / unresolved, and recommended bounded follow-up.
-- Any mismatch between the Qwen run report, `status.md`, committed GitHub source, and current local working tree.
-- The bootstrap versus integration-harness boundary and the owner decision required.
-- A recommended implementation order. Do not create the implementation tasks.
-
-If the original run output or local working-tree state is unavailable, mark those facts UNVERIFIED. Do not rerun the Rake to fill the gap.
-
-## Verification and handoff
-
-This task is read-only. No tests or Rake commands are authorized. Verify the report against the inspected source and cite exact paths/line ranges or method names in the report. In chat, hand off only the report path and a concise statement of what is verified versus still unverified.
-
-## Acceptance Criteria
-
-- [ ] The exact Rake entry point and source revision for the reported run are identified, or explicitly marked unverified with the reason.
-- [ ] The discrepancy between the reported nine-phase run and the committed/local source state is reconciled or clearly documented.
-- [ ] The nine reported task failures are individually traced as far as available evidence allows; symptoms are not mislabeled as root causes.
-- [ ] Any shared root-cause groups are supported by source evidence.
-- [ ] The finite bootstrap / AI Manager handoff conflict is described accurately and the owner decision is stated without being made by the agent.
-- [ ] The report recommends bounded next tasks without creating them.
-- [ ] No application, data, database, or documentation source files are changed.
-
-## Stop Conditions
-
-Stop and report if:
-- The working checkout or exact Qwen run evidence is unavailable.
-- The current branch/worktree cannot be distinguished from the committed source.
-- Mission JSON is missing from the expected local data location; do not repair or substitute it.
-- A proposed conclusion would require running the Rake, changing data, or making an owner decision.
-- The actual failures differ materially from the status summary.
-
-## Dependencies
-
-**Blocked by**: none  
-**Blocks**: `2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md` — the focused Rake failure-status correction must be based on the reconciled execution path.  
-**Related**: `projects/galaxyGame/status.md`; HLT Prototype workstream README; HLT Prototype Demonstration wiki.
-
-## Branch / execution
-
-- Application branch operations: none.
-- Application source and local data: read-only.
-- Task file lifecycle: follow the standard agent-tasks draft → approved backlog → active process. This task remains in drafts until the human review and final-pass workflow is complete.
-- Do not create an application branch or commit.
-
-## Synthesis
-
-Required report path is specified under **Deliverable**. No separate scratch reports.
-
 
 ## Agent Assignment
 
@@ -273,9 +153,34 @@ Required report path is specified under **Deliverable**. No separate scratch rep
 4. GalaxyGame `docs/wiki/README.md`, then the HLT Prototype Demonstration and AI Manager service pages.
 5. The exact local checkout and evidence used for the reported 2026-12-24 run.
 
+## Context
+
+The current `projects/galaxyGame/status.md` reports that Qwen ran a nine-phase mission-plan sequence on 2026-12-24: 20 tasks, 11 passed, 9 failed, while the Rake process still exited with code 0.
+
+The reported failure categories are:
+- ISRU stockpile initiation: PVE deployment prerequisite not met.
+- PUH/PPMU deployment: PMU has no available internal ports.
+- Solar-rig deployment: inventory shortage.
+- Volatiles-storage deployment: foundation prerequisite not met.
+- Inflatable tank-shell printing: LSPU not yet deployed.
+- Inflatable-tank deployment: foundation prerequisite not met.
+- Thermal-extraction deployment: inventory shortage.
+- PVE deployment: PVE has no available internal ports.
+- Gas-separator deployment: inventory shortage.
+
+The exact execution target and source state need reconciliation. The checked-in `luna_mission:execute` and `missions_v2:demonstrator` Rake entry points are distinct. The currently visible committed versions do not, by themselves, establish that either produced the reported nine-phase/20-task result. Qwen also reported uncommitted local Rake changes. Do not assume the status summary and committed source describe the same revision.
+
+## Critical Information for This Task
+
+- The finite bootstrap Rake establishes the tracked craft/landing/settlement/inventory handoff and exits. Post-landing equipment deployment and robot operations belong to the AI Manager.
+- The HLT demonstration also calls for an integrated mission-profile test harness. Do not assume that harness is the bootstrap Rake.
+- Trace the exact command to the file and working-tree revision that produced the run; do not infer the path from a task name.
+- `data/json-data/` is gitignored local data. Read it in place; never stage, copy into Git, or modify it.
+- A reported symptom is not a confirmed root cause. Label findings VERIFIED, REPORTED, or UNRESOLVED and cite source evidence.
+
 ## Problem Statement
 
-The status record describes a nine-phase run with mixed task outcomes and a successful process exit, but the committed Rake sources visible on GitHub do not establish that same run. The exact command, source revision, and uncommitted local changes must be reconciled before implementation tasks can be accurately scoped.
+The status record describes a nine-phase run with mixed task outcomes and a successful process exit, but the committed Rake sources visible on GitHub do not establish that same run. The exact command, source revision, local changes, mission data, and architecture boundary must be reconciled before implementation tasks can be accurately scoped.
 
 ## Files Involved
 
@@ -288,14 +193,75 @@ The status record describes a nine-phase run with mixed task outcomes and a succ
 | GalaxyGame `lib/tasks/hlt_prototype_bootstrap.rake` | read | Finite bootstrap intent |
 | EngineV2 and invoked services | read | Actual task/result semantics |
 | Local `data/json-data/missions_v2/**` | read only | Actual plan/profile/phase/task inputs |
+| Existing Qwen output, handoff, or logs | read | Exact run command and per-task outcomes, if retained |
+
+## Implementation Steps
+
+### Step 0 — Task lifecycle
+
+Follow the Agent Dispatch Interface above. Move this task to `active/` only after normal draft approval and human dispatch. Application-repository Git state remains read-only.
+
+### Step 1 — Establish the exact run
+
+Record the GalaxyGame repository, branch, HEAD SHA, working-tree state, exact Rake command, execution environment, exact Rake file/task, whether the source was committed or uncommitted, and whether complete original output/per-task results are available.
+
+If the source revision or run evidence cannot be recovered, mark it UNVERIFIED. Do not rerun the Rake; it mutates persisted game state.
+
+### Step 2 — Reconcile code and mission data
+
+Inspect the actual loaded mission profile/plan, ordered phases, referenced task files, and engine entry points. Confirm which phase/task sequence was actually executed. Compare it with committed GitHub source and document any differences caused by local uncommitted changes.
+
+### Step 3 — Triage each reported failure
+
+For each reported failure, identify the task reference, relevant effect/requirement, and source that determines the observed prerequisite, inventory, port, or foundation condition. Classify it as VERIFIED root cause, REPORTED symptom, or UNRESOLVED. Group failures only when source evidence demonstrates a shared cause. Do not propose one broad repair task for all nine failures.
+
+### Step 4 — Prepare the Rake responsibility decision for the owner
+
+Compare the actual entry points with the phase README and HLT demonstration wiki. State whether the observed run appears to be the finite bootstrap, a separate integration-test harness, or an unclear/duplicated execution path.
+
+Present the owner decision required:
+- Should the finite bootstrap and integrated mission-plan test remain separate Rake entry points?
+- If a separate integration harness is intended, does it exercise the real AI Manager-directed post-landing path rather than a competing pre-Manager deployment loop?
+
+Do not answer on the owner's behalf or rewire either path.
+
+### Step 5 — Produce the report
+
+Create `projects/galaxyGame/summaries/2026-12-24-RESEARCH-DEMONSTRATOR-EXECUTION-BASELINE-AND-FAILURE-TRIAGE.md`.
+
+Include the exact source/run identity, ordered phase/task inventory, nine-row failure table, discrepancies between status/source/worktree, bootstrap/Manager boundary, owner decision, and recommended bounded implementation order. Do not create implementation task files.
+
+## Acceptance Criteria
+
+- [ ] The exact Rake entry point and source revision for the reported run are identified, or explicitly marked unverified with the reason.
+- [ ] The discrepancy between the reported nine-phase run and committed/local source is reconciled or clearly documented.
+- [ ] The nine reported task failures are individually traced as far as evidence allows; symptoms are not mislabeled as root causes.
+- [ ] Any shared root-cause groups are supported by source evidence.
+- [ ] The finite bootstrap / AI Manager handoff conflict is described accurately and the owner decision is stated without being made by the agent.
+- [ ] The report recommends bounded next tasks without creating them.
+- [ ] No application, data, database, or documentation source files are changed; no Rake is run.
+
+## Stop Conditions — escalate to the owner immediately if
+
+- The working checkout or exact Qwen run evidence is unavailable.
+- The current branch/worktree cannot be distinguished from committed source.
+- Mission JSON is missing from the expected local data location; do not repair or substitute it.
+- A conclusion would require running the Rake, changing data, or making an owner decision.
+- The actual failures differ materially from the status summary.
 
 ## Commit Instructions
 
-No GalaxyGame commit or push is authorized or expected. The report belongs in the separate agent-tasks repository.
+No GalaxyGame commit or push is authorized or expected. The report belongs in the separate agent-tasks repository and follows its normal task workflow.
 
 ## Documentation
 
-Read-only investigation. Do not edit GalaxyGame wiki or engineering-history files. The required report belongs in `projects/galaxyGame/summaries/`.
+Read-only investigation. Do not edit GalaxyGame wiki or engineering-history files. The required report belongs in the agent-tasks summaries folder.
+
+## Dependencies
+
+**Blocked by**: none  
+**Blocks**: `2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md` — the focused Rake failure-status correction must use the reconciled execution path.  
+**Related**: `projects/galaxyGame/status.md`; HLT Prototype phase README; HLT Prototype Demonstration wiki.
 
 ## Git Branch Setup
 
@@ -335,3 +301,7 @@ Read-only Git-aware investigation → evidence report → human review of findin
 ## Handoff Summary
 
 HANDOFF SUMMARY: Read-only baseline reconciliation and nine-failure triage | no application changes or Rake execution | deliver the specified report and owner decision.
+
+## Synthesis
+
+Required report path is specified under **Implementation Steps**. No separate scratch reports.
