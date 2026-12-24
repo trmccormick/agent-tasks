@@ -1949,3 +1949,25 @@ The exact draft remains in `tasks/backlog/drafts/03-hlt-prototype-launch/` with 
 **Remaining review path**: Human review of the repaired draft, then the normal Git-aware final verification of the reported engine/API and repository claims. The wiki-index policy conflict remains isolated as an owner decision; the HLT bootstrap-to-AI-Manager boundary remains an explicit stop/escalation check. Gemini's informational note about later engine verification is not a new scope request.
 
 **Status**: OPEN — integrity repair complete; do not promote or dispatch until the human review and required Git-aware verification gates are satisfied.
+
+### 2026-12-24 — Demonstrator Rake mission-plan task: Perplexity Round 2 REVISE and document repair
+
+**Review disposition:** Perplexity returned **REVISE** on the updated draft `2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md`. This is the second Perplexity review in the continuing alternating Perplexity/Gemini draft-review cycle. The task remains in `projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/` with YAML `status: draft`; no promotion or implementation dispatch is authorized.
+
+**Perplexity's findings:** the dispatch preamble's literal template placeholders had been replaced by filled project values, Step 3's preflight list was truncated/misnumbered, and Implementation Step 0 was absent. It also identified unclear setup/engine/preflight ordering, a Docker `-it` TTY hazard and missing output capture, inconsistent GalaxyGame documentation commit paths, ambiguous phase-boundary ownership/reporting, and a rerun-safety criterion that could not be demonstrated under the original one-run restriction. Perplexity could not inspect repository content or `SESSION_GUIDANCE.md`/`DOCKER_COMMAND_GUIDE.md`; its source/runtime claims remain unverified until a later Git-aware stage.
+
+**ChatGPT's in-place corrections:**
+- Restored the dispatch preamble verbatim from the current root `TASK_TEMPLATE.md`, retaining literal `[project_name]`, `[project]`, `[BACKLOG_FOLDER]`, and `[FILENAME]` tokens. Filled values remain only in the dispatch code block.
+- Rebuilt Step 3 with a complete consolidated gap list, ordered inventory requirement, and explicit zero-mission-task-effects/non-zero-exit behavior.
+- Restored an Implementation Step 0 lifecycle checkpoint without authorizing a move during draft review; the task stays in drafts until final-checker promotion and human dispatch.
+- Reordered execution prerequisites: establish/reuse Luna and settlement, construct the engine, then complete mission-data, boundary, settlement, supported-action, and `execute_task` preflight before any task effects.
+- Made the bootstrap/AI Manager boundary an agent-level review performed before execution. A crossing is recorded as a preflight gap with the complete inventory, non-zero exit, zero mission-task effects, and an owner-decision request. No test-harness interpretation is chosen on the owner's behalf.
+- Replaced the interactive Docker invocation with a non-TTY output-capture pattern using `docker exec`, `tee`, and Bash `PIPESTATUS`; the exact invocation remains subject to verification against the project guidance at dispatch.
+- Corrected Git add paths to `galaxy_game/docs/changes/`, clarified the evidence summary/task move belong to the separate `agent-tasks` repository, and clarified when a zero-task second run may demonstrate setup rerun safety.
+- Added a synthesis-template N/A note because the task-specific evidence summary is already required.
+
+**Integrity checks performed on the edited GitHub content:** YAML remains `status: draft`; the dispatch preamble contains the exact template instruction paragraph; Implementation Step 0 is present; Step 3 contains the required consolidated gap categories; the Docker command no longer requests a TTY; and the commit paths include the `galaxy_game/docs/changes/` prefix.
+
+**Not changed:** GalaxyGame application code, mission JSON, wiki pages, branch state, task location/status, and phase/workstream files. No promotion, implementation dispatch, or owner architectural decision was made. The wiki index-policy conflict remains open.
+
+**Next review:** Continue the agreed alternating cycle by sending this complete repaired draft to Gemini for its next independent task-specification review. Do not advance to Git-aware final verification until both Perplexity and Gemini have independently reached GO.
