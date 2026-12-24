@@ -313,7 +313,7 @@ Use the `GalaxyGame::Paths::MISSIONS_V2_*` constants for application paths. Take
    ```bash
    docker exec -it web bash -c 'bundle exec rake missions_v2:demonstrator'
    rake_exit=$?
-   printf '\\nRake exit code: %s\\n' "$rake_exit"
+   printf '\nRake exit code: %s\n' "$rake_exit"
    ```
 
 3. Record the exact command, complete terminal output, and captured exit code in the evidence summary. A pasted output without the exit code is insufficient.
@@ -386,9 +386,7 @@ Do not create additional scratch reports. In chat, provide only the evidence-sum
 Run Git commands on the host, not inside Docker, as required by GalaxyGame `SESSION_GUIDANCE.md`.
 
 ```bash
-git add galaxy_game/lib/tasks/missions_v2_demonstrator.rake \
-        docs/changes/2026-12-24-demonstrator-rake-mission-plan.md \\
-        docs/changes/README.md docs/wiki/README.md
+git add galaxy_game/lib/tasks/missions_v2_demonstrator.rake docs/changes/2026-12-24-demonstrator-rake-mission-plan.md docs/changes/README.md docs/wiki/README.md
 git commit -m "bug-fix: make demonstrator Rake run mission plan and report failures"
 git push origin fix/demonstrator-rake-mission-plan
 ```
