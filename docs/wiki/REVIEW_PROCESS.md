@@ -70,7 +70,7 @@ A supplied file is not proof that the reviewer independently inspected the live 
 
 ### Package completeness and revision identity
 
-Follow `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md` for the required current artifacts, supplemental prior-round reports, revision summaries, and supplied-package transport. Do not duplicate package rules here or silently mix files from different revisions.
+Follow the reviewer-specific prompt template for the applicable lane. For GalaxyGame, send only the populated Perplexity or Gemini prompt and the complete task draft; their configured Project/Skill references provide the current `TASK_TEMPLATE.md` and `REVIEW_AGENT_GUIDE.md`. Include prior findings/revision summaries in prompt text only when re-review reconciliation is needed. Do not duplicate package rules here or mix files from different revisions.
 
 ### Distinguish access and completion states
 
