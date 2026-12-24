@@ -1987,3 +1987,8 @@ The exact draft remains in `tasks/backlog/drafts/03-hlt-prototype-launch/` with 
 **Task header alignment commit**: `bfdecc8b4c6556740f27e662bdb8e9681ac8b3cc`.
 
 **Review-cycle state / next step**: Per the agreed alternating Perplexity/Gemini cycle, the next reviewer is **Perplexity**. Send the current canonical draft under its exact tracked filename for the next independent review. Gemini's GO does not end the cycle: both reviewers must independently return GO before human final review and the designated Git-aware final readiness check. Do not promote or dispatch on the strength of this GO alone.
+
+**Addendum 2026-12-24 — Review gate clarification**
+
+The current canonical policy in `rules/TASK_REVIEW.md`, `REVIEW_AGENT_GUIDE.md`, and `docs/reviews/REVIEWER_ACCESS_GUIDE.md` requires only **one independent draft-review GO** before proceeding to the distinct Git-aware project-validation stage; unanimous GO is not required. Gemini's Round 3 GO therefore satisfies the draft-review gate. The next reviewer for this task is the Git-aware reviewer, with **Grok (web)** preferred for this public application repository, subject to confirming that the active session can access the repository and relevant project wiki/guidance. The earlier statement above requiring both Perplexity and Gemini GO is superseded and should not be followed. The task remains `status: draft`; Git-aware review is read-only and does not itself authorize promotion or implementation dispatch.
+
