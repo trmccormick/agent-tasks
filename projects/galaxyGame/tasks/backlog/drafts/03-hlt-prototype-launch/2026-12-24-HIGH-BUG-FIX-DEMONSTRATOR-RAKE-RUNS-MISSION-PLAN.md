@@ -165,10 +165,10 @@ The creator-reported source findings below were read against `develop` at `4b674
 
 ### Relevant Architecture Docs
 
-- [AI Manager & autonomous coordinators](../../../../../../galaxyGame/docs/wiki/services/ai_manager.md) — mission execution responsibilities and AI Manager boundaries.
-- [Missions V2 — Current Plan and Intent](../../../../../../galaxyGame/docs/wiki/technical/missions_v2_current_plan_and_intent.md) — mission-plan/phase/task organization and current V2 intent.
-- [HLT Prototype demonstration](../../../../../../galaxyGame/docs/wiki/engineering/hlt_prototype_demonstration.md) — demonstrator scope and validation boundary.
-- Start from the project wiki index: `galaxyGame/docs/wiki/README.md`.
+- `galaxyGame/docs/wiki/services/ai_manager.md` — mission execution responsibilities and AI Manager boundaries.
+- `galaxyGame/docs/wiki/technical/missions_v2_current_plan_and_intent.md` — mission-plan/phase/task organization and current V2 intent.
+- `galaxyGame/docs/wiki/engineering/hlt_prototype_demonstration.md` — demonstrator scope and validation boundary.
+- Start from `galaxyGame/docs/wiki/README.md` and follow its current links.
 
 ## Architecture Gotchas
 
@@ -284,17 +284,17 @@ Use the `GalaxyGame::Paths::MISSIONS_V2_*` constants for application paths. Take
    - Unresolved `$` placeholders in fields used by the task execution path
    - Any phase/task that cannot be interpreted or parameterized safely
    - Inability to establish the engine's supported-action contract
-4. **Supported-action authority:** determine supported effect actions only from an authoritative, programmatically accessible contract exposed by the engine (for example, an engine registry or explicit supported-actions interface). Do not hard-code a second action list in the Rake and do not parse engine source text to infer support. If the engine exposes no such contract, record that as a preflight gap and stop without running any mission task.
+4. After the Rake has established/reused Luna and its settlement, construct the engine and verify its settlement reader as described in Step 4. Determine supported effect actions only from an authoritative, programmatically accessible contract exposed by the engine (for example, an engine registry or explicit supported-actions interface). Do not hard-code a second action list in the Rake and do not parse engine source text to infer support. If the engine exposes no such contract, record that as a preflight gap.
 5. If any preflight gap exists, print the entire ordered phase/task inventory and the complete consolidated gap list, exit non-zero, and execute **zero** mission tasks. Do not partially run the plan up to the first gap. The preflight decision is made before execution.
 
-### Step 4 — Establish engine compatibility before execution
+### Step 4 — Confirm task-execution compatibility before execution
 
-1. Create the engine only after the Rake has established/reused the persisted Luna and its settlement.
+1. The engine must already have been constructed after the Rake established/reused Luna and its settlement, as part of preflight setup.
 2. Inspect the actual constructor and arguments. Pass the persisted Luna record's primary key (`luna.id`, once confirmed against the engine contract) as the target-body identifier.
-3. Confirm that the engine exposes a public `settlement` reader and that it resolves to the same persisted settlement created/reused by the Rake (compare persisted record identity, not display name alone). If the reader is absent, inaccessible, or points elsewhere, stop and report a preflight gap; do not change the engine.
+3. Confirm that the engine exposes a public `settlement` reader and that it resolves to the same persisted settlement created/reused by the Rake (compare persisted record identity, not display name alone). If the reader is absent, inaccessible, or points elsewhere, record a preflight gap; do not change the engine.
 4. Inspect the actual `execute_task` method signature and implementation to establish exactly what input it accepts and what its return value means. It is reported private; call it with `send` only if inspection confirms it accepts the Rake-loaded task object/hash directly and does not silently reload the task by an incompatible id/path.
-5. If `execute_task` requires an engine-internal task-library lookup, cannot accept the Rake-loaded task, or otherwise needs an engine change to work, stop and escalate. Do not edit the engine or expand scope.
-6. Only after the engine compatibility checks pass may the Rake proceed to task execution. Any compatibility blocker is reported with a non-zero exit and zero mission tasks executed.
+5. If `execute_task` requires an engine-internal task-library lookup, cannot accept the Rake-loaded task, or its result cannot distinguish accepted success from failure, stop and escalate. Do not edit the engine or expand scope.
+6. Any compatibility blocker is reported as a preflight gap with a non-zero exit and zero mission tasks executed.
 
 ### Step 5 — Execute a gap-free plan and report truthful outcomes
 
