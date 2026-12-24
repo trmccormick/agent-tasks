@@ -16,7 +16,7 @@
 
 **Required evidence and access:**
 - The complete task draft being reviewed.
-- The current root `TASK_TEMPLATE.md`.
+- The current `TASK_TEMPLATE.md` and `REVIEW_AGENT_GUIDE.md` loaded from the reviewer's configured Project/Skill references (not attached).
 - The applicable reviewer skill and only the supporting references required by that skill or the canonical review prompt.
 - No GitHub access, application-repository checkout, project `SESSION_GUIDANCE.md`, or agent-tasks repository access is required for this role.
 
