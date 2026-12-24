@@ -1827,3 +1827,30 @@ Open items only. History, decisions and placed-file lists are in `summaries/` an
 **Current test-cleanup boundary**: The current branch is `fix/factory-before-build`; its immediate objective is to make the minimum safe changes needed to get the existing RSpec suite passing. Do not expand the current work into hangar redesign, Worldhouse redesign, new host adapters, or generalized pressure-volume architecture. In particular, the missing `access_points.conversion_status` database column must be evaluated against the already-approved AccessPoint migration direction before any persistence migration is added; do not silently contradict the draft's explicit instruction not to restore that legacy enum.
 
 **Status**: OPEN — deferred architecture review; no wiki, application architecture, or schema changes authorized by this entry.
+
+
+### 2026-12-24 — GalaxyGame RSpec remainder: review and ownership boundary
+
+**Purpose**: Track the remaining test failures as a planning/review concern while the implementation work remains with Claude/Grok. ChatGPT's role in this thread is to review the reported failures, identify likely shared causes or architectural risks, and help plan a safe order of work. Do not take over the implementation or make speculative code changes.
+
+**Last reported full-suite snapshot**:
+- Branch: `fix/factory-before-build` (isolated from `develop` and `main`).
+- 5,064 examples, 37 failures, 55 pending.
+- Failure distribution: HangarService 23; craft lookup 3; logistics contract 2; Luna operations 2; manufacturing component production 2; TransitEngine 2; procedural generation 2; unit lookup 1.
+- This is a dated snapshot, not a claim about the current live test count. Refresh the full-suite result before reprioritizing if more fixes have landed.
+
+**Ownership and workflow**:
+- Claude/Grok remain the primary implementation agents for the RSpec remediation work.
+- The user coordinates their work and runs the local/Docker test suite.
+- ChatGPT provides independent review/planning support: examine a specific failure or completed change, distinguish a local symptom from a shared root cause, flag scope creep or architectural conflicts, and recommend the next review target.
+- Do not dispatch another agent, change application code, alter branches, or merge/promotion work unless the user explicitly asks.
+- Keep the repair branch isolated. Do not move work to `develop` or `main` until the user's established review and approval process is complete.
+
+**Current planning priority**:
+1. Continue reducing the reported failures with the smallest behavior-preserving fixes.
+2. Treat the HangarService cluster as a concentrated group to investigate, not permission to redesign hangars or the AccessPoint model. The broader hangar enclosure/pressure-boundary questions are captured in the preceding deferred architecture-review entry and remain out of scope until lava-tube work is scheduled.
+3. Review other failure groups by concrete failure output and shared root cause; do not assume all failures in a group have the same cause.
+4. Defer TransitEngine follow-up until the owner/agents resume that work; do not let it displace the current focused review without an explicit priority change.
+5. After the implementation agents report completion, independently review their changes and the fresh full-suite results before recommending merge.
+
+**Status**: OPEN — review/planning only. No new implementation task is assigned by this entry.
