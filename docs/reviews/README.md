@@ -7,7 +7,9 @@ This folder contains the supporting procedures and dispatch materials for review
 | Document | Use |
 |---|---|
 | [Reviewer Access Guide](REVIEWER_ACCESS_GUIDE.md) | Choose the actual repository/local access profile for Git-aware follow-up only; Packet A does not use an access profile. |
-| [Draft Review Prompt Template](DRAFT_REVIEW_PROMPT_TEMPLATE.md) | Prepare Packet A's one-task supplied-package technical review; do not add repository-validation details. |
+| [Shared Draft Review Prompt Template](DRAFT_REVIEW_PROMPT_TEMPLATE.md) | Shared standards and generic supplied-package review procedure. |
+| [Perplexity Draft Review Prompt](PERPLEXITY_DRAFT_REVIEW_PROMPT_TEMPLATE.md) | GalaxyGame Perplexity dispatch; prompt + task only, with template/guide from Project references. |
+| [Gemini Draft Review Prompt](GEMINI_DRAFT_REVIEW_PROMPT_TEMPLATE.md) | GalaxyGame Gemini dispatch; prompt + task only, with template/guide from Skill references. |
 | [Final Readiness and Promotion Prompt Template](FINAL_PROMOTION_PROMPT_TEMPLATE.md) | After independent reviews and human final review, authorize the designated checker to complete verified readiness items and promote the task on PASS. |
 | [Review Agent Workflow](REVIEW_AGENT_WORKFLOW.md) | General review-session procedure and concise review artifact expectations. |
 | [Review Report Template](REVIEW_REPORT_TEMPLATE.md) | Reusable report structure for general/implementation reviews. |
