@@ -11,10 +11,15 @@ local_worker_safe: true
 
 ## 🔴 Agent Dispatch Interface (Required — copy this EXACTLY to send to agent)
 
+**This section is MANDATORY and NON-NEGOTIABLE. Do not edit, abbreviate, paraphrase, or summarize.**
+Agents receive this exact text as the startup contract. Every word matters.
+
+**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `GalaxyGame`, `galaxyGame`, `drafts/03-hlt-prototype-launch` and `2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN` when drafting the task. Use `current` as the default `drafts/03-hlt-prototype-launch`; use the exact existing workstream/phase folder only when its README defines the sequence. Preserve any documented project-specific layout. At dispatch, the only substitution is `<agent-tasks>`. Change nothing else.
+
 ```
 You are **Implementation Agent**.
 
-Project: galaxyGame
+Project: GalaxyGame
 Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md
 
 STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
@@ -68,6 +73,16 @@ IF A SYNTHESIS/HANDOFF REPORT IS REQUIRED BY THIS TASK: Save it as a Markdown fi
 Closeout: follow SESSION_CLOSEOUT.md only.
 ```
 
+**IMPORTANT: Do not modify or abbreviate the text above.**
+Copy it exactly as-is when dispatching this task to an agent.
+This is the startup contract — every element is required.
+
+Everything else (details, gotchas, acceptance criteria, implementation steps) is in the sections below.
+The dispatch interface above is ONLY the bootstrap instructions.
+
+
+---
+
 ## 🟡 DRAFT STATUS NOTE (for tasks in tasks/backlog/drafts/)
 
 **This section applies ONLY if status: draft above.**
@@ -116,8 +131,10 @@ After review agent has returned assessment:
 
 ---
 
+---
+
 # TASK: Demonstrator Rake runs the mission plan and reports real failures
-**Status**: BACKLOG
+**Status**: DRAFT
 **Priority**: HIGH
 **Type**: bug-fix
 **Created**: 2026-12-24
@@ -135,149 +152,329 @@ After review agent has returned assessment:
 ## Prerequisites — READ FIRST (Sequential Order)
 
 1. `agent-tasks/README.md` and `rules/GUARDRAILS.md`
-2. `rules/WIKI.md`, the relevant project wiki pages, and `rules/TASK_REVIEW.md`
-3. `projects/galaxyGame/README.md` and `SESSION_GUIDANCE.md`
+2. `rules/WIKI.md`, `rules/TASK_REVIEW.md`, and the relevant GalaxyGame wiki pages linked below
+3. `projects/galaxyGame/README.md`, `projects/galaxyGame/SESSION_GUIDANCE.md`, and `projects/galaxyGame/DOCKER_COMMAND_GUIDE.md`
 4. This task file, in full
-
----
+5. Local, gitignored mission JSON listed under **Read first (local mission data)**
 
 ## Context
-`missions_v2:demonstrator` should prove the HLT Prototype demonstrator mission runs. The demonstrator JSON passed the owner's two file checks on 2026-12-23 (0 errors; not an engine run). The remaining work is code.
 
----
+The `missions_v2:demonstrator` Rake task is intended to load and execute the HLT Prototype demonstrator mission plan in phase/task order and report real gaps or runtime failures. The demonstrator JSON passed the owner's two file checks on 2026-12-23 (reported: 0 errors); that was a data-file check, not an engine execution.
+
+The creator-reported source findings below were read against `develop` at `4b674c5a` but were not runtime-tested by the creator. The implementation agent must re-check them against the actual task branch base before changing code. This task is deliberately limited to the demonstrator Rake entry point. It does not authorize engine, schema, or mission-data changes.
+
+### Relevant Architecture Docs
+
+- [AI Manager & autonomous coordinators](../../../../../../galaxyGame/docs/wiki/services/ai_manager.md) — mission execution responsibilities and AI Manager boundaries.
+- [Missions V2 — Current Plan and Intent](../../../../../../galaxyGame/docs/wiki/technical/missions_v2_current_plan_and_intent.md) — mission-plan/phase/task organization and current V2 intent.
+- [HLT Prototype demonstration](../../../../../../galaxyGame/docs/wiki/engineering/hlt_prototype_demonstration.md) — demonstrator scope and validation boundary.
+- Start from the project wiki index: `galaxyGame/docs/wiki/README.md`.
 
 ## Architecture Gotchas
 
-- An unknown effect action returns success. A passing `execute_task` alone does not show work was done; preflight is required.
-- A rescued error must never lead to a "Complete" message.
+- An unknown effect action must not be treated as success. Preflight must use an authoritative engine-supported-action contract; never maintain a second hard-coded action list in the Rake.
+- A rescued error must never lead to a success or "Complete" message.
+- `execute_task` is reported to execute effects only; this task must state plainly that preconditions and completion criteria are not evaluated.
+- A Rake-created Luna and settlement must be reused safely on a rerun; do not create duplicate records.
+- The mission task effects themselves may not be idempotent. Do not rerun a plan after task execution unless repeat safety is established or the owner authorizes a reset procedure.
 
 ## 🔴 REVIEW GATE — STOP BEFORE COMMITTING (MANDATORY)
 
-**You MAY NOT commit, push, or mark any task step as "complete" until BOTH of the following conditions are met:**
+**You MAY NOT commit, push, or mark any task step as "complete" until BOTH conditions below are met:**
 
-1. **Reviewer has issued a GO disposition** — a reviewer has assessed your work and disposed it as one of: `GO`, `REVISE`, or `STOP`. See REVIEW_AGENT_GUIDE.md for reviewer authority definitions.
-2. **Human authorization** — Requires an explicit human message that authorizes commit (for example, 'commit it') and an explicit human message that authorizes push (for example, 'push it'). Authorization to commit does not imply authorization to push, and authorization to push does not imply authorization to commit.
+1. **Reviewer GO** — an independent reviewer has assessed the implementation and issued a `GO` disposition (not merely a pending review).
+2. **Human authorization** — the owner explicitly authorizes the particular operation. Commit and push require separate authorizations; authorization to commit does not imply authorization to push.
 
-Confirming a command in an agent's own approval prompt counts as authorization only after a reviewer GO is on record and the human explicitly authorizes that particular operation; before a GO, a click does not authorize commit or push.
+Both conditions must be documented in the Completion Report. A reviewer GO does not authorize a commit or push.
 
 ### What This Means In Practice
 
 | You CAN do | You CANNOT do |
 |---|---|
-| Implement changes per task instructions | Commit/push/mark-complete without both conditions above |
-| Run tests and verify your changes locally | Assume reviewer GO is sufficient to proceed to commit |
-| Create synthesis and evidence artifacts | Proceed to the next task step if review disposition is REVISE or STOP |
-| Report results and request review | Override a reviewer's REVISE or STOP disposition |
+| Implement the single-file Rake change within the scope below | Commit, push, or mark complete without both required conditions |
+| Run the one authorized demonstrator Rake validation and targeted checks | Run the full RSpec suite or reset/reseed the database |
+| Create the required evidence summary and documentation closeout | Expand into engine, schema, or mission JSON changes |
+| Report results and request review | Override a reviewer REVISE or STOP disposition |
 
 ### Review-Gate Workflow
 
-1. **Complete all implementation and verification steps** listed below this section
-2. **Create evidence artifacts** (test output, synthesis reports)
-3. **STOP** — save all evidence in the synthesis/evidence report. In chat, provide only the report path and a concise update stating: *"Implementation and verification are complete. Requesting reviewer assessment."* Do not paste the report or raw command output into chat.
-4. **Wait for reviewer disposition** (GO / REVISE / STOP)
-5. If **REVISE**: address the listed issues, re-test, return to step 3
-6. If **STOP**: do not proceed; await human guidance
-7. If **GO**: wait for an explicit human message that authorizes commit. Push needs a separate, later human message that authorizes push.
-8. Once **both** conditions are satisfied: proceed to Commit Instructions below
-
-> **This checkpoint is NOT optional.** It applies to all implementation tasks regardless of size or perceived risk. The reviewer does not commit directly; only the human authorizes commits.
-
----
+1. Complete the implementation and authorized verification steps.
+2. Create/update the required evidence summary and documentation closeout.
+3. Stop and request independent implementation review; provide only the evidence-summary path and concise status in chat.
+4. Wait for GO / REVISE / STOP.
+5. On REVISE, correct only authorized in-scope issues, re-test safely, and request review again.
+6. On STOP, do not proceed; await owner guidance.
+7. On GO, wait for explicit human authorization to commit. Push requires a separate later authorization.
+8. Only after both authorizations may the Commit Instructions be followed.
 
 ## Problem Statement
-(VERIFIED by reading `develop` at `4b674c5a`, not run)
-- `lib/tasks/missions_v2_demonstrator.rake` calls `engine.execute_next_task`. `TaskExecutionEngineV2` has no such method. The error is rescued and the Rake still prints "Demonstrator Mission Complete!".
-- The Rake never loads the mission plan, phases or tasks.
-- It passes the mission id to the engine as the target body. It should pass the Luna record's identifier.
-- The engine's task library reads `missions/tasks_v2`, not `missions_v2/tasks`.
-- `execute_task` is private. It runs effects only: preconditions and completion criteria are not checked.
-- An unknown effect action prints "skipping" and returns success.
-- `parameterize_task` replaces only `$target_body`, and only inside `steps`.
+
+**Creator-reported findings (not yet independently re-verified on the task branch):**
+
+- `lib/tasks/missions_v2_demonstrator.rake` calls `engine.execute_next_task`; the creator reported that `TaskExecutionEngineV2` does not define this method. The error is rescued and the Rake still prints "Demonstrator Mission Complete!".
+- The Rake does not load the mission plan, phases, or tasks.
+- It passes the mission id to the engine as the target body instead of the persisted Luna record's primary key.
+- The engine task library is reported to read `missions/tasks_v2`, not `missions_v2/tasks`.
+- `execute_task` is reported to be private and to run effects only; preconditions and completion criteria are not checked.
+- An unknown effect action is reported to print "skipping" and return success.
+- `parameterize_task` is reported to replace only `$target_body`, and only inside `steps`.
+
+The implementation agent must verify each relevant claim against the actual base commit and record any discrepancy. Do not broaden scope to fix an engine defect.
 
 ## Files Involved
 
-| File (under `galaxy_game/`) | Access |
-|---|---|
-| `lib/tasks/missions_v2_demonstrator.rake` | edit |
-| `app/services/ai_manager/task_execution_engine_v2.rb` | read only |
-| `config/initializers/game_data_paths.rb` | read only |
+| File (under `galaxy_game/` unless noted) | Access | Purpose |
+|---|---|---|
+| `lib/tasks/missions_v2_demonstrator.rake` | edit | Sole application-code file in scope |
+| `app/services/ai_manager/task_execution_engine_v2.rb` | read only | Confirm constructor, settlement access, supported-action contract, and `execute_task` signature/behavior |
+| `config/initializers/game_data_paths.rb` | read only | Confirm `GalaxyGame::Paths::MISSIONS_V2_*` constants |
+| Relevant model/seed/setup source | read only | Identify Luna/settlement lookup keys and existing setup behavior; do not run seeds or reset data |
+| `data/json-data/missions_v2/**` | read only; gitignored | Local mission plan, profile, manifest, phases, and referenced task files |
+| `docs/changes/YYYY-MM-DD-*.md` | create | Dated engineering-history summary |
+| `docs/changes/README.md` | create/update | Index the dated change summary; create this index if it does not exist |
+| `docs/wiki/README.md` | update | Add the engineering-history index to the wiki's documentation navigation |
 
-No migration needed.
+No migration is authorized or expected.
 
 ## Scope
-Edit `galaxy_game/lib/tasks/missions_v2_demonstrator.rake` only.
 
-Out of scope: engine changes, new actions, JSON edits, `luna_mission.rake`, `hlt_prototype_bootstrap.rake`, concurrency.
+**Application code:** edit `galaxy_game/lib/tasks/missions_v2_demonstrator.rake` only.
 
-## Read first (local, gitignored JSON)
-`data/json-data/missions_v2/`: `mission_plans/hlt_prototype_mission_plan_v2.json`, its profile, manifest, and every phase and task file the plan refers to. Take field names from these files. Do not assume them.
+**Explicitly permitted documentation closeout:** one dated file under `galaxy_game/docs/changes/`, `galaxy_game/docs/changes/README.md` (create if absent), and the corresponding index link in `galaxy_game/docs/wiki/README.md`. These documentation files are explicitly in scope and are not a reason to stop.
+
+**Out of scope:** any second application source file, engine change, schema/migration change, JSON edit, `luna_mission.rake`, `hlt_prototype_bootstrap.rake`, new effect action, database reset/reseed, concurrency, or wider AI Manager redesign.
+
+## Read First (Local, Git-Ignored Mission Data)
+
+From the GalaxyGame repository root, inspect:
+
+- `data/json-data/missions_v2/mission_plans/hlt_prototype_mission_plan_v2.json`
+- The profile and manifest referenced by that plan
+- Every phase file referenced by the plan
+- Every task file referenced by those phases
+
+Use the `GalaxyGame::Paths::MISSIONS_V2_*` constants for application paths. Take field names and references from the actual local files; do not assume them. These files are gitignored and must remain local: do not stage, force-add, move, or otherwise pass anything under `data/` through Git.
+
+**Stop before implementation or execution** if any required local file is missing, malformed, or uses a field/reference shape inconsistent with the task's assumptions. Record the exact path and discrepancy; do not repair the JSON under this task.
 
 ## Implementation Steps
 
-### Step 0 — Move task to active/
-Follow Step 0 in the Agent Dispatch Interface above, after the human dispatches the task.
+### Step 1 — Establish the task branch and verify the starting point
 
-1. Branch from `develop`. Do not start while the working tree holds another task's uncommitted changes; stop and report.
-2. Load the mission plan, then its phases in listed order, then each phase's tasks, using the `GalaxyGame::Paths::MISSIONS_V2_*` constants.
-3. Preflight every task before running any. List all of: missing file, effect action the engine does not handle, unresolved `$` placeholder, phase or task not understood.
-4. Create the engine only after the Rake has created Luna and its settlement, passing the Luna identifier. The engine picks its own settlement, so check that `engine.settlement` is the Rake's settlement and stop if it is not. Run tasks in order with the existing `execute_task` (via `send`). Stop at the first task that has a preflight gap or fails.
-5. Remove the `execute_next_task` loop and the rescue that continues after errors. Exit non-zero on any failure or gap.
-6. Print "Complete" only if every planned task ran. State that preconditions and completion criteria were not checked.
-7. Run in the development stack and record the full output:
-   `docker compose -f docker-compose.dev.yml exec -T web bundle exec rake missions_v2:demonstrator`
-   Use the project's seeds. Do not create database records by hand. Do not run the full RSpec suite.
+1. Start from `develop`. The creator reported `4b674c5a` as the 2026-12-24 base; this is a historical claim, not a verified current branch tip.
+2. Before creating the task branch, inspect the checkout, working tree, local/remote refs, and current `develop` SHA. Do not start with unrelated uncommitted changes.
+3. Record the actual base SHA in the evidence summary. If `develop` is not at the expected project state or the source findings materially differ, stop and report before implementing.
+4. Create/use `fix/demonstrator-rake-mission-plan` from the verified `develop` base. Do not merge or promote it.
+
+### Step 2 — Inspect setup and establish safe rerun behavior
+
+1. Read the existing demonstrator Rake, relevant Luna/settlement model and setup code, and the engine constructor. Identify the persisted Luna record's primary key; pass `luna.id` as the target-body identifier if that is the identifier expected by the engine. Do not pass the mission-plan id.
+2. Make the Rake's Luna and settlement setup idempotent using the existing canonical lookup keys/patterns. A rerun must reuse the same persisted Luna and settlement rather than create duplicates. Do not invent a new natural key.
+3. Do not create database records manually. `SESSION_GUIDANCE.md` does not document an approved seed/reset command for this task. Do not run `db:seed`, `db:prepare`, truncation, or any reset command by assumption. If required baseline records are absent and the Rake cannot safely establish them using its existing authorized setup path, stop and ask the owner for the exact approved procedure.
+4. If safe setup/rerun behavior cannot be implemented within the single Rake file, stop and report the required additional file or architectural change.
+
+### Step 3 — Load the plan and preflight the complete task set
+
+1. Load the mission plan, then all referenced phases in the plan's listed order, then every task referenced by each phase, using the `GalaxyGame::Paths::MISSIONS_V2_*` constants.
+2. Build and print the complete ordered phase/task inventory before any task effects can run. Missing or malformed phase/task files must be collected rather than causing the first error to hide later gaps.
+3. Preflight every loaded task without executing effects. Collect all detected gaps into one consolidated report, including:
+   - Missing plan, phase, or task files/references
+   - Malformed or unsupported phase/task structures
+   - Unknown or unsupported effect actions
+   - Unresolved `$` placeholders in fields used by the task execution path
+   - Any phase/task that cannot be interpreted or parameterized safely
+   - Inability to establish the engine's supported-action contract
+4. **Supported-action authority:** determine supported effect actions only from an authoritative, programmatically accessible contract exposed by the engine (for example, an engine registry or explicit supported-actions interface). Do not hard-code a second action list in the Rake and do not parse engine source text to infer support. If the engine exposes no such contract, record that as a preflight gap and stop without running any mission task.
+5. If any preflight gap exists, print the entire ordered phase/task inventory and the complete consolidated gap list, exit non-zero, and execute **zero** mission tasks. Do not partially run the plan up to the first gap. The preflight decision is made before execution.
+
+### Step 4 — Establish engine compatibility before execution
+
+1. Create the engine only after the Rake has established/reused the persisted Luna and its settlement.
+2. Inspect the actual constructor and arguments. Pass the persisted Luna record's primary key (`luna.id`, once confirmed against the engine contract) as the target-body identifier.
+3. Confirm that the engine exposes a public `settlement` reader and that it resolves to the same persisted settlement created/reused by the Rake (compare persisted record identity, not display name alone). If the reader is absent, inaccessible, or points elsewhere, stop and report a preflight gap; do not change the engine.
+4. Inspect the actual `execute_task` method signature and implementation to establish exactly what input it accepts and what its return value means. It is reported private; call it with `send` only if inspection confirms it accepts the Rake-loaded task object/hash directly and does not silently reload the task by an incompatible id/path.
+5. If `execute_task` requires an engine-internal task-library lookup, cannot accept the Rake-loaded task, or otherwise needs an engine change to work, stop and escalate. Do not edit the engine or expand scope.
+6. Only after the engine compatibility checks pass may the Rake proceed to task execution. Any compatibility blocker is reported with a non-zero exit and zero mission tasks executed.
+
+### Step 5 — Execute a gap-free plan and report truthful outcomes
+
+1. Execute the already-preflighted tasks in the plan's exact phase/task order.
+2. Stop at the first runtime task failure. Do not rescue and continue. Preserve the original exception and enough context to identify the phase, task, and failing operation.
+3. A task with no effects is **not a preflight gap by itself**. Report clearly that it did nothing (warning/no-op); do not describe it as successful work. If the task definition requires an effect but none is present, report that as a malformed task/preflight gap.
+4. Exit non-zero for any preflight gap or runtime failure. Never print "Complete" after a gap or failure.
+5. Print "Complete" only if every planned task was actually invoked and returned an accepted success result. The completion message must immediately state that this demonstrator path runs effects only and does **not** evaluate task preconditions or completion criteria.
+6. Do not claim mission success, settlement readiness, or satisfaction of completion criteria based solely on successful effect calls.
+
+### Step 6 — Targeted verification in the development container
+
+1. Use the already-running `web` container. Do not run Compose up/build/restart/stop/down commands.
+2. The project's `SESSION_GUIDANCE.md` requires direct `docker exec` (not `docker compose exec`) for project commands. Run the demonstrator Rake once, with host-shell exit-code capture:
+
+   ```bash
+   docker exec -it web bash -lc 'bundle exec rake missions_v2:demonstrator'
+   rake_exit=$?
+   printf '\\nRake exit code: %s\\n' "$rake_exit"
+   ```
+
+3. Record the exact command, complete terminal output, and captured exit code in the evidence summary. A pasted output without the exit code is insufficient.
+4. A preflight-gap run is an acceptable task outcome if it reports the full inventory and all gaps, executes zero mission tasks, and exits non-zero. A runtime-failure run is acceptable if it stops at the first failure, preserves context, and exits non-zero.
+5. Do not run the full RSpec suite. Do not repeat the Rake after any task effects have executed unless the effects are proven idempotent or the owner explicitly authorizes a safe reset/repeat procedure. Do not run targeted RSpec unless the owner separately authorizes a specific spec and command.
+
+### Step 7 — Documentation closeout
+
+1. Add a dated engineering-history summary under `galaxy_game/docs/changes/` describing the Rake behavior change, the truthful limits of the demonstrator, and the verification result.
+2. Index that summary in `galaxy_game/docs/changes/README.md` (create the index if absent) and add the appropriate documentation-index link in `galaxy_game/docs/wiki/README.md`.
+3. Do not edit topic-page design intent or other wiki content as part of this task.
+
+### Step 8 — Evidence summary and review handoff
+
+Create and maintain the required evidence artifact:
+
+`projects/galaxyGame/summaries/2026-12-24-EVIDENCE-DEMONSTRATOR-RAKE-MISSION-PLAN.md`
+
+It must contain:
+
+- Exact GalaxyGame repository, branch, verified base SHA, and working-tree state before implementation
+- Step 0 source Git inspection, any staging command, move command, verification output, and YAML status change (recorded after dispatch)
+- Relevant source paths and the actual engine constructor, settlement-reader, supported-action-contract, and `execute_task` signature findings
+- Local mission-data paths checked and the plan/phase/task inventory
+- Every preflight gap in the consolidated list, or confirmation that preflight was gap-free
+- Exact Rake command, complete unabridged terminal output, and captured exit code
+- Which acceptance criteria were demonstrated by the observed path and which were not demonstrated because execution stopped early
+- Documentation files changed and the final review request
+
+Do not create additional scratch reports. In chat, provide only the evidence-summary path and concise status at implementation closeout.
 
 ## Acceptance Criteria
-- [ ] Output lists every phase and task from the mission plan, in order.
-- [ ] All preflight gaps appear in one list.
-- [ ] A gap or failure gives a non-zero exit and no "Complete" message.
-- [ ] A task with no effects is reported as having done nothing.
-- [ ] Real run output is recorded. A failing run that names its gaps is a successful result for this task.
+
+- [ ] The output identifies every phase and task in mission-plan order, including when preflight finds gaps.
+- [ ] Preflight evaluates the complete loaded plan before any mission task executes.
+- [ ] All detected gaps appear in one consolidated list; if any gap exists, zero mission tasks execute and the Rake exits non-zero.
+- [ ] Supported actions come from an authoritative engine-exposed contract; no duplicated hard-coded action list or source-text parsing is used.
+- [ ] The Rake passes the persisted Luna primary key as the target-body identifier, and the engine uses the Rake's persisted settlement.
+- [ ] The Rake invokes the existing `execute_task` only if its inspected contract accepts the Rake-loaded task without engine changes; otherwise it stops and reports the blocker.
+- [ ] Runtime failure stops at the first failing task, exits non-zero, preserves failure context, and never prints "Complete".
+- [ ] A task with no effects is explicitly reported as doing nothing; it is not silently counted as work or treated as a gap unless its definition requires an effect.
+- [ ] "Complete" appears only after every planned task was invoked successfully and is accompanied by the caveat that preconditions and completion criteria were not evaluated.
+- [ ] Luna/settlement setup is safe to rerun without duplicate records; mission task effects are not repeated unsafely.
+- [ ] The evidence summary contains the complete output, captured exit code, branch/base SHA, Step 0 evidence, and verification limits.
+- [ ] The dated engineering-history summary and both documentation indexes are updated as specified.
 
 ## Stop Conditions — escalate to the owner immediately if:
-- The fix needs an engine, schema or JSON change, or a second file
-- An architectural decision is required
-- The same failure persists after two attempts
+
+- Any required local mission JSON file is missing, malformed, or inconsistent with the expected references/fields.
+- The engine exposes no authoritative supported-action contract.
+- The engine settlement reader is absent/inaccessible or resolves to a different settlement.
+- `execute_task` cannot accept the Rake-loaded task without engine changes.
+- Luna/settlement setup cannot be made safely idempotent within the single Rake file, or a safe repeat would require an unapproved reset.
+- Required baseline records are missing and no approved seed/setup procedure is documented; do not invent or run a seed/reset command.
+- The change requires any additional application source file, engine, schema, migration, or mission JSON edit.
+- An architectural decision is required.
+- The same implementation failure persists after two attempts.
 
 ---
 
 ## Commit Instructions
 
-Only after a reviewer GO, and after the owner explicitly authorizes commit. Push needs its own authorization.
+> ⚠️ **PRE-COMMIT CHECK**: Before running ANY command below, confirm:
+> - [ ] Reviewer has issued GO disposition (not just pending).
+> - [ ] Human has explicitly authorized the command about to be run (commit or push) in a message that names it.
+> - [ ] Both conditions are documented in the Completion Report.
+>
+> If either condition is unmet, DO NOT proceed. Wait for the missing authorization.
+
+Run Git commands on the host, not inside Docker, as required by GalaxyGame `SESSION_GUIDANCE.md`.
 
 ```bash
-git add galaxy_game/lib/tasks/missions_v2_demonstrator.rake
-git commit -m "bug-fix: missions_v2 demonstrator rake runs the mission plan and reports failures"
-git push
+git add galaxy_game/lib/tasks/missions_v2_demonstrator.rake \
+        docs/changes/ docs/wiki/README.md
+git commit -m "bug-fix: make demonstrator Rake run mission plan and report failures"
+git push origin fix/demonstrator-rake-mission-plan
 ```
 
-On completion, move the task file with `git mv` from `tasks/active/` to `tasks/completed/[YYYY-MM]/`.
-
----
+On completion, move the task file with `git mv` from `tasks/active/` to `tasks/completed/[YYYY-MM]/` only under the established task lifecycle and after the required completion approvals.
 
 ## Documentation
-- [ ] Add a dated change summary under `docs/changes/` and index it, as the template requires for code changes
 
----
+- [ ] Create/update `docs/changes/YYYY-MM-DD-demonstrator-rake-mission-plan.md` with the implementation summary and validation outcome.
+- [ ] Create/update `docs/changes/README.md` to index the dated summary.
+- [ ] Update `docs/wiki/README.md` to link the engineering-history index.
+- [ ] No other wiki/topic-page edits are in scope.
 
 ## Dependencies
-**Blocked by**: none
-**Blocks**: engine gap fixes for the demonstrator (not yet drafted; use this task's gap list)
-**Related tasks**: `2026-12-12-HIGH-HLT-PROTOTYPE-PRE-RAKE-DEPLOYMENT-READINESS.md`, `2026-12-12-MEDIUM-DEMONSTRATOR-DEPLOY-PATH-AND-ROBOT-DISPATCH.md`
+
+**Blocked by**: none  
+**Blocks**: none (any engine capability gap discovered here is evidence for a separately scoped follow-up task; do not create it as part of this task)  
+**Related tasks**: `2026-12-12-HIGH-HLT-PROTOTYPE-PRE-RAKE-DEPLOYMENT-READINESS.md`; `2026-12-12-MEDIUM-DEMONSTRATOR-DEPLOY-PATH-AND-ROBOT-DISPATCH.md`
 
 ## Git Branch Setup
 
-**Task starting/base branch**: `develop` (GitHub `4b674c5a` on 2026-12-24; re-check at dispatch)
-**Task branch**: `fix/demonstrator-rake-mission-plan`
-**Integration target**: `develop`, only after explicit human approval
+**Task starting/base branch**: `develop`; creator-reported reference SHA `4b674c5a` (must be re-verified at dispatch; do not assume it is still the branch tip).  
+**Task branch**: `fix/demonstrator-rake-mission-plan`  
+**Integration target**: `develop`, only after explicit human approval  
 **Release target**: `main`, separately authorized
 
+Follow the repository's established branch lifecycle. Inspect local/remote refs, current checkout, working tree, branch tips, default branch/protections, and preserve existing work. Never reset, force-push, discard, or silently delete branches. If the correct base or represented version is unclear, stop and ask.
+
 ## Workstream / Phase Context
-**Phase folder**: none at promotion (use `tasks/backlog/current/`)
-**Position in phase sequence**: standalone
+
+**Phase folder**: `drafts/03-hlt-prototype-launch` while in draft; after promotion, the designated checker must place it according to the phase/workstream README and update all path references.  
+**Phase README**: `projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/README.md` (verify at final check)  
+**Phase integration branch**: none specified; task branch integrates to `develop` only after approval  
+**Position in phase sequence**: standalone demonstrator Rake repair; no implementation dependency is declared
 
 ## Development and Review Path
-**Local verification**: the Rake run in Step 7
-**Development/review environment**: local development Docker stack on the task branch
-**Review confirmation**: a reviewer checks the recorded output; the owner confirms
+
+**Local verification**: one controlled `missions_v2:demonstrator` Rake run in the already-running development `web` container; no full RSpec suite  
+**Development/review environment**: GalaxyGame local development Docker stack; Git operations on host  
+**Review confirmation**: independent reviewer inspects the diff and evidence summary, including exact exit code and whether the run stopped before or after task execution; owner confirms  
 **PR target**: `develop`
+
+---
+
+## Progress / Resume
+
+*Updated by the session whenever it stops before the task is finished (SESSION_CLOSEOUT.md section 2a).*
+
+- **Done so far:**
+- **Next step:**
+- **Last verified fact (with command):**
+- **Local-only commits (`git log --oneline origin/main..HEAD`):**
+- **Owning session / window label:**
+
+---
+
+## Completion Report
+
+*Filled in by the implementing agent after completion*
+
+**Completed by**: [agent name]  
+**Completion date**: YYYY-MM-DD  
+**Final test result**: [Rake result and exit code; targeted specs only if separately authorized]  
+**Evidence basis:** [direct verification / review of pasted evidence / reported by agent / human assertion] — [one-line source or note when not direct verification]
+
+### What was changed
+- `[file]` — [description of change]
+
+### Issues discovered
+[Any problems found during implementation that weren't in the original task]
+
+### Follow-up tasks needed
+[Any new backlog items identified — do not create the files, just list them here]
+
+### Lessons learned
+[What worked, what didn't, what future tasks in this area should know]
+
+### Authorization record
+- Reviewer disposition and evidence:
+- Human commit authorization:
+- Human push authorization:
+
+---
+
+## Handoff Summary
+
+*Filled in at end of session — one scannable line for next agent*
+
+HANDOFF SUMMARY: [files updated] | [structural changes] | [next action needed]
+
