@@ -1912,3 +1912,22 @@ The latest full-suite run completed in 20 minutes 15 seconds (files took 59.3 se
 **Boundary**: Keep the task in `tasks/backlog/drafts/03-hlt-prototype-launch/` with `status: draft`. Do not promote, dispatch, or treat reviewer GO as overriding template conformance. A Git-aware final check must separately verify the creator-reported code claims in the task. No application code, mission data, wiki, or task-file edits are authorized by this review record.
 
 **Status**: OPEN — draft requires revision and another review; no implementation dispatch.
+
+**Addendum 2026-12-24 — Draft revised by ChatGPT for Gemini re-check**
+
+The exact draft remains in `tasks/backlog/drafts/03-hlt-prototype-launch/` with `status: draft`. Revised in place; no promotion, dispatch, application-code, mission-data, or wiki changes were made.
+
+- Preflight is now atomic: report the complete gap list and execute zero mission tasks if any gap exists; runtime execution stops at the first failure.
+- Supported actions must come from an engine-exposed programmatic contract. No hard-coded duplicate list or source parsing; absent contract is a stop condition.
+- The draft requires inspection of the engine constructor, public settlement reader, `execute_task` signature/input/return contract; it stops if the loaded task cannot be executed without engine changes.
+- The target-body value is specified as the persisted Luna primary key (`luna.id`), subject to confirmation against the engine contract.
+- Luna/settlement setup must be idempotent. The current `SESSION_GUIDANCE.md` (GitHub file SHA `f996c192018ba77b37767cdf8b9e64f46df15ff9`) specifies direct `docker exec`, not `docker compose exec`, and does not document a seed/reset command. The draft therefore prohibits guessing or running seed/reset commands and requires escalation if baseline records are missing.
+- The evidence artifact is named `projects/galaxyGame/summaries/2026-12-24-EVIDENCE-DEMONSTRATOR-RAKE-MISSION-PLAN.md`; it must include full output, exit code, Step 0 evidence, branch/base SHA, and verification limits.
+- A no-effects task is a warning/no-op, not automatically a preflight gap. Runtime failure and preflight-gap acceptance evidence are distinguished.
+- The current template's dispatch preamble and canonical dispatch block, pre-commit check, explicit push branch, and Completion Report are present. The dispatch block was mechanically compared with the current root template and matched after the documented project substitutions.
+- Documentation scope now explicitly permits the dated `docs/changes/` summary and its index. A separate conflict remains: the root task template asks for a link from `docs/wiki/README.md`, while the GalaxyGame wiki standard says there must be no links out of `docs/wiki/`. The revised task leaves that file read-only and requests an owner decision rather than violating either instruction.
+- Dependencies now say `Blocks: none`; missing/mismatched local JSON is an explicit stop condition.
+
+**Still open for Gemini / owner**: assess the remaining wiki-index policy conflict and any other issues in the revised task. The task's creator-reported code findings have not been Git-aware verified. Perplexity's original REVISE remains the recorded independent disposition until Gemini completes its own review.
+
+**Revision commit**: agent-tasks `69d0cb473970f38dd1cc7a9f4ae56b15a6fa80a0` (latest task formatting update at time of this addendum).
