@@ -6,9 +6,11 @@
 
 ## Review purpose and boundary
 
-The first review is a technical review of the task as a specification. Reviewers need only:
+The first review is a technical review of the task as a specification. The coordinator sends only:
 1. The complete draft task, with its exact filename.
-2. The current root `TASK_TEMPLATE.md`.
+2. The populated review prompt.
+
+The reviewer's configured Project references or installed Skill must provide the current `TASK_TEMPLATE.md` and `REVIEW_AGENT_GUIDE.md`. The reviewer loads and reports those references during preflight; they are not attachments.
 
 For later-round reconciliation, also supply the relevant prior review reports and a concise finding-by-finding revision summary. These are supplemental history, not additional project-access requirements.
 
@@ -24,7 +26,7 @@ The reviewer must:
 ## Package and coordination rules
 
 1. **One task per review.** Identify it by the complete exact filename, including date, priority/type, descriptive basename, and `.md` extension. Ensure the prompt and supplied task describe the same work.
-2. **Required materials:** complete task draft and current root `TASK_TEMPLATE.md`.
+2. **Required materials:** complete task draft and populated review prompt. `TASK_TEMPLATE.md` and `REVIEW_AGENT_GUIDE.md` are loaded from the reviewer's configured Project/Skill references, not attached.
 3. **Later-round reconciliation:** include every prior report whose findings must be reconciled, plus a finding-by-finding revision summary. If a report is unavailable, tell the reviewer and limit reconciliation claims.
 4. **Reviewer independence:** the task creator normally does not review their own work. Disclose any exception and do not count it as independent coverage unless the human explicitly directs otherwise.
 5. **Reviewer sequence:** follow the applicable project guidance. The first independent GO ends the initial review cycle unless the human requests more coverage.
@@ -40,7 +42,7 @@ A ZIP may contain the complete task and current `TASK_TEMPLATE.md`, plus prior r
 - [ ] One task is under review.
 - [ ] The complete exact task filename is stated near the beginning of the prompt.
 - [ ] The attached/pasted task has that exact filename and its contents match the assignment.
-- [ ] The complete task draft and current root `TASK_TEMPLATE.md` are actually supplied or directly accessible as confirmed-current references.
+- [ ] The complete task draft is attached. The reviewer’s configured Project/Skill references provide the current `TASK_TEMPLATE.md` and `REVIEW_AGENT_GUIDE.md`; confirm they load and report their identity/version.
 - [ ] Prior reports and a finding-by-finding revision summary are supplied when reconciliation is requested.
 - [ ] The reviewer is independent of the task creator, or any exception is disclosed and handled as directed by the human.
 - [ ] The prompt asks for both template compliance and independent technical reasonableness.
@@ -50,7 +52,7 @@ A ZIP may contain the complete task and current `TASK_TEMPLATE.md`, plus prior r
 ## Copy-and-populate prompt
 
 ```text
-You are an INDEPENDENT SUPPLIED-PACKAGE DRAFT REVIEWER. Review the task as a technical specification using the complete supplied task, the current TASK_TEMPLATE.md, and your own knowledge and expertise.
+You are an INDEPENDENT SUPPLIED-PACKAGE DRAFT REVIEWER. Review the task as a technical specification using the complete supplied task, the current `TASK_TEMPLATE.md` and `REVIEW_AGENT_GUIDE.md` loaded from your configured Project/Skill references, and your own knowledge and expertise.
 
 TASK UNDER REVIEW — EXACT FILENAME: [EXACT_TASK_FILENAME.md]
 Confirm that the supplied task artifact has this exact filename, including date, priority/type, descriptive basename, and .md extension. If it does not match or cannot be confirmed, STOP and ask the coordinator to correct the package.
@@ -63,17 +65,17 @@ ASSIGNMENT
 - Decision requested: Is this draft ready for human consideration to move from drafts to approved backlog?
 
 MATERIALS
-- Complete task draft: [ATTACHED OR COMPLETE TEXT INCLUDED]
-- Current root TASK_TEMPLATE.md: [ATTACHED OR CONFIRMED-CURRENT REFERENCE]
+- Complete task draft: [ATTACHED — exact filename verified]
+- TASK_TEMPLATE.md and REVIEW_AGENT_GUIDE.md: [loaded from configured Project/Skill references; report exact references]
 - Prior review reports, if reconciliation is requested: [ATTACHED / INCLUDED / NONE]
 - Finding-by-finding revision summary, if reconciliation is requested: [INCLUDED / NONE]
 
-If the complete task or current template is missing, STOP and request it. Do not try to retrieve them from a repository path or infer their contents.
+If the complete task is missing, STOP and request it. If the configured Project/Skill references do not contain or cannot load the current `TASK_TEMPLATE.md` and `REVIEW_AGENT_GUIDE.md`, STOP and report the missing reference; do not ask the coordinator to attach them as a workaround.
 
 REVIEW REQUIREMENTS
 
 1. TEMPLATE COMPLIANCE
-Compare the complete task against the supplied/current TASK_TEMPLATE.md. Assess all required metadata, sections, dispatch interface, lifecycle rules, review gates, readiness checklist, and task-specific requirements. Distinguish mandatory omissions or material deviations from optional formatting preferences.
+Compare the complete task against the current `TASK_TEMPLATE.md` loaded from your configured Project/Skill references. Assess all required metadata, sections, dispatch interface, lifecycle rules, review gates, readiness checklist, and task-specific requirements. Distinguish mandatory omissions or material deviations from optional formatting preferences.
 
 2. INDEPENDENT TECHNICAL REASONABLENESS
 Using your own knowledge and expertise, assess:
