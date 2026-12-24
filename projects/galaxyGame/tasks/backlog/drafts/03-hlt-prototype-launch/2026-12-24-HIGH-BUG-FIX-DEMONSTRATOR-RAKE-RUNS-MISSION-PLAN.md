@@ -311,7 +311,7 @@ Use the `GalaxyGame::Paths::MISSIONS_V2_*` constants for application paths. Take
 2. The project's `SESSION_GUIDANCE.md` requires direct `docker exec` (not `docker compose exec`) for project commands. Run the demonstrator Rake once, with host-shell exit-code capture:
 
    ```bash
-   docker exec -it web bash -lc 'bundle exec rake missions_v2:demonstrator'
+   docker exec -it web bash -c 'bundle exec rake missions_v2:demonstrator'
    rake_exit=$?
    printf '\\nRake exit code: %s\\n' "$rake_exit"
    ```
@@ -387,7 +387,8 @@ Run Git commands on the host, not inside Docker, as required by GalaxyGame `SESS
 
 ```bash
 git add galaxy_game/lib/tasks/missions_v2_demonstrator.rake \
-        docs/changes/ docs/wiki/README.md
+        docs/changes/2026-12-24-demonstrator-rake-mission-plan.md \\
+        docs/changes/README.md docs/wiki/README.md
 git commit -m "bug-fix: make demonstrator Rake run mission plan and report failures"
 git push origin fix/demonstrator-rake-mission-plan
 ```
