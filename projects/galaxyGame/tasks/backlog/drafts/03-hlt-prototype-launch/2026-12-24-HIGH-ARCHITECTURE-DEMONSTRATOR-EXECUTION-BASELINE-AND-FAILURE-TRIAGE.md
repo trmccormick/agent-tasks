@@ -257,3 +257,81 @@ Stop and report if:
 ## Synthesis
 
 Required report path is specified under **Deliverable**. No separate scratch reports.
+
+
+## Agent Assignment
+
+**Assigned To**: Human-selected Git-aware investigator with access to the GalaxyGame working checkout and local mission data  
+**Supervision Level**: watched carefully  
+**Authority**: Read-only investigation only. No implementation, Rake execution, database changes, or task creation.
+
+## Prerequisites — READ FIRST (Sequential Order)
+
+1. `agent-tasks/README.md` and `rules/GUARDRAILS.md`.
+2. `projects/galaxyGame/README.md`, `SESSION_GUIDANCE.md`, `DOCKER_COMMAND_GUIDE.md`, and `status.md`.
+3. This phase folder's `README.md`.
+4. GalaxyGame `docs/wiki/README.md`, then the HLT Prototype Demonstration and AI Manager service pages.
+5. The exact local checkout and evidence used for the reported 2026-12-24 run.
+
+## Problem Statement
+
+The status record describes a nine-phase run with mixed task outcomes and a successful process exit, but the committed Rake sources visible on GitHub do not establish that same run. The exact command, source revision, and uncommitted local changes must be reconciled before implementation tasks can be accurately scoped.
+
+## Files Involved
+
+| File / area | Access | Purpose |
+|---|---|---|
+| `projects/galaxyGame/status.md` and existing HLT handoffs | read | Reported run evidence |
+| Phase 03 `README.md` | read | Phase sequence and bootstrap/Manager boundary |
+| GalaxyGame `lib/tasks/luna_mission.rake` | read | Candidate Rake entry point |
+| GalaxyGame `lib/tasks/missions_v2_demonstrator.rake` | read | Separate V2 demonstrator entry point |
+| GalaxyGame `lib/tasks/hlt_prototype_bootstrap.rake` | read | Finite bootstrap intent |
+| EngineV2 and invoked services | read | Actual task/result semantics |
+| Local `data/json-data/missions_v2/**` | read only | Actual plan/profile/phase/task inputs |
+
+## Commit Instructions
+
+No GalaxyGame commit or push is authorized or expected. The report belongs in the separate agent-tasks repository.
+
+## Documentation
+
+Read-only investigation. Do not edit GalaxyGame wiki or engineering-history files. The required report belongs in `projects/galaxyGame/summaries/`.
+
+## Git Branch Setup
+
+No application branch creation, checkout, or update. Record the branch and SHA being inspected. Do not change the working tree.
+
+## Workstream / Phase Context
+
+**Phase folder**: `drafts/03-hlt-prototype-launch`. This is the first bounded investigation in the revised demonstrator follow-up sequence. The phase README defines later decision and implementation order.
+
+## Development and Review Path
+
+Read-only Git-aware investigation → evidence report → human review of findings and Rake responsibility decision → only then create/revise implementation tasks. No implementation review is part of this investigation.
+
+## Progress / Resume
+
+- **Done so far**: Drafted from the 2026-12-24 status report and independently observed differences in committed Rake sources.
+- **Next step**: Human review, then dispatch to a Git-aware investigator after normal draft approval.
+- **Last verified fact**: `status.md` reports 9 phases / 20 tasks / 11 pass / 9 fail / exit code 0; exact producing source remains to be reconciled.
+- **Local-only commits**: N/A — no application Git changes.
+- **Owning session**: Human-selected investigator.
+
+## Completion Report
+
+**Completed by**: [agent]  
+**Completion date**: YYYY-MM-DD  
+**Evidence basis**: Direct read-only source inspection and supplied run evidence.
+
+### Findings
+- Exact Rake command/source:
+- Phase/task inventory:
+- Failure root-cause groups:
+- Owner decision required:
+
+### Follow-up tasks recommended
+[List only evidence-backed bounded tasks. Do not create them.]
+
+## Handoff Summary
+
+HANDOFF SUMMARY: Read-only baseline reconciliation and nine-failure triage | no application changes or Rake execution | deliver the specified report and owner decision.
