@@ -1924,10 +1924,11 @@ The exact draft remains in `tasks/backlog/drafts/03-hlt-prototype-launch/` with 
 - Luna/settlement setup must be idempotent. The current `SESSION_GUIDANCE.md` (GitHub file SHA `f996c192018ba77b37767cdf8b9e64f46df15ff9`) specifies direct `docker exec`, not `docker compose exec`, and does not document a seed/reset command. The draft therefore prohibits guessing or running seed/reset commands and requires escalation if baseline records are missing.
 - The evidence artifact is named `projects/galaxyGame/summaries/2026-12-24-EVIDENCE-DEMONSTRATOR-RAKE-MISSION-PLAN.md`; it must include full output, exit code, Step 0 evidence, branch/base SHA, and verification limits.
 - A no-effects task is a warning/no-op, not automatically a preflight gap. Runtime failure and preflight-gap acceptance evidence are distinguished.
+- The existing HLT Prototype phase README was checked. The task now requires the mission plan to respect the finite bootstrap / AI Manager takeover boundary; if its tasks cross that boundary, execution stops for an owner decision.
 - The current template's dispatch preamble and canonical dispatch block, pre-commit check, explicit push branch, and Completion Report are present. The dispatch block was mechanically compared with the current root template and matched after the documented project substitutions.
 - Documentation scope now explicitly permits the dated `docs/changes/` summary and its index. A separate conflict remains: the root task template asks for a link from `docs/wiki/README.md`, while the GalaxyGame wiki standard says there must be no links out of `docs/wiki/`. The revised task leaves that file read-only and requests an owner decision rather than violating either instruction.
 - Dependencies now say `Blocks: none`; missing/mismatched local JSON is an explicit stop condition.
 
 **Still open for Gemini / owner**: assess the remaining wiki-index policy conflict and any other issues in the revised task. The task's creator-reported code findings have not been Git-aware verified. Perplexity's original REVISE remains the recorded independent disposition until Gemini completes its own review.
 
-**Revision commit**: agent-tasks `3de7d426e80e68335a4aef3c474397b496fefbe5` (latest task revision at time of this addendum).
+**Revision commit**: agent-tasks `61a44e5576f3b2512d5a5c326baa6b0a27354b46` (latest task revision at time of this addendum).
