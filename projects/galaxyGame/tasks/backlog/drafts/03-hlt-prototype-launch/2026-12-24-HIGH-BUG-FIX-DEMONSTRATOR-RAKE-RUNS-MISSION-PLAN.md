@@ -9,6 +9,25 @@ mvp_alignment: OTHER
 local_worker_safe: true
 ---
 
+## Decomposition and current disposition (2026-12-24)
+
+This original broad task is retained as the parent planning record. It is **not** a single Qwen implementation assignment. Its EngineV2 work has been split into focused draft tasks in this folder:
+
+1. `2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md` — reject unsupported effect actions.
+2. `2026-12-24-HIGH-FIX-ENGINE-V2-GENERIC-TASK-PARAMETERS.md` — substitute task parameters throughout nested task data.
+3. `2026-12-24-HIGH-FIX-ENGINE-V2-LOAD-ORDERED-PHASES.md` — resolve mission-plan phase references in order.
+4. `2026-12-24-HIGH-FIX-ENGINE-V2-LOAD-PHASE-TASK-REFERENCES.md` — resolve each phase's task references.
+5. `2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md` — return truthful aggregate task execution results.
+6. `2026-12-24-HIGH-FIX-ENGINE-V2-PUBLIC-SETTLE-MISSION-PLAN.md` — connect the public `settle` entry point after its prerequisites are reviewed.
+
+These are drafts, not dispatch authorization. Qwen should receive one task at a time, only after its prerequisites and exact code/data contracts have been independently checked. Each task is deliberately limited to its named objective and focused specs.
+
+**Rake integration is deliberately not assigned yet.** The Phase 03 README defines the bootstrap Rake as a finite landing/settlement/inventory handoff and says post-landing deployment belongs to the AI Manager. The HLT demonstration guide also describes a Rake exercising EngineV2's public mission workflow. Those descriptions conflict. Resolve that ownership/entry-point decision before creating a Rake implementation task. Do not let Qwen decide the architecture or combine bootstrap changes with EngineV2 work.
+
+The runtime mission JSON files were not available at their expected tracked GitHub paths during this review. The task loaders therefore require confirmation against the actual runtime data schema before implementation; do not infer missing files from GitHub 404 responses because the data may be local/ignored.
+
+---
+
 ## 🔴 Agent Dispatch Interface (Required — copy this EXACTLY to send to agent)
 
 **This section is MANDATORY and NON-NEGOTIABLE. Do not edit, abbreviate, paraphrase, or summarize.**
