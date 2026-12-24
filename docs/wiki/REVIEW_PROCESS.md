@@ -130,7 +130,7 @@ The standard initial sequences are defined in §2.1 above. Project `SESSION_GUID
 
 ### Perplexity — Project reference configuration
 
-- Perplexity participates in the configured initial sequence. Like every other initial reviewer, it assesses both template compliance and independent technical reasonableness using its own knowledge. Its Project configuration affects reference/session preparation, not the review standards or a narrower role.
+- Perplexity participates in the configured initial sequence. It assesses both template compliance and independent technical reasonableness using its own knowledge, loading the current template and review guide from the configured Project references. Its Project configuration affects reference/session preparation, not the review standards or a narrower role.
 - Its reviewer setup uses the configured Perplexity Project and its reference files. Treat this as a Project-level configuration, not as proof that a standalone `SKILL.md` is installed.
 - The Project references should support assessment of template fit, task completeness and clarity, scope, acceptance criteria, dependencies, technical assumptions, feasibility, documentation contradictions, and ambiguity.
 - Before each review, confirm the existing Perplexity session can access the current task package and its configured reference materials. Reusing an existing session does not prove that its references or attachments are current.
@@ -139,7 +139,7 @@ The standard initial sequences are defined in §2.1 above. Project `SESSION_GUID
 ### Gemini — `draft-task-review` Skill
 
 - Gemini participates in the same configured sequence and applies the same two standards as the other initial reviewers. After substantive revisions, repeat the applicable sequence only while no reviewer has issued GO; one independent GO is sufficient to proceed to Git-aware validation. Do not require every reviewer to issue GO.
-- The reusable Skill is named `draft-task-review` and has a `SKILL.md` entry point with bundled references, including `TASK_TEMPLATE.md` and `REVIEW_AGENT_GUIDE.md`.
+- The reusable Skill is named `draft-task-review` and has a `SKILL.md` entry point with references including the current `TASK_TEMPLATE.md` and `REVIEW_AGENT_GUIDE.md`. Gemini receives only the populated prompt and complete task draft; do not attach the reference files.
 - Those bundled references are procedural aids. They may be stale and must never silently replace the current root template or current project guide required in the review package.
 - The Skill's preflight must verify that the exact Gemini session can load the Skill and mandatory references. It must report what was loaded and pause if required material is unavailable or cannot be reconciled with the current shared source.
 
@@ -158,7 +158,7 @@ The preferred initial sequence does not prohibit other reviewers. Claude, Grok, 
 
 Do not copy Copilot's exclusions wholesale into every agent skill. The useful change is a common review process with small skill-specific setup accommodations and accurate evidence claims—not different reviewer methodologies or a division of the two standards.
 
-- **Perplexity, Copilot, and Gemini:** all apply the same two standards—template compliance and independent reasonableness. Do not assign one standard to one reviewer or create provider-specific review methodologies. Their differences are limited to skill/Project setup, reference loading, and actual session access.
+- **Perplexity and Gemini for GalaxyGame:** both apply the same two standards—template compliance and independent reasonableness. Do not assign one standard to one reviewer or create provider-specific review methodologies. Their differences are limited to skill/Project setup, reference loading, and actual session access.
 - **Git-aware reviewer:** after at least one initial reviewer issues GO, inspect the live codebase and project wiki/guidance. Verify whether the task's implementation claims are accurate, whether the documented architecture and operational context are current, and whether the proposed work is actually needed and aligned with project direction. Report code/wiki discrepancies and recommended task corrections.
 - **Shared prompt practice:** state the reviewer's exact role, what evidence it can inspect, what it must not claim, required disposition/report structure, and read-only boundary in each dispatch. Require explicit labels for direct verification, supplied evidence, and unverified implementation-time questions. Keep one reviewer from being asked to certify facts outside its access or assigned remit.
 
