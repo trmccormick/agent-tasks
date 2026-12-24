@@ -1802,3 +1802,28 @@ Open items only. History, decisions and placed-file lists are in `summaries/` an
 18. Design idea (owner, 2026-12-19): the AI manager needs a "what is this fit for" tag or capability data on each chassis and fit; not scoped.
 
 **Status**: OPEN. Items 1-5 await the code owner; 6-10 and 14-18 the owner; 11-13 need a check against the live data first.
+
+
+### 2026-12-24 — Hangar enclosure and pressure-boundary architecture (deferred until lava-tube work)
+
+**What happened**: Reviewing the remaining `Manufacturing::Construction::HangarService` RSpec failures exposed a larger design question. The current legacy implementation couples hangars to `Structures::AccessPoint` and a lava-tube association, but the intended hangar concept is not inherently lava-tube-specific. A hangar may be built within a lava tube, a Worldhouse, a station, or a sufficiently large craft/structure. The host supplies location, structural context, and interfaces; the hangar owns its own operational lifecycle and independently controlled enclosure/pressure boundary.
+
+**What I already checked**:
+- The existing AccessPoint/lava-tube architecture task is `tasks/backlog/drafts/04-luna-mvp-and-sol-infrastructure/access-and-lava-tube-construction/2026-12-20-HIGH-ARCHITECTURE-ACCESS-POINT-AND-LAVA-TUBE-LIFECYCLE.md`. It establishes the intended distinction between natural geological openings (`CelestialBodies::Features::AccessPoint`) and engineered structures, and explicitly rejects preserving the legacy `conversion_status` enum as the new domain lifecycle.
+- Existing Worldhouse design material describes nested environmental volumes: exterior planetary environment, a larger enclosed Worldhouse volume, and individual pressurized facilities within it. Gas escaping an inner facility may enter the surrounding Worldhouse volume.
+- Existing code contains potentially reusable enclosure/construction concepts (`Structures::Enclosable`, `Coverable`, `Shell`, covering/segment-covering services, and pressurization services), but their suitability for a hangar has not been established. Existing pressurization behavior has known assumptions and gaps and must not be treated as production-ready merely because it exists.
+- The current `HangarService` also has legacy integration inconsistencies (including its AccessPoint coupling and incomplete connection/status handling). These are not authorization to redesign it during the current RSpec cleanup.
+
+**What needs review / design work later**:
+1. Define a hangar as an independently enclosed, pressurizable facility for craft storage, maintenance, human access, and controlled craft departures/arrivals, regardless of whether its host is a lava tube, Worldhouse, station, or large craft.
+2. Define how the host structure provides placement, support, access interfaces, and surrounding environmental context without owning the hangar's operational lifecycle or pressure boundary.
+3. Clarify the relationship between hangars and airlocks. An airlock is an engineered unit installed into an appropriate boundary/interface (geological feature, ship, station, or Worldhouse structure); it is not itself the host geological feature or the whole hangar.
+4. Identify which enclosure, shell, sealing, construction, and environmental-management mechanisms can genuinely be shared with Worldhouse facilities, and which hangar operations require specialized behavior. Avoid creating a universal abstraction that tries to own every structure type and operational responsibility.
+5. Review nested pressure volumes and leakage/transfer behavior: exterior environment, host enclosure (where present), hangar volume, and airlock/intermediate volumes. Determine which levels are modeled explicitly for gameplay and which can be simplified.
+6. Reassess existing Hangar, HangarService, AccessPoint, and pressurization code against this boundary; distinguish reusable code from legacy coupling, incomplete integration, and test-only assumptions.
+7. Preserve the distinction between natural access openings and engineered assets. Do not reintroduce `Structures::AccessPoint` as the authoritative geological opening model or carry its `conversion_status` enum into the new lifecycle.
+8. Do not update the wiki or implement this architecture as part of the current RSpec failure-reduction work. Revisit when lava-tube construction is actively scheduled and the relevant code/design can be reviewed together.
+
+**Current test-cleanup boundary**: The current branch is `fix/factory-before-build`; its immediate objective is to make the minimum safe changes needed to get the existing RSpec suite passing. Do not expand the current work into hangar redesign, Worldhouse redesign, new host adapters, or generalized pressure-volume architecture. In particular, the missing `access_points.conversion_status` database column must be evaluated against the already-approved AccessPoint migration direction before any persistence migration is added; do not silently contradict the draft's explicit instruction not to restore that legacy enum.
+
+**Status**: OPEN — deferred architecture review; no wiki, application architecture, or schema changes authorized by this entry.
