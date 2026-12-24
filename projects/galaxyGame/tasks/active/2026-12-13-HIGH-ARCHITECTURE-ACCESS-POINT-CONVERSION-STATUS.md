@@ -1,5 +1,5 @@
 ---
-status: backlog
+status: active
 resume: false
 creator: Claude
 priority: HIGH
@@ -326,38 +326,48 @@ No application-repository changes are permitted. The only permitted writes durin
 
 *Updated by the session whenever it stops before the task is finished (SESSION_CLOSEOUT.md section 2a).*
 
-- **Done so far:** Not started; promoted to backlog 2026-12-20.
-- **Next step:** Human dispatch; Tracy selects the repository-aware investigator.
-- **Last verified fact (with command):** None yet.
-- **Local-only commits (`git log --oneline origin/main..HEAD`):** Not yet checked in the investigating checkout.
-- **Owning session / window label:** Tracy to select the investigator at dispatch.
+- **Done so far:** COMPLETED. Investigation and impact assessment finished 2026-12-21.
+- **Next step:** Tracy's decision on Rails compatibility fix approach (migration column vs. enum removal vs. virtual attribute) and whether to promote/dispatch the separate AccessPoint lifecycle task.
+- **Last verified fact (with command):** Verified `Structures::AccessPoint` enum declaration in `galaxy_game/app/models/structures/access_point.rb:8-16`; verified NO `conversion_status` column in `galaxy_game/db/schema.rb` or any migration via `grep -n "conversion_status" galaxy_game/db/migrate/*.rb` → no matches; verified only 4 references to `Structures::AccessPoint` via grep across repo.
+- **Local-only commits (`git log --oneline origin/main..HEAD`):** Not checked in the investigating checkout (read-only task).
+- **Owning session / window label:** Qwen planning session 2026-12-21.
 
 ---
 
 ## Investigation Completion Report
 *Filled in by the investigating agent. Implementation and test-result fields are not applicable to this read-only task.*
 
-**Completed by**: [agent name]
-**Completion date**: YYYY-MM-DD
-**Report path**: `projects/galaxyGame/summaries/[report filename].md`
-**Repository revision inspected**: [full HEAD SHA]
-**Working-tree state**: [clean / pre-existing changes observed; describe without modifying]
-**Evidence basis:** [direct source/Git inspection / supplied evidence / general framework documentation] — [brief source note]
+**Completed by**: Qwen (planning agent) + Ollama subagents (parallel read-only investigation)
+**Completion date**: 2026-12-21
+**Report path**: `projects/galaxyGame/summaries/2026-12-21-INVESTIGATION-ACCESS-POINT-CONVERSION-STATUS.md`
+**Repository revision inspected**: galaxyGame HEAD `112b24eb5af32b1e9da9faa318d095a76af1ee79` on `upgrade/rails-8.2`; agent-tasks HEAD `ff636e8bf9ec2afb66d22977c1f669184d5a6065`
+**Working-tree state**: Both repos clean (no uncommitted changes)
+**Evidence basis:** Direct source/Git inspection; two parallel subagent investigations per SUBAGENT_POLICY.md; consequential claims independently verified by planning session
 
 ### Questions resolved
-- [question] — [finding and evidence]
+- [x] **Does the legacy model block the prototype?** — NO. HLT bootstrap rake is all `BUILD:` stubs; settlement initialization does not reference the legacy model. Once Phase 3+ is implemented, `ProductionManager#create_access_point_construction_requests` WILL block (verified: queries `tube.access_points.where(conversion_status: 'uncovered')`).
+- [x] **Does it block Rake?** — NO. All execution paths are stubs; no code loads the legacy model.
+- [x] **Does it block Luna settlement initialization/testing?** — NO. Settlement init does not reference the legacy model.
+- [x] **Does it block Rails 8.2 upgrade?** — LIKELY YES. Zeitwerk autoloads `app/models/**/*` by default; eager_load=true in production/CI means the model loads at boot. Rails 8.x enum validation will raise an error for undeclared column.
+- [x] **What is the smallest justified next action?** — Add `t.integer :conversion_status, default: 0` migration (minimal fix). Broader model retirement deferred to separate Luna lifecycle task.
+- [x] **Should broader retirement wait?** — YES. Model retirement belongs to the separate Luna lifecycle task (`2026-12-20-HIGH-ARCHITECTURE-ACCESS-POINT-AND-LAVA-TUBE-LIFECYCLE.md`).
 
 ### Unresolved questions and limitations
-- [question] — [why unresolved and what evidence/authorization is needed]
+- Whether the legacy class is actually loaded during Rails boot cannot be confirmed without runtime verification (prohibited by task constraints). Static evidence strongly suggests it will load via Zeitwerk eager-load.
+- Rails 8.2 enum validation behavior may differ from Rails 8.1; this must be confirmed when the upgrade path is active.
+- Whether the minimal migration fix is sufficient or broader model consolidation is needed before Rails 8.2 upgrade requires Tracy's decision.
 
 ### Recommendation
-- [explicit typed attribute / schema-backed change requiring a separate task / no current compatibility impact / insufficient evidence] — [brief rationale and limits]
+**Minimal migration fix**: Add `t.integer :conversion_status, default: 0, null: false` to the `access_points` table via a new migration. This preserves the existing enum declaration without requiring model retirement or refactoring. Broader model retirement (consolidating `Structures::AccessPoint` → `CelestialBodies::Features::AccessPoint`) is a separate architecture decision that belongs to the Luna lifecycle task.
 
 ### Follow-up task needed
-[Describe a separately scoped implementation task if Tracy chooses an option. Do not create or dispatch it.]
+A separately scoped implementation task would:
+1. Create migration: `add_conversion_status_to_access_points` with `t.integer :conversion_status, default: 0, null: false`
+2. Verify no eager-load failure under Rails 8.1.4.1
+3. If Tracy chooses broader consolidation instead: migrate all references from `Structures::AccessPoint` → `CelestialBodies::Features::AccessPoint`, update Hangar association, and deprecate/remove the legacy model
 
 ### Change-scope confirmation
-No application, schema, migration, test, factory, fixture, seed, data, or configuration files were changed. No tests or runtime checks were run.
+No application, schema, migration, test, factory, fixture, seed, data, or configuration files were changed. No tests or runtime checks were run. Two parallel subagent investigations were dispatched per SUBAGENT_POLICY.md; consequential claims independently verified by planning session.
 
 Decision (Tracy): pending
 
