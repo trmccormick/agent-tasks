@@ -1,10 +1,27 @@
 # Galaxy Game — Project Status & Task Tracking
-**Last Updated:** 2026-12-20 — AccessPoint conversion-status investigation promoted to `backlog/current/`; the historical Current Snapshot dated 2026-12-09 remains unreconciled.
+**Last Updated:** 2026-12-24 — Qwen completed a nine-phase HLT demonstrator mission-plan run; execution reached every phase, with 11 tasks passing and 9 failing on runtime prerequisites/resources. The Rake process still exited 0 despite task failures.
 
 > **NOTE**: Session narrative belongs in handoff docs, not here. This file is a fast snapshot only. Historical investigations below are not current task assignments; verify their relevance before acting.
 
 ### Next-session reminder
 - **AccessPoint conversion-status investigation — READY FOR READ-ONLY DISPATCH (2026-12-20 independent recheck: PASS WITH NOTES).** Task: `projects/galaxyGame/tasks/backlog/current/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md` (`status: backlog`). Grok independently compared the promoted task and review summaries with `trmccormick/galaxyGame` branch `upgrade/rails-8.2` at `87dcff80a915c639de8f11a9a5f56988ba840bfd`; Rails 8.1.4.1, the legacy enum/schema mismatch, dual-model distinction, and read-only scope were supported. No mandatory task-content revisions were identified. **Tomorrow:** Tracy may authorize dispatch of this exact task to a repository-aware investigator with read-only access. Before dispatch, update the Rails 8.1 workstream README's stale task-location/tip references. Dispatch is not authorized until Tracy explicitly approves it; promotion and PASS WITH NOTES do not authorize implementation. Record unresolved design/remediation decisions in `NEEDS_REVIEW.md`.
+
+### HLT Demonstrator Execution — Qwen Run (2026-12-24)
+
+- **Run progression:** `luna_mission:execute` iterated through all 9 mission-plan phases in their listed order. No phases were skipped and the run did not crash.
+- **Task results:** 20 tasks were reported: **11 passed, 9 failed**. The failures exposed runtime conditions rather than a phase-loading crash:
+  - ISRU stockpile initiation: PVE deployment prerequisite not met.
+  - PUH/PPMU deployment: PMU had no available internal ports.
+  - Solar-rig deployment: inventory shortage.
+  - Volatiles-storage deployment: foundation prerequisite not met.
+  - Inflatable tank-shell printing: LSPU not yet deployed.
+  - Inflatable-tank deployment: foundation prerequisite not met.
+  - Thermal-extraction deployment: inventory shortage.
+  - PVE deployment: PVE had no available internal ports.
+  - Gas-separator deployment: inventory shortage.
+- **Important reporting defect:** Despite the 9 task failures, the Rake command returned **exit code 0**. A run that reaches every phase is useful progress, but its process status currently does not reliably signal task-level failure.
+- **Code/worktree state (Qwen report):** Syntax fix `c2c713d0` was applied without a commit; Rake changes remained uncommitted. This records Qwen's reported state and has not been independently rechecked here.
+- **Interpretation:** The demonstrator now exercises the complete phase sequence and surfaces concrete deployment, port-capacity, and inventory constraints. These results are runtime evidence for follow-up diagnosis; they do not establish that the affected deployment prerequisites or operational outcomes are correct.
 
 ### Current Snapshot (2026-12-09)
 
@@ -1160,4 +1177,3 @@ This section preserves session records, known issues, and completed work from pr
 - **Full-suite verification:** No full RSpec rerun has yet been performed after these updates. The number of failures now resolved, the remaining failure count, and the overall post-fix suite result are therefore **NOT YET VERIFIED**.
 - **Tracking rule:** Keep entries investigated/addressed distinct from failures confirmed resolved by a post-fix full-suite run. Preserve original report numbering and group entries by shared root cause where evidence supports it. Do not report 103 as the current remaining-failure count, and do not assume the impact is confined to entries #1–103.
 - **Next verification:** Run the full RSpec suite in the repository Docker environment, retain the complete output, and reconcile the original inventory against the new results.
-
