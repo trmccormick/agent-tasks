@@ -152,3 +152,16 @@ The phase guidance describes a finite bootstrap Rake that exits after landing, s
 Do not create generic EngineV2 workflow, parameter-substitution, unsupported-action, satellite-release, inventory, port, or foundation repair tasks in advance. The baseline report must establish which code path is actually used and which failure causes are shared. After the owner reviews that evidence, create small implementation tasks only for confirmed blockers. Keep the nine task failures separate where their causes differ; combine them only where source evidence proves a common root cause.
 
 All items remain drafts. This README and the task files authorize no implementation, Rake execution, promotion, or dispatch.
+
+## Focused implementation drafts
+
+The broad demonstrator/EngineV2 work is being decomposed into independently testable assignments rather than sent to Qwen as one investigation-and-implementation task. Current draft sequence:
+
+1. [Reject unknown EngineV2 effect actions](2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md)
+2. [Resolve generic task parameters](2026-12-24-HIGH-FIX-ENGINE-V2-GENERIC-TASK-PARAMETERS.md)
+3. [Load ordered phases from the mission plan](2026-12-24-HIGH-FIX-ENGINE-V2-LOAD-ORDERED-PHASES.md)
+4. [Resolve phase task references](2026-12-24-HIGH-FIX-ENGINE-V2-LOAD-PHASE-TASK-REFERENCES.md)
+5. [Aggregate EngineV2 task results](2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md)
+6. [Wire the public settle workflow](2026-12-24-HIGH-FIX-ENGINE-V2-PUBLIC-SETTLE-MISSION-PLAN.md)
+
+These remain drafts pending review. Assign one at a time. The Rake work is not yet specified because the bootstrap README and demonstration guide disagree about whether the Rake is a finite handoff harness or a mission-plan runner; resolve that decision before adding a Qwen implementation task.
