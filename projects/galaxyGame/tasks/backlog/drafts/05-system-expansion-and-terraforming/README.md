@@ -73,6 +73,39 @@ The likely development progression is:
 
 The exact order and overlap of surface foothold, orbital depot/station, and industrial buildout must be reconciled against the existing Mars mission/profile material and actual dependencies. Cyclers are reusable transport and may provide temporary staging; they are never permanent stations. Tugs are transport/construction assets within their demonstrated capability limits.
 
+### Tug's post-Mars asteroid-belt survey and Venus infrastructure sourcing
+
+After the tug completes the work actually required of it for the Mars setup, its next intended assignment is to travel to the asteroid belt and conduct a combined survey and candidate-selection mission for Venus infrastructure. This is a later linked milestone, not an assumption that the tug remains permanently assigned to Mars.
+
+The survey is intended to identify appropriately sized and suitable asteroid candidates for at least:
+- **Venus depot:** one candidate body whose dimensions, composition, structure, accessibility, and repositioning requirements suit conversion into a depot.
+- **Venus station and shipyards:** a second candidate body suitable for the larger or different station/shipyard requirements.
+- **Potential additional infrastructure:** further candidates may be needed if capacity analysis shows that depot, station, shipyards, storage, or other functions should be separated or expanded.
+
+Do not assume that nominal diameter alone determines suitability. Candidate evaluation must consider usable mass/volume, composition and resource potential, structural integrity/shape/rotation, accessibility, delta-v and tug capability, relocation time and risk, conversion work, and the required finished facility capacity. The required number and size classes remain outputs of infrastructure demand and capability analysis, not fixed asteroid counts.
+
+There are at least two strategic approaches to compare:
+1. **Move suitable asteroids toward Venus** and convert them into the depot, station, and shipyard infrastructure at the Venus destination.
+2. **Move suitable asteroids to Mars instead** and convert them there, using Mars as the industrial/logistics hub and then delivering completed infrastructure, components, or supplies to Venus as the transport/economic model allows.
+
+Other feasible hybrid approaches may emerge, including processing or partial conversion at the source before relocation. Do not decide the winner in advance.
+
+### Comparative test runs and strategy scoring
+
+This is a deliberate reason to support controlled alternative scenario runs in the Rake/JSON/RSpec testing framework. Create comparable test scenarios that vary the candidate asteroid, destination, relocation strategy, degree/location of conversion, and number of bodies while holding the demand assumptions constant. The runs should produce evidence for a transparent strategy score rather than a hard-coded answer.
+
+The scoring model should expose its inputs and trade-offs, including:
+- suitability and usable capacity for each required facility;
+- survey confidence, resource composition, and uncertainty;
+- tug capability fit, propulsion/energy, relocation duration, and operational risk;
+- mining, processing, conversion, and construction effort;
+- transport distance, transfer legs, cargo throughput, and schedule;
+- infrastructure commissioning time and ability to meet Venus demand;
+- lifecycle operating, maintenance, and replacement costs;
+- resilience, redundancy, and consequences of a failed or unsuitable candidate.
+
+Keep hard feasibility gates separate from weighted preferences: a candidate that exceeds verified tug limits or cannot meet minimum structural/capacity requirements should not win merely through a favorable weighted score. Preserve per-run inputs, assumptions, intermediate metrics, final score, and rationale so alternatives can be compared and the scoring method itself can be validated. The AI Manager should ultimately select among feasible strategies using these explainable criteria; the test harness must not substitute a scripted choice for Manager behavior where Manager ownership applies.
+
 ## Mars moon industrial supply: capacity before count
 
 The current preferred approach is to start with **one** of Phobos or Deimos as a small, survey-driven industrial mining outpost, then expand to the second moon only when required production capacity, resource diversity, resilience, or economics justify it. The choice of first moon and its resource portfolio remain open pending survey and engineering evidence.
@@ -96,7 +129,7 @@ The test plan should grow by milestone: Luna bootstrap and operations; L1 then n
 Sol is the reference environment in which we can deliberately test one development path and later try alternatives. It does not imply a bespoke fixed plan for every system. The AI Manager must eventually score feasible strategies against local resources, environment, infrastructure, logistics, costs, and development goals, then adapt to hybrid or procedurally generated systems.
 
 - **Mars:** Tugs can deliver suitable smaller asteroids for conversion and assist with moon/orbital buildout. They cannot move Phobos or Deimos; Atlas is the larger-body concept for bodies beyond tug capability.
-- **Venus:** Candidate approaches are importing stations; moving asteroids into orbit for conversion; or bringing a cycler as a temporary foothold/staging platform, starting CNT production, and using the material to build stations. The cycler is not permanent infrastructure, and the CNT path is limited by what can actually be extracted and manufactured locally.
+- **Venus:** Candidate approaches include importing stations; locating and surveying appropriately sized belt asteroids for a Venus depot and a separate station/shipyard body; moving those bodies toward Venus for conversion; moving them to Mars for conversion at the industrial hub; or using a hybrid source-processing/relocation approach. The first post-Mars tug assignment is intended to survey the belt and identify candidate bodies after its required Mars work is complete. Compare these alternatives through controlled test runs and transparent feasibility gates plus strategy scoring; do not preselect the destination or assume a fixed number/size of asteroids. A cycler may provide temporary transport/staging support but is not permanent infrastructure. The CNT path is limited by what can actually be extracted and manufactured locally.
 - **Cyclers:** Reusable transportation vehicles. They can deliver equipment and temporarily stage early operations, including mining setup near Phobos or Deimos, but are never intended as permanent stations.
 - **Tugs:** Move smaller asteroids up to a capability limit still to be established.
 - **Atlas:** The much larger Moon Mover, still in design, intended to reposition celestial bodies beyond tug capability, with Phobos and Deimos as intended applications.
