@@ -1,9 +1,25 @@
-# Phase 5 — Luna Simulation Testing Prerequisites
+# Phase 5 — Historical Luna Simulation Testing Prerequisites
 
-**Status**: Active (13 tasks as of 2026-06-22 session)  
-**Last Updated**: 2026-06-22
+**Status:** Historical review holding area — not an active phase or dispatch queue  
+**Last reconciled:** 2026-12-25  
+**Original inventory date:** 2026-06-22
+
+> The original Phase 5 grouping and its "ready to dispatch" instructions are historical. Do not use this README or its old phase numbering as the current deployment plan. The current target is a functioning Earth–Luna settlement operated by the AI Manager, with Mars expansion after that milestone. The HLT Prototype is a bounded validation step toward the target, not a full settlement buildout.
+
 
 ---
+
+## 2026-12-25 reconciliation
+
+The files retained here are legacy development assignments and evidence, not in-game mission tasks. Their original status labels, paths, dependencies, line references, and claims of readiness must be rechecked against current code, data, tests, and wiki before reuse.
+
+- The old TaskExecutionEngineV2 verification assignment is superseded; see `review/ai-manager/README.md` and the current `missions-v2-profile-loading/` package for the focused loading work. This does **not** prove the reusable task library or effect execution is complete.
+- The old Luna simulation-loop design assumes Luna and L1 prerequisites and adds autonomous expansion-option generation. It is not a prerequisite for the bounded HLT Prototype and must not be dispatched unchanged.
+- The old bootstrap/manufacturing loop is broader than the HLT Prototype. Preserve its production-loop requirements for later Earth–Luna settlement work; do not fold them into the finite bootstrap Rake.
+- Historical settlement-deployment-service blockers and old code paths require current source verification before any implementation task is revived.
+- The shared `missions/tasks_v2` JSON library is intended to be world-agnostic and usable by players and the AI Manager. The prepared `missions_v2` set is currently Luna-focused. These are distinct scopes; neither this historical phase folder nor its task filenames define the shared library's scope.
+
+Continue harvesting these files individually: preserve durable requirements in the current wiki or workstream README, create a focused draft only for a verified actionable gap, and retire a source task only after its useful content and disposition are recorded.
 
 ## Purpose of Phase 5
 
