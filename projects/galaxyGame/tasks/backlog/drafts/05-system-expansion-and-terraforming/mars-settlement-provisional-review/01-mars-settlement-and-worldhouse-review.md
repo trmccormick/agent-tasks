@@ -36,17 +36,17 @@ Review the archive files, especially:
 
 ## Review questions
 
-### 1. Mars orbital arrival, moon mining outposts, and separate depot/station — first
+### 1. Mars orbital arrival, industrial foothold, and separate depot/station — first
 
-Treat this as the first major Mars-system development track after departure from the Earth/Luna network. The selected architecture is to retain Phobos and Deimos in their existing orbits as small mining outposts, and build a separate Mars-orbit depot and station following the Earth–L1 pattern. Each moon receives a survey-first starter outpost with limited initial processing/fabrication. Do not preassign composition: survey results reveal and characterize the resources and site conditions that determine each outpost's later equipment mix. This orbital infrastructure is not a side issue to be considered after the surface base; it is the initial Mars-system staging and logistics layer that enables and supports subsequent surface development.
+Treat this as the first major Mars-system development track after departure from the Earth/Luna network and the first cycler/tug capability. Mars is intended to become the interchange hub between the asteroid belt and outer planets and the Earth–Venus–Mars inner-system loop. Establish the initial Mars foothold/settlement and the separate Mars-orbit depot/station as coordinated but distinct assets following the staged Luna setup principles where applicable. Start with one survey-first mining outpost on either Phobos or Deimos; add the second only when demand, resource diversity, resilience, or economics justify it. The outpost has limited initial processing/fabrication. Do not preassign composition: survey results reveal and characterize the resources and site conditions that determine each outpost's later equipment mix. This orbital infrastructure is not a side issue to be considered after the surface base; it is the initial Mars-system staging and logistics layer that enables and supports subsequent surface development.
 
 - Reconstruct the archive's orbital-establishment profile, manifest, and Phobos/Deimos phases as a connected program. Follow actual file dependencies rather than the README's potentially shifted phase numbering.
-- Identify the intended arrival, staging, communications, cargo handling, crew staging, propellant/depot, repair/construction, resource-processing, and transport-transfer capabilities.
+- Identify the intended arrival, staging, communications, cargo handling, crew staging, propellant/depot, repair/construction, resource-processing, and transport-transfer capabilities. Treat Mars orbital infrastructure as a regional interchange: inbound belt/outer-system cargo must be consolidated, stored, serviced, and transferred to Earth–Venus–Mars inner-loop traffic, and vice versa. Include fleet support and later shipyard interfaces without conflating the initial depot/station with completed shipyards.
 - Preserve the survey-first discovery loop: do not hard-code or assume Phobos/Deimos compositions in the outpost plan. The survey mission should reveal/characterize body and site composition, deposit locations, concentrations, depth, estimated quantity, accessibility, and relevant terrain/subsurface features. Keep observations, provenance, and uncertainty distinct from accepted discoveries and active world data. Survey characterizes/discovers resource deposits; it does not create the physical material. The exact ownership and runtime integration of generated resource distributions, survey-triggered discoveries, and geological inventory remain open and must be reconciled against the current StarSim, survey, AI Manager, and celestial-body design.
-- Use the supplied Psyche, Puck, Rhea, Ceres, and Ariel examples, plus Luna, as a design library of options. Extract reusable capabilities but do not copy any one complete architecture. Build both moon plans as small initial mining outposts with limited processing and fabrication, then identify plausible growth paths based on the discoveries returned by their surveys.
+- Use the supplied Psyche, Puck, Rhea, Ceres, and Ariel examples, plus Luna, as a design library of options. Extract reusable capabilities but do not copy any one complete architecture. Build the first moon outpost as a small, survey-driven mining and materials operation with limited processing and fabrication. Model the second moon as a conditional expansion, not a starting requirement. Size and expand capacity against the materials and throughput required by Mars's depot/station and later shipyards.
 - Evaluate common capabilities separately from facility architecture: survey, access, communications, power, robotics, extraction, processing, storage, utilities, and export logistics may be reusable, while the chosen arrangement and sequence should depend on local conditions.
 - Do not assume lunar-style regolith or transfer Luna's material-processing chain unchanged. Select processing and fabrication modules only after survey discoveries characterize available feedstock; keep recipes and module choices configurable.
-- Evaluate both moons as distinct sites and as a coordinated orbital network. Identify which functions need to exist before surface deployment and which can be developed later or in parallel.
+- Compare Phobos and Deimos as candidate first sites using survey value, accessible resources, low-gravity engineering, power, maintenance, delivery cost, and required production throughput. Design shared interfaces so the second moon can be added later without duplicating the entire Mars industrial architecture.
 - Establish how the orbital foothold supports robotic precursor missions and cargo/crew delivery to the Mars surface, including interfaces with cyclers and transfer vehicles. Cyclers remain transport and temporary staging assets, not permanent stations.
 - Do not relocate Phobos or Deimos, hollow out either entire moon, convert either moon into the orbital depot/station, or make Atlas a prerequisite for this Mars plan. Local cavity excavation with the tug's hollowing laser is allowed as a protected-outpost construction option. Treat legacy relocation and whole-moon conversion profiles as historical alternatives that are superseded for this Mars architecture.
 
@@ -103,7 +103,15 @@ Keep separate:
 
 Check whether the archive incorrectly conflates oxygen and nitrogen storage, cryogenic propellant storage, and bulk atmosphere storage. Identify what each tank farm actually stores and why. Avoid carrying forward mass, rate, pressure, and throughput figures without validation.
 
-### 7. Later orbital expansion and logistics reconciliation
+### 7. Mars as the belt/outer-system to inner-system interchange
+
+- Model Mars as the regional interchange connecting asteroid-belt and outer-planet traffic with the Earth–Venus–Mars inner loop.
+- Identify the cargo, storage, servicing, refueling, repair, transfer, scheduling, and fleet-support functions required for the interchange. Distinguish initial minimum useful capability from later high-throughput expansion.
+- Trace how the first cycler and tug initiate the Mars setup and how subsequent cyclers/tugs support recurring traffic. Cyclers are reusable transport and may provide temporary staging, never permanent stations.
+- Keep Mars surface settlement, the moon mining outpost(s), orbital depot/station, and later shipyards as separate but coordinated assets with explicit interfaces and material/logistics dependencies.
+- Evaluate whether one moon outpost can meet the depot/station and shipyard material schedule; model second-outpost expansion only when the capacity/resource/economic case supports it.
+
+### 8. Later orbital expansion and logistics reconciliation
 
 - Distinguish the initial separate Mars-orbit depot and station from later expansion such as shipyards, additional depots, and larger industrial facilities.
 - Reconcile the archive's cycler, depot, station, construction, and transport concepts with the Earth–L1 depot/station pattern and the rule that cyclers are temporary transport/staging platforms, not permanent stations.
@@ -149,7 +157,9 @@ Do not silently repair the source archive or rewrite its JSON during this review
 
 ## Completion criteria
 
-- The Phobos/Deimos orbital-first track has been reconstructed as the initial Mars-system staging and logistics workstream, with two small starter outposts, survey-driven resource characterization, and surface interfaces made explicit.
+- The Mars orbital/interchange role is defined between belt/outer-system traffic and the Earth–Venus–Mars inner loop, with surface settlement, depot/station, moon supply, and later shipyards kept distinct.
+- The first moon outpost is capacity-sized; the second is a conditional expansion justified by demand, resource diversity, resilience, or economics.
+- Low-gravity mining, anchoring, excavation, material containment, and cargo-transfer constraints are explicitly assessed.
 - The Mars wiki and supplied archive have been compared against current Luna / Worldhouse intent.
 - Shared principles and Mars-specific adaptations are clearly distinguished.
 - The two starter outposts have distinct but configurable resource, processing, and fabrication assumptions.
