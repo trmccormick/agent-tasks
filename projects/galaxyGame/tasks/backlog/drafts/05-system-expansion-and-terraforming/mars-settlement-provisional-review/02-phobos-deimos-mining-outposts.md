@@ -66,10 +66,10 @@ The Worldhouse is the environmental enclosure; workshops, processing equipment, 
 
 ## Relationship to Mars orbital infrastructure
 
-- Phobos and Deimos remain in their existing orbits.
+- Phobos and Deimos remain in their existing orbits as the initial mining-outpost plan. Improving their orbital stability is a separate long-term objective; it does not impose a fixed relocation date or require either moon to be moved to another destination.
 - Their mining outposts are separate from the Mars-orbit depot and station.
 - They can supply resources to the Mars orbital network, but the depot/station are independently constructed assets.
-- Do not require Atlas or moon relocation for this initial in-place mining-outpost plan. The tug cannot move Phobos or Deimos. Atlas is a later, larger Moon Mover still in design and may be considered only in a separate future relocation scenario; it is not a prerequisite for establishing or operating either outpost.
+- Do not require Atlas or moon relocation for this initial in-place mining-outpost plan. The tug cannot move Phobos or Deimos. A later orbital-stability program may evaluate gradual orbit boosting and slow station-keeping with slag engines. These are candidate techniques requiring engineering validation, not a committed implementation. Atlas is a later, larger Moon Mover still in design and is relevant only if a future strategy explicitly calls for physical relocation; it is not a prerequisite for stabilizing, establishing, or operating either outpost.
 - Cyclers remain transport and temporary staging assets, not permanent stations.
 
 ## Expected result
