@@ -18,7 +18,8 @@
 ---
 
 ### Next-session reminder
-- **AccessPoint conversion-status investigation — READY FOR READ-ONLY DISPATCH (2026-12-20 independent recheck: PASS WITH NOTES).** Task: `projects/galaxyGame/tasks/backlog/current/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md` (`status: backlog`). Grok independently compared the promoted task and review summaries with `trmccormick/galaxyGame` branch `upgrade/rails-8.2` at `87dcff80a915c639de8f11a9a5f56988ba840bfd`; Rails 8.1.4.1, the legacy enum/schema mismatch, dual-model distinction, and read-only scope were supported. No mandatory task-content revisions were identified. **Tomorrow:** Tracy may authorize dispatch of this exact task to a repository-aware investigator with read-only access. Before dispatch, update the Rails 8.1 workstream README's stale task-location/tip references. Dispatch is not authorized until Tracy explicitly approves it; promotion and PASS WITH NOTES do not authorize implementation. Record unresolved design/remediation decisions in `NEEDS_REVIEW.md`.
+
+- **AccessPoint conversion-status investigation — CLOSED / REMEDIATION DEFERRED (2026-12-24).** The read-only investigation is filed at `projects/galaxyGame/summaries/2026-12-21-INVESTIGATION-ACCESS-POINT-CONVERSION-STATUS.md`; the task is under `tasks/completed/2026-12/`. No runtime boot failure or current HLT/Rake/Luna blocker was established. Do not dispatch the old investigation again or treat the separate enum/factory removals on `fix/factory-before-build` as integrated into `develop` or `main`. Any future AccessPoint lifecycle work requires a new bounded task after an approved architecture decision.
 
 ### HLT Demonstrator Execution — Qwen Run (2026-12-24)
 
