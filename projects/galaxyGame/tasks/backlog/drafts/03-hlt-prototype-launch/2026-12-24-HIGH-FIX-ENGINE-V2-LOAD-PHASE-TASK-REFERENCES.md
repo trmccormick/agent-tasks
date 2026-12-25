@@ -101,11 +101,11 @@ Focused spec: `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spe
 - `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spec.rb`
 
 **Implementation steps:**
-1. Inspect the actual task_ref shape and path conventions in the current phase/task JSON data.
-2. Refactor or replace `load_phase_tasks` so it accepts a resolved phase document and resolves each task_ref relative to the configured missions data root.
+1. Inspect the actual `task_ref` shape and referenced files in the local V2 phase/task JSON data, including ignored files. If the expected files or reference format are absent or ambiguous, stop and report the gap.
+2. Refactor or replace `load_phase_tasks` so it accepts a resolved phase document and resolves each task reference through `GalaxyGame::Paths::MISSIONS_V2_TASKS_PATH`. Do not use legacy `MISSIONS_PATH` or the reusable-library `TASKS_V2_PATH` for these mission-specific references.
 3. Load each referenced task JSON definition and preserve the order of references.
 4. Return a clear failure for missing, malformed, or invalid task references. Do not silently omit required tasks.
-5. Do not execute tasks or parameterize them in this task.
+5. This task only resolves and loads task definitions; do not execute or parameterize them.
 6. Add focused tests for ordered references, valid task loading, missing task file, and malformed task JSON.
 7. Run the focused EngineV2 spec.
 

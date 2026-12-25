@@ -289,7 +289,7 @@ Create one Markdown report in `projects/galaxyGame/summaries/`. Include:
 - Narrow compatibility recommendation and any schema dependency or Rails 8.2 confirmation still required.
 - Explicit exclusions: no lifecycle architecture decision, no legacy model deletion, no implementation, no tests/runtime execution, and no GalaxyGame changes.
 
-End with `Decision (Tracy): pending`. The deliverable is a recommendation only; any implementation requires a separate authorized task.
+End with `Decision (Tracy): DEFERRED`. The deliverable is a recommendation only; any implementation requires a separate authorized task.
 
 ## Acceptance Criteria
 - [ ] Canonical Step 0 evidence is recorded in the report: source Git state/tracking, any staging command, `git mv`, destination tracking/existence and source-absence checks, `find` output showing exactly one task-file location, and YAML status update.
@@ -302,7 +302,7 @@ End with `Decision (Tracy): pending`. The deliverable is a recommendation only; 
 - [ ] The recommendation is limited to the Rails compatibility issue and does not decide model retirement, domain lifecycle, or durable status architecture.
 - [ ] Any schema change dependency is identified but not designed or implemented.
 - [ ] No application, schema, migration, test, factory, fixture, seed, data, or configuration changes are made; no tests or runtime experiments are run.
-- [ ] The report ends with `Decision (Tracy): pending`.
+- [ ] The report ends with `Decision (Tracy): DEFERRED`.
 
 
 ## Stop / Escalation Conditions
@@ -380,7 +380,7 @@ A separately scoped implementation task would:
 ### Change-scope confirmation
 No application, schema, migration, test, factory, fixture, seed, data, or configuration files were changed. No tests or runtime checks were run. Two parallel subagent investigations were dispatched per SUBAGENT_POLICY.md; consequential claims independently verified by planning session.
 
-Decision (Tracy): pending
+Decision (Tracy): DEFERRED
 
 ## Handoff Summary
 *Filled in at end of session — one scannable line for next agent*
