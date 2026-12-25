@@ -90,7 +90,7 @@ Do not assume every listed file exists in the local checkout. Report missing or 
 
 ## Implementation steps
 
-1. Read the execution-identity-and-sequence report and use its exact task references and ordered task outcomes. If unavailable, stop rather than relying only on task display names.
+1. Read the mission-sequence report and use its exact task references and ordered task outcomes. If unavailable, stop rather than relying only on task display names.
 
 2. Trace ISRU stockpile initiation: reported PVE deployment prerequisite not met. Identify the required PVE state and the exact source of that prerequisite check.
 
@@ -129,7 +129,7 @@ Task-specific report sections: Four-case table: task reference; required prerequ
 
 ## Stop conditions
 
-- The execution-identity/sequence report is missing or does not identify exact task references.
+- The mission-sequence report is missing or does not identify exact task references.
 - The required local mission data or source revision is unavailable.
 - Determining state would require rerunning the mission or mutating the database.
 
@@ -139,7 +139,7 @@ When a stop condition is reached, do not improvise a substitute. Record the exac
 
 Blocked by `2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-MISSION-SEQUENCE.md`.
 
-**Blocks**: The final baseline synthesis is blocked until all four evidence reports are complete. No implementation task is authorized by these investigations.
+**Blocks**: The final baseline synthesis is blocked until all five baseline evidence reports are complete. No implementation task is authorized by these investigations.
 
 ## Completion handoff
 
