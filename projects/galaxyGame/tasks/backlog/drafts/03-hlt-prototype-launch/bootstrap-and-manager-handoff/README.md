@@ -33,6 +33,29 @@ The architecture review should preserve and compare this lifecycle pattern with 
 
 Do not treat the script's values or mechanics as current approved policy. It uses test-only seed deposits, hard-coded launch pricing and a construction multiplier, randomized power-cycle behavior, rescue-to-zero cost fallbacks, manual mining-revenue deposits, and historical GCC/USD payment assumptions. Verify current ledger, mining, launch, currency, and runtime implementations before reusing any behavior. Tests should prove costs, revenues, and bond obligations are posted once to the authoritative accounts in the correct currencies and that repeat runs do not duplicate funding or transactions. This is a pattern reference, not an approved LDC financial contract.
 
+## Additional integration-test examples — initial validation pattern
+
+The integration-test folder contains several useful precedents that should shape the review's initial test plan:
+
+- `ai_manager_mission_training_integration.rb`: profile discovery/analysis, pattern-quality validation, training validation, and a report, separated from database-backed mission execution. Use this as a model for a read-only profile/data preflight, not as proof of current Manager runtime behavior.
+- `ai_manager_basic.rb`: settlement and inventory setup, manifest cargo transfer, a construction plan passed to Production Manager, then inspection of construction/assembly jobs and material requests. Preserve the **plan/input → generated work → inspectable requirements** pattern; do not infer that its legacy Manager path is the current one or that job creation proves execution.
+- `construction_integration.rb`: inventory availability, material requests, fulfillment, job-state transitions, resulting structure state, and remaining-material checks. Preserve these verification checkpoints, but its manual material fulfillment and job completion are simulated effects, not evidence of real robot operation.
+- `resource_acquisition.rb`: separate local harvesting, local processing, Earth imports, and contracted supply routes. These belong in later focused operational tests, with each route verified through current services and persisted jobs, inventory, and ledger effects.
+- `old-integration-test-scripts/starship_integration_test.rb`: blueprint and operational-data discovery plus aggregate mass, volume, power, and heat checks against craft limits. Retain the readiness-check pattern while rejecting its fallback objects and hard-coded example limits as authoritative behavior.
+- GCC mining satellite integration variants: fitting, recalculated effects, power balance, operational output, financial posting, liabilities, and a subsequent operating cycle. These extend the economic lifecycle pattern already described above.
+
+### Initial testing sequence to evaluate against EngineV2
+
+1. **Read-only profile/data preflight:** validate manifest/profile/task references and required blueprints/operational data before scenario mutation.
+2. **Craft/payload readiness:** use current craft and inventory paths; verify ownership, fit/capacity, required assets, and manifest reconciliation.
+3. **Finite bootstrap:** establish tracked scenario, satellite release, landing, settlement initialization, and cargo availability; verify persisted state and stop at the handoff.
+4. **Manager-owned decision:** prove the AI Manager chooses an available asset/task and creates a real deployment/work assignment after handoff. Inspect the resulting task/job/material-request records.
+5. **One real operational effect:** execute one supported deployment or robot operation and verify persisted before/after state, inventory/material consumption, output, and asset location/ownership.
+6. **Failure and repeatability:** required-stage failure must fail the run; verify reset/isolation and no duplicate transfers, work, or financial postings.
+7. **Later operational expansion:** add local resource acquisition, processing, imports/contracts, construction completion, market activity, and recurring economic cycles after the minimum Manager-controlled chain is sound.
+
+This progression is a review proposal, not an approved implementation sequence. For each stage, compare the legacy pattern with EngineV2 and the real application path, classifying it **preserved, improved/replaced, missing, or intentionally deferred**. Keep bootstrap setup distinct from Manager decision-making and operation.
+
 ## Economic responsibility — LDC must have finite, evidenced costs and revenue
 The construction-economics source further specifies that Development Corporations must cover operating costs; financial stress reduces operations, robot workforce, and imports. Revenue can include player-market sales/contracts, Earth exports (He-3, lunar samples, scientific data), and refueling/services; expenses include imported inputs, infrastructure/maintenance, and virtual-ledger repayments to LDC. Sourcing order is local resources + robot labor, then player buy orders/contracts, then NPC imports. LDC is the documented GCC mint; virtual ledger credits are bootstrap funding that should be replaced by real revenue. The older Luna profile's transaction table and the construction-economics currency guidance are not fully aligned on GCC/USD for LDC↔AstroLift legs. Treat payer, payee, currency, transport charge, and ledger posting as an explicit unresolved contract until verified against current ledger code and owner policy.
 
