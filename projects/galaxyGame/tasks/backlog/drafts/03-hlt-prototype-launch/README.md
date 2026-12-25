@@ -140,7 +140,7 @@ The RSpec remediation and EngineV2 correctness work are both required for the ra
 
 ### Workstream A — EngineV2 correctness
 
-The six focused drafts below address independently testable defects in `TaskExecutionEngineV2`. They are not a single Qwen assignment. Dispatch one task at a time, with review between tasks:
+The six focused drafts below address independently testable defects in `TaskExecutionEngineV2`. They are grouped here as one coherent feature workstream, not as a single Qwen assignment or batch dispatch. Each task must be executable and verifiable by one agent on its own, without pairing with another agent; dispatch one task at a time and review its result before proceeding:
 
 1. [Reject unknown EngineV2 effect actions](2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md).
 2. [Aggregate EngineV2 task results](2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md) — follows the unknown-effect correction.
