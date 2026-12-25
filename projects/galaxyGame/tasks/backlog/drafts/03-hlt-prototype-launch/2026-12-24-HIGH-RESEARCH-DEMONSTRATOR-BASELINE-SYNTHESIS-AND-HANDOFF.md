@@ -59,7 +59,7 @@ Save the specified evidence report under projects/galaxyGame/summaries/. Follow 
 
 ## Objective
 
-Combine the five completed evidence reports into one accurate baseline, identify unresolved issues, and present the bootstrap/AI Manager responsibility decision without making it for the owner.
+Combine the seven completed evidence reports into one accurate baseline, identify unresolved issues, and present the bootstrap/AI Manager responsibility decision without making it for the owner.
 
 ## Context
 
@@ -90,7 +90,7 @@ Do not assume every listed file exists in the local checkout. Report missing or 
 
 ## Implementation steps
 
-1. Read the run-provenance report, mission-sequence report, and all three failure-family reports. If any prerequisite report is missing, stop and identify exactly which evidence is unavailable; do not fill gaps from assumptions.
+1. Read the run-provenance and mission-sequence reports, the port-capacity report, all three focused prerequisite reports, and the inventory-shortage report. If any prerequisite report is missing, stop and identify exactly which evidence is unavailable; do not fill gaps from assumptions.
 
 2. Produce a nine-row failure table covering the two port-capacity failures, four prerequisite failures, and three inventory shortages. Preserve each report's VERIFIED, REPORTED, or UNRESOLVED classification and cite its evidence path.
 
@@ -128,7 +128,7 @@ Task-specific report sections: Executive finding; exact run identity; nine-row f
 
 ## Stop conditions
 
-- Any of the five baseline evidence reports is missing or materially inconsistent.
+- Any of the seven baseline evidence reports is missing or materially inconsistent.
 - The owner decision cannot be framed without inventing requirements.
 - The reports disagree about the producing run or source revision; preserve the disagreement and escalate.
 
@@ -136,9 +136,9 @@ When a stop condition is reached, do not improvise a substitute. Record the exac
 
 ## Dependencies
 
-Blocked by the run-provenance, mission-sequence, port-capacity, prerequisite-failure, and inventory-shortage reports.
+Blocked by the run-provenance and mission-sequence reports, the port-capacity report, all three focused prerequisite reports, and the inventory-shortage report.
 
-**Blocks**: The final baseline synthesis is blocked until the run-provenance report, mission-sequence report, and all three failure-family reports are complete. No implementation task is authorized by these investigations.
+**Blocks**: The final baseline synthesis is blocked until the run-provenance report, mission-sequence report, port-capacity report, all three focused prerequisite reports, and inventory-shortage report are complete. No implementation task is authorized by these investigations.
 
 ## Completion handoff
 
