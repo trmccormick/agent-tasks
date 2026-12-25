@@ -90,6 +90,16 @@ The Worldhouse is the environmental enclosure; workshops, processing equipment, 
 - Do not modify mission profiles, runtime code, blueprints, or operational data.
 - Do not invent precise resource percentages, production rates, cavity dimensions, pressure targets, or laser performance.
 - Start with one small, useful, incrementally expandable outpost; add the second only when demonstrated demand/capacity analysis justifies it.
+
+
+## Existing tug propulsion as a technology-tree reference
+
+The asteroid-relocation tug already has slag engines, and its propulsion suite may include other engine types for different operating requirements. This is an existing craft capability—not a future engine invention that must be unlocked by the Phobos/Deimos outpost. The tug's design and operational data should be checked to establish exactly which engines are fitted, what each does, and what propellant and support systems they require.
+
+For its planned departure from Luna toward Mars and/or the asteroid belt, the tug will most likely carry slag produced on Luna as propellant. The mission plan must account for slag availability and production, any required conditioning, loading/transfer equipment, compatible storage and feed, quantity, reserves, and expected consumption. Do not assume all slag is usable or that the required load is automatically available.
+
+The technology tree should therefore distinguish an existing developed/installed tug propulsion capability from the additional capabilities needed to supply, maintain, reproduce, or adapt it elsewhere. The tug can serve as an existing technology and operational reference for later slag-engine installations on Phobos/Deimos. Moon installations still require their own compatibility and engineering checks for mounting, scale, controls, feed/storage, replenishment, and sustained low-thrust orbital operation. Reuse proven technology where appropriate; do not conflate the tug's current propulsion with a completed moon station-keeping system.
+
 ## Technology-tree progression and unlock dependencies
 
 The slag-engine concept is intended as a progression of technologies and industrial capabilities, not a special scripted Phobos/Deimos mission. The technology tree must represent both prerequisite knowledge and the practical industrial chain needed to make the capability usable.
