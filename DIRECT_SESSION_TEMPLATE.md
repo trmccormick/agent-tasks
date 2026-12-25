@@ -9,7 +9,7 @@ Use this template when the human is collaborating directly with the coding agent
 
 Choose delivery based on the work; the two methods are not equal defaults:
 
-- **Prefer a downloadable Markdown prompt file** when the assignment has more than a few discrete steps, requires subagent use, has stalled or looped on the same objective in a prior session, or is too long or structured for reliable chat delivery.
+- **Prefer a downloadable Markdown prompt file** when one objective requires more than a few discrete steps, requires subagent use, has stalled or looped on that same objective in a prior session, or is too long or structured for reliable chat delivery. A downloadable file may hold several steps only when they all serve one objective; separate objectives require separate prompts.
 - **Use inline chat** for a short, focused start, a brief continuation, or a stall nudge containing only the exact next command or requested status. Do not resend the whole assignment for a small nudge.
 - If a substantial inline assignment stalls or loops, make the next assignment a **new session with a downloadable prompt file**. Do not paste the full job into chat again.
 
@@ -97,3 +97,4 @@ Do not commit or push without explicit human approval. Follow project-specific c
 7. Keep direct work conversational and incremental. Do not convert every small adjustment into a formal task or generate extra documentation by default.
 8. The human controls scope changes, review checkpoints, commits, and pushes.
 9. For downloadable delivery, follow the exact-file reading and cleanup rules in section 6 of the dispatch prompt. Do not invent a separate workflow or delete the prompt before successful completion.
+10. One prompt, one area. A prompt has one objective, its own verification and a stopping point. Failures with different causes get separate prompts, sent one at a time after the previous result is in. A downloadable file is a delivery method, not a reason to bundle work.
