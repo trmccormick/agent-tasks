@@ -90,13 +90,13 @@ Rake integration, bootstrap/AI Manager ownership decisions, domain-specific sate
 
 ## Required verification
 
-Run the focused EngineV2 spec from the GalaxyGame repository root using the project's documented `web` container:
+Run both the focused EngineV2 spec and the existing inline-profile integration spec from the GalaxyGame repository root using the project's documented `web` container:
 
 ```bash
-docker exec web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec spec/services/ai_manager/task_execution_engine_v2_spec.rb'
+docker exec web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec spec/services/ai_manager/task_execution_engine_v2_spec.rb spec/services/ai_manager/luna_settlement_integration_spec.rb'
 ```
 
-Do not start a second RSpec process if one is already running. Do not run the full RSpec suite or any demonstrator/mission Rake task for this task. If the documented container or command is unavailable, stop and report the exact limitation rather than substituting an unverified command.
+The second file protects the existing inline-profile `plan_tasks` contract while the public mission-plan path is added. Do not start a second RSpec process if one is already running. Do not run the full RSpec suite or any demonstrator/mission Rake task for this task. If the documented container or command is unavailable, stop and report the exact limitation rather than substituting an unverified command.
 
 ## Acceptance criteria
 
