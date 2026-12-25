@@ -74,6 +74,7 @@ Include:
 - Direct observation versus inference.
 - Missing evidence and stop conditions.
 - The smallest justified follow-up area, without creating a task or prescribing an unverified fix.
+- Task-specific report table with separate rows for volatiles-storage and inflatable-tank deployment: exact task reference; required foundation state; predicate/source; actual prior task outcome; evidence; whether the predicate is shared; finding label; bounded follow-up.
 
 ## Acceptance criteria
 
