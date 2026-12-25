@@ -3,6 +3,20 @@
 
 > **NOTE**: Session narrative belongs in handoff docs, not here. This file is a fast snapshot only. Historical investigations below are not current task assignments; verify their relevance before acting.
 
+## Current Branch Work — RSpec Stabilization (2026-12-24)
+
+- **Working branch:** `fix/factory-before-build`, based on `develop`. Keep this repair branch isolated; no promotion to `develop` or `main` is authorized.
+- **Latest full-suite baseline before the latest focused fixes:** 5,064 examples, 14 failures, 55 pending. The full suite has **not** been rerun after the focused changes below, so there is no verified current full-suite failure count.
+- **Locally reported commit:** `a145c95e` — `Fix logistics transfer fallback and StarSim identifiers`. Qwen reports exactly four files committed: logistics contract service, StarSim procedural generator, and the two associated StarSim specs. The commit was not pushed. GitHub search did not find this SHA, so treat it as local-only until the user pushes and the remote branch is refreshed.
+- **Focused verification reported by Qwen:** logistics contract spec 8 examples/0 failures; logistics reproduction example 1/0; StarSim output-contract spec 11/0; StarSim procedural-generator spec 51/0. Earlier focused runs also reported transit engine 51/0 and Game spec 2/0, but the transit changes remain uncommitted and the atmosphere calculation has not received a separate review.
+- **Reported remaining worktree changes:** `galaxy_game/app/services/mission/transit_engine.rb` and `galaxy_game/spec/services/mission/transit_engine_spec.rb` only. These remain uncommitted and deferred for review.
+- **Important StarSim review caveat:** the committed implementation generates an identifier only when the key exists but is empty; the fixtures were changed to include empty keys. The missing-key case was not tested. Revisit this before treating the identifier contract as fully closed.
+- **Still to investigate:** CraftLookupService's three examples need a post-change rerun; UnitLookupService's robot JSON lookup; the two Luna Operations failures; and the two manufacturing component-production failures. Qwen's earlier diagnostic-only step did not complete these investigations.
+- **Atmosphere:** the volatile-release percentage calculation needs a separate mass-accounting review. Do not assume its focused Game spec pass validates the physical/accounting model.
+- **Workflow:** continue with one small, independently verifiable objective per Qwen prompt. Do not bundle the remaining failure areas into a single task. User runs the suite and controls commits/promotion.
+
+---
+
 ### Next-session reminder
 - **AccessPoint conversion-status investigation — READY FOR READ-ONLY DISPATCH (2026-12-20 independent recheck: PASS WITH NOTES).** Task: `projects/galaxyGame/tasks/backlog/current/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md` (`status: backlog`). Grok independently compared the promoted task and review summaries with `trmccormick/galaxyGame` branch `upgrade/rails-8.2` at `87dcff80a915c639de8f11a9a5f56988ba840bfd`; Rails 8.1.4.1, the legacy enum/schema mismatch, dual-model distinction, and read-only scope were supported. No mandatory task-content revisions were identified. **Tomorrow:** Tracy may authorize dispatch of this exact task to a repository-aware investigator with read-only access. Before dispatch, update the Rails 8.1 workstream README's stale task-location/tip references. Dispatch is not authorized until Tracy explicitly approves it; promotion and PASS WITH NOTES do not authorize implementation. Record unresolved design/remediation decisions in `NEEDS_REVIEW.md`.
 
