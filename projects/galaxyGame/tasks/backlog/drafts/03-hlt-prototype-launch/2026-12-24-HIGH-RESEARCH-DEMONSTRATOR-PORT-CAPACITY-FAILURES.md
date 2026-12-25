@@ -90,7 +90,7 @@ Do not assume every listed file exists in the local checkout. Report missing or 
 
 ## Implementation steps
 
-1. Read the completed execution-identity-and-sequence report and identify the exact task references, task JSON, unit definitions, and execution revision for the two reported failures: PUH/PPMU deployment (PMU has no available internal ports) and PVE deployment (PVE has no available internal ports). If the prerequisite report is missing or does not identify the exact inputs, stop and report the dependency gap.
+1. Read the completed mission-sequence report and identify the exact task references, task JSON, unit definitions, and execution revision for the two reported failures: PUH/PPMU deployment (PMU has no available internal ports) and PVE deployment (PVE has no available internal ports). If the mission-sequence report is missing or does not identify the exact inputs, stop and report the dependency gap.
 
 2. For each failure, trace the task's deployment/effect configuration into the actual unit blueprint/operational data and the code that calculates or enforces internal-port availability. Identify the precise count, port type, connection state, or lookup condition involved.
 
@@ -125,7 +125,7 @@ Task-specific report sections: One row per failure: task reference; task effect;
 
 ## Stop conditions
 
-- The run identity/sequence report is missing or does not establish the actual task references.
+- The mission-sequence report is missing or does not establish the actual task references.
 - Relevant local unit/blueprint data is absent.
 - The cause depends on runtime state that cannot be recovered from retained evidence without rerunning the Rake.
 
@@ -135,7 +135,7 @@ When a stop condition is reached, do not improvise a substitute. Record the exac
 
 Blocked by `2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-MISSION-SEQUENCE.md`.
 
-**Blocks**: The final baseline synthesis is blocked until all four evidence reports are complete. No implementation task is authorized by these investigations.
+**Blocks**: The final baseline synthesis is blocked until all five baseline evidence reports are complete. No implementation task is authorized by these investigations.
 
 ## Completion handoff
 
