@@ -67,6 +67,14 @@ Select subagents according to the actual work package, required capability, repo
 
 When a suitable local execution agent (including Qwen/Ollama where actually available) can perform a bounded assignment with the required access and verification capability, using it may preserve premium capacity. This is a selection consideration, not a mandatory Qwen-first rule. Use another eligible agent when the task's requirements, access, reliability, or independent-evidence needs make that the better choice.
 
+### Task sizing and workstream grouping
+
+Organize substantial features or areas of work as coherent workstreams with a clear README describing the overall goal, scope, architecture/context, dependencies, task order, integration/verification gates, and release checkpoints. Keep related tasks together in that workstream so the feature is planned and reviewed as a whole.
+
+Do not turn the workstream into one oversized assignment. Each implementation task must have one bounded objective and be small enough for one assigned agent to execute and verify independently, without depending on a second agent to pair with it during execution. State exact scope/files, exclusions, prerequisites, acceptance criteria, and concrete verification commands. If the task is too broad or needs another agent's work to be completed, split it at the real boundary or document the prerequisite and sequence explicitly.
+
+Workstream grouping is organizational, not a dispatch batch: related tasks do not need to be assigned or dispatched together. Dispatch one task at a time, review its evidence/result, then proceed to the next task in the documented sequence. Parallel dispatch is reserved for tasks that are genuinely independent and deliberately selected for parallel execution.
+
 Do not invent or carry forward budget percentages, reset dates, model versions, or capability claims. Record cost impact only when it is known from the current session.
 
 ---
