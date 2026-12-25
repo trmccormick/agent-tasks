@@ -196,3 +196,18 @@ Treat Rake as a developer-facing simulation workflow tool, distinct from acceler
 These purposes may be separate Rake tasks or clearly separated commands/options if repository conventions support that. Do not force asset preparation, bootstrap, and game-loop exercise into one oversized task. The HLT bootstrap remains a finite scenario-preparation/handoff workflow: it establishes the initial landed settlement state and exits. A separate game-loop Rake may be used to exercise the simulation after setup, but it must not assign AI Manager work, deploy assets on the Manager's behalf, or operate robots through a scripted shortcut. Those decisions and operations must occur through the real AI Manager/runtime path.
 
 Integration tests remain the accelerated verification layer: focused automated tests exercise current code paths and assert contracts, failures, and persisted effects without requiring long simulation runs. Rake makes it convenient to prepare a representative world and observe the real game loop; it is not the test oracle. Both may use the same JSON inputs and supported factories, but keep their responsibilities and outputs distinct.
+
+
+## New focused demonstrator validation drafts
+
+The [demonstrator-validation task set](demonstrator-validation/README.md) decomposes the next validation work into independent drafts:
+
+1. [Preflight profile and manifest](demonstrator-validation/2026-12-25-DRAFT-PREFLIGHT-DEMONSTRATOR-PROFILE-AND-MANIFEST.md) — read-only data/reference validation.
+2. [Prepare assets and scenario](demonstrator-validation/2026-12-25-DRAFT-PREPARE-DEMONSTRATOR-ASSETS-AND-SCENARIO.md) — repeatable developer Rake setup with explicit side effects/reset behavior.
+3. [Exercise transit and settlement handoff](demonstrator-validation/2026-12-25-DRAFT-EXERCISE-HLT-TRANSIT-AND-SETTLEMENT-HANDOFF.md) — finite bootstrap and persisted handoff, then exit.
+4. [Verify the first Manager-owned operation](demonstrator-validation/2026-12-25-DRAFT-VERIFY-MANAGER-OWNED-FIRST-ASSET-OPERATION.md) — one real AI Manager-selected deployment or robot operation.
+5. [Exercise the bounded game loop](demonstrator-validation/2026-12-25-DRAFT-EXERCISE-BOUNDED-GAME-LOOP.md) — short smoke and longer bounded interval through the real runtime.
+6. [Modernize integration coverage](demonstrator-validation/2026-12-25-DRAFT-MODERNIZE-DEMONSTRATOR-INTEGRATION-COVERAGE.md) — accelerated RSpec coverage, updating/consolidating/retiring stale scripts.
+7. [Compare scenario variants](demonstrator-validation/2026-12-25-DRAFT-COMPARE-DEMONSTRATOR-SCENARIO-VARIANTS.md) — same checkpoints across multiple already-approved profiles, only if a second valid variant exists.
+
+The package intentionally does not prescribe seven implementations. Each is independently reviewable; implementation should follow dependency order, reuse existing tests/tasks, and stop where code/data/runtime evidence is missing. All remain drafts pending review and explicit promotion.
