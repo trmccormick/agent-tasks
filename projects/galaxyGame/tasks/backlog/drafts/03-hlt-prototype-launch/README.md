@@ -49,6 +49,31 @@ Preserve this **testing/deployment pattern** when comparing the new Rake and fut
 
 Do not copy its historical assumptions as approved current behavior. It contains test-only seed deposits, hard-coded launch pricing and construction multiplier, a randomized power-cycle simulation, rescue-to-zero cost fallbacks, manual account deposits for mining output, and historical GCC/USD payment assumptions. These need verification against current ledger, currency, mining, launch, and runtime implementations. In particular, prove that mining revenue is posted once through the authoritative economic path, costs and bonds use the correct currency/account, and repeated runs do not duplicate seed funding, revenue, or charges. The script is a pattern reference, not a current LDC policy or a reliable assertion of production economics.
 
+## Additional integration-test examples — derive the initial test stages
+
+The other scripts in `galaxy_game/integration-tests` add important test patterns beyond craft transit and satellite economics. Use them as **verification-pattern references**, not as current implementation contracts:
+
+- `ai_manager_mission_training_integration.rb` separates mission-profile discovery/analysis, pattern-quality checks, training validation, and report artifacts. This suggests an early, database-light check that the selected mission profile and its equipment/task requirements can be loaded and understood before creating scenario records. Do not assume its historical analyzer or training output is the current Manager runtime.
+- `ai_manager_basic.rb` creates a Luna settlement and inventory, loads manifest assets, transfers cargo, submits a construction plan to the Production Manager, and inspects construction/assembly jobs and material requests. Its useful pattern is **inputs → Manager/production request → generated work records → inspectable material requirements**. It does not establish the current AI Manager's end-to-end authority or prove that those jobs execute.
+- `construction_integration.rb` checks the chain from initial inventory through material requests, fulfillment, job-state transitions, resulting structure state, and remaining materials. Preserve these checkpoints, but do not copy its manually simulated fulfillment/completion as proof of real robot construction.
+- `resource_acquisition.rb` outlines distinct acquisition routes: local harvesting, local processing, Earth import, and contracted supply. These are later operational scenarios; each route needs current service-backed persisted job/output and cost evidence before it can be considered covered.
+- `old-integration-test-scripts/starship_integration_test.rb` checks blueprint/operational-data discovery and aggregates component mass, volume, power draw, and heat against craft limits. Its fallback objects, hard-coded limits, and comments about hypothetical creation make it a diagnostic precedent, not a reliable current craft-fit test.
+- The GCC mining satellite variants add fitting/effects, power balance, operational output, financial posting, liabilities, and repeated operating-cycle checks. Treat the variants as an evolving historical test family, not multiple independent requirements to revive wholesale.
+
+### Proposed initial test progression
+
+Use these patterns to organize initial validation into small, independently diagnosable stages, with the HLT Rake remaining a finite bootstrap and the AI Manager retaining all post-handoff deployment/work authority:
+
+1. **Profile/data preflight (no scenario mutation):** load the chosen manifest, mission profile, referenced task definitions, and required blueprints/operational data; report missing or inconsistent references. Borrow the mission-training analyzer's separation of analysis from execution, but verify current loader paths.
+2. **Craft and payload readiness:** build/resolve the actual craft and payload through current application paths; verify required assets, fit/capacity constraints, ownership, and manifest-to-inventory reconciliation. Borrow the precursor and starship harness checks.
+3. **Finite bootstrap and landing handoff:** establish Earth/Luna context, tracked craft/satellite state, landing, named settlement, and cargo transfer. Assert persisted before/after state and a clear successful handoff; do not deploy surface assets or assign robot work here.
+4. **Manager decision and work creation:** after handoff, prove the AI Manager selects an available asset/task and creates a real deployment or work assignment through the supported application path. Inspect generated jobs, material requests, and task records. The Manager—not the Rake—owns the decision.
+5. **One bounded operational effect:** execute one supported deployment or robot operation and assert persisted state changes, inventory/material consumption, output, and ownership/location. Borrow construction/resource-acquisition verification checkpoints without manually faking completion.
+6. **Repeatability and failure behavior:** verify safe reruns or explicit reset/isolation, no duplicate transfers/charges/output, prerequisite failures stop the stage, and a failed required stage cannot be reported as mission success.
+7. **Broader settlement/economic cycles (later):** add harvesting, processing, imports/contracts, production, market/export revenue, expenses, and recurring operations only after the initial Manager-controlled deployment/operation path is proven.
+
+For every stage, classify the corresponding legacy pattern as **preserved, improved/replaced, missing, or intentionally deferred**. The first initial milestone should prove a narrow real chain—not the entire Luna economy or complete settlement build-out.
+
 ## Luna operational economics — source-backed review boundary
 The detailed construction-economics document adds several rules that should govern later AI Manager tasks:
 
