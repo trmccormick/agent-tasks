@@ -61,7 +61,7 @@ STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
        test ! -e projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md && test -f projects/galaxyGame/tasks/active/2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
-  4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
+  4. Open the active task file and change YAML status from draft to active. Verify the updated status.
 
   5. Record Git-state inspection, any staging command, git mv, verification outputs, and YAML status change in the task handoff or evidence record. If this task requires a synthesis report, record the Step 0 evidence there before proceeding.
 
@@ -166,7 +166,7 @@ After review agent has returned assessment:
 
 ## Prerequisites — READ FIRST (Sequential Order)
 
-1. Complete `2026-12-24-HIGH-ARCHITECTURE-DEMONSTRATOR-EXECUTION-BASELINE-AND-FAILURE-TRIAGE.md` and review its evidence report.
+1. Complete `2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-BASELINE-SYNTHESIS-AND-HANDOFF.md` and review its evidence report.
 2. Obtain the owner's decision on the Rake's intended role relative to the finite bootstrap and AI Manager handoff.
 3. Read GalaxyGame `SESSION_GUIDANCE.md`, `DOCKER_COMMAND_GUIDE.md`, relevant wiki pages, and the exact Rake source identified by the baseline report.
 4. Verify the actual application branch, base SHA, and working-tree state at dispatch.
@@ -276,7 +276,7 @@ No commit or push is authorized by this task. After targeted verification, provi
 
 ## Dependencies
 
-**Blocked by**: `2026-12-24-HIGH-ARCHITECTURE-DEMONSTRATOR-EXECUTION-BASELINE-AND-FAILURE-TRIAGE.md` and the owner's Rake-scope decision.  
+**Blocked by**: `2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-BASELINE-SYNTHESIS-AND-HANDOFF.md` and the owner's Rake-scope decision.  
 **Blocks**: none — runtime prerequisite corrections are separate follow-up tasks created only after the baseline report and human review.  
 **Related**: `projects/galaxyGame/status.md`; HLT Prototype phase README; `docs/wiki/services/ai_manager.md`.
 
@@ -289,7 +289,7 @@ No commit or push is authorized by this task. After targeted verification, provi
 
 ## Workstream / Phase Context
 
-**Phase folder**: `drafts/03-hlt-prototype-launch`. This is the second task in the revised demonstrator follow-up sequence and is blocked by the baseline reconciliation and owner scope decision.
+**Phase folder**: `drafts/03-hlt-prototype-launch`. This is a later implementation task in the demonstrator follow-up sequence. It remains blocked by the completed evidence synthesis and the owner's scope decision; it is not the next task to dispatch.
 
 ## Development and Review Path
 
@@ -298,7 +298,7 @@ Baseline report + owner decision → focused implementation → targeted regress
 ## Progress / Resume
 
 - **Done so far**: Task narrowed to aggregate result handling and process exit status.
-- **Next step**: Wait for baseline triage and owner scope decision.
+- **Next step**: Wait for the five focused read-only baseline tasks and the owner's scope decision; do not dispatch this implementation task yet.
 - **Last verified fact**: `status.md` reports 11 passed / 9 failed with process exit code 0; exact producing source remains to be reconciled.
 - **Local-only commits**: N/A at draft stage.
 - **Owning session**: Human-selected implementation agent.
