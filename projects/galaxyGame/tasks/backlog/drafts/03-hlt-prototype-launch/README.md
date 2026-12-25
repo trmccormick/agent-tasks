@@ -33,7 +33,23 @@ The Rake task's description is the mission intent and validation target, not a p
 
 This is the experimental HLT Prototype, not the operational HLT Mk1 or the full Luna precursor run. The prototype scope, manifest, data-first preparation sequence, reuse preference, and separation from later HLT programs are defined in the [HLT Prototype Demonstration wiki page](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/hlt_prototype_demonstration.md). The operational HLT Mk1/Mk2/Mk3 roles are documented in the [Propulsion Classes & Heavy-Tug Economy page](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/infrastructure/propulsion_and_heavy_tug_economy.md). Use those pages as the design authority; verify mission-specific capabilities against current code and data before writing execution tasks.
 
+## Historical precursor harness — reference only
+
+The old [starship_integration_precursor_mission.rb](https://github.com/trmccormick/galaxyGame/blob/main/galaxy_game/integration-tests/starship_integration_precursor_mission.rb) is useful as historical setup evidence (Earth/Kennedy location, AstroLift organization, craft lookup/creation, fit-port checks, installed units, manifest cargo, and task/profile inputs). It is **not** the current demonstrator contract or proof of execution: its final phase loop only prints task descriptions and contains comments where effects would execute. Its availability check only checks for required unit names in the loaded craft inventory.
+
+The GalaxyGame DEVELOPMENT_ROADMAP.md explicitly calls that script stale and says the V2 precursor sequence reconciliation replaces it. Reuse historical details selectively, but take the current Rake/EngineV2 path and approved owner scope as authoritative. Do not revive the legacy script or treat its simulated phase loop as AI Manager work.
+
 ## Luna operational economics — source-backed review boundary
+The detailed construction-economics document adds several rules that should govern later AI Manager tasks:
+
+- A Development Corporation has finite operating costs and must cover them; financial stress reduces operations, robot workforce, and imports.
+- Revenue includes player-market sales, player contracts, Earth exports (including He-3, lunar samples, and scientific data), and refueling/services to visiting craft. Grants/sponsorships are also described as possible Earth-side revenue.
+- Expense categories include imported non-local materials, infrastructure/maintenance, and virtual-ledger repayments to LDC. Bootstrap virtual credits are not a permanent substitute for real revenue.
+- Resource/construction sourcing order is local resources plus robot labor first, player buy orders/contracts next, NPC imports last. Import decisions compare acquisition, transport, and overhead against construction value; avoid double-counting transport.
+- LDC is documented as the sole GCC issuer/mint, with a virtual ledger used to seed Development Corporation accounts before real revenue replaces those credits. The document describes GCC as preferred for space-side transactions and USD for Earth-side transactions.
+
+**Economic contract conflict to resolve before implementation:** the older LUNA_BASE_ESTABLISHMENT.md transaction table labels several LDC↔AstroLift Luna transactions as GCC, while the construction-economics document distinguishes Earth-side USD and space-side GCC and the older profile contains superseded assumptions. Do not hardcode a currency/accounting rule from one historical table. Current ledger implementation and owner-approved policy must settle transaction currency, payer/payee, transport charge, and ledger posting for each leg.
+
 
 The AI Manager's Luna operation must account for LDC as a real Development Corporation with finite resources, not as an unlimited bootstrap payer. Use the current GalaxyGame economic sources as evidence and verify implementation before claiming any path is operational:
 
