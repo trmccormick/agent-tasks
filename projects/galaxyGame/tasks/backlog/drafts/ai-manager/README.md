@@ -22,6 +22,7 @@ The immediate development sequence is therefore to complete the prototype's requ
 | `04-acquisition-escalation-review.md` | **Deferred** | Revisit after local acquisition and operational outcomes can be assessed against the stable domain/runtime path. |
 | `07-operational-manager-decision-performance-audit.md` | **Draft — read-only investigation** | Trace older OperationalManager decision callers, performance-file provenance, and decision/outcome feedback; does not authorize runtime wiring. |
 | `08-ai-manager-teaching-and-pattern-knowledge-flow-audit.md` | **Draft — read-only investigation** | Trace teaching/extraction Rake tasks, knowledge-file writers/readers, and actual runtime consumers; does not authorize training-system redesign. |
+| `2026-12-25-HIGH-RESEARCH-LUNA-V2-TASK-EFFECT-COVERAGE.md` | **Draft — read-only investigation** | Trace the exact prepared Luna task chain through handlers, authoritative domain operations, persisted outcomes, and independent tests; derive small follow-ups only from verified gaps. |
 
 The immediate code/data work remains focused on the prepared Luna demonstrator: EngineV2 profile → mission-plan → ordered-phase → phase-task-reference loading, separately scoped task-parameter and result/failure behavior, mission-specific Rake setup, and authoritative domain effects. Do not combine these into a monolithic engine rewrite. Verify persisted domain outcomes rather than treating task dispatch, registration metadata, logs, or successful return values as proof that an operation occurred.
 
