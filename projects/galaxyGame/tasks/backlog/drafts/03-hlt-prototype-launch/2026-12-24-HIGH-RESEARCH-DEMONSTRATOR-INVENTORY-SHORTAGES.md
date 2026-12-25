@@ -90,7 +90,7 @@ Do not assume every listed file exists in the local checkout. Report missing or 
 
 ## Implementation steps
 
-1. Read the execution-identity-and-sequence report and identify the exact task references, requested unit types, mission manifest/profile, inventory-seeding path, and execution revision. If the exact inputs are unavailable, stop and report the gap.
+1. Read the mission-sequence report and identify the exact task references, requested unit types, mission manifest/profile, inventory-seeding path, and execution revision. If the exact inputs are unavailable, stop and report the gap.
 
 2. For solar-rig deployment, trace the task's requested hardware/unit key and quantity through the manifest, inventory seeding, and deployment lookup/consumption code.
 
@@ -127,7 +127,7 @@ Task-specific report sections: Three-case table: task reference; required item/k
 
 ## Stop conditions
 
-- The execution-identity/sequence report is missing or lacks exact task references and inputs.
+- The mission-sequence report is missing or lacks exact task references and inputs.
 - The local manifest, task, or inventory data is unavailable.
 - The cause can only be established by rerunning the mission or changing database state.
 
@@ -137,7 +137,7 @@ When a stop condition is reached, do not improvise a substitute. Record the exac
 
 Blocked by `2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-MISSION-SEQUENCE.md`.
 
-**Blocks**: The final baseline synthesis is blocked until all four evidence reports are complete. No implementation task is authorized by these investigations.
+**Blocks**: The final baseline synthesis is blocked until all five baseline evidence reports are complete. No implementation task is authorized by these investigations.
 
 ## Completion handoff
 
