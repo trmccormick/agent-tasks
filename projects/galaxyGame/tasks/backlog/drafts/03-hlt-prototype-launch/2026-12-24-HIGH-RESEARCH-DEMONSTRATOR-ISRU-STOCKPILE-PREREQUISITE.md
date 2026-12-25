@@ -74,6 +74,7 @@ Include:
 - Direct observation versus inference.
 - Missing evidence and stop conditions.
 - The smallest justified follow-up area, without creating a task or prescribing an unverified fix.
+- Task-specific report table: exact task reference; required PVE state; predicate/source; actual prior PVE task outcome; mission-data identifiers; evidence; finding label; bounded follow-up.
 
 ## Acceptance criteria
 
