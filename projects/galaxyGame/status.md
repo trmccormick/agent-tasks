@@ -20,6 +20,14 @@ PROPOSED next steps:
 1. Prepare the EngineV2 "reject unknown effect actions" draft for Qwen (set the base branch to the prototype branch, thin it, review, approve).
 2. Write one new thin task: the demonstrator Rake loads the mission and lists its phases and tasks in order.
 
+### First goal (Tracy, 2026-12-24 late)
+
+Demonstrator milestone 1: satellite deployed in lunar orbit, craft on the lunar surface, assets verified present (not necessarily operating), and the satellite loop verified to generate GCC. For this initial test the Rake may do the deploying. AI Manager control of the deployed assets is milestone 2.
+
+This differs from the current drafts (bootstrap Rake does not deploy; AI Manager does), so reconcile them before dispatch.
+
+Reuse candidate, read but not run: `galaxy_game/lib/tasks/gcc_mining_sat.rake` deploys a satellite (to Earth orbit, not lunar) and runs `mine_gcc`. Other test Rakes may also cover parts.
+
 ## Session Progress — 2026-12-24 (RSpec stabilization and branch workflow)
 
 ### RSpec stabilization — latest full-suite result
