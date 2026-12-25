@@ -60,7 +60,7 @@ Branch inspected for drafting: `fix/missions-v2-phase-ref-and-v2-suffix`
 Engine: `galaxy_game/app/services/ai_manager/task_execution_engine_v2.rb`  
 Focused spec: `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spec.rb`
 
-The private `execute_tasks` iterates over `@task_plan`, prints each task result, but does not return an aggregate success/failure value. A caller can therefore receive nil even when tasks have failed.
+The private `execute_tasks` iterates over `@task_plan`, prints each task result, but does not return an aggregate success/failure value. A caller can therefore receive nil even when tasks have failed. The current `plan_tasks` inline-phase branch stores phase metadata (`phase_name`, `location`, and `objectives`) rather than executable task definitions; this aggregation task must be tested against the existing executable task-hash contract and must not adapt or reinterpret those inline phase records. Focused examples should seed `@task_plan` with valid executable task hashes and stub `execute_task`; if that isolated contract cannot be established without changing the plan/loader boundary, stop and report it.
 
 ## Scope
 
@@ -69,7 +69,7 @@ The private `execute_tasks` iterates over `@task_plan`, prints each task result,
 - `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spec.rb`
 
 **Implementation steps:**
-1. Inspect current `execute_tasks` and `execute_task` contracts.
+1. Inspect current `execute_tasks` and `execute_task` contracts, including the shape expected by the task-name logging expression. Keep the tests isolated from `plan_tasks` and mission-file loading; use executable task hashes in `@task_plan` and stub `execute_task`.
 2. Track each task result and return false if any task returns false; return true only when all planned tasks return true.
 3. Preserve current task ordering and current continue-after-failure behavior; do not introduce stop-on-first-failure in this task.
 4. Ensure exceptions are not converted into success. Preserve existing exception propagation unless current documented contract explicitly requires wrapping.
@@ -91,7 +91,7 @@ Do not start a second RSpec process if one is already running. Do not run the fu
 
 ## Acceptance criteria
 
-- [ ] All-success plan returns true.
+- [ ] For a plan containing valid executable task hashes, all-success execution returns true.
 - [ ] Any false task result makes the aggregate false.
 - [ ] Empty-plan behavior matches an existing documented contract or established caller expectation. If neither exists, stop and request an owner decision; do not choose a neutral result in this implementation task.
 - [ ] Exceptions are never reported as success.
@@ -106,6 +106,7 @@ Do not start a second RSpec process if one is already running. Do not run the fu
 ## Stop conditions
 
 - No established empty-plan contract can be found; stop for an owner decision rather than selecting true or false.
+- The aggregation behavior cannot be tested with valid executable task hashes without changing the separate phase/loader contract.
 - The inspected code or data contract differs materially from the verified starting point.
 - The task cannot be completed within the listed files without unrelated changes.
 - A prerequisite is incomplete or its interface differs from what this task expects.
