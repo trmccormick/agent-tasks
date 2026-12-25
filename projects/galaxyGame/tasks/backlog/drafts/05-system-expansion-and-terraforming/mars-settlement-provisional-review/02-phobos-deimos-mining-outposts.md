@@ -58,7 +58,7 @@ Use the supplied Luna, Psyche, Puck, Rhea, Ceres, and Ariel examples as a librar
 
 Use survey results to assess natural cavities, sheltered terrain, and potential excavation sites. A suitable natural cavity is preferred when the survey supports its use, but it is not a prerequisite for a protected outpost.
 
-If no suitable natural cavity or sheltered site is available, allow the small-body tug's hollowing laser to excavate a purpose-built local cavity in the host moon. This is local site preparation, not whole-moon hollowing or conversion. The cavity may become a Worldhouse after structural assessment, access installation, reinforcement as needed, enclosure, sealing, pressure testing, and commissioning.
+If no suitable natural cavity or sheltered site is available, allow the small-body tug's hollowing laser to excavate a purpose-built local cavity in the host moon. This is local site preparation only: the tug cannot relocate Phobos or Deimos and must not be treated as a moon mover. This is not whole-moon hollowing or conversion. The cavity may become a Worldhouse after structural assessment, access installation, reinforcement as needed, enclosure, sealing, pressure testing, and commissioning.
 
 Review `CelestialBodies::Features::ExcavatedCavity` as the current implementation reference. It models host-body association, dimensions/estimated volume, rotation-related structural stress, suitability/cost adjustments, advantages/challenges, and pressurization eligibility when enclosed and all openings are sealed. Verify whether tug-laser excavation and the construction/sealing lifecycle are implemented elsewhere before proposing new runtime work.
 
@@ -69,7 +69,7 @@ The Worldhouse is the environmental enclosure; workshops, processing equipment, 
 - Phobos and Deimos remain in their existing orbits.
 - Their mining outposts are separate from the Mars-orbit depot and station.
 - They can supply resources to the Mars orbital network, but the depot/station are independently constructed assets.
-- Do not require Atlas or moon relocation for this plan.
+- Do not require Atlas or moon relocation for this initial in-place mining-outpost plan. The tug cannot move Phobos or Deimos. Atlas is a later, larger Moon Mover still in design and may be considered only in a separate future relocation scenario; it is not a prerequisite for establishing or operating either outpost.
 - Cyclers remain transport and temporary staging assets, not permanent stations.
 
 ## Expected result
