@@ -157,7 +157,7 @@ These EngineV2 correctness tasks do not authorize Rake edits, Rake execution, bo
 
 The original broad read-only baseline/triage task is retained as a **non-dispatchable parent record**. Its execution scope is replaced by these five focused drafts. Complete and review them one at a time; the synthesis task is last.
 
-1. [Reconstruct the exact run identity and executed mission sequence](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-EXECUTION-IDENTITY-AND-SEQUENCE.md) — exact command, source revision, worktree state, selected profile/plan, ordered phases, and 20 task references. No failure diagnosis yet.
+1. [Reconstruct the exact run identity and executed mission sequence](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-RUN-PROVENANCE.md) — exact command, source revision, worktree state, selected profile/plan, ordered phases, and 20 task references. No failure diagnosis yet.
 2. [Trace the two port-capacity failures](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-PORT-CAPACITY-FAILURES.md) — PMU/PPMU and PVE internal-port availability.
 3. [Trace the four prerequisite failures](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-PREREQUISITE-FAILURES.md) — PVE prerequisite for ISRU, foundation prerequisites, and LSPU prerequisite for tank-shell printing.
 4. [Trace the three inventory-shortage failures](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-INVENTORY-SHORTAGES.md) — solar rig, thermal extraction, and gas separator.
@@ -178,7 +178,7 @@ The demonstrator baseline investigations form one coordinated work package becau
 
 Dependency sequence:
 
-1. [Run provenance](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-EXECUTION-IDENTITY-AND-SEQUENCE.md) — recover the original command, producing checkout/branch/HEAD, working-tree changes, Rake entry point, and retained output. It does not reconstruct mission data or diagnose failures.
+1. [Run provenance](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-RUN-PROVENANCE.md) — recover the original command, producing checkout/branch/HEAD, working-tree changes, Rake entry point, and retained output. It does not reconstruct mission data or diagnose failures.
 2. [Mission sequence](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-MISSION-SEQUENCE.md) — consume the provenance report and independently identify the selected profile/plan, ordered phases, and task references. It does not diagnose failure causes.
 3. Three separate failure investigations consume the mission-sequence report: [port capacity](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-PORT-CAPACITY-FAILURES.md), [prerequisites](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-PREREQUISITE-FAILURES.md), and [inventory shortages](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-INVENTORY-SHORTAGES.md). Each addresses one failure family and is dispatched/reviewed separately.
 4. [Baseline synthesis and handoff](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-BASELINE-SYNTHESIS-AND-HANDOFF.md) consumes the two foundational reports and all three failure-family reports.
