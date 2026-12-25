@@ -1,7 +1,43 @@
 # Galaxy Game — Project Status & Task Tracking
-**Last Updated:** 2026-12-24 — GalaxyGame RSpec branch closeout, HLT demonstrator local-worktree preservation, and EngineV2 draft technical review updated; see current branch snapshot below.
+**Last Updated:** 2026-12-24 — RSpec stabilization reached 9 remaining failures; EngineV2 draft contracts and branch/integration workflow clarified.
 
 > **NOTE**: Session narrative belongs in handoff docs, not here. This file is a fast snapshot only. Historical investigations below are not current task assignments; verify their relevance before acting.
+
+
+
+## Session Progress — 2026-12-24 (RSpec stabilization and branch workflow)
+
+### RSpec stabilization — latest full-suite result
+
+- **Working branch:** `fix/factory-before-build`. RSpec remediation remains in progress; this branch is not yet complete or ready for its PR.
+- **Latest full-suite run:** **5,064 examples, 9 failures, 55 pending**; finished in **20 minutes 45 seconds** (files took 39.59 seconds to load).
+- **Progress:** The remaining failure count is now nine. The user intends to work through these failures on the next work session. This is the current reported full-suite result; do not substitute the earlier 14-failure baseline.
+- **Remaining failures (exact reported examples):**
+  1. `spec/services/construction/orbital_shipyard_service_spec.rb:129` — `Construction::OrbitalShipyardService.deliver_materials` distributes materials across multiple projects.
+  2. `spec/services/game_spec.rb:66` — `Game#advance_by_days` advances the simulation by the requested number of days.
+  3. `spec/services/lookup/unit_lookup_service_spec.rb:80` — `Lookup::UnitLookupService#find_unit` finds robot units by ID.
+  4. `spec/services/luna_operations_simulation_service_spec.rb:142` — daily Luna tick produces I-beams via the I-beam printer when regolith is available (Tier B).
+  5. `spec/services/luna_operations_simulation_service_spec.rb:203` — import-gate logic logs `LOCAL_ONLY` when stockpile covers the transit window.
+  6. `spec/services/manufacturing/component_production_integration_spec.rb:82` — real MK1 I-beam blueprint creates a production job.
+  7. `spec/services/manufacturing/component_production_integration_spec.rb:94` — component-production integration consumes `depleted_regolith` from inventory.
+  8. `spec/services/mission/transit_engine_spec.rb:107` — `Mission::TransitEngine.transfer_window_open?` remains true for MVP.
+  9. `spec/services/mission/transit_engine_spec.rb:238` — topology containment preserves the dynamic path for an eligible parentless same-system planet pair (characterization).
+- **Investigation grouping:** The two manufacturing failures and the Luna I-beam production failure may share production, blueprint, or inventory behavior. Investigate the relationship before deciding whether they share a fix; do not assume a common root cause without evidence.
+- **Next work:** Address the nine failures as small, independently verifiable fixes on `fix/factory-before-build`, run focused specs for each correction, then run and retain a fresh full-suite result. Independent review is still required before a PR to `develop`.
+
+### EngineV2 demonstrator branch relationship
+
+- **Working branch:** `fix/missions-v2-phase-ref-and-v2-suffix`. This is a separate demonstrator/EngineV2 workstream, not a substitute for the RSpec stabilization branch.
+- It may cherry-pick only the specific RSpec fixes it needs to function and pass its focused verification. Such cherry-picks do **not** mean the RSpec workstream is complete, nor do they close unrelated RSpec failures.
+- Keep the two branch histories and their verification evidence distinct. Record the exact source commits for any cherry-picked fixes and verify them in the EngineV2 branch context.
+
+### Branch and release workflow reaffirmed
+
+- `develop` is the integration target, not an assumption about the current contents of either working branch.
+- Work is performed on focused branches created from `develop`; each branch receives its own review and, when approved, a PR back to `develop`.
+- `main` is to remain stable and release-ready. Releases are a separate decision after reviewed work has been integrated into `develop`; routine work and unreviewed changes do not go directly to `main`.
+- Review the actual tips and diffs of `fix/factory-before-build` and `fix/missions-v2-phase-ref-and-v2-suffix` when assessing current work. Do not infer their contents from `develop`.
+- No merge, PR integration, release promotion, or branch mutation was authorized by this planning discussion.
 
 ## EngineV2 Technical Review — Draft Refinement (2026-12-24)
 
