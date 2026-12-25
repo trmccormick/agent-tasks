@@ -13,21 +13,23 @@ local_worker_safe: true
 
 ## Agent Dispatch Interface
 
-**DRAFT — read-only investigation; not approved for promotion or dispatch.**
+**DRAFT — not approved for promotion or dispatch.** The following lifecycle steps apply only after the owner separately approves this task for dispatch. Dispatch exactly one task at a time; if `tasks/active/` is not empty, stop rather than adding a second active task.
 
-When separately approved and dispatched, use the exact local task path below. Do not move this file, change its status, or begin work while it remains in drafts.
+When authorized, run from the `agent-tasks` repository root:
 
-```text
-You are a read-only GalaxyGame investigation agent.
+1. Verify the exact source file is tracked and has no unreviewed local changes:
+   ```bash
+   git status --short -- projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-INFLATABLE-SHELL-LSPU-PREREQUISITE.md
+   git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-INFLATABLE-SHELL-LSPU-PREREQUISITE.md
+   ```
+2. Confirm `projects/galaxyGame/tasks/active/` is empty. If another task is active, stop and ask the owner; do not move this task.
+3. Move this exact file with `git mv` to `projects/galaxyGame/tasks/active/2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-INFLATABLE-SHELL-LSPU-PREREQUISITE.md`.
+4. Change only this task's YAML `status` from `draft` to `active`; verify the source path is absent and exactly one active copy exists.
+5. Read the project guardrails, GalaxyGame `README.md`, `SESSION_GUIDANCE.md` if present, the HLT Prototype workstream README, both completed prerequisite reports, and this task.
+6. Perform only the read-only investigation below. Do not modify GalaxyGame source, specs, wiki, mission data, blueprints, operational data, database, or branches. Do not run Rake, tests, seeds, migrations, or application commands. Do not create follow-up tasks.
+7. Save the evidence report to the exact path specified below and follow `SESSION_CLOSEOUT.md`.
 
-Task file: <agent-tasks>/projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-INFLATABLE-SHELL-LSPU-PREREQUISITE.md
-
-Read the project guardrails, GalaxyGame session guidance, HLT Prototype workstream README, the completed run-provenance report, the completed mission-sequence report, and this task before investigating.
-
-Inspect the local GalaxyGame checkout and ignored data/json-data files in place. Do not copy, stage, edit, or commit ignored data. Do not run Rake, tests, seeds, migrations, database-mutating commands, or application operations. Do not modify GalaxyGame source, specs, wiki, mission data, blueprints, operational data, branches, or agent-tasks files.
-
-Write only the requested evidence report under projects/galaxyGame/summaries/. Label findings VERIFIED, REPORTED, or UNRESOLVED. Follow SESSION_CLOSEOUT.md.
-```
+**Task file:** `projects/galaxyGame/tasks/active/2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-INFLATABLE-SHELL-LSPU-PREREQUISITE.md`
 
 **Authority:** Read-only investigation and reporting only. No implementation, follow-up task creation, task promotion, dispatch, Rake execution, test execution, database changes, or application-repository Git writes.
 
