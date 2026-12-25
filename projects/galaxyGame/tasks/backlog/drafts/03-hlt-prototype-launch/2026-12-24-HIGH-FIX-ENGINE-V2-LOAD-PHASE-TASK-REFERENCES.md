@@ -60,7 +60,7 @@ Branch inspected for drafting: `fix/missions-v2-phase-ref-and-v2-suffix`
 Engine: `galaxy_game/app/services/ai_manager/task_execution_engine_v2.rb`  
 Focused spec: `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spec.rb`
 
-`load_phase_tasks` is currently a disconnected helper. It assumes a hardcoded `luna_base_establishment/` path and silently returns an empty array for a missing phase file. It is not integrated into the public planning flow.
+`load_phase_tasks` is currently a disconnected helper. It assumes a hardcoded `luna_base_establishment/` path and silently returns an empty array for a missing phase file. It is not integrated into the public planning flow. The checked-in `precursor_mission_profile_v1.json` places some `task_ref` values directly on profile phase entries; that is not the phase-document `tasks` array this task is scoped to. The existing `luna_mission.rake` also contains task-reference path handling for a V2 `tasks_v2/` prefix and `_v2.json` suffix. Treat that as a compatibility clue to inspect, not an automatic contract. This task applies only when the selected mission plan resolves to phase documents that actually contain task references.
 
 ## Scope
 
@@ -69,7 +69,7 @@ Focused spec: `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spe
 - `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spec.rb`
 
 **Implementation steps:**
-1. Inspect the actual `task_ref` shape and referenced files in the local V2 phase/task JSON data, including ignored files. If the expected files or reference format are absent or ambiguous, stop and report the gap.
+1. Inspect the selected profile, mission plan, phase documents, actual `task_ref` values, and referenced files in the local V2 JSON data, including ignored files. Confirm the selected mission really uses phase documents with a `tasks` array. If it instead stores `task_ref` directly on profile phase entries, or if the phase/task files or reference convention are absent or ambiguous, stop and report the exact gap; do not migrate or normalize mission data in this task. Compare the existing `luna_mission.rake` V2 `tasks_v2/` prefix and `_v2.json` suffix handling with the actual selected references, but do not copy its legacy fallback.
 2. Refactor or replace `load_phase_tasks` so it accepts a resolved phase document and resolves each task reference through `GalaxyGame::Paths::MISSIONS_V2_TASKS_PATH`. Do not use legacy `MISSIONS_PATH` or the reusable-library `TASKS_V2_PATH` for these mission-specific references.
 3. Load each referenced task JSON definition and preserve the order of references.
 4. Return a clear failure for missing, malformed, or invalid task references. Do not silently omit required tasks.
@@ -92,7 +92,7 @@ Do not start a second RSpec process if one is already running. Do not run the fu
 
 ## Acceptance criteria
 
-- [ ] A phase's task references resolve to task-definition hashes in declared order.
+- [ ] For the selected mission's established phase-document format, task references resolve to task-definition hashes in declared order.
 - [ ] No Luna-specific hardcoded directory is required.
 - [ ] Missing or malformed required task references fail explicitly rather than yielding an apparently successful empty phase.
 - [ ] No task effects execute during loading.
@@ -106,6 +106,7 @@ Do not start a second RSpec process if one is already running. Do not run the fu
 ## Stop conditions
 
 - The inspected code or data contract differs materially from the verified starting point.
+- The selected mission stores task references directly on profile phase entries rather than inside phase documents; stop rather than expanding this task to support both shapes.
 - The task cannot be completed within the listed files without unrelated changes.
 - A prerequisite is incomplete or its interface differs from what this task expects.
 - The required focused test cannot be run using the project's documented environment.
