@@ -5,6 +5,8 @@
 
 **Current planning note:** The December 24 workstreams near the end of this README are the latest decomposed planning for the demonstrator. Earlier dated sections are retained as historical context and must not be treated as a current dispatch sequence where they conflict with the December 24 workstreams or later owner decisions.
 
+**Long-term owner direction (2026-12-25):** The broader GalaxyGame objective is a carefully built-out Earth–Luna settlement with the AI Manager running and directing its operations. Mars expansion follows that Earth–Luna milestone. This HLT Prototype work is a bounded validation step toward the Earth–Luna setup, not authorization to broaden the prototype into Mars work or to treat the prototype itself as the finished settlement.
+
 Collect the planning and implementation tasks needed to prepare and validate the HLT Prototype launch. Phase 03 is not ready to run until its required equipment blueprints and operational data are complete and the manifest references the finalized IDs. The current equipment naming/blueprint pass must settle before the manifest and mission references are reconciled.
 
 The current mission concept is:
