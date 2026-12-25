@@ -22,9 +22,9 @@ PROPOSED next steps:
 
 ### First goal (Tracy, 2026-12-24 late)
 
-Demonstrator milestone 1: satellite deployed in lunar orbit, craft on the lunar surface, assets verified present (not necessarily operating), and the satellite loop verified to generate GCC. For this initial test the Rake may do the deploying. AI Manager control of the deployed assets is milestone 2.
+Demonstrator milestone 1 (reconciled 2026-12-25): the finite bootstrap establishes the selected scenario, satellite/craft arrival and landing, settlement initialization, and cargo handoff, then exits. It does not perform Manager-owned asset deployment or ongoing operations. After handoff, the AI Manager owns the approved deployment decisions and the first real asset operation. The prototype demonstrator is a bounded validation effort, not the complete two-precursor Luna deployment sequence.
 
-This differs from the current drafts (bootstrap Rake does not deploy; AI Manager does), so reconcile them before dispatch.
+The operational precursors have a separate staged responsibility model: limited, mission-planned AI Manager deployment and construction before crew arrival; expanded settlement operations after the First Human Mission. The lava-tube floor must be completed with depleted-regolith supply, RH-100 leveling, and RS-100 sintering before inflatable habitat setup.
 
 Reuse candidate, read but not run: `galaxy_game/lib/tasks/gcc_mining_sat.rake` deploys a satellite (to Earth orbit, not lunar) and runs `mine_gcc`. Other test Rakes may also cover parts.
 
@@ -120,7 +120,7 @@ Added 2026-12-25 00:01:
 
 ### Current Snapshot (2026-12-09)
 
-- **Current development progression:** SPEC-04 is complete (galaxyGame 0e81666c, closed 2026-12-10); the StarSim output-contract spec series SPEC-01 to SPEC-04 is done, with three intentional failures standing until the generator fix. Next, finish the required StarSim stabilization work (owner selects the next piece); then complete the required equipment naming, blueprints, and operational data for the prototype; then run the HLT Prototype Rake after its hardware/manifest/fit gates are met. The Rake does not require the AI Manager. AI Manager work is later, when autonomous buildout selection is required.
+- **Current development progression:** SPEC-04 is complete (galaxyGame 0e81666c, closed 2026-12-10); the StarSim output-contract spec series SPEC-01 to SPEC-04 is done, with three intentional failures standing until the generator fix. Next, finish the required StarSim stabilization work (owner selects the next piece); then complete the required equipment naming, blueprints, and operational data for the prototype; then run the HLT Prototype Rake after its hardware/manifest/fit gates are met. The HLT Prototype bootstrap Rake does not require or perform AI Manager work. The operational Luna plan nevertheless requires a limited AI Manager capability during the robotic precursors; the First Human Mission expands that responsibility to the continuing settlement loop, including lava-tube buildout, harvesting, production, logistics, and imports/exports.
 - **Active task:** none for StarSim. SPEC-04 completed 2026-12-09 (`completed/2026-12/`); the owner selects the next piece.
 - **Draft organization:** 04 Luna/Sol work is divided into mission/capability mapping, Luna fuel production, and lunar transport/cislunar infrastructure. 05 holds later HLT Mk2 Venus and HLT Mk3 Titan harvesting workstreams.
 - **Luna resource plan:** early N₂ and CH₄ are imported from Earth; PSR ice mining begins with the first human mission; water processing/electrolysis provides H₂/O₂ for later hydrolox; Venus Mk2 later supplies CO₂ and supplemental N₂; Titan Mk3 later supplies hydrocarbons and N₂.
