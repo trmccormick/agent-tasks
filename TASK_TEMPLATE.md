@@ -56,8 +56,15 @@
 #   Read rules/WIKI.md and the relevant established project wiki pages before planning
 #   or implementation. Read rules/TASK_REVIEW.md for review requirements and rules/ORCHESTRATION.md when coordinating subagents. Update the canonical wiki with verified, durable knowledge from
 #   authorized work; link to it rather than duplicating background in tasks. Keep tasks
-#   thin: objective, bounded scope, dependencies, verified entry points, acceptance
-#   criteria, targeted verification, and handoff. Do not create parallel/ad hoc docs.
+#   thin: one bounded objective, explicit scope/files and exclusions, real dependencies,
+#   verified entry points, measurable acceptance criteria, targeted verification, and handoff.
+#   Each implementation task must be independently executable and verifiable by one agent
+#   without requiring another agent to pair with it. Organize larger features/areas together
+#   in a workstream folder with a clear README (goal, scope, architecture/context, dependencies,
+#   task sequence, integration/verification gates, release checkpoints). Grouping tasks in a
+#   workstream does NOT mean dispatching them together: dispatch one bounded task at a time,
+#   review the result, then proceed. Split oversized tasks rather than assigning a large feature
+#   as one Qwen/local-agent job. Do not create parallel/ad hoc docs.
 #   See rules/WIKI.md for documentation placement, maintenance, and legacy-app guidance.
 #   For meaningful application implementation updates (code, dependencies, runtime,
 #   configuration, integrations, data/import behavior, security, or operations), create
