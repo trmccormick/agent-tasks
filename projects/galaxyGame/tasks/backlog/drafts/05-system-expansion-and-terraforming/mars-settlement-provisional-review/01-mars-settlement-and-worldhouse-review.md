@@ -162,7 +162,7 @@ Do not silently repair the source archive or rewrite its JSON during this review
 - Low-gravity mining, anchoring, excavation, material containment, and cargo-transfer constraints are explicitly assessed.
 - The Mars wiki and supplied archive have been compared against current Luna / Worldhouse intent.
 - Shared principles and Mars-specific adaptations are clearly distinguished.
-- The two starter outposts have distinct but configurable resource, processing, and fabrication assumptions.
+- The first starter outpost has configurable, survey-grounded resource, processing, and fabrication assumptions; the second moon is modeled as a conditional expansion with explicit capacity/resource/economic triggers.
 - Natural-cavity assessment and tug-laser excavation are both considered as paths to a protected Worldhouse; current `ExcavatedCavity` code behavior is separated from unimplemented workflow gaps.
 - Legacy phase/order conflicts and unsupported assumptions are recorded rather than silently normalized.
 - Any proposed wiki edits are grounded in the review and verified against current source/code.
