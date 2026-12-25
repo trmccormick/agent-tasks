@@ -155,22 +155,20 @@ These EngineV2 correctness tasks do not authorize Rake edits, Rake execution, bo
 
 ### Workstream B — Rake run baseline and result status
 
-The original broad read-only baseline/triage task is retained as a **non-dispatchable parent record**. Its execution scope is replaced by these five focused drafts. Complete and review them one at a time; the synthesis task is last.
+The original broad read-only baseline/triage task is retained as a **non-dispatchable parent record**. It is superseded by five focused evidence tasks. Keep this work grouped as one demonstrator baseline work package, but dispatch and review each task independently and sequentially.
 
-1. [Reconstruct the exact run identity and executed mission sequence](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-RUN-PROVENANCE.md) — exact command, source revision, worktree state, selected profile/plan, ordered phases, and 20 task references. No failure diagnosis yet.
-2. [Trace the two port-capacity failures](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-PORT-CAPACITY-FAILURES.md) — PMU/PPMU and PVE internal-port availability.
-3. [Trace the four prerequisite failures](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-PREREQUISITE-FAILURES.md) — PVE prerequisite for ISRU, foundation prerequisites, and LSPU prerequisite for tank-shell printing.
-4. [Trace the three inventory-shortage failures](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-INVENTORY-SHORTAGES.md) — solar rig, thermal extraction, and gas separator.
-5. [Synthesize the baseline and owner handoff](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-BASELINE-SYNTHESIS-AND-HANDOFF.md) — nine-row evidence table, exact run/source discrepancy, bootstrap/Manager boundary, and owner decision.
+1. [Run provenance](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-RUN-PROVENANCE.md) — recover the original command, producing checkout/branch/HEAD, working-tree changes, Rake entry point, and retained output. Do not inspect mission sequence or diagnose failures.
+2. [Mission sequence](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-MISSION-SEQUENCE.md) — consume the provenance report and identify the selected profile/plan, ordered phases, and task references. Do not diagnose failure causes.
+3. [Port capacity](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-PORT-CAPACITY-FAILURES.md) — investigate the PMU/PPMU and PVE internal-port failures.
+4. [Prerequisites](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-PREREQUISITE-FAILURES.md) — trace the four reported prerequisite failures.
+5. [Inventory shortages](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-INVENTORY-SHORTAGES.md) — trace the solar-rig, thermal-extraction, and gas-separator shortages.
+6. [Baseline synthesis and handoff](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-BASELINE-SYNTHESIS-AND-HANDOFF.md) — combine the five preceding evidence reports, preserve uncertainty, and prepare the owner decision.
 
-Tasks 2–4 depend on task 1. Task 5 depends on all four evidence reports. These are read-only tasks: no Rake, tests, database operations, data edits, source changes, or follow-up task creation. The final synthesis may recommend bounded implementation work, but it does not authorize or create it.
+The mission-sequence report blocks the three failure-family investigations. The synthesis depends on both foundational reports and all three failure-family reports. Every task is read-only; no Rake, tests, database operations, source/data changes, or follow-up task creation are authorized by these investigations.
 
 [Original broad investigation (parent record; do not dispatch)](2026-12-24-HIGH-ARCHITECTURE-DEMONSTRATOR-EXECUTION-BASELINE-AND-FAILURE-TRIAGE.md).
 
-The separate [Rake result-status correction](2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md) remains blocked until the producing execution path is established and the owner resolves whether the finite bootstrap and integrated mission-plan test are separate entry points. It must not be used to repair deployment prerequisites or alter task execution.
-
-All five investigations and the result-status correction remain drafts. The EngineV2 correctness stream may progress independently, but each task still requires its own review and explicit dispatch. The Rake integration stream remains gated as described above.
-
+The separate [Rake result-status correction](2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md) remains gated on the completed evidence package and the owner's decision about the finite bootstrap versus integrated mission-plan entry points. It must not repair deployment prerequisites or change task execution behavior.
 
 ## Demonstrator baseline investigations — grouped work, one task at a time
 
