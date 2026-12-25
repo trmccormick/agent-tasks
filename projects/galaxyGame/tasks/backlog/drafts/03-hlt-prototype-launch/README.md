@@ -162,11 +162,14 @@ The original broad read-only baseline/triage task is retained as a **non-dispatc
 1. [Run provenance](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-RUN-PROVENANCE.md) — recover the original command, producing checkout/branch/HEAD, working-tree changes, Rake entry point, and retained output. Do not inspect mission sequence or diagnose failures.
 2. [Mission sequence](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-MISSION-SEQUENCE.md) — consume the provenance report and identify the selected profile/plan, ordered phases, and task references. Do not diagnose failure causes.
 3. [Port capacity](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-PORT-CAPACITY-FAILURES.md) — investigate the PMU/PPMU and PVE internal-port failures.
-4. [Prerequisites](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-PREREQUISITE-FAILURES.md) — trace the four reported prerequisite failures.
-5. [Inventory shortages](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-INVENTORY-SHORTAGES.md) — trace the solar-rig, thermal-extraction, and gas-separator shortages.
-6. [Baseline synthesis and handoff](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-BASELINE-SYNTHESIS-AND-HANDOFF.md) — combine the five preceding evidence reports, preserve uncertainty, and prepare the owner decision.
+4. [ISRU stockpile prerequisite](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-ISRU-STOCKPILE-PREREQUISITE.md) — trace the PVE prerequisite for ISRU stockpile initiation.
+5. [Foundation prerequisites](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-FOUNDATION-PREREQUISITES.md) — compare the volatiles-storage and inflatable-tank foundation predicates.
+6. [Inflatable shell LSPU prerequisite](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-INFLATABLE-SHELL-LSPU-PREREQUISITE.md) — trace the required upstream LSPU deployment state.
+   The original combined [prerequisite investigation](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-PREREQUISITE-FAILURES.md) is retained as a parent record only; do not dispatch it.
+7. [Inventory shortages](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-INVENTORY-SHORTAGES.md) — trace the solar-rig, thermal-extraction, and gas-separator shortages.
+8. [Baseline synthesis and handoff](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-BASELINE-SYNTHESIS-AND-HANDOFF.md) — combine the seven preceding evidence reports, preserve uncertainty, and prepare the owner decision.
 
-The mission-sequence report blocks the three failure-family investigations. The synthesis depends on both foundational reports and all three failure-family reports. Every task is read-only; no Rake, tests, database operations, source/data changes, or follow-up task creation are authorized by these investigations.
+The mission-sequence report blocks the five focused failure investigations (port capacity, three prerequisite investigations, and inventory shortages). The synthesis depends on both foundational reports and all five focused failure reports. Every task is read-only; no Rake, tests, database operations, source/data changes, or follow-up task creation are authorized by these investigations.
 
 [Original broad investigation (parent record; do not dispatch)](2026-12-24-HIGH-ARCHITECTURE-DEMONSTRATOR-EXECUTION-BASELINE-AND-FAILURE-TRIAGE.md).
 
