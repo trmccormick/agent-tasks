@@ -36,6 +36,11 @@ These folders organize draft workstreams and legacy backlog material for review 
 
 ## Current development priorities and deployment gates
 
+### Luna deployment sequence — two robotic precursors before crew
+
+The HLT Prototype is a separate Phase 03 prototype-launch/validation effort; it is not one of the Luna precursor missions and does not replace them. The intended operational sequence remains **Precursor Landing 1 → Precursor Landing 2 → First Human Mission**. Precursor Landing 1 establishes the early robotic landing and initial ISRU/tank-farm infrastructure; TEU/PVE processing may yield some water, but this is not PSR ice mining. Precursor Landing 2 expands/prepares the habitat and supporting extraction infrastructure and makes the initial occupied habitat safe. The First Human Mission then brings the crew and begins scalable PSR polar-ice mining, commissioning the extraction, power, processing, storage, and safety systems while robotic settlement construction continues. Do not collapse these into a single HLT/bootstrap mission or move scalable PSR mining into either precursor.
+
+
 **Deployment objective (owner direction, 2026-12-25):** build out a functioning Earth–Luna settlement with the AI Manager directing its operations. Mars expansion follows that Earth–Luna milestone. The HLT Prototype is a bounded validation step toward this objective; it is not the complete Luna settlement or the full Luna precursor program.
 
 This remains an owner-directed progression, not an autonomous dispatch queue. Mission files express deployment intent, prerequisites, required assets/capabilities, and when those capabilities are needed. Keep the development assignments in this repository distinct from the in-game JSON task definitions and mission files.
