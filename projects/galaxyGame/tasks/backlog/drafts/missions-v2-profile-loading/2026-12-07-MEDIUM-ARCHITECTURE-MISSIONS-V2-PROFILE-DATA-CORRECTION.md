@@ -74,7 +74,7 @@ This is not a request to replace Haiku's work wholesale or to regenerate every p
 
 ## Dependencies
 
-**Blocked by:** [Confirm the V2 mission authoring contract and clarify its templates](2026-12-07-MEDIUM-ARCHITECTURE-MISSIONS-V2-AUTHORING-CONTRACT-AND-TEMPLATE.md).  
+**Blocked by:** Completion and review of `2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md`, followed by an explicit owner-approved schema/compatibility decision. The older `2026-12-07-MEDIUM-ARCHITECTURE-MISSIONS-V2-AUTHORING-CONTRACT-AND-TEMPLATE.md` is a non-dispatchable parent record, not an executable prerequisite.  
 **Coordinates with:** [Add generic V2 profile and mission-plan loading to TaskExecutionEngineV2](2026-12-07-MEDIUM-FEATURE-TASK-EXECUTION-ENGINE-V2-PROFILE-LOADER.md).
 
 ## Progress / Resume
