@@ -99,8 +99,8 @@ Do not start a second RSpec process if one is already running. Do not run the fu
 
 ## Dependencies
 
-**Requires:** None. This can be implemented independently of mission-plan orchestration.  
-**Blocks:** The phase-task loading and public mission execution tasks, which require fully parameterized task definitions.
+**Requires:** None. This can be investigated independently of mission-plan orchestration.  
+**Blocks:** Public mission-plan execution only if the selected mission's actual task data contains `$target_body`. If no such placeholder exists, close this draft as not applicable and do not block the phase-task loader or public execution on speculative parameter support.
 
 ## Stop conditions
 
