@@ -1992,20 +1992,3 @@ The exact draft remains in `tasks/backlog/drafts/03-hlt-prototype-launch/` with 
 
 The current canonical policy in `rules/TASK_REVIEW.md`, `REVIEW_AGENT_GUIDE.md`, and `docs/reviews/REVIEWER_ACCESS_GUIDE.md` requires only **one independent draft-review GO** before proceeding to the distinct Git-aware project-validation stage; unanimous GO is not required. Gemini's Round 3 GO therefore satisfies the draft-review gate. The next reviewer for this task is the Git-aware reviewer, with **Grok (web)** preferred for this public application repository, subject to confirming that the active session can access the repository and relevant project wiki/guidance. The earlier statement above requiring both Perplexity and Gemini GO is superseded and should not be followed. The task remains `status: draft`; Git-aware review is read-only and does not itself authorize promotion or implementation dispatch.
 
-
-
-### 2026-12-24 — Cross-project task workflow reconciliation
-
-**What happened**: Tracy clarified that the task workflow rules apply across all projects, not only GalaxyGame. The hard execution invariant is that `tasks/active/` contains exactly one task at a time. Draft folders represent either standalone tasks or planned features/workstreams; a workstream README describes the larger objective, scope, task inventory, dependencies, dispatch order, shared feature-branch strategy, and integration verification. Each task file remains a small, focused, implementation-ready assignment with explicit scope, intended behavior, RSpec expectations, acceptance criteria, and exclusions. A shared feature branch may contain many sequential tasks; it does not turn them into one monolithic task.
-
-**What I already checked**: The current GalaxyGame NEEDS_REVIEW file contains extensive historical project-specific entries. This update records the cross-project workflow concern here without attempting a repository-wide migration. GalaxyGame is expected to have the largest task inventory and should be the first substantial project-specific audit when the workflow review is scheduled.
-
-**What needs a second opinion / follow-up**:
-1. Review and update the shared `agent-tasks` workflow documentation, templates, dispatch guidance, and Qwen instructions so the one-task-active invariant and workstream/task distinction are consistently stated.
-2. Create a bounded workflow-reconciliation plan for other projects, to be performed later rather than attempting to update every project now.
-3. Audit GalaxyGame's existing task tree first: identify workstream folders, standalone tasks, dispatch order, shared branches, stale task locations/statuses, and any cases where multiple tasks are in `active/`. Do not move or rewrite task files merely to make the tree look consistent; reconcile each case against its actual execution state.
-4. After the shared rules are settled, review other projects individually and record their migration tasks/sequence in the appropriate project workstream README or task plan.
-
-**Boundary**: No project-wide audit or task moves are authorized by this note. Continue current work without forcing every project to be updated immediately. The AccessPoint closeout remains a separate immediate issue; the demonstrator rake is not blocked by later-stage lava-tube construction architecture.
-
-**Status**: OPEN — shared workflow refinement and later cross-project reconciliation required; GalaxyGame is the likely first project audit. No other-project changes made.
