@@ -134,34 +134,30 @@ The earlier dependency summary above treated the AI Manager loop as a later stag
 The exact Manager → V2/deployment → robot execution relationship, and the production runtime that continues Manager ticks after the finite bootstrap Rake exits, are not yet established. They are being reconciled in the [bootstrap and Manager handoff review package](bootstrap-and-manager-handoff/README.md). The package is a read-only review input; it does not authorize implementation or unpark the broader AI Manager strategy/teaching workstream.
 
 
-## 2026-12-24 demonstrator execution follow-up — revised task sequence
+## 2026-12-24 demonstrator execution follow-up — parallel workstreams
 
-The latest status report records a nine-phase run with 20 tasks (11 passed, 9 failed) but an overall Rake exit code of 0. Treat this as reported execution evidence, not yet a verified match to the committed source: the exact command, Rake entry point, branch, and Qwen working-tree changes must be reconciled first.
+The RSpec remediation and EngineV2 correctness work are both required for the rake demonstrator. They are parallel workstreams, not alternatives. EngineV2 unit-level correctness tasks may proceed independently of the Rake run-provenance investigation; Rake integration and end-to-end claims remain gated by that investigation and the owner's handoff decision.
 
-The previous single broad Rake task is split into two bounded drafts:
+### Workstream A — EngineV2 correctness
 
-1. **Read-only baseline and failure triage** — [`2026-12-24-HIGH-ARCHITECTURE-DEMONSTRATOR-EXECUTION-BASELINE-AND-FAILURE-TRIAGE.md`](2026-12-24-HIGH-ARCHITECTURE-DEMONSTRATOR-EXECUTION-BASELINE-AND-FAILURE-TRIAGE.md). Identify the exact run/source revision, reconcile the status report with the working checkout, and trace the nine reported failures. No code, data, database, or Rake execution.
-2. **Truthful Rake failure status** — [`2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md`](2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md). After task 1 and the owner's scope decision, correct only result aggregation and process exit status. Do not attempt to repair the runtime prerequisites in this task.
+The six focused drafts below address independently testable defects in `TaskExecutionEngineV2`. They are not a single Qwen assignment. Dispatch one task at a time, with review between tasks:
 
-### Owner decision before work that crosses the handoff boundary
+1. [Reject unknown EngineV2 effect actions](2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md).
+2. [Aggregate EngineV2 task results](2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md) — follows the unknown-effect correction.
+3. [Resolve generic task parameters](2026-12-24-HIGH-FIX-ENGINE-V2-GENERIC-TASK-PARAMETERS.md) — currently scoped to recursive `$target_body` substitution; do not invent a general parameter-map contract.
+4. [Load ordered phases from the mission plan](2026-12-24-HIGH-FIX-ENGINE-V2-LOAD-ORDERED-PHASES.md) — first verify the actual local mission-plan and phase data/schema.
+5. [Resolve phase task references](2026-12-24-HIGH-FIX-ENGINE-V2-LOAD-PHASE-TASK-REFERENCES.md) — depends on ordered phase loading and the parameterization contract.
+6. [Wire the public settle workflow](2026-12-24-HIGH-FIX-ENGINE-V2-PUBLIC-SETTLE-MISSION-PLAN.md) — integration task after all required helpers and the public input contract are verified.
 
-The phase guidance describes a finite bootstrap Rake that exits after landing, settlement initialization, and inventory handoff; the AI Manager owns post-landing equipment deployment and robot operations. The HLT demonstration wiki also calls for an integrated mission-profile test harness. The proposed direction is to keep these as distinct responsibilities: a finite bootstrap entry point and, if needed, a separate integration-test harness that exercises the real AI Manager-directed post-landing path. The owner must confirm that this is the intended split after reviewing the baseline report. No agent may decide this by changing phase order or wiring a parallel pre-Manager deployment pass.
+Keep the two data locations distinct: `missions/tasks_v2` is the reusable task library; `missions_v2/tasks` contains mission-specific task definitions. Mission-plan, phase, and mission-specific task loaders must use the corresponding `GalaxyGame::Paths::MISSIONS_V2_*` constants, not the legacy `MISSIONS_PATH` by assumption. If the local ignored mission files do not establish the schema or references needed by a task, stop and report the exact gap rather than inventing a format.
 
-### Follow-up implementation tasks are deliberately deferred
+These EngineV2 correctness tasks do not authorize Rake edits, Rake execution, bootstrap rewiring, or pre-Manager deployment. The HLT bootstrap remains a finite setup/handoff instrument; post-landing deployment belongs to the AI Manager. The existing bootstrap/V2 scaffold conflict remains an architecture item, not a reason to add a parallel executor.
 
-Do not create generic EngineV2 workflow, parameter-substitution, unsupported-action, satellite-release, inventory, port, or foundation repair tasks in advance. The baseline report must establish which code path is actually used and which failure causes are shared. After the owner reviews that evidence, create small implementation tasks only for confirmed blockers. Keep the nine task failures separate where their causes differ; combine them only where source evidence proves a common root cause.
+### Workstream B — Rake run baseline and result status
 
-All items remain drafts. This README and the task files authorize no implementation, Rake execution, promotion, or dispatch.
+1. [Read-only demonstrator execution baseline and failure triage](2026-12-24-HIGH-ARCHITECTURE-DEMONSTRATOR-EXECUTION-BASELINE-AND-FAILURE-TRIAGE.md) — establish the exact run, source revision, Rake entry point, loaded mission data, and reported task outcomes from the actual local checkout. Do not rerun the Rake; it mutates persisted state. Keep unverified run details explicitly unverified.
+2. [Make the demonstrator Rake return failure when mission tasks fail](2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md) — remains blocked by the baseline report and the owner's decision on the finite bootstrap versus integrated mission-test boundary.
 
-## Focused implementation drafts
+Do not use the Rake result-status task to repair runtime prerequisites or alter task execution. Create further failure-specific implementation tasks only after the exact run and failure causes have been reconciled. Do not bundle unrelated failures.
 
-The broad demonstrator/EngineV2 work is being decomposed into independently testable assignments rather than sent to Qwen as one investigation-and-implementation task. Current draft sequence:
-
-1. [Reject unknown EngineV2 effect actions](2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md)
-2. [Resolve generic task parameters](2026-12-24-HIGH-FIX-ENGINE-V2-GENERIC-TASK-PARAMETERS.md)
-3. [Load ordered phases from the mission plan](2026-12-24-HIGH-FIX-ENGINE-V2-LOAD-ORDERED-PHASES.md)
-4. [Resolve phase task references](2026-12-24-HIGH-FIX-ENGINE-V2-LOAD-PHASE-TASK-REFERENCES.md)
-5. [Aggregate EngineV2 task results](2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md)
-6. [Wire the public settle workflow](2026-12-24-HIGH-FIX-ENGINE-V2-PUBLIC-SETTLE-MISSION-PLAN.md)
-
-These remain drafts pending review. Assign one at a time. The Rake work is not yet specified because the bootstrap README and demonstration guide disagree about whether the Rake is a finite handoff harness or a mission-plan runner; resolve that decision before adding a Qwen implementation task.
+All remaining items are drafts. The EngineV2 correctness stream may progress independently, but each task still requires its own review and explicit dispatch. The Rake integration stream remains gated as described above.

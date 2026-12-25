@@ -226,4 +226,6 @@ A separately scoped implementation task would:
 
 ---
 
-Decision (Tracy): pending
+## Owner decision — 2026-12-24
+
+**Decision (Tracy): DEFERRED.** The investigation is closed as a compatibility assessment and documentation record. No runtime boot failure or HLT/Rake/Luna blocker was established. Do not implement the report's proposed typed attribute or schema migration at this time. Revisit only if the legacy model becomes part of an approved active lifecycle or a verified runtime failure demonstrates a current blocker.

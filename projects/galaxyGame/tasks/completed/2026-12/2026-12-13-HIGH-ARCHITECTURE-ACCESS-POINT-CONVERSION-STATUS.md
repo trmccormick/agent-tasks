@@ -1,5 +1,5 @@
 ---
-status: active
+status: completed
 resume: false
 creator: Claude
 priority: HIGH
@@ -8,6 +8,17 @@ system_domain: OTHER
 mvp_alignment: OTHER
 local_worker_safe: true
 ---
+
+## Closure disposition — 2026-12-24
+
+**Status: COMPLETED — investigation closed; compatibility remediation deferred.**
+
+The read-only investigation deliverable is complete and preserved at `projects/galaxyGame/summaries/2026-12-21-INVESTIGATION-ACCESS-POINT-CONVERSION-STATUS.md`. The owner disposition is to defer this compatibility remediation: the investigation did not establish a runtime boot failure or a demonstrated HLT/Rake/Luna blocker, and the legacy AccessPoint lifecycle is part of the later Luna architecture work. The report's proposed typed-attribute or migration remedies were not approved.
+
+The enum and factory removals recorded in commits `1878b49a` and `b1ac9c2e` exist on `fix/factory-before-build`; they are separate branch changes and are not integrated into `develop` or `main` at this closeout. This task does not claim otherwise. No new GalaxyGame code, schema, migration, test, or documentation changes are authorized by this closure.
+
+The original dispatch block and investigation checklist below are retained as historical provenance only. **Do not dispatch this task again.** Any future AccessPoint lifecycle or compatibility work requires a new, narrowly scoped task after the relevant architecture decision.
+
 
 ## 🔴 Agent Dispatch Interface (Required — copy this EXACTLY to send to agent)
 
@@ -101,12 +112,12 @@ Promoted from draft to approved backlog (`projects/galaxyGame/tasks/backlog/curr
 
 Final readiness verified 2026-12-20 (read-only, by Claude web agent) against agent-tasks `main` `8ed8af2` and galaxyGame `upgrade/rails-8.2` `87dcff80`. Reconfirm the investigation checkout before dispatch.
 
-**Task location:** `projects/galaxyGame/tasks/backlog/current/`
+**Task location:** `projects/galaxyGame/tasks/completed/2026-12/`
 
 ---
 
 # TASK: Verify the Rails 8.1 AccessPoint enum compatibility failure and define the narrow remediation boundary
-**Status**: BACKLOG (promoted from draft on 2026-12-20)
+**Status**: COMPLETED (investigation closed; remediation deferred on 2026-12-24)
 **Priority**: HIGH
 **Type**: architecture
 **Created**: 2026-12-13
