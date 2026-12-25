@@ -170,3 +170,11 @@ A concise, source-backed recommendation that identifies:
 - unresolved owner decisions and explicit non-goals.
 
 This package is a review input, not implementation authorization.
+
+## Legacy integration-test disposition: modernize, consolidate, or retire
+
+Do not preserve stale integration scripts indefinitely. They are historical references for workflow shape and useful assertions, not permanent executables or compatibility contracts. The target is a **maintained integration-test suite that uses current JSON manifests/profiles and current application code**. For each relevant legacy scenario, choose one explicit disposition: **update** the existing test to current conventions, **consolidate** its useful coverage into a maintained test, or **retire** it when its behavior is obsolete or already covered. Do not keep duplicate legacy and modern suites running in parallel without a concrete reason.
+
+For tests being modernized, use the current JSON manifest/profile/task-definition inputs as the source of scenario configuration where supported. Replace embedded/hard-coded scenario data, simulated effects, manual financial postings, rescue-to-zero behavior, and private/direct execution shortcuts with supported factories, domain interfaces, application services, and runtime paths. Assert persisted state transitions, outputs, costs, and failure behavior. Tests should independently verify application behavior rather than merely invoke the Rake task and accept its exit status or console report.
+
+Before implementation tasks are finalized, create a concise migration/coverage inventory containing: legacy test and scenario; valuable stages/assertions; current JSON inputs; current service/domain/runtime path; existing RSpec tests/helpers to reuse; disposition (**update**, **consolidate**, or **retire**); and uncovered acceptance criteria. Keep the first migration bounded to the bootstrap/handoff and one AI Manager-owned deployment or robot operation. Defer broader economic/recurring-cycle modernization until the authoritative ledger and operating paths have been verified. This inventory should prevent both needless rewrites and indefinite retention of stale scripts.
