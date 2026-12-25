@@ -17,6 +17,12 @@ This package defines several complementary ways to validate the HLT/Luna demonst
 
 These are different test purposes, not six commands that must all be implemented. Inspect current repository conventions and reuse existing coverage before creating new executables. A task may recommend consolidating with an existing Rake task or updating an existing integration test.
 
+## Shared V2 task-library intent
+
+`missions/tasks_v2` is intended as a reusable, world-agnostic task library for **both players and the AI Manager**. The task definitions describe operations, requirements, inputs, and effects; they do not belong exclusively to the Manager and must not embed a particular world or caller. Player-initiated and Manager-initiated work should use the same supported task semantics and authoritative effects, while their decision and authorization paths remain distinct.
+
+The HLT demonstrator's immediate acceptance target is one AI Manager-owned post-handoff operation. That narrow target does not redefine the reusable task library or imply that player execution is out of scope for the overall V2 architecture. Where current player-facing pathways are not yet implemented or connected, record that as a distinct integration gap rather than changing the library's intended audience.
+
 ## Owner boundaries
 
 - Bootstrap initializes the selected scenario and proves the landed settlement/cargo handoff, then exits.
@@ -40,6 +46,7 @@ Each task is intentionally narrow and should be reviewed independently. Do not p
 ## Shared acceptance principles
 
 - Use current JSON manifests/profiles/task definitions and current application interfaces.
+- Validate the shared task capability independently of its caller; where supported, verify both player-initiated and AI Manager-initiated paths reach the same task semantics and persisted effects.
 - Do not invent missing blueprint IDs, asset capabilities, runtime paths, or expected effects.
 - Verify persisted records and before/after effects, not just logs, counters, or exit status.
 - Fail clearly on missing prerequisites; a required failure must never produce a success/completion report.
