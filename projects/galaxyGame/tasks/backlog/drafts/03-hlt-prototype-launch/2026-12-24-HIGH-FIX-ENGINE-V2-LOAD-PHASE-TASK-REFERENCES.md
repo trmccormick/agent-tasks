@@ -78,7 +78,7 @@ Focused spec: `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spe
 7. Run the focused EngineV2 spec.
 
 **Out of scope:**
-Mission-plan phase resolution itself, task parameter substitution, effect execution, task scheduling, Rake changes, or mission JSON edits.
+Mission-plan phase resolution itself, task parameter substitution, effect execution, task scheduling, Rake changes, mission JSON edits, and changes to the separate reusable-task-library loader (`load_task_library` / `TASKS_V2_PATH`). This task resolves only mission-specific task references declared by the selected phase documents.
 
 ## Required verification
 
