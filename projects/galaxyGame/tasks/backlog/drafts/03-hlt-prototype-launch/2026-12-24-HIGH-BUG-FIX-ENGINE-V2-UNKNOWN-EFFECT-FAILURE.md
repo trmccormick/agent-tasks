@@ -11,52 +11,26 @@ local_worker_safe: true
 
 ## Agent Dispatch Interface
 
+This task is currently a draft and is not dispatchable. Do not move it from `backlog/drafts/`, change its lifecycle status, or begin implementation while it remains a draft.
+
+After independent review, human approval, and final-readiness promotion, the human may dispatch it from its approved backlog location. At that point, replace the task path below with the exact promoted path. The dispatched task must not point into `backlog/drafts/`.
+
 ```
-You are **Implementation Agent**.
+You are the Implementation Agent.
 
 Project: GalaxyGame
-Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md
+Task file: <agent-tasks>/projects/galaxyGame/tasks/backlog/<APPROVED_WORKSTREAM_OR_CURRENT_FOLDER>/2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md
 
-STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
-  Run from the agent-tasks repository root.
-
-  1. Inspect the source Git state:
-       git status --short -- projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md
-       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md
-     If the source is not tracked, stage the source first:
-       git add projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md
-     Preserve all pre-existing changes; do not discard or overwrite them.
-
-  2. Move the task:
-       git mv projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md \
-              projects/galaxyGame/tasks/active/2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md
-
-  3. Verify the move:
-       git status --short
-       git ls-files --error-unmatch projects/galaxyGame/tasks/active/2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md
-       test ! -e projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md && test -f projects/galaxyGame/tasks/active/2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md
-     Confirm the source is absent, destination exists, and Git tracks the destination.
-
-  4. Open the active task file and change YAML status from draft to active. Verify the updated status.
-
-  5. Record the Git-state inspection, any staging command, git mv, verification outputs, and YAML status change in the completion handoff.
-
-LIFECYCLE: draft → active → completed
-  - Tracked file: git mv.
-  - New/untracked file: git add the source first, then git mv the source to the destination.
-  - Never use plain mv or cp for task lifecycle moves.
-  - Never leave stale copies in the source folder.
-  - Verify exactly one task file exists after the move.
-
-READ FIRST, in order:
-  1. <agent-tasks>/rules/GUARDRAILS.md
-  2. <agent-tasks>/projects/galaxyGame/README.md
-  3. <agent-tasks>/projects/galaxyGame/SESSION_GUIDANCE.md (if present)
-  4. <project-repo>/docs/wiki/README.md and the relevant AI Manager service page.
-  5. This task file.
-
-Do not commit or push without separate explicit human authorization. Follow SESSION_CLOSEOUT.md at closeout.
+Before implementation:
+1. Read <agent-tasks>/README.md, rules/GUARDRAILS.md, rules/WIKI.md, SESSION_CLOSEOUT.md, projects/galaxyGame/README.md, and projects/galaxyGame/SESSION_GUIDANCE.md.
+2. Read the README for the task's workstream folder and this task file in full.
+3. Confirm the human has explicitly dispatched this task and that its status is active. Do not promote or activate another task.
+4. Follow the Git Branch Setup section below exactly. Stop if the named base branch or starting SHA does not match the verified current state.
+5. Work only within the task's stated scope and authorization. Do not commit, push, or integrate without separate explicit human authorization.
+6. At closeout, provide the exact diff, required verification command and result, and confirmation that out-of-scope files were untouched. Follow SESSION_CLOSEOUT.md.
 ```
+
+The handoff template is intentionally concise; task-specific instructions and evidence requirements belong in the task body.
 
 ## Draft status
 
@@ -73,6 +47,17 @@ This task is a draft awaiting independent review and human approval. It is not a
 Change the unknown-action fallback in `execute_effect` so an unsupported action returns `false` instead of `true`.
 
 This task is only about the fallback result. Do not add new effect actions or redesign effect dispatch.
+
+## Git Branch Setup
+
+- **Task branch:** `fix/engine-v2-unknown-effect-failure`
+- **Starting/base branch:** `develop`
+- **Starting commit SHA:** `[MUST BE RECORDED BY THE FINAL-READINESS CHECKER FROM THE VERIFIED CURRENT develop TIP BEFORE PROMOTION]`
+- **Integration target:** `develop`
+
+This task is not ready for promotion or dispatch until the starting SHA is recorded. Do not infer it from the branch used when this draft was researched; that branch is historical drafting context, not an authorized implementation base.
+
+At dispatch, verify that `develop` is the intended integration base and that the required EngineV2 starting code is present. Create this task branch from the exact recorded SHA. Verify the branch points to that SHA before editing. Never implement directly on `develop` or `main`. If the recorded SHA is stale, the branch is missing, or required prerequisite work is not integrated into `develop`, stop and request a refreshed readiness check. Integration into `develop` requires independent review and explicit human approval. Promotion of `develop` to `main` is a separate release decision.
 
 ## Verified starting point
 
@@ -122,6 +107,16 @@ If another defect is encountered, report it separately; do not fix it under this
 3. Change only the fallback return value and its message as needed.
 4. Run the focused spec file using the project's documented Docker/test command. Do not run the demonstrator Rake or full RSpec suite.
 5. Review the diff and confirm only the two in-scope files changed. Stop before commit or push and provide the test output summary.
+
+## Required verification
+
+Run the focused EngineV2 spec from the GalaxyGame repository root using the project's documented `web` container:
+
+```bash
+docker exec web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec spec/services/ai_manager/task_execution_engine_v2_spec.rb'
+```
+
+Do not start a second RSpec process if one is already running. Do not run the full RSpec suite or any demonstrator/mission Rake task for this task. If the documented container or command is unavailable, stop and report the exact limitation rather than substituting an unverified command.
 
 ## Acceptance criteria
 
