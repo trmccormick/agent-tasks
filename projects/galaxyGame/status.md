@@ -28,6 +28,12 @@ This differs from the current drafts (bootstrap Rake does not deploy; AI Manager
 
 Reuse candidate, read but not run: `galaxy_game/lib/tasks/gcc_mining_sat.rake` deploys a satellite (to Earth orbit, not lunar) and runs `mine_gcc`. Other test Rakes may also cover parts.
 
+Added 2026-12-25 00:01:
+
+- LDC must pay the launch and mission costs (visible in balances/bonds), and mined GCC is credited to the LDC. Check the wiki for what counts as mission cost.
+- Model example (read, not run): `galaxy_game/integration-tests/gcc_mining_sat_integration_production_2.rb`. It calls `CraftFactoryService`, not found in the app; current call is `Manufacturing::CraftFactory` (used by `gcc_mining_sat.rake`). The admin celestial bodies controller and `ai_manager_sol_test.rake` also use the old name.
+- Landing example still to be found. `missions_v2` tasks/profile may need adjusting: Tracy to attach the current demonstrator profile, tasks and v2 templates from the 2014 MacBook.
+
 ## Session Progress — 2026-12-24 (RSpec stabilization and branch workflow)
 
 ### RSpec stabilization — latest full-suite result
