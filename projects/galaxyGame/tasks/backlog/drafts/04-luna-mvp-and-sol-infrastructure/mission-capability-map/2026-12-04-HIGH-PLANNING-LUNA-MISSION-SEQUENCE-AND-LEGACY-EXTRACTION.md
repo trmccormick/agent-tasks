@@ -113,3 +113,22 @@ The July precursor Rake sequence currently includes Titan/Venus delivery before 
 - Concurrency is represented explicitly; only genuine dependencies are ordered.
 - No duplicate Rake task is proposed without evidence that existing tasks cannot be reused.
 - No implementation or raw JSON changes are made under this planning task.
+
+## Owner direction — staged AI Manager authority and precursor construction (2026-12-25)
+
+The operational Luna sequence is **Precursor Landing 1 → Precursor Landing 2 → First Human Mission**. The HLT Prototype is a separate bounded validation effort, not either precursor and not a substitute for the full deployment sequence.
+
+The AI Manager has limited, planned responsibilities during the robotic precursor period. This is real asset deployment and work assignment, but it is not yet the full autonomous settlement economy. Map the exact allocation of work between the two precursor missions from the current prepared profiles, manifests, and wiki; do not invent phase assignments where the source material is unresolved.
+
+The initial robotic construction capability map must include:
+
+1. **Landing and access infrastructure:** prepare the landing pad, tank-farm pad, and access roads with the selected robotic equipment. Preserve the established need for a tank-farm pad before placing inflatable tanks. Determine the actual dependencies among landing pad, roads, tank-farm pad, and other site work from the mission/profile evidence; do not infer dimensions or construction rates.
+2. **Lava-tube floor preparation:** establish a suitable supply and delivery path for depleted regolith from TEU/PVE processing or an appropriate stockpile. RH-100 is the bulldozer-like earthmoving unit: it spreads and levels the material. RS-100 is the sintering rover: it sinters the prepared floor, using its microwave attachment where selected. Keep bulk hauling distinct from RH-100; a separate hauler role is required if the verified logistics path needs one. Account for charging/working shifts and the available hub/port capacity rather than assuming continuous operation.
+3. **Habitat-site prerequisite:** the lava-tube floor work must be complete before inflatable habitat setup begins. Habitat/tank setup then follows its actual manifest and task contract, including site, hub/power readiness, partial inflation, and regolith shell-printing requirements where specified. Do not hard-code an asset name or invent a manifest field; resolve the named target from the current mission data.
+4. **Pre-crew readiness:** Precursor Landing 2 completes the required habitat and supporting extraction-infrastructure preparation so the initial occupied habitat is safe for the First Human Mission. Keep PSR ice mining out of both robotic precursors.
+
+At the **First Human Mission**, crew arrival triggers a substantial expansion of AI Manager responsibility and starts the normal continuing settlement loop. The Manager then directs ongoing lava-tube buildout, scalable PSR ice mining and other resource harvesting, processing, storage, manufacturing, logistics, and Earth imports/exports. Locally produced and accumulated materials support construction of the L1 Depot and later cislunar infrastructure. Robotic construction continues in parallel with crew operations; the first human mission is not the end of the Luna buildout.
+
+The capability matrix and dependency map must therefore distinguish bounded, mission-planned precursor assignments; habitat and crew-readiness gates; the post-human-landing expansion of Manager authority and the continuing settlement loop; and later industrial/orbital-depot material demand.
+
+For every step, trace the intended task/profile reference, required asset and material inputs, authoritative operation, persisted result, and independent verification. Keep shared world-agnostic definitions under `missions/tasks_v2/` distinct from prepared Luna mission configuration under `missions_v2/`. Do not turn the mission-specific sequence into hard-coded generic AI Manager strategy.
