@@ -21,9 +21,9 @@ The current mission concept is:
 
 The current manifest and the distinction between the Solar Expansion Rig and its separate four-panel payload requirement are defined in the [HLT Prototype Demonstration wiki page](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/hlt_prototype_demonstration.md).
 
-## Mission-profile test
+## Mission-profile scenario/bootstrap Rake
 
-This milestone must be tied to a Rake task that runs a repeatable test of the complete mission profile and the systems it depends on. The test should exercise the mission as an integrated scenario—not merely test the satellite, landing, or robots independently—and report whether each required stage and its supporting systems behave as expected.
+This milestone needs a purposeful Rake command for preparing and running the bounded HLT demonstrator scenario. Its job is to establish the configured scenario, perform the explicitly permitted bootstrap steps, expose useful operational checkpoints, and produce a clear human-readable scenario report. It is a developer/operator workflow—not the automated integration-test suite and not a substitute for its assertions. The Rake command should not become a wrapper around the integration tests or duplicate their detailed test cases.
 
 Review the existing Rake task and test conventions before choosing the task name or implementation location. Define the mission profile and its test data against the current wiki and code. Include the landing-pad step only as initial site preparation/groundwork unless the selected precursor profile explicitly confirms more. Keep the test safely within the project's simulation/test workflow; it must not trigger a live deployment or imply launch authorization.
 
@@ -275,3 +275,10 @@ The historical integration scripts are references for test/deployment workflow a
 For tests worth keeping, replace hard-coded or embedded scenario inputs with the current JSON manifest/profile/task-definition paths where those are the supported source of truth. Replace legacy setup shortcuts, fake effects, manual ledger deposits, and direct/private execution calls with current factories, domain objects, services, and runtime interfaces. Assert persisted outcomes and failure behavior, not just printed messages or in-memory counters. Keep the tests independent of the Rake task as correctness oracles; they may share supported fixtures/factories and the same JSON inputs, but should exercise application behavior directly.
 
 Create a migration inventory before implementation: legacy file/scenario; useful behavior and assertions; current JSON input(s); current service/domain path; existing RSpec coverage to reuse; disposition (**update**, **consolidate**, or **retire**); and any uncovered acceptance criteria. Avoid duplicate tests and avoid a broad rewrite of every historical script. Prioritize the smallest set that proves the finite bootstrap/handoff and the first AI Manager-owned deployment/operation. Expand economic and recurring-cycle coverage later when the authoritative ledger and operational paths are verified.
+
+
+## Keep Rake workflows and integration tests purposefully distinct
+
+Design Rake tasks for useful developer/operator workflows, not as substitutes for integration tests. Depending on the demonstrated need, Rake tasks may prepare or reset a named scenario, validate configuration before mutation, seed/bootstrap a repeatable world state, run a bounded simulation/demo operation, inspect or report scenario state, or support controlled maintenance. Each task should have one clear operational purpose, explicit side effects, safe prerequisites, and useful output. The HLT bootstrap specifically stops at the verified settlement handoff.
+
+Integration tests have a different purpose: automatically verify application contracts and behavior through current code paths, including success and failure cases, persisted effects, and repeatability. They should not merely invoke a Rake task and assert that it exited successfully. Rake may share JSON inputs and supported factories/helpers with tests, but the two should not be coupled so that a working command is mistaken for proof of correctness or a test suite becomes an operator command. Keep scenario orchestration/reporting in Rake and behavioral assertions in the test suite.
