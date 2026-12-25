@@ -91,6 +91,20 @@ For the planned outbound leg from Luna toward Mars and/or the asteroid belt, the
 
 This creates a useful technology-tree distinction: slag-engine technology may already be developed and installed on the tug, while other organizations or later moon installations may still need access to the technology, compatible designs, fabrication/installation capability, propellant processing and feed systems, and operational expertise. Installing or adapting engines on Phobos/Deimos is a separate engineering and deployment step; it can reuse the tug's proven technology where compatible, but must validate scale, mounting, control, propellant supply, and long-duration station-keeping for each moon. The tug may also carry other propulsion systems for different mission phases or requirements; do not assume slag engines are its only engines.
 
+### Reuse across other settlement, station, and depot missions
+
+The Mars and Venus examples above are not the only destinations where natural-body conversion, relocation, hollowing, and station/depot construction matter. Existing mission material also describes other settlement and infrastructure options across the outer system—for example, Jupiter's orbital hub, Ariel settlement, Neptune small-moon depot phases, Uranus ammonia depot and L3 anchor work, Miranda mining, and Portia depot conversion. The historical post-Luna mission inventory is a discovery aid, not proof that every profile is current, complete, or approved; reconcile each candidate against the active mission files, current wiki decisions, implementation, and tests before reusing or changing it.
+
+Apply the same capability questions wherever a mission calls for a station, depot, orbital hub, settlement, or industrial outpost:
+
+- Is the intended infrastructure assembled from delivered modules, built by converting a natural body in place, or based on relocating and converting a suitable asteroid or small moon?
+- If a body is moved, can the assigned tug/mover handle its mass, trajectory, and destination requirements? Do not generalize the small-asteroid tug's limits or capabilities to Atlas or other craft.
+- Can the body be hollowed during movement, and does that operation recover additional slag? Treat this as a conditional capability of a compatible mover/operation, with collection losses, material characterization, containment, storage, and processing accounted for—not as an automatic yield for every body or mission.
+- Can recovered slag be used as industrial feedstock or propulsion propellant after any required conditioning? Keep production, recovery, usable inventory, transfer, and engine consumption distinct in the material and mission ledgers.
+- Does the destination's mission design actually call for a natural-body substrate, or is a purpose-built assembled station/depot the better fit? Compare alternatives against the same service capacity and operating needs rather than forcing one architecture across all worlds.
+
+These are reusable simulation and planning capabilities, not a new universal mission sequence. Preserve the differences among destination-specific missions, local resources, orbital environments, available movers, construction methods, and technology readiness. Use the existing mission profiles/manifests/phases as candidate scenario inputs, identify duplicate or superseded variants, and derive shared implementation work only where the same behavior is genuinely needed. Do not rewrite outer-planet missions or promote their legacy plans as part of this roadmap clarification.
+
 ### Tug's post-Mars asteroid-belt sourcing and relocation program
 
 After completing the work actually required for the initial Mars setup, the tug is intended to travel to the asteroid belt and begin a staged asteroid-sourcing program. The first belt assignment is not Venus-only: it can identify, select, and relocate suitable **smaller asteroids for the Mars orbital station/depot**. Once the Mars requirement is addressed, the tug can repeat the belt-sourcing and relocation process for Venus infrastructure.
