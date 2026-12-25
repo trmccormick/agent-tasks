@@ -9,96 +9,26 @@ mvp_alignment: OTHER
 local_worker_safe: true
 ---
 
-## Decomposition and current disposition (2026-12-24)
+## Scope and dependency status
 
-This original broad task is retained as the parent planning record. It is **not** a single Qwen implementation assignment. Its EngineV2 work has been split into focused draft tasks in this folder:
+This is the focused implementation draft for one objective: make the demonstrator Rake return a non-zero process status when required mission work fails, is skipped, is missing, or is incomplete. It does not repair runtime prerequisites or alter mission execution.
 
-1. `2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md` — reject unsupported effect actions.
-2. `2026-12-24-HIGH-FIX-ENGINE-V2-GENERIC-TASK-PARAMETERS.md` — substitute task parameters throughout nested task data.
-3. `2026-12-24-HIGH-FIX-ENGINE-V2-LOAD-ORDERED-PHASES.md` — resolve mission-plan phase references in order.
-4. `2026-12-24-HIGH-FIX-ENGINE-V2-LOAD-PHASE-TASK-REFERENCES.md` — resolve each phase's task references.
-5. `2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md` — return truthful aggregate task execution results.
-6. `2026-12-24-HIGH-FIX-ENGINE-V2-PUBLIC-SETTLE-MISSION-PLAN.md` — connect the public `settle` entry point after its prerequisites are reviewed.
+The separate December 24 EngineV2 drafts cover unknown-effect failure, task parameter substitution, ordered phase loading, phase task references, aggregate EngineV2 results, and public settle integration. They are not part of this task.
 
-These are drafts, not dispatch authorization. Qwen should receive one task at a time, only after its prerequisites and exact code/data contracts have been independently checked. Each task is deliberately limited to its named objective and focused specs.
+**Blocked:** Do not dispatch until the demonstrator baseline synthesis is complete and reviewed, and the owner has decided the intended relationship between the finite bootstrap Rake and post-landing AI Manager operation. The exact Rake source and producing revision must be identified by that evidence; do not guess from a similarly named task.
 
-**Rake integration is deliberately not assigned yet.** The Phase 03 README defines the bootstrap Rake as a finite landing/settlement/inventory handoff and says post-landing deployment belongs to the AI Manager. The HLT demonstration guide also describes a Rake exercising EngineV2's public mission workflow. Those descriptions conflict. Resolve that ownership/entry-point decision before creating a Rake implementation task. Do not let Qwen decide the architecture or combine bootstrap changes with EngineV2 work.
-
-The runtime mission JSON files were not available at their expected tracked GitHub paths during this review. The task loaders therefore require confirmation against the actual runtime data schema before implementation; do not infer missing files from GitHub 404 responses because the data may be local/ignored.
 
 ---
 
-## 🔴 Agent Dispatch Interface (Required — copy this EXACTLY to send to agent)
+## Agent Dispatch Interface
 
-**This section is MANDATORY and NON-NEGOTIABLE. Do not edit, abbreviate, paraphrase, or summarize.**
-Agents receive this exact text as the startup contract. Every word matters.
+**DRAFT ONLY — NOT DISPATCHABLE.** This task remains in `tasks/backlog/drafts/` until independent review, human review, and the authorized final-readiness process are complete. Do not move it to `active/`, change its status, or begin implementation from this draft.
 
-**One allowed substitution:** before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root). Fill `[project_name]`, `[project]`, `[BACKLOG_FOLDER]` and `[FILENAME]` when drafting the task. Use `current` as the default `[BACKLOG_FOLDER]`; use the exact existing workstream/phase folder only when its README defines the sequence. Preserve any documented project-specific layout. At dispatch, the only substitution is `<agent-tasks>`. Change nothing else.
-
-```
-You are **Implementation Agent**.
-
-Project: GalaxyGame
-Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md
-
-STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
-  Run from the agent-tasks repository root.
-
-  1. Inspect the source Git state:
-       git status --short -- projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md
-       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md
-     If the source is not tracked, stage the source first:
-       git add projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md
-     Preserve all pre-existing changes; do not discard or overwrite them.
-
-  2. Move the task:
-       git mv projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md \
-              projects/galaxyGame/tasks/active/2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md
-
-  3. Verify the move:
-       git status --short
-       git ls-files --error-unmatch projects/galaxyGame/tasks/active/2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md
-       test ! -e projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md && test -f projects/galaxyGame/tasks/active/2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md
-     Confirm the source is absent, destination exists, and Git tracks the destination.
-
-  4. Open the active task file and change YAML status from draft to active. Verify the updated status.
-
-  5. Record Git-state inspection, any staging command, git mv, verification outputs, and YAML status change in the task handoff or evidence record. If this task requires a synthesis report, record the Step 0 evidence there before proceeding.
-
-If the task YAML has `resume: true`, read the Progress / Resume block first, continue from "Next step", and set `resume: false` when moving the file to `active/`. Do not restart the task.
-
-LIFECYCLE: backlog → active → completed
-  - Tracked file: git mv.
-  - New/untracked file: git add the source first, then git mv the source to the destination.
-  - Never use plain mv or cp for task lifecycle moves.
-  - Never leave stale copies in the source folder.
-  - Verify with: find <agent-tasks>/projects/galaxyGame/tasks -name "2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md"
-    Exactly ONE result should exist. Record this output in the synthesis/evidence report.
-
-READ FIRST (after Step 0), in this order:
-  1. <agent-tasks>/rules/GUARDRAILS.md
-  2. <agent-tasks>/projects/galaxyGame/README.md
-  3. <agent-tasks>/projects/galaxyGame/SESSION_GUIDANCE.md (if the project has one)
-  4. If drafts/03-hlt-prototype-launch is not current, read that folder's README.md and follow its dispatch/deployment sequence.
-  5. Read <project-repo>/docs/wiki/README.md first; it is the required project wiki and documentation index. Follow relevant links into docs/wiki/ and other docs/ material before acting. The project repository's root README.md must link to this index.
-  6. The task file. It holds what is specific to this task; the files above hold standing rules and project knowledge.
-
-IF A SYNTHESIS/HANDOFF REPORT IS REQUIRED BY THIS TASK: Save it as a Markdown file in the project's summaries or handoffs folder, using the project's naming convention.
-  Summaries path: <agent-tasks>/projects/galaxyGame/summaries/
-  Filename pattern: YYYY-MM-DD-[TYPE]-[SHORT-DESCRIPTION].md
-  Record the evidence required by the task and update it at the specified checkpoints. For routine low-risk work where no report is required, provide a concise evidence-based handoff at closeout. Never create a report solely to satisfy a generic template when the task and guardrails do not require one.
-  In chat, provide only the report path and concise status; do not paste the report or raw command output.
-
-Closeout: follow SESSION_CLOSEOUT.md only.
-```
-
-**IMPORTANT: Do not modify or abbreviate the text above.**
-Copy it exactly as-is when dispatching this task to an agent.
-This is the startup contract — every element is required.
-
-Everything else (details, gotchas, acceptance criteria, implementation steps) is in the sections below.
-The dispatch interface above is ONLY the bootstrap instructions.
-
+After it has been approved and promoted to its documented backlog location, dispatch still requires a separate explicit human instruction. At that point only:
+1. Verify the exact approved task path and Git state; preserve all existing changes.
+2. Verify `tasks/active/` is empty. If not, stop and report the active task.
+3. Move only this approved task to `tasks/active/` using `git mv`, update its status to `active`, and verify there is exactly one tracked copy.
+4. Follow the approved task scope, prerequisites, branch/base-SHA requirements, and project guardrails below.
 
 ---
 
