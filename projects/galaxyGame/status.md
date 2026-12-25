@@ -1,5 +1,5 @@
 # Galaxy Game — Project Status & Task Tracking
-**Last Updated:** 2026-12-24 — GalaxyGame RSpec branch closeout updated; see current branch snapshot below.
+**Last Updated:** 2026-12-24 — GalaxyGame RSpec branch closeout and HLT demonstrator local-worktree preservation note updated; see current branch snapshot below.
 
 > **NOTE**: Session narrative belongs in handoff docs, not here. This file is a fast snapshot only. Historical investigations below are not current task assignments; verify their relevance before acting.
 
@@ -35,8 +35,11 @@
   - PVE deployment: PVE had no available internal ports.
   - Gas-separator deployment: inventory shortage.
 - **Important reporting defect:** Despite the 9 task failures, the Rake command returned **exit code 0**. A run that reaches every phase is useful progress, but its process status currently does not reliably signal task-level failure.
-- **Code/worktree state (Qwen report):** Syntax fix `c2c713d0` was applied without a commit; Rake changes remained uncommitted. This records Qwen's reported state and has not been independently rechecked here.
+- **Code/worktree state (Qwen report; not independently verified):** Syntax fix `c2c713d0` was applied without a commit; Rake changes remained uncommitted. The user believes Qwen most likely left this work on the 2014 MacBook when he stopped pending Claude review. Treat the local branch, HEAD, syntax fix, and uncommitted Rake changes as potentially preserved local work—not lost, pushed, merged, or reviewed. No matching remote branch/commit has been identified. `develop` was inspected only as a comparison point; it is not established as the source revision used for Qwen's run.
+- **Preservation requirement before further investigation:** When the 2014 MacBook is available, first capture the repository path, current branch, HEAD, `git status --short`, and relevant staged/unstaged diffs without changing the worktree. Do not reset, clean, stash, switch branches, stage, commit, or rerun the Rake. Recover the original command/output and compare the actual local source with its committed base only after recording the initial state. The first focused read-only execution-identity draft explicitly covers this recovery. The task remains a draft; this is documentation and review planning only.
 - **Interpretation:** The demonstrator now exercises the complete phase sequence and surfaces concrete deployment, port-capacity, and inventory constraints. These results are runtime evidence for follow-up diagnosis; they do not establish that the affected deployment prerequisites or operational outcomes are correct.
+
+- **Current preservation caveat (2026-12-24):** Qwen's run has not yet been reviewed against its actual producing worktree because the likely source is still local on the 2014 MacBook. Do not infer the run's source from `develop` or from an unrelated remote branch. The five baseline investigations remain drafts and are for later review; tonight's work is limited to completing draft review and documenting open items. No task is to be moved to `active`, and nothing is to be dispatched. No Rake/test/database/application operation is authorized.
 
 - **Revised next step (2026-12-24):** The broad read-only Rake baseline/triage task has been decomposed into five sequential, independently verifiable drafts in `tasks/backlog/drafts/03-hlt-prototype-launch/`: (1) exact execution identity and phase/task inventory; (2) the two port-capacity failures; (3) the four prerequisite failures; (4) the three inventory-shortage failures; and (5) final synthesis plus the bootstrap/AI Manager owner decision. The original broad task is retained as a non-dispatchable parent/provenance record. The focused Rake process-exit-status correction remains a separate draft, blocked until the run path and owner boundary decision are reconciled. All five investigations remain drafts; no Rake, tests, implementation, promotion, or dispatch is authorized.
 
