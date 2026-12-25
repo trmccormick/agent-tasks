@@ -143,7 +143,7 @@ When a stop condition is reached, record the exact gap and close with an evidenc
 
 ## Dependencies
 
-Blocked by `2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-EXECUTION-IDENTITY-AND-SEQUENCE.md`.
+Blocked by `2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-RUN-PROVENANCE.md`.
 
 **Blocks**:
 - `2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-PORT-CAPACITY-FAILURES.md`
