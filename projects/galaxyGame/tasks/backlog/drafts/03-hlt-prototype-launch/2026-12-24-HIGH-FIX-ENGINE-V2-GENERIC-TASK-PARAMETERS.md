@@ -69,7 +69,7 @@ Focused spec: `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spe
 - `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spec.rb`
 
 **Implementation steps:**
-1. Inspect the current `parameterize_task` implementation and the actual task/profile data available in the local checkout, including ignored mission JSON where applicable.
+1. Inspect the current `parameterize_task` implementation and the actual task/profile data available in the local checkout, including ignored mission JSON where applicable. Identify at least one `$target_body` occurrence in a task definition that the selected mission is intended to execute. If no such occurrence exists in the selected mission's actual task data, stop and report that there is no demonstrated current substitution requirement; do not implement a speculative recursive abstraction solely for hypothetical future data.
 2. Implement recursive substitution of `$target_body` in string values throughout nested hashes and arrays. Preserve keys and all non-string values unchanged.
 3. Do not add a generic parameter map, new placeholder names, key substitution, or new calling-context arguments in this task.
 4. If the actual mission data contains any placeholder other than `$target_body`, stop and report its exact file/path/value; do not guess the parameter contract.
@@ -91,7 +91,7 @@ Do not start a second RSpec process if one is already running. Do not run the fu
 
 ## Acceptance criteria
 
-- [ ] `$target_body` is substituted recursively in all verified nested string-value locations.
+- [ ] `$target_body` is substituted recursively in all verified nested string-value locations, but only if the selected mission's actual task data demonstrates a current use of this placeholder.
 - [ ] Arrays and nested hashes retain their shape; keys and non-string values remain unchanged.
 - [ ] No new parameter names or parameter-map contract are introduced.
 - [ ] Any other placeholder found in actual mission data is reported as a stop condition, not silently generalized.
@@ -105,6 +105,7 @@ Do not start a second RSpec process if one is already running. Do not run the fu
 ## Stop conditions
 
 - The inspected code or data contract differs materially from the verified starting point.
+- The selected mission's actual task definitions contain no `$target_body` placeholder; stop rather than implementing speculative future-proofing.
 - The task cannot be completed within the listed files without unrelated changes.
 - A prerequisite is incomplete or its interface differs from what this task expects.
 - The required focused test cannot be run using the project's documented environment.
