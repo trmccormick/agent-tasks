@@ -22,15 +22,16 @@ The expected profile layout is one JSON file directly under `missions_v2/profile
 
 ## Work sequence and dependencies
 
-1. **Authoring contract/template** — `2026-12-07-MEDIUM-ARCHITECTURE-MISSIONS-V2-AUTHORING-CONTRACT-AND-TEMPLATE.md`. Confirm the source-backed profile/plan/phase/manifest/task schema, reference shapes, compatibility behavior, and template/wiki authority. This is the prerequisite for loader implementation and profile-data correction.
-2. **Profile → mission-plan loader** — `2026-12-25-HIGH-FIX-ENGINE-V2-LOAD-PROFILE-AND-MISSION-PLAN.md`. One narrow upstream EngineV2 boundary: load a selected profile and resolve its mission-plan reference. It does not load phases/tasks or execute.
-3. **Ordered phase loader** — `03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-LOAD-ORDERED-PHASES.md`. Resolves phase documents in the mission plan's declared order.
-4. **Phase task-reference loader** — `03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-LOAD-PHASE-TASK-REFERENCES.md`. Resolves task definitions referenced by one already-loaded phase; depends on ordered phase loading.
-5. **Task parameter substitution** — `03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-GENERIC-TASK-PARAMETERS.md`. Separate runtime concern; applicability must be grounded in actual mission data and the approved task-input contract.
-6. **Profile/data correction** — `2026-12-07-MEDIUM-ARCHITECTURE-MISSIONS-V2-PROFILE-DATA-CORRECTION.md`. First inventory only; no mission JSON edits until the contract is approved and the owner approves a file-level correction plan. Runtime validation depends on the loader chain being available.
-7. **Public settle integration** — `03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-PUBLIC-SETTLE-MISSION-PLAN.md`. Later composition step, blocked by the unresolved Manager-to-deployment ownership decision and reviewed prerequisite interfaces.
+1. **Schema evidence** — `2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md`. Read-only inventory of actual file shapes, source consumers, validators, tests, reference conventions, and legacy behavior. It does not edit documentation or choose policy.
+2. **Owner contract decision and documentation alignment** — The former `2026-12-07-MEDIUM-ARCHITECTURE-MISSIONS-V2-AUTHORING-CONTRACT-AND-TEMPLATE.md` is now a non-dispatchable parent map. Review the schema report, settle unresolved owner decisions, then create a separate documentation/template-only task if changes are needed. Do not combine schema research with template/wiki edits.
+3. **Profile → mission-plan loader** — `2026-12-25-HIGH-FIX-ENGINE-V2-LOAD-PROFILE-AND-MISSION-PLAN.md`. One narrow upstream EngineV2 boundary: load a selected profile and resolve its mission-plan reference. It does not load phases/tasks or execute.
+4. **Ordered phase loader** — `03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-LOAD-ORDERED-PHASES.md`. Resolves phase documents in the mission plan's declared order.
+5. **Phase task-reference loader** — `03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-LOAD-PHASE-TASK-REFERENCES.md`. Resolves task definitions referenced by one already-loaded phase; depends on ordered phase loading.
+6. **Task parameter substitution** — `03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-GENERIC-TASK-PARAMETERS.md`. Separate runtime concern; applicability must be grounded in actual mission data and the approved task-input contract.
+7. **Profile/data correction** — `2026-12-07-MEDIUM-ARCHITECTURE-MISSIONS-V2-PROFILE-DATA-CORRECTION.md`. First inventory only; no mission JSON edits until the contract is approved and the owner approves a file-level correction plan. Runtime validation depends on the loader chain being available.
+8. **Public settle integration** — `03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-PUBLIC-SETTLE-MISSION-PLAN.md`. Later composition step, blocked by the unresolved Manager-to-deployment ownership decision and reviewed prerequisite interfaces.
 
-The original broad loader task is retained as a non-dispatchable parent/scope map at `2026-12-07-MEDIUM-FEATURE-TASK-EXECUTION-ENGINE-V2-PROFILE-LOADER.md`. Do not dispatch it. Its profile-to-plan entry point is now a focused draft; phase loading, task references, parameter substitution, and public execution are already separately scoped. Luna Rake delegation is not bundled into these tasks and requires a separate owner decision after the public engine boundary is settled.
+The original broad authoring-contract task is retained as a non-dispatchable parent map at `2026-12-07-MEDIUM-ARCHITECTURE-MISSIONS-V2-AUTHORING-CONTRACT-AND-TEMPLATE.md`. The original broad loader task is retained as a non-dispatchable parent/scope map at `2026-12-07-MEDIUM-FEATURE-TASK-EXECUTION-ENGINE-V2-PROFILE-LOADER.md`. Do not dispatch it. Its profile-to-plan entry point is now a focused draft; phase loading, task references, parameter substitution, and public execution are already separately scoped. Luna Rake delegation is not bundled into these tasks and requires a separate owner decision after the public engine boundary is settled.
 
 ## Coordination with current EngineV2 and demonstrator work
 
@@ -62,4 +63,4 @@ The original broad loader task is retained as a non-dispatchable parent/scope ma
 
 ## Completion
 
-The package is ready for owner review when the authoring contract, narrow profile-to-plan loader, downstream phase/task loaders, and profile-data correction remain clearly sequenced; the broad historical loader cannot be mistaken for a dispatchable task; and the separate bus-routing reconciliation remains independent. Nothing is promoted or dispatched by creating or revising this package.
+The package is ready for owner review when schema evidence, owner contract decisions, documentation alignment, the narrow profile-to-plan loader, downstream phase/task loaders, and profile-data correction remain clearly sequenced; the broad historical loader cannot be mistaken for a dispatchable task; and the separate bus-routing reconciliation remains independent. Nothing is promoted or dispatched by creating or revising this package.
