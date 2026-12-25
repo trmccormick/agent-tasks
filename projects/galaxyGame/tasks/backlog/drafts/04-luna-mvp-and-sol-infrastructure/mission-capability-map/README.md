@@ -41,3 +41,16 @@ Legacy task material is evidence to evaluate, not current authority. Do not copy
 - **After shipyards:** production focus shifts to cyclers and tugs. Cyclers are reusable transport with optional temporary staging uses, never permanent stations. Tugs move smaller asteroids within a size limit still to be defined; Atlas is the much larger Moon Mover for bodies beyond tug capability and remains under design.
 
 The early human-exodus foundation is constrained, but Luna buildup and industrial operations continue in parallel. Later Mars/Venus/system buildouts are options to test in Sol, not universal scripts. The AI Manager should eventually score reusable strategies against local conditions in hybrid and procedurally generated systems.
+
+
+## Owner direction — construction order and Manager responsibility
+
+The two robotic precursor missions precede the First Human Mission. During this period, the AI Manager has limited, planned responsibility for deploying and directing the available construction assets; it is not yet running the full settlement economy.
+
+The initial lava-tube construction dependency is fixed: **depleted-regolith supply → RH-100 spreading/leveling → RS-100 sintering → completed floor → inflatable habitat setup**. The RH-100 is the bulldozer-like earthmover, not the bulk-hauling truck. The RS-100 performs sintering. Verify the depleted-regolith source, transport path, power/charging schedule, and actual mission task references. Do not begin inflatable habitat setup before the floor is complete. Habitat setup must respect the applicable site, hub/power, partial-inflation, and regolith-shell requirements in the current mission data.
+
+Landing-pad, tank-farm-pad, and access-road preparation are also part of the bounded robotic buildout. The tank-farm pad is a prerequisite for inflatable tanks. Resolve their exact order and allocation across Precursor Landing 1 and 2 from current mission evidence rather than inventing phase assignments.
+
+The First Human Mission brings the crew, starts scalable PSR ice mining, and expands the AI Manager's authority to the normal continuing settlement loop: ongoing lava-tube buildout, harvesting, processing, manufacturing, storage, logistics, and Earth imports/exports. Material production and accumulation then support L1 Depot construction and subsequent orbital infrastructure. Robotic operations continue alongside crew operations.
+
+The HLT Prototype remains a separate, finite validation effort; it must not be mistaken for either operational precursor or expanded settlement buildout.
