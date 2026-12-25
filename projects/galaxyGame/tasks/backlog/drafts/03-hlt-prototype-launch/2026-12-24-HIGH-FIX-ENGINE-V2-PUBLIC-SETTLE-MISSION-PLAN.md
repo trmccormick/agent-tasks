@@ -68,7 +68,7 @@ Branch inspected for drafting: `fix/missions-v2-phase-ref-and-v2-suffix`
 Engine: `galaxy_game/app/services/ai_manager/task_execution_engine_v2.rb`  
 Focused spec: `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spec.rb`
 
-The public `settle` method currently calls `plan_tasks` and `execute_tasks`, but `plan_tasks` does not load the separate mission-plan → phase → task structure. The existing `load_phase_tasks` helper is not part of this workflow. The documented guide expects callers to use a public EngineV2 workflow rather than duplicate orchestration or call private methods.
+The public `settle` method currently calls `plan_tasks` and `execute_tasks`, but `plan_tasks` does not load the separate mission-plan → phase → task structure. The existing `load_phase_tasks` helper is not part of this workflow. The existing `luna_settlement_integration_spec.rb` also asserts that `plan_tasks` on the inline Luna profile returns the phase keys `power_comms`, `isru_deployment`, and `gas_processing`; that is a planning-shape regression contract, not proof that those phase metadata hashes are executable tasks. Preserve this existing inline-profile behavior unless the owner explicitly decides to supersede it. The documented guide expects callers to use a public EngineV2 workflow rather than duplicate orchestration or call private methods.
 
 ## Scope
 
@@ -82,7 +82,7 @@ The public `settle` method currently calls `plan_tasks` and `execute_tasks`, but
 3. Compose the existing loader steps in this order: mission plan → ordered phases → ordered task definitions → parameterized task definitions → task execution.
 4. Return the aggregate execution result to the caller.
 5. Keep loading and execution orchestration inside the engine. Do not make private helpers public solely for Rake access.
-6. Add a focused public-interface spec proving that a small fixture mission plan is loaded and executed in order and that a failed task makes `settle` return false.
+6. Add a focused public-interface spec proving that a small fixture mission plan is loaded and executed in order and that a failed task makes `settle` return false. Keep the existing `luna_settlement_integration_spec.rb` inline-profile `plan_tasks` assertion passing; if the selected mission contract cannot support both the existing inline profile and the new mission-plan input without an owner-approved compatibility decision, stop rather than silently replacing the existing contract.
 7. Run the focused EngineV2 spec.
 
 **Out of scope:**
@@ -101,6 +101,7 @@ Do not start a second RSpec process if one is already running. Do not run the fu
 ## Acceptance criteria
 
 - [ ] `settle` is the public entry point for the configured V2 mission plan.
+- [ ] Existing inline-profile `plan_tasks` behavior remains covered by `luna_settlement_integration_spec.rb`, unless an explicit owner decision supersedes it.
 - [ ] It executes phase/task references in declared order through the prerequisite helpers.
 - [ ] It returns true only when all required tasks succeed; failures propagate as false or an explicit exception.
 - [ ] A caller does not need `send`, `execute_task`, or `execute_next_task`.
@@ -116,6 +117,7 @@ Do not start a second RSpec process if one is already running. Do not run the fu
 - The inspected code or data contract differs materially from the verified starting point.
 - The Manager-to-deployment ownership decision or public settle orchestration boundary remains unresolved.
 - The target-body/profile/mission-plan/manifest input contract is not established by the actual code and data.
+- Supporting the configured mission plan would silently break the existing inline-profile `plan_tasks` contract; stop for an owner decision about compatibility.
 - The task cannot be completed within the listed files without unrelated changes.
 - A prerequisite is incomplete or its interface differs from what this task expects.
 - The required focused test cannot be run using the project's documented environment.
