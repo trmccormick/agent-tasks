@@ -60,3 +60,11 @@ The [Astronomy and Survey Foundation](../astronomy-and-survey-foundation/README.
 ## First review task
 
 See [01 — Mars Settlement and Worldhouse Review](01-mars-settlement-and-worldhouse-review.md).
+## Technology-tree relationship
+
+Treat the Mars scenarios in this review as capability and technology-tree inputs. For each candidate approach—moon mining, slag-based orbital adjustment, asteroid relocation/conversion, small-moon conversion, or purpose-built station assembly—identify the technologies, research prerequisites, engineering facilities, blueprints, materials, workforce/robot skills, and logistics capabilities required.
+
+Distinguish a technology being known, researchable, developed/unlocked, available to a particular organization, and operationally deployable. An unlock alone does not create a craft, engine, station, or production line. The AI Manager should weigh whether to research, develop, acquire, manufacture, or defer a capability based on strategic needs and available resources. Scenario comparisons should expose technology gaps and development costs alongside physical feasibility, schedule, capacity, and lifecycle cost; they must not assume advanced capabilities are already available simply because a proposed strategy uses them.
+
+The slag-engine concept is a staged example: establish mining/material handling and a usable slag stream; develop collection, conditioning, storage, and feed; develop and fabricate engines and mounts; then validate control systems and long-duration orbital operation. Treat each step as a potentially reusable technology/facility capability. Do not treat the complete chain as an automatic Phobos/Deimos mission reward or as validated engineering.
+
