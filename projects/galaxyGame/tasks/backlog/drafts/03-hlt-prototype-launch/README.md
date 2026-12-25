@@ -3,6 +3,8 @@
 **Priority:** Prototype validation after required blueprints and equipment data are complete  
 **Status:** Draft organization only; mission details and test entry point require review against current wiki and repository state
 
+**Current planning note:** The December 24 workstreams near the end of this README are the latest decomposed planning for the demonstrator. Earlier dated sections are retained as historical context and must not be treated as a current dispatch sequence where they conflict with the December 24 workstreams or later owner decisions.
+
 Collect the planning and implementation tasks needed to prepare and validate the HLT Prototype launch. Phase 03 is not ready to run until its required equipment blueprints and operational data are complete and the manifest references the finalized IDs. The current equipment naming/blueprint pass must settle before the manifest and mission references are reconciled.
 
 The current mission concept is:
@@ -157,7 +159,7 @@ These EngineV2 correctness tasks do not authorize Rake edits, Rake execution, bo
 
 ### Workstream B — Rake run baseline and result status
 
-The original broad read-only baseline/triage task is retained as a **non-dispatchable parent record**. It is superseded by five focused evidence tasks. Keep this work grouped as one demonstrator baseline work package, but make each task independently executable and verifiable by one agent without pairing. Dispatch and review each task independently and sequentially; grouping does not imply batch dispatch.
+The original broad read-only baseline/triage task is retained as a **non-dispatchable parent record**. It is superseded by seven focused evidence tasks. Keep this work grouped as one demonstrator baseline work package, but make each task independently executable and verifiable by one agent without pairing. Dispatch and review each task independently and sequentially; grouping does not imply batch dispatch.
 
 1. [Run provenance](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-RUN-PROVENANCE.md) — recover the original command, producing checkout/branch/HEAD, working-tree changes, Rake entry point, and retained output. Do not inspect mission sequence or diagnose failures.
 2. [Mission sequence](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-MISSION-SEQUENCE.md) — consume the provenance report and identify the selected profile/plan, ordered phases, and task references. Do not diagnose failure causes.
