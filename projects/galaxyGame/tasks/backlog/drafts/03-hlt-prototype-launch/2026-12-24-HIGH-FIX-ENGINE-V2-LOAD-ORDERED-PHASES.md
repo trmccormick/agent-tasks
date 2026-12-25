@@ -60,7 +60,7 @@ Branch inspected for drafting: `fix/missions-v2-phase-ref-and-v2-suffix`
 Engine: `galaxy_game/app/services/ai_manager/task_execution_engine_v2.rb`  
 Focused spec: `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spec.rb`
 
-The current `plan_tasks` reads `manifest['phases']` as inline phase metadata. The demonstrator architecture has a mission-plan document that references separate phase documents. The engine does not currently resolve that mission-plan → phase-file relationship in its public planning path.
+The current `plan_tasks` reads `manifest['phases']` as inline phase metadata. The checked-in `precursor_mission_profile_v1.json` also uses an inline `phases` array and does not establish a `mission_plan_ref` contract. Separately, `luna_mission.rake` contains a V2 profile branch that reads `mission_plan_ref`, then resolves mission-plan entries by `phase_id` and `reference_file`. The engine does not currently resolve that mission-plan → phase-file relationship in its public planning path. This task applies only when the selected local mission profile actually references an existing mission plan and that plan references existing phase documents; do not convert an inline-only profile or invent missing plan/phase data here.
 
 ## Scope
 
@@ -69,7 +69,7 @@ The current `plan_tasks` reads `manifest['phases']` as inline phase metadata. Th
 - `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spec.rb`
 
 **Implementation steps:**
-1. Inspect the actual profile, mission-plan, and phase files in the local checkout, including ignored JSON data. Verify the real reference field names and file layout before coding. If the referenced mission plan or phase files are absent, stop and report the missing evidence; do not invent a schema.
+1. Inspect the selected profile, mission-plan, and phase files in the local checkout, including ignored JSON data. Verify that the selected profile actually has a `mission_plan_ref`, that the plan's `phases` entries identify phase files (compare the observed `phase_id` / `reference_file` pattern in `luna_mission.rake` without assuming it is authoritative), and that every referenced file exists. If the selected profile is inline-phase-only, or the plan/phase files are absent or ambiguous, stop and report the exact evidence gap; do not convert the profile or invent a schema.
 2. Add a small loader that resolves the mission plan through `GalaxyGame::Paths::MISSIONS_V2_PLANS_PATH` and its phase references through `GalaxyGame::Paths::MISSIONS_V2_PHASES_PATH`.
 3. Preserve declared phase order exactly; do not sort by filename or phase label.
 4. Fail clearly when a required mission plan, phase reference, or referenced phase file is missing or malformed. Do not silently skip a required phase. Do not fall back to legacy `MISSIONS_PATH`.
@@ -91,7 +91,7 @@ Do not start a second RSpec process if one is already running. Do not run the fu
 
 ## Acceptance criteria
 
-- [ ] The loader returns phase documents in mission-plan order.
+- [ ] For a selected profile with an established `mission_plan_ref`, the loader returns phase documents in the mission plan's declared order.
 - [ ] A missing or malformed required phase is reported as a failure, not omitted.
 - [ ] Path resolution uses `MISSIONS_V2_PLANS_PATH` and `MISSIONS_V2_PHASES_PATH`; it does not use legacy `MISSIONS_PATH` or hardcode Luna-specific directories.
 - [ ] Focused tests pass.
@@ -104,6 +104,7 @@ Do not start a second RSpec process if one is already running. Do not run the fu
 ## Stop conditions
 
 - The inspected code or data contract differs materially from the verified starting point.
+- The selected profile uses only inline `phases` and has no established mission-plan reference; stop for an owner decision rather than introducing a second profile format.
 - The task cannot be completed within the listed files without unrelated changes.
 - A prerequisite is incomplete or its interface differs from what this task expects.
 - The required focused test cannot be run using the project's documented environment.
