@@ -46,7 +46,7 @@ This task is a draft awaiting independent review and human approval. It is not a
 
 Change the unknown-action fallback in `execute_effect` so an unsupported action returns `false` instead of `true`.
 
-This task is only about the fallback result. Do not add new effect actions or redesign effect dispatch.
+This task is only about the fallback result. Do not add new effect actions or redesign effect dispatch. The checked-in V2 arrival-task examples contain effects such as `add_to_inventory`, `set_status_flag`, and `gate_open`, which are not present in the inspected dispatcher. After this correction those effects should be reported as unsupported failures until separately designed and implemented; do not add them here merely to keep those examples green.
 
 ## Git Branch Setup
 
@@ -89,7 +89,7 @@ Reconfirm the branch and current code at dispatch. If this fallback has already 
 - Existing supported action dispatch remains unchanged.
 
 **Out of scope:**
-- Adding or implementing effect actions (including satellite release).
+- Adding or implementing effect actions (including `add_to_inventory`, `set_status_flag`, `gate_open`, or satellite release).
 - Changing mission plans, phase files, task JSON, manifests, profiles, or Rake tasks.
 - Changing task/phase scheduling, parameter substitution, mission orchestration, or AI Manager ownership.
 - Refactoring the effect dispatcher or introducing a new registry/abstraction.
@@ -121,6 +121,7 @@ Do not start a second RSpec process if one is already running. Do not run the fu
 ## Acceptance criteria
 
 - [ ] An unknown effect action returns `false`.
+- [ ] A currently unsupported checked-in example action is rejected rather than silently treated as success; no new handler is added.
 - [ ] A missing/nil action is rejected if it reaches the fallback.
 - [ ] A supported action still dispatches to its existing handler and preserves its result.
 - [ ] Focused regression examples pass in the documented test environment.
