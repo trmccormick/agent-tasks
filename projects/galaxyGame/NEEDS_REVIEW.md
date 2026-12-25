@@ -1891,6 +1891,33 @@ The latest full-suite run completed in 20 minutes 15 seconds (files took 59.3 se
 
 **Status**: OPEN — current reported baseline is 14 failures; review/planning and bounded fixes only. Redesign remains out of scope.
 
+**Addendum 2026-12-24 — Qwen focused closeout and current branch state**
+
+The user authorized a narrow closeout rather than completing all remaining failures in one session. Qwen completed the bounded assignment and reported local commit `a145c95e` (`Fix logistics transfer fallback and StarSim identifiers`), with exactly these four files committed:
+- `galaxy_game/app/services/logistics/contract_service.rb`
+- `galaxy_game/app/services/star_sim/procedural_generator.rb`
+- `galaxy_game/spec/services/star_sim/procedural_generator_output_contract_spec.rb`
+- `galaxy_game/spec/services/star_sim/procedural_generator_spec.rb`
+
+Qwen reported focused results: logistics contract spec 8 examples/0 failures; reproduction example `contract_service_repro_spec.rb:8` 1/0; StarSim output-contract spec 11/0; StarSim procedural-generator spec 51/0. These are reported local results, not independently rerun here. Qwen did not push. The commit SHA was not found in the GitHub commit search, so the reported commit remains local/unpublished until the user pushes it and the remote branch is refreshed.
+
+**Identifier-contract caveat:** the generator currently fills an identifier only when the key exists and is empty. The fixtures were changed to add empty identifier keys, so the passing specs do not establish behavior when the identifier key is absent. Preserve non-empty identifiers, but revisit the missing-key case before declaring the full identifier contract resolved.
+
+**Reported working-tree remainder:** only `galaxy_game/app/services/mission/transit_engine.rb` and `galaxy_game/spec/services/mission/transit_engine_spec.rb` remain modified and uncommitted. Qwen reports these were deliberately excluded from commit. Transit had a focused 51-example/0-failure run, but the behavior/spec changes still need review before commit.
+
+**Still open after this closeout:**
+- Re-run the three CraftLookupService examples after the earlier code change; do not assume the earlier fix cleared them without a test.
+- Diagnose UnitLookupService robot lookup (one failure); verify the exact selected robot data file and duplicate-key behavior rather than guessing from the earlier incomplete diagnosis.
+- Diagnose the two Luna Operations failures: I-beam production and import-gate decision.
+- Diagnose the two Manufacturing component-production failures: blueprint/material identifiers and inventory setup.
+- Review the volatile-phase atmosphere calculation separately for mass conservation/composition correctness. Its earlier focused Game spec pass is not sufficient architectural/accounting validation.
+- Do not infer a new full-suite failure count from focused runs. The last full-suite baseline remains 5,064 examples, 14 failures, 55 pending; no full rerun has occurred after the latest fixes.
+
+**Qwen workflow correction:** Claude's earlier assignment bundled too many unrelated objectives and an unfinished diagnostic phase. The updated direct-session template now requires one prompt, one bounded area/objective, its own verification, and a stopping point. Continue sequentially with review between tasks; do not place multiple simultaneous tasks in `tasks/active/`.
+
+**Status**: OPEN — focused closeout committed locally; branch remains isolated; remaining diagnostics and reviews are deferred. No push, merge, or promotion is authorized by this addendum.
+
+
 ### 2026-12-24 — Demonstrator Rake mission-plan task: Perplexity first review
 
 **Source**: Perplexity first independent draft-task review of `tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md` (2026-12-24). Disposition: **REVISE**. This is a task-specification review only; Perplexity did not inspect application code, the local gitignored mission JSON, or the current `SESSION_GUIDANCE.md`. The creator-reported code claims remain unverified by this review.
