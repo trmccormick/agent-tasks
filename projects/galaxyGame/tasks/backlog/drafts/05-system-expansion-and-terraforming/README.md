@@ -73,22 +73,18 @@ The likely development progression is:
 
 The exact order and overlap of surface foothold, orbital depot/station, and industrial buildout must be reconciled against the existing Mars mission/profile material and actual dependencies. Cyclers are reusable transport and may provide temporary staging; they are never permanent stations. Tugs are transport/construction assets within their demonstrated capability limits.
 
-### Tug's post-Mars asteroid-belt survey and Venus infrastructure sourcing
+### Tug's post-Mars asteroid-belt sourcing and relocation program
 
-After the tug completes the work actually required of it for the Mars setup, its next intended assignment is to travel to the asteroid belt and conduct a combined survey and candidate-selection mission for Venus infrastructure. This is a later linked milestone, not an assumption that the tug remains permanently assigned to Mars.
+After completing the work actually required for the initial Mars setup, the tug is intended to travel to the asteroid belt and begin a staged asteroid-sourcing program. The first belt assignment is not Venus-only: it can identify, select, and relocate suitable **smaller asteroids for the Mars orbital station/depot**. Once the Mars requirement is addressed, the tug can repeat the belt-sourcing and relocation process for Venus infrastructure.
 
-The survey is intended to identify appropriately sized and suitable asteroid candidates for at least:
-- **Venus depot:** one candidate body whose dimensions, composition, structure, accessibility, and repositioning requirements suit conversion into a depot.
-- **Venus station and shipyards:** a second candidate body suitable for the larger or different station/shipyard requirements.
-- **Potential additional infrastructure:** further candidates may be needed if capacity analysis shows that depot, station, shipyards, storage, or other functions should be separated or expanded.
+The intended sequence is:
+- **Mars orbital station/depot:** survey and select one or more smaller asteroids whose usable mass/volume, composition, structure, accessibility, and relocation requirements fit the Mars orbital depot/station needs. Relocate them for conversion or construction as the selected strategy allows. Do not assume a single body is sufficient; derive count and size from facility requirements and verified tug capability.
+- **Venus depot:** on a subsequent sourcing leg or mission, identify and relocate suitable asteroid material/body capacity for a Venus depot.
+- **Venus station and shipyards:** repeat the process for a separate, appropriately capable body or bodies for the Venus station and shipyards. Additional bodies remain possible if capacity analysis supports separating or expanding functions.
 
-Do not assume that nominal diameter alone determines suitability. Candidate evaluation must consider usable mass/volume, composition and resource potential, structural integrity/shape/rotation, accessibility, delta-v and tug capability, relocation time and risk, conversion work, and the required finished facility capacity. The required number and size classes remain outputs of infrastructure demand and capability analysis, not fixed asteroid counts.
+The tug's work therefore may involve multiple belt visits, candidate surveys, and relocation legs across the Mars and Venus buildouts. Do not collapse these into one Venus-only selection mission or assume that the same asteroid/body must serve every destination. Candidate suitability is not determined by nominal diameter alone: evaluate usable mass/volume, composition and resource potential, structural integrity/shape/rotation, accessibility, delta-v and tug capability, relocation time and risk, conversion work, and finished facility capacity.
 
-There are at least two strategic approaches to compare:
-1. **Move suitable asteroids toward Venus** and convert them into the depot, station, and shipyard infrastructure at the Venus destination.
-2. **Move suitable asteroids to Mars instead** and convert them there, using Mars as the industrial/logistics hub and then delivering completed infrastructure, components, or supplies to Venus as the transport/economic model allows.
-
-Other feasible hybrid approaches may emerge, including processing or partial conversion at the source before relocation. Do not decide the winner in advance.
+For each destination, compare feasible strategies such as relocating the asteroid to the destination for conversion, relocating it to Mars for conversion at the Mars industrial/logistics hub before supplying another destination, or using partial source processing/hybrid approaches. The Mars station/depot requirement remains its own initial sourcing target; Mars-as-conversion-hub is also an alternative for later Venus supply. Do not decide the winning approach in advance.
 
 ### Comparative test runs and strategy scoring
 
