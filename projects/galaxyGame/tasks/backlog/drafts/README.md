@@ -36,14 +36,17 @@ These folders organize draft workstreams and legacy backlog material for review 
 
 ## Current development priorities and deployment gates
 
-This is the current owner-directed progression, not an autonomous dispatch queue. Mission files are developed alongside the wiki and task drafts: they express deployment intent, prerequisites, required assets/capabilities, and when those capabilities are needed. The owner selects priority work and may also direct small independent future-preparation tasks to Qwen when higher-priority work is not using that capacity.
+**Deployment objective (owner direction, 2026-12-25):** build out a functioning Earth–Luna settlement with the AI Manager directing its operations. Mars expansion follows that Earth–Luna milestone. The HLT Prototype is a bounded validation step toward this objective; it is not the complete Luna settlement or the full Luna precursor program.
 
-1. **Rails 8.1 compatibility — active priority:** Atmosphere dust is in progress; next decision is on AccessPoint. Execute one code task at a time. Branch is `upgrade/rails-8.2` but claims are Rails 8.1 only.
-2. **JSON equipment data (owner-selected, data only):** radiator_array module scale correction when resumed; remaining owner decisions on apply power/thermal/tank/fit drafts; energy/power folder cleanup as needed. Not a structure/settlement capacity engine.
-3. **HLT Prototype required BP/OD/manifest:** proceed only after relevant data is locked.
-4. **StarSim system generation and system data:** work after Rails is calmer; thin old review tasks first.
-5. **EngineV2 / missions_v2 Rake honesty:** pursue after Rails 8.1 and required HLT data are in place.
-6. **AI Manager and settlement power/thermal capacity roll-up:** deferred.
+This remains an owner-directed progression, not an autonomous dispatch queue. Mission files express deployment intent, prerequisites, required assets/capabilities, and when those capabilities are needed. Keep the development assignments in this repository distinct from the in-game JSON task definitions and mission files.
+
+1. **Rails compatibility — current code-maintenance priority:** Atmosphere dust has landed; the focused AccessPoint Rails compatibility investigation is the next selected code task. Execute one code task at a time on `upgrade/rails-8.2`; describe the compatibility target accurately as Rails 8.1 unless the owner changes it.
+2. **Required HLT equipment/data and mission inputs:** complete the selected blueprints, operational data, identifiers, fit inputs, profile, mission plan, and manifest references needed for the bounded prototype. Data-only preparation may be scheduled separately when the owner selects it and file boundaries permit.
+3. **EngineV2 / prepared Luna missions:** preserve the focused schema, profile-to-plan, ordered-phase, phase-task-reference, and parameter work sequence. Verify the actual local data and runtime consumers; do not assume the loader or reusable task library is complete.
+4. **Finite HLT Prototype bootstrap and integrated validation:** run only after its data, mission, manifest, fit, and backend prerequisites are ready. It establishes the selected scenario, tracked arrival/landing, settlement and cargo handoff, then exits. It must not script the full settlement or perform Manager-owned post-handoff work.
+5. **AI Manager operational handoff:** separately prove the Manager takes responsibility after bootstrap, selects/assigns a real operation, and produces observable persisted effects through the application runtime. The prototype's finite bootstrap Rake does not require the Manager, but the broader demonstrator includes a post-handoff Manager validation.
+6. **Earth–Luna settlement buildout, then Mars:** use the prototype evidence to select the next concrete settlement capabilities and dependencies. The longer-range foundation includes Luna habitation/industry and fuel production, L1 depot, near-LEO depot, and L1 shipyards, with later HLT Mk3/Titan work coordinated as designed. Do not pull all of this into the prototype.
+7. **Other work (including StarSim and later system expansion):** retain useful plans, but schedule only when selected against deployment dependencies and current evidence. AI Manager settlement power/thermal roll-up remains deferred until a demonstrated capability requires it.
 
 ### Hold notice (Nov 27)
 
