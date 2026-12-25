@@ -128,7 +128,7 @@ Task-specific report sections: Executive finding; exact run identity; nine-row f
 
 ## Stop conditions
 
-- Any of the four evidence reports is missing or materially inconsistent.
+- Any of the five baseline evidence reports is missing or materially inconsistent.
 - The owner decision cannot be framed without inventing requirements.
 - The reports disagree about the producing run or source revision; preserve the disagreement and escalate.
 
