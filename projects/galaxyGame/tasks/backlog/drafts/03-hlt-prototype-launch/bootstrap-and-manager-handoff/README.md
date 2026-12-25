@@ -25,6 +25,14 @@ The HLT Prototype remains one integrated but deliberately limited demonstrator:
 
 The precise relationship between `AIManager::Manager`, `TaskExecutionEngineV2`, mission profiles/tasks, the simulation runtime, and the communications path is the central subject of review—not a settled design.
 
+### Shared Mission V2 task capability — player and AI Manager
+
+The owner-confirmed intent is that `missions/tasks_v2` is a reusable, world-agnostic task library for the game, available to **both players and the AI Manager**. It is not a Manager-only executor and not a set of Luna-specific scripts. A task definition describes a supported operation and its requirements/effects without embedding the identity of its caller.
+
+Players should be able to choose and initiate tasks that are available to them under game rules. The AI Manager should be able to select, prioritize, assign, and schedule the same reusable operations as part of its autonomous responsibilities. These are different decision/authorization paths into shared task capabilities; they must converge on the same authoritative execution semantics and persisted domain effects rather than duplicate the operation in separate player and NPC implementations.
+
+Mission profiles and world-specific configuration provide scenario context and parameterization; they do not redefine the shared task library as world-bound. The demonstrator review must therefore verify the task library and engine as reusable game infrastructure, while separately tracing (a) player-facing task discovery/selection/authorization/execution and (b) AI Manager selection/assignment/execution. The current HLT milestone specifically validates the Manager-owned post-landing operation, but it must not narrow the architecture or acceptance criteria of the shared task system to Manager use alone.
+
 ## GCC mining satellite harness — complementary economic deployment pattern
 
 The [gcc_mining_sat_integration_production_2.rb](https://github.com/trmccormick/galaxyGame/blob/main/galaxy_game/integration-tests/gcc_mining_sat_integration_production_2.rb) is a complementary historical reference to the precursor mission harness. It demonstrates an integrated lifecycle for an economically active deployed asset: establish LDC/AstroLift and currency accounts, seed test funds, load manifest/task data, build a satellite from a blueprint, establish orbital location and deploy it, fit components, calculate construction/launch costs, pay through a launch-payment service, run mission tasks, inspect power/mining behavior, record revenue, inspect bonds, and simulate a daily operating cycle.
