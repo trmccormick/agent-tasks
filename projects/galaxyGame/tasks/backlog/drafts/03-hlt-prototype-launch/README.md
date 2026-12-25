@@ -170,3 +170,17 @@ Tasks 2–4 depend on task 1. Task 5 depends on all four evidence reports. These
 The separate [Rake result-status correction](2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md) remains blocked until the producing execution path is established and the owner resolves whether the finite bootstrap and integrated mission-plan test are separate entry points. It must not be used to repair deployment prerequisites or alter task execution.
 
 All five investigations and the result-status correction remain drafts. The EngineV2 correctness stream may progress independently, but each task still requires its own review and explicit dispatch. The Rake integration stream remains gated as described above.
+
+
+## Demonstrator baseline investigations — grouped work, one task at a time
+
+The demonstrator baseline investigations form one coordinated work package because they concern the same reported run and share evidence. **This grouping is organizational, not a batch-dispatch instruction.** Each task has one bounded objective and must be executable and verifiable by a single agent without pairing with another agent. Dispatch only one task at a time; review its evidence and closeout before deciding whether to proceed to the next.
+
+Dependency sequence:
+
+1. [Run provenance](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-EXECUTION-IDENTITY-AND-SEQUENCE.md) — recover the original command, producing checkout/branch/HEAD, working-tree changes, Rake entry point, and retained output. It does not reconstruct mission data or diagnose failures.
+2. [Mission sequence](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-MISSION-SEQUENCE.md) — consume the provenance report and independently identify the selected profile/plan, ordered phases, and task references. It does not diagnose failure causes.
+3. Three separate failure investigations consume the mission-sequence report: [port capacity](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-PORT-CAPACITY-FAILURES.md), [prerequisites](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-PREREQUISITE-FAILURES.md), and [inventory shortages](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-INVENTORY-SHORTAGES.md). Each addresses one failure family and is dispatched/reviewed separately.
+4. [Baseline synthesis and handoff](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-BASELINE-SYNTHESIS-AND-HANDOFF.md) consumes the two foundational reports and all three failure-family reports.
+
+The run-provenance task must preserve Qwen's local MacBook work exactly as found: no reset, stash, cleanup, branch switching, or rerun. If that checkout is unavailable, record the evidence gap; do not substitute `develop` as the producing source. All five investigation stages remain drafts until separately reviewed and explicitly authorized. No task is dispatched merely because its predecessor is complete.
