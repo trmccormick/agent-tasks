@@ -26,20 +26,15 @@ You are a Read-only Investigation Agent.
 Project: GalaxyGame
 Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-BASELINE-SYNTHESIS-AND-HANDOFF.md
 
-STEP 0 — VERIFY AND MOVE THE TASK:
-Run from the agent-tasks repository root.
-1. Inspect the source with:
-   git status --short -- projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-BASELINE-SYNTHESIS-AND-HANDOFF.md
-   git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-BASELINE-SYNTHESIS-AND-HANDOFF.md
-   If untracked, stage the source first with git add.
-2. Move it with git mv to:
-   projects/galaxyGame/tasks/active/2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-BASELINE-SYNTHESIS-AND-HANDOFF.md
-3. Verify the destination is tracked, the source is absent, and exactly one copy exists:
-   find projects/galaxyGame/tasks -name "2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-BASELINE-SYNTHESIS-AND-HANDOFF.md"
-4. Change YAML status from draft to active.
-5. Record the Git-state inspection, any staging, git mv, verification, and status change in the task evidence.
+DISPATCH GATE — DO NOT PROMOTE THIS DRAFT:
+This file is currently in tasks/backlog/drafts/. Do not move it, change its status, or begin execution merely because these instructions are present. Wait for explicit human approval of this exact task and a separate dispatch instruction.
 
-Preserve all pre-existing changes. Never use plain mv or cp for task lifecycle moves. If resume: true, follow the Progress / Resume block and set resume: false.
+After that approval only:
+1. From the agent-tasks repository root, verify the exact source path is tracked and inspect its Git status. Preserve all pre-existing changes.
+2. Verify tasks/active/ is empty. If any task is already active, stop and report it; do not move this task.
+3. Move this exact file with git mv to projects/galaxyGame/tasks/active/2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-BASELINE-SYNTHESIS-AND-HANDOFF.md and change YAML status from draft to active.
+4. Verify the destination is tracked, the source is absent, and exactly one copy exists. Record the move and status change in the evidence.
+5. Continue only within the approved read-only scope below.
 
 READ FIRST, in order:
 1. rules/GUARDRAILS.md
