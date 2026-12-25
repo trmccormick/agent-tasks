@@ -1301,3 +1301,32 @@ The previous approach used a symlink at `galaxyGame/docs/new_agent/` pointing to
 **Priority**: HIGH — the objective is a reliable queue of fully prepared, implementation-ready tasks so Qwen can continue productive work while subsequent tasks are prepared and reviewed.
 
 **Status**: OPEN. Assessment and recommendations are requested. This entry does not authorize changes to the experimental subagent policy, task templates, agent configuration, or active project tasks. Any proposed workflow edits should be identified precisely and reviewed before implementation. Preserve the repository's main-only branch policy.
+
+
+### 2026-12-24 — Cross-project task/workstream organization and single-active-task invariant
+
+**Purpose**: Align the shared `agent-tasks` workflow across all projects. This is a repository-wide workflow concern and belongs here, not solely in GalaxyGame's project-specific `NEEDS_REVIEW.md`.
+
+**Confirmed workflow rules**:
+- `tasks/active/` must contain exactly one task at a time across the project being worked. The active directory identifies the single assignment currently being executed; it is not a staging area for a batch of related tasks.
+- A draft folder may represent either (a) a standalone, independently dispatchable task such as a small bug fix or adjustment, or (b) a larger feature/workstream containing a coordinated group of tasks.
+- For grouped feature work, the folder's `README.md` is the workstream plan: describe the problem and intended outcome, architecture/design decisions, scope and exclusions, task inventory, dependencies, dispatch order, shared feature-branch strategy, and integration/final verification expectations.
+- Each task within a workstream remains a separate, narrowly focused assignment with one objective, explicit implementation direction, file/class/method scope, exclusions, concrete RSpec examples/expected behavior, acceptance criteria, verification commands, and completion evidence. Qwen should not need to rediscover the architecture or guess the intended test shape.
+- Multiple focused tasks may be completed sequentially on one shared feature branch. A shared branch does not combine those tasks into one monolithic assignment.
+- Promote only tasks that are individually ready. Keep later or unresolved tasks in the workstream's draft folder. Move exactly one dispatched task into `active/`; after completion and review, close it and then activate the next task in the documented dispatch order.
+
+**Alignment work requested**:
+1. Audit the shared workflow documentation, root/project task templates, dispatch interface, Qwen guidance, and any queue/status instructions. Identify contradictions or missing rules and propose the smallest coherent edits. Do not edit those policy files as part of this assessment without review/authorization.
+2. Define how a workstream README records task readiness, dependencies, branch identity, dispatch order, completed tasks, and remaining work without duplicating task bodies or confusing workstream status with individual task status.
+3. Review the task lifecycle and queue rules so the exactly-one-task-in-`active/` invariant is explicit, mechanically checkable where practical, and consistently applied.
+4. Plan staged project reconciliation rather than attempting to update every project at once. GalaxyGame is likely the largest task inventory and should be audited first when the shared rules are settled. Other projects can be reviewed later, one at a time, with project-specific reconciliation tasks recorded as needed.
+5. During reconciliation, inspect actual execution state before changing locations or statuses. Do not blindly move, duplicate, archive, or rewrite files to make directory counts conform. Preserve provenance and distinguish local checkout state from verified GitHub state.
+6. Keep standalone bug fixes and small adjustments eligible for opportunistic dispatch when individually ready; do not force them into feature workstreams. Keep large features in planned workstream folders with a clear README and sequenced focused tasks.
+
+**Boundaries**:
+- This is a shared workflow alignment item, not authorization to interrupt or restructure currently executing project work.
+- Do not audit or migrate all projects immediately. First settle the shared conventions; then prioritize GalaxyGame; address other projects later.
+- Do not change the experimental subagent policy or assume Qwen capabilities beyond the separately verified policy.
+- Preserve the repository's main-only branch policy.
+
+**Status**: OPEN — shared workflow audit and proposed documentation alignment required; staged project-by-project reconciliation to follow. No project task files are authorized for bulk movement or rewriting by this entry.
