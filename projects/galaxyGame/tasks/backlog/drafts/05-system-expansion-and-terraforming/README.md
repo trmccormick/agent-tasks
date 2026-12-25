@@ -59,6 +59,38 @@ The intended in-game progression is:
 
 **Design authority:** [Eden Disconnect and Emergent History](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/player/eden_disconnect_and_emergent_history.md) · [Portals & AWS](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/technical/portals_and_aws.md) · [Natural Wormholes & EM](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/technical/natural_wormholes_and_em.md) · [System Blueprints & Procedural Generation](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/astronomy/system_blueprints.md)
 
+## Mars as the inner/outer Sol logistics hub
+
+Mars is intended to become the interchange hub between the asteroid belt and outer-planet network on one side, and the Earth–Venus–Mars inner-system loop on the other. This is a network role, not merely a Mars settlement or a destination for the first cycler. Its orbital infrastructure must support inbound/outbound cargo consolidation, storage, transfer, servicing, refueling where supplied, repair, ship construction, and onward dispatch. Mars surface industry and its moon outpost(s) are suppliers to this hub; they are not substitutes for the orbital depot/station or shipyards.
+
+The likely development progression is:
+
+1. Following the Luna L1 shipyard milestone, the first cycler and tug begin the Mars expansion program and establish transport capability for the initial Mars setup.
+2. Establish a Mars foothold/settlement and its supporting local operations using a staged bootstrap and AI Manager handoff comparable in principle to Luna, but adapted to Mars. This is not a requirement to copy Luna's exact manifest or settlement architecture.
+3. Establish a separate Mars-orbit depot/station as the logistics interchange. Keep the minimum useful depot/station capability distinct from later full industrial expansion.
+4. Develop Mars orbital shipyards after the depot/station and their material/logistics requirements are understood.
+5. Use the resulting hub to connect belt/outer-system traffic with the Earth–Venus–Mars inner loop.
+
+The exact order and overlap of surface foothold, orbital depot/station, and industrial buildout must be reconciled against the existing Mars mission/profile material and actual dependencies. Cyclers are reusable transport and may provide temporary staging; they are never permanent stations. Tugs are transport/construction assets within their demonstrated capability limits.
+
+## Mars moon industrial supply: capacity before count
+
+The current preferred approach is to start with **one** of Phobos or Deimos as a small, survey-driven industrial mining outpost, then expand to the second moon only when required production capacity, resource diversity, resilience, or economics justify it. The choice of first moon and its resource portfolio remain open pending survey and engineering evidence.
+
+Do not treat one outpost as a fixed design limit or two outposts as an automatic prerequisite. Size the first operation against the material and throughput demand for the Mars depot/station, shipyards, and their operating supply chains. Compare required construction schedules with recoverable resources, extraction/processing throughput, power, maintenance, equipment replacement, and delivery capacity. Add the second outpost when the first cannot meet the justified demand or when a second site provides a meaningful resource or resilience advantage.
+
+Phobos and Deimos have very low surface gravity. Outpost feasibility and capacity estimates must account for anchoring/restraint, excavation reaction forces, equipment mobility, regolith/material containment, dust and particle handling, cargo capture/transfer, and construction/maintenance in a microgravity-like environment. Do not assume that lunar surface equipment or workflows transfer unchanged. Compare surface processing with restrained or nearby orbital processing where that materially changes feasibility or transport economics. Keep resource composition unknown until survey/prospecting supports discoveries; do not assign a moon-specific resource mix in advance.
+
+## Milestone-oriented Rake, JSON, and integration-test coverage
+
+The Rake workflows, JSON profiles/manifests, and accelerated RSpec integration coverage are intended to support the complete milestone progression, not just the initial Luna demonstrator.
+
+- **JSON profiles/manifests:** define reusable scenario inputs, starting conditions, asset/cargo configurations, location-specific constraints, and controlled variants. Keep shared schema/configuration reusable while allowing Luna, Mars, moon-outpost, depot, shipyard, cycler, and tug scenarios to express their actual differences.
+- **Rake workflows:** provide explicit developer/operator workflows to preflight inputs, prepare or reset a scenario, perform finite bootstrap and handoff, and advance the real game loop in bounded intervals with observable reports. They must not script AI Manager decisions or perform Manager-owned operations after handoff.
+- **RSpec integration tests:** provide accelerated, independently asserted verification of domain/service behavior, failure paths, persisted state, inventory and cargo effects, logistics, production, and authoritative economic/ledger effects. They must not merely invoke Rake and trust its output.
+
+The test plan should grow by milestone: Luna bootstrap and operations; L1 then near-LEO depot; L1 shipyards; cycler/tug commissioning; Mars settlement and orbital depot/station; first moon outpost and its material supply; Mars shipyards; and belt/outer-system to inner-loop interchange. Include one-outpost and eventual two-outpost capacity scenarios. Earth HLT Mk3/Titan development remains a parallel supply workstream where its dependencies permit. Do not create duplicate executables or premature implementation tasks: inventory and extend existing Rake, JSON, and RSpec paths, then derive small independently verifiable tasks from demonstrated gaps.
+
 ## Sol-tested options and reusable strategy selection
 
 Sol is the reference environment in which we can deliberately test one development path and later try alternatives. It does not imply a bespoke fixed plan for every system. The AI Manager must eventually score feasible strategies against local resources, environment, infrastructure, logistics, costs, and development goals, then adapt to hybrid or procedurally generated systems.
