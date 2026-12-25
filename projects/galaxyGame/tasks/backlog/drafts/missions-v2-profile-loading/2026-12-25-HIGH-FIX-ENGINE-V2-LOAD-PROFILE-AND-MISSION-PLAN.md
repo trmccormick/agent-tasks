@@ -27,7 +27,7 @@ Add one generic EngineV2 entry point that loads a selected V2 profile file and r
 
 ## Prerequisite and evidence gate
 
-**Blocked by:** Completion and owner approval of `2026-12-07-MEDIUM-ARCHITECTURE-MISSIONS-V2-AUTHORING-CONTRACT-AND-TEMPLATE.md`.
+**Blocked by:** Completion and review of `2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md`, followed by an explicit owner-approved profile/mission-plan contract decision. The older `2026-12-07-MEDIUM-ARCHITECTURE-MISSIONS-V2-AUTHORING-CONTRACT-AND-TEMPLATE.md` is a non-dispatchable parent record, not an executable prerequisite.
 
 Before editing, verify the approved contract establishes all of the following:
 - The supported profile file location and identifier/reference convention.
@@ -117,5 +117,5 @@ Do not commit or push. Provide the exact diff, focused test command/result, conf
 
 ## Progress / Resume
 
-- **Status:** Draft; blocked by the authoring-contract decision and not approved for dispatch.
+- **Status:** Draft; blocked by schema evidence and the owner-approved contract decision; not approved for dispatch.
 - **Next step:** Complete and approve the source-backed authoring contract, then independently review this narrow loader task.
