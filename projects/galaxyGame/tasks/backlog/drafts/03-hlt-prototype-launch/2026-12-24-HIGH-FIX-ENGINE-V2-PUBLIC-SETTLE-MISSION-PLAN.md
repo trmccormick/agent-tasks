@@ -108,7 +108,7 @@ Do not start a second RSpec process if one is already running. Do not run the fu
 
 ## Dependencies
 
-**Requires:** Requires reviewed completion of: ordered phase loading, phase task-reference loading, generic parameter substitution, aggregate task results, and unknown-effect failure handling.  
+**Requires:** Reviewed completion of ordered phase loading, phase task-reference loading, aggregate task results, and unknown-effect failure handling. Generic parameter substitution is required only if the selected mission's actual task data contains `$target_body`; if the parameterization draft is correctly closed as not applicable because no such placeholder exists, record that disposition rather than blocking public integration on speculative support.  
 **Blocks:** Any later Rake or AI Manager caller integration.
 
 ## Stop conditions
