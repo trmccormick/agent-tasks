@@ -4,9 +4,9 @@
 
 ## Purpose
 
-Recent V2 mission work exposed a mismatch between the intended file-based mission structure, the profile/template guidance, and what TaskExecutionEngineV2 currently loads. The Luna mission Rake demonstrates parts of the file-resolution flow, but also contains mission-specific setup and hardcoded behavior that must not become generic engine behavior.
+Recent V2 mission work exposed a mismatch between the intended file-based mission structure, the profile/template guidance, and what TaskExecutionEngineV2 currently loads. The prepared Luna mission Rake demonstrates parts of the file-resolution flow, but also contains mission-specific setup and hardcoded behavior that must not become generic engine behavior.
 
-This workstream establishes the reusable mission-definition contract and loading boundary needed by the AI Manager. It does not implement Manager strategy/runtime wiring or turn the Luna Rake into a permanent operating model.
+This workstream establishes the mission-definition contract and loading boundary for the prepared mission set and its execution callers. It does not implement Manager strategy/runtime wiring, task-effect handlers, or turn the Luna Rake into a permanent operating model. The shared `missions/tasks_v2` definitions are intended for both player-initiated and AI Manager-initiated operations; this package concerns how prepared missions reference/load their definitions, not a Manager-only task library.
 
 ## Intended structure to confirm
 
