@@ -1429,6 +1429,13 @@ These are design and integration questions, not a request to settle exact layout
 - `check_unit_state` does not check the unit state.
 - Unknown actions may be skipped while returning success, and some handlers also return success when the settlement is missing.
 
+**Additional source check (2026-12-24, GalaxyGame `develop`; read-only, no tests or runtime execution):**
+- The checked-in V2 arrival-task examples use `add_to_inventory`, `set_status_flag`, and `gate_open`, none of which appears in the inspected `execute_effect` dispatcher. The bounded unknown-action correction should expose these as unsupported failures; it must not add those handlers or claim the task examples are executable.
+- `plan_tasks` reads inline `phases` and stores phase metadata; it does not resolve a profile's `mission_plan_ref`, separate phase documents, or phase task references. The checked-in `precursor_mission_profile_v1.json` uses inline phases and places some `task_ref` values directly on profile phase entries. Separately, `luna_mission.rake` contains a V2 path for `mission_plan_ref` → plan `phase_id` / `reference_file` → phase task references, including a `tasks_v2/` prefix and `_v2.json` filename convention. These are distinct observed shapes, not proof of one settled EngineV2 input contract.
+- The EngineV2 `load_phase_tasks` helper remains disconnected, uses a hardcoded Luna-specific legacy `MISSIONS_PATH` location, and silently returns an empty list when the phase file is missing. `load_task_library` reads the separate `TASKS_V2_PATH`; mission-specific definitions are located under `MISSIONS_V2_TASKS_PATH`. Keep those data roles distinct.
+- `parameterize_task` currently substitutes `$target_body` only one level inside `steps`. The checked-in V2 task examples contain no such placeholder; a recursive parameterization change should be made only if the selected local mission data demonstrates an actual use.
+- The focused `task_execution_engine_v2_spec.rb` currently covers resource-import and bus-registration paths, but does not directly cover unknown-action rejection, aggregate task results, nested parameter substitution, phase/task loading, or the public `settle` workflow.
+
 **Review needed:**
 - Trace the actual task definitions and execution path used for settlement bootstrap; identify which actions are real, which are placeholders, and which are not wired to `missions_v2/tasks`.
 - Ensure a task reports success only after its required state change or validation has actually occurred. Missing settlements, unsupported actions, insufficient inputs, unavailable equipment, and failed transfers must produce meaningful failure or blocked outcomes.
