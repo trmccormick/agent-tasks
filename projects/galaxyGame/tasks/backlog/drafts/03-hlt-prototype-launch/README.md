@@ -49,6 +49,28 @@ Preserve this **testing/deployment pattern** when comparing the new Rake and fut
 
 Do not copy its historical assumptions as approved current behavior. It contains test-only seed deposits, hard-coded launch pricing and construction multiplier, a randomized power-cycle simulation, rescue-to-zero cost fallbacks, manual account deposits for mining output, and historical GCC/USD payment assumptions. These need verification against current ledger, currency, mining, launch, and runtime implementations. In particular, prove that mining revenue is posted once through the authoritative economic path, costs and bonds use the correct currency/account, and repeated runs do not duplicate seed funding, revenue, or charges. The script is a pattern reference, not a current LDC policy or a reliable assertion of production economics.
 
+## Separate maintained integration tests for the planned Rake workflow
+
+Consider adding a maintained integration-test suite alongside the planned demonstrator Rake tasks. The Rake tasks and integration tests have related but distinct responsibilities:
+
+- **Rake tasks** are repeatable scenario/bootstrap tools. They establish the selected test world and, where explicitly intended, run a controlled demonstrator workflow. The HLT bootstrap remains finite and stops at the AI Manager handoff.
+- **Integration tests** independently verify the application contracts used by those tasks: profile/manifest loading, craft and payload readiness, deployment and landing state, settlement inventory transfer, Manager decisions, task/job creation, robot execution, persisted effects, failure handling, and repeatability.
+- **Legacy integration scripts** are historical pattern references. Their useful stages and assertions should inform the new suite, while obsolete setup shortcuts and simulated effects should be replaced by current application paths.
+
+Avoid simply wrapping the entire Rake task in one integration test. Prefer focused tests around the real service/domain boundaries, plus a small number of end-to-end scenario tests that prove the handoff and the first Manager-controlled operation together. This gives failures a clear owner and keeps routine test runs smaller than a full demonstrator scenario.
+
+A useful initial split to evaluate is:
+
+1. Profile/manifest and blueprint preflight tests (read-only inputs and validation).
+2. Craft, fit, payload, and deployment integration tests.
+3. Landing, settlement initialization, and cargo-handoff integration tests.
+4. AI Manager selection/assignment and task-creation integration tests.
+5. Robot or equipment execution and persisted-effect integration tests.
+6. Failure-path, reset/isolation, and idempotency tests.
+7. One narrow end-to-end HLT scenario test that joins bootstrap handoff to the first Manager-owned operation.
+
+Keep the Rake task's output useful as a human-readable scenario report, but do not rely on console output as the test oracle. Tests should assert persisted records and before/after effects through supported application interfaces. Reuse shared factories/fixtures and service contracts where available; do not create a parallel test-only game model. The exact test locations, framework conventions, and smallest useful test set must be checked against the current repository before implementation.
+
 ## Additional integration-test examples — derive the initial test stages
 
 The other scripts in `galaxy_game/integration-tests` add important test patterns beyond craft transit and satellite economics. Use them as **verification-pattern references**, not as current implementation contracts:
