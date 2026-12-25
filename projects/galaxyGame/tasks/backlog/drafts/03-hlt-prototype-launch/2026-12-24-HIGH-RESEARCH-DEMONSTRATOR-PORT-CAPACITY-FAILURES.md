@@ -133,7 +133,7 @@ When a stop condition is reached, do not improvise a substitute. Record the exac
 
 ## Dependencies
 
-Blocked by `2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-EXECUTION-IDENTITY-AND-SEQUENCE.md`.
+Blocked by `2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-MISSION-SEQUENCE.md`.
 
 **Blocks**: The final baseline synthesis is blocked until all four evidence reports are complete. No implementation task is authorized by these investigations.
 
