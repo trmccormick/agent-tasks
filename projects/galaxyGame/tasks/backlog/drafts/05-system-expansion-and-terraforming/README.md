@@ -141,3 +141,22 @@ Sol is the reference environment in which we can deliberately test one developme
 - **Atlas:** The much larger Moon Mover, a later craft/program still in design, intended to reposition celestial bodies beyond tug capability. Phobos and Deimos are possible applications for Atlas, not the tug; this is a later capability and is not part of the initial Mars mining-outpost plan.
 
 These approaches are options to test and compare, not a mandatory sequence or exhaustive catalog. The AI Manager's strategic evaluation must remain capability- and condition-based rather than system-specific scripting.
+
+
+## Technology tree and capability availability
+
+Treat this expansion roadmap as a source of scenarios and capability requirements for the GalaxyGame technology tree—not as a list of missions that automatically grant technology. The tech tree governs what technologies exist, what is researched or otherwise developed, what has been unlocked, and what is actually available for use at a given point in the simulation.
+
+Keep these states distinct:
+- **Known or discoverable:** a technology may exist in the world's knowledge/research space without being available to the player's or AI Manager's organization.
+- **Researchable:** prerequisites, observations, facilities, expertise, and resources make the technology a valid research or development target.
+- **Developed/unlocked:** the required research and engineering work has produced a usable capability or blueprint.
+- **Available to an organization:** the organization has access to the technology, required designs/blueprints, trained capability, and any licensing or transfer rights.
+- **Operationally deployable:** the organization also has the required craft, equipment, materials, facilities, power, propellant, workforce/robots, and logistics to build and operate it.
+
+Do not equate a technology-tree unlock with a finished asset, a completed construction project, or immediate operational readiness. Conversely, do not make a capability available merely because a scenario needs it. Scenario planning should expose the technology and capability gaps that block an approach, while the AI Manager chooses research, investment, acquisition, construction, and deployment priorities within the rules.
+
+Use the Phobos/Deimos slag-engine progression as one example of a reusable technology chain: mining and contained material handling; slag collection, sorting, and conditioning; reliable propellant storage/feed; slag-engine design and fabrication; mounting, controls, and orbital navigation; controlled low-thrust orbit adjustment; and sustained station-keeping with replenished propellant and maintenance. Each stage should establish reusable technologies, facilities, recipes, equipment, or operational knowledge that can support other bodies and projects—not a one-off moon mission unlock. Keep engineering performance and feasibility unresolved until validated.
+
+The same principle applies to asteroid relocation/conversion, small-moon conversion, purpose-built station assembly, orbital depots and shipyards, and cycler/tug operations. Comparative scenario runs should record which technologies and organizational capabilities each strategy requires, which are available at the start, which can be researched or acquired, the dependency chain, development/build time, and the resulting operational readiness. Keep hard feasibility gates separate from strategic scoring. Do not hard-code a winning strategy or a fixed technology availability date.
+
