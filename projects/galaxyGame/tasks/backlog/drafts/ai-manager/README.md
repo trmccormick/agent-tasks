@@ -10,18 +10,22 @@ The active design source is `galaxyGame/docs/wiki/services/ai_manager.md`. Read 
 
 ## Current priority and sequence
 
-**Owner direction (2026-12-10): the prototype / HLT Rake readiness path is primary.** The immediate work is to complete the blueprints, operational data, and mission JSON needed for the prototype, then prove verifiable domain outcomes through the Luna/HLT Rake. The AI Manager strategic and production-runtime workstream is parked until a working Luna Rake baseline exists.
+**Owner direction (2026-12-25):** the deployment objective is a functioning Earth–Luna settlement whose operations are directed by the AI Manager; Mars expansion follows that milestone. The HLT Prototype is a bounded validation step, not the complete Luna settlement. Its finite bootstrap establishes the selected scenario, tracked arrival/landing, settlement and cargo handoff, then exits. The Manager's post-handoff operational responsibility is a separate required capability: it must select/assign work and produce real persisted outcomes through the application runtime.
+
+The immediate development sequence is therefore to complete the prototype's required data and mission inputs, establish the EngineV2 loading/execution boundaries, validate the finite bootstrap, and then prove the Manager handoff and a real Manager-owned operation. The bootstrap Rake does not require the AI Manager; the broader demonstrator does require a post-handoff Manager validation. Do not treat Manager work as permanently deferred, but do not pull strategic/runtime integration into the bootstrap or generic loader tasks.
 
 | Draft | Current disposition | Purpose / constraint |
 |---|---|---|
-| `01-manager-runtime-entrypoint-review.md` | **Complete** — read-only runtime-entrypoint review; no Manager wiring authorized by its completion. | Established the runtime/orchestration questions and evidence boundary. Retain as completed review material. |
-| `02-strategy-state-contract.md` | **Parked** | Do not advance StrategySelector/StateAnalyzer integration ahead of the working Luna Rake baseline. |
-| `03-luna-task-execution.md` | **Parked as AI Manager implementation** | Its domain-outcome requirements inform Rake/EngineV2 hardening, but do not pull Manager runtime integration forward. Revisit after the Rake baseline and required V2 loading prerequisites are established. |
-| `04-acquisition-escalation-review.md` | **Parked** | Revisit only after local acquisition and operational outcomes can be assessed against the stable Rake/domain path. |
-| `07-operational-manager-decision-performance-audit.md` | **Draft — read-only investigation** | Trace the older OperationalManager decision callers, performance-file provenance, and decision/outcome feedback. Does not authorize runtime wiring. |
-| `08-ai-manager-teaching-and-pattern-knowledge-flow-audit.md` | **Draft — read-only investigation** | Trace teaching/extraction Rake tasks, knowledge-file writers/readers, and actual runtime consumers. Does not authorize training-system redesign. |
+| `01-manager-runtime-entrypoint-review.md` | **Complete** — read-only runtime-entrypoint review; no Manager wiring authorized by its completion. | Established runtime/orchestration questions and evidence boundary; retain as completed review material. |
+| `02-strategy-state-contract.md` | **Deferred until operational outcomes are available** | StrategySelector/StateAnalyzer integration should follow a proven task-execution and Manager-operation path, not precede it. |
+| `03-luna-task-execution.md` | **Parent map only — do not dispatch as one task** | Its effect-authority requirements remain relevant. First resolve the exact prepared Luna profile/plan/phase/task chain, then derive small handler/effect tasks from evidence. Keep this separate from generic profile/phase/task loading. |
+| `04-acquisition-escalation-review.md` | **Deferred** | Revisit after local acquisition and operational outcomes can be assessed against the stable domain/runtime path. |
+| `07-operational-manager-decision-performance-audit.md` | **Draft — read-only investigation** | Trace older OperationalManager decision callers, performance-file provenance, and decision/outcome feedback; does not authorize runtime wiring. |
+| `08-ai-manager-teaching-and-pattern-knowledge-flow-audit.md` | **Draft — read-only investigation** | Trace teaching/extraction Rake tasks, knowledge-file writers/readers, and actual runtime consumers; does not authorize training-system redesign. |
 
-The next parallel code-work priority is **TaskExecutionEngineV2 and Rake/domain-path hardening**, not Manager wiring. Keep the generic V2 profile-loading work separate from mission-specific Rake setup and effect execution. Verify persisted domain outcomes rather than treating task dispatch, registration metadata, logs, or successful return values as proof that an operation occurred.
+The immediate code/data work remains focused on the prepared Luna demonstrator: EngineV2 profile → mission-plan → ordered-phase → phase-task-reference loading, separately scoped task-parameter and result/failure behavior, mission-specific Rake setup, and authoritative domain effects. Do not combine these into a monolithic engine rewrite. Verify persisted domain outcomes rather than treating task dispatch, registration metadata, logs, or successful return values as proof that an operation occurred.
+
+The shared `missions/tasks_v2` JSON definitions are intended to be world-agnostic and usable by both players and the AI Manager. Their caller/authorization paths may differ, but supported task semantics and authoritative effects should be shared. The prepared `missions_v2` mission set is currently Luna-focused; do not mistake that current test scope for a restriction on the shared task library.
 
 The operational event-feed API draft is a secondary parallel candidate only after real domain outcomes and authoritative event producers exist; it must not become a way to manufacture AI Manager activity while the runtime remains parked.
 
