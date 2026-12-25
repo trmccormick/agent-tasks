@@ -42,7 +42,7 @@ STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
        test ! -e projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-LOAD-ORDERED-PHASES.md && test -f projects/galaxyGame/tasks/active/2026-12-24-HIGH-FIX-ENGINE-V2-LOAD-ORDERED-PHASES.md
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
-  4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
+  4. Open the active task file and change YAML status from draft to active. Verify the updated status.
 
   5. Record Git-state inspection, any staging command, git mv, verification outputs, and YAML status change in the task handoff or evidence record. If this task requires a synthesis report, record the Step 0 evidence there before proceeding.
 
@@ -101,10 +101,10 @@ The current `plan_tasks` reads `manifest['phases']` as inline phase metadata. Th
 - `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spec.rb`
 
 **Implementation steps:**
-1. Inspect the exact mission-plan and phase-reference schema in the runtime data files identified by the project guide; do not assume ignored JSON files are present in Git.
-2. Add a small loader method that accepts the mission-plan data (or its already-resolved path) and resolves each phase reference using the existing missions path conventions.
+1. Inspect the actual profile, mission-plan, and phase files in the local checkout, including ignored JSON data. Verify the real reference field names and file layout before coding. If the referenced mission plan or phase files are absent, stop and report the missing evidence; do not invent a schema.
+2. Add a small loader that resolves the mission plan through `GalaxyGame::Paths::MISSIONS_V2_PLANS_PATH` and its phase references through `GalaxyGame::Paths::MISSIONS_V2_PHASES_PATH`.
 3. Preserve declared phase order exactly; do not sort by filename or phase label.
-4. Fail clearly when a required mission plan, phase reference, or referenced phase file is missing or malformed. Do not silently skip a required phase.
+4. Fail clearly when a required mission plan, phase reference, or referenced phase file is missing or malformed. Do not silently skip a required phase. Do not fall back to legacy `MISSIONS_PATH`.
 5. Add focused tests using temporary fixture data or stubs for ordered loading, empty phase list if allowed by schema, missing phase file, and malformed phase data.
 6. Run the focused EngineV2 spec.
 
@@ -115,7 +115,7 @@ Loading task JSON from each phase, executing phases, parameter substitution, Rak
 
 - [ ] The loader returns phase documents in mission-plan order.
 - [ ] A missing or malformed required phase is reported as a failure, not omitted.
-- [ ] Path resolution uses existing `GalaxyGame::Paths` conventions and does not hardcode Luna-specific directories.
+- [ ] Path resolution uses `MISSIONS_V2_PLANS_PATH` and `MISSIONS_V2_PHASES_PATH`; it does not use legacy `MISSIONS_PATH` or hardcode Luna-specific directories.
 - [ ] Focused tests pass.
 
 ## Dependencies

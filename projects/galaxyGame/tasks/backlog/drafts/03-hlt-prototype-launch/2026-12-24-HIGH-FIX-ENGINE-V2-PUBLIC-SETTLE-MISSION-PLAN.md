@@ -42,7 +42,7 @@ STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
        test ! -e projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-PUBLIC-SETTLE-MISSION-PLAN.md && test -f projects/galaxyGame/tasks/active/2026-12-24-HIGH-FIX-ENGINE-V2-PUBLIC-SETTLE-MISSION-PLAN.md
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
-  4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
+  4. Open the active task file and change YAML status from draft to active. Verify the updated status.
 
   5. Record Git-state inspection, any staging command, git mv, verification outputs, and YAML status change in the task handoff or evidence record. If this task requires a synthesis report, record the Step 0 evidence there before proceeding.
 
@@ -102,7 +102,7 @@ The public `settle` method currently calls `plan_tasks` and `execute_tasks`, but
 
 **Implementation steps:**
 1. Confirm the prerequisite tasks are merged and reviewed; verify the current public method signatures before editing.
-2. Use the mission-plan/profile/manifest inputs already supplied to the engine; do not invent a new Rake-only input path.
+2. Inspect the actual local profile, mission-plan, phase, task, and manifest files and establish exactly how the public engine receives the target body and configured mission. If the public input contract is not already defined by the code/data, stop and report the smallest required owner decision; do not invent a constructor signature or Rake-only input path.
 3. Compose the existing loader steps in this order: mission plan → ordered phases → ordered task definitions → parameterized task definitions → task execution.
 4. Return the aggregate execution result to the caller.
 5. Keep loading and execution orchestration inside the engine. Do not make private helpers public solely for Rake access.
@@ -128,6 +128,7 @@ Rake integration, bootstrap/AI Manager ownership decisions, domain-specific sate
 ## Stop conditions
 
 - The inspected code or data contract differs materially from the verified starting point.
+- The target-body/profile/mission-plan/manifest input contract is not established by the actual code and data.
 - The task cannot be completed within the listed files without unrelated changes.
 - A prerequisite is incomplete or its interface differs from what this task expects.
 - The required focused test cannot be run using the project's documented environment.

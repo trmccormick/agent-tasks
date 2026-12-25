@@ -42,7 +42,7 @@ STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
        test ! -e projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-GENERIC-TASK-PARAMETERS.md && test -f projects/galaxyGame/tasks/active/2026-12-24-HIGH-FIX-ENGINE-V2-GENERIC-TASK-PARAMETERS.md
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
-  4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
+  4. Open the active task file and change YAML status from draft to active. Verify the updated status.
 
   5. Record Git-state inspection, any staging command, git mv, verification outputs, and YAML status change in the task handoff or evidence record. If this task requires a synthesis report, record the Step 0 evidence there before proceeding.
 
@@ -92,7 +92,7 @@ Branch inspected for drafting: `fix/missions-v2-phase-ref-and-v2-suffix`
 Engine: `galaxy_game/app/services/ai_manager/task_execution_engine_v2.rb`  
 Focused spec: `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spec.rb`
 
-`parameterize_task` deep-copies a task but only substitutes `$target_body` inside `steps`. The V2 task definitions use parameters in other structures, including `effects` and completion criteria, so values can remain unresolved when execution begins.
+`parameterize_task` currently substitutes `$target_body` only inside `steps`. The helper must apply that already-supported placeholder consistently throughout nested task data. This task does not establish a general parameter-map contract or introduce additional placeholder names.
 
 ## Scope
 
@@ -101,11 +101,11 @@ Focused spec: `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spe
 - `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spec.rb`
 
 **Implementation steps:**
-1. Inspect the current task JSON parameter conventions and the existing `parameterize_task` implementation.
-2. Implement recursive substitution for string values in nested hashes and arrays. Preserve keys unless the existing data contract explicitly defines parameterized keys; do not introduce key substitution in this task.
-3. Resolve the supported parameter names from the task context, including `$target_body` and the parameter map supplied by the calling phase/task context. If the current method has no parameter-map argument, add the smallest explicit argument needed and update only its direct call sites.
-4. Define deterministic behavior for an unresolved placeholder: return a clear failure/raise a documented argument error before effects execute. Do not silently leave unresolved required placeholders.
-5. Add unit examples for nested hashes, arrays, multiple placeholders in one string, unchanged ordinary strings/numbers/booleans, and unresolved placeholders.
+1. Inspect the current `parameterize_task` implementation and the actual task/profile data available in the local checkout, including ignored mission JSON where applicable.
+2. Implement recursive substitution of `$target_body` in string values throughout nested hashes and arrays. Preserve keys and all non-string values unchanged.
+3. Do not add a generic parameter map, new placeholder names, key substitution, or new calling-context arguments in this task.
+4. If the actual mission data contains any placeholder other than `$target_body`, stop and report its exact file/path/value; do not guess the parameter contract.
+5. Add focused examples for `$target_body` in `steps`, `effects`, and completion criteria where those structures exist in the verified data, nested arrays/hashes, multiple occurrences in one string, and unchanged ordinary strings/numbers/booleans.
 6. Run the focused EngineV2 spec.
 
 **Out of scope:**
@@ -113,10 +113,10 @@ Mission plan/phase loading, task execution semantics, effect dispatch, mission J
 
 ## Acceptance criteria
 
-- [ ] Nested string values in `steps`, `effects`, and completion criteria are parameterized.
-- [ ] Arrays and nested hashes are traversed without changing their shape.
-- [ ] Ordinary values remain unchanged.
-- [ ] Unresolved required placeholders are detected before task effects execute.
+- [ ] `$target_body` is substituted recursively in all verified nested string-value locations.
+- [ ] Arrays and nested hashes retain their shape; keys and non-string values remain unchanged.
+- [ ] No new parameter names or parameter-map contract are introduced.
+- [ ] Any other placeholder found in actual mission data is reported as a stop condition, not silently generalized.
 - [ ] Focused tests pass; no mission Rake or full suite is run.
 
 ## Dependencies
