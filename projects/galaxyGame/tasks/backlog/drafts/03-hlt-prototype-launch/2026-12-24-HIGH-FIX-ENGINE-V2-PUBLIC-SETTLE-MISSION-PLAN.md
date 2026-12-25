@@ -36,6 +36,14 @@ The handoff template is intentionally concise; task-specific instructions and ev
 
 This task is a draft awaiting independent review and human approval. It is not authorized for implementation or dispatch.
 
+## Architecture gate — not yet cleared
+
+This implementation draft is blocked by an unresolved owner-level architecture decision: the Manager-to-deployment handoff and whether the public `settle` entry point should own or coordinate EngineV2 execution have not yet been established.
+
+Do not use this task to make that architecture decision. Before this task can pass final readiness, the owner decision must be recorded in the GalaxyGame project knowledge base, and the task must be reconciled against that decision. If the decision selects a different caller or orchestration boundary, replace or retire this implementation draft rather than forcing EngineV2 into the path.
+
+Until that gate is cleared, this task remains a draft even if its code-level prerequisites are complete.
+
 ## Task: Connect the public settle entry point to the V2 mission-plan workflow
 
 **Single objective**
@@ -106,6 +114,7 @@ Do not start a second RSpec process if one is already running. Do not run the fu
 ## Stop conditions
 
 - The inspected code or data contract differs materially from the verified starting point.
+- The Manager-to-deployment ownership decision or public settle orchestration boundary remains unresolved.
 - The target-body/profile/mission-plan/manifest input contract is not established by the actual code and data.
 - The task cannot be completed within the listed files without unrelated changes.
 - A prerequisite is incomplete or its interface differs from what this task expects.
