@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Define the first practical development stage for Phobos and Deimos as two small mining outposts in their existing Mars orbits. Use the Luna settlement/outpost pattern as a starting capability baseline, adapted to the two moons and their survey findings. The goal is a playable survey-driven development loop, not a predetermined resource manifest.
+Define a capacity-driven, expandable industrial mining program for Phobos and Deimos in their existing Mars orbits. Start with one small mining outpost on the moon that survey, resource, engineering, and logistics evidence identifies as the better initial site. Add the second outpost only when Mars construction/operating demand, resource diversity, resilience, or economics justify the additional capacity. Use the Luna settlement/outpost pattern as a capability reference, not a fixed manifest or identical build sequence. The goal is a playable survey-driven development loop, not a predetermined resource manifest.
 
 ## Scenario role in capability planning
 
@@ -23,11 +23,13 @@ The foundation audit must reconcile the existing ResourceDeposit model and older
 
 ## Starter outpost baseline
 
-Both moons receive a small initial outpost, using the Luna pattern as a starting baseline for capabilities rather than copying its exact manifest or sequence. Initial capabilities should be sufficient to conduct follow-up surveys and begin limited operations:
+Only one moon receives the initial outpost. The first site's selection must be evidence-based and remains open until survey, accessibility, low-gravity engineering, resource, and transport comparisons are available. The second moon remains a future expansion option, not an initial prerequisite. The first outpost uses the Luna pattern as a starting baseline for capabilities rather than copying its exact manifest or sequence. Initial capabilities should be sufficient to conduct follow-up surveys and begin limited operations:
 
 - Survey/prospecting and site characterization.
 - Communications and navigation support.
 - Local power generation, distribution, and thermal management.
+- Anchoring/restraint and reaction-force management appropriate to extremely low gravity.
+- Contained excavation, collection, sorting, and transfer methods that prevent uncontrolled material escape.
 - Robotic access, excavation, collection, and material handling.
 - Basic sorting and limited pilot processing.
 - Storage for raw materials, processed products, and operational supplies.
@@ -35,6 +37,16 @@ Both moons receive a small initial outpost, using the Luna pattern as a starting
 - Cargo handling and transfer to the separate Mars-orbit logistics network.
 
 Keep initial processing and fabrication deliberately limited. The outposts should support repairs and incremental growth, not begin as full refineries, shipyards, or large settlements.
+
+## Capacity and second-outpost decision
+
+The number of outposts is a capacity decision, not a fixed mission count. Establish the material demand for the Mars orbital depot/station, shipyards, maintenance, and recurring operations. Compare that demand with the first outpost's sustainable extraction, processing, fabrication, storage, and delivery throughput. Include power, maintenance, spare parts, equipment replacement, crew/robot availability, transport windows, and losses/costs. The second outpost is justified when it closes a demonstrated capacity shortfall, supplies a materially different resource portfolio, or provides worthwhile resilience at an acceptable lifecycle cost.
+
+Do not assume the two moons have equal resources or identical operating costs. Keep the first site's identity open until survey and engineering evidence is available.
+
+## Low-gravity engineering constraints
+
+Phobos and Deimos surface gravity is extremely weak. The design review must explicitly assess how mining and industrial equipment stays anchored, how drilling/cutting reactions are managed, how loose material is contained, how equipment moves without uncontrolled recoil, and how collected cargo is secured for transfer. Compare surface processing with restrained orbital or nearby processing where it changes the mass/energy/logistics balance. These are game-scale feasibility and capacity questions; do not invent detailed hardware performance values.
 
 ## AI Manager adaptation after survey
 
@@ -62,7 +74,7 @@ The Worldhouse is the environmental enclosure; workshops, processing equipment, 
 
 ## Expected result
 
-1. A small starter-outpost plan for each moon using a shared baseline capability set.
+1. A capacity-sized first-outpost plan for one selected moon, with the second moon retained as a conditional expansion.
 2. A survey-to-discovery data flow that distinguishes unknowns, observations, accepted discoveries, and authoritative geological inventory.
 3. A shared-versus-moon-specific capability matrix driven by survey findings, not assumed compositions.
 4. A configurable process for the AI Manager to select extraction, processing, and fabrication modules after discoveries.
@@ -77,4 +89,4 @@ The Worldhouse is the environmental enclosure; workshops, processing equipment, 
 - Keep this a draft planning task; do not promote or dispatch it.
 - Do not modify mission profiles, runtime code, blueprints, or operational data.
 - Do not invent precise resource percentages, production rates, cavity dimensions, pressure targets, or laser performance.
-- Keep the first outposts small, useful, and incrementally expandable.
+- Start with one small, useful, incrementally expandable outpost; add the second only when demonstrated demand/capacity analysis justifies it.
