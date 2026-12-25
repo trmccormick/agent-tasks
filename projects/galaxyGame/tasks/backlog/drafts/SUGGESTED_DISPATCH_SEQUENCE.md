@@ -1,9 +1,9 @@
 # Suggested Dispatch Sequence
 
 **Status:** Owner-controlled planning record — not an autonomous dispatch queue  
-**Last reconciled:** 2026-12-20
+**Last reconciled:** 2026-12-25
 
-This document records the current owner-directed development progression. It does not authorize task promotion, dispatch, or implementation. The owner chooses the next piece of work according to the needs of the deployment sequence.
+This document records the owner-directed development progression toward a functioning Earth–Luna settlement operated by the AI Manager, with Mars expansion after that milestone. The HLT Prototype is a limited validation step, not the complete settlement. This document does not authorize task promotion, dispatch, or implementation; the owner selects each piece of work according to deployment dependencies.
 
 ## Controlling rules
 
@@ -30,9 +30,11 @@ After the prototype test, the owner selects the next deployment capability expli
 
 The Nov 27 power-thermal capacity research and structure/settlement aggregation tasks remain on hold. Unit/craft JSON work does not authorize those research tasks.
 
-## Luna simulation test path (proposed 2026-12-20)
+## Luna simulation test path (owner-directed planning, reconciled 2026-12-25)
 
-**Recorded at the owner's request. This is a proposed order, not a selection: the owner still selects each item, and nothing here authorizes dispatch.** The test is the HLT Prototype integrated run (Phase 03 bootstrap Rake, then Manager takeover). Its entry gate is the one in `drafts/03-hlt-prototype-launch/README.md`: required equipment blueprints and operational data complete and reviewed with finalized ids; manifest references those ids; the fit review supplied mass, size and port findings; the mission profile reconciled with current code and wiki; and the backend paths proven.
+This remains a dependency map, not an automatic dispatch queue. The target is a functioning Earth–Luna settlement with AI Manager-directed operations; the HLT Prototype validates a deliberately limited slice of the deployment path. Its entry gate remains the one in `drafts/03-hlt-prototype-launch/README.md`: required equipment blueprints and operational data complete and reviewed with finalized identifiers; manifest references those identifiers; fit inputs are available; mission/profile/plan references agree with current code and wiki; and the required backend paths are proven.
+
+Keep the three mission-data areas distinct: `missions/` contains original mission files across the game; `missions/tasks_v2/` is the reusable, world-agnostic JSON task library (not Luna-only) intended for player and AI Manager use; `missions_v2/` contains prepared updated missions and is currently Luna-focused. The initial extraction work may be Luna-originated without limiting the reusable library's intended scope. `missions_v2/tasks`, where present, is mission-facing rollout/tuning/configuration, not a replacement for the shared library.
 
 ### Two laptops
 
