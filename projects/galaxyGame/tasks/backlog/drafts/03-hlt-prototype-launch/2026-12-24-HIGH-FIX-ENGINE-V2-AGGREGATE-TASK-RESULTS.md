@@ -69,7 +69,7 @@ The private `execute_tasks` iterates over `@task_plan`, prints each task result,
 - `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spec.rb`
 
 **Implementation steps:**
-1. Inspect current `execute_tasks` and `execute_task` contracts, including the shape expected by the task-name logging expression. Keep the tests isolated from `plan_tasks` and mission-file loading; use executable task hashes in `@task_plan` and stub `execute_task`.
+1. Inspect current `execute_tasks` and `execute_task` contracts, including the shape expected by the task-name logging expression. Keep the tests isolated from `plan_tasks` and mission-file loading; use executable task hashes in `@task_plan`, stub `execute_task`, and invoke the private method with `engine.send(:execute_tasks)` in the spec. Do not change its visibility.
 2. Track each task result and return false if any task returns false; return true only when all planned tasks return true.
 3. Preserve current task ordering and current continue-after-failure behavior; do not introduce stop-on-first-failure in this task.
 4. Ensure exceptions are not converted into success. Preserve existing exception propagation unless current documented contract explicitly requires wrapping.
@@ -77,7 +77,7 @@ The private `execute_tasks` iterates over `@task_plan`, prints each task result,
 6. Run the focused EngineV2 spec.
 
 **Out of scope:**
-Mission-plan loading, phase/task reference resolution, parameter substitution, Rake exit status, changes to effect handlers, or changes to task ordering.
+Mission-plan loading, phase/task reference resolution, parameter substitution, Rake exit status, changes to effect handlers, changes to task ordering, or adapting the current inline phase-metadata plan shape into executable tasks.
 
 ## Required verification
 
