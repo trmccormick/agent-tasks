@@ -5,6 +5,21 @@
 
 
 
+## Pickup for 2026-12-25 — Demonstration Rake
+
+Owner direction (Tracy, 2026-12-24 evening):
+
+- **Focus:** make `missions_v2:demonstrator` (EngineV2 prototype) run, on `fix/missions-v2-phase-ref-and-v2-suffix`. Other Rakes wait.
+- **Correction:** the 11 passed / 9 failed Qwen run was `luna_mission:execute` (precursor), not the demonstrator. It is not evidence that the prototype runs. The precursor mission and its data are not ready to test, so do not give its failure research drafts to Qwen yet.
+- **Task style:** thin, one change, one easy test, wiki link for intent, usable by Tracy and Qwen without a planning session.
+
+VERIFIED (GitHub, branch tip `feb7382e`): compared with `develop`, only `luna_mission.rake` and `legacy_port_adapter.rb` (syntax fix) changed. `missions_v2:demonstrator` does not load the mission plan, phases or tasks.
+
+PROPOSED next steps:
+
+1. Prepare the EngineV2 "reject unknown effect actions" draft for Qwen (set the base branch to the prototype branch, thin it, review, approve).
+2. Write one new thin task: the demonstrator Rake loads the mission and lists its phases and tasks in order.
+
 ## Session Progress — 2026-12-24 (RSpec stabilization and branch workflow)
 
 ### RSpec stabilization — latest full-suite result
