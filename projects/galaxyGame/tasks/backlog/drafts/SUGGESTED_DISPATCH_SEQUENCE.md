@@ -30,7 +30,12 @@ After the prototype test, the owner selects the next deployment capability expli
 
 The Nov 27 power-thermal capacity research and structure/settlement aggregation tasks remain on hold. Unit/craft JSON work does not authorize those research tasks.
 
-## Luna simulation test path (owner-directed planning, reconciled 2026-12-25)
+## Luna simulation test path
+
+### Luna deployment sequence — two robotic precursors before crew
+
+The HLT Prototype is a separate Phase 03 prototype-launch/validation effort; it is not one of the Luna precursor missions and does not replace them. The intended operational sequence remains **Precursor Landing 1 → Precursor Landing 2 → First Human Mission**. Precursor Landing 1 establishes the early robotic landing and initial ISRU/tank-farm infrastructure; TEU/PVE processing may yield some water, but this is not PSR ice mining. Precursor Landing 2 expands/prepares the habitat and supporting extraction infrastructure and makes the initial occupied habitat safe. The First Human Mission then brings the crew and begins scalable PSR polar-ice mining, commissioning the extraction, power, processing, storage, and safety systems while robotic settlement construction continues. Do not collapse these into a single HLT/bootstrap mission or move scalable PSR mining into either precursor.
+ (owner-directed planning, reconciled 2026-12-25)
 
 This remains a dependency map, not an automatic dispatch queue. The target is a functioning Earth–Luna settlement with AI Manager-directed operations; the HLT Prototype validates a deliberately limited slice of the deployment path. Its entry gate remains the one in `drafts/03-hlt-prototype-launch/README.md`: required equipment blueprints and operational data complete and reviewed with finalized identifiers; manifest references those identifiers; fit inputs are available; mission/profile/plan references agree with current code and wiki; and the required backend paths are proven.
 
