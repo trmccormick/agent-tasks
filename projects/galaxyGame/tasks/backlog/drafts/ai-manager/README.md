@@ -10,6 +10,11 @@ The active design source is `galaxyGame/docs/wiki/services/ai_manager.md`. Read 
 
 ## Current priority and sequence
 
+### Luna deployment sequence — two robotic precursors before crew
+
+The HLT Prototype is a separate Phase 03 prototype-launch/validation effort; it is not one of the Luna precursor missions and does not replace them. The intended operational sequence remains **Precursor Landing 1 → Precursor Landing 2 → First Human Mission**. Precursor Landing 1 establishes the early robotic landing and initial ISRU/tank-farm infrastructure; TEU/PVE processing may yield some water, but this is not PSR ice mining. Precursor Landing 2 expands/prepares the habitat and supporting extraction infrastructure and makes the initial occupied habitat safe. The First Human Mission then brings the crew and begins scalable PSR polar-ice mining, commissioning the extraction, power, processing, storage, and safety systems while robotic settlement construction continues. Do not collapse these into a single HLT/bootstrap mission or move scalable PSR mining into either precursor.
+
+
 **Owner direction (2026-12-25):** the deployment objective is a functioning Earth–Luna settlement whose operations are directed by the AI Manager; Mars expansion follows that milestone. The HLT Prototype is a bounded validation step, not the complete Luna settlement. Its finite bootstrap establishes the selected scenario, tracked arrival/landing, settlement and cargo handoff, then exits. The Manager's post-handoff operational responsibility is a separate required capability: it must select/assign work and produce real persisted outcomes through the application runtime.
 
 The immediate development sequence is therefore to complete the prototype's required data and mission inputs, establish the EngineV2 loading/execution boundaries, validate the finite bootstrap, and then prove the Manager handoff and a real Manager-owned operation. The bootstrap Rake does not require the AI Manager; the broader demonstrator does require a post-handoff Manager validation. Do not treat Manager work as permanently deferred, but do not pull strategic/runtime integration into the bootstrap or generic loader tasks.
