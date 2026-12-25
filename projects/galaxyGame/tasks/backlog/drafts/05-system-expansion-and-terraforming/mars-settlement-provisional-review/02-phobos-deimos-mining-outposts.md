@@ -90,3 +90,25 @@ The Worldhouse is the environmental enclosure; workshops, processing equipment, 
 - Do not modify mission profiles, runtime code, blueprints, or operational data.
 - Do not invent precise resource percentages, production rates, cavity dimensions, pressure targets, or laser performance.
 - Start with one small, useful, incrementally expandable outpost; add the second only when demonstrated demand/capacity analysis justifies it.
+## Technology-tree progression and unlock dependencies
+
+The slag-engine concept is intended as a progression of technologies and industrial capabilities, not a special scripted Phobos/Deimos mission. The technology tree must represent both prerequisite knowledge and the practical industrial chain needed to make the capability usable.
+
+A candidate progression to investigate is:
+
+1. **Mining and material handling:** establish extraction, collection, containment, sorting, and reliable movement of raw materials in very low gravity.
+2. **Slag stream management:** identify and characterize industrial slag outputs; develop separation, collection, storage, and handling methods that produce a consistent feedstock rather than assuming all waste is suitable.
+3. **Propellant preparation and feed:** develop conditioning, metering, storage, transfer, and controlled feeding of the selected slag-derived propellant.
+4. **Slag-engine research and manufacture:** research and validate the engine concept, then establish the blueprint, fabrication processes, materials, and quality controls needed to produce an engine.
+5. **Installation and control:** develop suitable mounts, power/control interfaces, navigation, attitude/orbit determination, and thrust-management capability.
+6. **Initial orbital demonstration:** demonstrate controlled low-thrust operation and measure actual propellant use, thrust duration, controllability, wear, and orbital effect.
+7. **Sustained station-keeping and orbit improvement:** establish replenishment, maintenance, monitoring, and operational procedures that support long-duration use.
+
+These are capability stages to validate and map into the actual technology tree; they are not a predetermined research order, guaranteed unlocks, or claims that the proposed propulsion method is physically proven. Dependencies may be shared with other industrial, propulsion, robotics, materials-processing, and orbital-engineering technologies.
+
+Keep five states separate when modeling availability: a technology may be known/discoverable; researchable given prerequisites; developed/unlocked; available to a specific organization through ownership, licensing, or transfer; and operationally deployable only when the required blueprint, facilities, equipment, materials, power, propellant, workforce/robots, and logistics are present. A tech-tree unlock must not instantly create an engine or install it on a moon.
+
+The AI Manager should recognize capability gaps and decide whether to research, develop, acquire, manufacture, or defer each capability. As the industrial chain matures, its outputs should become reusable elsewhere in the game. The same treatment should apply to asteroid relocation/conversion, small-moon conversion, assembled stations, depots, shipyards, and other advanced infrastructure: scenario runs identify prerequisites and compare strategies without assuming all technologies are available at scenario start.
+
+**Validation requirement:** preserve the prerequisite chain, technology state, organization access, required facilities/assets, and operational test results in scenario evidence. Do not award an orbital-stability capability merely because mining or slag production exists; verify the complete chain through a real controlled operation and persisted orbital effects.
+
