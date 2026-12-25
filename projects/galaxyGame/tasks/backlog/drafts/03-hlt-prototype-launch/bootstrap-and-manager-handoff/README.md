@@ -33,6 +33,18 @@ The architecture review should preserve and compare this lifecycle pattern with 
 
 Do not treat the script's values or mechanics as current approved policy. It uses test-only seed deposits, hard-coded launch pricing and a construction multiplier, randomized power-cycle behavior, rescue-to-zero cost fallbacks, manual mining-revenue deposits, and historical GCC/USD payment assumptions. Verify current ledger, mining, launch, currency, and runtime implementations before reusing any behavior. Tests should prove costs, revenues, and bond obligations are posted once to the authoritative accounts in the correct currencies and that repeat runs do not duplicate funding or transactions. This is a pattern reference, not an approved LDC financial contract.
 
+## Separate integration tests alongside the Rake tasks
+
+The review should consider a maintained integration-test suite that is separate from the planned Rake scenario tasks. They should complement one another rather than duplicate one another:
+
+- The **Rake bootstrap** creates a repeatable scenario and establishes/verifies the finite landing-to-settlement handoff. It exits there; it does not perform Manager-owned deployment or operations.
+- **Focused integration tests** exercise the actual application services and persisted contracts used by bootstrap and by the AI Manager: manifest/profile loading, craft fit and payload readiness, landing and settlement binding, inventory transfer, Manager selection/assignment, deployment, robot execution, persisted effects, failure handling, and idempotency.
+- A **small number of end-to-end tests** should connect the bootstrap handoff to the first Manager-owned deployment/operation, proving the ownership boundary without making every test run the entire demonstrator.
+
+Do not make a single giant integration test that simply invokes the Rake task and treats its exit status or printed report as proof. Nor should tests duplicate Rake setup with a parallel fake world. Prefer focused tests at real service/domain boundaries, shared fixtures/factories where suitable, persisted-state assertions, and before/after evidence. The Rake report remains useful for scenario diagnostics; integration-test assertions are the independent correctness oracle.
+
+Candidate initial test groups (subject to current repository conventions and existing coverage): profile/manifest preflight; craft/fit/payload readiness; landing/settlement/cargo handoff; Manager decision and assignment creation; one real deployment or robot operation; failure, reset/isolation, and idempotency; and one narrow end-to-end handoff-to-operation test. Before creating new tasks, inventory existing tests and helpers so we extend coverage rather than duplicate it. Exact test paths, framework conventions, and dependencies remain to be verified.
+
 ## Additional integration-test examples — initial validation pattern
 
 The integration-test folder contains several useful precedents that should shape the review's initial test plan:
