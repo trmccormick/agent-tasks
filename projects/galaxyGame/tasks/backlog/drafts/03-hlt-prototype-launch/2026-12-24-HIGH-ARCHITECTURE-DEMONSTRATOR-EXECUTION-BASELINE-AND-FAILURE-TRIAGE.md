@@ -1,5 +1,11 @@
 ---
 status: draft
+superseded_by:
+  - projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-EXECUTION-IDENTITY-AND-SEQUENCE.md
+  - projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-PORT-CAPACITY-FAILURES.md
+  - projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-PREREQUISITE-FAILURES.md
+  - projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-INVENTORY-SHORTAGES.md
+  - projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-BASELINE-SYNTHESIS-AND-HANDOFF.md
 resume: false
 creator: "ChatGPT (planning)"
 priority: HIGH
@@ -131,6 +137,8 @@ After review agent has returned assessment:
 
 ---
 
+
+> **DECOMPOSED — DO NOT DISPATCH THIS PARENT TASK.** On 2026-12-24 this broad investigation was split into five bounded read-only tasks listed in the phase README. This file is retained as the original planning/provenance record only. The five child tasks replace its execution scope; promote and dispatch only one child at a time after the normal review workflow.
 
 # TASK: Reconcile the demonstrator execution baseline and triage reported failures
 **Status**: DRAFT  

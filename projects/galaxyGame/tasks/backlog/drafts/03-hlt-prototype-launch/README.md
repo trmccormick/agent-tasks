@@ -155,9 +155,18 @@ These EngineV2 correctness tasks do not authorize Rake edits, Rake execution, bo
 
 ### Workstream B — Rake run baseline and result status
 
-1. [Read-only demonstrator execution baseline and failure triage](2026-12-24-HIGH-ARCHITECTURE-DEMONSTRATOR-EXECUTION-BASELINE-AND-FAILURE-TRIAGE.md) — establish the exact run, source revision, Rake entry point, loaded mission data, and reported task outcomes from the actual local checkout. Do not rerun the Rake; it mutates persisted state. Keep unverified run details explicitly unverified.
-2. [Make the demonstrator Rake return failure when mission tasks fail](2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md) — remains blocked by the baseline report and the owner's decision on the finite bootstrap versus integrated mission-test boundary.
+The original broad read-only baseline/triage task is retained as a **non-dispatchable parent record**. Its execution scope is replaced by these five focused drafts. Complete and review them one at a time; the synthesis task is last.
 
-Do not use the Rake result-status task to repair runtime prerequisites or alter task execution. Create further failure-specific implementation tasks only after the exact run and failure causes have been reconciled. Do not bundle unrelated failures.
+1. [Reconstruct the exact run identity and executed mission sequence](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-EXECUTION-IDENTITY-AND-SEQUENCE.md) — exact command, source revision, worktree state, selected profile/plan, ordered phases, and 20 task references. No failure diagnosis yet.
+2. [Trace the two port-capacity failures](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-PORT-CAPACITY-FAILURES.md) — PMU/PPMU and PVE internal-port availability.
+3. [Trace the four prerequisite failures](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-PREREQUISITE-FAILURES.md) — PVE prerequisite for ISRU, foundation prerequisites, and LSPU prerequisite for tank-shell printing.
+4. [Trace the three inventory-shortage failures](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-INVENTORY-SHORTAGES.md) — solar rig, thermal extraction, and gas separator.
+5. [Synthesize the baseline and owner handoff](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-BASELINE-SYNTHESIS-AND-HANDOFF.md) — nine-row evidence table, exact run/source discrepancy, bootstrap/Manager boundary, and owner decision.
 
-All remaining items are drafts. The EngineV2 correctness stream may progress independently, but each task still requires its own review and explicit dispatch. The Rake integration stream remains gated as described above.
+Tasks 2–4 depend on task 1. Task 5 depends on all four evidence reports. These are read-only tasks: no Rake, tests, database operations, data edits, source changes, or follow-up task creation. The final synthesis may recommend bounded implementation work, but it does not authorize or create it.
+
+[Original broad investigation (parent record; do not dispatch)](2026-12-24-HIGH-ARCHITECTURE-DEMONSTRATOR-EXECUTION-BASELINE-AND-FAILURE-TRIAGE.md).
+
+The separate [Rake result-status correction](2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md) remains blocked until the producing execution path is established and the owner resolves whether the finite bootstrap and integrated mission-plan test are separate entry points. It must not be used to repair deployment prerequisites or alter task execution.
+
+All five investigations and the result-status correction remain drafts. The EngineV2 correctness stream may progress independently, but each task still requires its own review and explicit dispatch. The Rake integration stream remains gated as described above.
