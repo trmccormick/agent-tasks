@@ -74,6 +74,7 @@ Include:
 - Direct observation versus inference.
 - Missing evidence and stop conditions.
 - The smallest justified follow-up area, without creating a task or prescribing an unverified fix.
+- Task-specific report table: exact shell-print task reference; required LSPU state; LSPU deployment task reference; whether it was reached/succeeded; state lookup/predicate; evidence; finding label; bounded follow-up.
 
 ## Acceptance criteria
 
