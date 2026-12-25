@@ -155,7 +155,7 @@ These EngineV2 correctness tasks do not authorize Rake edits, Rake execution, bo
 
 ### Workstream B — Rake run baseline and result status
 
-The original broad read-only baseline/triage task is retained as a **non-dispatchable parent record**. It is superseded by five focused evidence tasks. Keep this work grouped as one demonstrator baseline work package, but dispatch and review each task independently and sequentially.
+The original broad read-only baseline/triage task is retained as a **non-dispatchable parent record**. It is superseded by five focused evidence tasks. Keep this work grouped as one demonstrator baseline work package, but make each task independently executable and verifiable by one agent without pairing. Dispatch and review each task independently and sequentially; grouping does not imply batch dispatch.
 
 1. [Run provenance](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-RUN-PROVENANCE.md) — recover the original command, producing checkout/branch/HEAD, working-tree changes, Rake entry point, and retained output. Do not inspect mission sequence or diagnose failures.
 2. [Mission sequence](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-MISSION-SEQUENCE.md) — consume the provenance report and identify the selected profile/plan, ordered phases, and task references. Do not diagnose failure causes.
@@ -169,16 +169,3 @@ The mission-sequence report blocks the three failure-family investigations. The 
 [Original broad investigation (parent record; do not dispatch)](2026-12-24-HIGH-ARCHITECTURE-DEMONSTRATOR-EXECUTION-BASELINE-AND-FAILURE-TRIAGE.md).
 
 The separate [Rake result-status correction](2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md) remains gated on the completed evidence package and the owner's decision about the finite bootstrap versus integrated mission-plan entry points. It must not repair deployment prerequisites or change task execution behavior.
-
-## Demonstrator baseline investigations — grouped work, one task at a time
-
-The demonstrator baseline investigations form one coordinated work package because they concern the same reported run and share evidence. **This grouping is organizational, not a batch-dispatch instruction.** Each task has one bounded objective and must be executable and verifiable by a single agent without pairing with another agent. Dispatch only one task at a time; review its evidence and closeout before deciding whether to proceed to the next.
-
-Dependency sequence:
-
-1. [Run provenance](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-RUN-PROVENANCE.md) — recover the original command, producing checkout/branch/HEAD, working-tree changes, Rake entry point, and retained output. It does not reconstruct mission data or diagnose failures.
-2. [Mission sequence](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-MISSION-SEQUENCE.md) — consume the provenance report and independently identify the selected profile/plan, ordered phases, and task references. It does not diagnose failure causes.
-3. Three separate failure investigations consume the mission-sequence report: [port capacity](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-PORT-CAPACITY-FAILURES.md), [prerequisites](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-PREREQUISITE-FAILURES.md), and [inventory shortages](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-INVENTORY-SHORTAGES.md). Each addresses one failure family and is dispatched/reviewed separately.
-4. [Baseline synthesis and handoff](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-BASELINE-SYNTHESIS-AND-HANDOFF.md) consumes the two foundational reports and all three failure-family reports.
-
-The run-provenance task must preserve Qwen's local MacBook work exactly as found: no reset, stash, cleanup, branch switching, or rerun. If that checkout is unavailable, record the evidence gap; do not substitute `develop` as the producing source. All five investigation stages remain drafts until separately reviewed and explicitly authorized. No task is dispatched merely because its predecessor is complete.
