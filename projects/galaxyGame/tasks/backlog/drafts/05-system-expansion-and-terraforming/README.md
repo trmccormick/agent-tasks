@@ -73,6 +73,16 @@ The likely development progression is:
 
 The exact order and overlap of surface foothold, orbital depot/station, and industrial buildout must be reconciled against the existing Mars mission/profile material and actual dependencies. Cyclers are reusable transport and may provide temporary staging; they are never permanent stations. Tugs are transport/construction assets within their demonstrated capability limits.
 
+### Station and depot construction alternatives
+
+Asteroid relocation is one of **three distinct infrastructure approaches** to evaluate for the Mars and Venus depot/station requirements. Do not make the asteroid path the default merely because the tug can relocate smaller bodies.
+
+1. **Asteroid relocation and conversion:** survey and select a suitable asteroid, move it to the intended destination (or to Mars for industrial conversion where that is advantageous), then convert it into a depot, station, or shipyard-capable structure.
+2. **Small-moon conversion and/or relocation:** identify a suitable small moon and compare converting it in its existing orbit with relocating it before or during conversion. Evaluate body suitability, orbital mechanics, tug/transport capability, structural integrity, usable volume, access, resource composition, conversion effort, and the effect on existing orbital traffic and operations. This is a station-substrate option, not an assumption that Phobos or Deimos should be moved; their current Mars mining-outpost plan keeps them in place.
+3. **Purpose-built assembled station (Earth–L1 pattern):** transport prefabricated modules/components and assemble a station in the required orbit, without converting an asteroid or moon. Evaluate launch/delivery mass, assembly capability, construction time, supply-chain dependence, expansion, repair, and lifecycle cost.
+
+These are alternatives, and hybrid designs may be viable (for example, a natural body providing shielding, mass, or industrial feedstock while a purpose-built module supplies specialized station functions). Compare them against the same required service capacity and operational assumptions. A depot, general station, and shipyard may justify different approaches rather than forcing one construction method to serve every function. Apply the comparison independently to Mars and Venus; the best approach may differ by destination and milestone.
+
 ### Tug's post-Mars asteroid-belt sourcing and relocation program
 
 After completing the work actually required for the initial Mars setup, the tug is intended to travel to the asteroid belt and begin a staged asteroid-sourcing program. The first belt assignment is not Venus-only: it can identify, select, and relocate suitable **smaller asteroids for the Mars orbital station/depot**. Once the Mars requirement is addressed, the tug can repeat the belt-sourcing and relocation process for Venus infrastructure.
@@ -88,7 +98,7 @@ For each destination, compare feasible strategies such as relocating the asteroi
 
 ### Comparative test runs and strategy scoring
 
-This is a deliberate reason to support controlled alternative scenario runs in the Rake/JSON/RSpec testing framework. Create comparable test scenarios that vary the candidate asteroid, destination, relocation strategy, degree/location of conversion, and number of bodies while holding the demand assumptions constant. The runs should produce evidence for a transparent strategy score rather than a hard-coded answer.
+This is a deliberate reason to support controlled alternative scenario runs in the Rake/JSON/RSpec testing framework. Create comparable test scenarios for all three station/depot approaches—asteroid relocation and conversion, small-moon conversion in place or after relocation, and purpose-built Earth–L1-style assembly. Vary candidate body, destination, relocation strategy, degree/location of conversion, assembly approach, and number/scale of bodies or modules while holding required service capacity and demand assumptions constant. Include hybrid approaches where credible. The runs should produce evidence for a transparent strategy score rather than a hard-coded answer.
 
 The scoring model should expose its inputs and trade-offs, including:
 - suitability and usable capacity for each required facility;
