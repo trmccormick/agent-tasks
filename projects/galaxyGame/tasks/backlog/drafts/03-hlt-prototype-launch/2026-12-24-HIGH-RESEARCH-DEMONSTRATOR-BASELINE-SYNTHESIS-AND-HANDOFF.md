@@ -90,7 +90,7 @@ Do not assume every listed file exists in the local checkout. Report missing or 
 
 ## Implementation steps
 
-1. Read the execution-identity/sequence report and all three failure-family reports. If any prerequisite report is missing, stop and identify exactly which evidence is unavailable; do not fill gaps from assumptions.
+1. Read the run-provenance report, mission-sequence report, and all three failure-family reports. If any prerequisite report is missing, stop and identify exactly which evidence is unavailable; do not fill gaps from assumptions.
 
 2. Produce a nine-row failure table covering the two port-capacity failures, four prerequisite failures, and three inventory shortages. Preserve each report's VERIFIED, REPORTED, or UNRESOLVED classification and cite its evidence path.
 
@@ -136,9 +136,9 @@ When a stop condition is reached, do not improvise a substitute. Record the exac
 
 ## Dependencies
 
-Blocked by the execution-identity, port-capacity, prerequisite-failure, and inventory-shortage reports.
+Blocked by the run-provenance, mission-sequence, port-capacity, prerequisite-failure, and inventory-shortage reports.
 
-**Blocks**: The final baseline synthesis is blocked until all four evidence reports are complete. No implementation task is authorized by these investigations.
+**Blocks**: The final baseline synthesis is blocked until the run-provenance report, mission-sequence report, and all three failure-family reports are complete. No implementation task is authorized by these investigations.
 
 ## Completion handoff
 
