@@ -83,6 +83,9 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 # Make the Luna-selected V2 task effects authoritative and verifiable
 
+> **Disposition — 2026-12-25: parent map only; do not dispatch this file as one implementation task.** The objective remains valid, but its effect inventory and implementation scope must be decomposed from the exact prepared Luna profile → mission plan → phase → task reference chain in the producing local checkout. First establish which effects are actually selected and which authoritative domain operations already exist. Then create small, independently verifiable handler/effect tasks only for confirmed gaps. This work is separate from the generic EngineV2 profile/plan/phase/task loading tasks.
+
+
 ## Objective
 
 Make the exact task definitions selected by the current Luna mission profile/plan produce their intended game outcomes through existing domain operations. The executor must report success only when the requested result is reflected in authoritative game state.
