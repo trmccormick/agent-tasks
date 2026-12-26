@@ -1,7 +1,7 @@
-# Direct Session Template
-**Purpose:** Standard bootstrap and working agreement for focused, iterative work sent directly to a local coding agent. This is separate from the formal task workflow in `TASK_TEMPLATE.md`.
+# Direct Session Template — Change Sessions
+**Purpose:** Standard bootstrap and working agreement for focused, iterative direct sessions sent to a local agent that will change files. This is separate from the formal task workflow in `TASK_TEMPLATE.md`.
 
-Use this template when the human is collaborating directly with the coding agent and reviewing progress as it happens. Do not use it to bypass formal task requirements for larger, autonomous, cross-cutting, or otherwise task-sized work.
+Use this template when the human is collaborating directly with the coding agent and reviewing file changes as they happen. Use `DIRECT_SESSION_READONLY_TEMPLATE.md` for research, diagnosis, and review that change nothing. Do not use either direct-session template to bypass formal task requirements for larger, autonomous, cross-cutting, or otherwise task-sized work.
 
 ---
 
@@ -26,15 +26,15 @@ Do not create a second prompt template for the downloadable form. Use the dispat
 
 ## 1. Session startup
 
-If this is a **fresh session**, read the following in the exact order specified by the project's session guidance:
+If this is a **fresh change session**, read:
 
 1. `<agent-tasks>/rules/GUARDRAILS.md`
 2. `<agent-tasks>/rules/WIKI.md`
-3. `<agent-tasks>/rules/TASK_REVIEW.md` and/or `<agent-tasks>/rules/ORCHESTRATION.md` when the assignment involves formal review or subagent delegation
+3. `<agent-tasks>/rules/TASK_REVIEW.md` when the assignment involves formal review; `<agent-tasks>/rules/ORCHESTRATION.md` when it involves subagent delegation
 4. `<agent-tasks>/projects/<project>/README.md`
 5. `<agent-tasks>/projects/<project>/SESSION_GUIDANCE.md`
 
-Then read the most recent relevant handoff for this project and agent. If the human names a specific handoff, use that one. Follow any additional or different startup sequence explicitly established by the project.
+Read a handoff only when the human or this prompt names one. Do not search for or read the latest handoff. Project-specific environment, test, and other applicable working rules still apply.
 
 If this is a **continuation of the existing session**, STEP 0 is already complete. Do not repeat startup reading. Continue from the current approved objective and the work already reviewed.
 
@@ -45,6 +45,8 @@ Follow repository, branch, environment, and tool instructions from the project g
 [State one specific outcome. Keep the session focused on this objective.]
 
 ## 3. Working boundaries
+
+These working boundaries apply to change sessions:
 
 - Inspect the current repository state and relevant implementation before changing files.
 - Preserve existing Git work. Do not reset, discard, overwrite, or stash uncommitted repository changes.
@@ -82,18 +84,19 @@ Do not commit or push without explicit human approval. Follow project-specific c
 
 | Situation | Use |
 |---|---|
-| Small, focused, iterative work with the human reviewing progress | **Direct session** — this template |
+| Small, focused, iterative work that changes files with the human reviewing progress | **Direct change session** — this template |
+| Research, diagnosis, or review that changes nothing | **Direct read-only session** — `DIRECT_SESSION_READONLY_TEMPLATE.md` |
 | Larger, independently executable work with defined scope and acceptance criteria | **Formal task** — `TASK_TEMPLATE.md`, review and lifecycle rules apply |
 | Dispatching an already approved task file to an executor | `SIMPLE_HANDOFF_TEMPLATE.md` or the applicable handoff template |
 
 ## Rules for agents preparing a direct-session prompt
 
-1. Start from this template; do not invent a new bootstrap format for each project.
-2. Use project-specific guidance for the actual startup reading order and handoff location. Do not assume every project has identical files or paths.
+1. Start from the appropriate direct-session template: this file for changes, `DIRECT_SESSION_READONLY_TEMPLATE.md` for read-only work; do not invent a new bootstrap format for each project.
+2. For direct sessions, read a handoff only when the human or prompt names one. Web-agent and formal task sessions are unchanged. Follow project-specific environment and test rules.
 3. Include only the current objective and the constraints needed to perform it safely. Do not paste the entire project guide into the prompt.
 4. Prefer a downloadable prompt file for multi-step, subagent-enforced, stalled/looping, or unusually long/structured assignments; the dispatching web/planning agent produces the artifact. The human saves/places it once if needed, rather than copying a long prompt from chat.
 5. Use inline chat for short continuations and exact-next-command stall nudges; after a substantial inline job stalls or loops, dispatch a new session with a downloadable prompt file instead of resending the full assignment.
-6. Preserve the fresh-session versus continuation distinction. A continuation must not repeat STEP 0 unless context was lost or the human requests it.
+6. Preserve the fresh-session versus continuation distinction. A continuation must not repeat startup reading unless context was lost or the human requests it.
 7. Keep direct work conversational and incremental. Do not convert every small adjustment into a formal task or generate extra documentation by default.
 8. The human controls scope changes, review checkpoints, commits, and pushes.
 9. For downloadable delivery, follow the exact-file reading and cleanup rules in section 6 of the dispatch prompt. Do not invent a separate workflow or delete the prompt before successful completion.

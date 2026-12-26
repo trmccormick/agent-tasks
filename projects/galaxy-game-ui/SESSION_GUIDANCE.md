@@ -28,7 +28,7 @@ If this is a **fresh Qwen session**, read these files in this exact order before
 2. `<agent-tasks>/projects/galaxy-game-ui/README.md`
 3. `<agent-tasks>/projects/galaxy-game-ui/SESSION_GUIDANCE.md`
 
-Then read the latest handoff in `projects/galaxy-game-ui/handoffs/<agent>/` for the agent conducting the session. If the user identifies a specific handoff, use that one.
+For a local agent started from a direct-session prompt, read a handoff in `projects/galaxy-game-ui/handoffs/<agent>/` only when the human or prompt names it; do not read the latest handoff by default. Web-agent and formal task sessions are unchanged.
 
 Follow the repository and environment instructions in those files. After startup, read `NEEDS_REVIEW.md` and the first screen of `status.md` when the current work requires project review/status context; check the "Do not implement" and "Stale docs" lists before relying on older task or plan files.
 

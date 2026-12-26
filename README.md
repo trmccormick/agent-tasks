@@ -15,7 +15,7 @@
 **Every session must follow the selected task/handoff and the applicable project guidance:**
 
 1. Identify the requested outcome, responsibilities, authority, and stop conditions from the human's handoff and selected task.
-2. Read `rules/GUARDRAILS.md`, `rules/WIKI.md`, `rules/TASK_REVIEW.md`, and `rules/ORCHESTRATION.md` as relevant to the assignment; then read the project's `SESSION_GUIDANCE.md`, latest relevant handoff, and selected task or draft as applicable.
+2. For local agents started from a direct-session prompt, use the startup list in the applicable direct-session template; read a handoff only when the human or prompt names one. This direct-session exception does not change web-agent or formal task startup. For other sessions, read `rules/GUARDRAILS.md`, `rules/WIKI.md`, `rules/TASK_REVIEW.md`, and `rules/ORCHESTRATION.md` as relevant; then read the project's `SESSION_GUIDANCE.md`, latest relevant handoff, and selected task or draft as applicable.
 3. Confirm the actual tools, repository/local access, branch, and evidence available in this session. Never assume access from a model name.
 4. Follow `rules/WIKI.md`: identify and read the established project wiki/docs before planning or implementation; update the canonical source when authorized work establishes verified durable knowledge.
 5. Keep actionable work in the appropriate backlog until the human dispatches it. Move to `active/` only when execution actually starts.
