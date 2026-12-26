@@ -2026,3 +2026,14 @@ The exact draft remains in `tasks/backlog/drafts/03-hlt-prototype-launch/` with 
 
 The current canonical policy in `rules/TASK_REVIEW.md`, `REVIEW_AGENT_GUIDE.md`, and `docs/reviews/REVIEWER_ACCESS_GUIDE.md` requires only **one independent draft-review GO** before proceeding to the distinct Git-aware project-validation stage; unanimous GO is not required. Gemini's Round 3 GO therefore satisfies the draft-review gate. The next reviewer for this task is the Git-aware reviewer, with **Grok (web)** preferred for this public application repository, subject to confirming that the active session can access the repository and relevant project wiki/guidance. The earlier statement above requiring both Perplexity and Gemini GO is superseded and should not be followed. The task remains `status: draft`; Git-aware review is read-only and does not itself authorize promotion or implementation dispatch.
 
+### 2026-12-26 — Data file errors seen during RSpec fixes (follow-up on the separate data branch)
+
+**Status**: OPEN, paused. Follow up on the data branch on the 2014 laptop. data/ is not in git, so check that machine's copy.
+
+Reported by Qwen from the work machine's data/; not independently verified:
+- Duplicate "interfaces" key: car_300_deployment_robot_mk1, acr_100_space_constructor_mk1, ecr_300_lava_tube_constructor_mk1. car_300 was edited on the work machine only (empty "interfaces": [] removed, populated list kept).
+- Duplicate "id" key: ship_habitat_data.json
+- Truncated or malformed: regolith_shell_printer mk1, mk2, mk3
+
+On fix/factory-before-build, RSpec fixes stay in specs and code; no further data edits. unit_lookup_service_spec.rb:80 currently passes on the work machine only because of the car_300 edit.
+
