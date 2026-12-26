@@ -1330,3 +1330,10 @@ The previous approach used a symlink at `galaxyGame/docs/new_agent/` pointing to
 - Preserve the repository's main-only branch policy.
 
 **Status**: OPEN — shared workflow audit and proposed documentation alignment required; staged project-by-project reconciliation to follow. No project task files are authorized for bulk movement or rewriting by this entry.
+
+### 2026-12-26 — Consider a test-database guard across projects
+**What happened**: Qwen ran galaxyGame specs without `unset DATABASE_URL`, despite the README rule (his prompt omitted the startup reading). The URL pointed at the dev database, where suite cleanup deletes most tables. Dev data only.
+**Observed in**: galaxyGame, fix/factory-before-build
+**What I already checked**: Fixed there in 8b085278: an explicit test `url` in database.yml, plus a guard in spec/rails_helper.rb that aborts unless the database name ends in `_test`. Qwen reported all three verification checks passing.
+**What needs a second opinion**: Whether other projects need the same. Check each read-only first; database names, cleanup setup and environment variables differ, and Hyku tenancy needs its own look. Keep personal and WVU projects as separate tasks.
+**Status**: OPEN
