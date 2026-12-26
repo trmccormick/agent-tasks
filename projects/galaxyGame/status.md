@@ -1281,3 +1281,12 @@ This section preserves session records, known issues, and completed work from pr
 - **Committed:** galaxyGame `bc606653`, `7a04d34c`, `8e1fcba3`, `190a58e0` (reverted), `28a8df51` (`git log --oneline fix/missions-v2-phase-ref-and-v2-suffix`).
 - **Not committed:** Qwen's unfinished rake edit, saved as a copy in Tracy's Downloads (REPORTED).
 - **Stop condition:** paused for the night. Next: attach units and modules at satellite release (Tracy and Qwen). Open for Tracy: whether milestone 1 lets the rake release the satellite, or leaves deployment to the AI Manager.
+
+---
+
+## 📝 Session Log — 2026-12-26 (demonstrator setup and launch charge)
+
+- **Changed:** `handoffs/claude-free-web/2026-12-26-DEMONSTRATOR-CLOSEOUT.md`, `NEEDS_REVIEW.md` and this entry (`git diff --cached --stat`). See the handoff for details.
+- **Committed:** galaxyGame `28a8df51`, `fe9a9cf7`, `87f9dd0d`, `4f579322`, `7ea2b906`, `0f88e1f5` (`git log --oneline fix/missions-v2-phase-ref-and-v2-suffix`).
+- **Not committed:** nothing in galaxyGame from this work (REPORTED, Tracy's terminal).
+- **Stop condition:** paused. Next: integration test showing the satellite earns GCC (planning agent writes the prompt; Tracy and Qwen run it).

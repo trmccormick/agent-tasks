@@ -2037,3 +2037,17 @@ Reported by Qwen from the work machine's data/; not independently verified:
 
 On fix/factory-before-build, RSpec fixes stay in specs and code; no further data edits. unit_lookup_service_spec.rb:80 currently passes on the work machine only because of the car_300 edit.
 
+
+### 2026-12-26 — Findings from the demonstrator session (review before drafting tasks)
+
+**Status**: OPEN
+
+Code read on `fix/missions-v2-phase-ref-and-v2-suffix`, not run:
+- Two `class Game` definitions: `app/models/game.rb` (does not tick deployed craft) and `app/services/game_service.rb` (does). The second appears not to be loaded by that name. Blocks mining through the game loop.
+- `CraftFactoryService` is still referenced by the admin celestial bodies controller and `ai_manager_sol_test.rake`; the current class is `Manufacturing::CraftFactory`.
+- `HasMassCalculation#calculate_mass` returns 340.0 on any lookup failure, only logging it.
+
+Gaps in the demonstrator, seen in its output or data:
+- Launch mass is cargo only; the HLT and propellant are excluded.
+- RS-100 is counted as a bare 3,200 kg; its manifest note gives 3,680 kg plus a 750 kg battery. Rovers need fitting, as the satellite does.
+- Each rake run charges another launch.
