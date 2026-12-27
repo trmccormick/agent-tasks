@@ -136,3 +136,15 @@ This section records triage findings from older drafts. The original files remai
 
 **Triage rule:** Review the newest relevant legacy work first, then work backward. For each item, record whether it is still needed, already implemented/completed, superseded, duplicated, or worth harvesting into a current draft. Keep source files in review until their disposition is clear. Do not revive old phase numbers or copy old dispatch order as authoritative.
 
+
+
+### Owner-confirmed Luna build baseline and parallel programs — 2026-12-27
+
+The Luna construction program is mostly fixed at the architectural level and should be treated as the baseline, not repeatedly reopened during downstream planning. Precursor 1 establishes the tank-farm/industrial foundation, including ISRU-supported protective shells around the tank farm. Precursor 2 establishes the lava-tube settlement setup and carries the third fission unit. The first human mission brings PSR ice-mining equipment; mining begins with the crew while robotic construction continues.
+
+The main 3D printer produces I-beams for the solar-panel support array and regolith-derived panels primarily for lava-tube construction. Its Precursor 1 versus Precursor 2 allocation, and whether the additional solar farm must be online during Precursor 1, remain subject to the active power audit.
+
+Two human-rated craft are expected together at Luna for recurring crew rotations and resupply. The precursor craft and methane tanker return to Earth for servicing and reuse. Lunar ISRU supplies LOX; methane is initially imported and later transitions toward local production. PSR water supports local hydrogen and hydrolox production for lunar-built material transports, working with mass drivers to export construction materials.
+
+The orbital milestone order is L1 Depot first, identical near-LEO Depot second, then L1 shipyards, which unlock tug and cycler construction. Local methane production is not a prerequisite for depot construction. Mission plans and resource-development programs can run concurrently when their real dependencies permit; do not convert the milestone order into a global serial mission queue.
+
