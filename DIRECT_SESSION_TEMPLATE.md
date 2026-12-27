@@ -56,6 +56,14 @@ These working boundaries apply to change sessions:
 - Work iteratively and pause for human review at the agreed checkpoint before moving to a distinct objective.
 - Follow all applicable guardrails, including any required synthesis/review gate. This direct-session format does not waive them.
 
+### Subagents (keep this block when the work means reading large or several files)
+
+- Use read-only subagents to read large or several files, one at a time unless the human allows more. Keep your own context for the edits and the results.
+- Give each subagent one question, named files, and a reply limit of about 30 lines.
+- Put this in every brief, because the subagent may not see this prompt: "Read only. Do not edit files or run Rails, rake, rspec, docker, git or database commands. Never wipe, reset or reseed a database."
+- Make the edits and run the tests yourself.
+- If you cannot start a subagent, say so and stop.
+
 ## 4. Review and verification
 
 [State what the human should be shown and the specific checks needed. Use screenshots/live-page review when the work is visual.]
@@ -101,3 +109,4 @@ Do not commit or push without explicit human approval. Follow project-specific c
 8. The human controls scope changes, review checkpoints, commits, and pushes.
 9. For downloadable delivery, follow the exact-file reading and cleanup rules in section 6 of the dispatch prompt. Do not invent a separate workflow or delete the prompt before successful completion.
 10. One prompt, one area. A prompt has one objective, its own verification and a stopping point. Failures with different causes get separate prompts, sent one at a time after the previous result is in. A downloadable file is a delivery method, not a reason to bundle work.
+11. For any assignment that means reading large or several files, keep the Subagents block in the prompt and name what each subagent should answer. Omit it for small fixes and stall nudges.
