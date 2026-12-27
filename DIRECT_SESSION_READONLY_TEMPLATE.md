@@ -10,9 +10,11 @@
 ## Startup
 
 For a fresh direct read-only session, read:
-1. `<agent-tasks>/rules/GUARDRAILS.md`
-2. `<agent-tasks>/projects/<project>/README.md`
-3. `<agent-tasks>/rules/WIKI.md` only when the question concerns design intent.
+1. `~/Documents/git/agent-tasks/rules/GUARDRAILS.md`
+2. `~/Documents/git/agent-tasks/projects/<project>/README.md`
+3. `~/Documents/git/agent-tasks/rules/WIKI.md` only when the question concerns design intent.
+
+The standard task-repository root on all three MacBooks is `~/Documents/git/agent-tasks`. Verify this checkout and each required file exists before reading. Do not use a hardcoded `/Users/<username>` path or guess another location. If a required file is missing or unreadable, stop and report the exact path; do not issue a successful startup acknowledgment.
 
 For direct sessions, this startup list replaces the longer general session-start reading list. Read a handoff only when the human or this prompt names one; do not look for the latest handoff. Follow any project-specific environment and test rules for every command.
 
