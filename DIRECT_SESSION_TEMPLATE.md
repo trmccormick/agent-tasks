@@ -19,7 +19,7 @@ Do not create a second prompt template for the downloadable form. Use the dispat
 
 ## Dispatch prompt
 
-`<agent-tasks>` and `<project-repo>` are placeholders. Resolve them using the local workspace and the project's own guidance; never copy another machine's absolute paths.
+Use `~/Documents/git/agent-tasks` as `<agent-tasks>` and the applicable checkout under `~/Documents/git/<repository-name>` as `<project-repo>`. These paths work across all three MacBooks because `~` resolves to the current user's home directory. Do not replace `~` with a username-specific `/Users/...` path. At startup, verify the repository root and every required file exist; if not, stop and report the exact failed path.
 
 ```markdown
 # [Project] — [One clear objective]
@@ -28,11 +28,11 @@ Do not create a second prompt template for the downloadable form. Use the dispat
 
 If this is a **fresh change session**, read:
 
-1. `<agent-tasks>/rules/GUARDRAILS.md`
-2. `<agent-tasks>/rules/WIKI.md`
-3. `<agent-tasks>/rules/TASK_REVIEW.md` when the assignment involves formal review; `<agent-tasks>/rules/ORCHESTRATION.md` when it involves subagent delegation
-4. `<agent-tasks>/projects/<project>/README.md`
-5. `<agent-tasks>/projects/<project>/SESSION_GUIDANCE.md`
+1. `~/Documents/git/agent-tasks/rules/GUARDRAILS.md`
+2. `~/Documents/git/agent-tasks/rules/WIKI.md`
+3. `~/Documents/git/agent-tasks/rules/TASK_REVIEW.md` when the assignment involves formal review; `~/Documents/git/agent-tasks/rules/ORCHESTRATION.md` when it involves subagent delegation
+4. `~/Documents/git/agent-tasks/projects/<project>/README.md`
+5. `~/Documents/git/agent-tasks/projects/<project>/SESSION_GUIDANCE.md`
 
 Read a handoff only when the human or this prompt names one. Do not search for or read the latest handoff. Project-specific environment, test, and other applicable working rules still apply.
 
