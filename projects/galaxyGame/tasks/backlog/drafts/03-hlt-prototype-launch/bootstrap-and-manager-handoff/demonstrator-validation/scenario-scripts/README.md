@@ -8,7 +8,7 @@ Run one step at a time. Copy the file to ~/Downloads and tell the agent:
 
 | Step | File | Done when | Status |
 |---|---|---|---|
-| 1 | step1-scenario-helper.md | smoke passes and its record is rolled back | not started |
+| 1 | step1-scenario-helper.md | smoke passes and its record is rolled back | done, galaxyGame 60ee9366 |
 | 2 | step2-handoff-scenario.md | every check passes, or a real gap is reported | not started |
 | 3 | step3-gcc-mining-scenario.md | mined GCC reaches an account | not started |
 | 4 | (not written) retire the six old GCC mining scripts | step 3 passes | not started |
