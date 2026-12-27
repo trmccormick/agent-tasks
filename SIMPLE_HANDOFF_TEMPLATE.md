@@ -10,7 +10,7 @@ Only then use this handoff template.
 
 ---
 
-Before dispatch, replace `<agent-tasks>` with the absolute path of the agent-tasks clone on the machine that will run the task (run `pwd` from the repo root), and fill the bracketed fields.
+`<agent-tasks>` means `~/Documents/git/agent-tasks` on all three MacBooks. Use that path directly; do not replace it with a username-specific `/Users/...` path. Verify the checkout and task file exist before dispatch. If either is missing, stop and report the exact path. Fill the bracketed fields.
 
 ```
 You are the [ROLE: Research/Architecture | Implementation | Planning | Review] Agent.
