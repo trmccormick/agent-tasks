@@ -2063,3 +2063,21 @@ Gaps in the demonstrator, seen in its output or data:
 **What needs a second opinion**: Confirm the intended V2 profile and task-reference shapes against the current local mission data, then make the pre-seeding helper use the same mission-plan/phase/task resolution rules as execution. Add focused coverage for V2 inventory pre-seeding when required deploy items are absent from the manifest. Change scenario handling so checks run before preservation is committed: failed scenarios must roll back even with `KEEP=1`; successful scenarios may commit only when `KEEP=1`. Add focused tests for default rollback, successful KEEP preservation, and failed KEEP rollback. Re-run the targeted checks in the prescribed Docker environment and report exact results. Do not alter mission JSON or infer missing blueprint IDs/counts as part of these fixes.
 
 **Status**: OPEN — implementation corrections and targeted verification needed before relying on this branch's V2 mission execution/scenario helper for follow-on mission rake work.
+
+### 2026-12-27 — Human-rated mission: first-generation PSR ice-mining equipment intent
+
+**What happened**: Planning discussion established a deliberately narrow initial PSR ice-mining capability for the human-rated mission. Existing prototype survey robots already provide survey/prospecting capability, so the initial mining package should not duplicate that work or attempt to establish a mature lunar mining industry.
+
+**What I already checked**: This entry records the owner's stated design intent and existing equipment roles from the planning discussion; no GalaxyGame blueprint or mission data was inspected in this discussion. The existing TEU is understood to heat feedstock and capture/release volatiles to the tank farm for later processing. The PVE is a separate regolith-oxide processing system, not the downstream water-vapor recovery stage.
+
+**What needs a second opinion**:
+- Inspect the existing TEU blueprint to determine whether its hopper/feed dimensions and material handling can accept the expected PSR ice-bearing feedstock.
+- Assess whether its heating profile, volatile capture, thermal design, and tank-farm interfaces are suitable for this use.
+- Prefer reusing the existing TEU if compatible. Consider a TEU Mk2 derived from the existing unit only if the blueprint review identifies concrete limitations.
+- Keep the initial mining package narrow: a modest excavator plus the material collection/handling/transport needed to feed the TEU. Reuse the existing tank farm and downstream volatile-processing chain where compatible.
+- Do not assume a separate water-extraction plant, duplicate survey rover, industrial-scale mining fleet, or additional precursor mission at this stage.
+
+**Mission boundary**: PSR mining equipment is intended for the human-rated mission, not Precursor 1 or Precursor 2. Precursor 1 remains the planned industrial infrastructure buildout; Precursor 2 remains lava-tube settlement setup with inflatables and the third fission unit.
+
+**Status**: OPEN — design intent recorded; blueprint compatibility review and equipment definition remain outstanding. This is not authorization to modify mission JSON/data or application code.
+
