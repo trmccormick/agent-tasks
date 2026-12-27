@@ -2051,3 +2051,15 @@ Gaps in the demonstrator, seen in its output or data:
 - Launch mass is cargo only; the HLT and propellant are excluded.
 - RS-100 is counted as a bare 3,200 kg; its manifest note gives 3,680 kg plus a 750 kg battery. Rovers need fitting, as the satellite does.
 - Each rake run charges another launch.
+
+### 2026-12-27 — V2 mission inventory pre-seeding and KEEP=1 failure handling
+
+**What happened**: Read-only review of `trmccormick/galaxyGame` branch `fix/missions-v2-phase-ref-and-v2-suffix` at HEAD `60ee9366a273c21488558e711e9fa4510fb3fe03` found two issues in recently added execution support:
+- In `galaxy_game/lib/tasks/luna_mission.rake`, `ensure_deploy_inventory_from_v2_tasks` (approximately lines 227–283) iterates `profile_obj["phases"]`, resolves phase files through `MISSIONS_PATH`, and resolves task references through `MISSIONS_PATH`. It does not follow a V2 profile's `mission_plan_ref` or resolve `tasks_v2/` references through `MISSIONS_V2_TASKS_PATH`. The later execution path in the same file does handle mission-plan phases and V2 task references, so the pre-seeding and execution paths are inconsistent. A V2 mission can therefore miss inventory requirements derived from its task effects when those requirements are not already supplied by the manifest.
+- In `galaxy_game/integration-tests/support/scenario.rb`, `ScenarioHelper.run` commits the transaction whenever `KEEP=1`, then evaluates the accumulated checks and exits with failure if any check failed. A failed scenario can therefore leave its test data committed despite reporting FAIL.
+
+**What I already checked**: Read both files directly from the branch at the HEAD above. The scenario helper's transaction/check ordering is explicit in the source. The V2 pre-seeding helper and the later execution resolver use different reference-resolution logic. This was a source review only; no local runtime, Rake, or RSpec execution was performed. GitHub reports no check runs/statuses for this branch HEAD.
+
+**What needs a second opinion**: Confirm the intended V2 profile and task-reference shapes against the current local mission data, then make the pre-seeding helper use the same mission-plan/phase/task resolution rules as execution. Add focused coverage for V2 inventory pre-seeding when required deploy items are absent from the manifest. Change scenario handling so checks run before preservation is committed: failed scenarios must roll back even with `KEEP=1`; successful scenarios may commit only when `KEEP=1`. Add focused tests for default rollback, successful KEEP preservation, and failed KEEP rollback. Re-run the targeted checks in the prescribed Docker environment and report exact results. Do not alter mission JSON or infer missing blueprint IDs/counts as part of these fixes.
+
+**Status**: OPEN — implementation corrections and targeted verification needed before relying on this branch's V2 mission execution/scenario helper for follow-on mission rake work.
