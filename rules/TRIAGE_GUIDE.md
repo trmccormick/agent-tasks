@@ -1,7 +1,7 @@
 > **Historical triage procedure — retired (2026-12-04).** This Continue/DeepSeek/Copilot sequence, active-queue destination, and cleanup instructions are obsolete. Use wiki-first task modernization in `TASK_MODERNIZATION_AND_RETIREMENT.md`, the current task template, and `rules/GUARDRAILS.md`. Do not delete legacy task files as part of triage.
 
 📖 BACKLOG TRIAGE OPERATIONAL GUIDE
-Path: docs/new_agent/rules/TRIAGE_GUIDE.md
+Path: ~/Documents/git/agent-tasks/rules/TRIAGE_GUIDE.md
 
 Objective: Convert legacy backlog ideas into high-fidelity, verified 0x task blueprints using local models today, preparing a friction-free sprint path for high-tier cloud models/Copilot tomorrow.
 
@@ -69,7 +69,7 @@ Check the Ledger: Did the agent correctly spot if files are missing or present?
 
 Strip Hallucinated Completions: Ensure the Synthesis Report block at the bottom of the generated task is a blank layout template, not pre-filled text.
 
-Save it: Create a new file in docs/new_agent/tasks/backlog/ using the mandatory naming convention: YYYY-MM-DD-PRIORITY-TYPE-NAME.md.
+Save it: Create a new file in ~/Documents/git/agent-tasks/projects/<project>/tasks/backlog/ using the mandatory naming convention: YYYY-MM-DD-PRIORITY-TYPE-NAME.md.
 
 Step 4: The Cloud Sprint (Tomorrow's Copilot Burn)
 When you sit down tomorrow to clear your weekly Copilot allocation:

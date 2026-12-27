@@ -62,7 +62,7 @@ The GalaxyGame application repository uses this explicit branch topology:
 | RSpec | Full suite: `docker exec web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec > /home/galaxy_game/log/rspec_full_$(date +%s).log 2>&1'` — Specific file: same, with path before `>`. Inspect with `tail -50` on the log; do not paste the full log into chat. Host log dir is `data/logs/` (container `log/`). |
 | Git | On the host only, never inside Docker |
 
-**Symlink:** `docs/new_agent/` inside the `<galaxyGame>` repo is a symlink to `<agent-tasks>`. For git operations always use the real `<agent-tasks>` path, never the symlink. Agents get confused by it and create stray duplicate files.
+**Repo locations (all laptops):** code is `~/Documents/git/galaxyGame`; rules and tasks are `~/Documents/git/agent-tasks`. Use these full paths in every prompt, and run agent-tasks git commands from `~/Documents/git/agent-tasks`. Do not use a `docs/new_agent` link. If a required file cannot be read, stop and report it.
 
 **Host path to container path** (from `docker-compose.dev.yml`; container working directory `/home/galaxy_game`):
 

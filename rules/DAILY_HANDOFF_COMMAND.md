@@ -1,5 +1,5 @@
 # Daily Overnight Failure Triage Protocol
-**Path**: `docs/new_agent/rules/DAILY_HANDOFF_COMMAND.md`  
+**Path**: `~/Documents/git/agent-tasks/rules/DAILY_HANDOFF_COMMAND.md`  
 **Target Agent**: Qwen-3.5-9B / 27B (Local Triage & Automation Workers via Copilot)  
 
 ---

@@ -3,7 +3,7 @@
 ## 1. Session startup
 Fresh change session. Read `<agent-tasks>/rules/GUARDRAILS.md`, `<agent-tasks>/rules/WIKI.md`,
 `<agent-tasks>/projects/galaxyGame/README.md` and `SESSION_GUIDANCE.md`. Do not read a handoff.
-In galaxyGame, `<agent-tasks>` is linked at `docs/new_agent/`. I am Tracy, the developer.
+`<agent-tasks>` is `~/Documents/git/agent-tasks`. If a required file cannot be read, stop and tell me. I am Tracy, the developer.
 
 ## 2. Objective
 Create `galaxy_game/integration-tests/demonstrator_handoff.rb` using `support/scenario.rb`.

@@ -278,8 +278,8 @@ After review agent has returned assessment:
 [2-4 sentences explaining what this part of the system does and why this task exists.]
 
 **Relevant Architecture Docs** — read before starting:
-- `docs/new_agent/rules/DECISIONS.md` — locked architectural decisions
-- `docs/new_agent/rules/GUARDRAILS.md` — execution rules
+- `~/Documents/git/agent-tasks/rules/DECISIONS.md` — locked architectural decisions
+- `~/Documents/git/agent-tasks/rules/GUARDRAILS.md` — execution rules
 - `docs/[path]/[file].md` — [one line on what it covers]
 
 > If a doc doesn't exist for this area, do not create one during this task.

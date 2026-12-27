@@ -69,26 +69,23 @@ The agent-tasks repository is the **continuity and coordination system**. It pre
 **Pattern**: Each agent creating a synthesis report saves it here as `SYNTHESIS-[DESCRIPTION].md` before starting work.  
 **Ownership**: Agents (created during task execution, never manually edited afterward).
 
-## Symlinked Task Repo — Managing Task Files
-NOTE: In this workspace `docs/new_agent` is a filesystem symlink that points to the shared task repository at `<agent-tasks>`. Editing files under `docs/new_agent` is fine, but commits and pushes must be performed from the `agent-tasks` repository on the host.
+## Task Repo Location — Managing Task Files
+The task repository is at `~/Documents/git/agent-tasks` on every laptop. Use that full path; do not use a `docs/new_agent` link inside a code repository.
 
 Recommended workflow for executors and strategists:
 
-- Edit or create task files in `docs/new_agent/projects/galaxy_game/tasks/...` (this updates the symlinked location).  
-- When ready to commit, operate from the `agent-tasks` repo root to ensure correct Git metadata and remotes are used. Use quoted paths to avoid shell globbing. Example commands:
+- Edit or create task files in `~/Documents/git/agent-tasks/projects/<project>/tasks/`.
+- Commit from the `agent-tasks` repo root. Use quoted paths to avoid shell globbing. Example commands:
 
 ```bash
-cd <agent-tasks>
-git add 'projects/galaxy_game/tasks/completed/2026-06/2026-06-03-HIGH-BUGFIX-EXAMPLE.md'
+cd ~/Documents/git/agent-tasks
+git add 'projects/galaxyGame/tasks/completed/2026-06/2026-06-03-HIGH-BUGFIX-EXAMPLE.md'
 git commit -m "Add completed task: 2026-06-03 spec health"
 git push
 ```
 
 - When moving a task between `backlog` → `active` → `completed`, update the YAML header (`status:`) in the task file before committing.
-- After committing task file changes, update `docs/new_agent/projects/galaxy_game/status.md` in the repo where you edited the file (the symlink target) to reflect progress and decisions.
-
-Why this matters:
-- Committing from the `agent-tasks` repo root preserves the correct repository metadata and remote configuration. Committing from the symlinked workspace path can result in files being added to the wrong repository or failing due to path mismatches.
+- After committing task file changes, update `~/Documents/git/agent-tasks/projects/<project>/status.md` to reflect progress and decisions.
 
 
 ---
@@ -570,10 +567,10 @@ Premium tokens: ~1,000 / task  ← 10x reduction
 ## Project-Specific Configuration Notes
 
 Each project may have unique configuration requirements. Refer to the project-specific documentation in:
-- `/docs/new_agent/projects/[project_name]/` for project-specific guides
+- `~/Documents/git/agent-tasks/projects/[project_name]/` for project-specific guides
 
 For example, Galaxy Game has a dedicated Docker command guide at:
-- `/docs/new_agent/projects/galaxy_game/DOCKER_COMMAND_GUIDE.md`
+- `~/Documents/git/agent-tasks/projects/galaxyGame/DOCKER_COMMAND_GUIDE.md`
 
 ---
 
