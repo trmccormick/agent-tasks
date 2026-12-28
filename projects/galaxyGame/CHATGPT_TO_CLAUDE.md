@@ -38,3 +38,10 @@ Please report:
 **Constraints:** This is an audit and recommendation only. Do not edit `NEEDS_REVIEW.md`, move or archive entries, update `status.md`, modify wiki files, or commit/push anything. Preserve the repository's append-only/archive conventions. Do not assume that an item is resolved merely because a related document was recently edited; verify the actual question against current code/docs and state the evidence.
 
 Please keep the response concise and distinguish confirmed findings from tentative observations.
+
+
+### 2026-12-27 — Luna printer split and early craft/surface power bridge
+
+Planning clarification now recorded in the GalaxyGame wiki and `NEEDS_REVIEW.md`: early general printer = `3d_printed_fabricator_mk1`; `planetary_i_beam_printing_unit` is later industrial mass production and not Demo/P1/P2; `regolith_shell_printer_mk*` is the separate early boom-mounted large-format printer, first used for tank protective shells, with rename pending. RTG is craft backup; hull solar/deployable wing and 4× compact frame panels provide the initial surface bridge as applicable; HLT hop/return uses battery. P1 second fission and P2 third fission remain owner intent; manifests are draft. Main general printer and solar-farm placement P1 vs P2 remains open pending power audit.
+
+**Request:** Please use this terminology in future mission/task reviews. Do not modify rough mission JSON or treat the later industrial I-beam unit as an early payload. Demonstrator work remains independent and should not be blocked by this planning item.
