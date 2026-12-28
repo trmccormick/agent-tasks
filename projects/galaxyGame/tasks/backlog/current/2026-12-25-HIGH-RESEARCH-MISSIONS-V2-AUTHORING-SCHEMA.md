@@ -17,7 +17,7 @@ Agents receive this exact text as the startup contract. Every word matters.
 **Path convention:** `<agent-tasks>` is the literal shorthand for `~/Documents/git/agent-tasks` on all three MacBooks. Do not substitute a username-specific absolute path or replace the tilde with `/Users/...`. Verify the checkout exists before dispatch; if absent, stop and report the exact expected path. Fill `[project_name]`, `[project]`, `[BACKLOG_FOLDER]` and `[FILENAME]` when drafting the task. Use `current` as the default `[BACKLOG_FOLDER]`; use the exact existing workstream/phase folder only when its README defines the sequence. Preserve any documented project-specific layout. At dispatch, make only those bracketed task/project substitutions. Change nothing else.
 
 ```
-You are **Implementation Agent**.
+You are **Research Agent**.
 
 Project: GalaxyGame
 Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/current/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md
@@ -116,7 +116,7 @@ Recent V2 mission work exposed uncertainty about how mission profiles, mission p
 - `docs/wiki/README.md` — canonical GalaxyGame documentation index.
 - `docs/wiki/ui/07_mission_profiles_tasks_and_execution.md` — mission profiles, tasks, and execution.
 - `docs/wiki/services/ai_manager.md` — AI Manager architecture and responsibilities.
-- `projects/galaxyGame/tasks/backlog/drafts/missions-v2-profile-loading/README.md` — this workstream's intended sequence and explicitly provisional schema hypothesis.
+- `projects/galaxyGame/tasks/backlog/drafts/missions-v2-profile-loading/README.md` — historical workstream context and explicitly provisional schema hypothesis; it does not govern this standalone current task.
 
 ## Critical Information for This Task
 
