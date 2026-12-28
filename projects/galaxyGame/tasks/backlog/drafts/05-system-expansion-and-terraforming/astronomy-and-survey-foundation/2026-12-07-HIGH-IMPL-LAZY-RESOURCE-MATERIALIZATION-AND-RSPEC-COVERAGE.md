@@ -14,7 +14,7 @@ local_worker_safe: false
 
 ## Purpose
 
-Validate and, if the audit confirms the gap, implement the lazy materialization of resource-deposit records from pre-existing hidden geological inventory. This is needed before mine construction and operation depend on deposits that have not yet been materialized as game records. Luna's PSR ice mining is an early consumer; this must not be deferred until Phobos/Deimos.
+Validate and, if the audit confirms the gap, implement the lazy materialization of resource-deposit records from pre-existing hidden geological inventory. This is needed before mine construction and operation depend on deposits that have not yet been materialized as game records. Luna's PSR ice mining and lunar ore mining are both consumers of the shared resource/deposit spawning system; neither workflow can operate correctly while that system is inactive or before its required materialization behavior is available. This must not be deferred until Phobos/Deimos.
 
 ## Design authority
 
