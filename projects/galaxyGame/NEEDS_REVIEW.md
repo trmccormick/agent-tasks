@@ -2116,3 +2116,33 @@ Gaps in the demonstrator, seen in its output or data:
 - **P2:** print tube tank-farm mounts on P2; Mk1 multi-purpose cryo tanks (including N₂) fly as cargo and move into the farm after mounts are printed. Full tube sealing is later intent, not a P2 success criterion.
 
 **Boundaries:** Do not rewrite P1/P2 manifests, invent the shell-printer name/ID, change P1 second/P2 third fission allocation, or close the power audit.
+
+
+### 2026-12-28 — `fix/factory-before-build` merge follow-ups and review carry-forward
+
+**What happened**: Tracy reports that `fix/factory-before-build` was merged into `develop` at `5a0d04b6`. The final read-only review at that commit returned **GO**. The transit dynamic-path coverage gap (F-03) was closed by asserting positive `transit_days` and that `arrival_date` equals the launch date plus the transit duration. The focused `transit_engine_spec.rb` result was reported as 53 examples, 0 failures. The reported full-suite result of 5,065 examples, 0 failures, 55 pending predates the two final transit-spec-only commits and was not rerun by the reviewer.
+
+**Open follow-ups accepted by Tracy**:
+- **F-01 — Volatile release accounting**: the volatile-release path updates atmospheric composition/percentages without consistently reconciling gas mass inventory and total atmospheric mass. Review and correct the mass-conservation/accounting contract; do not treat the focused passing Game spec as architectural/accounting validation.
+- **F-02 — Sabatier pricing regression coverage**: three Sabatier pricing assertions were removed without replacement coverage. Restore appropriate coverage for the established local-production/landed-input-cost behavior. Keep this as a follow-up, not a merge blocker.
+- **Transit fallback fixture coverage**: the seeded `EARTH-01` and `VENUS-01` records used by `spec/services/mission/transit_engine_spec.rb` take the transit fallback path. The passing dynamic-path example uses dedicated synthetic test bodies; the seeded-body fallback behavior remains an explicit follow-up to understand and cover. Do not silently rewrite the seeds or weaken the fallback contract.
+
+**Remaining optional review findings** (low priority; not GO blockers):
+- The robot unit lookup spec no longer demonstrates actual data-file discovery; restore a meaningful discovery-path assertion if that behavior remains part of the contract.
+- The terrain spec no longer demonstrates the public asset-mount/path contract; add coverage only after confirming the intended public asset path.
+- The oldest-first shipyard test should prove ordering independently of insertion order, rather than relying on records being created in the expected order. The implementation uses `created_at` and `id` ordering.
+- The Rails test guard should explicitly establish `Rails.env.test?` if the guard is intended to be test-environment-only.
+
+**Already-known context from the first review prompt / prior project decisions** (carry forward as context, not new findings):
+- NPC logistics contracts are intentionally direct; do not broaden this cleanup into a generalized NPC-to-NPC market/contract redesign.
+- Life-support water and oxygen consumption values were deliberately tuned to ISS reference figures; do not reopen those values as incidental RSpec cleanup.
+- Shipyard scheduling is intended to select the oldest project first; the current implementation orders by `created_at`, then `id`.
+- The Sabatier/local-production pricing concern predates this branch review (recorded in the 2026-12-11 economy direction): eligibility must account for the complete supply and production chain, including the landed cost of imported feedstocks. The optional material-level `pricing.lunar_production.available` and `facility_required` flags are not canonical.
+
+**Separate repository security follow-up**: GitHub's default branch has **5 Dependabot alerts (3 high, 2 low)**, as reported by Tracy. Review and triage these separately; they are not part of the RSpec branch's GO disposition.
+
+**What I already checked**: Read this file before editing and checked for an existing `fix/factory-before-build` dated entry. No matching dated entry existed. The existing RSpec-remainder entry already records the volatile-phase mass-conservation concern and the historical Sabatier pricing context; this entry links those concerns to the accepted F-01/F-02 follow-ups rather than replacing or editing the older entry. The existing file also records the older TransitEngine fallback diagnosis; this new note is limited to the seeded `EARTH-01`/`VENUS-01` fixtures taking that fallback in the current spec.
+
+**What needs a second opinion**: Track F-01, F-02, the seeded-body transit fallback, the optional spec-contract gaps, and the five default-branch Dependabot alerts as separate follow-ups. Preserve the accepted GO and do not reopen F-03, expand this into architecture redesign, or treat the full-suite result predating the final spec commits as a post-merge full-suite run.
+
+**Status**: OPEN — merge accepted; F-01 and F-02 are owner-accepted follow-ups; remaining optional findings and the seeded-body fallback require separate triage; Dependabot alerts require security review.
