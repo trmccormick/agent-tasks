@@ -2081,3 +2081,26 @@ Gaps in the demonstrator, seen in its output or data:
 
 **Status**: OPEN — design intent recorded; blueprint compatibility review and equipment definition remain outstanding. This is not authorization to modify mission JSON/data or application code.
 
+
+### 2026-12-27 — Printer family roles, shell-printer rename, craft/surface power bridge
+
+**Status:** Owner direction captured in planning session; JSON/manifests still draft.
+
+**Printers**
+- Early missions: one general printer, preferably `3d_printed_fabricator_mk1` (I-beams, panels, mixed structural pieces).
+- `planetary_i_beam_printing_unit` is later industrial mass production of I-beams when demand is continuous — not Demo/P1/P2.
+- `regolith_shell_printer_mk*` is a separate large-format/boom construction printer. Its first job remains tank protective shells; its intended role extends beyond tanks. The current working name/description is too narrow: **rename PENDING**. Keep the current ID until a rename task defines the final name/ID.
+
+**Power (craft vs settlement)**
+- RTG is craft backup power, not the permanent settlement-grid source.
+- Hull solar is for craft that do not enter an atmosphere. Use a deployable solar wing when hull solar is inappropriate.
+- HLT hop/return uses battery power.
+- Initial landed surface boost: fitted hull solar (where applicable) plus 4× compact solar panels on the craft frame, until fission is deployed.
+- Owner settlement allocation remains P1 second fission and P2 third fission. Prototype retains RTG standby plus the compact-frame solar bridge. Live P1/P2 profiles or manifests may still say `solar_primary` or omit fission; that is data lag, not a change to owner intent.
+
+**OPEN**
+- Final working name/ID for the large-format boom construction printer.
+- Whether the solar farm and early general printer stay on P1 or move together to P2 (power audit).
+- P1/P2 manifest/profile reconciliation when the drafts are ready for update.
+
+**Boundary:** Do not finalize rough mission JSON, assign the later industrial I-beam unit to Demo/P1/P2, close the power audit, infer hull-solar night output, or merge the large-format printer with the general fabricator. Do not block the demonstrator Rake work on these planning items.
