@@ -10,7 +10,7 @@ This workstream defines the equipment-delivery and local-manufacturing path for 
 - PSR water processing and electrolysis provide H₂ and O₂.
 - Hydrolox production supports the Luna-built transport/mass-driver logistics system.
 - After the base is inhabited and PSR mining has begun, HLT Mk2 Venus harvesting arrives while Luna buildup continues. Venus CO₂ plus PSR-derived H₂ enables full-scale Sabatier methane production; some Venus N₂ is supplemental only.
-- HLT Mk2 and the CO₂ supply chain should be available before or during L1 Depot construction so HLT craft can refuel from Luna-produced methane. This is not a prerequisite for initial habitation or starting PSR mining.
+- HLT Mk2 and the CO₂ supply chain should enable full-scale lunar methane production as L1 Depot construction proceeds, so HLT craft can transition to Luna-produced methane when it is available. This is an overlapping capability target, not a prerequisite for starting the L1 Depot or the later near-LEO Depot; imported methane remains the bridge while local production is established. It is also not a prerequisite for initial habitation or starting PSR mining.
 - Later, Earth develops HLT Mk3 and multiple Titan remote harvesters to deliver N₂ and hydrocarbons for Luna expansion, L1 shipyards, and new ships. The deployment window, harvester count, and throughput remain open.
 - Earth exports continue to fill resource deficits at a procurement and transport cost while lunar and remote production scale.
 
