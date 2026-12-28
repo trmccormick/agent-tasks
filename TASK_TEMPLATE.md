@@ -39,7 +39,8 @@
 #
 #   YYYY-MM-DD  = date the task was created (not assigned, not completed)
 #   PRIORITY    = CRITICAL | HIGH | MEDIUM | LOW
-#   TYPE        = bug-fix | feature | refactor | architecture | data | documentation | maintenance | infrastructure
+#   TYPE        = bug-fix | feature | refactor | architecture | data | documentation | maintenance | infrastructure | research
+#   research    = bounded investigation and evidence synthesis; implementation is excluded unless the task explicitly authorizes it.
 #   NAME        = kebab-case, descriptive, no spaces
 #
 #   Examples:
@@ -109,7 +110,7 @@ status: draft | backlog
 resume: false
 creator: "[person or agent who created the task]"
 priority: HIGH
-type: bug-fix
+type: bug-fix # bug-fix | feature | refactor | architecture | data | documentation | maintenance | infrastructure | research
 system_domain: AI_MANAGER | MANUFACTURING | TERRA_SIM | CONTROLLERS | UNITS | OTHER
 mvp_alignment: [project-specific value defined in the project README] | OTHER
 local_worker_safe: true | false
@@ -241,7 +242,7 @@ After review agent has returned assessment:
 # TASK: [Short descriptive title]
 **Status**: BACKLOG | ACTIVE | BLOCKED | COMPLETED
 **Priority**: CRITICAL | HIGH | MEDIUM | LOW
-**Type**: bug-fix | feature | refactor | architecture | data | documentation
+**Type**: bug-fix | feature | refactor | architecture | data | documentation | maintenance | infrastructure | research
 **Created**: YYYY-MM-DD
 **Last Updated**: YYYY-MM-DD
 
