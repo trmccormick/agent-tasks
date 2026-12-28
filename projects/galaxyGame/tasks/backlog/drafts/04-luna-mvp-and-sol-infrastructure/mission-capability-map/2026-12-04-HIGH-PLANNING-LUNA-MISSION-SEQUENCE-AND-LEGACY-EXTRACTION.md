@@ -132,3 +132,16 @@ At the **First Human Mission**, crew arrival triggers a substantial expansion of
 The capability matrix and dependency map must therefore distinguish bounded, mission-planned precursor assignments; habitat and crew-readiness gates; the post-human-landing expansion of Manager authority and the continuing settlement loop; and later industrial/orbital-depot material demand.
 
 For every step, trace the intended task/profile reference, required asset and material inputs, authoritative operation, persisted result, and independent verification. Keep shared world-agnostic definitions under `missions/tasks_v2/` distinct from prepared Luna mission configuration under `missions_v2/`. Do not turn the mission-specific sequence into hard-coded generic AI Manager strategy.
+
+## Owner clarification — fixed initial build and continuous Luna expansion (2026-12-27)
+
+Treat the initial Luna architecture as mostly fixed. This planning task reconciles mission capability delivery, current evidence, implementation gaps, and unresolved engineering details against that baseline; it does not reopen the overall P1/P2/First Human Mission design.
+
+- **Precursor 1:** tank farm, full power grid, ISRU, main 3D printer, large-scale boom-mounted construction printer (formerly called the shell printer), and second fission unit.
+- **Precursor 2:** lava-tube settlement setup and third fission unit.
+- **First Human Mission:** crew arrival and the start of PSR ice mining. The PSR mining equipment belongs with this human-rated mission, not either robotic precursor.
+- The main 3D printer produces I-beams for the solar-panel support/array structure and regolith-derived panels primarily needed for lava-tube construction. Whether the printer and an additional solar farm must be commissioned in P1 or can move together to P2 is unresolved pending the active power audit. Do not duplicate the audit or assume its outcome.
+
+Luna's initial build is not a completed/capped settlement. Continuing habitat, industrial, mining, power, manufacturing, transport, and resource-production expansion can overlap with PSR operations, Venus harvesting/methane production, lunar exports, and orbital construction as actual dependencies permit. Preserve the strategic orbital milestone order—L1 Depot, identical near-LEO Depot, then L1 shipyards—without turning it into a global serial execution queue.
+
+For the equipment-allocation deliverable, report the confirmed baseline separately from the audit-dependent printer/solar allocation. Do not force unresolved details into a mission assignment merely to make the matrix appear complete.
