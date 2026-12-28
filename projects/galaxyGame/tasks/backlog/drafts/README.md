@@ -148,3 +148,13 @@ Two human-rated craft are expected together at Luna for recurring crew rotations
 
 The orbital milestone order is L1 Depot first, identical near-LEO Depot second, then L1 shipyards, which unlock tug and cycler construction. Local methane production is not a prerequisite for depot construction. Mission plans and resource-development programs can run concurrently when their real dependencies permit; do not convert the milestone order into a global serial mission queue.
 
+### Owner-confirmed Luna baseline and continuous expansion — 2026-12-27
+
+Treat the initial Luna build as an established baseline, not an open-ended redesign exercise or a completed/capped settlement. The initial mission architecture is mostly fixed; planning work should reconcile capability delivery, evidence, implementation gaps, and unresolved engineering details against that baseline.
+
+- **Precursor 1:** tank farm, full power grid, ISRU, main 3D printer, large-scale boom-mounted construction printer (the former shell printer), and second fission unit.
+- **Precursor 2:** lava-tube settlement setup and third fission unit.
+- **First Human Mission:** crew arrival and the start of PSR ice mining; its equipment belongs with the human-rated mission, not either robotic precursor.
+- The main 3D printer produces I-beams for the solar-panel support/array structure and regolith-derived panels primarily used in lava-tube construction. Whether the printer and additional solar farm belong in P1 or can move together to P2 remains open pending the active power audit. Do not duplicate that audit or pre-empt its result.
+
+Luna continues expanding after the initial build through additional habitation, industry, mining, power, manufacturing, transport, and resource production. That expansion can overlap with PSR operations, Venus resource harvesting, lunar exports, and orbital infrastructure as their actual dependencies permit. The strategic milestone order L1 Depot → identical near-LEO Depot → L1 shipyards remains intact; it is not a global serial queue for all development or settlement activity. See the Luna workstream READMEs for the detailed capability map and resource/logistics relationships.
