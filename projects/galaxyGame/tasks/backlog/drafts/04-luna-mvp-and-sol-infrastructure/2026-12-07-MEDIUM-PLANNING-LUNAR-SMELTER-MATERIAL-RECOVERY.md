@@ -35,7 +35,9 @@ The future lunar craft-construction facility should also use the existing struct
 - PVE and TEU already cover regolith handling and oxygen production.
 - Early regolith use includes site leveling and suitable feedstock for 3D printers. These uses should not wait for the smelter.
 - The smelter provides a later path toward recovering additional useful materials from lunar feedstocks for manufacturing.
-- The required recovery processes should be selected from actual downstream needs: structural components, construction materials, printer feedstocks, replacement parts, and other demonstrated Luna production requirements.
+- The required recovery processes should be selected from actual downstream needs: structural components, construction materials, printer feedstocks, replacement parts, and other demonstrated Luna production requirements. Include the material needs of the L1 Depot, the identical near-LEO Depot, and L1 shipyards as those construction programs mature, alongside Luna-local consumers.
+- Where lunar products may be exported through the hydrolox-transport and mass-driver system, verify their required form, processing state, handling, and transport compatibility; do not assume every recovered material is directly exportable.
+- Orbital construction demand should guide scalable production and prioritization, but it does not make a complete smelter/refinery chain a gate to beginning L1 Depot construction. Lunar production can mature alongside the depot milestones, with imports covering deficits where needed.
 - A complete refinery should not be designed up front by assumption. Start with the materials and processes that unlock meaningful production.
 - Increased production capability should be evaluated as a set of selectable investments driven by demand, bottlenecks, available resources, power, and economics—not a fixed universal deployment order.
 
