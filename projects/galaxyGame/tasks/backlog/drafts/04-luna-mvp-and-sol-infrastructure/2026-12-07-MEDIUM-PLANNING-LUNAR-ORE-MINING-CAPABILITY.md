@@ -10,6 +10,8 @@ Assess what additional lunar mining capability is needed to extract mineral-bear
 
 This is a distinct capability from the existing lunar regolith harvesting work and permanently shadowed region (PSR) ice mining. The task is to determine what the game already supports, what equipment or supporting systems are missing, and how ore extraction should supply the smelting/material-recovery chain.
 
+**Shared prerequisite:** Ore mining and PSR ice mining both depend on the resource/deposit spawning system being operational. Ore extraction must not be treated as an independent source of deposits or as able to run while that system is inactive. Audit the shared spawning/materialization path and its operational integration before defining ore-mine readiness; coordinate with the astronomy and survey foundation rather than designing a parallel spawner.
+
 This is not approval to implement a new mining system or finalize an equipment design.
 
 ## Existing capability boundaries
