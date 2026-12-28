@@ -1,5 +1,5 @@
 ---
-status: draft
+status: backlog
 resume: false
 creator: "ChatGPT (planning)"
 priority: HIGH
@@ -20,26 +20,26 @@ Agents receive this exact text as the startup contract. Every word matters.
 You are **Implementation Agent**.
 
 Project: GalaxyGame
-Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/drafts/missions-v2-profile-loading/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md
+Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/current/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md
 
 STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
   Run from the agent-tasks repository root.
 
   1. Inspect the source Git state:
-       git status --short -- projects/galaxyGame/tasks/backlog/drafts/missions-v2-profile-loading/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md
-       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/drafts/missions-v2-profile-loading/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md
+       git status --short -- projects/galaxyGame/tasks/backlog/current/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md
+       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/current/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md
      If the source is not tracked, stage the source first:
-       git add projects/galaxyGame/tasks/backlog/drafts/missions-v2-profile-loading/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md
+       git add projects/galaxyGame/tasks/backlog/current/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md
      Preserve all pre-existing changes; do not discard or overwrite them.
 
   2. Move the task:
-       git mv projects/galaxyGame/tasks/backlog/drafts/missions-v2-profile-loading/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md \
+       git mv projects/galaxyGame/tasks/backlog/current/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md \
               projects/galaxyGame/tasks/active/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md
 
   3. Verify the move:
        git status --short
        git ls-files --error-unmatch projects/galaxyGame/tasks/active/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md
-       test ! -e projects/galaxyGame/tasks/backlog/drafts/missions-v2-profile-loading/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md && test -f projects/galaxyGame/tasks/active/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md
+       test ! -e projects/galaxyGame/tasks/backlog/current/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md && test -f projects/galaxyGame/tasks/active/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
   4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
@@ -60,7 +60,7 @@ READ FIRST (after Step 0), in this order:
   1. <agent-tasks>/rules/GUARDRAILS.md
   2. <agent-tasks>/projects/galaxyGame/README.md
   3. <agent-tasks>/projects/galaxyGame/SESSION_GUIDANCE.md (if the project has one)
-  4. If drafts/missions-v2-profile-loading is not current, read that folder's README.md and follow its dispatch/deployment sequence.
+  4. This is a standalone research task in backlog/current; the historical drafts/missions-v2-profile-loading/README.md is background only and does not impose a separate dispatch sequence.
   5. Read <project-repo>/docs/wiki/README.md first; it is the required project wiki and documentation index. Follow relevant links into docs/wiki/ and other docs/ material before acting. The project repository's root README.md must link to this index.
   6. The task file. It holds what is specific to this task; the files above hold standing rules and project knowledge.
 
@@ -83,53 +83,6 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 ---
 
-## 🟡 DRAFT STATUS NOTE (for tasks in tasks/backlog/drafts/)
-
-**This section applies ONLY if status: draft above.**
-
-This task is in draft status and awaiting independent review and the human's final review. It has NOT yet been approved for promotion or dispatch.
-
-**Current State**: In `tasks/backlog/drafts/` (committed only when the human directs)  
-**Next Step**: Independent review → human final review → final-pass handoff to the designated checker → checker verifies and promotes on PASS to `tasks/backlog/current/` by default, or to the applicable documented workstream/phase folder  
-**Do NOT dispatch implementation** until the designated checker has completed the authorized final pass and the task is in its approved backlog location with `status: backlog`. Approval does not itself dispatch or move the task to `active/`; it remains in backlog until the human dispatches it.
-
-See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
-
-## 📝 HUMAN DRAFT REVIEW CHECKLIST (before authorizing the final readiness check)
-
-**Applies only while `status: draft`. This records the human's substantive review; it does not direct the human to move the file. The final checker performs the authorized promotion after the human sends the final-pass handoff.**
-
-After review agent has returned assessment:
-
-- [ ] Acceptance Criteria are clear and measurable (no ambiguity)
-- [ ] Task scope is well-bounded (not too broad, not overlapping with active tasks)
-- [ ] Dependencies listed and verified against status.md (all prerequisites exist)
-- [ ] No contradictions in the task specification
-- [ ] Architecture aligns with current codebase patterns (review agent verified)
-- [ ] Review agent disposition is GO (not REVISE or STOP)
-
-**Once satisfied:** Send the revised task to the designated final checker with `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`. That handoff authorizes promotion on PASS. Do not perform a separate manual move or require a second approval after PASS.
-
----
-
-## 🔴 CRITICAL: Task Readiness Checklist (final repository verification before promotion; reconfirm before implementation dispatch)
-
-**The checklist is completed by the designated final checker with repository access after the human's review and final-pass handoff, before the task moves out of drafts. The checker owns this verification record: do not leave a box unchecked merely because the author did not check it. Verify each item against direct evidence; correct safe in-scope defects and re-verify. Human authorization or reviewer GO does not itself prove an item passes. The human's handoff of the revised task for the final pass authorizes promotion if all checks pass; no second approval is required.**
-
-- [ ] Agent Dispatch Interface section above is complete and accurate (no placeholders)
-- [ ] All Step 0-N instructions are clear and actionable (not vague)
-- [ ] A synthesis/evidence report template is provided only if this task's risk or workflow requires one; otherwise mark N/A
-- [ ] No unresolved placeholders remain in any included task-specific steps
-- [ ] All concrete paths claimed as existing files/directories are verified; investigation leads are labeled as unverified
-- [ ] Relevant architecture constraints are linked to the project wiki and any task-specific gotchas are concise
-- [ ] Acceptance criteria are measurable and proportionate to the task
-- [ ] Dependencies and Blocked/Blocks relationships are stated only where they are real; otherwise mark none
-
-**Verification rule:** The designated final checker, using a session with the required repository access, checks each item against the actual task and repository. Mark a box complete when supported by direct evidence, even if the author left it unchecked. If a defect is safely correctable within the task's existing scope, correct it and re-verify before checking the box. If an item genuinely remains failed or unverifiable, leave it unchecked, report the exact gap, and leave the task in `backlog/drafts/` with `status: draft`. If all items pass, promote under the authorization already conveyed by the human's final-pass handoff; do not request another approval.
-
-**Task is NOT READY for promotion or implementation dispatch until all checkboxes are completed.**
-
----
 
 # TASK: Establish the source-backed V2 mission authoring schema
 **Status**: BACKLOG
@@ -137,11 +90,12 @@ After review agent has returned assessment:
 **Type**: research
 **Created**: 2026-12-25
 **Last Updated**: 2026-12-28
+**Execution Mode**: Standalone research reference. Scoped investigations may be initiated through direct prompts that cite this task; formal task activation is optional unless a request explicitly dispatches this task as an assigned unit of work.
 
 ## Agent Assignment (Human-filled, not seen by agents)
 
-**Assigned To**: Unassigned — human selects after approval
-**Why This Agent**: Read-only source/data investigation; actual local checkout access is required.
+**Assigned To**: Unassigned — research may be requested directly by prompt; formal dispatch is optional
+**Why This Agent**: Read-only source/data investigation; actual local checkout access is required for local-data evidence. Direct prompt requests may scope individual research questions against this task.
 **Local attempts before cloud**: Not specified.
 **Supervision Level**: Watched carefully on first dispatch.
 
@@ -149,7 +103,7 @@ After review agent has returned assessment:
 
 1. Read `~/Documents/git/agent-tasks/README.md` and `~/Documents/git/agent-tasks/rules/GUARDRAILS.md`.
 2. Read `~/Documents/git/agent-tasks/rules/WIKI.md`, `rules/TASK_REVIEW.md`, and the relevant GalaxyGame wiki pages listed below.
-3. Read `projects/galaxyGame/README.md`, `projects/galaxyGame/SESSION_GUIDANCE.md`, and `projects/galaxyGame/tasks/backlog/drafts/missions-v2-profile-loading/README.md`.
+3. Read `projects/galaxyGame/README.md` and `projects/galaxyGame/SESSION_GUIDANCE.md`; consult `projects/galaxyGame/tasks/backlog/drafts/missions-v2-profile-loading/README.md` only as historical planning context (its draft-package status does not apply to this promoted standalone research task).
 4. Read this task in full before beginning the investigation.
 
 This task is read-only research. No application execution, tests, Rake, migrations, or data mutation are authorized.
