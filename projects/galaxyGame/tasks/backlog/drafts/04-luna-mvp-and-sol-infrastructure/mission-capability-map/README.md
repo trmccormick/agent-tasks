@@ -64,7 +64,7 @@ The initial Luna mission architecture is mostly fixed. This map is for reconcili
 
 The current owner-confirmed equipment allocation is:
 
-- **Precursor 1:** tank farm, full power grid, ISRU, large-scale boom-mounted construction printer (formerly called the shell printer), and second fission unit.
+- **Precursor 1:** tank farm, full power grid, ISRU, large-scale boom-mounted construction printer (formerly called the Shell Printer), and second fission unit.
 - **Precursor 2:** lava-tube settlement setup and third fission unit.
 - **First Human Mission:** crew arrival and the start of PSR ice mining. The PSR mining equipment is part of the human-rated mission, not either robotic precursor. Existing prototype survey robots already provide prospecting/survey capability; do not duplicate that capability in the mining package.
 
