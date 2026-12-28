@@ -2196,3 +2196,37 @@ The current Rake output is therefore not evidence that the V2 mission plan or ta
 - Keep handler correctness, task-result aggregation, mission loading, and Rake exit-status reporting as distinct responsibilities.
 
 **Status**: OPEN — review candidates 1 and 2 can enter independent draft review now; candidate 3 is conditional on local data evidence. Loader and integration tasks remain gated. No successful V2 mission execution should be claimed from the current demonstrator Rake output until the false-success path is fixed and independently verified.
+
+**Addendum 2026-12-28 — authoring-schema research completed and independently reviewed**
+
+The read-only Missions V2 authoring-schema research has now been completed. Grok's independent repository-backed review returned **GO** for the report's scope, evidence discipline, completeness, and conclusions. This is approval of the research deliverable only; it does **not** approve an authoring contract, establish implementation readiness, or authorize promotion/dispatch. Grok noted that focused specs/fixtures/validators were not deeply inspected, and the report preserves that limitation. Qwen is handling the separate task-lifecycle closeout; do not assume that closeout or its local path/status changes are complete until his report is checked.
+
+**Research findings to carry into owner review**:
+- Five V2 file roles are evidenced: profile, mission plan, phase (referenced but not found in the inspected inventory), manifest, and task.
+- The current EngineV2 public path does not resolve the full profile → mission plan → phase → task chain. It consumes inline phases from a manifest Hash or falls back to capability-based planning; the phase/task helper is disconnected from that public flow.
+- The generic task-library loader points at the legacy `missions/tasks_v2/` location, which was absent in the inspected checkout. Keep this distinct from mission-specific `missions_v2/tasks/`; do not treat the two collections as interchangeable.
+- Referenced phase files were not found in the inspected inventory. This is an evidence gap, not proof that they should be generated or that inline phases are invalid.
+- `manifest_ref` examples use inconsistent forms, and no resolver was found that normalizes them.
+- Some effects named in task examples (including `add_to_inventory`, `set_status_flag`, and `gate_open`) are not handled by the inspected dispatcher; unknown actions currently report success. The existing unknown-effect draft addresses only truthful rejection, not implementation of those handlers.
+- The wiki describes intended resolution behavior that the inspected EngineV2 path does not implement.
+- The report did not establish a real selected mission use of `$target_body`; keep generic parameter substitution conditional on actual task data. The separately noted CargoManifestLoader control-character issue remains unverified and outside this schema task.
+
+**Owner decisions for Claude / Tracy**:
+1. What is the authoritative profile-to-mission-plan relationship and which file owns that reference?
+2. What is the canonical `manifest_ref` representation and resolution rule?
+3. Are phases authored inline, as separate files, or both under an explicit compatibility rule?
+4. What does a referenced-but-missing phase file mean: incomplete data, optional phase, or invalid mission?
+5. How do the reusable `missions/tasks_v2/` library and mission-specific `missions_v2/tasks/` definitions relate, and is legacy-library compatibility required?
+6. Which effect actions are supported by the V2 execution contract, and should unknown/malformed actions fail the task/mission explicitly?
+
+**Reconciled review order (no promotion implied)**:
+1. The schema research is complete and independently reviewed; Qwen's lifecycle closeout remains a separate pending operation.
+2. The unknown-effect-failure draft is the narrowest implementation candidate for review; it must continue to reject unsupported actions without adding handlers.
+3. The Luna task-effect coverage research remains conditional on inspecting the exact prepared local profile → plan → phase → task chain; if that chain is unavailable or ambiguous, stop and report the gap.
+4. Aggregate task results follow the unknown-effect contract and still need an owner-backed empty-plan outcome where no existing contract is established.
+5. Profile/plan loading, ordered phase loading, and phase task-reference loading remain sequenced downstream of the owner contract and verified selected mission data. The package README's dependency sequence governs; draft metadata does not remove those gates.
+6. Generic parameter substitution remains on hold unless the selected mission data demonstrates a current placeholder use and the owner contract defines it.
+7. Public `settle` integration remains downstream of reviewed loaders and the AI Manager execution boundary. Tracy's 2026-12-28 direction is that the **AI Manager should run the tasks**; the concrete Manager-to-engine/deployment caller and runtime handoff still require reconciliation, so do not assume that this alone clears the public-settle architecture gate.
+8. Bus-routing reconciliation remains a separate evidence workstream, not an automatic prerequisite for profile/plan loading.
+
+No implementation task was promoted or dispatched by this addendum. No GalaxyGame application code, specs, wiki, mission JSON, ignored local data, or branches were changed.
