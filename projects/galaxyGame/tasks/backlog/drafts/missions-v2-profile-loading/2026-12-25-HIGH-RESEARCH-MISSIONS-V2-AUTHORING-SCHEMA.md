@@ -20,26 +20,26 @@ Agents receive this exact text as the startup contract. Every word matters.
 You are **Implementation Agent**.
 
 Project: GalaxyGame
-Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/drafts/missions-v2-profile-loading/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md.md
+Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/drafts/missions-v2-profile-loading/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md
 
 STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
   Run from the agent-tasks repository root.
 
   1. Inspect the source Git state:
-       git status --short -- projects/galaxyGame/tasks/backlog/drafts/missions-v2-profile-loading/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md.md
-       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/drafts/missions-v2-profile-loading/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md.md
+       git status --short -- projects/galaxyGame/tasks/backlog/drafts/missions-v2-profile-loading/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md
+       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/drafts/missions-v2-profile-loading/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md
      If the source is not tracked, stage the source first:
-       git add projects/galaxyGame/tasks/backlog/drafts/missions-v2-profile-loading/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md.md
+       git add projects/galaxyGame/tasks/backlog/drafts/missions-v2-profile-loading/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md
      Preserve all pre-existing changes; do not discard or overwrite them.
 
   2. Move the task:
-       git mv projects/galaxyGame/tasks/backlog/drafts/missions-v2-profile-loading/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md.md \
-              projects/galaxyGame/tasks/active/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md.md
+       git mv projects/galaxyGame/tasks/backlog/drafts/missions-v2-profile-loading/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md \
+              projects/galaxyGame/tasks/active/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md
 
   3. Verify the move:
        git status --short
-       git ls-files --error-unmatch projects/galaxyGame/tasks/active/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md.md
-       test ! -e projects/galaxyGame/tasks/backlog/drafts/missions-v2-profile-loading/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md.md && test -f projects/galaxyGame/tasks/active/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md.md
+       git ls-files --error-unmatch projects/galaxyGame/tasks/active/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md
+       test ! -e projects/galaxyGame/tasks/backlog/drafts/missions-v2-profile-loading/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md && test -f projects/galaxyGame/tasks/active/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
   4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
@@ -53,7 +53,7 @@ LIFECYCLE: backlog → active → completed
   - New/untracked file: git add the source first, then git mv the source to the destination.
   - Never use plain mv or cp for task lifecycle moves.
   - Never leave stale copies in the source folder.
-  - Verify with: find <agent-tasks>/projects/galaxyGame/tasks -name "2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md.md"
+  - Verify with: find <agent-tasks>/projects/galaxyGame/tasks -name "2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md"
     Exactly ONE result should exist. Record this output in the synthesis/evidence report.
 
 READ FIRST (after Step 0), in this order:
@@ -381,9 +381,36 @@ List candidate follow-ups only. Do not create task files.
 ### Handoff Summary
 Provide the report path, concise schema finding, unresolved owner decisions, and evidence gaps. Do not paste large command output into chat.
 
-## Review Gate
+## 🔴 REVIEW GATE — STOP BEFORE COMMITTING (MANDATORY)
 
-This is a read-only research task, not an implementation task. After the required research report is saved, stop and submit the report path and concise handoff for independent review. Do not mark the task complete, begin any dependent task, or treat the report as an approved authoring contract until the reviewer and human have completed the applicable review/decision process. No implementation commit or push is authorized by this task.
+**This is a read-only research task. Do not mark the task complete, begin dependent work, or treat the research report as an approved authoring contract until BOTH conditions below are met:**
+
+1. **Reviewer disposition** — an independent reviewer has assessed the completed report and issued a GO, REVISE, or STOP disposition under REVIEW_AGENT_GUIDE.md. A REVISE or STOP disposition means do not proceed to closeout or downstream work.
+2. **Human authorization** — after a reviewer GO, the human explicitly authorizes task closeout and/or the next dependent workflow step. Reviewer GO alone is not authorization to mark the task complete or start dependent work.
+
+This task authorizes no application implementation, application-file staging, commit, push, merge, or deployment. The only task-lifecycle Git operation described here is the Step 0 move/status update in the agent-tasks checkout. This review gate does not independently authorize committing or pushing that lifecycle change.
+
+### What This Means In Practice
+
+| You CAN do | You CANNOT do |
+|---|---|
+| Complete the bounded read-only investigation and save the required report | Mark the task complete before reviewer GO and human authorization |
+| Preserve evidence and submit the report path for review | Treat the report as an approved authoring contract before review |
+| Address reviewer-requested report corrections within this task's read-only scope | Begin blocked/dependent tasks after a REVISE or STOP disposition |
+| Identify candidate follow-ups without creating or starting them | Edit application files, run application commands/tests, or commit/push application changes |
+
+### Review-Gate Workflow
+
+1. Complete the permitted static investigation and save the required report at the specified path.
+2. Record evidence, unresolved questions, and any partial-investigation limits in the report.
+3. **STOP** — submit only the report path and a concise handoff for independent review. Do not mark the task complete.
+4. Wait for reviewer disposition (GO / REVISE / STOP).
+5. If **REVISE**: make only in-scope corrections to the research report, update the evidence as needed, and resubmit for review.
+6. If **STOP**: do not proceed; await human guidance.
+7. If **GO**: wait for explicit human authorization before marking this task complete or beginning any dependent task.
+8. No application commit or push follows from this task. Any later implementation must be separately authorized by its own task and applicable review/commit workflow.
+
+> **This checkpoint is mandatory.** The research report is evidence for review, not approval of the schema or authorization for downstream implementation.
 
 ## Commit Instructions
 
