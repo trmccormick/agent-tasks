@@ -2157,3 +2157,42 @@ Gaps in the demonstrator, seen in its output or data:
 **Items intentionally not repeated**:
 - The concern that dynamic transit math is incorrect and gets bypassed by the fallback is already recorded in the 2026-12-11 TransitEngine entry above, including the orbital-key normalization/fallback diagnosis and the Hohmann transfer-time formula check.
 - The concern that specs depend on local, uncommitted `data/` files is already represented by the 2026-12-26 data-file entry above, including the work-machine-only `unit_lookup_service_spec.rb` result and the explicit note that `data/` is not in Git. Keep that existing record as the tracking location; do not duplicate it here.
+
+
+### 2026-12-28 — EngineV2 work options and current `missions_v2` blockers
+
+**Purpose**: Shareable review shortlist for independent agents. This records current blockers and prepared review options; it does not approve implementation dispatch or branch integration.
+
+**What I already checked**: Static read of `fix/missions-v2-phase-ref-and-v2-suffix` Rake and EngineV2 source, plus corresponding `develop` EngineV2/Rake source. Also read the profile-loading workstream README, authoring-schema research draft, Luna V2 task-effect coverage draft, and focused EngineV2 task drafts. No local Rake/RSpec execution was performed; ignored local mission JSON was not available.
+
+**Current code blockers observed** (static findings; re-verify against the exact producing checkout before implementation):
+1. **Demonstrator false success / no task execution**: the Rake calls `engine.send(:execute_next_task)`, but the inspected `TaskExecutionEngineV2` does not define that method. The exception is rescued, and the Rake can continue to print mission completion with zero tasks executed. This is a critical false-positive validation path.
+2. **Wrong constructor context**: the Rake passes `profile['profile_id']` as the first constructor argument, while EngineV2 treats that argument as the target-body identifier. This does not load the selected profile or mission plan.
+3. **Disconnected mission-plan loading**: public `plan_tasks` / `settle` do not compose profile → mission plan → ordered phases → phase task references. `load_phase_tasks` is a separate helper using a legacy hardcoded path and is not connected to the public workflow. Phase metadata must not be mistaken for executable task definitions.
+4. **Unknown effects can report success**: the inspected effect dispatcher returns success for an unrecognized action, allowing unsupported task effects to appear complete.
+5. **No truthful aggregate result**: `execute_tasks` does not return a meaningful mission success/failure result. Correction to the related draft's rationale: the inspected method ends with `@task_plan.each`, which returns the iterated hash in Ruby, not `nil`; the defect is the absence of a defined aggregate outcome.
+
+The current Rake output is therefore not evidence that the V2 mission plan or task effects ran. The constructor and loader gaps are broader than a Rake-only status correction. Keep these responsibilities separate.
+
+**Prepared review options — recommended order**:
+
+1. **Review now — V2 authoring-schema research**: [`2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md`](tasks/backlog/drafts/missions-v2-profile-loading/2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md). Upstream, read-only evidence task. Review source coverage, actual profile/plan/phase/task reference shapes, consumer/validator/test inventory, legacy compatibility, and separation of evidence from owner policy. Its recorded next step is independent draft review and owner approval. **Best first review.**
+2. **Review now — reject unknown EngineV2 effects**: [`2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md`](tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md). Narrow, independently testable defect. Check explicit failure for unknown actions, preservation of supported actions, and focused regression coverage. This does not establish that existing handlers are correct.
+3. **Conditional review — Luna V2 task-effect coverage**: [`2026-12-25-HIGH-RESEARCH-LUNA-V2-TASK-EFFECT-COVERAGE.md`](tasks/backlog/drafts/ai-manager/2026-12-25-HIGH-RESEARCH-LUNA-V2-TASK-EFFECT-COVERAGE.md). Read-only task-to-handler-to-persisted-effect audit. First establish the exact prepared local profile → plan → phases → task chain. If unavailable, stop and record the evidence gap; do not substitute guessed or remote data.
+4. **Review after unknown-effect contract — aggregate task results**: [`2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md`](tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md). Define success/failure, empty plans, skipped tasks, and exceptions. Correct the return-value rationale as noted above. The workstream plan sequences this after unknown-effect handling.
+5. **Hold behind schema evidence and owner contract — profile/plan and phase loaders**: review the [profile → mission-plan loader](tasks/backlog/drafts/missions-v2-profile-loading/2026-12-25-HIGH-FIX-ENGINE-V2-LOAD-PROFILE-AND-MISSION-PLAN.md), then [ordered phases](tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-LOAD-ORDERED-PHASES.md), then [phase task references](tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-LOAD-PHASE-TASK-REFERENCES.md). The profile-loading README's dependency sequence takes precedence over draft metadata that may imply no prerequisite. Do not promote downstream loaders before schema evidence and owner contract approval.
+6. **Hold pending evidence — generic task parameters**: proceed only if selected mission task definitions demonstrate actual placeholders (such as `$target_body`) and the authoring contract defines their meaning. Do not invent a general parameter framework.
+7. **Hold — public `settle` integration**: downstream of reviewed loaders and the unresolved AI Manager / deployment ownership boundary. Do not turn the Rake into a second post-landing mission executor.
+
+**Separate demonstrator decision**: The [Rake failure-status task](tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md) remains gated on the demonstrator execution-baseline synthesis and the owner's decision about finite bootstrap versus post-landing Manager operation. It should make Rake failure reporting truthful; it must not silently repair EngineV2 loading, task dispatch, or domain prerequisites.
+
+**Branch boundary**: `fix/missions-v2-phase-ref-and-v2-suffix` is separate missions_v2 work and is divergent from `develop`. Do not merge it wholesale or confuse it with the separate proposed migration/RSpec isolation branch. Any implementation should use a narrow, reviewed change set and preserve existing specs. This entry authorizes no branch creation, cherry-pick, merge, mission JSON edit, or dispatch.
+
+**What needs a second opinion**:
+- Review the authoring-schema research and unknown-effect task separately; report GO / REVISE / HOLD with reasons and missing evidence.
+- Confirm constructor arguments, Rake exception handling, public loader path, and effect dispatch against the exact producing checkout before implementation.
+- Establish whether the prepared local Luna V2 profile/plan/task chain exists and is internally consistent; do not assume ignored runtime data is on GitHub.
+- Reconcile task dependency metadata with the profile-loading README before promoting loader drafts.
+- Keep handler correctness, task-result aggregation, mission loading, and Rake exit-status reporting as distinct responsibilities.
+
+**Status**: OPEN — review candidates 1 and 2 can enter independent draft review now; candidate 3 is conditional on local data evidence. Loader and integration tasks remain gated. No successful V2 mission execution should be claimed from the current demonstrator Rake output until the false-success path is fixed and independently verified.
