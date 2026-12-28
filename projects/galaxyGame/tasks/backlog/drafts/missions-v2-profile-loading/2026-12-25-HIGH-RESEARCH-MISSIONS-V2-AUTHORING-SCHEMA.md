@@ -381,6 +381,10 @@ List candidate follow-ups only. Do not create task files.
 ### Handoff Summary
 Provide the report path, concise schema finding, unresolved owner decisions, and evidence gaps. Do not paste large command output into chat.
 
+## Review Gate
+
+This is a read-only research task, not an implementation task. After the required research report is saved, stop and submit the report path and concise handoff for independent review. Do not mark the task complete, begin any dependent task, or treat the report as an approved authoring contract until the reviewer and human have completed the applicable review/decision process. No implementation commit or push is authorized by this task.
+
 ## Commit Instructions
 
 Not applicable. No application files are to be edited, staged, committed, pushed, or merged. The agent-tasks Step 0 lifecycle operation is the only Git move authorized; it is not permission to commit or push. The report is created in the agent-tasks summaries directory as the required deliverable.
