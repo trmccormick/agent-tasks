@@ -11,6 +11,8 @@ This planning workstream reconciles the existing Luna precursor and first-human-
 - Define the first Phase 04 precursor's starting state as the demonstrator's verified outcome; avoid duplicating satellite deployment, prototype landing, robot deployment, or site-preparation work already completed.
 - For each remaining mission/capability, map equipment delivered, local construction/manufacturing, resource inputs, mission setup, prerequisites, parallel work, and expected outcome.
 - Map each software gap to the relevant code domain and JSON data area.
+- Reconcile power-unit blueprints against owner-confirmed mission allocations, profile fields, manifests, and deployment tasks. A profile's `power_system` classification (for example, `solar_primary`) describes the primary approach; do not treat it as proof that supplementary fission equipment is excluded.
+- Trace every claimed TEU/PVE and construction-unit power draw to the exact current operational-data or blueprint source. Reconcile conflicting values and distinguish operating draw, deployment draw, and historical snapshots; do not conclude that data is absent until the current data locations have been checked.
 - Inventory existing Rake tasks and tests; reuse/extend suitable coverage rather than inventing duplicate entry points.
 - Keep the first crew's arrival and start of PSR ice mining as the milestone boundary. Robotic lava-tube work continues alongside later operations.
 
@@ -62,9 +64,12 @@ The current owner-confirmed equipment allocation is:
 
 - **Precursor 1:** tank farm, full power grid, ISRU, large-scale boom-mounted construction printer (formerly called the shell printer), and second fission unit.
 - **Precursor 2:** lava-tube settlement setup and third fission unit.
+- **Precursor 2:** lava-tube settlement setup and third fission unit.
 - **First Human Mission:** crew arrival and the start of PSR ice mining. The PSR mining equipment is part of the human-rated mission, not either robotic precursor. Existing prototype survey robots already provide prospecting/survey capability; do not duplicate that capability in the mining package.
 
 **Power-audit-dependent allocation:** The main 3D printer produces I-beams for the solar-panel support/array structure and regolith-derived panels primarily needed for lava-tube construction. Its assignment to P1 or P2 is not settled. The audit must establish whether P1 can complete its work on the initial power infrastructure and whether P2 can operate the printer before the additional solar farm is commissioned. If the audit supports it, the printer and additional solar farm may move together to P2. Do not duplicate the audit, assume its outcome, or change mission data as part of this planning map.
+
+**Blueprint/profile reconciliation gap:** Current fission blueprints establish that the units are defined, but their presence alone does not establish deployment. Conversely, the absence of a fission reference in a mission profile or manifest does not override the owner-confirmed P1 second-unit and P2 third-unit allocation above. The lunar P1 profile's `solar_primary` value must be read as its primary power-system classification, not as an exclusion of the planned fission unit. Reconcile the profile, manifest, phase/task references, radiator and deployment requirements to the owner-confirmed allocation. Do not assign a fission unit to the HLT Prototype; its documented RTG standby arrangement remains distinct unless the owner changes it.
 
 The initial Luna build is a baseline, not a terminal settlement state. Continuing expansion—habitation, industry, mining, power, manufacturing, transport, and resource extraction—can proceed alongside PSR mining, Venus harvesting and methane production, lunar exports, and orbital construction as their actual dependencies and resource constraints permit. The L1 Depot → identical near-LEO Depot → L1 shipyards order remains the strategic orbital milestone order, not a universal serial queue.
 
