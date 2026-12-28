@@ -111,6 +111,12 @@ The following is a **draft evidence record from the mounted-container review**, 
 Until these items are resolved, Prototype/P1/P2 balances remain incomplete. Do not change mission manifests, profiles, blueprints, code, or wiki architecture as part of this evidence reconciliation.
 
 
-### Printer identity and generic first-print requirement
+### Printer roles and timing — owner clarification, 2026-12-27
 
-The current wiki's generic precursor sequence says the first printed structure is the solar-array support and identifies an I-beam printing unit as the producer after power/comms and qualified regolith feedstock are available. The owner-confirmed P1 baseline separately includes a large-scale boom-mounted construction printer (formerly called the shell printer), while the main 3D printer's P1/P2 allocation remains power-audit-dependent and its outputs include I-beams and regolith-derived panels. The available evidence does not yet establish whether these labels refer to separate assets, variants, or overlapping capabilities. Trace exact blueprint IDs, operational-data files, mission task references, and output recipes before assigning roles or combining power loads. Do not use the generic first-print sequence to settle the main printer's P1/P2 allocation.
+| Unit | Intended timing | Role |
+|---|---|---|
+| `3d_printed_fabricator_mk1` | Early | Main general-purpose 3D printer; produces I-beams, panels, and mixed structural pieces. P1/P2 assignment remains power-audit-dependent. |
+| `regolith_shell_printer_mk*` (rename pending) | Early | Separate large-format/boom-mounted construction printer for protective shells, including tank-farm shells. “Shell Printer” is a working name, not an additional unit. |
+| `planetary_i_beam_printing_unit` | Later | Dedicated industrial I-beam mass-production unit for sustained/continuous demand. It is not the early Main 3D Printer. |
+
+The generic precursor first-printed solar-array support requirement is fulfilled by the early Main 3D Printer, subject to its unresolved P1/P2 allocation. Do not insert the later dedicated industrial I-beam unit into the early precursor payload merely because older generic documentation used that label. Keep the boom-mounted shell printer's shell-production role and power load separate from the Main 3D Printer.
