@@ -2146,3 +2146,14 @@ Gaps in the demonstrator, seen in its output or data:
 **What needs a second opinion**: Track F-01, F-02, the seeded-body transit fallback, the optional spec-contract gaps, and the five default-branch Dependabot alerts as separate follow-ups. Preserve the accepted GO and do not reopen F-03, expand this into architecture redesign, or treat the full-suite result predating the final spec commits as a post-merge full-suite run.
 
 **Status**: OPEN — merge accepted; F-01 and F-02 are owner-accepted follow-ups; remaining optional findings and the seeded-body fallback require separate triage; Dependabot alerts require security review.
+
+
+**Additional already-known open follow-ups from the first review prompt** (reported in the original prompt; not independently re-verified in this update):
+- `calculate_maintenance_drain` appears to unpack its returned hash incorrectly; verify the expected shape and its consumers.
+- Insurer settings appear to have no persistence/storage, and the `solvency_ratio` query appears broken; trace the intended settings source and query contract.
+- `system_builder_service.rb` appears to read some planet-data keys only as symbols; verify behavior against the actual data key types and preserve the established data contract.
+- Older life-support constants may still have active readers; trace all readers before removing or treating those constants as obsolete.
+
+**Items intentionally not repeated**:
+- The concern that dynamic transit math is incorrect and gets bypassed by the fallback is already recorded in the 2026-12-11 TransitEngine entry above, including the orbital-key normalization/fallback diagnosis and the Hohmann transfer-time formula check.
+- The concern that specs depend on local, uncommitted `data/` files is already represented by the 2026-12-26 data-file entry above, including the work-machine-only `unit_lookup_service_spec.rb` result and the explicit note that `data/` is not in Git. Keep that existing record as the tracking location; do not duplicate it here.
