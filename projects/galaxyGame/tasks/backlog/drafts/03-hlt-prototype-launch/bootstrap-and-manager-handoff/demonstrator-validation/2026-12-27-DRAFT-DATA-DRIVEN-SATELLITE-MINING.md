@@ -33,3 +33,11 @@ The satellite was rebuilt; the owner says this result is expected for now.
   mined amount.
 - Renaming a unit's type does not change behaviour.
 - Power numbers come from data files; this task does not invent them.
+
+## Added 2026-12-27 evening
+
+- VERIFIED (runner output from Tracy): `find_unit('solar_panel_mk1')` returned `compact_solar_panel_mk1` (3.0 kW) by partial ID match. This explains the 3.0 kW reading. Fix sent to Qwen as `demo-step4-lookup.md`. Check the module, craft and rig lookups for the same pattern.
+- VERIFIED (code reading): sunlight scaling applies only if a unit's `subcategory` contains "solar". The new panel uses "renewable", so it is never scaled. `power_generating_units` also expects `category` "energy", the new panel uses "power".
+- VERIFIED (code reading) and REPORTED (test printout): power draw appears counted twice. The craft's `power_consumption_kw` 4.0 is the total load, and unit loads (4.62) are added on top, giving 8.62.
+- VERIFIED (runner output): five unit data files fail to load because of duplicate JSON keys, so the game skips them: `computers/adaptive_control_unit_data.json`, `energy/nuclear_reactor_fusion_data.json`, `habitats/starship_habitat_data.json`, `robots/construction/acr_100_space_constructor_mk1_data.json`, `robots/construction/ecr_300_lava_tube_constructor_mk1_data.json`.
+- VERIFIED (runner output): `operational_data/units/energy/_to_delete/` is inside the scanned folders, so its draft units can be loaded by the game.
