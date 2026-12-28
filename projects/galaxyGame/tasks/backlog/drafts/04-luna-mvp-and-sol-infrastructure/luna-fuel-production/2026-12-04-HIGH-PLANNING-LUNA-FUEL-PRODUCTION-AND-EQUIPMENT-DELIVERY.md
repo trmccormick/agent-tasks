@@ -18,7 +18,7 @@ Integrate fuel production into the existing Luna mission plan by determining whe
 2. **First human mission:** begin PSR ice mining. Include the mining equipment and the support needed for extraction, transport, water processing, and safe operation.
 3. **Water-to-gas production:** map the water processing and electrolysis chain that yields H₂ and O₂, including conditioning, compression/liquefaction where needed, storage, transfer, power, thermal management, maintenance, and reserves.
 4. **Hydrolox:** determine how locally produced H₂/O₂ can support LH₂/LOX production for the planned lunar-built transport and mass-driver logistics. Identify which equipment arrives from Earth and which supporting structures/components can be manufactured locally.
-5. **Later methane production:** after HLT Mk2 Venus harvesting is available, use delivered CO₂ with PSR-derived H₂ in the Sabatier reaction (CO₂ + 4H₂ → CH₄ + 2H₂O). Track the water coproduct and recycling implications.
+5. **Later methane production:** after HLT Mk2 Venus harvesting is available, use delivered CO₂ with PSR-derived H₂ in the Sabatier reaction (CO₂ + 4H₂ → CH₄ + 2H₂O). Track the water coproduct and recycling implications. Develop this capability alongside depot construction; local methane is not a gate to starting either the L1 Depot or the identical near-LEO Depot. Earth-imported methane remains available as a bridge until local production can support HLT refueling.
 6. **Later Titan resource expansion:** HLT Mk3 brings hydrocarbons and N₂. Identify possible feedstock use only from actual atmospheric composition and processing capability; do not assume an unverified conversion route.
 
 ## Work required
