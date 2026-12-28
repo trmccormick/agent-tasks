@@ -19,7 +19,7 @@ Map the post-arrival lunar transport and orbital infrastructure requirements, in
 - Determine how mass-driver infrastructure and hydrolox-powered transports divide the work of moving lunar materials toward L1. Do not decide this from assumptions; evaluate the existing design notes and record open engineering questions.
 - Map cargo classes: bulk lunar materials, manufactured structural assemblies, propellant, and Earth-imported high-technology equipment.
 - Identify L1 receiving, storage, transfer, assembly, and maintenance needs.
-- Map construction of the L1 Depot first, then an identical near-LEO Depot, then L1 shipyards.
+- Map construction of the L1 Depot first, then an identical near-LEO Depot, then L1 shipyards. Do not make local methane production a prerequisite for starting either depot; imported methane bridges HLT refueling while Venus CO₂ harvesting and Sabatier production scale alongside the construction program.
 - Identify which workstreams can progress concurrently and which are true dependencies.
 - Inventory existing station/depot construction Rake scripts and specs; do not add duplicate validation tasks without need.
 
