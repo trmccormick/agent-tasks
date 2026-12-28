@@ -346,7 +346,7 @@ Not applicable. This is read-only research; do not create or switch application 
 ## Progress / Resume
 
 - **Done so far:** Draft task and Perplexity initial review received; mandatory findings are being addressed.
-- **Next step:** Resolve the task-type convention with the owner, then obtain the next independent draft review.
+- **Next step:** Obtain the next independent draft review; the root task template now explicitly supports `research`.
 - **Last verified fact (with command):** Not yet dispatched; no application checkout inspected by this task.
 - **Local-only commits:** N/A.
 - **Owning session / window label:** Planning.
@@ -389,10 +389,9 @@ This is a read-only research task, not an implementation task. After the require
 
 Not applicable. No application files are to be edited, staged, committed, pushed, or merged. The agent-tasks Step 0 lifecycle operation is the only Git move authorized; it is not permission to commit or push. The report is created in the agent-tasks summaries directory as the required deliverable.
 
-## Human Decisions Still Required Before Final Readiness
+## Owner Confirmation Still Required Before Final Readiness
 
-1. The root `TASK_TEMPLATE.md` YAML/type and filename convention lists `bug-fix`, `feature`, `refactor`, `architecture`, `data`, `documentation`, `maintenance`, and `infrastructure`; it does not list `research`. This task's YAML and exact filename use `research`. The task keeps its existing identity pending an owner decision: either approve a documented research-type exception/template update or reclassify and rename it. Do not silently change the filename during this review cycle.
-2. `local_worker_safe: true` is retained as an existing human-set value; the owner should confirm it remains appropriate for this multi-source, local-data research before final readiness.
+- `local_worker_safe: true` is retained as an existing human-set value; the owner should confirm it remains appropriate for this multi-source, local-data research before final readiness.
 
 ## Handoff Summary
 
