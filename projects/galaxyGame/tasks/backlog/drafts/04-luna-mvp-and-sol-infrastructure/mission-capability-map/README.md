@@ -42,7 +42,6 @@ Legacy task material is evidence to evaluate, not current authority. Do not copy
 
 The early human-exodus foundation is constrained, but Luna buildup and industrial operations continue in parallel. Later Mars/Venus/system buildouts are options to test in Sol, not universal scripts. The AI Manager should eventually score reusable strategies against local conditions in hybrid and procedurally generated systems.
 
-
 ## Owner direction — construction order and Manager responsibility
 
 The two robotic precursor missions precede the First Human Mission. During this period, the AI Manager has limited, planned responsibility for deploying and directing the available construction assets; it is not yet running the full settlement economy.
@@ -61,11 +60,11 @@ The initial Luna mission architecture is mostly fixed. This map is for reconcili
 
 The current owner-confirmed equipment allocation is:
 
-- **Precursor 1:** tank farm, full power grid, ISRU, main 3D printer, large-scale boom-mounted construction printer (formerly called the shell printer), and second fission unit.
+- **Precursor 1:** tank farm, full power grid, ISRU, large-scale boom-mounted construction printer (formerly called the shell printer), and second fission unit.
 - **Precursor 2:** lava-tube settlement setup and third fission unit.
 - **First Human Mission:** crew arrival and the start of PSR ice mining. The PSR mining equipment is part of the human-rated mission, not either robotic precursor. Existing prototype survey robots already provide prospecting/survey capability; do not duplicate that capability in the mining package.
 
-The main 3D printer produces I-beams for the solar-panel support/array structure and regolith-derived panels primarily needed for lava-tube construction. The exact allocation of this printer and an additional solar farm remains open pending the active power audit. The audit must establish whether P1 can complete its work on initial power infrastructure and whether P2 can operate the printer before the additional solar farm is commissioned. If the audit supports it, the printer and additional solar farm may move together to P2. Do not duplicate the audit, assume its outcome, or change mission data as part of this planning map.
+**Power-audit-dependent allocation:** The main 3D printer produces I-beams for the solar-panel support/array structure and regolith-derived panels primarily needed for lava-tube construction. Its assignment to P1 or P2 is not settled. The audit must establish whether P1 can complete its work on the initial power infrastructure and whether P2 can operate the printer before the additional solar farm is commissioned. If the audit supports it, the printer and additional solar farm may move together to P2. Do not duplicate the audit, assume its outcome, or change mission data as part of this planning map.
 
 The initial Luna build is a baseline, not a terminal settlement state. Continuing expansion—habitation, industry, mining, power, manufacturing, transport, and resource extraction—can proceed alongside PSR mining, Venus harvesting and methane production, lunar exports, and orbital construction as their actual dependencies and resource constraints permit. The L1 Depot → identical near-LEO Depot → L1 shipyards order remains the strategic orbital milestone order, not a universal serial queue.
 
