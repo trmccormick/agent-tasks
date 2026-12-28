@@ -56,3 +56,17 @@ The first task in this phase defines the mission-by-mission hardware, equipment,
 After both depots are operating and lunar methane production is ramping up, Luna's primary infrastructure focus moves to L1 shipyard construction. Earth develops HLT Mk3 and a scalable Titan remote-harvesting program in parallel. The Titan program must eventually use multiple remote harvesters, with capacity derived from projected N₂ and hydrocarbon demand for expanding Luna, L1 shipyards, and new ships. Earth exports cover any remaining deficits at a cost.
 
 After the L1 shipyards are complete, the production focus shifts to cyclers and tugs. Cyclers are reusable transportation vehicles, never permanent infrastructure; they can provide early equipment delivery and temporary staging/footholds (for example, near Phobos or Deimos during mining setup). Tugs move smaller asteroids within a still-to-be-defined size limit, but cannot move Phobos or Deimos. Atlas is the much larger Moon Mover, intended to move bodies beyond tug capability; Phobos and Deimos are intended applications, not a finalized schedule or specification. Atlas remains under design.
+
+## Owner-confirmed initial Luna build baseline and continuing expansion — 2026-12-27
+
+The initial Luna build is mostly fixed and is the baseline for downstream capability planning. Do not reopen the overall mission architecture when the remaining work is to reconcile equipment, evidence, implementation gaps, or unresolved engineering choices.
+
+- **Precursor 1:** tank farm, full power grid, ISRU, main 3D printer, large-scale boom-mounted construction printer (formerly called the shell printer), and second fission unit.
+- **Precursor 2:** lava-tube settlement setup and third fission unit.
+- **First Human Mission:** crew arrival and the start of PSR ice mining. PSR mining equipment belongs with the human-rated mission, not P1 or P2.
+
+The main 3D printer produces I-beams for the solar-panel support/array structure and regolith-derived panels primarily needed for lava-tube construction. Its exact mission allocation, and whether an additional solar farm must be commissioned in P1, remain subject to the active power audit. The printer and additional solar farm may move together to P2 if P1 can complete its work on the initial power infrastructure and P2 can operate the printer before the additional farm is commissioned. This is an unresolved engineering allocation, not a settled mission change; do not start a duplicate audit.
+
+The initial build is not a finished or capped settlement. Luna is expected to continue expanding its habitats, industrial capacity, mining, power, manufacturing, transport, and resource extraction. This expansion proceeds alongside PSR operations, Venus CO₂ harvesting/methane production, lunar material exports, and orbital infrastructure wherever dependencies, resources, equipment, and operational capacity permit.
+
+Keep the strategic orbital milestone order distinct from the broader activity schedule: Earth–Moon L1 Depot first, an identical near-LEO Depot second, then L1 shipyards. That order does not require all Luna expansion or all local methane production to finish before depot work can begin. Hydrolox transports and mass drivers support lunar material exports; local methane reduces HLT refuelling costs as it scales, while Earth imports continue to cover deficits.
