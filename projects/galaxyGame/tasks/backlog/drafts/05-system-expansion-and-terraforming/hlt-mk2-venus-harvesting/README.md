@@ -13,7 +13,7 @@ This is a later vehicle-development workstream. It arrives sometime after the Lu
 - Deliver Venus atmospheric CO₂ to Luna for methane production.
 - Deliver some Venusian N₂ as a supplemental resource, without assuming it supplies the full nitrogen requirement.
 - Combine delivered CO₂ with H₂ derived from Luna PSR water through the Sabatier reaction to produce CH₄ and water.
-- Enable full-scale lunar methane production and local HLT refuelling. This capability is needed before full-scale methane production and should arrive before or during L1 Depot construction; it is not a prerequisite for beginning the first inhabited Luna base or PSR mining.
+- Enable full-scale lunar methane production and local HLT refuelling. The intended capability target is to have Venus CO₂ supply and Sabatier production available before or during the L1 Depot construction period, so HLT craft can transition to locally produced methane as it becomes available. This is not a gate to starting L1 Depot construction (or the later identical near-LEO Depot): hydrolox transports and mass drivers can support lunar material exports, while imported methane bridges HLT refuelling. It is also not a prerequisite for beginning the first inhabited Luna base or PSR mining.
 
 ## Cross-generation volatile-handling intent
 
