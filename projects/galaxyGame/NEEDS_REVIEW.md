@@ -2104,3 +2104,15 @@ Gaps in the demonstrator, seen in its output or data:
 - P1/P2 manifest/profile reconciliation when the drafts are ready for update.
 
 **Boundary:** Do not finalize rough mission JSON, assign the later industrial I-beam unit to Demo/P1/P2, close the power audit, infer hull-solar night output, or merge the large-format printer with the general fabricator. Do not block the demonstrator Rake work on these planning items.
+
+
+### 2026-12-27 — P1 minimum, printer roles, tank-shell sequence, and P2 tube tank farm
+
+**Status:** Owner direction captured; mission JSON/manifests remain drafts.
+
+- **P1 minimum:** PVE + TEU (gas conversion as needed), surface tank farm, tanks partially filled/inflated by the process chain, protective shells printed around those tanks, and enough power to run the chain. P1 receives the second fission unit; hull solar + 4× compact frame panels are the early surface bridge. A settlement solar farm and the general fabricator are not P1 minimum requirements; their joint P1/P2 placement remains open pending the power audit.
+- **Sequence:** deploy inflatable tanks → partially fill/inflate through PVE/TEU → print protective shells around the tanks. Raw regolith is the bootstrap fallback; conditioned fine feed is preferred, but depleted feed is not mandatory.
+- **Printers:** early general = `3d_printed_fabricator_mk1`; later industrial I-beam line = `planetary_i_beam_printing_unit` (not Demo/P1/P2); separate large-format boom printer = `regolith_shell_printer_mk*`, first job tank shells, broader role intended, rename pending.
+- **P2:** print tube tank-farm mounts on P2; Mk1 multi-purpose cryo tanks (including N₂) fly as cargo and move into the farm after mounts are printed. Full tube sealing is later intent, not a P2 success criterion.
+
+**Boundaries:** Do not rewrite P1/P2 manifests, invent the shell-printer name/ID, change P1 second/P2 third fission allocation, or close the power audit.
