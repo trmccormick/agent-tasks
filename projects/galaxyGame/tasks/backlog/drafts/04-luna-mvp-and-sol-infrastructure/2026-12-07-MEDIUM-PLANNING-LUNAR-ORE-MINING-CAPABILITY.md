@@ -66,9 +66,9 @@ Do not invent ore grades, yields, extraction rates, energy use, equipment counts
 
 ### 4. Identify a practical initial capability and optional expansions
 
-Define the minimum useful ore-mining capability based on verified downstream demand and existing game systems.
+Define the minimum useful ore-mining capability based on verified downstream demand and existing game systems. Include both Luna-local manufacturing demand and the growing material requirements of the L1 Depot, the identical near-LEO Depot, and L1 shipyards. Evaluate orbital demand as a driver for scalable production and export, not as a prerequisite for starting depot construction or for completing every lunar mining expansion.
 
-Identify additional equipment and capacity expansions as independent options that can be selected when demand justifies them. Do not impose a fixed sequence of all mining and industrial upgrades, and do not make optional expansions prerequisites for unrelated lunar activities.
+Identify additional equipment and capacity expansions as independent options that can be selected when demand justifies them. Treat a material as an orbital-export candidate only where its actual form, processing state, and transport compatibility support that use. Do not impose a fixed sequence of all mining and industrial upgrades, and do not make optional expansions prerequisites for unrelated lunar activities.
 
 Evaluate whether existing PVE/TEU equipment or supporting infrastructure can be extended or reused without duplicating its current responsibilities.
 
