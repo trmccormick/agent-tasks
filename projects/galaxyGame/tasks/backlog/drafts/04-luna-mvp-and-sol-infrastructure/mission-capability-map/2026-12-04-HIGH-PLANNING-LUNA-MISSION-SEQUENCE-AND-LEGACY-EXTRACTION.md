@@ -137,11 +137,16 @@ For every step, trace the intended task/profile reference, required asset and ma
 
 Treat the initial Luna architecture as mostly fixed. This planning task reconciles mission capability delivery, current evidence, implementation gaps, and unresolved engineering details against that baseline; it does not reopen the overall P1/P2/First Human Mission design.
 
-- **Precursor 1:** tank farm, full power grid, ISRU, main 3D printer, large-scale boom-mounted construction printer (formerly called the shell printer), and second fission unit.
+- **Precursor 1:** tank farm, full power grid, ISRU, large-scale boom-mounted construction printer (formerly called the shell printer), and second fission unit.
 - **Precursor 2:** lava-tube settlement setup and third fission unit.
 - **First Human Mission:** crew arrival and the start of PSR ice mining. The PSR mining equipment belongs with this human-rated mission, not either robotic precursor.
-- The main 3D printer produces I-beams for the solar-panel support/array structure and regolith-derived panels primarily needed for lava-tube construction. Whether the printer and an additional solar farm must be commissioned in P1 or can move together to P2 is unresolved pending the active power audit. Do not duplicate the audit or assume its outcome.
+- **Printer identity/allocation must remain explicit:** The large-scale boom-mounted construction printer is part of the owner-confirmed P1 baseline. The separate main 3D printer produces I-beams for the solar-panel support/array structure and regolith-derived panels primarily needed for lava-tube construction; its P1/P2 allocation remains unresolved pending the active power audit. Do not conflate this main 3D printer with the P1 boom-mounted printer or with historical shell/basic/advanced printer records until blueprint identity and capabilities are verified. Whether the main 3D printer and an additional solar farm must be commissioned in P1 or can move together to P2 is unresolved. Do not duplicate the audit or assume its outcome.
 
 Luna's initial build is not a completed/capped settlement. Continuing habitat, industrial, mining, power, manufacturing, transport, and resource-production expansion can overlap with PSR operations, Venus harvesting/methane production, lunar exports, and orbital construction as actual dependencies permit. Preserve the strategic orbital milestone order—L1 Depot, identical near-LEO Depot, then L1 shipyards—without turning it into a global serial execution queue.
 
 For the equipment-allocation deliverable, report the confirmed baseline separately from the audit-dependent printer/solar allocation. Do not force unresolved details into a mission assignment merely to make the matrix appear complete.
+
+
+## Cross-document reconciliation note — generic precursor deployment sequence
+
+The current `docs/wiki/technical/precursor_mission_deployment.md` describes a generic robotic deployment pattern (power/comms, regolith harvesting and feedstock qualification, then first printed solar-array support). It explicitly says this is not a fixed equipment sequence for every mission and that the HLT Prototype's four-point passive frame is mission-specific. Apply those local dependency rules where relevant, but do not use the generic pattern to overwrite the owner-confirmed P1/P2 equipment baseline or to assume the same temporary solar rig, panel count, or printer serves every phase. Reconcile the generic first-print requirement against the main 3D printer's I-beam output and the distinct P1 boom-mounted construction printer; verify which asset actually performs each operation before deriving mission tasks or power loads.
