@@ -61,11 +61,11 @@ After the L1 shipyards are complete, the production focus shifts to cyclers and 
 
 The initial Luna build is mostly fixed and is the baseline for downstream capability planning. Do not reopen the overall mission architecture when the remaining work is to reconcile equipment, evidence, implementation gaps, or unresolved engineering choices.
 
-- **Precursor 1:** tank farm, full power grid, ISRU, main 3D printer, large-scale boom-mounted construction printer (formerly called the shell printer), and second fission unit.
+- **Precursor 1:** tank farm, full power grid, ISRU, large-scale boom-mounted construction printer (formerly called the shell printer), and second fission unit.
 - **Precursor 2:** lava-tube settlement setup and third fission unit.
 - **First Human Mission:** crew arrival and the start of PSR ice mining. PSR mining equipment belongs with the human-rated mission, not P1 or P2.
 
-The main 3D printer produces I-beams for the solar-panel support/array structure and regolith-derived panels primarily needed for lava-tube construction. Its exact mission allocation, and whether an additional solar farm must be commissioned in P1, remain subject to the active power audit. The printer and additional solar farm may move together to P2 if P1 can complete its work on the initial power infrastructure and P2 can operate the printer before the additional farm is commissioned. This is an unresolved engineering allocation, not a settled mission change; do not start a duplicate audit.
+The main 3D printer produces I-beams for the solar-panel support/array structure and regolith-derived panels primarily needed for lava-tube construction. Its P1/P2 allocation, and whether an additional solar farm must be commissioned in P1, remain subject to the active power audit. The printer and additional solar farm may move together to P2 if P1 can complete its work on the initial power infrastructure and P2 can operate the printer before the additional farm is commissioned. This is an unresolved engineering allocation, not a settled mission change; do not start a duplicate audit.
 
 The initial build is not a finished or capped settlement. Luna is expected to continue expanding its habitats, industrial capacity, mining, power, manufacturing, transport, and resource extraction. This expansion proceeds alongside PSR operations, Venus CO₂ harvesting/methane production, lunar material exports, and orbital infrastructure wherever dependencies, resources, equipment, and operational capacity permit.
 
