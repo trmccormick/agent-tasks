@@ -351,6 +351,12 @@ git commit -m "chore: move 2026-12-29-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-HONEST-EXEC
 ```
 
 Replace `YYYY-MM` with the actual completion month and follow the `agent-tasks` repository's `SESSION_CLOSEOUT.md`. Do not move the task until the applicable review and human authorization gates are satisfied.
+## Owner Decisions Required Before Promotion
+
+- [ ] **Wiki-index exception:** explicitly accept or reject the drafter-reported prohibition on links out of the wiki and the resulting deviation from the template's normal wiki-index step. Record the decision and its basis. Until decided, stop before promotion.
+- [ ] **Intentional real-Rake failure:** acknowledge that `missions_v2:demonstrator` is expected to fail at the execution step until a supported EngineV2 execution API exists. This task does not make the mission executable.
+- [ ] **Agent-tasks evidence report disposition:** decide whether the separate evidence report in `<agent-tasks>/projects/galaxyGame/summaries/` is to be committed, and identify who will commit it. Do not include it in the GalaxyGame application-repository commit. No commit occurs without the applicable explicit authorization.
+
 ## Documentation
 
 - [ ] Create the dated `docs/changes/` summary and create `docs/changes/README.md` if absent; otherwise append without replacing existing entries.
