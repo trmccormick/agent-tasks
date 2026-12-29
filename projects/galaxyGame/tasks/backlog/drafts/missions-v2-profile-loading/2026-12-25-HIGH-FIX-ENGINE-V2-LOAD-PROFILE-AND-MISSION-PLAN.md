@@ -21,6 +21,15 @@ At authorized dispatch, verify this exact draft is tracked and clean, confirm `p
 
 **Authority:** Implement only the profile-file and mission-plan-reference loading boundary described below. No mission-data edits, Rake changes, effect execution changes, database operations, commits, pushes, or integration without separate authorization.
 
+## Design authority — read before implementation
+
+This task implements a narrow change within the existing GalaxyGame design; it does not define or revise system intent. The GalaxyGame wiki is authoritative:
+
+- [Mission Profiles, Tasks, and Execution](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/ui/07_mission_profiles_tasks_and_execution.md)
+- [AI Manager service](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/services/ai_manager.md)
+
+Follow the applicable wiki guidance and any explicit owner-approved decisions recorded there. If this task's assumptions conflict with the wiki or the approved contract, stop and report the discrepancy; do not infer a new design from this task, a Rake script, or a local data example. Design changes belong in the wiki first, followed by reconciliation of this task.
+
 ## Single objective
 
 Add one generic EngineV2 entry point that loads a selected V2 profile file and resolves its declared mission-plan reference into a mission-plan document. Return a clearly defined resolved profile/plan value for the existing downstream phase-loading workflow. Do not load phase files or task definitions in this task.
