@@ -36,6 +36,15 @@ The handoff template is intentionally concise; task-specific instructions and ev
 
 This task is a draft awaiting independent review and human approval. It is not authorized for implementation or dispatch.
 
+## Design authority — read before implementation
+
+This task implements a narrow change within the existing GalaxyGame design; it does not define or revise system intent. The GalaxyGame wiki is authoritative:
+
+- [Mission Profiles, Tasks, and Execution](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/ui/07_mission_profiles_tasks_and_execution.md)
+- [AI Manager service](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/services/ai_manager.md)
+
+Follow the applicable wiki guidance and any explicit owner-approved decisions recorded there. If this task's assumptions conflict with the wiki or the approved contract, stop and report the discrepancy; do not infer a new design from this task, a Rake script, or a local data example. Design changes belong in the wiki first, followed by reconciliation of this task.
+
 ## Task: Resolve phase task references into task definitions
 
 **Single objective**
