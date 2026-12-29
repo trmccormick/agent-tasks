@@ -69,7 +69,7 @@ Branch inspected for drafting: `fix/missions-v2-phase-ref-and-v2-suffix`
 Engine: `galaxy_game/app/services/ai_manager/task_execution_engine_v2.rb`  
 Focused spec: `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spec.rb`
 
-`parameterize_task` currently substitutes `$target_body` only inside `steps`. The helper must apply that already-supported placeholder consistently throughout nested task data. This task does not establish a general parameter-map contract or introduce additional placeholder names.
+`parameterize_task` currently substitutes `$target_body` only inside `steps`. The 2026-12-28 owner note reports additional live placeholders in demonstrator task preconditions and effects: `$unit`, `$satellite`, `$robot`, `$area`, and `$result_flag`. Parameter substitution is therefore required, not conditional. The cleaned local JSON is not in the GitHub snapshot, so the exact occurrence paths and binding source must be rechecked against that data before implementation.
 
 ## Scope
 
@@ -78,15 +78,15 @@ Focused spec: `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spe
 - `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spec.rb`
 
 **Implementation steps:**
-1. Inspect the current `parameterize_task` implementation and the actual task/profile data available in the local checkout, including ignored mission JSON where applicable. Identify at least one `$target_body` occurrence in a task definition that the selected mission is intended to execute. If no such occurrence exists in the selected mission's actual task data, stop and report that there is no demonstrated current substitution requirement; do not implement a speculative recursive abstraction solely for hypothetical future data.
-2. Implement recursive substitution of `$target_body` in string values throughout nested hashes and arrays. Preserve keys and all non-string values unchanged.
-3. Do not add a generic parameter map, new placeholder names, key substitution, or new calling-context arguments in this task.
-4. If the actual mission data contains any placeholder other than `$target_body`, stop and report its exact file/path/value; do not guess the parameter contract.
-5. Add focused examples for `$target_body` in `steps`, `effects`, and completion criteria where those structures exist in the verified data, nested arrays/hashes, multiple occurrences in one string, and unchanged ordinary strings/numbers/booleans.
+1. Inspect the current `parameterize_task` implementation and the cleaned local mission/profile/plan/phase/task JSON. Record every supported placeholder occurrence in preconditions, steps, effects, and done/completion checks, including exact file and JSON path.
+2. Trace each placeholder to its intended binding source in the cleaned data and approved authoring schema. Do not assume all placeholders bind to the target body or that a global parameter map already exists. If any binding source is ambiguous, stop and report the exact decision needed rather than inventing one.
+3. Implement recursive substitution for the confirmed placeholder set across all supported task-definition string values, including nested hashes and arrays. Preserve keys, structure, and non-string values unless the approved contract explicitly says otherwise.
+4. Do not hard-code craft names or substitute guessed fallback values when a binding is missing. Missing required bindings must produce a clear failure rather than silently leaving an invalid placeholder or inventing a value.
+5. Add focused examples covering `$target_body`, `$unit`, `$satellite`, `$robot`, `$area`, and `$result_flag` wherever they occur in verified data, including preconditions and effects, nested arrays/hashes, multiple occurrences in one string, and unchanged ordinary strings/numbers/booleans. If the cleaned data establishes further placeholders, report them and obtain approval before extending the supported set.
 6. Run the focused EngineV2 spec.
 
 **Out of scope:**
-Mission plan/phase loading, task execution semantics, effect dispatch, mission JSON, Rake, settlement setup, and new domain-specific parameter names.
+Mission plan/phase loading, task execution semantics, effect-handler implementation, mission JSON edits, Rake, settlement setup, and inventing parameter names or binding rules not established by cleaned data and approved schema.
 
 ## Required verification
 
@@ -100,21 +100,23 @@ Do not start a second RSpec process if one is already running. Do not run the fu
 
 ## Acceptance criteria
 
-- [ ] `$target_body` is substituted recursively in all verified nested string-value locations, but only if the selected mission's actual task data demonstrates a current use of this placeholder.
-- [ ] Arrays and nested hashes retain their shape; keys and non-string values remain unchanged.
-- [ ] No new parameter names or parameter-map contract are introduced.
-- [ ] Any other placeholder found in actual mission data is reported as a stop condition, not silently generalized.
+- [ ] Every confirmed placeholder used by the selected mission is substituted recursively in all supported task-definition string-value locations, including preconditions, steps, effects, and done/completion checks.
+- [ ] Binding sources for `$target_body`, `$unit`, `$satellite`, `$robot`, `$area`, and `$result_flag` are established from cleaned data and approved schema, not guessed.
+- [ ] Arrays and nested hashes retain their shape; keys and non-string values remain unchanged unless the approved contract says otherwise.
+- [ ] Missing required bindings fail clearly; no craft-name or other fallback is hard-coded.
+- [ ] Any additional placeholder or ambiguous binding is reported for owner approval, not silently generalized.
 - [ ] Focused tests pass; no mission Rake or full suite is run.
 
 ## Dependencies
 
-**Requires:** None. This can be investigated independently of mission-plan orchestration.  
-**Blocks:** Public mission-plan execution only if the selected mission's actual task data contains `$target_body`. If no such placeholder exists, close this draft as not applicable and do not block the phase-task loader or public execution on speculative parameter support.
+**Requires:** Cleaned demonstrator JSON and a reviewed authoring/binding contract.  
+**Blocks:** Execution of mission tasks that use parameter placeholders. Parameter substitution is a required EngineV2 capability for the current demonstrator data reported in the 2026-12-28 owner note.
 
 ## Stop conditions
 
 - The inspected code or data contract differs materially from the verified starting point.
-- The selected mission's actual task definitions contain no `$target_body` placeholder; stop rather than implementing speculative future-proofing.
+- The cleaned local task data or approved schema is unavailable, so placeholder binding cannot be established.
+- Any required placeholder has no unambiguous binding source; stop rather than inventing a fallback.
 - The task cannot be completed within the listed files without unrelated changes.
 - A prerequisite is incomplete or its interface differs from what this task expects.
 - The required focused test cannot be run using the project's documented environment.
