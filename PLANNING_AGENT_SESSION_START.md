@@ -183,6 +183,27 @@ The human's final-pass handoff authorizes this specific safety-check and promoti
 
 ---
 
+
+### Copying the Agent Dispatch Interface to the macOS Clipboard
+
+When a human is ready to dispatch an approved task to a local agent, do not make them manually select and copy the long Agent Dispatch Interface. Provide a clipboard command that pulls the latest `agent-tasks` checkout and copies the first fenced code block from the exact task file.
+
+For the user's standard local checkout, use this pattern (replace the task path with the exact current path; for a different machine or checkout, adjust the `cd` path):
+
+```bash
+cd ~/Documents/git/agent-tasks && git pull --ff-only && awk '/^```/{f++; next} f==1' projects/[project]/tasks/backlog/current/[TASK_FILENAME].md | pbcopy
+```
+
+**Dispatch checklist:**
+
+1. Confirm the task has passed its required reviews and promotion gates, and that the human has explicitly chosen to dispatch it. A task's presence in `backlog/current/` is not itself dispatch authorization.
+2. Use the exact task path as it exists in the local `agent-tasks` checkout at handoff time. Do not reuse a stale drafts path or guess the filename.
+3. Run the command from the Mac. The `git pull --ff-only` must succeed before extraction; because the commands are chained with `&&`, a failed pull will not copy stale content.
+4. The task format places the complete Agent Dispatch Interface in the first fenced code block after YAML frontmatter. The `awk` expression extracts that block and `pbcopy` places it on the clipboard.
+5. Paste the clipboard contents into the selected local agent session. The task's own Step 0/lifecycle instructions govern what the receiving agent does next.
+
+When helping the human with a ready-to-dispatch task, proactively remind them of this clipboard workflow and provide the fully expanded command with that task's exact path. Do not make them reconstruct the command or manually copy the dispatch block. This is a convenience for preparing the handoff; it does not itself dispatch the task or grant implementation, commit, or push authorization.
+
 ## Legacy Task Modernization and Retirement
 
 When assigned to review or modernize an older task, do not preserve its current structure or scope by default. Treat it as a record of original intent. Follow [TASK_MODERNIZATION_AND_RETIREMENT.md](TASK_MODERNIZATION_AND_RETIREMENT.md): validate the goal against current code, the established project wiki, and project priorities; update the authoritative wiki first; route research/design synthesis to a suitable agent based on task fit and access; create thin, dependency-linked replacement tasks in `tasks/backlog/drafts/` only for actionable work; then move the original to `tasks/superseded/` with a reason and successor links.
