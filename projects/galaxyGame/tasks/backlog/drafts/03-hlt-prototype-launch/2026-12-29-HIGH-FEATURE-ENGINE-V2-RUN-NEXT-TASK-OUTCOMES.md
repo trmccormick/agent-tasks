@@ -158,7 +158,7 @@ VERIFIED by reading `develop` at `c893ef0f` (not run):
 
 ## Single objective
 
-Add a public `run_next_task` to EngineV2 that runs at most one task from an already-planned list and returns its outcome.
+Add a public `run_next_task` to EngineV2 that runs at most one executable task entry from the engine's already-planned ordered entries and returns its outcome.
 
 ## Outcome contract (PROPOSED shape for the agreed answers)
 
@@ -264,7 +264,7 @@ Saving the position between engine instances; Manager pause, report and retry ti
 Commit and push only after reviewer GO and separate, explicit human authorization for each. Stage the two listed files by path.
 
 ## Dependencies
-**Blocked by**: none (the unknown-effect fix is in `develop`)
+**Blocked by**: Owner decision on this task's position relative to the existing aggregate-results candidate before promotion. The unknown-effect fix is already integrated into `develop`; no other implementation prerequisite is claimed.
 **Blocks**: none
 **Related tasks**: `2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md` and `2026-12-24-HIGH-FIX-ENGINE-V2-PUBLIC-SETTLE-MISSION-PLAN.md` need reconciliation with this outcome shape before either task is promoted. The Phase 03 README currently identifies aggregate results as the next EngineV2 candidate and does not yet include this new draft. The owner must decide whether this task precedes, replaces, or remains separate from aggregate-results work before promotion; the author's preference alone does not change the documented sequence. This task is not a prerequisite for the separate demonstrator Rake failure-reporting correction.
 
