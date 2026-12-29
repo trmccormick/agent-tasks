@@ -49,6 +49,7 @@ Follow repository, branch, environment, and tool instructions from the project g
 These working boundaries apply to change sessions:
 
 - Inspect the current repository state and relevant implementation before changing files.
+- Read complete relevant files before drawing conclusions. Do not treat partial excerpts, search results, or truncated output as complete inspection. Retrieve remaining content when necessary; report any file that could not be read completely.
 - Preserve existing Git work. Do not reset, discard, overwrite, or stash uncommitted repository changes.
 - Before implementation, use a dedicated feature branch created from the exact starting/base branch named in the human's instruction or project guidance. Verify the base exists and verify the new branch starts from it; if the base is unspecified or ambiguous, stop and ask. Never edit directly on the base branch.
 - Make targeted changes; do not broaden scope or redesign unrelated areas.
@@ -56,13 +57,15 @@ These working boundaries apply to change sessions:
 - Work iteratively and pause for human review at the agreed checkpoint before moving to a distinct objective.
 - Follow all applicable guardrails, including any required synthesis/review gate. This direct-session format does not waive them.
 
-### Subagents (keep this block when the work means reading large or several files)
+### Subagents (when reading large or several files, or when delegation is authorized)
 
-- Use read-only subagents to read large or several files, one at a time unless the human allows more. Keep your own context for the edits and the results.
-- Give each subagent one question, named files, and a reply limit of about 30 lines.
-- Put this in every brief, because the subagent may not see this prompt: "Read only. Do not edit files or run Rails, rake, rspec, docker, git or database commands. Never wipe, reset or reseed a database."
-- Make the edits and run the tests yourself.
-- If you cannot start a subagent, say so and stop.
+- Follow `rules/ORCHESTRATION.md` for delegation. Use read-only or implementation subagents according to the authorized work package.
+- Use one subagent at a time unless the human allows more. Keep responsibility for coordinating and reviewing the results.
+- Give each subagent one question or bounded work package, named files, and a reply limit of about 30 lines.
+- Every subagent brief must say: "Never wipe, reset or reseed a database."
+- Every brief must also say: do not commit or push, and do not run RSpec while another run is active.
+- Read-only briefs must additionally say: "Read only. Do not edit files or run Rails, rake, rspec, docker, git or database commands."
+- Make sure delegated work stays within its authorized scope. If you cannot start a subagent, say so and stop.
 
 ## 4. Review and verification
 
