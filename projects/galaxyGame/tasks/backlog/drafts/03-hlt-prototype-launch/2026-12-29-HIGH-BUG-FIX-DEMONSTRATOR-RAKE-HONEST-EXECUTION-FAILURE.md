@@ -370,9 +370,10 @@ Replace `YYYY-MM` with the actual completion month and follow the `agent-tasks` 
 - **Base branch**: `develop`.
 - **Starting SHA**: `c893ef0f` is drafter-reported only; record the actual `origin/develop` tip used.
 - **Task branch to create**: `fix/demonstrator-execution-failure-reporting`.
-- From the GalaxyGame repository root, create it from the updated `develop` branch:
+- From the GalaxyGame repository root, inspect the worktree before switching branches. If it is dirty, stop and report the exact status; do not stash, discard, overwrite, or carry unrelated changes into this task branch. Only proceed when the worktree is clean:
 
   ```bash
+  git status --short
   git fetch origin
   git switch develop
   git pull --ff-only origin develop
