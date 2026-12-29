@@ -271,7 +271,7 @@ Saving the position between engine instances; Manager pause, report and retry ti
 
 ## Commit Instructions
 
-Commit and push only after reviewer GO and separate, explicit human authorization for each. Stage the two listed files by path.
+Commit and push only after reviewer GO and separate, explicit human authorization for each. Stage only the listed files by path.
 
 ## Dependencies
 **Blocked by**: Owner decision on this task's position relative to the existing aggregate-results candidate before promotion. The unknown-effect fix is already integrated into `develop`; no other implementation prerequisite is claimed.
