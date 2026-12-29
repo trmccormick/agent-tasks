@@ -251,7 +251,7 @@ Complete Step 0 from the dispatch interface first.
 1. Confirm the code still matches the Problem Statement. If not, stop and report.
 2. Add `run_next_task` using the ordered entries of `@task_plan` and the existing `@current_task_index`. It does not call `plan_tasks`. If `@task_plan` is still the initial Array, return `:failed` because planning has not occurred; an empty Hash after planning means `:nothing_left`.
 3. Validate the selected plan entry before execution. Do not pass inline phase-metadata records (`phase_name`, `location`, `objectives`) to `execute_task`; return `:failed` with a clear reason that the entry is not an executable task definition. An executable task record with no effects also returns `:failed`, never `:done`.
-4. Invoke `execute_task` exactly once for the selected executable `@task_plan` entry and reuse its existing `execute_effect` behavior. Reset all per-call failure-capture fields before each attempt. Capture the failed action when an effect returns false. Rescue only `StandardError` at the narrow `run_next_task` execution boundary and format the reason as exception class plus message, without changing what `execute_task` returns to existing callers. First inspect whether `execute_task` already rescues exceptions internally; if it does, document the actual reachable behavior and stop if the proposed raised-exception row cannot be implemented without changing its existing contract. Do not loop over later `@task_plan` entries in the same call; nested effects/task definitions inside the selected entry retain the existing `execute_task` semantics.
+4. Invoke `execute_task` exactly once for the selected executable `@task_plan` entry and reuse its existing `execute_effect` behavior. Reset all per-call failure-capture fields before each attempt. Verify whether `execute_tasks` reads or writes `@current_task_index`, and verify how the current cursor maps to the actual ordered Hash key returned as `:task_key`. Capture the failed action when an effect returns false. Rescue only `StandardError` at the narrow `run_next_task` execution boundary and format the reason as exception class plus message, without changing what `execute_task` returns to existing callers. First inspect whether `execute_task` already rescues exceptions internally; if it does, document the actual reachable behavior and stop if the proposed raised-exception row cannot be implemented without changing its existing contract. Do not loop over later `@task_plan` entries in the same call; nested effects/task definitions inside the selected entry retain the existing `execute_task` semantics.
 5. Leave `settle` and `execute_tasks` unchanged; verify this by reviewing the implementation diff, not by rewriting those methods.
 6. Add focused specs: one per outcome row, including unplanned Array versus planned empty Hash, inline phase-metadata entry, executable task with no effects, effect returning false, raised exception, successful task, and past-end position. Also verify successive `:done` calls preserve plan order; repeated `:nothing_left` calls leave the cursor unchanged; `execute_task` is invoked exactly once per call for the selected plan entry and retains its existing true/false return values; a failed task is returned again on the next call; no later plan entry runs during the same call after success or failure; and a later success has no stale failure reason. Include separate phase-only and mixed phase/executable-marker cases. Set `@task_plan` directly with small task hashes; do not load or rewrite mission data.
 7. Run only the focused spec, from the GalaxyGame repository root:
@@ -287,7 +287,7 @@ Saving the position between engine instances; Manager pause, report and retry ti
 - [ ] A failed task is returned again on the next call.
 - [ ] `settle` and `execute_tasks` are unchanged, confirmed by diff inspection.
 - [ ] Focused spec passes, with the command and result recorded.
-- [ ] The AI Manager wiki accurately distinguishes the implemented API from unsupported `:still_working`, Manager integration, and persistence behavior.
+- [ ] The AI Manager wiki accurately distinguishes the implemented API from unsupported `:still_working`, Manager integration, and persistence behavior; the final checker records whether the owner-approved design sections were present on `develop`.
 - [ ] The dated engineering-history summary uses the actual completion date and is appended to `docs/changes/README.md`; `docs/wiki/README.md` is not edited.
 
 ## Stop Conditions
@@ -297,10 +297,6 @@ Saving the position between engine instances; Manager pause, report and retry ti
 - The owner-approved outcome contract cannot be reconciled with the `develop` wiki copy without a separate owner decision.
 - The documentation update would require a new design decision rather than recording the implemented contract.
 - More than the listed files would need to change.
-
-## Commit Instructions
-
-Commit and push only after reviewer GO and separate, explicit human authorization for each. Stage only the listed files by path.
 
 ## Commit Instructions
 
@@ -315,7 +311,7 @@ Set `CHANGE_SUMMARY` to the exact dated summary file created under `docs/changes
 
 ## Documentation
 
-- [ ] Update `docs/wiki/services/ai_manager.md` only after verifying the relevant owner-approved sections exist on `develop`.
+- [ ] Update `docs/wiki/services/ai_manager.md` only after verifying the relevant owner-approved sections exist on `develop`; record which sections were present and the base commit checked.
 - [ ] Create the dated summary under `docs/changes/` and append to the existing `docs/changes/README.md`.
 - [ ] Do not edit `docs/wiki/README.md` or add links out of the wiki.
 - [ ] If the index is absent or a policy/source conflict is found, stop and report rather than recreating or editing the wiki index.
@@ -364,7 +360,7 @@ HANDOFF SUMMARY:
 - Human authorization status for commit/push:
 
 ## Dependencies
-**Blocked by**: Owner decisions before promotion: (1) whether this task precedes, replaces, or remains separate from the aggregate-results candidate; (2) whether public-settle uses the same outcome/status, task-identity, cursor-advance, and failure/retry contract or requires a separate adapter/sequence. Reconcile those concrete interface points against both task drafts and their wiki authority; do not silently rewrite either task. The owner retains both ordering decisions. The Phase 03 README's reported candidate order is drafter-reported until the final checker verifies it. The no-effects row and exact Hash shape also require owner confirmation.
+**Blocked by**: Owner decisions before promotion: (1) whether this task precedes, replaces, or remains separate from the aggregate-results candidate; (2) whether public-settle uses the same outcome/status, task-identity, cursor-advance, and failure/retry contract or requires a separate adapter/sequence. Reconcile those concrete interface points against both task drafts and their wiki authority; do not silently rewrite either task. The owner retains both ordering decisions. The Phase 03 README's reported candidate order is drafter-reported until the final checker verifies it. The no-effects row and exact Hash shape also require owner confirmation. **Additional owner decision**: confirm whether the implemented-status update to `docs/wiki/services/ai_manager.md` remains in this task or is split into a separate documentation task; do not assume the decision. If retained, the final checker must record whether the owner-approved design sections exist on the `develop` base and stop if they are absent or materially different.
 **Documentation sequencing**: The Rake task creates `docs/changes/README.md` first. This task appends its entry after that file exists; it must not recreate or overwrite the index. This is a documentation-closeout dependency only, not an implementation-code dependency.
 **Blocks**: none
 **Related tasks**: `2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md` and `2026-12-24-HIGH-FIX-ENGINE-V2-PUBLIC-SETTLE-MISSION-PLAN.md`. This task is not a prerequisite for the separate demonstrator Rake failure-reporting correction.
@@ -387,7 +383,3 @@ HANDOFF SUMMARY:
 - First check whether the task branch already exists locally or on `origin`. If it exists, do not recreate, reset, or overwrite it; inspect its base/worktree and stop for owner guidance if it is not the intended branch.
 - Record the resulting branch and exact base commit in the handoff.
 - **Integration target**: `develop`, after independent review and human approval.
-
-## Completion Report
-
-Changed files, focused spec result, issues found and follow-ups.
