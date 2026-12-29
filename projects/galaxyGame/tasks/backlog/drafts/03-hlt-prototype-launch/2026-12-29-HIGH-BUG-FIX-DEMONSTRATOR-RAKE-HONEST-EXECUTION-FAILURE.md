@@ -198,7 +198,7 @@ Confirm the loop and rescue are as described and that V2 still lacks `execute_ne
 
 ### Step 2 — Write the spec first
 Load the Rake tasks, re-enable the task between examples, and cover:
-1. The engine double raises: `SystemExit` with non-zero status; captured output includes the exception class, message, and at least one backtrace line identifying the originating failure.
+1. The engine double raises on its first call: `SystemExit` with non-zero status; captured output includes the exception class, message, and at least one backtrace line identifying the originating failure. Also cover an exception after one successful iteration and require non-zero exit there too.
 2. The double returns false on the first call: non-zero status; output says no tasks executed.
 3. The double returns true twice, then false: no `SystemExit`; output says 2 tasks executed. This is a simulated loop/counting contract only; it does not verify an EngineV2 execution API or prove that a task's internal operation succeeded.
 
@@ -251,7 +251,7 @@ Confirming a command in an agent's own approval prompt counts as authorization o
 
 ## Acceptance Criteria
 
-- [ ] An exception during task execution exits non-zero and its class, message and backtrace are printed.
+- [ ] An exception during task execution exits non-zero and its class, message and backtrace are printed, both before any task runs and after one successful iteration.
 - [ ] Zero executed tasks exits non-zero with a clear message.
 - [ ] Neither failure path prints "Demonstrator Mission Complete!".
 - [ ] A run with a non-zero task count and no exception still exits 0 (shown with a test double).
