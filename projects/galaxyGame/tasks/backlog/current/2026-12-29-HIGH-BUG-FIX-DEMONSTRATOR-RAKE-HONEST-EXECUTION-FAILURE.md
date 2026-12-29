@@ -149,11 +149,11 @@ See `PLANNING_AGENT_SESSION_START.md` § "Task Creation Workflow" for the task l
 - After this change the real Rake is expected to fail at the execution step. That is the intended result.
 - Do not run `missions_v2:demonstrator`. It writes persisted game data.
 - `spec_helper.rb` sets `verify_partial_doubles = true`, so the V2 engine cannot be partially stubbed with a method it lacks. Have `TaskExecutionEngineV2.new` return a plain double instead.
-- Mission data is gitignored. The spec must use its own temporary manifest and profile, never local `data/`. In Step 1, identify and record the exact fully qualified `GalaxyGame::Paths` constant names used to resolve the manifest and profile; these names are investigation leads, not verified facts in this draft. Stub those exact constants with `stub_const` inside the example so they point only to temporary fixtures. Do not guess constant names or use local `data/`.
+- Mission data is gitignored. The spec must use its own temporary manifest and profile, never local `data/`. Grok's static repository review verified the exact constants used by the Rake: `GalaxyGame::Paths::MISSIONS_V2_MANIFESTS_PATH` and `GalaxyGame::Paths::MISSIONS_V2_PROFILES_PATH`. In Step 1, reconfirm them on the implementation checkout and stub those exact constants with `stub_const` inside the example so they point only to temporary fixtures. Do not guess constant names or use local `data/`.
 
 ## Problem Statement
 
-DRAFTER-REPORTED from reading `develop` at `c893ef0f` on 2026-12-29; not independently re-verified in this draft and not run:
+Repository source behavior was statically verified by Grok against GalaxyGame `develop` at `c893ef0f` on 2026-12-29. No Rake or RSpec command was run:
 
 **Current behavior**: the execution loop calls `engine.send(:execute_next_task)` inside `rescue => e`. The rescue prints "Task execution note", says it is continuing, and the task goes on to print the status report and "Demonstrator Mission Complete!". A run that executes zero tasks exits 0.
 
@@ -163,7 +163,7 @@ DRAFTER-REPORTED from reading `develop` at `c893ef0f` on 2026-12-29; not indepen
 - Neither failure path prints "Demonstrator Mission Complete!".
 - One or more tasks and no exception: print the existing success banner and task-count summary to stdout, then exit 0.
 
-**Unverified**: the engine is built earlier with `TaskExecutionEngineV2.new(mission_id)`, and a String argument is read as a file under `MISSIONS_PATH`. Whether that file exists in local data was not checked. If it does not, a real run fails there, before the loop. Do not change it in this task; report it.
+**Constructor concern (static review; runtime unverified)**: the Rake calls `TaskExecutionEngineV2.new(mission_id)` with one String argument. Grok verified that the V2 constructor treats a String first argument as a body identifier and a String second argument as a path under `GalaxyGame::Paths::MISSIONS_PATH`. This call shape is a real mismatch and may fail before reaching the loop. Do not change it in this task; report the observed runtime behavior if independently reproduced.
 
 ## Files Involved
 
@@ -186,7 +186,7 @@ Follow Step 0 of the dispatch interface above.
 
 ### Step 1 — Confirm the starting code and isolate the setup surface
 
-Confirm the loop and rescue are as described and that V2 still lacks `execute_next_task`. Identify the exact fully qualified `GalaxyGame::Paths` constants used to resolve the manifest and profile; these are investigation leads, not assumed names. Identify every setup collaborator that can create or modify persisted records and every Active Record model those collaborators can write. Record the constant names, collaborator/model inventory, and how each write path will be isolated in the evidence report.
+Confirm the loop and rescue are as described and that V2 still lacks `execute_next_task`. Reconfirm the exact fully qualified `GalaxyGame::Paths` constants used to resolve the manifest and profile: `GalaxyGame::Paths::MISSIONS_V2_MANIFESTS_PATH` and `GalaxyGame::Paths::MISSIONS_V2_PROFILES_PATH` (both verified by Grok in the Rake source on `develop` at `c893ef0f`). Identify every setup collaborator that can create or modify persisted records and every Active Record model those collaborators can write. Record the constant names, collaborator/model inventory, and how each write path will be isolated in the evidence report.
 
 Check CI configuration and project documentation for references to `missions_v2:demonstrator`. Record whether they expect the task to fail until a V2 execution API exists, and cite the exact files/lines or commands used in the evidence report. This is an informational compatibility check only and does not authorize changing CI/docs. The implementer owns this check and its evidence. If the code differs, any constant/model/write path cannot be identified, or safe isolation cannot be designed, stop.
 
@@ -357,7 +357,7 @@ Replace `YYYY-MM` with the actual completion month and follow the `agent-tasks` 
 
 - **Repository**: GalaxyGame application repository (`trmccormick/galaxyGame`), not `agent-tasks`.
 - **Base branch**: `develop`.
-- **Starting SHA**: `c893ef0f` is drafter-reported only; record the actual `origin/develop` tip used.
+- **Review baseline SHA**: Grok verified `develop` at `c893ef0f` during final static review. At implementation time, record the actual `origin/develop` tip used; do not assume it remains unchanged.
 - **Task branch to create**: `fix/demonstrator-execution-failure-reporting`.
 - From the GalaxyGame repository root, inspect the worktree before switching branches. If it is dirty, stop and report the exact status; do not stash, discard, overwrite, or carry unrelated changes into this task branch. Only proceed when the worktree is clean:
 
