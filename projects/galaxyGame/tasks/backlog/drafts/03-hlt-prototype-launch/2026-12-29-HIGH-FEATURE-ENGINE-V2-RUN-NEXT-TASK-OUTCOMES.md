@@ -266,7 +266,7 @@ Commit and push only after reviewer GO and separate, explicit human authorizatio
 ## Dependencies
 **Blocked by**: Owner decision on this task's position relative to the existing aggregate-results candidate before promotion. The unknown-effect fix is already integrated into `develop`; no other implementation prerequisite is claimed.
 **Blocks**: none
-**Related tasks**: `2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md` and `2026-12-24-HIGH-FIX-ENGINE-V2-PUBLIC-SETTLE-MISSION-PLAN.md` need reconciliation with this outcome shape before either task is promoted. The Phase 03 README currently identifies aggregate results as the next EngineV2 candidate and does not yet include this new draft. The owner must decide whether this task precedes, replaces, or remains separate from aggregate-results work before promotion; the author's preference alone does not change the documented sequence. This task is not a prerequisite for the separate demonstrator Rake failure-reporting correction.
+**Related tasks**: `2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md` and `2026-12-24-HIGH-FIX-ENGINE-V2-PUBLIC-SETTLE-MISSION-PLAN.md` need reconciliation with this outcome shape before either task is promoted. The Phase 03 README currently identifies aggregate results as the next EngineV2 candidate and does not yet include this new draft. The owner must decide whether this task precedes, replaces, or remains separate from aggregate-results work before promotion; this new draft does not by itself change the documented sequence. This task is not a prerequisite for the separate demonstrator Rake failure-reporting correction.
 
 ## Git Branch Setup
 - **Task branch:** `feature/engine-v2-run-next-task`
