@@ -158,7 +158,7 @@ VERIFIED by reading `develop` at `c893ef0f` (not run):
 
 ## Single objective
 
-Add a public `run_next_task` to EngineV2 that runs at most one executable task entry from the engine's already-planned ordered entries and returns its outcome.
+Add a public `run_next_task` to EngineV2 that processes at most one executable `@task_plan` entry per call and returns its outcome. For this API, one task is one plan entry; preserve the existing `execute_task` semantics within that selected entry, but do not advance to a later plan entry until a subsequent call.
 
 ## Outcome contract (PROPOSED shape for the agreed answers)
 
@@ -226,9 +226,9 @@ Complete Step 0 from the dispatch interface first.
 1. Confirm the code still matches the Problem Statement. If not, stop and report.
 2. Add `run_next_task` using the ordered entries of `@task_plan` and the existing `@current_task_index`. It does not call `plan_tasks`. If `@task_plan` is still the initial Array, return `:failed` because planning has not occurred; an empty Hash after planning means `:nothing_left`.
 3. Validate the selected plan entry before execution. Do not pass inline phase-metadata records (`phase_name`, `location`, `objectives`) to `execute_task`; return `:failed` with a clear reason that the entry is not an executable task definition. An executable task record with no effects also returns `:failed`, never `:done`.
-4. Reuse `execute_task` and `execute_effect` for valid executable task records. Capture the failed action when an effect returns false and capture exception class/message when execution raises, without changing what `execute_task` returns to existing callers.
+4. Invoke `execute_task` exactly once for the selected executable `@task_plan` entry and reuse its existing `execute_effect` behavior. Capture the failed action when an effect returns false and capture exception class/message when execution raises, without changing what `execute_task` returns to existing callers. Do not loop over later `@task_plan` entries in the same call; nested effects/task definitions inside the selected entry retain the existing `execute_task` semantics.
 5. Leave `settle` and `execute_tasks` unchanged.
-6. Add focused specs: one per outcome row, including unplanned Array versus planned empty Hash, inline phase-metadata entry, executable task with no effects, effect returning false, raised exception, successful task, and past-end position. Also verify order is preserved, a failed task is returned again on the next call, and no later task runs after a failure. Set `@task_plan` directly with small task hashes; do not load or rewrite mission data.
+6. Add focused specs: one per outcome row, including unplanned Array versus planned empty Hash, inline phase-metadata entry, executable task with no effects, effect returning false, raised exception, successful task, and past-end position. Also verify order is preserved, `execute_task` is invoked only once per call for the selected plan entry, a failed task is returned again on the next call, and no later plan entry runs during the same call after success or failure. Set `@task_plan` directly with small task hashes; do not load or rewrite mission data.
 7. Run only the focused spec, from the GalaxyGame repository root:
 
 ```bash
@@ -254,7 +254,7 @@ Saving the position between engine instances; Manager pause, report and retry ti
 - [ ] An unplanned engine (`@task_plan` still an Array) returns `:failed`; a planned empty Hash returns `:nothing_left`.
 - [ ] Inline phase-metadata records are not passed to `execute_task` or reported as `:done`.
 - [ ] An executable task record with no effects returns `:failed` with a clear reason.
-- [ ] One call runs at most one task.
+- [ ] One call invokes `execute_task` at most once for one `@task_plan` entry and does not process a later plan entry until the next call.
 - [ ] A failed task is returned again on the next call.
 - [ ] `settle` and `execute_tasks` are unchanged.
 - [ ] Focused spec passes, with the command and result recorded.
