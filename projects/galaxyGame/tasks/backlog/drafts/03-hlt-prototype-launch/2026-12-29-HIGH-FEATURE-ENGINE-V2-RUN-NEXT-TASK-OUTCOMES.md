@@ -42,7 +42,7 @@ STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
        test ! -e projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-29-HIGH-FEATURE-ENGINE-V2-RUN-NEXT-TASK-OUTCOMES.md && test -f projects/galaxyGame/tasks/active/2026-12-29-HIGH-FEATURE-ENGINE-V2-RUN-NEXT-TASK-OUTCOMES.md
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
-  4. Open the active task file and change YAML status from `backlog` to `active`. Verify the updated status. The task must first have completed draft review, human review, and authorized promotion into its approved backlog location; this dispatch step does not bypass that lifecycle.
+  4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
 
   5. Record Git-state inspection, any staging command, git mv, verification outputs, and YAML status change in the task handoff or evidence record. If this task requires a synthesis report, record the Step 0 evidence there before proceeding.
 
@@ -118,7 +118,7 @@ After review agent has returned assessment:
 
 - [ ] Agent Dispatch Interface section above is complete and accurate (no placeholders)
 - [ ] All Step 0-N instructions are clear and actionable (not vague)
-- [ ] A synthesis/evidence report template is provided only if this task's risk or workflow requires one; otherwise mark N/A
+- [ ] The required evidence report is created at the specified summaries path and contains the task-specific evidence listed in the Evidence Report section
 - [ ] No unresolved placeholders remain in any included task-specific steps
 - [ ] All concrete paths claimed as existing files/directories are verified; investigation leads are labeled as unverified
 - [ ] Relevant architecture constraints are linked to the project wiki and any task-specific gotchas are concise
@@ -179,7 +179,9 @@ DRAFTER-REPORTED from reading `develop` at `c893ef0f` on 2026-12-29; not indepen
 
 Add a public `run_next_task` to EngineV2 that processes at most one executable `@task_plan` entry per call and returns its outcome. For this API, one task is one plan entry; preserve the existing `execute_task` semantics within that selected entry, but do not advance to a later plan entry until a subsequent call.
 
-## Outcome contract — owner-approved
+## Outcome contract — owner-approved core and specified outcome behavior
+
+The owner-approved decisions are limited to (a) the exact three-key Hash shape and nil semantics, and (b) the no-effects result and exact reason string. Other rows below are task-specified behavior, not separate owner approvals.
 
 The return value is always a Hash with exactly these three symbol keys: `:status`, `:task_key`, and `:reason`. Do not omit keys. Use `nil` for a field that does not apply. `:task_key` is the actual key of the selected entry in `@task_plan`, not a derived display label.
 
@@ -190,12 +192,16 @@ The return value is always a Hash with exactly these three symbol keys: `:status
 | Execution raises an exception that reaches `run_next_task` | `{ status: :failed, task_key: key, reason: "<Class>: <message>" }` | stays on the failed entry |
 | Executable task record has no effects | `{ status: :failed, task_key: key, reason: "task has no effects" }` | stays |
 | Entry is inline phase metadata, not an executable task | `{ status: :failed, task_key: key, reason: "phase metadata is not an executable task" }` | stays |
+| Entry is not a Hash | `{ status: :failed, task_key: key, reason: "task entry is not a Hash" }` | stays |
+| Entry contains both phase metadata and executable-task markers | `{ status: :failed, task_key: key, reason: "ambiguous phase metadata and executable task markers" }` | stays |
 | Engine is unplanned (`@task_plan` remains its initial Array) | `{ status: :failed, task_key: nil, reason: "task plan has not been prepared" }` | unchanged |
 | Planned Hash is empty, or cursor is past its last entry | `{ status: :nothing_left, task_key: nil, reason: nil }` | unchanged |
 
 All failure reasons must be non-empty and specific. For effect failures, identify the action. For raised exceptions, include both exception class and message. Clear per-call failure-capture state before processing an entry so a later result cannot inherit a stale reason.
 
-**Phase-record predicate:** classify an entry as phase metadata when it is a Hash containing all three phase fields `phase_name`, `location`, and `objectives`, and it does not contain the recognized executable-task discriminator used by the current task schema. If both phase fields and an executable-task discriminator are present, treat the entry as ambiguous and return `:failed` without calling `execute_task`; do not guess. Verify the actual discriminator against current source/schema before implementation. A leading phase-metadata entry therefore remains at the cursor and blocks later entries until a separate loader/normalization task resolves it; this is an explicit limitation.
+**Phase-record predicate:** classify an entry as phase metadata when it is a Hash containing all three phase fields `phase_name`, `location`, and `objectives`, and it does not contain the recognized executable-task discriminator used by the current task schema. If both phase fields and an executable-task discriminator are present, treat the entry as ambiguous and return `{ status: :failed, task_key: key, reason: "ambiguous phase metadata and executable task markers" }` without calling `execute_task`; do not guess. Verify the actual discriminator against current source/schema before implementation. A leading phase-metadata entry therefore remains at the cursor and blocks later entries until a separate loader/normalization task resolves it; this is an explicit limitation.
+
+A selected plan value that is not a Hash returns `{ status: :failed, task_key: key, reason: "task entry is not a Hash" }` without calling `execute_task`.
 
 The owner has approved the exact three-key Hash shape and the no-effects failure row for this task. The four status values remain `:done`, `:failed`, `:nothing_left`, and reserved `:still_working`; this task must not produce `:still_working`.
 
@@ -246,7 +252,7 @@ Edit only the following files, subject to the documentation-scope decision below
 - `docs/wiki/services/ai_manager.md` — update current implementation status and document the verified API contract/limits. Compare the `develop` copy with the owner-approved contract on `main`; preserve existing content and stop if the owner decision cannot be reconciled safely.
 - `docs/changes/YYYY-MM-DD-engine-v2-run-next-task-outcomes.md` — create the dated engineering-history summary using the actual completion date, not the task creation date; substitute the actual completion date in the filename.
 - `docs/changes/README.md` — append this summary to the existing engineering-history index. The Rake task is designated to create this shared index first; do not recreate or overwrite it. If it does not yet exist at documentation closeout, stop and report the sequencing dependency.
-**Verified documentation boundary:** GalaxyGame `docs/wiki/README.md` on `main` explicitly says “No links out of the wiki” and its wiki standards say not to edit files outside `docs/wiki/`. Do not edit `docs/wiki/README.md` or add a link from it to `docs/changes/README.md`.
+**DRAFTER-REPORTED documentation boundary (Git-aware verification required):** The GalaxyGame `docs/wiki/README.md` copy on `main` was reported during drafting to say “No links out of the wiki” and to prohibit edits outside `docs/wiki/`. The final checker must verify this policy against the task's `develop` base before promotion. This task deliberately follows that reported project-specific policy instead of the generic template's wiki-index instruction: do not edit `docs/wiki/README.md` or add a link from it to `docs/changes/README.md` unless the final checker finds the reported policy is absent or materially different; in that case stop for owner guidance.
 
 ## Implementation Steps
 
@@ -254,10 +260,10 @@ Complete Step 0 from the dispatch interface first.
 
 1. Confirm the code still matches the Problem Statement. If not, stop and report.
 2. Add `run_next_task` using the ordered entries of `@task_plan` and the existing `@current_task_index`. It does not call `plan_tasks`. If `@task_plan` is still the initial Array, return `:failed` because planning has not occurred; an empty Hash after planning means `:nothing_left`.
-3. Validate the selected plan entry before execution. Do not pass inline phase-metadata records (`phase_name`, `location`, `objectives`) to `execute_task`; return `:failed` with a clear reason that the entry is not an executable task definition. An executable task record with no effects also returns `:failed`, never `:done`.
-4. Invoke `execute_task` exactly once for the selected executable `@task_plan` entry and reuse its existing `execute_effect` behavior. Reset all per-call failure-capture fields before each attempt. Verify whether `execute_tasks` reads or writes `@current_task_index`, and verify how the current cursor maps to the actual ordered Hash key returned as `:task_key`. Capture the failed action when an effect returns false. Rescue only `StandardError` at the narrow `run_next_task` execution boundary and format the reason as exception class plus message, without changing what `execute_task` returns to existing callers. First inspect whether `execute_task` already rescues exceptions internally; if it does, document the actual reachable behavior and stop if the proposed raised-exception row cannot be implemented without changing its existing contract. Do not loop over later `@task_plan` entries in the same call; nested effects/task definitions inside the selected entry retain the existing `execute_task` semantics.
+3. Validate the selected plan entry before execution. A non-Hash entry returns `:failed` with reason `"task entry is not a Hash"`. Do not pass inline phase-metadata records (`phase_name`, `location`, `objectives`) to `execute_task`; return `:failed` with reason `"phase metadata is not an executable task"`. If phase fields and an executable-task discriminator coexist, return `:failed` with reason `"ambiguous phase metadata and executable task markers"`. An executable task record with no effects also returns `:failed` with the exact owner-approved reason `"task has no effects"`. Determine whether a record has effects using the actual schema verified from source; do not infer it from display labels or treat nested task definitions as effects unless the schema says so.
+4. Invoke `execute_task` exactly once only for a selected, schema-valid executable task entry that has effects. Invoke it zero times for an unplanned engine, past-end/empty plan, non-Hash entry, phase-only entry, ambiguous entry, or no-effects entry. Reset all per-call failure-capture fields before each attempt. Verify whether `execute_tasks` reads or writes `@current_task_index`, and verify how the current cursor maps to the actual ordered Hash key returned as `:task_key`. If `execute_tasks` shares or mutates the cursor in a way that prevents `run_next_task` from reliably owning one-entry advancement, stop and report rather than changing `execute_tasks`. Capture the failed action when an effect returns false. Rescue only `StandardError` across selection, classification, and the selected-entry execution boundary so ordinary errors in those stages still produce the required failed Hash; include the selected key when it is known, otherwise use `nil`, and format the reason as exception class plus message. First inspect whether `execute_task` already rescues exceptions internally; if it does, document the actual reachable behavior and stop if the proposed raised-exception row cannot be implemented without changing its existing contract. Do not loop over later `@task_plan` entries in the same call; nested effects/task definitions inside the selected entry retain the existing `execute_task` semantics.
 5. Leave `settle` and `execute_tasks` unchanged; verify this by reviewing the implementation diff, not by rewriting those methods.
-6. Add focused specs: one per outcome row, including unplanned Array versus planned empty Hash, inline phase-metadata entry, executable task with no effects, effect returning false, raised exception, successful task, and past-end position. Also verify successive `:done` calls preserve plan order; repeated `:nothing_left` calls leave the cursor unchanged; `execute_task` is invoked exactly once per call for the selected plan entry and retains its existing true/false return values; a failed task is returned again on the next call; no later plan entry runs during the same call after success or failure; and a later success has no stale failure reason. Include separate phase-only and mixed phase/executable-marker cases. Set `@task_plan` directly with small task hashes; do not load or rewrite mission data.
+6. Add focused specs for every outcome row, including unplanned Array versus planned empty Hash, non-Hash entry, inline phase-metadata entry, ambiguous phase/executable-marker entry, executable task with no effects, effect returning false, raised exception, successful task, and past-end position. Assert exact Hash equality (including exactly the three symbol keys and nil values) for every row. Assert the exact owner-approved no-effects result, including reason `"task has no effects"`. Assert `execute_task` is called exactly once only for an executable entry with effects, and zero times for the unplanned, past-end/empty, non-Hash, phase-only, ambiguous, and no-effects cases; verify its existing true/false return contract. Also verify successive `:done` calls preserve plan order; repeated `:nothing_left` calls leave the cursor unchanged; a failed task is returned again on the next call; no later plan entry runs during the same call after success or failure; and a later success has no stale failure reason. Set `@task_plan` directly with small task hashes; do not load or rewrite mission data.
 7. Run only the focused spec, from the GalaxyGame repository root:
 
 ```bash
@@ -266,7 +272,7 @@ docker exec web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec 
 
 Do not start a second RSpec process, the full suite or any mission Rake task.
 
-8. Documentation closeout: update the AI Manager wiki page to distinguish the owner-approved four-outcome design from the implemented behavior, and record the exact supported statuses, task identity/reason fields, plan-shape limitations, retry behavior, and the fact that `:still_working` remains unsupported. Create the dated engineering-history summary using the actual completion date and append it to the existing `docs/changes/README.md`. Do not edit `docs/wiki/README.md` or add an outbound wiki link. Do not claim Manager integration, Rake integration, persisted progress, or multi-day progress was implemented.
+8. Documentation closeout, if the owner retains the wiki update in this task: update the AI Manager wiki page to distinguish the owner-approved design from the implemented behavior, and record the exact three-key Hash shape and nil semantics, supported statuses, task identity/reason fields, plan-shape limitations, retry behavior, and the fact that `:still_working` remains unsupported. The final checker records whether the owner-approved design sections were present on `develop` at promotion; the implementer re-checks them at closeout and records the base commit and sections actually found. Create the dated engineering-history summary using the actual completion date and append it to `docs/changes/README.md` only after that index exists on the task's `develop` base (after the designated Rake task has merged). Do not edit `docs/wiki/README.md` or add an outbound wiki link. Do not claim Manager integration, Rake integration, persisted progress, or multi-day progress was implemented.
 
 ## Out of scope
 
@@ -274,6 +280,7 @@ Saving the position between engine instances; Manager pause, report and retry ti
 
 ## Known limits (record, do not fix here)
 
+- `plan_tasks` may emit inline phase metadata before executable task entries. Because this API leaves a phase record at the cursor and returns `:failed`, a leading phase record blocks all later entries until a separate loader/normalization task resolves it.
 - The position lives in memory, so a new engine instance starts at the first task.
 - Retrying a task repeats effects that already succeeded, which could duplicate work such as deploying a unit.
 - `:done` is only as truthful as the handlers.
@@ -282,29 +289,32 @@ Saving the position between engine instances; Manager pause, report and retry ti
 - [ ] Each table row is covered by a focused spec, including successive success calls preserving order and repeated `:nothing_left` calls preserving the cursor.
 - [ ] An unplanned engine (`@task_plan` still an Array) returns `:failed`; a planned empty Hash returns `:nothing_left`.
 - [ ] Inline phase-metadata records are not passed to `execute_task` or reported as `:done`.
-- [ ] An executable task record with no effects returns `:failed` with a clear reason.
-- [ ] One call invokes `execute_task` at most once for one `@task_plan` entry and does not process a later plan entry until the next call.
+- [ ] An executable task record with no effects returns exactly `{ status: :failed, task_key: key, reason: "task has no effects" }`.
+- [ ] `execute_task` is invoked exactly once only for a selected executable entry with effects, and zero times for unplanned, empty/past-end, non-Hash, phase-only, ambiguous, and no-effects cases; no call processes a later plan entry until the next call.
 - [ ] `execute_task` retains its existing true/false return contract; tests prove both values.
-- [ ] Every return has exactly the three symbol keys; `nil` is used for non-applicable fields as specified.
+- [ ] Every return has exactly the three symbol keys; `nil` is used for non-applicable fields as specified, and specs assert exact Hash equality for each outcome row.
 - [ ] Failure reasons identify the action or include exception class and message; per-call capture resets and later success has no stale reason.
-- [ ] Phase-only and mixed phase/executable-marker entries are classified safely; ambiguous entries are never passed to `execute_task`.
+- [ ] Phase-only and mixed phase/executable-marker entries are classified safely; ambiguous entries are never passed to `execute_task` and return the exact ambiguity reason specified above.
+- [ ] A non-Hash selected entry returns a failed three-key Hash with reason `"task entry is not a Hash"` and does not invoke `execute_task`.
 - [ ] A failed task is returned again on the next call.
 - [ ] `settle` and `execute_tasks` are unchanged, confirmed by diff inspection.
 - [ ] Focused spec passes, with the command and result recorded.
-- [ ] The AI Manager wiki accurately distinguishes the implemented API from unsupported `:still_working`, Manager integration, and persistence behavior; the final checker records whether the owner-approved design sections were present on `develop`.
+- [ ] If the wiki update remains in scope, the AI Manager wiki accurately records the exact three-key Hash shape and nil semantics, distinguishes implemented behavior from unsupported `:still_working`, Manager integration, and persistence behavior, and the final checker records whether the owner-approved design sections were present on `develop` at promotion while the implementer re-checks them at closeout.
 - [ ] The dated engineering-history summary uses the actual completion date and is appended to `docs/changes/README.md`; `docs/wiki/README.md` is not edited.
 
 ## Stop Conditions
 - An existing spec fails.
-- A real executable task definition is meant to be done with no effects (the PROPOSED row would be wrong).
+- A real executable task definition is meant to be done with no effects (the owner-approved no-effects row would be wrong).
 - The current plan-entry shape cannot be distinguished safely from an executable task hash without changing the separate loader/plan contract.
+- A selected non-Hash entry cannot be handled with a stable failed outcome.
+- `execute_tasks` shares or mutates `@current_task_index` in a way that prevents reliable one-entry cursor ownership without changing that method.
 - The owner-approved outcome contract cannot be reconciled with the `develop` wiki copy without a separate owner decision.
 - The documentation update would require a new design decision rather than recording the implemented contract.
 - More than the listed files would need to change.
 
 ## Commit Instructions
 
-No commit or push without the Review Gate conditions. After reviewer GO and separate explicit human authorization to commit, stage only changed paths:
+No commit or push without the Review Gate conditions. After reviewer GO and separate explicit human authorization to commit, run the repository's required pre-commit checks and stage only the paths actually changed for this task. If the wiki update was split out, omit `docs/wiki/services/ai_manager.md` from the staging command:
 
 ```bash
 git add galaxy_game/app/services/ai_manager/task_execution_engine_v2.rb galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spec.rb docs/wiki/services/ai_manager.md docs/changes/README.md "$CHANGE_SUMMARY"
@@ -315,8 +325,8 @@ Set `CHANGE_SUMMARY` to the exact dated summary file created under `docs/changes
 
 ## Documentation
 
-- [ ] Update `docs/wiki/services/ai_manager.md` only after verifying the relevant owner-approved sections exist on `develop`; record which sections were present and the base commit checked.
-- [ ] Create the dated summary under `docs/changes/` and append to the existing `docs/changes/README.md`.
+- [ ] If the wiki update remains in scope, update `docs/wiki/services/ai_manager.md` only after verifying the relevant owner-approved sections exist on `develop`; the final checker records presence at promotion, and the implementer records the sections and base commit re-checked at closeout.
+- [ ] Create the dated summary under `docs/changes/` and append to the existing `docs/changes/README.md` only when that index exists on the task's `develop` base after the designated Rake task has merged.
 - [ ] Do not edit `docs/wiki/README.md` or add links out of the wiki.
 - [ ] If the index is absent or a policy/source conflict is found, stop and report rather than recreating or editing the wiki index.
 
@@ -329,11 +339,15 @@ Set `CHANGE_SUMMARY` to the exact dated summary file created under `docs/changes
 
 ## Progress / Resume
 
-- **Done so far:** draft revised after Perplexity and Gemini reviews; owner approved the exact outcome Hash shape and no-effects failure result
-- **Next step:** send the revised draft to Perplexity; continue alternating Perplexity and Gemini until one returns GO, then human review
+- **Done so far:** draft revised after Perplexity and Gemini reviews; owner approved the exact outcome Hash shape and no-effects failure result; Perplexity re-review returned REVISE and identified the canonical dispatch-block deviation plus wording/testability refinements.
+- **Next step:** restore the canonical dispatch instruction and address the material Perplexity findings; then continue the established Perplexity/Gemini alternating review cycle until one returns GO, followed by human review.
 - **Last verified fact:** task file retrieved from agent-tasks `main`; implementation facts remain drafter-reported pending final checker verification
 - **Local-only commits:** none
 - **Owning session:** unassigned
+
+## Evidence Report (required)
+
+Create one Markdown evidence report in `projects/galaxyGame/summaries/` using the project naming convention, with filename `YYYY-MM-DD-IMPLEMENTATION-ENGINE-V2-RUN-NEXT-TASK-OUTCOMES.md` and the actual completion date. Record the exact task branch/base SHA, changed paths, focused spec command and result, diff evidence that `settle` and `execute_tasks` remain unchanged, exact outcome examples, documentation decisions and updates, and the reviewer/human authorization state. Do not paste raw command output into chat; provide the report path at handoff.
 
 ## Completion Report
 
@@ -348,6 +362,8 @@ Set `CHANGE_SUMMARY` to the exact dated summary file created under `docs/changes
 ### What was changed
 ### Issues discovered
 ### Follow-up tasks needed
+
+Record the separate loader/normalization follow-up required to prevent a leading inline phase-metadata record from blocking this API at the cursor.
 ### Lessons learned
 
 ## Handoff Summary
@@ -364,8 +380,15 @@ HANDOFF SUMMARY:
 - Human authorization status for commit/push:
 
 ## Dependencies
-**Blocked by**: Owner decisions before promotion: (1) whether this task precedes, replaces, or remains separate from the aggregate-results candidate; (2) whether public-settle uses the same outcome/status, task-identity, cursor-advance, and failure/retry contract or requires a separate adapter/sequence. Reconcile those concrete interface points against both task drafts and their wiki authority; do not silently rewrite either task. The owner retains both ordering decisions. The Phase 03 README's reported candidate order is drafter-reported until the final checker verifies it. **Owner-approved contract decisions:** exact three-key Hash shape and no-effects task result (`:failed`, reason `"task has no effects"`). **Remaining owner decisions:** (1) whether this task precedes, replaces, or remains separate from the aggregate-results candidate; (2) whether public-settle uses the same outcome/status, task-identity, cursor-advance, and failure/retry contract or requires a separate adapter/sequence; and (3) whether the implemented-status update to `docs/wiki/services/ai_manager.md` remains in this task or is split into a separate documentation task. Do not assume these remaining decisions. If retained, the final checker must record whether the owner-approved design sections exist on the `develop` base and stop if they are absent or materially different.
-**Documentation sequencing**: The Rake task creates `docs/changes/README.md` first. This task appends its entry after that file exists; it must not recreate or overwrite the index. This is a documentation-closeout dependency only, not an implementation-code dependency.
+**Blocked before promotion by two owner decisions:** (1) whether this task precedes, replaces, or remains separate from the aggregate-results candidate; and (2) whether public-settle uses the same outcome/status, task-identity, cursor-advance, and failure/retry contract or requires a separate adapter/sequence. Reconcile those concrete interface points against both task drafts and their wiki authority; do not silently rewrite either task. The owner retains both decisions. The Phase 03 README's reported candidate order is drafter-reported until the final checker verifies it.
+
+**Third owner decision — documentation scope:** The owner will decide at human final review whether the implemented-status update to `docs/wiki/services/ai_manager.md` remains in this task or is split into a separate documentation task. This decision need not block Packet A review, but it must be resolved before promotion. If split out, remove the wiki file from Files Involved, remove the wiki-update instruction from Step 8, remove or revise the wiki acceptance criterion and Documentation checkbox, and omit `docs/wiki/services/ai_manager.md` from the `git add` command. The engineering-history summary and its `docs/changes/README.md` entry remain in this task either way.
+
+**Owner-approved contract decisions:** exact three-key Hash shape with all keys always present and nil semantics; no-effects task result `:failed` with exact reason `"task has no effects"`. These decisions are settled and must not be reopened absent a concrete technical contradiction.
+
+**Documentation sequencing:** `docs/changes/README.md` must exist on the task's `develop` base after the designated Rake task has merged. This is a documentation-closeout dependency only, not an implementation-code dependency. Do not recreate or overwrite the index.
+
+**Git-aware verification:** The final checker verifies the owner-approved AI Manager design sections and wiki policy on `develop`, and records the base commit and evidence. The implementer re-checks the relevant design sections at documentation closeout. Stop if they are absent or materially different.
 **Blocks**: none
 **Related tasks**: `2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md` and `2026-12-24-HIGH-FIX-ENGINE-V2-PUBLIC-SETTLE-MISSION-PLAN.md`. This task is not a prerequisite for the separate demonstrator Rake failure-reporting correction.
 
