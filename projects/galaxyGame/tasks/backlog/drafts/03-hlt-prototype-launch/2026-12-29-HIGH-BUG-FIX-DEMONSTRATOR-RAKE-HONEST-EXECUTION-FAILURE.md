@@ -77,6 +77,9 @@ Closeout: follow SESSION_CLOSEOUT.md only.
 Copy it exactly as-is when dispatching this task to an agent.
 This is the startup contract — every element is required.
 
+Everything else (details, gotchas, acceptance criteria, implementation steps) is in the sections below.
+The dispatch interface above is ONLY the bootstrap instructions.
+
 
 
 ## 🟡 DRAFT STATUS NOTE (for tasks in tasks/backlog/drafts/)
@@ -138,6 +141,8 @@ After review agent has returned assessment:
 ## Agent Assignment
 
 **Assigned To**: Human-selected
+**Why This Agent**: Select an implementation agent with access to the GalaxyGame application repository and its Docker-backed test environment; this task requires focused RSpec execution and careful persistence isolation.
+**Local attempts before cloud**: N/A — no implementation attempt has been made; this file is still a draft.
 **Supervision Level**: watched carefully
 
 ## Prerequisites — READ FIRST (Sequential Order)
@@ -157,7 +162,7 @@ After review agent has returned assessment:
 - After this change the real Rake is expected to fail at the execution step. That is the intended result.
 - Do not run `missions_v2:demonstrator`. It writes persisted game data.
 - `spec_helper.rb` sets `verify_partial_doubles = true`, so the V2 engine cannot be partially stubbed with a method it lacks. Have `TaskExecutionEngineV2.new` return a plain double instead.
-- Mission data is gitignored. The spec must use its own temporary manifest and profile (for example by `stub_const` on the two `GalaxyGame::Paths` constants), never local `data/`.
+- Mission data is gitignored. The spec must use its own temporary manifest and profile, never local `data/`. In Step 1, identify and record the exact fully qualified `GalaxyGame::Paths` constant names used to resolve the manifest and profile; these names are investigation leads, not verified facts in this draft. Stub those exact constants with `stub_const` inside the example so they point only to temporary fixtures. Do not guess constant names or use local `data/`.
 
 ## Problem Statement
 
@@ -197,23 +202,25 @@ Confirm the loop and rescue are as described and that V2 still lacks `execute_ne
 
 ### Step 2 — Write the spec first
 Load the Rake tasks, re-enable the task between examples, and cover:
-1. The engine double raises on its first call: `SystemExit` with exact exit status 1; captured stderr includes the exception class, message, and at least one backtrace line identifying the originating failure. Also cover an exception after one successful iteration and require non-zero exit there too.
-2. The double returns false on the first call: non-zero status; output says no tasks executed.
+1. The engine double raises on its first call: `SystemExit` with exact exit status 1; captured stderr includes the exception class, message, and at least one backtrace line identifying the originating failure. Also cover an exception after one successful iteration and require exact exit status 1 there too.
+2. The double returns false on the first call: `SystemExit` with exact exit status 1; output says no tasks executed.
 3. The double returns true twice, then false: no `SystemExit`; output says 2 tasks executed. This is a simulated loop/counting contract only; it does not verify an EngineV2 execution API or prove that a task's internal operation succeeded.
 
-Isolate setup before invoking the Rake task: stub/double settlement-creation and other setup collaborators so no real persisted game records are created. If any setup collaborator cannot safely be doubled, wrap the example in a transaction guaranteed to roll back even when the task raises `SystemExit`, and assert no writes survive the example. Do not rely on the test framework's default transaction without verifying the task's execution boundary. Run it and record that cases 1 and 2 fail against the unchanged Rake.
+Before invoking the Rake task, isolate every setup collaborator that can create or modify persisted records by stubbing/doubling it; do not permit real settlement creation. Also place each task invocation inside an explicit `ActiveRecord::Base.transaction(requires_new: true)` rollback boundary. Because the task is expected to raise `SystemExit`, rescue that `SystemExit` *inside* the transaction block, retain the exception for the assertion, and raise `ActiveRecord::Rollback` so Rails rolls back the savepoint; do not rescue `SystemExit` outside the transaction and assume rollback occurred. In `ensure`, re-enable the Rake task. In Step 1, identify the Active Record model classes that the setup path could write; capture their per-model row counts immediately before invocation and assert the same counts immediately after the rollback, including for both `SystemExit` cases. The two exact `GalaxyGame::Paths` constants identified in Step 1 must be stubbed with temporary fixture paths using example-scoped `stub_const`. If any setup write path or model cannot be identified, isolated, or covered by the rollback/count assertions, stop rather than run the task. Run the unchanged Rake task first and record cases 1 and 2 failing.
 
 ### Step 3 — Change the loop
 Make the smallest edit that gives the expected behavior above.
 
 ### Step 4 — Verify and document
+Before changing the Rake implementation, save the pre-fix results for cases 1 and 2 in the required agent-tasks evidence report at `<agent-tasks>/projects/galaxyGame/summaries/YYYY-MM-DD-RAKE-DEMONSTRATOR-EXECUTION-FAILURE-EVIDENCE.md` (use the actual run date). Include the exact spec command, each case's observed pre-fix result, process/`SystemExit` status, and separately captured stdout and stderr; identify the report section as `Pre-fix baseline`. The Completion Report must cite this exact report path and section. Do not rely on an unreferenced terminal transcript.
+
 From the GalaxyGame repository root, with no other RSpec process running:
 
 ```bash
 docker exec web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec spec/lib/tasks/missions_v2_demonstrator_rake_spec.rb'
 ```
 
-Expected: 0 failures. Confirm setup isolation prevents persisted writes even on `SystemExit`; capture stdout and stderr separately and assert failure diagnostics are on stderr with exact exit status 1. Then create the dated `docs/changes/` summary, using the actual completion date in its filename (not the task's creation date). This Rake task is designated to create `docs/changes/README.md` first if absent, or append the summary entry if it already exists. Do not overwrite existing index content. Do not edit `docs/wiki/README.md` or add a link from the wiki to `docs/changes/README.md`: GalaxyGame's current wiki index explicitly says “No links out of the wiki” and its standards say not to edit files outside `docs/wiki/`. No full suite.
+Expected: 0 failures. Confirm setup isolation prevents persisted writes even on `SystemExit`; capture stdout and stderr separately and assert failure diagnostics are on stderr with exact exit status 1. For each `SystemExit` example, assert that the post-rollback row counts for every setup-affected model equal the pre-invocation counts. Then create the dated `docs/changes/` summary, using the actual completion date in its filename (not the task's creation date). This Rake task is designated to create `docs/changes/README.md` first if absent, or append the summary entry if it already exists. Do not overwrite existing index content. Do not edit `docs/wiki/README.md` or add a link from the wiki to `docs/changes/README.md`: GalaxyGame's current wiki index explicitly says “No links out of the wiki” and its standards say not to edit files outside `docs/wiki/`. No full suite.
 
 ## 🔴 REVIEW GATE — STOP BEFORE COMMITTING (MANDATORY)
 
@@ -254,13 +261,14 @@ Confirming a command in an agent's own approval prompt counts as authorization o
 - [ ] Zero executed tasks exits non-zero with a clear message.
 - [ ] Neither failure path prints "Demonstrator Mission Complete!".
 - [ ] A run with a non-zero task count and no exception still exits 0 (shown with a test double).
-- [ ] The focused spec passes, and cases 1 and 2 were seen failing first.
-- [ ] Spec setup is isolated with doubles or a guaranteed rollback boundary; no persisted writes survive the example, including examples that raise `SystemExit`.
+- [ ] The focused spec passes, and cases 1 and 2 were seen failing first; the exact command, separate stdout/stderr, observed status, and results are preserved in `<agent-tasks>/projects/galaxyGame/summaries/YYYY-MM-DD-RAKE-DEMONSTRATOR-EXECUTION-FAILURE-EVIDENCE.md`, section `Pre-fix baseline` (actual run date in filename).
+- [ ] The exact fully qualified `GalaxyGame::Paths` constants used for manifest/profile lookup are identified in Step 1 and stubbed with example-scoped `stub_const` values pointing to temporary fixtures.
+- [ ] Every persistence-capable setup collaborator is doubled; each task invocation also uses `ActiveRecord::Base.transaction(requires_new: true)`, rescues `SystemExit` inside the transaction and raises `ActiveRecord::Rollback`; post-rollback row counts for every setup-affected model equal their pre-invocation counts, including both `SystemExit` cases.
 - [ ] Exception coverage verifies stderr class, message, backtrace, and exact exit status 1; both failure cases verify the success banner is absent.
 - [ ] No execution path, engine method, or mission data was added or changed.
 - [ ] The successful-count test is explicitly documented as a test-double simulation, not evidence of a working EngineV2 execution contract.
 - [ ] The final checker records whether CI or project documentation references the demonstrator Rake task and whether its expected failure state is documented; no CI/docs changes are made in this task.
-- [ ] Only the listed files changed.
+- [ ] Only the listed files changed in the GalaxyGame application repository; `docs/changes/README.md` is an explicitly listed conditional file and may be created if absent or appended if present, without overwriting existing content. The separate required evidence report belongs in the agent-tasks workspace, not the GalaxyGame application-repository change set.
 - [ ] The completion report does not claim the mission is executable.
 - [ ] The dated engineering-history summary uses the actual completion date and is indexed in `docs/changes/README.md` only; `docs/wiki/README.md` is not edited.
 
@@ -344,7 +352,7 @@ Push needs a separate authorization. Move the task to `completed/` with `git mv`
 **Completion date**:
 **Final test result and exact exit-code assertions**:
 **Spec isolation / no-persisted-write evidence**:
-**Pre-fix failing examples (cases 1 and 2) and evidence location**:
+**Pre-fix failing examples (cases 1 and 2), exact command/status, and evidence location (`<agent-tasks>/projects/galaxyGame/summaries/YYYY-MM-DD-RAKE-DEMONSTRATOR-EXECUTION-FAILURE-EVIDENCE.md`, `Pre-fix baseline` section)**:
 **Evidence basis:**
 
 ### What was changed
