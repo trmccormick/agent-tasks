@@ -212,8 +212,12 @@ Confirming a command in an agent's own approval prompt counts as authorization o
 ## Files Involved
 
 Edit only:
-- `galaxy_game/app/services/ai_manager/task_execution_engine_v2.rb`
-- `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spec.rb`
+- `galaxy_game/app/services/ai_manager/task_execution_engine_v2.rb` — add the public one-task outcome API.
+- `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spec.rb` — focused contract coverage.
+- `docs/wiki/services/ai_manager.md` — update the current implementation status and document the verified API contract/limits. Compare the `develop` copy with the owner-approved contract on `main`; preserve existing content and stop if the owner decision cannot be reconciled safely.
+- `docs/changes/YYYY-MM-DD-enginev2-run-next-task-outcomes.md` — engineering-history summary; use the actual completion date, not the task creation date.
+- `docs/changes/README.md` — create/update the engineering-history index.
+- `docs/wiki/README.md` — index the internal `docs/changes/README.md` page. `rules/WIKI.md` prohibits references to the separate `agent-tasks` repository, not links to GalaxyGame's own documentation.
 
 ## Implementation Steps
 
@@ -232,6 +236,8 @@ docker exec web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec 
 ```
 
 Do not start a second RSpec process, the full suite or any mission Rake task.
+
+8. Documentation closeout: update the AI Manager wiki page to distinguish the owner-approved four-outcome design from the implemented behavior, and record the exact supported statuses, task identity/reason fields, plan-shape limitations, retry behavior, and the fact that `:still_working` remains unsupported. Create the dated engineering-history summary using the actual completion date, index it in `docs/changes/README.md`, and link that index from `docs/wiki/README.md`. Do not claim Manager integration, Rake integration, persisted progress, or multi-day progress was implemented.
 
 ## Out of scope
 
@@ -252,12 +258,16 @@ Saving the position between engine instances; Manager pause, report and retry ti
 - [ ] A failed task is returned again on the next call.
 - [ ] `settle` and `execute_tasks` are unchanged.
 - [ ] Focused spec passes, with the command and result recorded.
+- [ ] The AI Manager wiki accurately distinguishes the implemented API from unsupported `:still_working`, Manager integration, and persistence behavior.
+- [ ] The dated engineering-history summary uses the actual completion date and is indexed from both `docs/changes/README.md` and `docs/wiki/README.md`.
 
 ## Stop Conditions
 - An existing spec fails.
 - A real executable task definition is meant to be done with no effects (the PROPOSED row would be wrong).
 - The current plan-entry shape cannot be distinguished safely from an executable task hash without changing the separate loader/plan contract.
-- More than the two listed files would need to change.
+- The owner-approved outcome contract cannot be reconciled with the `develop` wiki copy without a separate owner decision.
+- The documentation update would require a new design decision rather than recording the implemented contract.
+- More than the listed files would need to change.
 
 ## Commit Instructions
 
