@@ -25,9 +25,9 @@ The immediate development sequence is therefore to complete the prototype's requ
 | `02-strategy-state-contract.md` | **Deferred until operational outcomes are available** | StrategySelector/StateAnalyzer integration should follow a proven task-execution and Manager-operation path, not precede it. |
 | `03-luna-task-execution.md` | **Parent map only — do not dispatch as one task** | Its effect-authority requirements remain relevant. First resolve the exact prepared Luna profile/plan/phase/task chain, then derive small handler/effect tasks from evidence. Keep this separate from generic profile/phase/task loading. |
 | `04-acquisition-escalation-review.md` | **Deferred** | Revisit after local acquisition and operational outcomes can be assessed against the stable domain/runtime path. |
-| `07-operational-manager-decision-performance-audit.md` | **Draft — read-only investigation** | Trace older OperationalManager decision callers, performance-file provenance, and decision/outcome feedback; does not authorize runtime wiring. |
-| `08-ai-manager-teaching-and-pattern-knowledge-flow-audit.md` | **Draft — read-only investigation** | Trace teaching/extraction Rake tasks, knowledge-file writers/readers, and actual runtime consumers; does not authorize training-system redesign. |
-| `2026-12-25-HIGH-RESEARCH-LUNA-V2-TASK-EFFECT-COVERAGE.md` | **Draft — read-only investigation** | Trace the exact prepared Luna task chain through handlers, authoritative domain operations, persisted outcomes, and independent tests; derive small follow-ups only from verified gaps. |
+| `07-operational-manager-decision-performance-audit.md` | **Legacy research brief — direct prompt only** | Reuse as a concise read-only prompt if this audit becomes necessary; do not route it through formal task review or implementation dispatch. |
+| `08-ai-manager-teaching-and-pattern-knowledge-flow-audit.md` | **Legacy research brief — direct prompt only** | Reuse as a concise read-only prompt if this audit becomes necessary; do not route it through formal task review or implementation dispatch. |
+| `2026-12-25-HIGH-RESEARCH-LUNA-V2-TASK-EFFECT-COVERAGE.md` | **Research prompt brief — direct prompt only** | Use as the evidence outline for a read-only investigation of the exact prepared Luna task chain; do not send it through formal implementation-task review or promotion. |
 
 
 
