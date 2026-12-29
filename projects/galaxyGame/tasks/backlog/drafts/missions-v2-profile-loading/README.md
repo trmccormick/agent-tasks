@@ -12,11 +12,11 @@ This workstream does not authorize Manager runtime wiring, new task-effect handl
 
 ## Work sequence and dependencies
 
-Research is normally handled as a direct agent prompt, not as a formal implementation task file that passes through independent task review and promotion. The completed authoring-schema report is the evidence input for owner decisions; do not keep its research task in the implementation queue. If additional read-only investigation is needed (for example, a local profile-data inventory or bus-routing reconciliation), send a concise prompt that names the exact checkout/data scope, questions, evidence/report destination, and stop conditions. Do not add implementation-style branch, test, or acceptance ceremony to a research prompt.
+Research is normally handled as a direct agent prompt, not as a formal implementation task file that passes through independent task review and promotion. The expected authoring-schema report is not present at its recorded GitHub path in the current main checkout (fetch returned 404). Recover and review the report before treating schema research as complete or relying on its findings for owner decisions. If additional read-only investigation is needed (for example, a local profile-data inventory or bus-routing reconciliation), send a concise prompt that names the exact checkout/data scope, questions, evidence/report destination, and stop conditions. Do not add implementation-style branch, test, or acceptance ceremony to a research prompt.
 
 The implementation sequence below is a planning queue, not dispatch order. The data/schema reconciliation gate comes first; no EngineV2 code work should compensate for unclean mission data. Each code item owns one behavior and stays in drafts until separately reviewed and approved:
 
-1. **Owner contract decisions and documentation alignment** — Review the completed schema report and resolve the six owner decisions recorded there. If the resulting contract requires template/wiki changes, create a separate documentation-only implementation task; do not combine policy decisions, research, and code changes.
+1. **Data/schema reconciliation and owner decisions** — Recover and review the schema report, compare it with the cleaned local mission JSON, and resolve the owner contract decisions. If the resulting contract requires template/wiki changes, create a separate documentation-only implementation task; do not combine policy decisions, research, and code changes.
 2. **Unknown-effect failure** — `03-hlt-prototype-launch/2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md`. One small behavior: reject an unsupported action rather than reporting success. It adds no handlers.
 3. **Profile → mission-plan loader** — `2026-12-25-HIGH-FIX-ENGINE-V2-LOAD-PROFILE-AND-MISSION-PLAN.md`. Load one selected profile and resolve its mission-plan reference only. It does not load phases/tasks or execute. Blocked by the owner-approved reference contract.
 4. **Ordered phase loader** — `03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-LOAD-ORDERED-PHASES.md`. Resolve existing phase documents in declared order; no task loading or execution.
@@ -39,7 +39,7 @@ The original broad authoring-contract task is retained as a non-dispatchable par
 
 ## Research handling and task sizing
 
-The schema report at `projects/galaxyGame/summaries/2026-12-25-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md` is the completed research deliverable; its remaining task-file lifecycle closeout is a separate administrative operation and must not be duplicated while Qwen is handling it. Research findings do not by themselves approve an authoring policy or authorize implementation.
+The schema report was expected at `projects/galaxyGame/summaries/2026-12-25-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md`, but that path returned 404 from the current agent-tasks main checkout. Do not assume it is available or completed until recovered and reviewed. Research findings do not by themselves approve an authoring policy or authorize implementation.
 
 The bus-routing reconciliation and any profile-data inventory are read-only investigations. Treat their existing draft files, if retained, as reusable prompt briefs rather than formal tasks that must pass implementation review. Most such work should be sent directly to the appropriate agent with concise evidence questions and a report destination.
 
