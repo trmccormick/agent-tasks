@@ -179,10 +179,10 @@ Read from `develop` at `c893ef0f` on 2026-12-29 (not run):
 |---|---|---|
 | `galaxy_game/lib/tasks/missions_v2_demonstrator.rake` | edit | Step 10 execution loop and its rescue only |
 | `galaxy_game/spec/lib/tasks/missions_v2_demonstrator_rake_spec.rb` | create | Focused coverage of the three outcomes |
-| `docs/changes/2026-12-29-demonstrator-execution-failure-reporting.md` | create | Engineering-history summary |
+| `docs/changes/YYYY-MM-DD-demonstrator-execution-failure-reporting.md` | create | Engineering-history summary; replace the date with the actual completion date, not the task creation date |
 | `docs/changes/README.md` | create | Create the engineering-history index with the summary entry |
+| `docs/wiki/README.md` | edit | Index the internal `docs/changes/README.md` documentation page |
 | `galaxy_game/app/services/ai_manager/task_execution_engine_v2.rb` | read only | Confirm the method is absent |
-| `docs/wiki/README.md` | read only | Identify the repository's documentation-index restriction; do not edit pending owner resolution of the conflicting indexing rules |
 
 Out of scope: EngineV2, the old engine, mission data, other rescue blocks in the Rake, the finite bootstrap, AI Manager integration, and counting individual task failures when a loop ends early after at least one task.
 
@@ -214,7 +214,7 @@ From the GalaxyGame repository root, with no other RSpec process running:
 docker exec web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec spec/lib/tasks/missions_v2_demonstrator_rake_spec.rb'
 ```
 
-Expected: 0 failures. Then write the `docs/changes/` summary and create `docs/changes/README.md` with an entry for it. **Do not edit `docs/wiki/README.md` in this task.** The task template and `rules/CHANGE_LOG.md` require the wiki index to link to the changes index, while the GalaxyGame wiki README explicitly prohibits links out of the wiki. This is a genuine policy conflict, not permission to bypass either rule. Record the conflict in the completion report and leave its resolution to the project owner. No full suite.
+Expected: 0 failures. Then create the dated `docs/changes/` summary, using the actual completion date in its filename (not the task's creation date). Create `docs/changes/README.md` and index the summary there. Update `docs/wiki/README.md` to link to the internal `docs/changes/README.md` page. This is an in-repository documentation link and is permitted: `rules/WIKI.md` prohibits the GalaxyGame wiki from linking to or referencing the separate `agent-tasks` repository, not from linking to GalaxyGame's own documentation. No full suite.
 
 ## 🔴 REVIEW GATE — STOP BEFORE COMMITTING (MANDATORY)
 
@@ -261,12 +261,12 @@ Confirming a command in an agent's own approval prompt counts as authorization o
 - [ ] The successful-count test is explicitly documented as a test-double simulation, not evidence of a working EngineV2 execution contract.
 - [ ] Only the listed files changed.
 - [ ] The completion report does not claim the mission is executable.
+- [ ] The dated engineering-history summary uses the actual completion date and is indexed from both `docs/changes/README.md` and `docs/wiki/README.md`.
 
 ## Stop Conditions — escalate to the owner immediately if
 
 - The loop, rescue or V2 method list differs from the description.
 - The spec cannot reach the loop without changing application code, other parts of the Rake, or local `data/`.
-- The documentation-index conflict requires a policy change or an edit to `docs/wiki/README.md`; stop and ask the owner rather than choosing one rule unilaterally.
 - The fix needs any file not listed.
 - The same failure persists after two attempts.
 
