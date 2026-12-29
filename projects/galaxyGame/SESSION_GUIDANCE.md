@@ -59,7 +59,7 @@ The GalaxyGame application repository uses this explicit branch topology:
 | Context docs | `<agent-tasks>/projects/galaxyGame/context/` (including `PATTERNS.md`) |
 | Handoffs | `<agent-tasks>/projects/galaxyGame/handoffs/` |
 | Docker commands | `<agent-tasks>/projects/galaxyGame/DOCKER_COMMAND_GUIDE.md` |
-| RSpec | Full suite: `docker exec web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec > /home/galaxy_game/log/rspec_full_$(date +%s).log 2>&1'` — Specific file: same, with path before `>`. Inspect with `tail -50` on the log; do not paste the full log into chat. Host log dir is `data/logs/` (container `log/`). |
+| RSpec | Full suite (human authorization required): `docker exec web bash -c 'log=/home/galaxy_game/log/rspec_full_$(date +%s).log; unset DATABASE_URL && RAILS_ENV=test bundle exec rspec > "$log" 2>&1; echo "EXIT=$?" >> "$log"'` — Specific file: same pattern with `rspec_<unique-name>.log` and the spec path before `>`. Inspect with `tail -50`; do not paste the full log into chat. Host log dir is `data/logs/` (container `log/`). |
 | Git | On the host only, never inside Docker |
 
 **Repo locations (all three MacBooks):** code is `~/Documents/git/galaxyGame`; rules and tasks are `~/Documents/git/agent-tasks`. Use these tilde-based paths directly in every local prompt and shell command; `~` resolves to the current Mac user's home directory. Do not hard-code `/Users/tam0013`, `/Users/tracymccormick`, or any other username-specific path. Run agent-tasks Git commands from `~/Documents/git/agent-tasks`. Verify each required repository/file exists before proceeding. If a required file cannot be read, stop and report the exact path; do not guess another location. Do not use a `docs/new_agent` link.
@@ -230,11 +230,14 @@ The following rules are intentionally local to Galaxy Game. They were moved out 
 
 ### RSpec execution
 
-- Agents run targeted specs only; do not run the full RSpec suite unless the human explicitly requests it and provides the exact instructions.
-- Do not run RSpec in the background, run broad exclusion-pattern suites, or redirect a full suite into a new log.
-- Before every RSpec command, state the exact command, scope, target spec path, that it is targeted and not a full suite, and readiness to execute. If any item is unclear, stop and ask.
-- Existing full-suite logs are under `<galaxyGame>/data/logs/` on the host and `/home/galaxy_game/log/` inside the container. Historical full-suite log names use `rspec_full_*.log`; inspect existing logs rather than generating new ones without explicit authorization.
+- Agents run targeted specs by default. Do not run the full RSpec suite unless the human explicitly requests it and provides exact instructions.
+- Do not run RSpec in the background or run broad exclusion-pattern suites.
+- Before every RSpec command, state the exact command and scope. For targeted runs, state the target spec path and confirm it is not a full suite. For full-suite runs, obtain explicit human authorization and exact instructions before execution. If anything is unclear, stop and ask.
+- Each run writes to a uniquely named log under `/home/galaxy_game/log/`. Capture RSpec's exit status inside the attached container command by appending `EXIT=$?` to that same log immediately after RSpec returns. A missing marker means execution is indeterminate. `EXIT=0` plus a complete, expected result summary establishes successful test execution even if the Docker client does not return.
+- Existing full-suite logs are under `<galaxyGame>/data/logs/` on the host and `/home/galaxy_game/log/` inside the container. Historical names use `rspec_full_*.log`; inspect existing logs rather than generating new ones unless the human explicitly authorizes a new full-suite run.
+- Record the exact command, log path, exit marker, and result summary. Never claim successful verification when evidence is incomplete.
 - Only one implementation agent runs RSpec at a time. Documentation, task creation, and read-only research may proceed in parallel.
+- If execution hangs or progress stalls, preserve available output, identify what remains unknown, and avoid repeatedly retrying the same approach. Use permitted diagnostics or escalate. Follow GUARDRAILS Rule 19 for repeated unsuccessful attempts.
 
 ### Migration generation
 
