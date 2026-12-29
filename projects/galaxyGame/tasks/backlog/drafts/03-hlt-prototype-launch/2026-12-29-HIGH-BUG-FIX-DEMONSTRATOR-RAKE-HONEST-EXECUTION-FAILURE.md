@@ -422,7 +422,7 @@ Replace `YYYY-MM` with the actual completion month and follow the `agent-tasks` 
 **Completion date**:
 **Final test result and exact exit-code assertions**:
 **Spec isolation / no-persisted-write evidence**:
-**Pre-fix failing examples (cases 1 and 2), exact command/status, and evidence location (`<agent-tasks>/projects/galaxyGame/summaries/YYYY-MM-DD-RAKE-DEMONSTRATOR-EXECUTION-FAILURE-EVIDENCE.md`, `Pre-fix baseline` section)**:
+**Pre-fix failing examples (cases 1 and 2), exact command/status, and evidence location (`<agent-tasks>/projects/galaxyGame/summaries/YYYY-MM-DD-TEST-RAKE-DEMONSTRATOR-EXECUTION-FAILURE-EVIDENCE.md`, `Pre-fix baseline` section)**:
 **Evidence basis:**
 
 ### What was changed
