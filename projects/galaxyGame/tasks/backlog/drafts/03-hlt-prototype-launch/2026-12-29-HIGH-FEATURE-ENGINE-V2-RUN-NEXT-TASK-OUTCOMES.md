@@ -152,8 +152,9 @@ The agreement: the AI Manager asks the engine to run the next task, and the engi
 VERIFIED by reading `develop` at `c893ef0f` (not run):
 - EngineV2 has no one-task entry point. `execute_tasks` runs the whole plan and returns no outcome.
 - `execute_task` returns true/false; the failure reason is only printed.
-- A record with no effects returns true. Inline phase records from `plan_tasks` have none, so they would count as done without any work.
-- The older `TaskExecutionEngine#execute_next_task` has its own callers. It is out of scope.
+- A record with no effects returns true. Inline phase records from `plan_tasks` contain phase metadata (`phase_name`, `location`, `objectives`), not executable task definitions, so passing them to `execute_task` would incorrectly count them as done without work.
+- `@task_plan` is initialized as an Array before planning; `plan_tasks` replaces it with a Hash. An unplanned engine must not be confused with a planned-but-empty plan.
+- The older `TaskExecutionEngine#execute_next_task` is a separate API. The current `missions_v2_demonstrator.rake` also calls `engine.send(:execute_next_task)` on a `TaskExecutionEngineV2` instance, where that method is absent. This task adds `run_next_task`; it does not add an alias, change the Rake caller, or resolve demonstrator failure reporting. That Rake correction remains a separate task.
 
 ## Single objective
 
@@ -161,15 +162,17 @@ Add a public `run_next_task` to EngineV2 that runs at most one task from an alre
 
 ## Outcome contract (PROPOSED shape for the agreed answers)
 
-Return a Hash with `:status`, `:task_key` (the `@task_plan` key) and `:reason`.
+Return a Hash with `:status`, `:task_key` (the `@task_plan` key) and `:reason`. Preserve the four owner-defined status values; use `:failed` with a specific reason for invalid/unexecutable plan state rather than inventing another status.
 
 | Situation | `:status` | Position |
 |---|---|---|
 | Task's effects all succeed | `:done` | moves to the next task |
 | An effect returns false | `:failed`, reason names the action | stays |
 | An effect raises | `:failed`, reason is the error message | stays |
-| Record has no effects at all (PROPOSED) | `:failed`, reason says so | stays |
-| Position is past the last task, or the plan is empty | `:nothing_left`, no key or reason | unchanged |
+| An executable task record has no effects at all (PROPOSED) | `:failed`, reason says so | stays |
+| The current plan entry is inline phase metadata rather than an executable task definition | `:failed`, reason identifies the unsupported/unresolved plan entry | stays |
+| The engine has not been planned (`@task_plan` is still its initial Array) | `:failed`, reason says the plan has not been prepared | unchanged |
+| Position is past the last task, or the planned Hash is empty | `:nothing_left`, no key or reason | unchanged |
 
 `:still_working` is reserved. No current handler can report it, so this task must not produce or fake it. Progress in game days needs its own task.
 
@@ -217,11 +220,12 @@ Edit only:
 Complete Step 0 from the dispatch interface first.
 
 1. Confirm the code still matches the Problem Statement. If not, stop and report.
-2. Add `run_next_task` using `@task_plan` (a Hash after `plan_tasks`, an empty Array before) and the existing `@current_task_index`. It does not call `plan_tasks`.
-3. Reuse `execute_task` and `execute_effect`. Capture the failure reason without changing what `execute_task` returns to existing callers.
-4. Leave `settle` and `execute_tasks` unchanged.
-5. Add focused specs: one per table row, order preserved, a failed task is run again on the next call, and no later task runs after a failure. Set `@task_plan` directly with small task hashes.
-6. Run only the focused spec, from the GalaxyGame repository root:
+2. Add `run_next_task` using the ordered entries of `@task_plan` and the existing `@current_task_index`. It does not call `plan_tasks`. If `@task_plan` is still the initial Array, return `:failed` because planning has not occurred; an empty Hash after planning means `:nothing_left`.
+3. Validate the selected plan entry before execution. Do not pass inline phase-metadata records (`phase_name`, `location`, `objectives`) to `execute_task`; return `:failed` with a clear reason that the entry is not an executable task definition. An executable task record with no effects also returns `:failed`, never `:done`.
+4. Reuse `execute_task` and `execute_effect` for valid executable task records. Capture the failed action when an effect returns false and capture exception class/message when execution raises, without changing what `execute_task` returns to existing callers.
+5. Leave `settle` and `execute_tasks` unchanged.
+6. Add focused specs: one per outcome row, including unplanned Array versus planned empty Hash, inline phase-metadata entry, executable task with no effects, effect returning false, raised exception, successful task, and past-end position. Also verify order is preserved, a failed task is returned again on the next call, and no later task runs after a failure. Set `@task_plan` directly with small task hashes; do not load or rewrite mission data.
+7. Run only the focused spec, from the GalaxyGame repository root:
 
 ```bash
 docker exec web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec spec/services/ai_manager/task_execution_engine_v2_spec.rb'
@@ -231,7 +235,7 @@ Do not start a second RSpec process, the full suite or any mission Rake task.
 
 ## Out of scope
 
-Saving the position between engine instances; Manager pause, report and retry timing; still-working and game days; effect handlers, including ones that report success without doing work; mission loading; callers of the older engine.
+Saving the position between engine instances; Manager pause, report and retry timing; still-working and game days; effect handlers, including ones that report success without doing work; mission/profile/phase loading or converting inline phase metadata into executable task definitions; changing any Rake caller or adding `execute_next_task` compatibility; callers of the older engine.
 
 ## Known limits (record, do not fix here)
 
@@ -241,6 +245,9 @@ Saving the position between engine instances; Manager pause, report and retry ti
 
 ## Acceptance Criteria
 - [ ] Each table row is covered by a focused spec.
+- [ ] An unplanned engine (`@task_plan` still an Array) returns `:failed`; a planned empty Hash returns `:nothing_left`.
+- [ ] Inline phase-metadata records are not passed to `execute_task` or reported as `:done`.
+- [ ] An executable task record with no effects returns `:failed` with a clear reason.
 - [ ] One call runs at most one task.
 - [ ] A failed task is returned again on the next call.
 - [ ] `settle` and `execute_tasks` are unchanged.
@@ -248,7 +255,8 @@ Saving the position between engine instances; Manager pause, report and retry ti
 
 ## Stop Conditions
 - An existing spec fails.
-- A real task definition is meant to be done with no effects (the PROPOSED row would be wrong).
+- A real executable task definition is meant to be done with no effects (the PROPOSED row would be wrong).
+- The current plan-entry shape cannot be distinguished safely from an executable task hash without changing the separate loader/plan contract.
 - More than the two listed files would need to change.
 
 ## Commit Instructions
@@ -258,7 +266,7 @@ Commit and push only after reviewer GO and separate, explicit human authorizatio
 ## Dependencies
 **Blocked by**: none (the unknown-effect fix is in `develop`)
 **Blocks**: none
-**Related tasks**: `2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md` and `2026-12-24-HIGH-FIX-ENGINE-V2-PUBLIC-SETTLE-MISSION-PLAN.md` both need reconciling with this outcome shape before promotion.
+**Related tasks**: `2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md` and `2026-12-24-HIGH-FIX-ENGINE-V2-PUBLIC-SETTLE-MISSION-PLAN.md` need reconciliation with this outcome shape before either task is promoted. The Phase 03 README currently identifies aggregate results as the next EngineV2 candidate and does not yet include this new draft. The owner must decide whether this task precedes, replaces, or remains separate from aggregate-results work before promotion; the author's preference alone does not change the documented sequence. This task is not a prerequisite for the separate demonstrator Rake failure-reporting correction.
 
 ## Git Branch Setup
 - **Task branch:** `feature/engine-v2-run-next-task`
