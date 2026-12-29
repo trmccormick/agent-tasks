@@ -22,15 +22,20 @@ The expected profile layout is one JSON file directly under `missions_v2/profile
 
 ## Work sequence and dependencies
 
-1. **Schema evidence** — `2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md`. Read-only inventory of actual file shapes, source consumers, validators, tests, reference conventions, and legacy behavior. It does not edit documentation or choose policy.
-2. **Owner contract decision and documentation alignment** — The former `2026-12-07-MEDIUM-ARCHITECTURE-MISSIONS-V2-AUTHORING-CONTRACT-AND-TEMPLATE.md` is now a non-dispatchable parent map. Review the schema report, settle unresolved owner decisions, then create a separate documentation/template-only task if changes are needed. Do not combine schema research with template/wiki edits.
-3. **Profile → mission-plan loader** — `2026-12-25-HIGH-FIX-ENGINE-V2-LOAD-PROFILE-AND-MISSION-PLAN.md`. One narrow upstream EngineV2 boundary: load a selected profile and resolve its mission-plan reference. It does not load phases/tasks or execute.
-4. **Ordered phase loader** — `03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-LOAD-ORDERED-PHASES.md`. Resolves phase documents in the mission plan's declared order.
-5. **Phase task-reference loader** — `03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-LOAD-PHASE-TASK-REFERENCES.md`. Resolves task definitions referenced by one already-loaded phase; depends on ordered phase loading.
-6. **Task parameter substitution** — `03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-GENERIC-TASK-PARAMETERS.md`. Separate runtime concern; applicability must be grounded in actual mission data and the approved task-input contract.
-7. **Profile data inventory** — `2026-12-25-HIGH-RESEARCH-MISSIONS-V2-PROFILE-DATA-INVENTORY.md`. Read-only local inventory and reference-chain audit after the schema and owner decisions are approved. Produces a file-level correction proposal; makes no edits.
-8. **Profile-specific corrections** — The former `2026-12-07-MEDIUM-ARCHITECTURE-MISSIONS-V2-PROFILE-DATA-CORRECTION.md` is now a non-dispatchable parent map. Create small correction tasks only after the inventory report and explicit owner approval of exact files/keys. Runtime validation depends on the loader chain being available.
-9. **Public settle integration** — `03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-PUBLIC-SETTLE-MISSION-PLAN.md`. Later composition step, blocked by the unresolved Manager-to-deployment ownership decision and reviewed prerequisite interfaces.
+Research is normally handled as a direct agent prompt, not as a formal implementation task file that passes through independent task review and promotion. The completed authoring-schema report is the evidence input for owner decisions; do not keep its research task in the implementation queue. If additional read-only investigation is needed (for example, a local profile-data inventory or bus-routing reconciliation), send a concise prompt that names the exact checkout/data scope, questions, evidence/report destination, and stop conditions. Do not add implementation-style branch, test, or acceptance ceremony to a research prompt.
+
+The implementation sequence below is the small code-changing work queue. Each item owns one behavior and stays in drafts until separately reviewed and approved:
+
+1. **Owner contract decisions and documentation alignment** — Review the completed schema report and resolve the six owner decisions recorded there. If the resulting contract requires template/wiki changes, create a separate documentation-only implementation task; do not combine policy decisions, research, and code changes.
+2. **Unknown-effect failure** — `03-hlt-prototype-launch/2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md`. One small behavior: reject an unsupported action rather than reporting success. It adds no handlers.
+3. **Profile → mission-plan loader** — `2026-12-25-HIGH-FIX-ENGINE-V2-LOAD-PROFILE-AND-MISSION-PLAN.md`. Load one selected profile and resolve its mission-plan reference only. It does not load phases/tasks or execute. Blocked by the owner-approved reference contract.
+4. **Ordered phase loader** — `03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-LOAD-ORDERED-PHASES.md`. Resolve existing phase documents in declared order; no task loading or execution.
+5. **Phase task-reference loader** — `03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-LOAD-PHASE-TASK-REFERENCES.md`. Resolve task definitions from one already-loaded phase; depends on the ordered phase loader and the approved reference contract.
+6. **Task parameter substitution — conditional** — `03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-GENERIC-TASK-PARAMETERS.md`. Do not treat this as a required stage until the selected mission's actual task data demonstrates a supported placeholder. If no current placeholder use exists, close/retire this draft as not applicable; do not block task loading or execution.
+7. **Aggregate task results** — `03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md`. Return a truthful aggregate for already-executable task hashes. It follows the unknown-effect failure contract; it does not load mission data.
+8. **Public settle composition** — `03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-PUBLIC-SETTLE-MISSION-PLAN.md`. A later integration slice only after the required loaders/results are implemented and reviewed and the Manager-to-deployment ownership decision is recorded. Do not use it to decide architecture.
+
+Do not dispatch more than one implementation task at a time. A downstream task must be rechecked against the actual integrated interface, not assumed ready because its draft exists. If a prerequisite or actual selected mission data differs from the task's verified starting point, stop and split/revise the affected task rather than broadening it.
 
 The original broad authoring-contract task is retained as a non-dispatchable parent map at `2026-12-07-MEDIUM-ARCHITECTURE-MISSIONS-V2-AUTHORING-CONTRACT-AND-TEMPLATE.md`. The original broad loader task is retained as a non-dispatchable parent/scope map at `2026-12-07-MEDIUM-FEATURE-TASK-EXECUTION-ENGINE-V2-PROFILE-LOADER.md`. The original profile-data correction task is retained as a non-dispatchable parent map at `2026-12-07-MEDIUM-ARCHITECTURE-MISSIONS-V2-PROFILE-DATA-CORRECTION.md`. Do not dispatch it. Its profile-to-plan entry point is now a focused draft; phase loading, task references, parameter substitution, and public execution are already separately scoped. Luna Rake delegation is not bundled into these tasks and requires a separate owner decision after the public engine boundary is settled.
 
@@ -40,6 +45,15 @@ The original broad authoring-contract task is retained as a non-dispatchable par
 - The December 24 HLT demonstrator baseline has its own provenance, mission-sequence, port-capacity, three prerequisite, inventory-shortage, and synthesis evidence tasks. Use those reports for the actual producing run; do not substitute a remote/default-branch snapshot.
 - The bus-routing discrepancy is separate evidence work tracked by `2026-12-25-HIGH-RESEARCH-ENGINE-V2-BUS-ROUTING-RECONCILIATION.md`; it does not block profile loading unless a later owner decision establishes a direct dependency.
 - A focused task may identify a dependency or evidence gap, but must not silently expand into another task's scope or create implementation work without owner review.
+
+
+## Research handling and task sizing
+
+The schema report at `projects/galaxyGame/summaries/2026-12-25-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md` is the completed research deliverable; its remaining task-file lifecycle closeout is a separate administrative operation and must not be duplicated while Qwen is handling it. Research findings do not by themselves approve an authoring policy or authorize implementation.
+
+The bus-routing reconciliation and any profile-data inventory are read-only investigations. Treat their existing draft files, if retained, as reusable prompt briefs rather than formal tasks that must pass implementation review. Most such work should be sent directly to the appropriate agent with concise evidence questions and a report destination.
+
+Keep code tasks small enough for Qwen and the owner to complete and verify incrementally. The loader boundaries above are intentionally separate. Do not bundle profile resolution, phase loading, task loading, parameterization, effect dispatch, result aggregation, Rake behavior, and AI Manager decisions into one assignment. The next task should be selected only after its predecessor's behavior and interface are verified.
 
 ## Boundaries
 
