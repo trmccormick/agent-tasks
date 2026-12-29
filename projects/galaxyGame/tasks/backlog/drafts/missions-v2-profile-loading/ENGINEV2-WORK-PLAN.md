@@ -13,10 +13,10 @@ This is a planning map, not an authorization to promote, activate, dispatch, edi
 
 | Existing review item | Disposition for EngineV2 planning |
 |---|---|
-| `tasks/review/phase08-shipyards/2026-05-27-HIGH-ARCHITECTURE-VERIFY-TASK-EXECUTION-ENGINE-TASKS-V2.md` | Explicitly superseded. It targets the legacy `TaskExecutionEngine` and obsolete `app/data/json-data` paths. Retain as historical evidence; do not dispatch or repeat its old verification recipe. |
-| `tasks/backlog/drafts/missions-v2-profile-loading/2026-12-10-HIGH-ARCHITECTURE-TASK-EXECUTION-ENGINE-V2-READINESS-AUDIT.md` | Non-dispatchable parent/scope map. Its broad audit was split into focused tasks and evidence work. Do not revive it as a monolithic Qwen assignment. |
-| `tasks/backlog/drafts/missions-v2-profile-loading/2026-12-07-MEDIUM-ARCHITECTURE-MISSIONS-V2-AUTHORING-CONTRACT-AND-TEMPLATE.md` | Non-dispatchable design parent. Schema research is complete; owner decisions and any resulting documentation-only work remain separate. |
-| `tasks/backlog/drafts/missions-v2-profile-loading/2026-12-07-MEDIUM-FEATURE-TASK-EXECUTION-ENGINE-V2-PROFILE-LOADER.md` | Non-dispatchable broad parent. Use the focused profile-to-plan loader draft below, not this older combined scope. |
+| `tasks/archive/superseded/engine-v2/2026-05-27-HIGH-ARCHITECTURE-VERIFY-TASK-EXECUTION-ENGINE-TASKS-V2.md` | Moved out of review. It targets the legacy `TaskExecutionEngine` and obsolete `app/data/json-data` paths. Retained for provenance only; do not dispatch or repeat its old verification recipe. |
+| `tasks/archive/superseded/engine-v2/2026-12-10-HIGH-ARCHITECTURE-TASK-EXECUTION-ENGINE-V2-READINESS-AUDIT.md` | Moved out of drafts. Non-dispatchable parent/scope map; its broad audit was split into focused tasks and evidence work. Do not revive it as a monolithic Qwen assignment. |
+| `tasks/archive/superseded/engine-v2/2026-12-07-MEDIUM-ARCHITECTURE-MISSIONS-V2-AUTHORING-CONTRACT-AND-TEMPLATE.md` | Moved out of drafts. Non-dispatchable design parent. Schema research is complete; owner decisions and any resulting documentation-only work remain separate. |
+| `tasks/archive/superseded/engine-v2/2026-12-07-MEDIUM-FEATURE-TASK-EXECUTION-ENGINE-V2-PROFILE-LOADER.md` | Moved out of drafts. Non-dispatchable broad parent. Use the focused profile-to-plan loader draft below, not this older combined scope. |
 | Other old EngineV2/mission-planner references in review folders | Historical context only unless a current focused task identifies a specific, still-present defect. Do not resurrect old tasks solely because they mention V2. |
 
 ## Work groups and order
