@@ -1,7 +1,7 @@
 # EngineV2 work plan
 
 **Status:** Planning map only — no implementation task is approved or dispatched by this document.  
-**Last reconciled:** 2026-12-28
+**Last reconciled:** 2026-12-29
 
 ## Design authority
 
@@ -14,7 +14,7 @@ If a draft assumption conflicts with the wiki or an owner-approved decision, sto
 
 ## Purpose
 
-Consolidate the existing EngineV2 review and draft material into a dependency-ordered work queue. The narrow unknown-effect fallback correction is independent of mission data and schema research and has been approved as the first implementation candidate. All data-dependent parameter, loading, and public-entry work must wait until cleaned mission JSON and the approved authoring contract are reconciled. Each implementation task must remain independently testable and small enough for one Qwen session.
+Consolidate the existing EngineV2 review and draft material into a dependency-ordered work queue. The narrow unknown-effect fallback correction has now been implemented and integrated into GalaxyGame `develop`; Tracy's focused EngineV2 spec run passed (24 examples, 0 failures). One exact regression case (`{ 'action' => nil }`) remains deferred for later direct work and is tracked in `NEEDS_REVIEW.md`. The next independent execution-integrity candidate is the existing aggregate-results draft, subject to an owner decision on empty-plan behavior and normal review gates. All data-dependent parameter, loading, and public-entry work must wait until the cleaned local mission data and authoring contract are reconciled. Each implementation task must remain independently testable and small enough for one Qwen session.
 
 This is a planning map, not an authorization to promote, activate, dispatch, edit GalaxyGame application code, change mission data, run tests/Rake, or integrate branches. The owner selects and approves each task separately. Keep at most one implementation task active at a time.
 
@@ -37,7 +37,7 @@ The local 2026-12-28 note reports that the demonstrator data has been cleaned in
 - Treat the proposed done checks (`units_connected`, `status_flag`), `only_if_provided`, and `requires_flag` construction sequence as data-note proposals/changes to be checked against the schema report and current wiki, not as approved new design semantics.
 - Do not add code fallbacks for craft names or compensate for unclean data in the engine.
 
-The referenced schema report is not present at `projects/galaxyGame/summaries/2026-12-25-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md` on agent-tasks main (the fetch returned 404). The report must be recovered or its absence resolved before the schema gate can be treated as complete.
+The schema report is present at `projects/galaxyGame/summaries/2026-12-25-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md` (blob `510bd0cee24b9c798b37f36a790a74938991df99`). Its research deliverable received Grok GO, and the report records the source checkout as `develop` at `b74315a8b1dddeb8cb98e37108d2752a9042d2b4`. The report is evidence, not an approved authoring contract. Its local mission JSON was gitignored and was inspected only in the research checkout; the report found no phase files in that inventory and noted inconsistent `manifest_ref` forms. The selected cleaned local profile/plan/manifest/phase/task files must still be rechecked in the actual working checkout before any data-dependent implementation.
 
 ## Review-folder disposition
 
@@ -53,20 +53,21 @@ The referenced schema report is not present at `projects/galaxyGame/summaries/20
 
 ### Group 1 — Independent execution-integrity correction
 
-The unknown-effect fallback fix is a narrow, independently demonstrated correctness defect in `execute_effect`. It changes only the fallback result and message, adds focused regression coverage, and does not read mission JSON, resolve schema references, or depend on the missing schema report. It can proceed as the first implementation candidate after its normal branch/base-SHA and focused-test readiness checks. The data/schema gate remains mandatory before data-dependent execution, parameterization, and loading work.
+The unknown-effect fallback correction is complete and integrated on `develop`. Commits `8239e5ae` and `c893ef0f` changed only the EngineV2 service and its focused spec. Tracy's focused run passed 24 examples with 0 failures. The explicit present-but-nil action example remains a deferred coverage follow-up in `NEEDS_REVIEW.md`; do not describe it as a known implementation defect. The data/schema gate remains mandatory before data-dependent execution, parameterization, and loading work.
 
-1. **Unknown effects must fail**  
-   Approved backlog task: `projects/galaxyGame/tasks/backlog/current/2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md` (promoted 2026-12-29; not yet dispatched)  
-   Finding: the unknown-action fallback in `execute_effect` logs that the action is skipped and returns `true`, allowing an unsupported operation to be represented as successful.  
-   Scope: change only the fallback result/message and add focused regression coverage. Do not implement missing handlers such as `add_to_inventory`, `set_status_flag`, or `gate_open`. Those actions should remain explicit failures until separately designed and implemented.  
-   Readiness: **approved backlog; first implementation candidate**. It is independent of the cleaned mission data and missing schema report. Independent draft review, Git-aware validation, and final readiness/promotion are complete; human dispatch remains separate.
+1. **Unknown effects must fail — completed**  
+   Completed task: `projects/galaxyGame/tasks/completed/2026-12/2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md`.  
+   Integration: commits `8239e5ae` and `c893ef0f` are on `develop`; the change is limited to the EngineV2 service and focused spec. Tracy ran the focused spec: **24 examples, 0 failures**.  
+   Scope remained narrow: unsupported actions now return `false` and identify the unsupported action; no missing handlers (`add_to_inventory`, `set_status_flag`, or `gate_open`) were added.  
+   Follow-up: explicit `{ 'action' => nil }` regression coverage is deferred and tracked in `NEEDS_REVIEW.md`. This does not reopen the completed implementation slice.
 
-2. **Aggregate task execution results**  
-   Existing task: `03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md`  
-   Finding: `execute_tasks` iterates and reports task outcomes but does not currently return a reliable aggregate result.  
-   Scope: return a deterministic boolean for an already-populated list of executable task hashes; false if any task fails, true only if all succeed. Preserve declared order but stop at the first failed task. Do not execute later tasks after a failure; leave the failed task as the mission's retry point for the AI Manager. Establish the empty-plan contract from existing callers/docs before choosing behavior.  
-   Dependency: complete/review the unknown-effect correction first so unsupported actions feed a false result into aggregation.  
-   Readiness: **later**. It depends on the unknown-effect failure contract and needs its stop-on-first-failure outcome reconciled; it is not blocked by the data gate in principle, but it should follow the first narrow correction.
+2. **Aggregate task execution results — next focused candidate**  
+   Existing draft: `03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md`  
+   Finding: current `execute_tasks` returns the value of `@task_plan.each` (the iterated collection), not a defined aggregate execution outcome. It does not currently communicate truthful all-success/failure status or preserve a failed task and its reason for the Manager.  
+   Scope already drafted: execute valid task hashes in declared order; stop immediately at the first failure; return an outcome that identifies the failed task and exposes its available failure reason. Do not implement retry timing or the Manager's pause/report/retry lifecycle here.  
+   Owner gate: inspect callers and documentation for the empty-plan contract. If none exists, obtain the owner's decision before promotion; do not choose `true`, `false`, or another result by guess. The return shape must be reconciled with the existing wiki and callers before implementation.  
+   Dependency: the unknown-effect correction is now integrated on `develop`, so unsupported effects can feed failure into this slice.  
+   Readiness: **next candidate for focused draft review**, not approved, promoted, active, or dispatched.
 
 **Group 1 test boundary:** use the existing focused EngineV2 spec. Tests must exercise the actual fallback and aggregate return contract, not just assert log output. Keep task hashes valid and isolate execution dependencies with focused doubles where appropriate. Do not run mission Rake or the full RSpec suite for these slices.
 
@@ -78,9 +79,16 @@ This is a separate chain. It must follow the owner-approved schema, not infer a 
 
 Research task completed by Qwen: `2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md`. Its report is expected at `projects/galaxyGame/summaries/2026-12-25-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md`; verify that the report and closeout commit are present in the current agent-tasks checkout before relying on them as dispatch inputs.
 
-The plan's earlier notes attribute these findings to the 2026-12-25 schema research, but the report file was not found at the expected path in the current agent-tasks main checkout. Treat those findings as provisional until the report is recovered and checked. The 2026-12-28 owner note independently confirms the distinct reusable and mission-facing task collections and records new cleaned-data reference details, but the local data itself is not on GitHub.
+The report is now recovered and reviewed as a research deliverable. It establishes evidence for the five file roles and the current consumer/path mismatches, but it explicitly leaves authoring policy to the owner. The six decision areas and current status are:
 
-Owner action: review the report and settle the required schema/compatibility decisions. If those decisions require template/wiki changes, create a **documentation-only** task with a minimal example validated against the approved contract. Do not combine those changes with loader code.
+1. **Profile → mission plan:** the report found `profile.mission_plan_ref` in the selected profile; the 2026-12-28 owner note says to preserve that reference. The authoritative ownership/compatibility rule still needs explicit wiki alignment.
+2. **Manifest reference:** the report found inconsistent example forms. The owner note identifies `manifests/hlt_prototype_manifest_v2.json` for the selected cleaned data; confirm the actual local files and define the canonical resolution rule before loader implementation.
+3. **Phase representation:** the report found inline profile phases and plan references to separate phase files. Decide whether both are supported under a compatibility rule or whether one is canonical.
+4. **Missing phase file:** the research inventory did not find referenced phase files. Decide whether this means incomplete data, an optional phase, or an invalid mission; do not generate files by assumption.
+5. **Task collections:** owner direction clarifies `missions/tasks_v2/` as the world-agnostic reusable draft library and `missions_v2/tasks/` as the mission-facing task definitions into which only selected reusable tasks are copied and tested. Whether the old loader path must remain compatible is still open.
+6. **Effect contract:** unknown actions now fail explicitly in the integrated implementation. The complete supported-action set and any malformed-action policy still need owner/wiki alignment; this fix did not add handlers.
+
+The report did not deeply inspect focused specs/fixtures/validators, and the local data remains gitignored. Before any data-dependent loader or parameterization implementation, re-inspect the selected cleaned profile, plan, manifest, phase, and task files in the actual checkout and compare them with the report and wiki. If the resulting contract requires template/wiki changes, create a **documentation-only** task with a minimal example validated against the approved contract. Do not combine policy decisions, research, and loader code.
 
 **Gate 2B — Profile → mission-plan loader**
 
@@ -106,7 +114,7 @@ Readiness: **blocked by Gate 2C and Gate 2A**.
 **Required item — Task parameter substitution**
 
 Existing task: `03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-GENERIC-TASK-PARAMETERS.md`  
-The draft must be broadened beyond `$target_body`. The 2026-12-28 owner note reports live placeholders including `$unit`, `$satellite`, `$robot`, `$area`, and `$result_flag` in effects and preconditions. Treat parameter substitution as required, not conditional. Resolve the explicit binding source for each placeholder from the cleaned mission data and approved schema; do not invent a parameter map or substitute craft names as fallbacks. Substitution must cover all supported task-definition string values, including preconditions, steps, effects, and done/completion checks, recursively through nested hashes and arrays. Missing required values must be surfaced rather than guessed. The local data evidence is owner-reported and not available in the GitHub snapshot, so the exact binding contract remains an evidence gate.
+The 2026-12-28 owner note reports placeholders including `$unit`, `$satellite`, `$robot`, `$area`, and `$result_flag` in preconditions/effects. The schema report did not establish a selected mission use of `$target_body`; exact current occurrences and binding sources have not been independently rechecked against the cleaned local data. Keep the existing parameterization draft conditional on that evidence: confirm every actual placeholder and binding source from the selected mission data and approved schema before implementation. Do not invent a parameter map, substitute craft names as fallbacks, or broaden support beyond confirmed placeholders.
 
 **Group 2 test boundary:** each loader gets focused examples using controlled fixture files or temporary directories that match the approved contract. Cover successful resolution, declared order, and missing/malformed references at that loader's own boundary. Keep the profile, phase, and task loaders separate; do not combine them into one large loader rewrite. Tests should prove the selected path roots and should not rely on ignored local mission files as the only fixture.
 
@@ -163,11 +171,11 @@ A task that discovers a separate defect records it for review; it does not absor
 
 ## Immediate planning disposition
 
-1. Recommend the unknown-effect fallback correction as the first implementation task; it is independent of mission JSON and schema research.
-2. Recover/review the missing Qwen schema report and compare it with the cleaned local mission data; resolve the data/schema contract before any data-dependent loader, parameterization, or public execution work.
-3. After the first correction, reconcile stop-on-first-failure and failure-reason propagation in the aggregate-results draft; the AI Manager pause/report/retry lifecycle remains a separate missing task and design alignment.
-4. Hold profile/plan loader until the owner contract decision is recorded.
-5. Reconcile the ordered-phase and phase-task drafts to the approved contract and integrated upstream interfaces before promoting either.
-6. Treat parameter substitution as required for the placeholders in the owner note; resolve their binding contract from cleaned data before implementation. Keep public `settle` blocked until the AI Manager caller boundary and all prerequisites are aligned.
+1. The unknown-effect correction is implemented, integrated on `develop`, and its focused spec passed (24 examples, 0 failures). The explicit present-but-nil action example is a deferred coverage follow-up in `NEEDS_REVIEW.md`.
+2. Review the existing aggregate-results draft as the next execution-integrity candidate. Before promotion, inspect current callers/docs and obtain an owner decision if the empty-plan outcome is not already established; align the return contract with the wiki and existing callers.
+3. The authoring-schema report is present and has independent research GO. Resolve the remaining owner contract questions and re-inspect the cleaned local data before data-dependent loaders or parameterization.
+4. Hold the profile/plan loader until the authoritative reference rules are recorded and the selected local profile/plan/manifest evidence is available.
+5. Reconcile the ordered-phase and phase-task drafts to the approved contract and integrated upstream interfaces before promoting either; do not infer phase-file semantics from missing files.
+6. Keep parameter substitution conditional on confirmed placeholder occurrences and binding sources in the selected cleaned data. Keep public `settle` blocked until the loaders/results and AI Manager caller boundary are aligned.
 
 **No GalaxyGame application code, specs, mission JSON, wiki, Rake tasks, or branches are changed or authorized by this planning document.**
