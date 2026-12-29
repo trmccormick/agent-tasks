@@ -236,10 +236,8 @@ Confirming a command in an agent's own approval prompt counts as authorization o
 
 ## Files Involved
 
-Edit only:
-- `galaxy_game/app/services/ai_manager/task_execution_engine_v2.rb` — add the public one-task outcome API.
-- `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spec.rb` — focused contract coverage.
-- `docs/wiki/services/ai_manager.md` — update current implementation status and document the verified API contract/limits. Compare the `develop` copy with the owner-approved contract on `main`; preserve existing content and stop if the owner decision cannot be reconciled safely.
+Edit only the following files, subject to the documentation-scope decision below.
+
 **Code/spec implementation core:**
 - `galaxy_game/app/services/ai_manager/task_execution_engine_v2.rb` — add the public one-task outcome API.
 - `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spec.rb` — focused contract coverage.
@@ -331,8 +329,8 @@ Set `CHANGE_SUMMARY` to the exact dated summary file created under `docs/changes
 
 ## Progress / Resume
 
-- **Done so far:** draft revised after fresh Perplexity review
-- **Next step:** independent Perplexity draft review; continue alternating Perplexity and Gemini until one returns GO, then human review
+- **Done so far:** draft revised after Perplexity and Gemini reviews; owner approved the exact outcome Hash shape and no-effects failure result
+- **Next step:** send the revised draft to Perplexity; continue alternating Perplexity and Gemini until one returns GO, then human review
 - **Last verified fact:** task file retrieved from agent-tasks `main`; implementation facts remain drafter-reported pending final checker verification
 - **Local-only commits:** none
 - **Owning session:** unassigned
