@@ -14,7 +14,7 @@ If a draft assumption conflicts with the wiki or an owner-approved decision, sto
 
 ## Purpose
 
-Consolidate the existing EngineV2 review and draft material into a dependency-ordered work queue. The narrow unknown-effect fallback correction is independent of mission data and schema research and can be the first implementation candidate. All data-dependent parameter, loading, and public-entry work must wait until cleaned mission JSON and the approved authoring contract are reconciled. Each implementation task must remain independently testable and small enough for one Qwen session.
+Consolidate the existing EngineV2 review and draft material into a dependency-ordered work queue. The narrow unknown-effect fallback correction is independent of mission data and schema research and has been approved as the first implementation candidate. All data-dependent parameter, loading, and public-entry work must wait until cleaned mission JSON and the approved authoring contract are reconciled. Each implementation task must remain independently testable and small enough for one Qwen session.
 
 This is a planning map, not an authorization to promote, activate, dispatch, edit GalaxyGame application code, change mission data, run tests/Rake, or integrate branches. The owner selects and approves each task separately. Keep at most one implementation task active at a time.
 
@@ -56,10 +56,10 @@ The referenced schema report is not present at `projects/galaxyGame/summaries/20
 The unknown-effect fallback fix is a narrow, independently demonstrated correctness defect in `execute_effect`. It changes only the fallback result and message, adds focused regression coverage, and does not read mission JSON, resolve schema references, or depend on the missing schema report. It can proceed as the first implementation candidate after its normal branch/base-SHA and focused-test readiness checks. The data/schema gate remains mandatory before data-dependent execution, parameterization, and loading work.
 
 1. **Unknown effects must fail**  
-   Existing task: `03-hlt-prototype-launch/2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md`  
+   Approved backlog task: `projects/galaxyGame/tasks/backlog/current/2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md` (promoted 2026-12-29; not yet dispatched)  
    Finding: the unknown-action fallback in `execute_effect` logs that the action is skipped and returns `true`, allowing an unsupported operation to be represented as successful.  
    Scope: change only the fallback result/message and add focused regression coverage. Do not implement missing handlers such as `add_to_inventory`, `set_status_flag`, or `gate_open`. Those actions should remain explicit failures until separately designed and implemented.  
-   Readiness: **recommended first implementation candidate**. It is independent of the cleaned mission data and missing schema report; still requires normal independent draft review, current-code/base-SHA verification, and explicit owner dispatch.
+   Readiness: **approved backlog; first implementation candidate**. It is independent of the cleaned mission data and missing schema report. Independent draft review, Git-aware validation, and final readiness/promotion are complete; human dispatch remains separate.
 
 2. **Aggregate task execution results**  
    Existing task: `03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md`  

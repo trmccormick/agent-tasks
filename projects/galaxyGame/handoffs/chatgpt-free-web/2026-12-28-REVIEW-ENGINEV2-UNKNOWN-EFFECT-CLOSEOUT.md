@@ -49,3 +49,28 @@ Paused for the night. The task remains in `tasks/backlog/drafts/03-hlt-prototype
 - No immediate blocker to Gemini review.
 - The expected operational consequence remains explicit: unsupported effect actions will now fail instead of appearing successful. Do not add handlers for `add_to_inventory`, `set_status_flag`, or `gate_open` in this task. Their implementation is separate work.
 - The final checker must verify current `develop` tip and task branch setup; the starting SHA is intentionally pending until that check.
+
+
+## Final readiness and promotion closeout — 2026-12-29
+
+### Review coverage
+- **Perplexity:** REVISE on the initial supplied-package review; the task was revised before the later GO dispositions.
+- **Gemini:** GO on 2026-12-29. One minor observation concerned the conditional missing/nil `action` criterion. The final checker verified directly that the current `execute_effect` implementation dispatches both omitted and nil `action` values to the unknown-action fallback, so the promoted task now states this behavior directly.
+- **Grok:** independent Git-aware GO on 2026-12-29. Confirmed the narrow defect and scope against the task, application source/spec, `develop` branch, and relevant wiki pages. Remote-only access; local working-tree state and RSpec execution were not available.
+- **Human final-pass authorization:** received 2026-12-29 with the instruction to update the task and move it to current.
+
+### Final checker evidence
+- Exact task filename and pre-promotion blob SHA verified: `2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md`, `d7259cb96b10d27a5397d1279ff9c9d874b5f1ec`.
+- GalaxyGame `develop` HEAD at final check: `b74315a8b1dddeb8cb98e37108d2752a9042d2b4`.
+- Current service file on `develop`: `galaxy_game/app/services/ai_manager/task_execution_engine_v2.rb`, blob `c388f5c54f7e18d291a00fac5584a07018d7f0db`. Its unknown-action fallback still prints the “skipping” diagnostic and returns `true`; the existing `execute_task` returns `false` when an effect result is false.
+- Current focused spec on `develop`: `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spec.rb`, blob `6467fa6a91fb6bcaf5dca8207c17796e3a09715c`. The spec file exists; the requested new regression examples have not yet been implemented or run.
+- Workstream coordination was reconciled: the Phase 03 README now points to the approved task in `tasks/backlog/current/` and records that this narrow correction is independent of the mission-data/schema gate. The EngineV2 work plan likewise identifies the task as approved backlog. Data/schema prerequisites remain in force for data-dependent loader and parameterization work.
+- The task's two-file implementation allowlist, focused RSpec command, no-Rake/full-suite boundary, and separate commit/push authorization remain unchanged.
+- All final readiness items were supported by direct repository evidence or the completed independent reviews. No wiki edit, application-code change, spec change, Rake/test execution, branch creation, implementation dispatch, or promotion to `active/` occurred.
+
+### Promotion result
+- **Disposition:** PASS.
+- **Final path:** `projects/galaxyGame/tasks/backlog/current/2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md`.
+- **YAML status:** `backlog`.
+- **Base SHA recorded:** `b74315a8b1dddeb8cb98e37108d2752a9042d2b4` (reconfirm at dispatch).
+- **Lifecycle:** approved backlog only; implementation dispatch remains a separate human action.

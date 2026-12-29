@@ -1,7 +1,13 @@
 # Galaxy Game — Project Status & Task Tracking
-**Last Updated:** 2026-12-24 — RSpec stabilization reached 9 remaining failures; EngineV2 draft contracts and branch/integration workflow clarified.
+**Last Updated:** 2026-12-29 — EngineV2 unknown-effect task approved and promoted to current backlog; RSpec stabilization and other workstream notes below remain historical unless refreshed.
 
 > **NOTE**: Session narrative belongs in handoff docs, not here. This file is a fast snapshot only. Historical investigations below are not current task assignments; verify their relevance before acting.
+
+## Current state — 2026-12-29
+
+- `2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md` is approved in `tasks/backlog/current/` with `status: backlog`, following Perplexity REVISE, Gemini GO, Grok Git-aware GO, and the human-authorized final readiness/promotion pass.
+- The task records `develop` base SHA `b74315a8b1dddeb8cb98e37108d2752a9042d2b4`; reconfirm the branch tip at dispatch. The task is **not dispatched** and no implementation branch has been created.
+- No GalaxyGame application code, specs, mission data, wiki pages, branches, tests, or Rake tasks were changed or run during review/promotion.
 
 
 
@@ -1319,3 +1325,13 @@ This section preserves session records, known issues, and completed work from pr
 - **Committed:** Handoff created on agent-tasks `main` (commit `c847ca6316af73a7dec1fb0d09bf8d45713b890f`); status entry created as a separate GitHub content commit (recorded after this update). No GalaxyGame application-repository commit.
 - **Not committed:** No local working tree was used. No task draft edit, app-code edit, wiki edit, test, Rake run, or branch operation was performed.
 - **Stop condition:** Paused for the night. The task remains a draft and has not been promoted or dispatched. Next: resolve the nil/missing-action wording if needed, then submit the exact task filename to Gemini using `docs/reviews/GEMINI_DRAFT_REVIEW_PROMPT_TEMPLATE.md`; reconcile its report before human final review and final readiness. Owner: Tracy / next planning session.
+
+
+---
+
+## 📝 Session Log — 2026-12-29 (EngineV2 unknown-effect final review and promotion)
+
+- **Changed:** Promoted `2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md` from `tasks/backlog/drafts/03-hlt-prototype-launch/` to `tasks/backlog/current/`; set YAML status to `backlog`; removed draft-only review/status checklists and stale draft progress notes; updated the implementation dispatch paths and recorded the verified `develop` base SHA. Updated the Phase 03 workstream README and EngineV2 work plan to point to the approved backlog task and reconcile the independent sequencing note. Updated the existing review handoff with final dispositions and readiness evidence.
+- **Review evidence:** Perplexity REVISE (initial); Gemini GO (2026-12-29); Grok Git-aware GO (2026-12-29); human final-pass authorization received 2026-12-29. The final checker verified the exact task revision, current `develop` source/spec paths, unknown-action fallback, `execute_task` false-result propagation, workstream dependency, and promotion destination.
+- **Verified base:** GalaxyGame `develop` HEAD `b74315a8b1dddeb8cb98e37108d2752a9042d2b4` at final check. The application source and spec were read from this branch; no test or runtime command was executed.
+- **Lifecycle:** Task is approved backlog only, not active and not dispatched. No application repository, branch, code, test, mission data, or wiki changes were made.

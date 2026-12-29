@@ -238,9 +238,9 @@ The RSpec remediation and EngineV2 correctness work are both required for the ra
 
 ### Workstream A — EngineV2 correctness
 
-The six focused drafts below address independently testable defects in `TaskExecutionEngineV2`. They are grouped here as one coherent feature workstream, not as a single Qwen assignment or batch dispatch. Each task must be executable and verifiable by one agent on its own, without pairing with another agent; dispatch one task at a time and review its result before proceeding:
+The six focused EngineV2 task records below address independently testable defects in `TaskExecutionEngineV2`. They are grouped here as one coherent feature workstream, not as a single Qwen assignment or batch dispatch. The unknown-effect correction is now approved in `tasks/backlog/current/`; the remaining workstream tasks stay drafts. Each task must be executable and verifiable by one agent on its own, without pairing with another agent; dispatch one task at a time and review its result before proceeding:
 
-1. [Reject unknown EngineV2 effect actions](2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md) — retain as a narrow failure-integrity correction, but sequence it after the mission data/schema cleanup gate.
+1. [Reject unknown EngineV2 effect actions](../../current/2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md) — approved backlog task and first implementation candidate; it is independent of the mission data/schema cleanup gate. That gate remains mandatory for data-dependent loader and parameterization work.
 2. [Resolve generic task parameters](2026-12-24-HIGH-FIX-ENGINE-V2-GENERIC-TASK-PARAMETERS.md) — required for the reported `$target_body`, `$unit`, `$satellite`, `$robot`, `$area`, and `$result_flag` placeholders; confirm binding sources from cleaned data and approved schema.
 3. [Load ordered phases from the mission plan](2026-12-24-HIGH-FIX-ENGINE-V2-LOAD-ORDERED-PHASES.md) — first verify the cleaned local mission-plan and phase data/schema.
 4. [Resolve phase task references](2026-12-24-HIGH-FIX-ENGINE-V2-LOAD-PHASE-TASK-REFERENCES.md) — depends on ordered phase loading; it loads definitions only. Parameterization is a required prerequisite for task definitions that contain confirmed placeholders.
