@@ -181,7 +181,8 @@ Read from `develop` at `c893ef0f` on 2026-12-29 (not run):
 | `galaxy_game/spec/lib/tasks/missions_v2_demonstrator_rake_spec.rb` | create | Focused coverage of the three outcomes |
 | `docs/changes/2026-12-29-demonstrator-execution-failure-reporting.md` | create | Engineering-history summary |
 | `docs/changes/README.md` | create | Create the engineering-history index with the summary entry |
-| `galaxy_game/app/services/ai_manager/task_execution_engine_v2.rb` | read only | Confirm the method is absent |\n| `docs/wiki/README.md` | read only | Identify the repository's documentation-index restriction; do not edit pending owner resolution of the conflicting indexing rules |
+| `galaxy_game/app/services/ai_manager/task_execution_engine_v2.rb` | read only | Confirm the method is absent |
+| `docs/wiki/README.md` | read only | Identify the repository's documentation-index restriction; do not edit pending owner resolution of the conflicting indexing rules |
 
 Out of scope: EngineV2, the old engine, mission data, other rescue blocks in the Rake, the finite bootstrap, AI Manager integration, and counting individual task failures when a loop ends early after at least one task.
 
@@ -197,9 +198,9 @@ Confirm the loop and rescue are as described and that V2 still lacks `execute_ne
 
 ### Step 2 — Write the spec first
 Load the Rake tasks, re-enable the task between examples, and cover:
-1. The engine double raises: `SystemExit` with non-zero status; output includes the error message.
+1. The engine double raises: `SystemExit` with non-zero status; captured output includes the exception class, message, and at least one backtrace line identifying the originating failure.
 2. The double returns false on the first call: non-zero status; output says no tasks executed.
-3. The double returns true twice, then false: no `SystemExit`; output says 2 tasks executed.
+3. The double returns true twice, then false: no `SystemExit`; output says 2 tasks executed. This is a simulated loop/counting contract only; it does not verify an EngineV2 execution API or prove that a task's internal operation succeeded.
 
 Run it and record that cases 1 and 2 fail against the unchanged Rake.
 
@@ -254,15 +255,18 @@ Confirming a command in an agent's own approval prompt counts as authorization o
 - [ ] Zero executed tasks exits non-zero with a clear message.
 - [ ] Neither failure path prints "Demonstrator Mission Complete!".
 - [ ] A run with a non-zero task count and no exception still exits 0 (shown with a test double).
-- [ ] The focused spec passes, and cases 1 and 2 were seen failing first.\n- [ ] Exception coverage verifies class, message, and backtrace; both failure cases verify the success banner is absent.
-- [ ] No execution path, engine method, or mission data was added or changed.\n- [ ] The successful-count test is explicitly documented as a test-double simulation, not evidence of a working EngineV2 execution contract.
+- [ ] The focused spec passes, and cases 1 and 2 were seen failing first.
+- [ ] Exception coverage verifies class, message, and backtrace; both failure cases verify the success banner is absent.
+- [ ] No execution path, engine method, or mission data was added or changed.
+- [ ] The successful-count test is explicitly documented as a test-double simulation, not evidence of a working EngineV2 execution contract.
 - [ ] Only the listed files changed.
 - [ ] The completion report does not claim the mission is executable.
 
 ## Stop Conditions — escalate to the owner immediately if
 
 - The loop, rescue or V2 method list differs from the description.
-- The spec cannot reach the loop without changing application code, other parts of the Rake, or local `data/`.\n- The documentation-index conflict requires a policy change or an edit to `docs/wiki/README.md`; stop and ask the owner rather than choosing one rule unilaterally.
+- The spec cannot reach the loop without changing application code, other parts of the Rake, or local `data/`.
+- The documentation-index conflict requires a policy change or an edit to `docs/wiki/README.md`; stop and ask the owner rather than choosing one rule unilaterally.
 - The fix needs any file not listed.
 - The same failure persists after two attempts.
 
