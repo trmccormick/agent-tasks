@@ -90,7 +90,7 @@ This task is in draft status and awaiting independent review and the human's fin
 
 See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
 
-## HUMAN DRAFT REVIEW CHECKLIST (before authorizing the final readiness check)
+## 📝 HUMAN DRAFT REVIEW CHECKLIST (before authorizing the final readiness check)
 
 Applies only while `status: draft`. This records the human's substantive review; it does not direct the human to move the file. The final checker performs the authorized promotion after the human sends the final-pass handoff.
 
@@ -105,13 +105,13 @@ After review agent has returned assessment:
 
 Once satisfied: Send the revised task to the designated final checker with `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`. That handoff authorizes promotion on PASS. Do not perform a separate manual move or require a second approval after PASS.
 
-## CRITICAL: Task Readiness Checklist (final repository verification before promotion; reconfirm before implementation dispatch)
+## 🔴 CRITICAL: Task Readiness Checklist (final repository verification before promotion; reconfirm before implementation dispatch)
 
 The checklist is completed by the designated final checker with repository access after the human's review and final-pass handoff, before the task moves out of drafts. The checker owns this verification record: do not leave a box unchecked merely because the author did not check it. Verify each item against direct evidence; correct safe in-scope defects and re-verify. Human authorization or reviewer GO does not itself prove an item passes. The human's handoff of the revised task for the final pass authorizes promotion if all checks pass; no second approval is required.
 
 - [ ] Agent Dispatch Interface section above is complete and accurate (no placeholders)
 - [ ] All Step 0-N instructions are clear and actionable (not vague)
-- [ ] A synthesis/evidence report template is provided only if this task's risk or workflow requires one; otherwise mark N/A
+- [ ] N/A — no pre-implementation synthesis/evidence report is required for this narrow correction; the task-specific closeout evidence is sufficient.
 - [ ] No unresolved placeholders remain in any included task-specific steps
 - [ ] All concrete paths claimed as existing files/directories are verified; investigation leads are labeled as unverified
 - [ ] Relevant architecture constraints are linked to the project wiki and any task-specific gotchas are concise
