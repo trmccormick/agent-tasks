@@ -2230,3 +2230,22 @@ The read-only Missions V2 authoring-schema research has now been completed. Grok
 8. Bus-routing reconciliation remains a separate evidence workstream, not an automatic prerequisite for profile/plan loading.
 
 No implementation task was promoted or dispatched by this addendum. No GalaxyGame application code, specs, wiki, mission JSON, ignored local data, or branches were changed.
+
+### 2026-12-28 — Player inventory ownership, docked craft capacity, and settlement storage intent
+
+**What happened**: Tracy supplied working game-economy intent separating player-owned inventory from settlement storage capacity. The intended model is that docking does not alter the player's book inventory, docked craft contribute storage capacity to settlement capacity checks, players may leave goods in base storage, market buy/sell orders consume settlement storage capacity, and players generally remain at bases while craft perform mostly automated missions, logistics, and transfers.
+
+**What I already checked**:
+- The live wiki has related but narrower material: logistics/market pages describe settlement markets and storage constraints; the skimmer page distinguishes tank capacity from inventory accounting in its craft-specific context.
+- No existing live wiki page states this general player-inventory / docked-craft / settlement-capacity relationship as one coherent gameplay rule.
+- Added the working intent to `docs/wiki/logistics/player_inventory_and_settlement_storage.md` and linked it from the wiki navigation.
+- No runtime inventory/docking code, mission JSON, manifests, or demonstrator files were inspected or changed in this documentation pass.
+
+**What needs a second opinion / follow-up**:
+1. In a later read-only implementation review, trace how player-owned amounts, craft inventory, docked-craft capacity, settlement storage, and market orders are represented and checked.
+2. Compare the actual behavior with the working intent above and record any mismatches without inventing APIs or transfer semantics.
+3. Keep exact attachment APIs, metering, and "arrived with" accounting open until supported by source and an owner decision.
+
+**Boundaries**: This is forgiving capacity math, not a finished fluid simulation or forced propellant merge into a player wallet. Do not infer physical tank merging, transfer behavior, or exact order-reservation mechanics. No P1/P2 manifest or tank-role rewrites, demonstrator changes, or runtime implementation are authorized by this entry.
+
+**Status**: OPEN — working intent is documented; implementation alignment and exact inventory/docking/market mechanics remain uninspected.
