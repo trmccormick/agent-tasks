@@ -33,9 +33,34 @@ The reviewer must:
 6. **Draft lifecycle:** the task remains in `tasks/backlog/drafts/` with `status: draft` throughout review. Reviewers do not promote, dispatch, or edit it.
 7. **Do not convert project-access limitations into defects.** A reviewer may flag a task assertion as requiring later validation, but must not request repository access or stop merely because it is unavailable.
 
+## Upload-limited transport: single-file combined review packet
+
+The standard package is two items: the populated prompt and the complete task draft. Some external reviewers have a small attachment/upload limit. When that makes two separate uploads inconvenient or impossible, use one **combined Markdown review packet** instead:
+
+1. Put the complete populated review prompt first.
+2. Follow it with a clearly marked delimiter and the complete task draft, without truncation or edits.
+3. Preserve the task's exact filename in the prompt and repeat it in the embedded-task heading.
+4. Keep the prompt's evidence boundary and reviewer instructions unchanged. The embedded task is the sole task under review.
+5. If later-round reconciliation is requested, include the prior finding summary and revision summary in the prompt text. Attach/include the actual prior report only when available and required; disclose when only a summarized handoff is available.
+6. Do not append unrelated tasks, repository snapshots, source files, or Git-aware review materials.
+
+Suggested structure:
+
+```markdown
+[COMPLETE POPULATED REVIEW PROMPT]
+
+---
+
+# ATTACHED TASK — [EXACT_TASK_FILENAME.md]
+
+[COMPLETE TASK DRAFT, VERBATIM]
+```
+
+This is a transport accommodation only. It does not change the review standards, required reviewer references, evidence boundary, independence rules, or authority limits. The reviewer must confirm that the embedded task's complete exact filename matches the prompt before reviewing.
+
 ## Optional ZIP transport
 
-A ZIP is not needed for the standard reviewer package. Send the populated prompt and complete task draft only; the reviewer's configured Project/Skill references supply the current template and guide.
+A ZIP is not needed for the standard reviewer package. Prefer the combined Markdown packet above when an upload-limited reviewer needs the prompt and task in one upload. Use ZIP only when multiple required files genuinely cannot be represented in that single Markdown packet; keep the package minimal and follow the same exact-filename and evidence-boundary rules.
 
 ## Coordinator pre-send checklist
 
