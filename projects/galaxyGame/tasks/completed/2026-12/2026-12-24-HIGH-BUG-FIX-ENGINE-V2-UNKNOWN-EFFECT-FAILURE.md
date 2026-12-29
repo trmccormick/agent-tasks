@@ -1,5 +1,5 @@
 ---
-status: backlog
+status: completed
 resume: false
 creator: "ChatGPT (planning)"
 priority: HIGH
@@ -315,3 +315,5 @@ These are planning instructions, not authorization to commit, push, switch share
 ## Handoff Summary
 
 HANDOFF SUMMARY: [files updated] | [structural changes] | [next action needed]
+
+Completion record 2026-12-29: commits 8239e5ae and c893ef0f, fast-forwarded into develop. Focused spec 24 examples, 0 failures; luna_settlement_integration_spec 4 examples, 0 failures. Grok: REVISE, then GO. Human authorized commit, push and merge.
