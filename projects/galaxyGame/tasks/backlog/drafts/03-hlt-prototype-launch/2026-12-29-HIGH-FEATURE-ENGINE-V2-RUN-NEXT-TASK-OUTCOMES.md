@@ -340,7 +340,7 @@ Set `CHANGE_SUMMARY` to the exact dated summary file created under `docs/changes
 ## Progress / Resume
 
 - **Done so far:** draft revised after Perplexity and Gemini reviews; owner approved the exact outcome Hash shape and no-effects failure result; Gemini Packet A re-review returned GO; Grok's independent Git-aware review inspected `develop` at `e33adfc365e4afa49c4ab44130caa4c718c9b400` and returned REVISE with four technical clarifications, now applied in this draft.
-- **Next step:** apply Grok's four technical corrections to the draft, then request a targeted independent Git-aware re-review against the same `develop` base. Keep the task in draft pending human review and the later authorized final readiness check.
+- **Next step:** request a targeted independent Git-aware re-review of the corrected draft against the same `develop` base. Keep the task in draft pending that review, human review, and the later authorized final readiness check.
 - **Last verified fact:** Grok's read-only review inspected GalaxyGame `develop` at `e33adfc365e4afa49c4ab44130caa4c718c9b400` and returned REVISE; see the attached review report for evidence and the four required corrections.
 - **Local-only commits:** none
 - **Owning session:** unassigned
