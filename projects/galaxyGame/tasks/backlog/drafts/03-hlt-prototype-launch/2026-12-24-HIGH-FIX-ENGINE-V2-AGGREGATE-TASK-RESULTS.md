@@ -49,7 +49,7 @@ Follow the applicable wiki guidance and any explicit owner-approved decisions re
 
 **Single objective**
 
-Make `execute_tasks` return a deterministic boolean aggregate that is false if any planned task fails and true only when all planned tasks succeed.
+Make `execute_tasks` return a truthful mission-task execution result that stops at the first failure, identifies the failed task and preserves its failure reason for the AI Manager. The Manager—not this aggregate helper—owns pausing the mission and scheduling a later retry of that same task.
 
 ## Git Branch Setup
 
@@ -79,14 +79,15 @@ The private `execute_tasks` iterates over `@task_plan`, prints each task result,
 
 **Implementation steps:**
 1. Inspect current `execute_tasks` and `execute_task` contracts, including the shape expected by the task-name logging expression. Keep the tests isolated from `plan_tasks` and mission-file loading; use executable task hashes in `@task_plan`, stub `execute_task`, and invoke the private method with `engine.send(:execute_tasks)` in the spec. Do not change its visibility.
-2. Track each task result and return false if any task returns false; return true only when all planned tasks return true.
-3. Preserve current task ordering and current continue-after-failure behavior; do not introduce stop-on-first-failure in this task.
-4. Ensure exceptions are not converted into success. Preserve existing exception propagation unless current documented contract explicitly requires wrapping.
-5. Inspect existing callers, documentation, and tests to establish the empty-plan contract. If no contract is established, stop and report the smallest owner decision needed; do not implement a guessed behavior. Once established, add focused tests for all-success, mixed success/failure, the established empty-plan behavior, and raised exception behavior.
-6. Run the focused EngineV2 spec.
+2. Execute tasks in declared order and stop immediately at the first failed task. Never execute later tasks in the same mission attempt after a failure.
+3. Return an outcome that distinguishes full success from failure and retains the failed task identity plus its available failure reason. Do not collapse a failure into a generic success/failure log line if the caller needs the reason to report it.
+4. Do not implement retry timing or mission resumption here. The AI Manager owns pausing the mission, reporting why, and retrying the same failed task later.
+5. Ensure exceptions are not converted into success. Preserve or expose the failure reason in the outcome according to the existing exception contract; stop if that contract needs an owner decision.
+6. Inspect existing callers, documentation, and tests to establish the empty-plan contract. If no contract is established, stop and report the smallest owner decision needed; do not implement a guessed behavior. Add focused tests for all-success, first-task failure, no later task after failure, failure-reason propagation, the established empty-plan behavior, and raised exception behavior.
+7. Run the focused EngineV2 spec.
 
 **Out of scope:**
-Mission-plan loading, phase/task reference resolution, parameter substitution, Rake exit status, changes to effect handlers, changes to task ordering, or adapting the current inline phase-metadata plan shape into executable tasks.
+Mission-plan loading, phase/task reference resolution, parameter substitution, Rake exit status, changes to effect handlers, changes to task ordering beyond stopping at first failure, retry scheduling, Manager lifecycle/runtime wiring, or adapting the current inline phase-metadata plan shape into executable tasks.
 
 ## Required verification
 
@@ -101,15 +102,17 @@ Do not start a second RSpec process if one is already running. Do not run the fu
 ## Acceptance criteria
 
 - [ ] For a plan containing valid executable task hashes, all-success execution returns true.
-- [ ] Any false task result makes the aggregate false.
+- [ ] The first failed task stops the current mission attempt; no later task executes.
+- [ ] The returned failure outcome identifies the failed task and exposes its available reason to the AI Manager.
 - [ ] Empty-plan behavior matches an existing documented contract or established caller expectation. If neither exists, stop and request an owner decision; do not choose a neutral result in this implementation task.
 - [ ] Exceptions are never reported as success.
-- [ ] Task execution order and continue/stop behavior remain unchanged.
+- [ ] Declared task order is preserved; execution stops at first failure.
+- [ ] Retry of the same task is owned by the AI Manager and is not implemented as an immediate loop in this helper.
 - [ ] Focused tests pass.
 
 ## Dependencies
 
-**Requires:** The unknown-effect fallback task should be completed first so unsupported actions return false. This task can be implemented independently of phase loading.  
+**Requires:** Unknown-effect handling must report unsupported effects as failures. This task also depends on the owner-approved failure/outcome contract. It remains separate from the AI Manager's one-task-at-a-time pause/retry lifecycle.  
 **Blocks:** Public `settle` integration and any caller that needs a truthful mission result.
 
 ## Stop conditions
