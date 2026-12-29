@@ -2231,6 +2231,16 @@ The read-only Missions V2 authoring-schema research has now been completed. Grok
 
 No implementation task was promoted or dispatched by this addendum. No GalaxyGame application code, specs, wiki, mission JSON, ignored local data, or branches were changed.
 
+**Addendum 2026-12-29 — unknown-effect correction verified; nil-action coverage deferred**
+
+The unknown-effect correction has now been implemented and integrated into GalaxyGame `develop` in commits `8239e5ae` (fallback behavior) and `c893ef0f` (diagnostic regression assertion/spec cleanup). The change is limited to the EngineV2 service and its focused spec. The focused command was run by Tracy from the GalaxyGame Docker environment and returned **24 examples, 0 failures**. Coverage includes an arbitrary unknown action, `add_to_inventory`, an omitted `action` key, a supported `deploy_unit` dispatch, and the unsupported-action diagnostic. The Active Storage `image_processing` warning appeared during startup but did not prevent the spec from passing.
+
+The implementation routes a present-but-`nil` action through the same unsupported-action fallback, but the spec does not explicitly exercise `{ 'action' => nil }`. This is a **deferred regression-coverage follow-up**, not an observed runtime defect. Add the explicit nil-action example during later direct work or the next related task; do not reopen or broaden the completed correction solely for this item.
+
+**Next EngineV2 work in drafts**: the existing `2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md` is the next focused implementation candidate. Current `execute_tasks` returns the value of `@task_plan.each` (the iterated collection), not a truthful aggregate execution outcome. Before promoting that draft, settle the empty-plan result from existing callers/documentation or obtain an explicit owner decision; the task must not guess. Preserve the draft's boundary: stop at the first failed task, expose the failed task and available reason, and leave pausing/reporting/retrying that same task to the AI Manager.
+
+**Owner-decision progress**: the distinction between `missions/tasks_v2/` (world-agnostic reusable task library) and `missions_v2/tasks/` (mission-facing task definitions) is now clarified by owner direction; whether legacy-library compatibility is required remains open. Unknown actions now fail explicitly in the implementation. The complete supported-action contract and the remaining profile/manifest/phase reference decisions still require owner review. The schema research report is now present at `summaries/2026-12-25-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md` and has Grok's research-deliverable GO; that GO does not approve the authoring policy or clear the data-first implementation gate.
+
 ### 2026-12-28 — Player inventory ownership, docked craft capacity, and settlement storage intent
 
 **What happened**: Tracy supplied working game-economy intent separating player-owned inventory from settlement storage capacity. The intended model is that docking does not alter the player's book inventory, docked craft contribute storage capacity to settlement capacity checks, players may leave goods in base storage, market buy/sell orders consume settlement storage capacity, and players generally remain at bases while craft perform mostly automated missions, logistics, and transfers.
