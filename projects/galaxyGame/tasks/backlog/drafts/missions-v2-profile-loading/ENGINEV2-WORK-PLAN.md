@@ -18,6 +18,27 @@ Consolidate the existing EngineV2 review and draft material into a small, depend
 
 This is a planning map, not an authorization to promote, activate, dispatch, edit GalaxyGame application code, change mission data, run tests/Rake, or integrate branches. The owner selects and approves each task separately. Keep at most one implementation task active at a time.
 
+## Owner decisions recorded from 2026-12-28 note
+
+These are owner decisions recorded for planning. The corresponding wiki wording is proposed separately and has not been added to the wiki. Tasks remain drafts until the wiki/design alignment and normal review gates are complete.
+
+1. When a mission task fails, the AI Manager pauses that mission, reports why, and retries the same task later. Later tasks must not run past the failed task.
+2. The AI Manager is responsible for running mission tasks. Players and the AI Manager will both build mission plans from reusable tasks; the runtime execution responsibility remains with the AI Manager.
+3. Correct the mission JSON first, then change code to read the cleaned data. Code and tests must follow the cleaned data; craft names must not be hard-coded as fallbacks.
+4. `missions/tasks_v2` is the unproven, world-agnostic reusable-task draft library. Only needed tasks are copied into `missions_v2/tasks` and tested there.
+5. Only parts that can be tested and confirmed move from the work branch into `develop`. Tracy does not merge at this stage; do not infer permission to merge, promote, or dispatch from a planning update.
+
+## Data-first gate — precedes code changes
+
+The local 2026-12-28 note reports that the demonstrator data has been cleaned in the local `data/` checkout, but those changes are not on GitHub and were not independently inspectable here. Before any EngineV2 code task:
+- Review the cleaned local profile, plan, manifest, phase, and task files against the schema research report and the current wiki.
+- Preserve the profile's `mission_plan_ref`, the manifest reference `manifests/hlt_prototype_manifest_v2.json`, and phase `task_ref` values as real task paths as recorded in the note; confirm the actual files and references in the local checkout before implementation.
+- Keep the Luna phase data unchanged unless separately selected and reviewed.
+- Treat the proposed done checks (`units_connected`, `status_flag`), `only_if_provided`, and `requires_flag` construction sequence as data-note proposals/changes to be checked against the schema report and current wiki, not as approved new design semantics.
+- Do not add code fallbacks for craft names or compensate for unclean data in the engine.
+
+The referenced schema report is not present at `projects/galaxyGame/summaries/2026-12-25-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md` on agent-tasks main (the fetch returned 404). The report must be recovered or its absence resolved before the schema gate can be treated as complete.
+
 ## Review-folder disposition
 
 | Existing review item | Disposition for EngineV2 planning |
@@ -43,7 +64,7 @@ These tasks address demonstrated defects in the current EngineV2 execution contr
 2. **Aggregate task execution results**  
    Existing task: `03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md`  
    Finding: `execute_tasks` iterates and reports task outcomes but does not currently return a reliable aggregate result.  
-   Scope: return a deterministic boolean for an already-populated list of executable task hashes; false if any task fails, true only if all succeed. Preserve current order and continue-after-failure behavior. Establish the empty-plan contract from existing callers/docs before choosing behavior.  
+   Scope: return a deterministic boolean for an already-populated list of executable task hashes; false if any task fails, true only if all succeed. Preserve declared order but stop at the first failed task. Do not execute later tasks after a failure; leave the failed task as the mission's retry point for the AI Manager. Establish the empty-plan contract from existing callers/docs before choosing behavior.  
    Dependency: complete/review the unknown-effect correction first so unsupported actions feed a false result into aggregation.  
    Readiness: **second implementation candidate**, after the first task is integrated and its interface is rechecked.
 
@@ -82,10 +103,10 @@ Single behavior: for one already-loaded phase document, resolve its task referen
 Dependency: ordered phase loader and approved task-reference/path contract.  
 Readiness: **blocked by Gate 2C and Gate 2A**.
 
-**Conditional item — Task parameter substitution**
+**Required item — Task parameter substitution**
 
 Existing task: `03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-GENERIC-TASK-PARAMETERS.md`  
-The draft identifies current `$target_body` substitution only inside `steps` and proposes recursive substitution across nested task values. Do not dispatch this automatically. First confirm that the selected mission's actual task definitions contain a live `$target_body` placeholder outside the already-supported location (or otherwise demonstrate the precise defect). If no current mission data needs the behavior, close/retire the draft as not applicable. If the data uses another placeholder or a different parameter map, stop for a separate contract decision rather than generalizing this task.
+The draft must be broadened beyond `$target_body`. The 2026-12-28 owner note reports live placeholders including `$unit`, `$satellite`, `$robot`, `$area`, and `$result_flag` in effects and preconditions. Treat parameter substitution as required, not conditional. Resolve the explicit binding source for each placeholder from the cleaned mission data and approved schema; do not invent a parameter map or substitute craft names as fallbacks. Substitution must cover all supported task-definition string values, including preconditions, steps, effects, and done/completion checks, recursively through nested hashes and arrays. Missing required values must be surfaced rather than guessed. The local data evidence is owner-reported and not available in the GitHub snapshot, so the exact binding contract remains an evidence gate.
 
 **Group 2 test boundary:** each loader gets focused examples using controlled fixture files or temporary directories that match the approved contract. Cover successful resolution, declared order, and missing/malformed references at that loader's own boundary. Keep the profile, phase, and task loaders separate; do not combine them into one large loader rewrite. Tests should prove the selected path roots and should not rely on ignored local mission files as the only fixture.
 
@@ -105,6 +126,14 @@ Dependencies:
 Readiness: **blocked by implementation prerequisites and the explicit architecture decision**. Do not use this task to decide architecture or to turn the HLT bootstrap Rake into the permanent operating loop.
 
 **Integration test target:** one selected, supported mission should pass through the public entry point, load the expected ordered definitions, execute only supported effects, and report truthful aggregate success/failure. A test must verify an observable persisted domain outcome where the selected operation has one; a log line or task-registration result is not proof of operation. Keep domain-specific effect-handler implementation as separately scoped work if a selected mission requires unsupported effects.
+
+## Missing focused drafts identified by the 2026-12-28 note — do not create yet
+
+The following work is not covered by a focused draft in the reviewed package. This is an inventory only; no task files are authorized or created here.
+
+- Prerequisite evaluation and task done/completion checks, including the reported `units_connected` and `status_flag` checks.
+- Missing effect handlers: `release_satellite`, `install_module`, `survey_area`, `work_area`, and `set_status_flag`. Each handler needs its own data/evidence review and bounded scope; the list does not approve implementation.
+- One-task-at-a-time AI Manager execution with pause, failure-reason reporting, and retry of the same task. This is distinct from merely aggregating a batch result.
 
 ## Related but separate work — do not merge into the three groups
 
@@ -134,11 +163,11 @@ A task that discovers a separate defect records it for review; it does not absor
 
 ## Immediate planning disposition
 
-1. Review and confirm the Qwen schema report is present in the current agent-tasks checkout; owner reviews the six decisions.
-2. Prepare the unknown-effect task for independent review/readiness as the first small implementation candidate.
-3. Keep aggregate-results as the next small candidate, dependent on the unknown-effect behavior.
+1. Recover/review the missing Qwen schema report and compare it with the cleaned local mission data; resolve the data/schema contract before code changes.
+2. Complete the data-first corrections and owner-approved schema alignment before preparing any code task. Then re-evaluate unknown-effect handling against the cleaned task data.
+3. Replace continue-after-failure with stop-on-first-failure and preserve the failure reason/retry point; keep the task blocked until the result contract is aligned with the wiki.
 4. Hold profile/plan loader until the owner contract decision is recorded.
 5. Reconcile the ordered-phase and phase-task drafts to the approved contract and integrated upstream interfaces before promoting either.
-6. Keep parameter substitution conditional; keep public `settle` blocked by the architecture decision and completed prerequisites.
+6. Treat parameter substitution as required for the placeholders in the owner note; resolve their binding contract from cleaned data before implementation. Keep public `settle` blocked until the AI Manager caller boundary and all prerequisites are aligned.
 
 **No GalaxyGame application code, specs, mission JSON, wiki, Rake tasks, or branches are changed or authorized by this planning document.**
