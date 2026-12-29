@@ -11,6 +11,11 @@ local_worker_safe: true
 
 ## 🔴 Agent Dispatch Interface (Required — copy this EXACTLY to send to agent)
 
+**This section is MANDATORY and NON-NEGOTIABLE. Do not edit, abbreviate, paraphrase, or summarize.**
+Agents receive this exact text as the startup contract. Every word matters.
+
+**Path convention:** `<agent-tasks>` is the literal shorthand for `~/Documents/git/agent-tasks` on all three MacBooks. Do not substitute a username-specific absolute path or replace the tilde with `/Users/...`. Verify the checkout exists before dispatch; if absent, stop and report the exact expected path. Fill `GalaxyGame`, `galaxyGame`, `drafts/03-hlt-prototype-launch` and `2026-12-29-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-HONEST-EXECUTION-FAILURE` when drafting the task. Use `current` as the default `drafts/03-hlt-prototype-launch`; use the exact existing workstream/phase folder only when its README defines the sequence. Preserve any documented project-specific layout. At dispatch, make only those bracketed task/project substitutions. Change nothing else.
+
 ```
 You are **Implementation Agent**.
 
@@ -67,6 +72,11 @@ IF A SYNTHESIS/HANDOFF REPORT IS REQUIRED BY THIS TASK: Save it as a Markdown fi
 
 Closeout: follow SESSION_CLOSEOUT.md only.
 ```
+
+**IMPORTANT: Do not modify or abbreviate the text above.**
+Copy it exactly as-is when dispatching this task to an agent.
+This is the startup contract — every element is required.
+
 
 
 ## 🟡 DRAFT STATUS NOTE (for tasks in tasks/backlog/drafts/)
@@ -170,8 +180,8 @@ Read from `develop` at `c893ef0f` on 2026-12-29 (not run):
 | `galaxy_game/lib/tasks/missions_v2_demonstrator.rake` | edit | Step 10 execution loop and its rescue only |
 | `galaxy_game/spec/lib/tasks/missions_v2_demonstrator_rake_spec.rb` | create | Focused coverage of the three outcomes |
 | `docs/changes/2026-12-29-demonstrator-execution-failure-reporting.md` | create | Engineering-history summary |
-| `docs/changes/README.md` | create/update | Index the summary |
-| `galaxy_game/app/services/ai_manager/task_execution_engine_v2.rb` | read only | Confirm the method is absent |
+| `docs/changes/README.md` | create | Create the engineering-history index with the summary entry |
+| `galaxy_game/app/services/ai_manager/task_execution_engine_v2.rb` | read only | Confirm the method is absent |\n| `docs/wiki/README.md` | read only | Identify the repository's documentation-index restriction; do not edit pending owner resolution of the conflicting indexing rules |
 
 Out of scope: EngineV2, the old engine, mission data, other rescue blocks in the Rake, the finite bootstrap, AI Manager integration, and counting individual task failures when a loop ends early after at least one task.
 
@@ -203,7 +213,7 @@ From the GalaxyGame repository root, with no other RSpec process running:
 docker exec web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec spec/lib/tasks/missions_v2_demonstrator_rake_spec.rb'
 ```
 
-Expected: 0 failures. Then write the `docs/changes/` summary. Do not edit `docs/wiki/README.md`: its no-outbound-links rule conflicts with the template's index instruction, so record that in the completion report. No full suite.
+Expected: 0 failures. Then write the `docs/changes/` summary and create `docs/changes/README.md` with an entry for it. **Do not edit `docs/wiki/README.md` in this task.** The task template and `rules/CHANGE_LOG.md` require the wiki index to link to the changes index, while the GalaxyGame wiki README explicitly prohibits links out of the wiki. This is a genuine policy conflict, not permission to bypass either rule. Record the conflict in the completion report and leave its resolution to the project owner. No full suite.
 
 ## 🔴 REVIEW GATE — STOP BEFORE COMMITTING (MANDATORY)
 
@@ -244,15 +254,15 @@ Confirming a command in an agent's own approval prompt counts as authorization o
 - [ ] Zero executed tasks exits non-zero with a clear message.
 - [ ] Neither failure path prints "Demonstrator Mission Complete!".
 - [ ] A run with a non-zero task count and no exception still exits 0 (shown with a test double).
-- [ ] The focused spec passes, and cases 1 and 2 were seen failing first.
-- [ ] No execution path, engine method, or mission data was added or changed.
+- [ ] The focused spec passes, and cases 1 and 2 were seen failing first.\n- [ ] Exception coverage verifies class, message, and backtrace; both failure cases verify the success banner is absent.
+- [ ] No execution path, engine method, or mission data was added or changed.\n- [ ] The successful-count test is explicitly documented as a test-double simulation, not evidence of a working EngineV2 execution contract.
 - [ ] Only the listed files changed.
 - [ ] The completion report does not claim the mission is executable.
 
 ## Stop Conditions — escalate to the owner immediately if
 
 - The loop, rescue or V2 method list differs from the description.
-- The spec cannot reach the loop without changing application code, other parts of the Rake, or local `data/`.
+- The spec cannot reach the loop without changing application code, other parts of the Rake, or local `data/`.\n- The documentation-index conflict requires a policy change or an edit to `docs/wiki/README.md`; stop and ask the owner rather than choosing one rule unilaterally.
 - The fix needs any file not listed.
 - The same failure persists after two attempts.
 
