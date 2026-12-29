@@ -14,7 +14,7 @@ If a draft assumption conflicts with the wiki or an owner-approved decision, sto
 
 ## Purpose
 
-Consolidate the existing EngineV2 review and draft material into a data-first, dependency-ordered work queue. First reconcile the cleaned mission JSON and approved authoring contract; then make code and tests follow that data. Only after that gate should focused execution, parameter, loading, and public-entry tasks proceed. Each implementation task must remain independently testable and small enough for one Qwen session.
+Consolidate the existing EngineV2 review and draft material into a dependency-ordered work queue. The narrow unknown-effect fallback correction is independent of mission data and schema research and can be the first implementation candidate. All data-dependent parameter, loading, and public-entry work must wait until cleaned mission JSON and the approved authoring contract are reconciled. Each implementation task must remain independently testable and small enough for one Qwen session.
 
 This is a planning map, not an authorization to promote, activate, dispatch, edit GalaxyGame application code, change mission data, run tests/Rake, or integrate branches. The owner selects and approves each task separately. Keep at most one implementation task active at a time.
 
@@ -28,9 +28,9 @@ These are owner decisions recorded for planning. The corresponding wiki wording 
 4. `missions/tasks_v2` is the unproven, world-agnostic reusable-task draft library. Only needed tasks are copied into `missions_v2/tasks` and tested there.
 5. Only parts that can be tested and confirmed move from the work branch into `develop`. Tracy does not merge at this stage; do not infer permission to merge, promote, or dispatch from a planning update.
 
-## Data-first gate — precedes code changes
+## Data-first gate — precedes data-dependent code changes
 
-The local 2026-12-28 note reports that the demonstrator data has been cleaned in the local `data/` checkout, but those changes are not on GitHub and were not independently inspectable here. Before any EngineV2 code task:
+The local 2026-12-28 note reports that the demonstrator data has been cleaned in the local `data/` checkout, but those changes are not on GitHub and were not independently inspectable here. Before any EngineV2 code task that reads, resolves, substitutes, or executes the cleaned mission-definition data:
 - Review the cleaned local profile, plan, manifest, phase, and task files against the schema research report and the current wiki.
 - Preserve the profile's `mission_plan_ref`, the manifest reference `manifests/hlt_prototype_manifest_v2.json`, and phase `task_ref` values as real task paths as recorded in the note; confirm the actual files and references in the local checkout before implementation.
 - Keep the Luna phase data unchanged unless separately selected and reviewed.
@@ -51,22 +51,22 @@ The referenced schema report is not present at `projects/galaxyGame/summaries/20
 
 ## Work groups and order
 
-### Group 1 — Data/schema gate, then execution integrity
+### Group 1 — Independent execution-integrity correction
 
-The cleaned mission data and approved authoring contract are prerequisites to code changes. The local data reported in the 2026-12-28 note is not present in the GitHub snapshot, and the referenced schema report could not be fetched from agent-tasks main. Recover those inputs and reconcile them before preparing implementation. The two execution-integrity drafts remain separate code changes, but they are no longer treated as independent of the data/schema gate.
+The unknown-effect fallback fix is a narrow, independently demonstrated correctness defect in `execute_effect`. It changes only the fallback result and message, adds focused regression coverage, and does not read mission JSON, resolve schema references, or depend on the missing schema report. It can proceed as the first implementation candidate after its normal branch/base-SHA and focused-test readiness checks. The data/schema gate remains mandatory before data-dependent execution, parameterization, and loading work.
 
 1. **Unknown effects must fail**  
    Existing task: `03-hlt-prototype-launch/2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md`  
    Finding: the unknown-action fallback in `execute_effect` logs that the action is skipped and returns `true`, allowing an unsupported operation to be represented as successful.  
    Scope: change only the fallback result/message and add focused regression coverage. Do not implement missing handlers such as `add_to_inventory`, `set_status_flag`, or `gate_open`. Those actions should remain explicit failures until separately designed and implemented.  
-   Readiness: **held behind the data/schema gate** and subsequent review of the cleaned task set; no task is selected for dispatch here.
+   Readiness: **recommended first implementation candidate**. It is independent of the cleaned mission data and missing schema report; still requires normal independent draft review, current-code/base-SHA verification, and explicit owner dispatch.
 
 2. **Aggregate task execution results**  
    Existing task: `03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md`  
    Finding: `execute_tasks` iterates and reports task outcomes but does not currently return a reliable aggregate result.  
    Scope: return a deterministic boolean for an already-populated list of executable task hashes; false if any task fails, true only if all succeed. Preserve declared order but stop at the first failed task. Do not execute later tasks after a failure; leave the failed task as the mission's retry point for the AI Manager. Establish the empty-plan contract from existing callers/docs before choosing behavior.  
    Dependency: complete/review the unknown-effect correction first so unsupported actions feed a false result into aggregation.  
-   Readiness: **held behind the data/schema gate** and the unknown-effect failure contract; revise this draft's stop-on-first-failure outcome before any review for promotion.
+   Readiness: **later**. It depends on the unknown-effect failure contract and needs its stop-on-first-failure outcome reconciled; it is not blocked by the data gate in principle, but it should follow the first narrow correction.
 
 **Group 1 test boundary:** use the existing focused EngineV2 spec. Tests must exercise the actual fallback and aggregate return contract, not just assert log output. Keep task hashes valid and isolate execution dependencies with focused doubles where appropriate. Do not run mission Rake or the full RSpec suite for these slices.
 
@@ -163,9 +163,9 @@ A task that discovers a separate defect records it for review; it does not absor
 
 ## Immediate planning disposition
 
-1. Recover/review the missing Qwen schema report and compare it with the cleaned local mission data; resolve the data/schema contract before code changes.
-2. Complete the data-first corrections and owner-approved schema alignment before preparing any code task. Then re-evaluate unknown-effect handling against the cleaned task data.
-3. Replace continue-after-failure with stop-on-first-failure and preserve the failure reason/retry point; keep the task blocked until the result contract is aligned with the wiki.
+1. Recommend the unknown-effect fallback correction as the first implementation task; it is independent of mission JSON and schema research.
+2. Recover/review the missing Qwen schema report and compare it with the cleaned local mission data; resolve the data/schema contract before any data-dependent loader, parameterization, or public execution work.
+3. After the first correction, reconcile stop-on-first-failure and failure-reason propagation in the aggregate-results draft; the AI Manager pause/report/retry lifecycle remains a separate missing task and design alignment.
 4. Hold profile/plan loader until the owner contract decision is recorded.
 5. Reconcile the ordered-phase and phase-task drafts to the approved contract and integrated upstream interfaces before promoting either.
 6. Treat parameter substitution as required for the placeholders in the owner note; resolve their binding contract from cleaned data before implementation. Keep public `settle` blocked until the AI Manager caller boundary and all prerequisites are aligned.
