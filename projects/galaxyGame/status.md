@@ -1,13 +1,15 @@
 # Galaxy Game — Project Status & Task Tracking
-**Last Updated:** 2026-12-29 — EngineV2 unknown-effect task approved and promoted to current backlog; RSpec stabilization and other workstream notes below remain historical unless refreshed.
+**Last Updated:** 2026-12-29 — EngineV2 unknown-effect correction integrated on `develop`; focused spec passed (24 examples, 0 failures); aggregate-results draft is the next execution-integrity candidate, subject to the empty-plan owner decision.
 
 > **NOTE**: Session narrative belongs in handoff docs, not here. This file is a fast snapshot only. Historical investigations below are not current task assignments; verify their relevance before acting.
 
 ## Current state — 2026-12-29
 
-- `2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md` is approved in `tasks/backlog/current/` with `status: backlog`, following Perplexity REVISE, Gemini GO, Grok Git-aware GO, and the human-authorized final readiness/promotion pass.
-- The task records `develop` base SHA `b74315a8b1dddeb8cb98e37108d2752a9042d2b4`; reconfirm the branch tip at dispatch. The task is **not dispatched** and no implementation branch has been created.
-- No GalaxyGame application code, specs, mission data, wiki pages, branches, tests, or Rake tasks were changed or run during review/promotion.
+- `2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md` is in `tasks/completed/2026-12/`. Claude/Qwen implementation commits `8239e5ae` and `c893ef0f` are integrated into GalaxyGame `develop`; the change is limited to the EngineV2 service and focused spec.
+- Tracy ran the documented focused EngineV2 spec command: **24 examples, 0 failures**. The Active Storage `image_processing` warning did not prevent the test from passing.
+- Deferred coverage follow-up: add an explicit `{ 'action' => nil }` example. The implementation handles nil through the unsupported-action fallback; this is a test-coverage gap, not an observed runtime defect. See `NEEDS_REVIEW.md`.
+- Next EngineV2 candidate: `tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md`. It remains a draft; the empty-plan outcome must be established from callers/docs or decided by the owner before promotion.
+- The Missions V2 authoring-schema report is present at `summaries/2026-12-25-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md` and has independent research GO. The six authoring/compatibility decisions remain in `NEEDS_REVIEW.md`; the report does not itself approve the schema or clear the data-first gate.
 
 
 
