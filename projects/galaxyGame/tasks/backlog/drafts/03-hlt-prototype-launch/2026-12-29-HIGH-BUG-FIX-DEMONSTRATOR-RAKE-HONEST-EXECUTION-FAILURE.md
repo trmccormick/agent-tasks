@@ -161,7 +161,7 @@ After review agent has returned assessment:
 
 ## Problem Statement
 
-Read from `develop` at `c893ef0f` on 2026-12-29 (not run):
+DRAFTER-REPORTED from reading `develop` at `c893ef0f` on 2026-12-29; not independently re-verified in this draft and not run:
 
 **Current behavior**: the execution loop calls `engine.send(:execute_next_task)` inside `rescue => e`. The rescue prints "Task execution note", says it is continuing, and the task goes on to print the status report and "Demonstrator Mission Complete!". A run that executes zero tasks exits 0.
 
@@ -180,8 +180,7 @@ Read from `develop` at `c893ef0f` on 2026-12-29 (not run):
 | `galaxy_game/lib/tasks/missions_v2_demonstrator.rake` | edit | Step 10 execution loop and its rescue only |
 | `galaxy_game/spec/lib/tasks/missions_v2_demonstrator_rake_spec.rb` | create | Focused coverage of the three outcomes |
 | `docs/changes/YYYY-MM-DD-demonstrator-execution-failure-reporting.md` | create | Engineering-history summary; replace the date with the actual completion date, not the task creation date |
-| `docs/changes/README.md` | create | Create the engineering-history index with the summary entry |
-| `docs/wiki/README.md` | edit | Index the internal `docs/changes/README.md` documentation page |
+| `docs/changes/README.md` | create if absent; otherwise append | Create or append the engineering-history index entry |
 | `galaxy_game/app/services/ai_manager/task_execution_engine_v2.rb` | read only | Confirm the method is absent |
 
 Out of scope: EngineV2, the old engine, mission data, other rescue blocks in the Rake, the finite bootstrap, AI Manager integration, and counting individual task failures when a loop ends early after at least one task.
@@ -198,11 +197,11 @@ Confirm the loop and rescue are as described and that V2 still lacks `execute_ne
 
 ### Step 2 — Write the spec first
 Load the Rake tasks, re-enable the task between examples, and cover:
-1. The engine double raises on its first call: `SystemExit` with non-zero status; captured output includes the exception class, message, and at least one backtrace line identifying the originating failure. Also cover an exception after one successful iteration and require non-zero exit there too.
+1. The engine double raises on its first call: `SystemExit` with exact exit status 1; captured stderr includes the exception class, message, and at least one backtrace line identifying the originating failure. Also cover an exception after one successful iteration and require non-zero exit there too.
 2. The double returns false on the first call: non-zero status; output says no tasks executed.
 3. The double returns true twice, then false: no `SystemExit`; output says 2 tasks executed. This is a simulated loop/counting contract only; it does not verify an EngineV2 execution API or prove that a task's internal operation succeeded.
 
-Run it and record that cases 1 and 2 fail against the unchanged Rake.
+Isolate setup before invoking the Rake task: stub/double settlement-creation and other setup collaborators so no real persisted game records are created. If any setup collaborator cannot safely be doubled, wrap the example in a transaction guaranteed to roll back even when the task raises `SystemExit`, and assert no writes survive the example. Do not rely on the test framework's default transaction without verifying the task's execution boundary. Run it and record that cases 1 and 2 fail against the unchanged Rake.
 
 ### Step 3 — Change the loop
 Make the smallest edit that gives the expected behavior above.
@@ -214,7 +213,7 @@ From the GalaxyGame repository root, with no other RSpec process running:
 docker exec web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec spec/lib/tasks/missions_v2_demonstrator_rake_spec.rb'
 ```
 
-Expected: 0 failures. Then create the dated `docs/changes/` summary, using the actual completion date in its filename (not the task's creation date). Create `docs/changes/README.md` and index the summary there. Update `docs/wiki/README.md` to link to the internal `docs/changes/README.md` page. This is an in-repository documentation link and is permitted: `rules/WIKI.md` prohibits the GalaxyGame wiki from linking to or referencing the separate `agent-tasks` repository, not from linking to GalaxyGame's own documentation. No full suite.
+Expected: 0 failures. Confirm setup isolation prevents persisted writes even on `SystemExit`; capture stdout and stderr separately and assert failure diagnostics are on stderr with exact exit status 1. Then create the dated `docs/changes/` summary, using the actual completion date in its filename (not the task's creation date). This Rake task is designated to create `docs/changes/README.md` first if absent, or append the summary entry if it already exists. Do not overwrite existing index content. Do not edit `docs/wiki/README.md` or add a link from the wiki to `docs/changes/README.md`: GalaxyGame's current wiki index explicitly says “No links out of the wiki” and its standards say not to edit files outside `docs/wiki/`. No full suite.
 
 ## 🔴 REVIEW GATE — STOP BEFORE COMMITTING (MANDATORY)
 
@@ -251,19 +250,23 @@ Confirming a command in an agent's own approval prompt counts as authorization o
 
 ## Acceptance Criteria
 
-- [ ] An exception during task execution exits non-zero and its class, message and backtrace are printed, both before any task runs and after one successful iteration.
+- [ ] An exception during task execution exits with status 1 and its class, message and backtrace are printed to stderr, both before any task runs and after one successful iteration.
 - [ ] Zero executed tasks exits non-zero with a clear message.
 - [ ] Neither failure path prints "Demonstrator Mission Complete!".
 - [ ] A run with a non-zero task count and no exception still exits 0 (shown with a test double).
 - [ ] The focused spec passes, and cases 1 and 2 were seen failing first.
-- [ ] Exception coverage verifies class, message, and backtrace; both failure cases verify the success banner is absent.
+- [ ] Spec setup is isolated with doubles or a guaranteed rollback boundary; no persisted writes survive the example, including examples that raise `SystemExit`.
+- [ ] Exception coverage verifies stderr class, message, backtrace, and exact exit status 1; both failure cases verify the success banner is absent.
 - [ ] No execution path, engine method, or mission data was added or changed.
 - [ ] The successful-count test is explicitly documented as a test-double simulation, not evidence of a working EngineV2 execution contract.
 - [ ] Only the listed files changed.
 - [ ] The completion report does not claim the mission is executable.
-- [ ] The dated engineering-history summary uses the actual completion date and is indexed from both `docs/changes/README.md` and `docs/wiki/README.md`.
+- [ ] The dated engineering-history summary uses the actual completion date and is indexed in `docs/changes/README.md` only; `docs/wiki/README.md` is not edited.
 
 ## Stop Conditions — escalate to the owner immediately if
+
+- Settlement/setup collaborators cannot be isolated and no reliable rollback boundary can be demonstrated; do not run the Rake task or allow persisted test data to escape.
+- The checked-out wiki documentation policy differs from the verified no-outbound-links rule; do not edit the wiki index and report the discrepancy.
 
 - The loop, rescue or V2 method list differs from the description.
 - The spec cannot reach the loop without changing application code, other parts of the Rake, or local `data/`.
@@ -275,7 +278,7 @@ Confirming a command in an agent's own approval prompt counts as authorization o
 No commit or push without the Review Gate conditions. Stage explicit paths only:
 
 ```bash
-git add galaxy_game/lib/tasks/missions_v2_demonstrator.rake galaxy_game/spec/lib/tasks/missions_v2_demonstrator_rake_spec.rb docs/changes/2026-12-29-demonstrator-execution-failure-reporting.md docs/changes/README.md
+git add galaxy_game/lib/tasks/missions_v2_demonstrator.rake galaxy_game/spec/lib/tasks/missions_v2_demonstrator_rake_spec.rb docs/changes/README.md "$CHANGE_SUMMARY"
 git commit -m "fix: demonstrator rake fails when no mission tasks run"
 ```
 
@@ -283,7 +286,9 @@ Push needs a separate authorization. Move the task to `completed/` with `git mv`
 
 ## Documentation
 
-- [ ] `docs/changes/` summary and index, as listed above
+- [ ] Create the dated `docs/changes/` summary and create `docs/changes/README.md` if absent; otherwise append without replacing existing entries.
+- [ ] Do not edit `docs/wiki/README.md` or add a link out of the wiki.
+- [ ] If the checked-out documentation policy differs from the verified `main` copy, record the evidence and stop if resolving it requires a policy decision.
 
 ## Dependencies
 
@@ -293,11 +298,22 @@ Push needs a separate authorization. Move the task to `completed/` with `git mv`
 
 ## Git Branch Setup
 
-- **Base branch**: `develop`
-- **Starting SHA**: `c893ef0f` as read while drafting; the final checker records the verified tip
-- **Task branch**: `fix/demonstrator-execution-failure-reporting`
-- **Integration target**: `develop`, after independent review and explicit human approval
-- Promotion to `main` is a separate decision.
+- **Repository**: GalaxyGame application repository (`trmccormick/galaxyGame`), not `agent-tasks`.
+- **Base branch**: `develop`.
+- **Starting SHA**: `c893ef0f` is drafter-reported only; record the actual `origin/develop` tip used.
+- **Task branch to create**: `fix/demonstrator-execution-failure-reporting`.
+- From the GalaxyGame repository root, create it from the updated `develop` branch:
+
+  ```bash
+  git fetch origin
+  git switch develop
+  git pull --ff-only origin develop
+  git switch -c fix/demonstrator-execution-failure-reporting
+  ```
+
+- First check whether the task branch already exists locally or on `origin`. If it exists, do not recreate, reset, or overwrite it; inspect its base/worktree and stop for owner guidance if it is not the intended branch.
+- Record the resulting branch and exact base commit in the handoff.
+- **Integration target**: `develop`, after independent review and explicit human approval. Promotion to `main` is a separate decision.
 
 ## Workstream / Phase Context
 
@@ -325,7 +341,8 @@ Push needs a separate authorization. Move the task to `completed/` with `git mv`
 
 **Completed by**:
 **Completion date**:
-**Final test result**:
+**Final test result and exact exit-code assertions**:
+**Spec isolation / no-persisted-write evidence**:
 **Evidence basis:**
 
 ### What was changed
