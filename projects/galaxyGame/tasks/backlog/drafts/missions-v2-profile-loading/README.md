@@ -4,21 +4,11 @@
 
 ## Purpose
 
-Recent V2 mission work exposed a mismatch between the intended file-based mission structure, the profile/template guidance, and what TaskExecutionEngineV2 currently loads. The prepared Luna mission Rake demonstrates parts of the file-resolution flow, but also contains mission-specific setup and hardcoded behavior that must not become generic engine behavior.
+This folder coordinates the focused EngineV2 mission-definition loading work and its dependencies. It is a planning index, not the authority for mission architecture, authoring rules, or runtime intent.
 
-This workstream establishes the mission-definition contract and loading boundary for the prepared mission set and its execution callers. It does not implement Manager strategy/runtime wiring, task-effect handlers, or turn the Luna Rake into a permanent operating model. The shared `missions/tasks_v2` definitions are intended for both player-initiated and AI Manager-initiated operations; this package concerns how prepared missions reference/load their definitions, not a Manager-only task library.
+The GalaxyGame wiki owns the durable design. Implementation tasks must follow the applicable wiki guidance and any explicit owner-approved decisions recorded there. This README only tracks the workstream's evidence, unresolved decisions, draft locations, sequencing, and coordination. If research exposes a design gap, resolve the design in the wiki first; then update affected task links and acceptance criteria. Do not establish a competing contract here or in an implementation task.
 
-## Intended structure to confirm
-
-The expected separation below is a working hypothesis, not an approved schema. Verify it against current local templates, fixtures, code, tests, validators, and the active wiki:
-
-- **Profile:** mission identity, objective, target/context, constraints, and supported references to plan/manifest.
-- **Mission plan:** phase organization/order and references to phase definitions.
-- **Phase:** bounded stage, reusable task references, and phase-level conditions/dependencies.
-- **Manifest:** supported hardware/resources/capabilities and other execution inputs under the established contract.
-- **Task:** reusable operation definition; mission-specific choices/configuration should be supplied through supported inputs rather than near-duplicate task definitions.
-
-The expected profile layout is one JSON file directly under `missions_v2/profiles/`; confirm this against the producing checkout and current code. Classify older inline phases as legacy compatibility, an alternative, or unsupported using code and tests. Do not commit raw JSON or overwrite ignored/uncommitted local files.
+This workstream does not authorize Manager strategy/runtime wiring, new task-effect handlers, mission-data edits, or conversion of the Luna Rake into a permanent operating model. Shared reusable task definitions are intended to support both player-initiated and AI Manager-initiated operations; consult the wiki for the system's design and boundaries.
 
 ## Work sequence and dependencies
 
@@ -75,6 +65,15 @@ Keep code tasks small enough for Qwen and the owner to complete and verify incre
 - `galaxy_game/config/initializers/game_data_paths.rb`
 - `galaxy_game/lib/tasks/luna_mission.rake`
 - Current local `data/json-data/missions_v2/` templates, profiles, mission plans, manifests, phases, and tasks; these may be gitignored and must be inspected in the actual checkout.
+
+## Design authority
+
+The following GalaxyGame wiki pages are authoritative for system intent and design. Read the relevant sections before reviewing or dispatching a task:
+
+- [Mission Profiles, Tasks, and Execution](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/ui/07_mission_profiles_tasks_and_execution.md) — mission/profile/task concepts, execution lifecycle, shared Player/AI Manager boundary, operational visibility, and authoring/UI intent.
+- [AI Manager service](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/services/ai_manager.md) — AI Manager responsibilities, EngineV2's intended execution role, domain-operation evidence, Luna/HLT sequencing, and implementation boundaries.
+
+If the wiki and a draft disagree, do not treat the draft as an alternate design authority. Identify the discrepancy, resolve it through an owner-approved wiki change, and then reconcile the affected draft. The research report is evidence for owner decisions, not an approved design contract by itself.
 
 ## Completion
 
