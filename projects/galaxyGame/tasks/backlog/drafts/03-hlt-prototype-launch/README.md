@@ -300,6 +300,12 @@ These purposes may be separate Rake tasks or clearly separated commands/options 
 Integration tests remain the accelerated verification layer: focused automated tests exercise current code paths and assert contracts, failures, and persisted effects without requiring long simulation runs. Rake makes it convenient to prepare a representative world and observe the real game loop; it is not the test oracle. Both may use the same JSON inputs and supported factories, but keep their responsibilities and outputs distinct.
 
 
+## Research and implementation workflow
+
+Most read-only investigation for this workstream should be assigned as a direct agent prompt, not created as a formal task file and routed through implementation-task review. Keep the prompt lightweight: name the exact question and checkout/source boundary, identify the evidence to inspect, state what must not be changed or run, and give a report destination when a durable report is useful. Do not impose implementation branch setup, focused test commands, or code acceptance criteria on research-only work.
+
+Use formal reviewed task files for code-changing work. Split implementation into small, independently testable behaviors rather than assigning a broad demonstrator or EngineV2 completion task. In particular, keep finite bootstrap, EngineV2 loading, effect execution, aggregate results, Manager handoff, and Manager-owned operations as separate responsibilities. A task should not combine these merely because they contribute to the same end-to-end demonstration.
+
 ## Demonstrator validation task set
 
 The focused test and Rake planning tasks are now organized in [demonstrator-validation](bootstrap-and-manager-handoff/demonstrator-validation/README.md). This package covers distinct validation modes: read-only profile/manifest preflight; asset/scenario preparation; finite HLT transit and settlement handoff; one AI Manager-owned first operation; bounded real game-loop exercise; accelerated integration-test modernization; and comparison of approved scenario variants. These remain drafts, not active implementation assignments. The Rake workflows prepare/advance/inspect scenarios; integration tests independently and quickly verify application contracts and persisted effects.
