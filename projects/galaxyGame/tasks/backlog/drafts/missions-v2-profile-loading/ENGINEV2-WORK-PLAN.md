@@ -14,7 +14,7 @@ If a draft assumption conflicts with the wiki or an owner-approved decision, sto
 
 ## Purpose
 
-Consolidate the existing EngineV2 review and draft material into a small, dependency-ordered work queue. The target is to correct demonstrated execution-integrity defects, load the approved V2 mission-definition chain, and only then connect the public execution entry point. Each implementation task must remain independently testable and small enough for one Qwen session.
+Consolidate the existing EngineV2 review and draft material into a data-first, dependency-ordered work queue. First reconcile the cleaned mission JSON and approved authoring contract; then make code and tests follow that data. Only after that gate should focused execution, parameter, loading, and public-entry tasks proceed. Each implementation task must remain independently testable and small enough for one Qwen session.
 
 This is a planning map, not an authorization to promote, activate, dispatch, edit GalaxyGame application code, change mission data, run tests/Rake, or integrate branches. The owner selects and approves each task separately. Keep at most one implementation task active at a time.
 
@@ -51,22 +51,22 @@ The referenced schema report is not present at `projects/galaxyGame/summaries/20
 
 ## Work groups and order
 
-### Group 1 — Execution integrity
+### Group 1 — Data/schema gate, then execution integrity
 
-These tasks address demonstrated defects in the current EngineV2 execution contract. They do not depend on the profile/plan schema decision and should remain separate from mission loading.
+The cleaned mission data and approved authoring contract are prerequisites to code changes. The local data reported in the 2026-12-28 note is not present in the GitHub snapshot, and the referenced schema report could not be fetched from agent-tasks main. Recover those inputs and reconcile them before preparing implementation. The two execution-integrity drafts remain separate code changes, but they are no longer treated as independent of the data/schema gate.
 
 1. **Unknown effects must fail**  
    Existing task: `03-hlt-prototype-launch/2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md`  
    Finding: the unknown-action fallback in `execute_effect` logs that the action is skipped and returns `true`, allowing an unsupported operation to be represented as successful.  
    Scope: change only the fallback result/message and add focused regression coverage. Do not implement missing handlers such as `add_to_inventory`, `set_status_flag`, or `gate_open`. Those actions should remain explicit failures until separately designed and implemented.  
-   Readiness: **best first implementation candidate**, subject to the task's normal independent review, current-code/base-SHA verification, and owner dispatch.
+   Readiness: **held behind the data/schema gate** and subsequent review of the cleaned task set; no task is selected for dispatch here.
 
 2. **Aggregate task execution results**  
    Existing task: `03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md`  
    Finding: `execute_tasks` iterates and reports task outcomes but does not currently return a reliable aggregate result.  
    Scope: return a deterministic boolean for an already-populated list of executable task hashes; false if any task fails, true only if all succeed. Preserve declared order but stop at the first failed task. Do not execute later tasks after a failure; leave the failed task as the mission's retry point for the AI Manager. Establish the empty-plan contract from existing callers/docs before choosing behavior.  
    Dependency: complete/review the unknown-effect correction first so unsupported actions feed a false result into aggregation.  
-   Readiness: **second implementation candidate**, after the first task is integrated and its interface is rechecked.
+   Readiness: **held behind the data/schema gate** and the unknown-effect failure contract; revise this draft's stop-on-first-failure outcome before any review for promotion.
 
 **Group 1 test boundary:** use the existing focused EngineV2 spec. Tests must exercise the actual fallback and aggregate return contract, not just assert log output. Keep task hashes valid and isolate execution dependencies with focused doubles where appropriate. Do not run mission Rake or the full RSpec suite for these slices.
 
@@ -78,7 +78,7 @@ This is a separate chain. It must follow the owner-approved schema, not infer a 
 
 Research task completed by Qwen: `2026-12-25-HIGH-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md`. Its report is expected at `projects/galaxyGame/summaries/2026-12-25-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md`; verify that the report and closeout commit are present in the current agent-tasks checkout before relying on them as dispatch inputs.
 
-The research found that EngineV2 does not currently resolve the complete profile → mission plan → phase → task chain through the V2 paths; it uses inline manifest phases or capability fallback. It also identified distinct reusable and mission-facing task collections, missing referenced phase documents, inconsistent `manifest_ref` forms, and six owner decisions. The report's GO review means the research deliverable passed review; it does not approve a schema or implementation.
+The plan's earlier notes attribute these findings to the 2026-12-25 schema research, but the report file was not found at the expected path in the current agent-tasks main checkout. Treat those findings as provisional until the report is recovered and checked. The 2026-12-28 owner note independently confirms the distinct reusable and mission-facing task collections and records new cleaned-data reference details, but the local data itself is not on GitHub.
 
 Owner action: review the report and settle the required schema/compatibility decisions. If those decisions require template/wiki changes, create a **documentation-only** task with a minimal example validated against the approved contract. Do not combine those changes with loader code.
 
@@ -120,7 +120,7 @@ Single behavior: connect the selected public entry point to the already-implemen
 Dependencies:
 - Group 1 execution failure and aggregate-result contracts are integrated and reviewed.
 - Group 2 profile/plan, ordered-phase, and phase-task loaders are integrated and reviewed.
-- Any task parameterization required by the selected mission has been demonstrated and completed—or explicitly determined not to be required.
+- Required parameter substitution for the selected mission's confirmed placeholders has been implemented and reviewed.
 - The owner has recorded the Manager-to-deployment ownership decision, including whether `settle` is the correct orchestration boundary.
 
 Readiness: **blocked by implementation prerequisites and the explicit architecture decision**. Do not use this task to decide architecture or to turn the HLT bootstrap Rake into the permanent operating loop.
