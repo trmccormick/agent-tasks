@@ -287,6 +287,10 @@ Never report command output, test results, Git state, file contents, database st
 
 Fabricated output that looks real is more dangerous than an obvious limitation.
 
+### Rule 20b — Unresolved Source and Instruction Conflicts
+
+When the task, prompt, project guidance, and inspected source disagree, inspect the complete relevant source and applicable guidance. If the discrepancy remains unresolved, stop and report the conflicting statements, their locations, and the evidence needed to resolve them. Never implement against an unresolved assumption.
+
 ### Rule 20a — Evidence Basis for Material Claims
 **Applies to all agents, all roles, and all supervision tiers.**
 
