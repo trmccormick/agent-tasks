@@ -111,7 +111,7 @@ Single behavior: for one already-loaded phase document, resolve its task referen
 Dependency: ordered phase loader and approved task-reference/path contract.  
 Readiness: **blocked by Gate 2C and Gate 2A**.
 
-**Required item — Task parameter substitution**
+**Task parameter substitution — evidence-gated follow-up**
 
 Existing task: `03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-GENERIC-TASK-PARAMETERS.md`  
 The 2026-12-28 owner note reports placeholders including `$unit`, `$satellite`, `$robot`, `$area`, and `$result_flag` in preconditions/effects. The schema report did not establish a selected mission use of `$target_body`; exact current occurrences and binding sources have not been independently rechecked against the cleaned local data. Keep the existing parameterization draft conditional on that evidence: confirm every actual placeholder and binding source from the selected mission data and approved schema before implementation. Do not invent a parameter map, substitute craft names as fallbacks, or broaden support beyond confirmed placeholders.
