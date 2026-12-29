@@ -2249,3 +2249,11 @@ No implementation task was promoted or dispatched by this addendum. No GalaxyGam
 **Boundaries**: This is forgiving capacity math, not a finished fluid simulation or forced propellant merge into a player wallet. Do not infer physical tank merging, transfer behavior, or exact order-reservation mechanics. No P1/P2 manifest or tank-role rewrites, demonstrator changes, or runtime implementation are authorized by this entry.
 
 **Status**: OPEN — working intent is documented; implementation alignment and exact inventory/docking/market mechanics remain uninspected.
+
+**Additional owner direction — idle fuel and pad loss (2026-12-28)**:
+- Fuel in a long-docked NPC or other idle craft may be transferred by ledger move to a different craft preparing to depart. This avoids stranded propellant without silently merging it into a player's personal inventory.
+- Craft sitting on the pad incur propellant loss over time (boil-off / accounting loss). This encourages moving idle fuel to departing craft or base storage instead of leaving it on the pad indefinitely.
+- These are working, game-friendly ledger rules, not fluid simulation. Exact transfer UI, loss rates, timing thresholds, and APIs remain unspecified.
+
+**Follow-up**: In a later read-only implementation review, check whether the inventory and craft-ledger model can represent transfers between craft and base storage, and pad-related propellant loss. Do not prescribe UI, rates, or APIs before evidence and owner direction support them. Keep all previously recorded player-ownership, settlement-capacity, base-storage, market-capacity, and mostly-automated-craft rules intact.
+
