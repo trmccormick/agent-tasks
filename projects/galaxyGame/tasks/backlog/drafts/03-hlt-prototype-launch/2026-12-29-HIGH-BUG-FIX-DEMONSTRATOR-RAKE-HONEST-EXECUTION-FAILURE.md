@@ -172,7 +172,7 @@ DRAFTER-REPORTED from reading `develop` at `c893ef0f` on 2026-12-29; not indepen
 
 **Expected behavior**:
 - An exception during task execution: print the error class, message and backtrace, then exit non-zero.
-- Zero tasks executed: print that no tasks executed, then exit non-zero.
+- Zero tasks executed: print that no tasks executed, then exit with exact status 1.
 - Neither failure path prints "Demonstrator Mission Complete!".
 - One or more tasks and no exception: current behavior and exit 0.
 
@@ -258,7 +258,7 @@ Confirming a command in an agent's own approval prompt counts as authorization o
 ## Acceptance Criteria
 
 - [ ] An exception during task execution exits with status 1 and its class, message and backtrace are printed to stderr, both before any task runs and after one successful iteration.
-- [ ] Zero executed tasks exits non-zero with a clear message.
+- [ ] Zero executed tasks exits with exact status 1 and a clear message.
 - [ ] Neither failure path prints "Demonstrator Mission Complete!".
 - [ ] A run with a non-zero task count and no exception still exits 0 (shown with a test double).
 - [ ] The focused spec passes, and cases 1 and 2 were seen failing first; the exact command, separate stdout/stderr, observed status, and results are preserved in `<agent-tasks>/projects/galaxyGame/summaries/YYYY-MM-DD-RAKE-DEMONSTRATOR-EXECUTION-FAILURE-EVIDENCE.md`, section `Pre-fix baseline` (actual run date in filename).
@@ -345,6 +345,10 @@ Push needs a separate authorization. Move the task to `completed/` with `git mv`
 - **Last verified fact:** source read on `develop` at `c893ef0f`; nothing run
 - **Local-only commits:** none
 - **Owning session:** unassigned
+
+## Status Synthesis / Evidence Report
+
+**Separate status-synthesis report**: N/A. This task does not need a second status-only synthesis artifact. The required task-specific execution evidence report is the dated file under `<agent-tasks>/projects/galaxyGame/summaries/` specified in Step 4; it must contain the pre-fix baseline and the implementation/verification evidence.
 
 ## Completion Report
 
