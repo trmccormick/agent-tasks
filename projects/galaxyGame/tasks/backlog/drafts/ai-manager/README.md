@@ -41,6 +41,23 @@ The shared `missions/tasks_v2` JSON definitions are intended to be world-agnosti
 
 The operational event-feed API draft is a secondary parallel candidate only after real domain outcomes and authoritative event producers exist; it must not become a way to manufacture AI Manager activity while the runtime remains parked.
 
+
+## Workflow: research prompts versus implementation tasks
+
+Do not route every investigation through the formal task lifecycle. Most read-only research is assigned as a direct agent prompt, not as a formal task file that goes through independent task review, promotion, and active-task dispatch. A research prompt should state the question, relevant checkout/source boundary, evidence to collect, stop conditions where useful, and concise report destination. It should not inherit the implementation task's branch ceremony, allowed-file matrix, focused test command, or code acceptance checklist.
+
+Some older research briefs remain in this draft folder as reusable scope/history. They are not a queue of formal tasks to promote or dispatch. Reuse them as prompt material when the investigation is actually needed; do not create duplicate task files or send them through the implementation review gate merely because they have YAML task metadata.
+
+Formal task files and their review lifecycle are primarily for code-changing implementation. Each implementation task should own one small behavior that Qwen and the owner can implement and verify independently. Keep the task sequence incremental: one loader boundary, one failure/result behavior, or one domain effect at a time. Do not create a broad task to complete EngineV2, make the AI Manager operational, or implement all Luna effects at once.
+
+## AI Manager implementation slicing
+
+The current 03-luna-task-execution.md remains a non-dispatchable parent map, not an implementation assignment. The Luna effect-coverage investigation is a direct read-only research prompt when the exact prepared local mission chain is available; its purpose is to identify confirmed effect gaps, not to authorize implementation.
+
+After the evidence is available, derive implementation tasks only for confirmed gaps. Each task should identify one selected action/effect, the existing authoritative domain operation to call (or the precise missing operation), the persisted outcome, a focused regression test, and a narrow dependency. Keep separate tasks for separate effects when they touch different domain operations. Do not create a generic “implement all task effects” task.
+
+The Manager's own operational loop should also be built incrementally after the execution/domain path is reliable: first establish the specific operational input/state it can observe, then one bounded candidate/assignment decision, then the execution handoff, then persisted-outcome observation, and finally the follow-up decision. Each slice needs one independently observable behavior. Do not pull StrategySelector, teaching, acquisition escalation, event-feed infrastructure, or multi-settlement coordination into the first working operation.
+
 ## Deferred work
 
 - `deferred/05-luna-worked-example.md` — capture a verified Luna operation only after the benchmark is stable.
