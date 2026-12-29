@@ -3,6 +3,15 @@
 **Status:** Planning map only — no implementation task is approved or dispatched by this document.  
 **Last reconciled:** 2026-12-28
 
+## Design authority
+
+The GalaxyGame wiki owns durable system intent and design. This document coordinates work only; it does not define or revise architecture. Consult the applicable pages before implementation:
+
+- [Mission Profiles, Tasks, and Execution](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/ui/07_mission_profiles_tasks_and_execution.md)
+- [AI Manager service](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/services/ai_manager.md)
+
+If a draft assumption conflicts with the wiki or an owner-approved decision, stop and resolve the design in the wiki first. Then reconcile the task or plan. Do not treat local data examples, Rake behavior, or a draft proposal as an approved contract.
+
 ## Purpose
 
 Consolidate the existing EngineV2 review and draft material into a small, dependency-ordered work queue. The target is to correct demonstrated execution-integrity defects, load the approved V2 mission-definition chain, and only then connect the public execution entry point. Each implementation task must remain independently testable and small enough for one Qwen session.
