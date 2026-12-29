@@ -178,7 +178,7 @@ Do not start a second RSpec process if one is already running. Do not run the fu
 - [ ] A read-only search of `execute_effect` callers and relevant specs/fixtures is recorded; no dependency on the fallback's old success behavior is left unreported.
 - [ ] Focused regression examples pass in the documented test environment.
 - [ ] Only the EngineV2 service and its existing focused spec are changed.
-- [ ] No mission Rake, database-mutating workflow, full RSpec suite, commit, or push is run.
+- [ ] No mission Rake, database-mutating workflow, or full RSpec suite is run. The implementation agent stops after reporting for review; commit and push are outside this task unless the human separately authorizes each operation under the review gate.
 
 ## Stop Conditions
 
