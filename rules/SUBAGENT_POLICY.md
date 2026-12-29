@@ -50,7 +50,7 @@ Every subagent dispatch must include:
 1. **One primary question** (not a multi-step project)
 2. **Named files or folders** the subagent can reach
 3. **The read-only rule in the brief itself** (the subagent may never see this policy file), including whether enforcement is tool-restricted or instruction-only
-4. **Reply size:** Prefer a short reply (default guidance: about 20 lines). A larger reply needs a stated reason. This default is a provisional precaution against oversized or inaccessible handoffs; compliance does not guarantee successful delivery. Never ask for full command dumps or recursive listings.
+4. **Reply size:** Prefer a short reply (default guidance: about 30 lines). A larger reply needs a stated reason. This default is a provisional precaution against oversized or inaccessible handoffs; compliance does not guarantee successful delivery. Never ask for full command dumps or recursive listings.
 5. **Evidence reminder:** claims need a path or command; “not found” / “empty” must say how that was checked
 
 Do not send open-ended “explore the repo” briefs.  
