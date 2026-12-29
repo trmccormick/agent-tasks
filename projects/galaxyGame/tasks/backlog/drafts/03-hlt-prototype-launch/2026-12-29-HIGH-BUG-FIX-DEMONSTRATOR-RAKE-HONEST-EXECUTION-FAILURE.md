@@ -156,6 +156,10 @@ After review agent has returned assessment:
 
 `missions_v2:demonstrator` sets up a settlement and then runs mission tasks through `AIManager::TaskExecutionEngineV2`. Its result must not read as success when no mission work ran. This task fixes failure reporting only. It does not make the mission executable.
 
+**Relevant Architecture Docs**
+
+- `<agent-tasks>/projects/galaxyGame/wiki/services/ai_manager.md` (as referenced by the project task prerequisites): AI Manager and EngineV2 responsibilities. Confirm the current canonical wiki path during implementation; do not infer that this task changes the architecture.
+
 ## Critical Information for This Task
 
 - `execute_next_task` is defined in the old `AIManager::TaskExecutionEngine`, not in `TaskExecutionEngineV2`. Do not add it, alias it, call the old engine, or build another execution path.
@@ -305,9 +309,16 @@ Confirming a command in an agent's own approval prompt counts as authorization o
 
 ## Commit Instructions
 
-No commit or push without the Review Gate conditions and the separate human authorizations described there. Run all application-repository commands below from the GalaxyGame repository root; these commands do not run in `agent-tasks`.
+> ⚠️ **PRE-COMMIT CHECK**: Before running ANY of the commands below, confirm:
+> - [ ] Reviewer has issued GO disposition (not just pending).
+> - [ ] Human has explicitly authorized the command I am about to run (commit or push) in a message that names it.
+> - [ ] Both conditions are documented in the completion report.
+>
+> If either condition is unmet, DO NOT proceed. Wait for the missing authorization.
 
-After the actual completion date is known, define the path explicitly in the GalaxyGame repository shell before staging:
+Run the application-repository commands from the GalaxyGame repository root, not from `agent-tasks`. Do not assume the working tree is clean; inspect it and preserve all pre-existing changes. Stage only the explicit application paths listed below.
+
+After the actual completion date is known, define the summary path in the GalaxyGame repository shell:
 
 ```bash
 CHANGE_SUMMARY="docs/changes/$(date +%F)-demonstrator-execution-failure-reporting.md"
@@ -322,10 +333,24 @@ git diff --cached
 git commit -m "fix: demonstrator rake fails when no mission tasks run"
 ```
 
-The `test -f` check must pass before staging; if the summary path differs from the generated date, set `CHANGE_SUMMARY` to the exact existing summary path. Review the full staged diff and confirm only the listed GalaxyGame application files are staged. The separate evidence report lives in the `agent-tasks` repository and is not staged by these commands.
+The `test -f` check must pass before staging; if the summary path differs from the generated date, set `CHANGE_SUMMARY` to the exact existing summary path. Review the full staged diff and confirm only the listed GalaxyGame application files are staged. The separate evidence report lives in the `agent-tasks` repository and is not staged by these application-repository commands.
 
-Push needs a separate, later human authorization. After authorized closeout, move the task file within the `agent-tasks` repository using `git mv` per that repository's `SESSION_CLOSEOUT.md`; do not run that task-file move from the GalaxyGame repository.
+Push needs a separate, later human authorization. Do not push unless that separate authorization is explicit.
 
+**Task file move on completion:** These commands run in the `agent-tasks` repository root, after the task has been authorized for closeout. Do not run them from the GalaxyGame repository.
+
+```bash
+# Tracked file (already committed): use git mv
+git mv projects/galaxyGame/tasks/active/2026-12-29-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-HONEST-EXECUTION-FAILURE.md projects/galaxyGame/tasks/completed/YYYY-MM/2026-12-29-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-HONEST-EXECUTION-FAILURE.md
+
+# New/untracked file: stage the source first, then move with Git
+git add projects/galaxyGame/tasks/active/2026-12-29-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-HONEST-EXECUTION-FAILURE.md
+git mv projects/galaxyGame/tasks/active/2026-12-29-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-HONEST-EXECUTION-FAILURE.md projects/galaxyGame/tasks/completed/YYYY-MM/2026-12-29-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-HONEST-EXECUTION-FAILURE.md
+
+git commit -m "chore: move 2026-12-29-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-HONEST-EXECUTION-FAILURE to completed/"
+```
+
+Replace `YYYY-MM` with the actual completion month and follow the `agent-tasks` repository's `SESSION_CLOSEOUT.md`. Do not move the task until the applicable review and human authorization gates are satisfied.
 ## Documentation
 
 - [ ] Create the dated `docs/changes/` summary and create `docs/changes/README.md` if absent; otherwise append without replacing existing entries.
