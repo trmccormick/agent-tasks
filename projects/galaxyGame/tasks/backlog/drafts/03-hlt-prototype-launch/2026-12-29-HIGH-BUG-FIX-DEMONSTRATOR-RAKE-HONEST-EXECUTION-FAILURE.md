@@ -193,7 +193,7 @@ Out of scope: EngineV2, the old engine, mission data, other rescue blocks in the
 Follow Step 0 of the dispatch interface above.
 
 ### Step 1 — Confirm the starting code
-Confirm the loop and rescue are as described and that V2 still lacks `execute_next_task`. If either differs, stop.
+Confirm the loop and rescue are as described and that V2 still lacks `execute_next_task`. Check CI configuration and project documentation for references to `missions_v2:demonstrator`; record whether they expect the task to fail until a V2 execution API exists. This is an informational compatibility check only and does not authorize changing CI/docs. If the code differs, stop.
 
 ### Step 2 — Write the spec first
 Load the Rake tasks, re-enable the task between examples, and cover:
@@ -259,6 +259,7 @@ Confirming a command in an agent's own approval prompt counts as authorization o
 - [ ] Exception coverage verifies stderr class, message, backtrace, and exact exit status 1; both failure cases verify the success banner is absent.
 - [ ] No execution path, engine method, or mission data was added or changed.
 - [ ] The successful-count test is explicitly documented as a test-double simulation, not evidence of a working EngineV2 execution contract.
+- [ ] The final checker records whether CI or project documentation references the demonstrator Rake task and whether its expected failure state is documented; no CI/docs changes are made in this task.
 - [ ] Only the listed files changed.
 - [ ] The completion report does not claim the mission is executable.
 - [ ] The dated engineering-history summary uses the actual completion date and is indexed in `docs/changes/README.md` only; `docs/wiki/README.md` is not edited.
@@ -343,6 +344,7 @@ Push needs a separate authorization. Move the task to `completed/` with `git mv`
 **Completion date**:
 **Final test result and exact exit-code assertions**:
 **Spec isolation / no-persisted-write evidence**:
+**Pre-fix failing examples (cases 1 and 2) and evidence location**:
 **Evidence basis:**
 
 ### What was changed
