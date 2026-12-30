@@ -1,11 +1,32 @@
 # GalaxyGame UI — Draft Task Queue
 
-**Updated:** 2026-11-13
+**Updated:** 2026-12-30
 
-The six reviewed GalaxyGame UI prototype tasks have been approved and moved to the flat `tasks/backlog/` folder. This folder no longer contains the current task queue.
+This directory contains draft-only UI work. A draft is not approved for dispatch or implementation. The UI owns frontend views, JavaScript renderers, presentation, navigation, interactions, and UI adapters. The main GalaxyGame application owns authoritative game data, domain/simulation behavior, backend/API services, and asset generation. The API boundary is still evolving; current lookup services and read-only development mounts are not a completed production API.
 
-See [the GalaxyGame UI backlog](../backlog/) for the approved tasks. Backlog status records approval for queueing only; it does **not** authorize dispatch or implementation. Tracy selects and dispatches one task at a time.
+## Coordinated view and integration work
 
-Independent review: Grok and Gemini both returned GO dispositions for all six tasks. The Space task's agreed fallback clarification is included in the backlog copy.
+1. **Planetary data integration** — [2026-11-19 task](2026-11-19-MEDIUM-FEATURE-USE-LOADED-DATA-PLAYER-PLANETARY-VIEW.md). Existing Planetary route/view/renderer are present, but `PlayerController#planetary` still builds hardcoded mock Earth and terrain data. Reconcile the task against the existing controller and renderer before any dispatch. The old JSON lookup task is marked superseded/merged into the landing-page system overview task; it is not a valid current blocker by itself.
+2. **Surface manifest renderer consumption** — [2026-12-30 task](2026-12-30-MEDIUM-FEATURE-SURFACE-MANIFEST-RENDERER-CONSUMPTION.md). UI-owned consumption/rendering of the main-app-owned manifest. Blocked by the initial Surface view/renderer port and the main-app source-side manifest/asset contract.
+3. **Space live API and spatial-data readiness** — [2026-12-12 review](../hold_for_review/2026-12-12-HIGH-SPACE-OPERATIONS-LIVE-API-AND-SPATIAL-DATA-READINESS.md). Cross-repository, read-only readiness review. Keep fixture data distinct from authoritative state and coordinate any future API fields with main GalaxyGame.
+4. **Craft operations interactions** — [2026-11-19 draft](2026-11-19-MEDIUM-FEATURE-ADAPT-CRAFT-OPERATIONS-INTERACTIONS.md). Later UI interaction work; first choose a concrete Player or Admin workflow and inspect actual source/data.
+5. **Reusable Structure Detail workspace** — [2026-11-27 research draft](2026-11-27-MEDIUM-RESEARCH-REUSABLE-STRUCTURE-DETAIL-WORKSPACE.md). UI research only; coordinate its hierarchy with main-app equipment/data work without inventing an API contract.
+6. **AI Manager live status/operations feed** — [2026-12-10 UI feed draft](2026-12-10-HIGH-FEATURE-CONSUME-GALAXYGAME-STATUS-AND-AI-MANAGER-FEED.md) and [integration draft](2026-12-10-HIGH-INTEGRATION-AI-MANAGER-LIVE-STATUS-AND-OPERATIONS-FEED.md). Keep presentation consumption separate from main-app event/state production and API exposure; reconcile overlap before dispatch.
 
-Do not revive older draft tasks or dispatch multiple tasks in parallel without Tracy's direction.
+## Existing port records
+
+The November 13 Planetary, Surface, and Space port records are still in `tasks/review/`, with duplicate Planetary and Surface copies also in `tasks/hold_for_review/`. Their folder placement and YAML status are inconsistent with the historical dispatch plan. Do not dispatch from either location. Reconcile each against current code and any implementation evidence before deciding whether to revise, move, supersede, or close it.
+
+- **Planetary:** route, view, and renderer exist; initial synthesis report exists; controller still supplies hardcoded mock data. The November 16 Planetary layout refactor is separately recorded as completed. Do not repeat the original port work; focus any follow-up on remaining data/provenance and verification gaps.
+- **Surface:** no Player Surface route/controller/view/renderer was found in the inspected source snapshot. Keep the initial Surface port distinct from later manifest consumption.
+- **Space:** route, controller, view, and JavaScript exist. Current controller mixes shared JSON lookup with fixture universe/catalog/craft/operation data. The November 13 first-slice task and the later individual-craft workspace task are not interchangeable.
+
+## Superseded and completed records
+
+- `2026-11-19-HIGH-PORT-JSON-LOOKUP-SERVICES.md` is already marked superseded and merged into the landing-page/system-overview task. Do not revive it or keep Planetary blocked on that file as an independent task.
+- The two October CSS/layout foundation tasks are in `tasks/completed/2026-10/`.
+- The November 16 Planetary layout refactor is in `tasks/completed/2026-11/`.
+
+## Review discipline
+
+Before creating or promoting another task, inspect current drafts, review/hold records, completed work, current UI source, and relevant main-app wiki/source. Consolidate overlaps and preserve unresolved evidence. Do not re-review archived/superseded work absent new evidence. Keep this README as the index; keep detailed design intent in the appropriate application wiki.
