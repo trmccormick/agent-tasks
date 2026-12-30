@@ -2331,3 +2331,24 @@ The design goal is a dedicated lunar settlement cargo hauler: moving goods betwe
 
 **Status**: OPEN — proposed JSON files are being placed by Tracy; engineering and template review is pending.
 
+### 2026-12-29 — Fusion reactor family, application sizing, and fuel-cycle research
+
+**What happened**: The active fusion strategy now records that fusion is a planned technology across multiple proposed applications, but the current draft data does not establish one validated reactor design. The draft `nuclear_reactor_fusion` blueprint proposes D-T; Natural and Artificial Wormhole Station profiles include proposed fusion fits; and the EM Detection Probe profile proposes a `fusion_power_unit`. The owner wants later work to compare different reactor sizes/classes for settlements, spacecraft, stations, and probes, grounded in real fusion science and the lunar He-3 strategy.
+
+**What I already checked**:
+- The active wiki already distinguishes fusion power generation from direct-fusion propulsion and records lunar He-3's early Earth-export role and longer-term strategic fuel role.
+- The draft reactor blueprint specifies D-T, but that fuel choice and all other blueprint values remain provisional.
+- The station and probe operational profiles are proposals, not proof of implemented or validated equipment.
+- The active wiki now records application-specific reactor-family questions and a future comparison of D-T, D-He3, and other relevant fuel-cycle options. It keeps Exotic Matter distinct from fusion fuel and electrical power.
+
+**What needs a second opinion / later research**:
+1. Compare real fusion fuel cycles, including D-T and D-He3, with accurate treatment of plasma conditions, reaction products, neutron output, tritium breeding/supply, materials damage, shielding, energy conversion, and thermal rejection.
+2. Evaluate whether settlement plants, spacecraft reactors, wormhole/orbital station reactors, and probe power units should be distinct designs, size classes, or related variants in a common technology family.
+3. For each application, identify the relevant power demand, mass/volume envelope, thermal management, shielding, fuel storage/replenishment, reliability, maintenance, service life, and manufacturing constraints before proposing numerical specifications.
+4. Reconcile the D-T reactor blueprint and proposed station/probe fits against the scientific comparison. Do not silently change their fuel cycle or infer He-3 compatibility.
+5. Keep reactor power generation, direct-fusion propulsion, reactor-powered electric propulsion, and Exotic Matter use for wormhole/portal technology as separate systems and resource flows.
+
+**Boundaries**: This is future research/design work, not authorization to implement units, edit operational JSON or blueprints, set reactor sizes or output values, or select a final fuel cycle. All current reactor identifiers, fuel choices, counts, dimensions, materials, costs, and performance assumptions remain draft until reviewed and approved.
+
+**Status**: OPEN — application-specific fusion architecture and fuel-cycle options need a later science-backed comparison.
+
