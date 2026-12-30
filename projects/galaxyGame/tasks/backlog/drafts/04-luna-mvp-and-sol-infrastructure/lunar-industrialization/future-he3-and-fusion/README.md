@@ -12,6 +12,7 @@ This workstream captures future questions needed to connect that strategy to Lun
 
 - [Future He-3 recovery, processing, export, and strategic allocation](2026-12-29-PLACEHOLDER-LUNA-HE3-RECOVERY-EXPORT-AND-STRATEGIC-ALLOCATION.md) — later assessment of regolith feedstock, recovery, isotope separation/qualification, storage, export, and the balance between Earth sales and future internal demand.
 - [Future fusion reactor families and fuel-cycle options](2026-12-29-PLACEHOLDER-FUSION-REACTOR-FAMILIES-AND-FUEL-CYCLES.md) — science-backed comparison of reactor classes for settlements, spacecraft, stations, and probes, including D-T and D-He3 options.
+- [Future He-3 fusion research and technology-tree progression](2026-12-29-PLACEHOLDER-HE3-FUSION-RESEARCH-TECH-TREE-PROGRESSION.md) — later design of how early Luna He-3 exports support Earth fusion research and contribute to fusion technology unlocks; exact mechanics remain open.
 - [Future Luna fusion manufacturing and support industry](2026-12-29-PLACEHOLDER-LUNA-FUSION-MANUFACTURING-AND-SUPPORT-CHAIN.md) — later assessment of which reactor materials, components, facilities, precision systems, maintenance capabilities, and supply chains Luna could provide locally versus import.
 
 ## Relationship to current planning
