@@ -83,9 +83,53 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 ---
 
-## Draft status
+## 🟡 DRAFT STATUS NOTE (for tasks in tasks/backlog/drafts/)
 
-This is a read-only reconciliation task. It is not approved for dispatch or implementation. Its purpose is to close the stale NEEDS_REVIEW intake entry by carrying its two remaining questions into one bounded asset-workstream draft.
+**This section applies ONLY if status: draft above.**
+
+This task is in draft status and awaiting independent review and the human's final review. It has NOT yet been approved for promotion or dispatch.
+
+**Current State**: In `tasks/backlog/drafts/` (committed only when the human directs)  
+**Next Step**: Independent review → human final review → final-pass handoff to the designated checker → checker verifies and promotes on PASS to `tasks/backlog/current/` by default, or to the applicable documented workstream/phase folder  
+**Do NOT dispatch implementation** until the designated checker has completed the authorized final pass and the task is in its approved backlog location with `status: backlog`. Approval does not itself dispatch or move the task to `active/`; it remains in backlog until the human dispatches it.
+
+See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
+
+## 📝 HUMAN DRAFT REVIEW CHECKLIST (before authorizing the final readiness check)
+
+**Applies only while `status: draft`. This records the human's substantive review; it does not direct the human to move the file. The final checker performs the authorized promotion after the human sends the final-pass handoff.**
+
+After review agent has returned assessment:
+
+- [ ] Acceptance Criteria are clear and measurable (no ambiguity)
+- [ ] Task scope is well-bounded (not too broad, not overlapping with active tasks)
+- [ ] Dependencies listed and verified against status.md (all prerequisites exist)
+- [ ] No contradictions in the task specification
+- [ ] Architecture aligns with current codebase patterns (review agent verified)
+- [ ] Review agent disposition is GO (not REVISE or STOP)
+
+**Once satisfied:** Send the revised task to the designated final checker with `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`. That handoff authorizes promotion on PASS. Do not perform a separate manual move or require a second approval after PASS.
+
+---
+
+## 🔴 CRITICAL: Task Readiness Checklist (final repository verification before promotion; reconfirm before implementation dispatch)
+
+**The checklist is completed by the designated final checker with repository access after the human's review and final-pass handoff, before the task moves out of drafts. The checker owns this verification record: do not leave a box unchecked merely because the author did not check it. Verify each item against direct evidence; correct safe in-scope defects and re-verify. Human authorization or reviewer GO does not itself prove an item passes. The human's handoff of the revised task for the final pass authorizes promotion if all checks pass; no second approval is required.**
+
+- [ ] Agent Dispatch Interface section above is complete and accurate (no placeholders)
+- [ ] All Step 0-N instructions are clear and actionable (not vague)
+- [ ] A synthesis/evidence report template is provided only if this task's risk or workflow requires one; otherwise mark N/A
+- [ ] No unresolved placeholders remain in any included task-specific steps
+- [ ] All concrete paths claimed as existing files/directories are verified; investigation leads are labeled as unverified
+- [ ] Relevant architecture constraints are linked to the project wiki and any task-specific gotchas are concise
+- [ ] Acceptance criteria are measurable and proportionate to the task
+- [ ] Dependencies and Blocked/Blocks relationships are stated only where they are real; otherwise mark none
+
+**Verification rule:** The designated final checker, using a session with the required repository access, checks each item against the actual task and repository. Mark a box complete when supported by direct evidence, even if the author left it unchecked. If a defect is safely correctable within the task's existing scope, correct it and re-verify before checking the box. If an item genuinely remains failed or unverifiable, leave it unchecked, report the exact gap, and leave the task in `backlog/drafts/` with `status: draft`. If all items pass, promote under the authorization already conveyed by the human's final-pass handoff; do not request another approval.
+
+**Task is NOT READY for promotion or implementation dispatch until all checkboxes are completed.**
+
+---
 
 ## Objective
 
