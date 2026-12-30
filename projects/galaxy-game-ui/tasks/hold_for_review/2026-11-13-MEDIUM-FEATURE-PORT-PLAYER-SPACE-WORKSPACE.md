@@ -26,7 +26,7 @@ This is a presentation/prototype task. Existing JavaScript may be incomplete or 
 - `galaxyGame/docs/wiki/player/space_and_surface_operations.md` — spacecraft autonomy, Space Operations context, and the boundary from planetary Surface Operations
 - Current `galaxy-game-ui` routes, Player navigation, Space-related views, JavaScript, CSS, and existing dashboard patterns.
 
-The main GalaxyGame application is Rails 7. The separate prototype is Rails 8.1. Keep the repositories and runtime assumptions distinct. The main app and EVE Dashboard source are read-only references.
+The main GalaxyGame application and the separate UI prototype are both Rails 8.1. Keep the repositories and runtime assumptions distinct. Main owns authoritative data, backend/API behavior and asset generation; the UI repository owns frontend presentation and interactions. The API split is not complete. Main-app and EVE Dashboard source are read-only references for this UI task.
 
 Route creation and saved-route management are handled by the separate Player Route Planner. This workspace displays the route assigned to the selected craft; it is not the route-authoring interface.
 
