@@ -15,7 +15,7 @@ This directory contains draft-only UI work. A draft is not approved for dispatch
 
 ## Existing port records
 
-The November 13 Planetary, Surface, and Space port records are still in `tasks/review/`, with duplicate Planetary and Surface copies also in `tasks/hold_for_review/`. Their folder placement and YAML status are inconsistent with the historical dispatch plan. Do not dispatch from either location. Reconcile each against current code and any implementation evidence before deciding whether to revise, move, supersede, or close it.
+The November 13 Planetary, Surface, and Space port records remain in `tasks/review/`. Byte-identical Planetary and Surface duplicates formerly in `tasks/hold_for_review/` have been removed; the later revised Space individual-craft task remains in `tasks/hold_for_review/` as a distinct record. Folder placement and historical dispatch instructions still need reconciliation. Do not dispatch these records unchanged. Compare each against current code and implementation evidence before deciding whether to revise, move, supersede, or close it.
 
 - **Planetary:** route, view, and renderer exist; initial synthesis report exists; controller still supplies hardcoded mock data. The November 16 Planetary layout refactor is separately recorded as completed. Do not repeat the original port work; focus any follow-up on remaining data/provenance and verification gaps.
 - **Surface:** no Player Surface route/controller/view/renderer was found in the inspected source snapshot. Keep the initial Surface port distinct from later manifest consumption.
