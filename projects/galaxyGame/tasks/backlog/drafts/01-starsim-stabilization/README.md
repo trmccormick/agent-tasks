@@ -188,8 +188,8 @@ to the same generator paths or shared files.
 
 The existing generator drafts are retained, unexecuted work—not an automatic
 dispatch queue. SPEC-04's review and task closeout are complete; any further
-StarSim item is selected by the owner according to deployment need and is not
-a prerequisite to the active HLT Prototype work:
+StarSim item is selected by the owner according to current project needs and is
+not a prerequisite to current active priorities:
 
 1. Reassess the hydrosphere composition-generation audit using the completed
    composition-schema findings as reference. Keep the investigation/decision
@@ -205,7 +205,7 @@ a prerequisite to the active HLT Prototype work:
    that the historical finding still exists in the current implementation.
    Keep unrelated terrain-quality, coverage, and rendering concerns in the
    future-work area unless evidence ties a defect to a current playable path.
-4. After generator corrections, define the bounded StarSim setup/API-client
+5. After owner-selected generator corrections, define the bounded StarSim setup/API-client
    integration task. Verify provider query/response compatibility and the
    consumer integration path for the existing astronomy clients. Include a compatibility check against the current material
    data files and the conventions emerging from `02-json-data-review/`.
