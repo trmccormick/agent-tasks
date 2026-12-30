@@ -10,6 +10,8 @@ created: 2026-12-11
 
 # HTTP verification for catalog image containment
 
+**Priority update — 2026-12-29:** This draft remains deferred behind the current owner-selected Rake execution and JSON/data-contract work. It is not selected for execution and must not be dispatched or implemented unless the owner separately prioritizes it. Its recorded scope and dependencies remain intact.
+
 ## Purpose
 
 Produce one Markdown report based on live HTTP observations of the existing catalog image route. This is report-only work. It must establish whether authentication is required before any valid-image or bypass-path request, and how encoded traversal is handled by the actual HTTP stack.
