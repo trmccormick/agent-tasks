@@ -195,6 +195,14 @@ Short, active list of items that need a second opinion or a human decision. Prim
 - **No implementation:** no UI application code, API, JSON, fixtures, assets, or tests were changed in this review.
 - **Addendum 2026-12-30:** the byte-identical Planetary and Surface copies under `tasks/hold_for_review/` were removed after confirming their blob SHAs exactly matched the respective `tasks/review/` copies. The review copies remain canonical. The older November 13 Space first-slice record was moved to `tasks/archive/superseded/` because the later November 21 individual-craft workspace task and current wiki/source supersede its narrower Sol-only scope. The later revised Space task remains in `hold_for_review/` for review; it is not approved for dispatch.
 
+
+### 23. AI Manager status/feed UI drafts and main-app producer dependency
+- **State:** OPEN — planning coordination only; both producer and consumer tasks remain draft-only.
+- **UI consolidation:** the two overlapping December 10 UI feed drafts have been consolidated into `tasks/drafts/2026-12-10-HIGH-INTEGRATION-AI-MANAGER-LIVE-STATUS-AND-OPERATIONS-FEED.md`. It preserves the companion draft's unique public/universe/NPC/player data-scope boundaries, existing `MockAiManagerApi` provider requirements, explicit fixture/live distinction, and provider boundary. The companion feature draft is archived under `tasks/archive/superseded/`; do not re-review it independently.
+- **Main-app dependency:** `projects/galaxyGame/tasks/backlog/drafts/ai-manager/2026-12-10-HIGH-FEATURE-AI-MANAGER-OPERATIONAL-EVENT-FEED-API.md` is the paired producer/API task. Its AI Manager workstream README states that it is secondary until real domain outcomes and authoritative event producers exist. It remains draft-only and is not a prerequisite to advance the current Luna/Rake work.
+- **Ownership:** main GalaxyGame owns operational event production, persisted outcomes/history where appropriate, and API exposure. UI owns only API consumption and presentation. The UI must not create an event system, infer decisions, or silently replace unavailable live data with fixtures.
+- **Next action:** after main-app domain outcomes and producer/API contract are verified, reconcile the UI consumer against the actual endpoints, authorization, source fields, and current view implementations. Until then, keep the UI task blocked for live integration and do not dispatch it.
+
 ## RESOLVED
 
 - **1. T3a bookkeeping** — closed by agent-tasks `ccd9ca7` (VERIFIED): T3a moved to `tasks/completed/2026-10/`, T3c `status: drafts`, `status.md` refreshed. T3a code is `b1eb0d3`.
