@@ -113,7 +113,7 @@ Repository inspection has already identified relevant existing code. Re-verify c
 - `CatalogService` aggregates blueprint and operational-data entries and can resolve related definition paths. Determine whether its output or the domain lookup services are the right source for each consumer need; do not duplicate loaders.
 - `GalaxyGame::Paths` centralizes data paths. Existing lookup/cache behavior varies by service and must not be exposed as API behavior.
 - `galaxy_game/config/routes.rb` currently includes an `/api/assets/*path` route and non-versioned solar-system/celestial-body resource routes. Inspect their controllers and response formats before adding overlapping endpoints.
-- The separate UI's `MockAiManagerApi` is a fixture provider, not an authoritative source. Its draft consumer contract and view requirements are described in `projects/galaxy-game-ui/tasks/drafts/2026-12-10-HIGH-FEATURE-CONSUME-GALAXYGAME-STATUS-AND-AI-MANAGER-FEED.md`.
+- The separate UI's `MockAiManagerApi` is a fixture provider, not an authoritative source. Its draft consumer contract and view requirements are described in `projects/galaxy-game-ui/tasks/drafts/2026-12-10-HIGH-INTEGRATION-AI-MANAGER-LIVE-STATUS-AND-OPERATIONS-FEED.md`.
 
 ## Required work
 
