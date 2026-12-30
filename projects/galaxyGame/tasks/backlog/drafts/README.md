@@ -10,6 +10,8 @@ These folders organize draft workstreams and legacy backlog material for review 
 - **Visual Asset Generation and Presentation** (`visual-asset-generation-and-presentation/`) — deferred visual/UI workstream behind current Rake execution and JSON/data-contract work; future outputs feed Surface first, then Catalog/Blueprint and other representations, with displayed values sourced from JSON separately from generated image pixels.
 
 
+- **Optional Game-Data Generation** (optional-game-data-generation/) — reconcile the experimental GameDataGenerator and related callers against the owner-confirmed direction for optional, general-purpose structured-data generation. Generation must not be a runtime or test prerequisite; the first work item is a capability-definition review, not implementation or dispatch.
+
 ## Development workflow
 
 - **Every development phase starts with a capability-definition task.** Before implementation tasks are drafted, this first task inventories the phase's required hardware, units, equipment, blueprints, operational data, materials, recipes, manufacturing dependencies, power/thermal/storage/logistics needs, deployment requirements, existing capabilities, gaps, and unresolved decisions. It distinguishes what already exists, what must be revised, what must be designed, and what can be imported or manufactured locally. For software/data-focused phases, apply the same rule to the relevant architecture, schemas, data assets, and runtime capabilities rather than inventing physical hardware requirements.
