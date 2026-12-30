@@ -184,6 +184,16 @@ Short, active list of items that need a second opinion or a human decision. Prim
 - **Next action:** Review the task boundary against existing prototype workspaces and the GalaxyGame Surface research task. Keep it in draft until reviewed; no implementation or API contract is authorized.
 - **Status:** OPEN — draft only.
 
+
+### 22. Cross-repository UI ownership and November 13 port-task reconciliation
+- **State:** OPEN — owner: Tracy; planning/reconciliation only; no implementation or dispatch.
+- **Verified UI source snapshot (2026-12-30):** `galaxy-game-ui` uses Rails 8.1. Player Planetary route/controller/view/renderer exist, but `PlayerController#planetary` still constructs hardcoded mock Earth and terrain data. Player Space route/controller/view/renderer exist; its controller reads system JSON through `Lookup::StarSystemLookupService`, while universe/catalog/craft/operation portions still include fixtures. No Player Surface route/controller/view/renderer was found in the inspected source tree.
+- **Ownership boundary:** main GalaxyGame owns authoritative domain/data/simulation, backend/API services, asset identity and asset generation. `galaxy-game-ui` owns frontend views, renderers, presentation, navigation, interactions, and adapters. This is a progressive port, not a completed API split. Current lookup services and read-only development JSON mounts are not a production API.
+- **Task reconciliation:** Planetary data integration draft revised to remove its obsolete standalone JSON lookup blocker and map actual source fields. A new UI-owned Surface manifest renderer-consumption draft was created, dependent on the initial Surface port and the main-app source-side manifest/asset contract. The main-app Surface task now owns source identity, manifest/data contract, asset availability and path/serving readiness only. The two workstreams must coordinate; neither may invent the other's contract.
+- **Existing port records:** November 13 Planetary, Surface, and Space records remain in `tasks/review/`; Planetary and Surface also had byte-identical copies in `tasks/hold_for_review/`. Those duplicate copies are housekeeping duplicates, not separate tasks. Space's `hold_for_review/` copy is a later revised individual-craft workspace task and is not identical to the older first-slice review record.
+- **Next action:** Reconcile each November 13 port record against its synthesis/implementation evidence and current code. Keep Planetary follow-up focused on replacing mock data where authoritative fields exist; keep Surface initial port separate from manifest consumption; reconcile Space first-slice completion against the revised individual-craft workspace and the December 12 live-data readiness review. Do not dispatch any record from its historical GO or folder placement.
+- **No implementation:** no UI application code, API, JSON, fixtures, assets, or tests were changed in this review.
+
 ## RESOLVED
 
 - **1. T3a bookkeeping** — closed by agent-tasks `ccd9ca7` (VERIFIED): T3a moved to `tasks/completed/2026-10/`, T3c `status: drafts`, `status.md` refreshed. T3a code is `b1eb0d3`.
