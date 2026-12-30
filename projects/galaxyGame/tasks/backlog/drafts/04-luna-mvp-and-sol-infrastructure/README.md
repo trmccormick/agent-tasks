@@ -26,6 +26,7 @@ The central objective is to establish Luna as a human-habitable and progressivel
 - [Mission and capability map](mission-capability-map/README.md) — review the mission plan step by step, extract usable older task content, and map dependencies/concurrency to implementation, JSON, delivery/setup, and verification.
 - [Luna fuel production](luna-fuel-production/README.md) — determine when fuel-production parts arrive, what can be manufactured from local materials, and how production scales from first-crew PSR mining to hydrolox and later methane.
 - [Lunar transport and cislunar infrastructure](lunar-transport-and-cislunar-infrastructure/README.md) — map the hydrolox/mass-driver transport system and the L1 → identical LEO → L1 shipyard buildout.
+- [Luna industrialization and hybrid craft production](lunar-industrialization/README.md) — integrate the lava-tube settlement, local bulk-material production, imported precision equipment, lunar craft-manufacturing facility, and surface-to-orbit export chain. This coordinates existing mining, regolith, smelter, Worldhouse, fuel, construction-facility, and transport drafts rather than duplicating them.
 
 ## Precursor-mission work
 
