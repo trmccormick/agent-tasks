@@ -93,3 +93,9 @@ The active `01-manager-runtime-entrypoint-review.md` concerns the newer `AIManag
 - Keep broad strategic autonomy and expanded settlement-economy integration separate from the bounded precursor Manager capability. The Luna Rake must first demonstrate real task execution and verifiable domain outcomes; do not interpret that gate as deferring all AI Manager operation until after human landing.
 - Establish the shared task-execution/domain path before wiring the limited precursor Manager operations. Keep the Manager's mission-planned assignments distinct from bootstrap Rake work; expand its strategic and economic responsibilities at the First Human Mission boundary.
 - Do not invent Manager decisions or operational events. If a required producer does not exist, report it as an explicit dependency.
+
+## UI consumer coordination — 2026-12-30
+
+The paired `galaxy-game-ui` consumer work is consolidated in the [AI Manager live status and operations feed integration draft](https://github.com/trmccormick/agent-tasks/blob/main/projects/galaxy-game-ui/tasks/drafts/2026-12-10-HIGH-INTEGRATION-AI-MANAGER-LIVE-STATUS-AND-OPERATIONS-FEED.md). The UI draft owns API consumption and presentation only; this main-app workstream owns real event production, persisted outcomes/history where appropriate, and API exposure.
+
+The producer task remains draft-only and secondary until the Luna/Rake work has produced real, verifiable domain outcomes and authoritative event producers are available. Do not start the UI consumer by using mock fixtures as a substitute for the main-app producer. The UI may continue clearly labeled prototype work, but live integration is blocked on verified source/API contracts and authorization.
