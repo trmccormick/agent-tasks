@@ -21,7 +21,7 @@
 | Planetary data integration | `tasks/drafts/2026-11-19-MEDIUM-FEATURE-USE-LOADED-DATA-PLAYER-PLANETARY-VIEW.md` | Still relevant in principle; revise its stale dependency on the superseded JSON lookup task before dispatch. |
 | Surface initial port | November 13 task in `tasks/review/` (duplicate in `hold_for_review/`) | No Player Surface implementation found. Keep as the initial UI port; manifest consumer is a separate later task. |
 | Surface manifest consumer | `tasks/drafts/2026-12-30-MEDIUM-FEATURE-SURFACE-MANIFEST-RENDERER-CONSUMPTION.md` | New UI-owned draft; blocked by initial Surface port and main-app source contract. |
-| Space first slice | November 13 task in `tasks/review/` | Space source exists, but current task's completion evidence and relationship to the later individual-craft workspace task need reconciliation. Do not dispatch the stale first-slice instructions unchanged. |
+| Space first slice | `tasks/archive/superseded/2026-11-13-MEDIUM-FEATURE-PORT-PLAYER-SPACE-WORKSPACE.md` | Superseded by the later November 21 individual-craft workspace task and current Space architecture; do not re-review or dispatch. |
 | Space live data readiness | `tasks/hold_for_review/2026-12-12-HIGH-SPACE-OPERATIONS-LIVE-API-AND-SPATIAL-DATA-READINESS.md` | Cross-repository read-only review; keep distinct from frontend implementation. |
 | Craft operations interactions | `tasks/drafts/2026-11-19-MEDIUM-FEATURE-ADAPT-CRAFT-OPERATIONS-INTERACTIONS.md` | Later UI interaction work; select one concrete workflow and reconcile dependencies first. |
 | Structure detail | `tasks/drafts/2026-11-27-MEDIUM-RESEARCH-REUSABLE-STRUCTURE-DETAIL-WORKSPACE.md` | UI research draft; coordinate with main-app equipment/data work. |
