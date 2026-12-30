@@ -1,87 +1,67 @@
 ---
-title: "Surface manifest asset integration and verification"
+title: "Surface manifest source contract and asset readiness"
 priority: MEDIUM
 status: draft
 type: feature
-system_domain: SURFACE_RENDERING
+system_domain: SURFACE_ASSET_DATA
 mvp_alignment: AI_MANAGER_LUNA_SETTLEMENT
 created: 2026-12-30
+last_updated: 2026-12-30
 ---
 
-# Surface Manifest Asset Integration and Verification
+# Surface Manifest Source Contract and Asset Readiness
 
 ## Purpose
 
-Complete the existing B3 surface-asset representation work by connecting the approved identity-keyed surface manifest to the Surface renderer, then verify the integration. This consolidates the original C5 implementation task and its dependent D3 verification task without losing their distinct acceptance criteria.
+Prepare the main GalaxyGame side of the B3 Surface manifest integration. This task owns the authoritative asset identity, manifest/data contract, generated asset availability, and source-side path/serving behavior. The frontend renderer consumer is owned by the separate `galaxy-game-ui` task:
 
-This is a deferred planning task. It is not authorized for dispatch or implementation until the owner selects the asset workstream.
+`projects/galaxy-game-ui/tasks/drafts/2026-12-30-MEDIUM-FEATURE-SURFACE-MANIFEST-RENDERER-CONSUMPTION.md`
 
-## Current evidence and starting point
+This is a deferred planning task. It is not authorized for dispatch, implementation, asset generation, or API changes.
 
-- The active GalaxyGame wiki defines a manifest-based surface representation contract keyed by unit identity.
-- The reviewed SurfaceView implementation still loads a fixed 16-image legacy `/assets/unit_sprites/sprite_NN.png` set, leaves `KNOWN_ASSETS` empty, uses `sprite_index` from the unit grid, and defaults `showUnits` to false because the legacy sprites are placeholder-quality.
-- No B3 `surface_manifest` consumption or RH-400 identity-to-sprite integration was found in the review.
-- C5 has no completion evidence. D3 depends on C5 and therefore cannot be performed as a standalone verification task.
-- Catalog renders/icons and surface sprites have separate representation contracts and consumers. Do not use catalog images as surface sprites.
-- The original C5 and D3 task files remain under `tasks/review/deferred-cleanup/` as historical source records. Their old dispatch interfaces and absolute paths are obsolete and must not be reused.
+## Current evidence
 
-Re-check the current wiki contract and source before implementation; the findings above are the starting evidence, not a substitute for current source verification.
+- The active GalaxyGame wiki describes a precomputed Surface manifest keyed by unit identity, with resolved sprite paths.
+- The reviewed main-app SurfaceView snapshot still loads a fixed 16-image legacy `/assets/unit_sprites/sprite_NN.png` set, leaves `KNOWN_ASSETS` empty, uses `sprite_index` from the unit grid, and defaults `showUnits` to false because those legacy sprites are placeholder-quality.
+- No B3 `surface_manifest` consumption or RH-400 identity-to-sprite integration was found in that source snapshot.
+- The legacy 16-image sprite set, procedural placeholder generators, B3 manifest, and Catalog representations are separate concerns.
+- Current source evidence must be rechecked before any execution; this task does not assume that a manifest schema or asset path is already implemented.
 
-## Scope
+## Main-app scope
 
-### Phase 1 — Integrate the approved surface manifest
+1. Re-read the active Surface asset/representation wiki and inspect current main-app code, data, asset directories, generation outputs, and serving configuration.
+2. Establish the authoritative unit/object identity used to associate a Surface sprite with its source object. Do not infer identity from filenames, sprite indices, or naming similarity.
+3. Verify whether the B3 manifest exists in source/data and record its exact shape, identity key, representation type, path semantics, and provenance. If absent or incomplete, report the gap rather than inventing a schema.
+4. Establish which process owns manifest production and how approved generated sprite assets become available to the UI application.
+5. Verify path/URL semantics and safe delivery using the existing main-app asset-serving conventions. Do not assume a filesystem path is a browser URL.
+6. Define the minimum main-app-to-UI payload/asset contract, including missing/unknown entry behavior and any source metadata required for debugging.
+7. Keep Catalog renders, Blueprint images, inventory icons, terrain/biome tiles, and Surface sprites distinct.
 
-1. Read the current active wiki page defining surface asset identity/manifest behavior and trace the current Surface renderer's asset loading and unit-grid data.
-2. Confirm the exact manifest schema, identity key, path semantics, fallback behavior, and RH-400 surface representation from current authoritative sources.
-3. Connect the renderer to the approved manifest contract, preserving unit identity as the lookup key.
-4. Keep catalog render/icon paths and behavior unchanged.
-5. Do not generalize beyond the approved contract or create a new global asset architecture as an incidental part of this task.
+## Out of scope
 
-### Phase 2 — Verify the integration
-
-After Phase 1 is implemented and its changes are available:
-
-1. Verify the RH-400 surface representation resolves through the approved identity/manifest path.
-2. Verify transparency, orientation, dimensions/format expectations, and actual renderer consumption.
-3. Verify missing or unknown manifest entries follow the documented fallback behavior.
-4. Verify catalog renders/icons remain separate and unaffected.
-5. Determine whether the implementation supports other manifest entries through the same contract or is still RH-400-specific; report the evidence.
-6. Run focused tests and report exact commands and results. Do not claim runtime rendering was verified from static inspection alone.
+- Editing the Surface renderer or any frontend view/JavaScript in `galaxy-game-ui`.
+- Re-enabling, re-cropping, or replacing the legacy placeholder sprite set.
+- Generating new imagery or changing existing generated assets.
+- Creating a broad asset registry or unrelated identity framework.
+- Implementing a production API or changing persistence/simulation behavior.
+- Changing Catalog presentation or substituting Catalog images for Surface sprites.
 
 ## Acceptance criteria
 
-- Surface renderer consumes the approved identity-keyed manifest.
-- RH-400 surface representation is discoverable through its authoritative identity.
-- Renderer consumes the intended surface sprite correctly, including transparency and orientation.
-- Unknown/missing entries follow the documented fallback behavior.
-- Catalog image paths and representations remain separate and unaffected.
-- Focused verification results and any remaining gaps are recorded.
+- [ ] Current authoritative B3 manifest status is established from source, not inferred from old task text.
+- [ ] Canonical object identity and Surface representation identity are documented with source evidence.
+- [ ] Manifest shape, path semantics, provenance, and missing-entry behavior are verified or explicitly recorded as unresolved.
+- [ ] Asset generation/storage and runtime delivery responsibilities are identified.
+- [ ] The minimum cross-repository payload/asset contract is recorded for the UI consumer task.
+- [ ] No frontend files, generated assets, or unrelated code are changed.
 
-## Guardrails
+## Dependencies and coordination
 
-- Do not enable, re-crop, or replace the legacy placeholder sprite set as a workaround.
-- Do not substitute catalog renders or blueprint images for surface sprites.
-- Do not modify generated assets during verification.
-- Do not infer asset identity from filenames or naming similarity when the manifest/authoritative data does not establish it.
-- Stop and report if the current wiki contract is incomplete or conflicts with source; do not invent a new contract.
-- Keep the work deferred behind current Rake execution and JSON/data-contract priorities.
-- No implementation, dispatch, or asset generation is authorized by this draft's creation.
-
-## Dependencies and sequence
-
-- **Prerequisite:** approved B3 surface representation/manifest contract and authoritative RH-400 surface asset identity/path.
-- **Phase order:** Phase 1 integration must complete before Phase 2 verification.
-- **Related historical records:** C5 — Implement Surface Asset Integration; D3 — Verify Surface Asset Integration, both retained in `tasks/review/deferred-cleanup/`.
-- **Related workstream:** Visual Asset Generation and Presentation README.
+- **UI consumer:** `projects/galaxy-game-ui/tasks/drafts/2026-12-30-MEDIUM-FEATURE-SURFACE-MANIFEST-RENDERER-CONSUMPTION.md`.
+- The UI consumer must not invent a manifest schema or assume asset URLs until this source-side contract is established.
+- The UI's initial Surface view port is a separate prerequisite for renderer integration; it may use clearly identified prototype data/assets while the authoritative manifest contract is being established.
+- Keep this work deferred behind the owner-selected Rake execution and JSON/data-contract priorities.
 
 ## Completion evidence
 
-When authorized and completed, record:
-- exact source files changed;
-- manifest identity and resolved asset path;
-- fallback behavior;
-- focused test commands and exact pass/fail counts;
-- rendering evidence for transparency/orientation/consumption;
-- catalog-isolation result;
-- any follow-up task required.
-
+Record exact source files and data inspected, verified identity/manifest fields, asset provenance and availability, path/URL behavior, tests run, unresolved questions, and the contract handed to the UI task. Static inspection must not be described as runtime delivery verification.
