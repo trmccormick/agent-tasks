@@ -1,130 +1,52 @@
-# Galaxy Game UI — Status
+# GalaxyGame UI — Current Status
 
-**Last updated**: 2026-11-13
-**Canonical plan**: `PLANNING-SESSION-2026-10-23.md` · **Branches**: `BRANCHES.md`
+**Last updated:** 2026-12-30  
+**Source review:** `galaxy-game-ui` main and `agent-tasks` main, read-only repository inspection. No local working-tree or browser/runtime verification was performed.
 
-## Active track
+## Current application state
 
-- **Branch**: `main` (verified; `review/qwen-ui-prototype` does not exist locally or remotely)
-- **Next task**: Awaiting Tracy's selection from backlog (suggested order below)
-- **Architecture**: JSON fixtures + GameDataJsonLoader; no GameState; no world data in user metadata
-- **Completed**: T3a (commit `b1eb0d3`), T3a-2 (commit `c01b23d`, approved by Tracy 2026-10-30)
-- **Pending**: T3b (JSON Fixture Loader — never implemented, remains pending); T3c (Dashboard Overview — approved but never implemented; admin intent overlaps with Admin Shell/AI Manager tasks, player-dashboard intent unresolved)
-- **Approval**: T3b, T3c — reviewed GO by Grok (2026-10-23); approved by Tracy (2026-10-24) with edits applied (commit 9161b65); both remain in drafts/ until dispatched.
+- **Framework:** Rails 8.1, verified from `galaxy-game-ui/Gemfile.lock`.
+- **Planetary:** `player/planetary` route, `PlayerController#planetary`, view, and `player/planetary.js` exist. The controller still supplies hardcoded mock Earth and terrain values. The existing renderer is reused from the main app; this is not a live data/API integration.
+- **Space:** `player/space` route, controller, view, and `player/space.js` exist. The controller uses `Lookup::StarSystemLookupService` for source star-system JSON, but universe/catalog/craft/operation data still includes fixtures. This is a mixed prototype data path, not a production API.
+- **Surface:** no Player Surface route, controller, view, or renderer was found in the inspected source tree. The initial Surface port remains necessary.
+- **API/data boundary:** not fully split or finalized. The development read-only JSON mount and current lookup services are transitional mechanisms, not a completed production API.
+- **Runtime evidence:** no browser/runtime verification was performed during this reconciliation.
 
-## Working tree status (prototype repo: `/Users/tam0013/Documents/git/galaxy-game-ui`)
+## Current task disposition
 
-**Container**: `galaxy_game` is **stopped** (not running). Does not block source inspection or preparation.
+| Work item | Current record | Reconciliation |
+|---|---|---|
+| Planetary initial port | November 13 task in `tasks/review/` (duplicate in `hold_for_review/`) | Route/view/renderer exist and a November 14 synthesis report exists. Do not repeat the port. Existing controller mock data and missing current runtime/acceptance evidence remain. Keep the task for focused disposition; do not mark complete from source presence alone. |
+| Planetary layout | `tasks/completed/2026-11/2026-11-16-MEDIUM-REFACTOR-PLAYER-PLANETARY-LAYOUT.md` | Retained as completed historical work. |
+| Planetary data integration | `tasks/drafts/2026-11-19-MEDIUM-FEATURE-USE-LOADED-DATA-PLAYER-PLANETARY-VIEW.md` | Still relevant in principle; revise its stale dependency on the superseded JSON lookup task before dispatch. |
+| Surface initial port | November 13 task in `tasks/review/` (duplicate in `hold_for_review/`) | No Player Surface implementation found. Keep as the initial UI port; manifest consumer is a separate later task. |
+| Surface manifest consumer | `tasks/drafts/2026-12-30-MEDIUM-FEATURE-SURFACE-MANIFEST-RENDERER-CONSUMPTION.md` | New UI-owned draft; blocked by initial Surface port and main-app source contract. |
+| Space first slice | November 13 task in `tasks/review/` | Space source exists, but current task's completion evidence and relationship to the later individual-craft workspace task need reconciliation. Do not dispatch the stale first-slice instructions unchanged. |
+| Space live data readiness | `tasks/hold_for_review/2026-12-12-HIGH-SPACE-OPERATIONS-LIVE-API-AND-SPATIAL-DATA-READINESS.md` | Cross-repository read-only review; keep distinct from frontend implementation. |
+| Craft operations interactions | `tasks/drafts/2026-11-19-MEDIUM-FEATURE-ADAPT-CRAFT-OPERATIONS-INTERACTIONS.md` | Later UI interaction work; select one concrete workflow and reconcile dependencies first. |
+| Structure detail | `tasks/drafts/2026-11-27-MEDIUM-RESEARCH-REUSABLE-STRUCTURE-DETAIL-WORKSPACE.md` | UI research draft; coordinate with main-app equipment/data work. |
+| AI Manager status/feed | Two December 10 drafts under `tasks/drafts/` | Overlap must be reconciled against main-app event/state production and API exposure before promotion. |
 
-**8 untracked files** (all in the nested `galaxy-game-ui/` subdirectory of this repo):
+## Existing completed work
 
-| # | Path | Status |
-|---|------|--------|
-| 1 | `galaxy-game-ui/app/controllers/admin/ai_manager_controller.rb` | Untracked |
-| 2 | `galaxy-game-ui/app/views/admin/ai_manager/decisions.html.erb` | Untracked |
-| 3 | `galaxy-game-ui/app/views/admin/ai_manager/index.html.erb` | Untracked |
-| 4 | `galaxy-game-ui/app/views/admin/ai_manager/missions.html.erb` | Untracked |
-| 5 | `galaxy-game-ui/app/views/admin/ai_manager/patterns.html.erb` | Untracked |
-| 6 | `galaxy-game-ui/app/views/admin/ai_manager/performance.html.erb` | Untracked |
-| 7 | `galaxy-game-ui/app/views/admin/ai_manager/planner.html.erb` | Untracked |
-| 8 | `galaxy-game-ui/app/views/admin/ai_manager/show_mission.html.erb` | Untracked |
+- October 2026 CSS foundation and layout shell tasks are under `tasks/completed/2026-10/`.
+- November 16 Player Planetary layout refactor is under `tasks/completed/2026-11/`.
 
-**Origin**: Unknown — not yet established whether these are from a prior AI Manager session or other ongoing work. **Do not delete, move, stage, modify, or overwrite.** Preserve exactly as found.
+## Queue integrity issues
 
-## T3b/T3c reconciliation (not superseded)
+- Planetary and Surface November 13 port tasks have byte-identical duplicate copies in both `tasks/review/` and `tasks/hold_for_review/`. They should be reduced to one canonical record after reference checks; no unique content is lost by deduplication.
+- Space's November 13 task copies are not identical: the `hold_for_review/` copy is a later revised individual-craft workspace task, while the `review/` copy is the older first-slice task. Do not delete or merge them solely because their filenames match.
+- The old project README and draft README were stale and have now been replaced with current indexes.
+- Historical local status notes about eight untracked AI Manager files are not reverified against the current local checkout. Preserve and inspect local working-tree state before any implementation; do not infer their current status from this file.
 
-- **T3b (JSON Fixture Loader)**: Never implemented. No `GameDataJsonLoader` service exists; no `db/mock_data/` directory. Remains pending — not superseded by the six new backlog tasks.
-- **T3c (Dashboard Overview)**: Approved but never implemented. Its original intent was a thin dashboard placeholder. The Admin Shell task (#5) and AI Manager task (#6) overlap with the admin portion of what T3c would have covered, but T3c's **player-facing dashboard** component is not addressed by any backlog task. Relationship unresolved — do not declare superseded without Tracy's review.
+## Next review sequence
 
-## Backlog (approved, awaiting dispatch)
+1. Reconcile the Planetary, Surface, and Space November 13 records against their synthesis reports, current source, and exact duplicates. Decide whether to revise, move, supersede, or close each record; do not dispatch.
+2. Revise Planetary data integration to remove the obsolete JSON lookup task as a standalone blocker and match the current controller/provider boundary.
+3. Keep Surface initial port separate from the new manifest-consumer task; coordinate the latter with the main-app manifest source contract.
+4. Reconcile the Space first-slice task against the later individual-craft workspace task and current source. Keep the December 12 live-data review as a separate cross-repository prerequisite.
+5. Reconcile the two AI Manager feed drafts against each other and the main-app event/API work.
 
-| # | Task | File | Complexity | Recommended Agent |
-|---|------|------|-----------|-------------------|
-| 1 | Player Planetary View | `2026-11-13-MEDIUM-FEATURE-PORT-PLAYER-PLANETARY-VIEW.md` | Med-High | Qwen (local) |
-| 2 | Player Surface View | `2026-11-13-MEDIUM-FEATURE-PORT-PLAYER-SURFACE-VIEW.md` | Med-High | Qwen (local) |
-| 3 | Player Space Workspace | `2026-11-13-MEDIUM-FEATURE-PORT-PLAYER-SPACE-WORKSPACE.md` | High | Claude Sonnet (premium) |
-| 4 | Player Settlement Placeholder | `2026-11-13-MEDIUM-FEATURE-CREATE-PLAYER-SETTLEMENT-PLACEHOLDER.md` | Low | Qwen (local) |
-| 5 | Admin Shell and Overview | `2026-11-13-MEDIUM-FEATURE-CREATE-ADMIN-SHELL-AND-OVERVIEW.md` | High | Claude Sonnet (premium) |
-| 6 | AI Manager Inspection Workspace | `2026-11-13-MEDIUM-FEATURE-CREATE-AI-MANAGER-INSPECTION-WORKSPACE.md` | High | Claude Sonnet (premium) |
+## Authorization boundary
 
-**Suggested dispatch order**: Planetary → Surface → Space → Settlement → Admin Shell → AI Manager (one at a time).
-
-## Routing Recommendation (Planning Agent Assessment — Tracy to approve)
-
-| Task | File | Complexity | Write Targets | Recommended Agent | Rationale |
-|------|------|-----------|---------------|-------------------|-----------|
-| **T3a** | `2026-10-23-HIGH-UI-CSS-FOUNDATION.md` | Low | 1 file (CSS) | Qwen (local) | Single-file CSS, no functional risk |
-| **T3b** | `2026-10-23-HIGH-JSON-FIXTURE-LOADER-SYSTEMS.md` | Medium | 3 files (service + data) | Qwen (local) | Ruby service pattern is straightforward; no UI impact |
-| **T3a-2** | `2026-10-23-HIGH-UI-LAYOUT-SHELL.md` | Med-High | 1 file (layout, 26 wvu refs) | Qwen (local) | Single file but high visual impact — local first per Rule 23 |
-| **T3c** | `2026-10-23-HIGH-DASHBOARD-OVERVIEW-FROM-FIXTURES.md` | High | 2 files + potential tests | Claude Sonnet (premium) | Multi-file coordination; higher risk of subtle bugs |
-
-**Parallel execution groups**:
-1. **Group A**: T3a + T3b (no file conflicts, but run one at a time: T3a first, then T3b)
-2. **Group B**: T3a-2 (depends on T3a only — run after Group A passes)
-3. **Group C**: T3c (depends on T3a + T3a-2 + T3b — run after all three are approved)
-
-### Dependency Graph
-```
-T3a ──→ T3a-2 ──→ T3c
-  │                           ↑
-  └─────── T3b ──────────────┘
-```
-
-### Key Constraints
-- **Rule 26**: No autonomous git commit or push — all commits require explicit human approval
-- **Rule 28**: `data/` is gitignored — fixtures go under `db/mock_data/` (tracked)
-- **Rule 17**: Synthesis reports required before implementation for shared concerns
-- **Container name**: UI app = `galaxy_game` (NOT `web`, which is main game server)
-
-## Open Sessions
-
-| Session Label | Agent | Task | State | Last Touched | Local Commits | Notes |
-|---|---|---|---|---|---|---|
-| ~~T3a-implementation~~ | **(Tracy to assign)** | ~~2026-10-23-HIGH-UI-CSS-FOUNDATION~~ | ~~approved, pending dispatch~~ | ~~2026-10-23~~ | ~~No~~ | **COMPLETED** — commit `b1eb0d3` on `review/qwen-ui-prototype` |
-| T3b-implementation | **(Tracy to assign)** | 2026-10-23-HIGH-JSON-FIXTURE-LOADER | approved, pending dispatch | 2026-10-23 | No | Superseded by backlog tasks (see above) |
-| ~~T3a-2-implementation~~ | **(Tracy to assign)** | ~~2026-10-23-HIGH-UI-LAYOUT-SHELL~~ | ~~depends on T3a~~ | ~~2026-10-23~~ | ~~No~~ | **COMPLETED** — commit `c01b23d`, approved by Tracy 2026-10-30 |
-| T3c-implementation | **(Tracy to assign)** | 2026-10-23-HIGH-DASHBOARD-OVERVIEW | status: drafts (not moved — depends on T3b) | 2026-10-23 | No | Superseded by backlog tasks (see above) |
-| **New backlog** | **(Tracy to assign)** | 6 new tasks (Planetary → Surface → Space → Settlement → Admin Shell → AI Manager) | approved, awaiting dispatch | 2026-11-13 | No | See Backlog table above; suggested order: one at a time |
-
-## Do not implement
-
-- `tasks/drafts/2026-10-23-HIGH-DASHBOARD-EVE-CSS-FOUNDATION.md` (GameState)
-- `tasks/drafts/TASK-3-REVISION-NOTES.md`
-
-## Preserved work
-
-- Remote `main`: first-attempt dashboard panels
-- Local git-ignored first-attempt tree: Qwen reference only
-
-## Stale docs (ignore until rewritten)
-
-- Older Phase 1 CSS blocker narrative in previous status
-- `INCREMENTAL-TASK-PLAN.md` Tasks 4–8 (rewrite after T3c)
-
----
-
-## 📝 Session Log — 2026-10-26 (Qwen T3a CSS Foundation — incomplete)
-
-- **Changed**: `galaxy-game-ui/app/assets/tailwind/application.css` (added Galaxy Game tokens in @theme block), `galaxy-game-ui/app/assets/builds/tailwind.css` (rebuilt via `rails tailwindcss:build`). Verified via `git diff --stat` (26 insertions, 2 deletions).
-- **Committed**: none (`git log --oneline -5` shows no new commits).
-- **Not committed**: Two CSS files modified (app/assets/tailwind/application.css, app/assets/builds/tailwind.css) remain uncommitted. See handoff for details.
-- **Stop condition**: Session became stale; other work may have continued. Incomplete: (a) git mv drafts→active not persisted, (b) no browser screenshots taken, (c) no approval verification step. Handed off to planning agent for review and next dispatch. See handoff file: `handoffs/copilot-haiku/2026-10-26-IMPLEMENTATION-GALAXY-GAME-UI-CSS-INCOMPLETE.md`
-
----
-
-## 📝 Session Log — 2026-10-26 (Planning Session Closeout)
-
-- **Changed**: Inventory completed; issues identified (see handoff). Files modified but not committed: `status.md` (routing table added, awaiting revision per handoff Issues 1–3).
-- **Committed**: none (awaiting human approval for Issues 1–3).
-- **Not committed**: status.md (contains approved routing table for T3a–T3c dispatch; one file has incorrect YAML status requiring fix).
-- **Stop condition**: Inventory complete. Three issues identified and documented in handoff; planning agent awaiting human approval to proceed with fixes and commit. Next action: human approves Issue 1–3 fixes, then planning agent updates files, stages explicit paths, commits. See handoff: `handoffs/copilot-haiku/2026-10-26-PLANNING-SESSION-CLOSEOUT.md`
-
----
-
-## 📝 Session Log — 2026-10-30 (Planning Inventory & Bookkeeping)
-
-- **Verified**: T3a committed as `b1eb0d3` on `review/qwen-ui-prototype`; T3a-2 committed as `c01b23d`, approved by Tracy 2026-10-30.
-- **Changed**: (a) T3a task file — status set to `completed`, completion note added citing `b1eb0d3`; (b) T3a-2 task file — four acceptance boxes ticked ([x] grep returns nothing, [x] / renders with new shell, [x] /session/new readable on new background, [x] screenshots approved by Tracy), approval section added; (c) status.md — header date updated to 2026-10-30, Open Sessions table refreshed (T3a/T3a-2 marked completed, T3b next, T3c left in drafts), next task set to T3b or sign-in cleanup at Tracy's choice; (d) T3c YAML status changed active → drafts (file not moved).
-- **Committed**: none (awaiting human approval).
-- **Not committed**: Four files modified (status.md, T3a task file moved to completed/2026-10/, T3a-2 task file with four acceptance boxes ticked, T3c YAML status changed active → drafts). No git diff pasted here.
-- **Next action**: Human approves changes, then planning agent stages explicit paths and commits. Next implementation task: T3b (JSON fixture loader) or sign-in view cleanup draft (being added separately).
+This status update is task/documentation housekeeping only. No application code, fixtures, JSON, assets, API, tests, or runtime behavior were changed. No task was dispatched or promoted. Do not infer implementation, commit, or push authorization from a task's historical GO disposition.
