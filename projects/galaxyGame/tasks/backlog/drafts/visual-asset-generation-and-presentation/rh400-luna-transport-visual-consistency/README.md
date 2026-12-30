@@ -4,7 +4,7 @@
 
 This README is a durable working note for **ChatGPT** to use when the owner and ChatGPT return to this visual-asset work. It is not an agent-dispatch instruction, implementation task, or request for another agent to take ownership.
 
-This is **low-priority, occasional work**. The owner and ChatGPT may return to it from time to time when there is room in the broader GalaxyGame development sequence. It is paused by default and must not displace work needed to reach a running, observable simulation.
+This is **low-priority, occasional work**. As of 2026-12-29 it is explicitly deferred behind the current owner-selected Rake execution and JSON/data-contract work. It is paused by default, is not a prerequisite for either, and must not displace work needed to reach a running, observable simulation.
 
 Gemini may optionally be used to compare prompts or image-generation results. Gemini does not have Git access, so ChatGPT and the owner must provide the complete materials needed for each experiment directly. Do not assume Gemini can inspect repository files, wiki pages, prior chats, or Git history.
 
@@ -24,10 +24,10 @@ When the owner brings this work back:
 
 - The four core deliverables are a five-view catalog sheet, engineering blueprint, inventory icon, and game sprite.
 - The five-view catalog is one coordinated sheet: two large views across the top and three supporting views along the bottom.
-- The engineering blueprint is a technical line drawing, not a shaded 3D render.
+- The engineering blueprint is a technical line drawing, not a shaded 3D render. The RH-400 reference's side, top, front, and rear orthographic layout, fine monochrome linework, drafting grid, and reserved dimension/specification areas are the quality target.
 - The inventory icon and game sprite are separate standalone images, not panels in a contact sheet. Avoid frames, borders, badges, and UI containers.
 - White is the default background unless an asset-specific decision says otherwise.
-- Do not bake presentation titles, view labels, captions, specifications, filenames, or UI panels into standalone game assets.
+- Do not bake changeable dimensions, numerical values, units, dimension arrows, leaders, callouts, labels, specifications, filenames, or UI panels into generated image pixels. Compose blueprint annotations and Catalog values separately from authoritative blueprint/operational JSON, with each displayed value bound to its exact source field and units. The RH-400 reference's embedded numbers are layout examples, not data sources.
 - Physical craft identifiers, designations, and approved safety markings are legitimate object markings when supported by the blueprint or approved references.
 - Use only approved corporate/manufacturer logo assets and the correct version for the craft's design era. Never invent, approximate, redraw, substitute, or automatically modernize a logo.
 - Exploded views and feature close-ups are optional. Animation frames and damage states remain future work until their game use is defined.
@@ -49,6 +49,12 @@ If the owner chooses to involve Gemini, prepare a self-contained packet for that
 - A clear statement of the one variable being tested and what must remain fixed.
 
 Keep comparisons narrow and change one factor at a time. Gemini's response is experimental evidence, not project authority. ChatGPT and the owner evaluate the result against the blueprint, approved images, and current wiki rules.
+
+## Current priority and JSON data ownership — 2026-12-29
+
+The immediate development priorities are the current Rake execution work and JSON/data-contract work. This visual work remains deferred until the owner selects it; do not start image-generation runs or agent assignments in parallel.
+
+When resumed, the immediate consumer focus is Surface asset representation, with Catalog/Blueprint views also requiring the coordinated RH-400 visual standard. The generated image is only the visual layer. Values shown in Catalog/Blueprint presentations must be read from authoritative JSON and composed separately, so changes to dimensions or specifications do not require regenerating the artwork. For the engineering blueprint, the image-generation target is the clean technical drawing; dimensions, dimension graphics, labels, units, and specification blocks belong to the data-driven presentation layer.
 
 ## Scope and priority guardrails
 
