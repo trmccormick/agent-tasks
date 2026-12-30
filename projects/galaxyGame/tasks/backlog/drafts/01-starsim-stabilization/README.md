@@ -2,16 +2,14 @@
 
 **Status:** Draft organization; tasks are not dispatched.
 
-This phase separates the StarSim output-contract tests from the procedural-
+This phase separates the StarSim output-contract tests from procedural-
 generation quality work. SPEC-04 review and task closeout are complete; the
-task is recorded under `tasks/completed/2026-12/`. This does not make every
-remaining StarSim audit or stabilization idea active. HLT Prototype
-deployment/operations is the current owner-directed priority, and SPEC-04 is
-not its blocker. The owner has separately selected the equipment naming pass
-already underway; that existing assignment may finish without opening
-additional JSON/blueprint tasks. Do not infer permission for more parallel
-work from agent availability. The owner selects the next piece according to
-deployment needs.
+task is recorded under `tasks/completed/2026-12/`. StarSim is not the current
+main focus. Current owner-directed priorities are tracked in the project
+status and active task records; this README is a planning/reference area, not
+an instruction to start parallel work. Do not infer permission for additional
+StarSim work from agent availability. The owner selects any next StarSim item
+according to current project needs.
 
 ## Intent and sequence
 
@@ -45,6 +43,43 @@ The acceptance question is **whether the generated system is good enough to play
 
 Generator tuning improves future output; surveying can refine existing systems. Do not require wholesale regeneration of existing systems to benefit from improved generation rules, and do not assign survey/knowledge behavior to StarSim itself. Keep physical-body existence separate from what a player or NPC currently knows about it.
 
+## Experimental convergence and retained findings — 2026-12-30
+
+The owner-shared Alpha Centauri examples show that the hybrid-completion idea
+has moved beyond an isolated proposal: partial known-system JSON has been fed
+to StarSim, supplied stars and known planets retained, and additional planetary
+content generated so the result can be used as a playable game system. The
+later experiment used `from_seed` and `from_template` markers and included
+game-facing fields such as volatile reservoirs, material-yield bias,
+terraforming difficulty, and market status.
+
+Treat those examples as historical experiment evidence, not current source
+truth, passing-test evidence, or an approved output schema. The owner confirms
+that work has continued since these examples. The wiki now records the
+converging intent and the questions they exposed:
+[System Blueprints & Procedural Generation](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/astronomy/system_blueprints.md#hybrid-completion-experiments-are-converging--historical-evidence-2026-12-30).
+
+Carry these concerns forward when existing drafts are reviewed:
+
+- stable unique identifiers for generated additions and retained seed bodies;
+- correct host-star association, stellar mass/luminosity use, orbital periods,
+  and later multi-star stability work;
+- consistency between top-level and nested orbital values and their units;
+- physically plausible, mutually consistent planetary properties;
+- atmosphere and environmental-data shape/key consistency, including duplicate
+  key protection and conflicting duplicate attributes;
+- a clear distinction between observed/seeded facts, template-derived values,
+  procedural additions, and game-specific state.
+
+The examples raise these questions; they do not prove that every issue remains
+in current code. Recheck the current branch and tests before changing or
+creating a fix. Preserve the successful seeded-completion intent without
+treating `from_seed` / `from_template` as a finalized provenance contract.
+
+This work remains deferred behind current owner-directed priorities. Do not
+promote, dispatch, regenerate canonical system data, or create a broad StarSim
+rewrite from this note.
+
 ## Contract lane
 
 - **SPEC-01 — Helper + procedural path:** completed.
@@ -69,6 +104,10 @@ These are separate open tasks that have not yet been executed:
   compatibility, inventory consumers, and resolve (or escalate) the conflict
   between phase-state percentages and surface-coverage semantics. No fix or wiki
   change is authorized by this investigation.
+- **Generated-star physics correction:** the existing
+  `2026-12-29-MEDIUM-BUG-FIX-STARSIM-SEED-PLANETS-USE-GENERATED-STAR.md`
+  remains a draft for a bounded single-generated-star path correction. It does
+  not cover hybrid-path tuning or multi-star dynamics.
 
 The [completed hydrosphere composition schema-consistency task](../../completed/2026-08/2026-08-23-MEDIUM-BUG-FIX-HYDROSPHERE-COMPOSITION-SCHEMA-CONSISTENCY.md)
 is a related reference for both tasks. The completed
@@ -89,10 +128,23 @@ because the preceding item is complete or an agent becomes available.
 1. **SPEC-04 — hybrid seed preservation:** completed; its review and task closeout are recorded in the completed task file. SPEC-01 through SPEC-04 are the output-contract/API-facing test series and remain separate from generator-quality work.
 2. **Hydrosphere composition-generation audit:** existing draft in this folder. Reassess procedural, hybrid/seed-completion, and accretion behavior against current source and completed schema findings.
 3. **Hydrosphere `state_distribution` contract audit:** existing read-only draft in this folder. Verify readers, shape/units, and meaning before deciding whether any implementation or documentation change is warranted.
-4. **Generator corrections:** derive bounded fix tasks only from SPEC-04 failures and the two audits. Do not create a broad generator refactor or assume every historical concern is still present.
-5. **Astronomy provider integration:** after required generator corrections, verify the existing SIMBAD/NASA Exoplanet Archive clients against live provider behavior and the actual StarSim consumer path. Coordinate with the independent JSON/material workstream; do not recreate the clients or block unrelated StarSim corrections on material changes.
+4. **Generated-star physics correction:** existing draft
+   `2026-12-29-MEDIUM-BUG-FIX-STARSIM-SEED-PLANETS-USE-GENERATED-STAR.md`.
+   Revalidate its old source/branch assumptions before any promotion; keep its
+   single-star generated-seed scope separate from hybrid completion and
+   multi-star follow-ups.
+5. **Additional hybrid/output corrections:** derive only after checking the
+   current generator paths and the historical experiment findings against
+   current source and tests. Keep each confirmed defect bounded; no broad
+   refactor or automatic task creation.
+6. **Astronomy provider integration:** when owner-selected, verify the existing
+   SIMBAD/NASA Exoplanet Archive clients against live provider behavior and the
+   actual StarSim consumer path. Coordinate with the independent JSON/material
+   workstream; do not recreate the clients or block unrelated corrections on
+   material changes.
 
-The first three items are the existing task files in this folder. The later correction and provider-integration tasks are derived work, not yet authorized or dispatch-ready.
+Items 2–4 correspond to existing draft files in this folder. Items 5–6 are
+derived work, not yet authorized or dispatch-ready.
 
 ### Deferred StarSim world-population follow-up
 
@@ -129,7 +181,10 @@ files bounded to their specific work.
 
 ## Next review and coordination
 
-Current StarSim implementation/stabilization work is underway. Coordinate against that work and do not dispatch overlapping changes to the same generator paths or shared files. The existing generator drafts remain the planning record; reconcile their scope with the current implementation handoff before any further dispatch.
+StarSim generation is not the current main focus. Keep the existing drafts as
+the planning record, and reconcile each against current source and any later
+implementation handoff before promotion. Do not dispatch overlapping changes
+to the same generator paths or shared files.
 
 The existing generator drafts are retained, unexecuted work—not an automatic
 dispatch queue. SPEC-04's review and task closeout are complete; any further
@@ -144,10 +199,12 @@ a prerequisite to the active HLT Prototype work:
    handling. The current draft is investigation-only; implementation follows
    only if the evidence and owner decision justify it. Sequence or split work only where shared files or decisions
    actually conflict.
-3. Address the existing generator corrections that are needed for the current
-   StarSim path. Keep unrelated terrain-quality, coverage, and rendering
-   concerns in the future-work area unless evidence ties a defect to the
-   current five-body path.
+3. Reassess the existing generated-star physics draft against current source
+   and tests before promotion. Keep it bounded to its stated path.
+4. Record any additional hybrid-completion corrections only after confirming
+   that the historical finding still exists in the current implementation.
+   Keep unrelated terrain-quality, coverage, and rendering concerns in the
+   future-work area unless evidence ties a defect to a current playable path.
 4. After generator corrections, define the bounded StarSim setup/API-client
    integration task. Verify provider query/response compatibility and the
    consumer integration path for the existing astronomy clients. Include a compatibility check against the current material

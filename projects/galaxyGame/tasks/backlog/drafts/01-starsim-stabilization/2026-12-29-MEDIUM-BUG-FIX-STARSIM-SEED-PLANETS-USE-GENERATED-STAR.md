@@ -141,6 +141,26 @@ Follow the startup sequence in the Agent Dispatch Interface, then read this file
 
 This is generator tuning under the workstream README (output loads, but is unrealistic). It matters because the initial system must offer better terraforming targets than Sol.
 
+### Related hybrid-completion experiments (2026-12-30)
+
+The owner has since shared earlier Alpha Centauri experiments in which a partial
+seed containing Alpha Centauri A/B, Proxima Centauri, and known Proxima planets
+was completed by StarSim into a playable system. A later test marked retained
+planets with `from_seed: true` and template-derived additions with
+`from_template: true`; generated planets were associated with different
+parent stars. These examples establish useful project intent and historical
+test evidence, but are not the current JSON contract or proof of current source
+behavior.
+
+Keep this task's scope narrow: it addresses generated-star properties for the
+new-system terrestrial-planet path. It does not fix hybrid seed completion,
+the hybrid `generate_planet_at_orbit` path, identifier assignment, atmosphere
+normalization, or multi-star orbital stability. The examples raised follow-up
+questions about duplicate generated identifiers, missing seed-body identifiers,
+top-level versus nested orbital-period consistency, and host-star-specific
+physics. Recheck those against current source before creating separate fixes.
+See the wiki's [historical hybrid-completion experiment record](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/astronomy/system_blueprints.md#hybrid-completion-experiments-are-converging--historical-evidence-2026-12-30).
+
 ## Problem Statement
 Found by static reading of `develop` at `b74315a8`, plus one generated file. Nothing was executed.
 
@@ -178,7 +198,7 @@ No migration needed.
 - `generate_planet_at_orbit` (hybrid path): its temperature formula looks wrong, and `(1/4)` is integer division, which gives exponent 0.
 - The `use_accretion` branch reads `system_data["stars"]` before `system_data` is assigned.
 - Template top-level `orbital_period` disagreeing with the orbit's period; atmosphere JSON shape differences.
-- Spacing of non-template planets, moon densities, multiple-star systems (use the first star).
+- Spacing of non-template planets, moon densities, and multi-star orbital stability/host-selection rules. This task remains limited to one generated primary star; do not treat first-star-only handling as the final multi-star design.
 - Existing JSON files. No regeneration or editing.
 
 ## Implementation Steps
@@ -214,7 +234,7 @@ No commit or push without reviewer GO and Tracy's explicit authorization.
 **Related tasks**: StarSim SPEC-01 to SPEC-04 (completed, tests only)
 
 ## Git Branch Setup
-**Task starting/base branch**: `develop` (verified at `b74315a8` when drafted)
+**Task starting/base branch**: `develop` (historical draft reference: `b74315a8`; re-verify the current branch head and source before any promotion or dispatch).
 Create a feature branch `fix/starsim-seed-star-physics`. Do not work on the missions branch.
 
 ## Workstream / Phase Context

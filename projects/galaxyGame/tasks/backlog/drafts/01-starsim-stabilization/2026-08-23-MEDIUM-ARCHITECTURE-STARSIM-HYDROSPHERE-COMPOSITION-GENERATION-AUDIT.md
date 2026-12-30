@@ -37,6 +37,17 @@ which paths are active, how their outputs are consumed, and whether the
 accretion-path difference matters to current gameplay. Do not assume that all
 procedural paths omit composition or that every path must produce it.
 
+## Owner-shared experiment context (2026-12-30)
+
+One earlier completed Alpha Centauri experiment included
+`hydrosphere_attributes.total_water_mass` and
+`hydrosphere_attributes.surface_coverage`; a later test output omitted a
+hydrosphere block. These are historical examples, not a current schema or
+proof that either generation path is defective. Use them only as comparison
+fixtures when tracing the actual standard, hybrid, and accretion producers and
+their consumers. Do not infer that all generated bodies must have hydrosphere
+data or that the absence in the later sample is itself a bug.
+
 ## Questions to resolve
 
 1. What composition shapes are present in the current hand-authored Sol data,

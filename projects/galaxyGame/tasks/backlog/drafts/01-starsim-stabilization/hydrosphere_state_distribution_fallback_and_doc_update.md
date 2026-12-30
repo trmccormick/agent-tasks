@@ -40,6 +40,17 @@ The draft must establish the actual producer/reader contract before proposing
 any code or data change. Do not assume surface coverage, mass fraction, or
 phase fraction merely because one legacy document says so.
 
+## Owner-shared experiment context (2026-12-30)
+
+The earlier completed Alpha Centauri example included
+`hydrosphere_attributes.total_water_mass` and
+`surface_coverage`; the later test output omitted a hydrosphere block.
+Neither example includes `state_distribution`, so they do not resolve its
+meaning or validate the existing array-to-hash conversion. In particular,
+do not infer that `surface_coverage` is a phase-state percentage. Treat both
+outputs as historical comparison material only and verify current producers
+and readers as specified below.
+
 ## Investigation questions
 
 1. What shapes are currently produced and stored: array, object/hash, missing,
