@@ -13,7 +13,7 @@ local_worker_safe: true
 
 ## Prior task reconciliation
 
-This draft supersedes the implementation assumptions and stale dispatch instructions in the older review item `projects/galaxyGame/tasks/review/deferred-cleanup/2026-08-23-LOW-BUG-FIX-MISSING-BIOME-TERRAIN-TILE-ASSETS.md`. Preserve that older file as historical evidence until its disposition is reviewed; do not dispatch it alongside this task. The Dec 6 code inspection identifies path-contract inconsistencies that must be resolved before deciding whether any image regeneration is necessary.
+This draft supersedes the implementation assumptions and stale dispatch instructions in the older review item `projects/galaxyGame/tasks/review/superseded/2026-08-23-LOW-BUG-FIX-MISSING-BIOME-TERRAIN-TILE-ASSETS.md`. That older file is now retained under `tasks/review/superseded/` as historical evidence; do not re-review or dispatch it alongside this task. The Dec 6 code inspection identifies path-contract inconsistencies that must be resolved before deciding whether any image regeneration is necessary.
 
 ## Context
 
