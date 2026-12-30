@@ -53,7 +53,7 @@ Keep the established one-view-at-a-time approach. Do not bundle multiple pages i
 
 ## Implementation boundaries
 
-- The main GalaxyGame application is Rails 7; the separate UI prototype is Rails 8.1. Keep their codebases and runtime assumptions distinct.
+- The main GalaxyGame application and the separate UI prototype are both Rails 8.1. Keep their codebases and runtime assumptions distinct.
 - The prototype work is primarily UI work. Do not add models, migrations, general controllers/APIs, persistence, or simulation behavior unless Tracy explicitly approves a separately bounded requirement.
 - Reuse existing game JSON definitions and lookup behavior; do not duplicate static game definitions in prototype mock data.
 - Mock only dynamic state not supplied by the existing definitions.
