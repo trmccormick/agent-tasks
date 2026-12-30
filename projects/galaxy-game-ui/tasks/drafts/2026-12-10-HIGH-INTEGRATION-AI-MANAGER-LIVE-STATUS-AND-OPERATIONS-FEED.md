@@ -97,3 +97,28 @@ Report:
 - unavailable source fields/endpoints recorded for the main-game owner;
 - integration test evidence for a Luna decision-to-outcome sequence;
 - any remaining gaps before the landing and Admin views can be called live.
+
+## Consolidated requirements from the companion December 10 UI draft
+
+This task is the single surviving UI consumer work order. The overlapping `2026-12-10-HIGH-FEATURE-CONSUME-GALAXYGAME-STATUS-AND-AI-MANAGER-FEED.md` has been archived as superseded; its unique constraints are preserved here.
+
+### Data scopes and audience boundaries
+
+Treat these data scopes separately and enforce them at the API/authorization boundary:
+
+1. **Universe-wide/public status:** concise system/universe status, expansion summary, and a limited recent-activity subset safe for public display. Do not expose private player data or the full Admin event stream.
+2. **NPC/organization operations:** Admin AI Manager overview, decision log, task workbench, mission execution, and full authorized operational event history. Show the operating context and scope explicitly.
+3. **Player-specific information:** only in authenticated Player views and only when the approved API authorization contract permits it. Do not leak Player-specific records into public or Admin feeds, and do not filter universe-wide data by the current Player unless the contract requires that.
+
+### UI provider boundary
+
+- Inspect and preserve the existing `MockAiManagerApi` provider and its controller/spec usage. It is temporary fixture data, not a live API.
+- Establish one configurable UI API-client/provider boundary only after the paired main-app API contract is verified. Keep base URL, authentication, request handling, and errors out of view templates.
+- Keep fixture mode explicit and selectable for development/demo. Never silently fall back to fixtures while labeling the page as live.
+- Use the same presentation contract for mock and live providers where the actual API response supports it; do not let mock-only fields silently become backend requirements.
+
+### Cross-repository dependency
+
+The paired main-app producer task is `projects/galaxyGame/tasks/backlog/drafts/ai-manager/2026-12-10-HIGH-FEATURE-AI-MANAGER-OPERATIONAL-EVENT-FEED-API.md`. It remains draft-only and explicitly secondary until real domain outcomes and authoritative event producers exist. The UI task cannot implement a substitute event system or manufacture decisions/activity. It remains blocked until the main app exposes the required authoritative read contract and the authentication/authorization boundary is reviewed.
+
+The UI task owns only API consumption and presentation. Main GalaxyGame owns event production, persisted outcomes/history where appropriate, and API exposure. A source/API gap must be recorded for the main-app owner rather than patched in the UI.
