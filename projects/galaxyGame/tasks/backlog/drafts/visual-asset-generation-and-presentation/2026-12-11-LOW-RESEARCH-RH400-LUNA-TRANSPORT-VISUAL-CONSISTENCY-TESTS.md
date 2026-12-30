@@ -12,6 +12,8 @@ mvp_alignment: future
 
 **Draft only — paused, not dispatched.**
 
+**Priority update — 2026-12-29:** This work remains deferred behind the current Rake execution and JSON/data-contract work. It is not a prerequisite or blocker for either. Resume only when the owner selects this low-priority asset-validation work.
+
 This is low-priority future work for the owner and ChatGPT to work through together. It is not a Claude or Grok assignment and must not be routed to either agent. It is independent of the current deployment sequence and must not block StarSim, JSON, HLT Prototype, mission, or runtime work.
 
 Gemini may be used optionally as an image-generation/prompt-comparison participant. Gemini has no Git access, so it must be given the complete relevant materials directly for each review or generation exercise. Do not ask Gemini to inspect the repository, wiki links, or Git history as though it can access them. The owner and ChatGPT remain responsible for gathering and supplying the exact materials, interpreting Gemini's output, and updating project documentation.
@@ -87,17 +89,19 @@ This is a prompt/reference validation exercise, not an implementation of the dev
 4. Review each catalog sheet against its blueprint and existing approved reference. Confirm silhouette, proportions, orientation, working end, rear arrangement, materials, color palette, physical identifiers, and approved corporate markings.
 5. Treat only an owner-approved catalog image as the visual anchor for subsequent images. If the catalog itself drifts, correct and approve it before proceeding.
 
-### Test B — reproduce the four core deliverables
+### Test B — reproduce the four core deliverables and separate data annotations
 
 For each approved craft anchor:
 
-1. Generate the engineering blueprint as a separate image, preserving technical line-drawing presentation.
-2. Generate the inventory icon as a separate image with no frame or UI container.
-3. Generate the game sprite as a separate image with no frame or UI container, using the intended game-view context documented for that asset.
-4. Compare each result to the blueprint and approved catalog. Check that the craft remains the same design, not merely the same general vehicle category.
-5. Record the actual downloaded filename and the canonical destination filename for each output. Do not rely on generated text embedded in the image to identify the file.
+1. Generate the engineering blueprint as a separate image, preserving the RH-400 technical linework and orthographic presentation quality. The generated image must contain no changeable dimensions, numerical values, units, dimension arrows/extension lines, leaders, callout text, labels, or specification/title-block values.
+2. Treat the generated blueprint image as the visual linework layer only. Using the exact source blueprint JSON, prepare a separate non-production annotation proof showing how dimensions and other engineering values are composed from JSON. Record each displayed value's exact JSON file and field/path, source units, and presentation units. Do not transcribe values from the RH-400 reference image or hand-author substitute numbers.
+3. If the available presentation method supports a separate data-bound layer, demonstrate that changing a value in a temporary test copy/fixture updates the displayed annotation without regenerating the underlying image. Do not modify canonical blueprint or operational JSON and do not implement application code as part of this task. If no suitable overlay method is available, document the exact gap and keep the image/annotation separation explicit in the proof.
+4. Generate the inventory icon as a separate image with no frame or UI container.
+5. Generate the game sprite as a separate image with no frame or UI container, using the intended game-view context documented for that asset.
+6. Compare each result to the blueprint and approved catalog. Check that the craft remains the same design, not merely the same general vehicle category.
+7. Record the actual downloaded filename and the canonical destination filename for each output. Do not rely on generated text embedded in the image to identify the file.
 
-Do not generate the four assets as a single contact sheet. Do not add optional extras to this baseline run.
+Do not generate the four assets as a single contact sheet. Do not add optional extras to this baseline run. The catalog sheet remains the only core deliverable that intentionally contains five coordinated views; catalog values belong in the separate JSON-driven UI presentation, not in the image pixels.
 
 ### Test C — targeted component fidelity check
 
@@ -168,6 +172,10 @@ Keep generated test images and comparison notes in the designated asset experime
 
 - [ ] RH-400 and Luna Transport source blueprints and approved catalog anchors are identified and versioned.
 - [ ] The four core deliverables are tested as separate images for each craft, with the five-view catalog sheet as the only multi-view core image.
+- [ ] The engineering blueprint image contains clean technical linework without baked-in changeable values, units, dimension arrows, leaders, labels, or specification text.
+- [ ] A separate annotation proof binds displayed dimensions/specifications to exact authoritative JSON fields and units; a temporary test-value change updates the presentation without regenerating the source image, or the unavailable overlay capability is documented as a gap.
+- [ ] Catalog values are treated as separate JSON-driven UI content, not text baked into the five-view catalog image.
+- [ ] The first generated result is recorded as a first-pass quality assessment. Any correction/regeneration is documented; a single successful run is not presented as proof of deterministic generation.
 - [ ] White backgrounds and no-frame/no-UI-container rules are followed for the standalone icon and sprite.
 - [ ] Filenames are recorded separately from image content and mapped to canonical asset names.
 - [ ] Physical object identifiers and approved corporate logos are preserved where design data calls for them; no logos are invented or modernized.
