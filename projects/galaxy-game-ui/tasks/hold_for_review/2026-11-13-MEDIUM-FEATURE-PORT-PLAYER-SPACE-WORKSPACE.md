@@ -85,3 +85,16 @@ Do not commit or push without independent review and Tracy's explicit authorizat
 
 No backend, JSON loader, or simulation dependency is required to establish the screen. Reuse and inspect available source code at implementation time. If a source module is unavailable, document that and use the closest existing GalaxyGame/prototype baseline rather than inventing an implementation.
 
+
+## Source reconciliation note — 2026-12-30
+
+Current UI source inspection found the following implementation already present:
+
+- Route: `GET player/space` to `Player::SpaceController#show`.
+- Controller: `app/controllers/player/space_controller.rb` loads a mixed payload: shared star-system JSON via `Lookup::StarSystemLookupService`, plus fixture-backed universe/catalog/craft/operation data.
+- View: `app/views/player/space/show.html.erb` contains an individual craft selection pane, center map area with Galaxy/neighborhood and in-system map panels, and a right-side selected-craft inspector with inter-system and local route lists.
+- Renderer: `app/javascript/player/space.js` consumes the Rails-rendered `space-view-data` payload and handles map rendering and selection interactions.
+
+This source shape substantially overlaps the intended workspace described above. It does not prove all acceptance criteria are met: no browser/runtime verification or current completion report was established during this source review. Do not reimplement the existing structure. The next review should compare each acceptance criterion with current source and running-page evidence, distinguish fixture-only behavior from verified interactions, and identify only genuine gaps. The December 12 live API/spatial-data readiness review remains separate and must not be conflated with this presentation task.
+
+The main GalaxyGame and UI applications are both Rails 8.1. The main app remains authoritative for domain/data/API behavior; the UI owns presentation. This task remains in `hold_for_review/`, draft-only, and is not approved for promotion or dispatch.
