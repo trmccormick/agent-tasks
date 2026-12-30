@@ -1,25 +1,32 @@
-# Galaxy Game UI — Prototype (Fresh Start)
+# GalaxyGame UI — Project Task Overview
 
-**Project**: Visual prototype for a Galaxy Game dashboard overview.  
-**Base application**: WVU Moonshot app (fresh copy).  
-**Phase**: Planning — initialization in progress. No tasks approved or dispatched.
+The separate `galaxy-game-ui` Rails 8.1 application is the frontend implementation workspace for GalaxyGame as existing views and presentation code are progressively ported from the main application.
 
-## Intended Direction (Confirmed by Human — No Implementation Yet)
+## Ownership
 
-- Preserve the existing login functionality.
-- Replace the WVU donor-check-in landing experience with a Galaxy Game dashboard overview.
-- Use an EVE Dashboard-inspired layout and visual style.
-- Use Galaxy Game concepts and placeholder data only.
-- Focus on appearance — no live game integration or backend functionality.
-- Keep changes small and deliberate.
+- **Main `galaxyGame`:** authoritative game/domain rules, simulation, JSON data, backend/API services, asset identity, asset generation, and source-side asset delivery.
+- **`galaxy-game-ui`:** frontend routes/views, JavaScript renderers, presentation, navigation, interaction behavior, and adapters consuming main-app data and generated assets.
+- **Integration:** UI implementation may discover data/API requirements. Coordinate those against actual main-app source and existing JavaScript behavior. Do not create a parallel simulation/backend or assume a production API contract exists before it is verified.
 
-## Current Status
+The transition is in progress. Check what has already been ported before assigning work. Main-app asset generation remains in the main repository; consuming and presenting those assets belongs in the UI repository.
 
-Initialization is in progress. No implementation tasks have been created or approved.
+## Current verified application snapshot — 2026-12-30
 
+- The UI app uses Rails 8.1 (verified from its current `Gemfile.lock`).
+- Player Planetary route, controller action, view, and JavaScript renderer exist. The controller still supplies hardcoded mock Earth/terrain values; this is not live API integration.
+- Player Space route, controller, view, and JavaScript renderer exist. The controller reads system JSON through `Lookup::StarSystemLookupService`, while universe/catalog/craft/operation portions still use fixtures. This is a mixed prototype data path, not a completed production API.
+- No Player Surface route, controller, view, or renderer was found in the inspected application tree.
+- The current development JSON mount is a local read-only bridge. Do not describe it as a production API.
+- Current UI code and task records must be rechecked before implementation; no runtime/browser verification was performed as part of this task reconciliation.
 
-## Future live Space Operations integration direction (owner-confirmed 2026-12-12)
+## Task entry points
 
-The current UI prototype remains a visual/mock-data workspace; this direction does not authorize backend or UI implementation by itself. The HLT Prototype in the main GalaxyGame application is intended to become the first live integration scenario. GalaxyGame remains authoritative for simulation state, orbital and surface positions, communications/report lifecycle, robot operations, and AI Manager decisions. The UI should progressively replace fixtures through an adapter boundary after the actual source data and API contract are understood.
+- [Current project status](status.md)
+- [Review intake](NEEDS_REVIEW.md)
+- [Draft task index](tasks/drafts/README.md)
+- [Review and dispatch plan](dispatch.md)
+- [Session guidance](SESSION_GUIDANCE.md)
 
-The intended Space Operations experience includes an orbital view showing the GCC satellite in its actual Luna orbit, a surface view showing the settlement and deployed assets at their actual locations, and event scrollers showing verified deployment, communications, report, robot, and AI Manager events. The UI must not invent orbital geometry, surface coordinates, report delivery, or operational activity. See the draft [Space Operations live API and spatial data readiness review](tasks/hold_for_review/2026-12-12-HIGH-SPACE-OPERATIONS-LIVE-API-AND-SPATIAL-DATA-READINESS.md).
+## Work discipline
+
+Read the application wiki for UI architecture and the main GalaxyGame wiki for product/game intent. Reuse existing renderers and JavaScript where practical. Tasks remain draft/review only unless Tracy explicitly approves promotion and separately authorizes dispatch. No code implementation, task dispatch, or application changes are authorized by this overview.
