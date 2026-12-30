@@ -2350,5 +2350,5 @@ The design goal is a dedicated lunar settlement cargo hauler: moving goods betwe
 
 **Boundaries**: This is future research/design work, not authorization to implement units, edit operational JSON or blueprints, set reactor sizes or output values, or select a final fuel cycle. All current reactor identifiers, fuel choices, counts, dimensions, materials, costs, and performance assumptions remain draft until reviewed and approved.
 
-**Status**: OPEN — application-specific fusion architecture and fuel-cycle options need a later science-backed comparison.
+**Status**: OPEN — application-specific fusion architecture and fuel-cycle options need a later science-backed comparison. **Deferred from current Luna planning**; incomplete placeholder tasks have been added under `tasks/backlog/drafts/04-luna-mvp-and-sol-infrastructure/lunar-industrialization/future-he3-and-fusion/` to reserve likely later work on He-3 recovery/export/allocation, reactor families/fuel cycles, and Luna fusion manufacturing/support. These placeholders are not ready for dispatch and do not alter the current Luna mission sequence.
 
