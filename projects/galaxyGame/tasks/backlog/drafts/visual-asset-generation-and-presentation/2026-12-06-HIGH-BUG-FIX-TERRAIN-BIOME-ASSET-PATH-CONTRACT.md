@@ -9,6 +9,8 @@ local_worker_safe: true
 
 # Terrain and Biome Renderer Asset-Path Contract Reconciliation
 
+**Priority update — 2026-12-29:** This draft remains deferred behind the current owner-selected Rake execution and JSON/data-contract work. It is not selected for execution and must not be dispatched or implemented unless the owner separately prioritizes it. Its recorded scope and dependencies remain intact.
+
 ## Prior task reconciliation
 
 This draft supersedes the implementation assumptions and stale dispatch instructions in the older review item `projects/galaxyGame/tasks/review/deferred-cleanup/2026-08-23-LOW-BUG-FIX-MISSING-BIOME-TERRAIN-TILE-ASSETS.md`. Preserve that older file as historical evidence until its disposition is reviewed; do not dispatch it alongside this task. The Dec 6 code inspection identifies path-contract inconsistencies that must be resolved before deciding whether any image regeneration is necessary.
