@@ -13,12 +13,35 @@ It is a planning and review area, not a dispatch queue. Tasks remain drafts unti
 - Keep surface sprites, biome tiles, terrain tiles, catalog renders, and inventory icons distinct where their contracts differ.
 - Do not dispatch work from this folder without explicit approval.
 
-## Existing draft candidates — PAUSED, NOT DISPATCHED
+## Current priority and explicit deferral — 2026-12-29
 
-The following candidates remain valid but are not active work or a dispatch order. The visual/UI workstream is paused while the required blueprints and relevant StarSim data are completed. Revisit these candidates only when the owner resumes this workstream:
+The current owner-selected Rake execution work and JSON/data-contract work take priority. This entire visual-asset workstream remains deferred behind those efforts. Its tasks are planning/review records only: do not dispatch, implement, run image-generation experiments, or start parallel asset work unless the owner separately selects it. Asset generation is not a prerequisite for the current Rake or JSON work and must not block it.
 
-1. Reconcile terrain and biome renderer asset URLs, filesystem roots, and RSpec expectations. The Dec 6 full-suite run exposed a large cluster of asset-integrity failures; code inspection found conflicting path conventions.
-2. Review AssetRegistry artifact-path tests for filesystem isolation. The current tests write into Rails data directories without ensuring those directories exist, which may make results depend on local untracked data setup.
+When resumed, the future production purpose is to supply approved visual representations to GalaxyGame. The most immediate consumer is the planetary Surface view; Catalog/Blueprint views are another important consumer, followed by inventory and other representations as their needs are established. Keep image production, runtime asset delivery, Catalog/Blueprint data presentation, and surface sprite consumption as distinct responsibilities.
+
+The RH-400 comprehensive package remains the principal visual-quality/package reference. Its engineering blueprint is specifically the benchmark for technical drawing quality and orthographic composition. The image itself supplies visual linework; displayed dimensions, specifications, units, labels, callouts and other changeable values must come from authoritative JSON through a separate data-driven presentation layer. See the active Visual Bible and Catalog/Blueprint wiki pages for the owner-confirmed rule.
+
+## Workstream map and maintained candidates — PAUSED, NOT DISPATCHED
+
+These candidates remain valid planning/review records, not active work or a dispatch order:
+
+1. **Terrain/biome asset-path contract** — [2026-12-06 draft](2026-12-06-HIGH-BUG-FIX-TERRAIN-BIOME-ASSET-PATH-CONTRACT.md). Reconcile renderer URLs, filesystem roots, controller/configuration paths, and RSpec expectations. This is distinct from the older missing-image incident and is not permission to regenerate artwork.
+2. **RH-400 / Luna Transport visual consistency** — [controlled test draft](2026-12-11-LOW-RESEARCH-RH400-LUNA-TRANSPORT-VISUAL-CONSISTENCY-TESTS.md). Owner-and-ChatGPT future work. It includes the RH-400 blueprint first-pass quality benchmark and the separation of generated linework from JSON-driven annotations. Gemini remains optional and must receive the actual source packet; it has no Git access.
+3. **AssetRegistry artifact-path spec isolation** — [validation-support draft](../validation-support/2026-12-06-MEDIUM-TEST-FIX-ASSET-REGISTRY-PATH-SPECS.md). Kept in validation-support because it is a focused test-isolation concern, not an image-generation task.
+4. **Surface sprite integration and verification** — C5 and D3 remain in `tasks/review/deferred-cleanup/`. C5 is not implemented; D3 depends on C5. The B3 manifest direction is the relevant contract. Do not enable/re-crop legacy placeholder sprites or substitute catalog images for surface sprites.
+5. **Catalog image-serving containment** — the nested [A/B/C sequence](catalog-image-containment/README.md) is a separate security concern: A core real-path containment, B symlink regression coverage after A, C authentication-first HTTP verification after A. None authorizes dispatch by itself.
+6. **Catalog identity and index/detail presentation** — D2, the October blueprint-to-AssetRegistry identity research, and the October catalog-index image-resolution task remain under `tasks/review/deferred-cleanup/`. Their blockers include deterministic identity mapping, runtime metadata availability, primary representation selection, and safe serving. The new JSON-annotation rule does not resolve those architecture blockers.
+7. **Terrain visual quality / Map Studio** — the April terrain-quality investigation remains in `tasks/review/deferred-cleanup/` under Map Studio/terrain-generation capability definition. It is not the same problem as the terrain/biome asset-path draft and should not be duplicated here.
+
+## Historical evidence and owner decision
+
+The July 31 missing-asset incident is distinct from the current terrain/biome path-contract draft. The July restoration task and August handoff record the restoration/mount correction as completed. The remaining owner decision is what to do with `generate_terrain_sprites.py`, `generate_biome_sprites.py`, and `generate_unit_sprites.py`. Do not assume these scripts are safe to keep, delete, or reuse: inspect current code and references before making that decision. Preserve this question here until resolved.
+
+Legacy image guides, the Icon Bible proposal, and the fixed 16-sprite proposal remain under `references/` as historical evidence, not current contracts. Their old style rules, fixed sprite mappings, manufacturing-origin treatments, and generated/saved statuses must not override the active wiki.
+
+## Review intake and dependencies
+
+Asset-related NEEDS_REVIEW entries record unresolved coordination and architecture questions, including the AssetRegistry development-time/runtime boundary, generic blueprint-to-asset identity, catalog index image resolution, surface manifest integration, and containment. Keep those entries until each issue is reconciled against the relevant task and evidence; do not prune them merely because this workstream is deferred. The old terrain-quality item remains a separate Map Studio review.
 
 ## Authority
 
