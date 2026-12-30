@@ -64,6 +64,10 @@ The planning work is organized around the existing drafts below. Keep those task
 - [Lunar transport and cislunar infrastructure](../lunar-transport-and-cislunar-infrastructure/README.md) — mass drivers, hydrolox transport, orbital receiving and depot/shipyard milestones.
 - [Luna mission and capability map](../mission-capability-map/README.md) — mission timing, delivery, dependencies, concurrency and verification.
 
+### Deferred future energy and fusion placeholders
+
+- [Future Luna He-3 and Fusion Industry](future-he3-and-fusion/README.md) — **incomplete placeholders only; deferred from current planning**. Reserves later work on He-3 recovery/export/allocation, application-specific fusion reactor families and fuel cycles, and Luna's possible manufacturing/support role. These items do not block the current industrialization capability map or alter the early settlement sequence.
+
 ### Integration task
 
 [2026-12-29 integrated industrialization and hybrid craft-production capability map](2026-12-29-HIGH-PLANNING-LUNA-INDUSTRIALIZATION-AND-HYBRID-CRAFT-PRODUCTION.md) is the coordinating task for this workstream. It must reconcile the component tasks into one evidence-based capability, dependency and material-flow model. It must not repeat their detailed design work or silently decide unresolved engineering questions.
