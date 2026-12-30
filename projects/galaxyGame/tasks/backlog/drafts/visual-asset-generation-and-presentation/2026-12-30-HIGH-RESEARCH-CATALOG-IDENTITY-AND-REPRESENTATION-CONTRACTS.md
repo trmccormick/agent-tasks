@@ -82,6 +82,54 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 ---
 
+## 🟡 DRAFT STATUS NOTE
+
+This task is a draft, not approved for dispatch. It requires independent draft review, Git-aware project validation, human final review, and the authorized final readiness check before promotion. Promotion does not dispatch research or implementation.
+
+## 📝 HUMAN DRAFT REVIEW CHECKLIST
+
+- [ ] Research scope is bounded and does not duplicate the separate catalog-image-containment A/B/C tasks.
+- [ ] Acceptance criteria distinguish existing behavior from proposed contracts.
+- [ ] Current project wiki and source-evidence boundaries are explicit.
+- [ ] Predecessor task dispositions preserve all unresolved findings.
+- [ ] No implementation or HTTP-probing authority is implied.
+
+## 🔴 CRITICAL TASK READINESS CHECKLIST
+
+- [ ] Dispatch interface paths and lifecycle instructions verified.
+- [ ] Research phases and mandatory stop conditions are actionable.
+- [ ] Required report contents and evidence boundaries are complete.
+- [ ] All linked predecessor records and the active wiki page are verified.
+- [ ] Dependencies and later implementation gates are accurately stated.
+- [ ] Task remains research-only and deferred until owner prioritization.
+
+## Agent Assignment
+
+**Assigned To:** Human-selected research agent with direct access to the current GalaxyGame checkout.
+**Why This Agent:** Requires current source, test, wiki, and data-path inspection; repository access must be confirmed at dispatch.
+**Supervision Level:** Watched carefully.
+
+## Prerequisites
+
+1. Read `rules/GUARDRAILS.md`, `rules/WIKI.md`, `rules/TASK_REVIEW.md`, GalaxyGame `README.md`, and `SESSION_GUIDANCE.md` if present.
+2. Read `docs/wiki/README.md` and `docs/wiki/ui/06_catalog_blueprint_and_visual_assets.md`.
+3. Read the workstream README and this task.
+4. Confirm the exact application repository branch/commit and working-tree state before making source claims.
+
+## Architecture Gotchas
+
+- **Do not conflate blueprint_id and asset_id.** They are distinct identities under B2; no mapping may be inferred from names, paths, or one RH-400 example.
+- **Do not treat AssetRegistry source placement as proof of production behavior.** Verify route/environment call paths and distinguish static discrepancy from runtime evidence.
+- **Do not add runtime discovery or docs dependencies.** Preserve B1/B2 boundaries unless the owner explicitly changes them.
+- **Do not select the first catalog_render candidate.** A primary-selection rule must be explicit and deterministic.
+- **Do not fold image-serving security into this task.** The current A/B/C drafts remain separate.
+- **Do not treat C4's task label as proof of I-beam detail-view integration.** Reconcile the conflicting task/report history and inspect the current controller/view path.
+
+## Research execution boundary
+
+This task authorizes read-only inspection and a synthesis report only. Targeted test execution is permitted only when the current project guidance and environment support it; record exact commands and results. No application, wiki, asset, data, route, controller, registry, or configuration changes are authorized.
+
+---
 ## Objective
 
 Consolidate the deferred Catalog/Blueprint asset-identity and presentation blockers into one current, evidence-backed architecture research result. Establish what is actually implemented, identify the contracts that are missing, and produce a phased recommendation for owner decisions and later bounded implementation tasks.
