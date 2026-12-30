@@ -16,7 +16,7 @@ This workstream captures future questions needed to connect that strategy to Lun
 
 ## Relationship to current planning
 
-- The active GalaxyGame wiki remains the authority for owner-confirmed design intent: [Fusion Power and Fuel Strategy](../../../../../../../galaxyGame/docs/wiki/infrastructure/fusion_power_and_fuel_strategy.md) (repository-relative links may not resolve across repositories; use the canonical wiki path in task work).
+- The active GalaxyGame wiki remains the authority for owner-confirmed design intent: [Fusion Power and Fuel Strategy](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/infrastructure/fusion_power_and_fuel_strategy.md).
 - Existing Luna regolith, ore, smelter, fuel, construction-facility, and transport tasks remain the current source for their respective work. These placeholders must build on those tasks rather than duplicate or replace them.
 - The integrated [Luna industrialization and hybrid craft-production plan](../2026-12-29-HIGH-PLANNING-LUNA-INDUSTRIALIZATION-AND-HYBRID-CRAFT-PRODUCTION.md) remains the current coordinator for the established industrialization planning scope. These future placeholders are deferred extensions, not blockers for that plan.
 - The related fusion research note in GalaxyGame NEEDS_REVIEW is a coordination reminder, not authorization to start the research now.
