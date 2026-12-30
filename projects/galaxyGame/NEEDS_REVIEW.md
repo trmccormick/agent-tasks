@@ -2267,3 +2267,26 @@ The implementation routes a present-but-`nil` action through the same unsupporte
 
 **Follow-up**: In a later read-only implementation review, check whether the inventory and craft-ledger model can represent transfers between craft and base storage, and pad-related propellant loss. Do not prescribe UI, rates, or APIs before evidence and owner direction support them. Keep all previously recorded player-ownership, settlement-capacity, base-storage, market-capacity, and mostly-automated-craft rules intact.
 
+
+### 2026-12-29 — Demonstrator rake spec mocking: items collection iteration and inventory state transfer
+
+**What happened**: The spec file for the demonstrator rake task (`spec/lib/tasks/missions_v2_demonstrator_rake_spec.rb`) was created and then significantly iterated to fix mock/double issues. After fixing foundational mocking (celestial bodies, settlements, landers, inventories), the rake execution now reaches line 192 where it attempts to iterate over `heavy_lift.inventory.items` and transfer each item between craft and settlement inventories. All three test examples fail at this point with: `#<Double "items_collection"> received unexpected message :each with (no args)`.
+
+**What I already checked**: 
+- Verified the rake file at lines 136-193 and confirmed the code path: settlement and lander are properly mocked with `.inventory` method; lander also has `.create_inventory!`, `.name`, and `.update!` methods stubbed.
+- The error occurs because `inventory.items` returns a double named "items_collection" that does not support `.each` iteration.
+- All three test examples (failure reporting, no-tasks, success path) hit the same issue at the same location.
+- Database transactions and I/O capture are working correctly.
+- The rake task re-enable in the after block is functioning.
+
+**What needs a second opinion**: The lander's items collection mock needs to:
+1. Be iterable (support `.each`)
+2. Have each item with `.name` and `.amount` properties
+3. Support `.find_or_create_by!` with name and owner parameters on the settlement's items collection
+4. Support `.update!(amount: ...)` on settlement items
+
+The fix requires creating item doubles and mocking the items collection as an array-like collection with the needed methods, rather than a plain double. This should be applied consistently to all three test examples.
+
+**Current status of work**: Three consecutive test run attempts have been made; each iteration has revealed the next layer of required mocking. Full suite shows 5072 examples, 0 failures elsewhere (this spec is 3/3 failures). The work is on the correct path but incomplete.
+
+**Status**: OPEN — final mocking layer needed for items iteration and transfer; no authorization to push incomplete code to main; work is in progress
