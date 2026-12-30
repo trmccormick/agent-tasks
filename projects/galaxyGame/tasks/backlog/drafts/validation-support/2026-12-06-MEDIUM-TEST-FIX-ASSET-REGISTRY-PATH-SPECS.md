@@ -9,6 +9,8 @@ local_worker_safe: true
 
 # AssetRegistry Artifact-Path Spec Isolation
 
+**Priority update — 2026-12-29:** This draft remains deferred behind the current owner-selected Rake execution and JSON/data-contract work. It is not selected for execution and must not be dispatched or implemented unless the owner separately prioritizes it. Its recorded scope and dependencies remain intact.
+
 ## Context
 
 The Dec 6, 2026 full RSpec run reported two failures in `spec/services/asset_registry_spec.rb`:
