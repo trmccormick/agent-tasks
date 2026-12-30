@@ -1,5 +1,5 @@
 ---
-status: backlog
+status: superseded
 priority: LOW
 type: bug-fix
 system_domain: FRONTEND
@@ -143,3 +143,11 @@ RISK: [any other spec/feature relying on these same asset paths]
 
 ## Handoff Summary
 *Filled in at end of session*
+
+---
+
+## Review disposition — 2026-12-29
+
+**Disposition: SUPERSEDED; RETAIN AS HISTORICAL EVIDENCE.**
+
+The original missing-terrain/biome-image concern was resolved by the completed 2026-07-13 Sprite Tiles task and the 2026-08-02 handoff: real terrain and biome images were restored and the Docker mount was corrected. This task's remaining diagnostic/path-contract concerns are superseded by the focused 2026-12-06 [Terrain and Biome Renderer Asset-Path Contract Reconciliation](../../backlog/drafts/visual-asset-generation-and-presentation/2026-12-06-HIGH-BUG-FIX-TERRAIN-BIOME-ASSET-PATH-CONTRACT.md) draft. Do not dispatch this older task alongside that current draft, and do not regenerate artwork as a workaround for path-contract failures. Preserve this file as the original incident-era task history. The separate decision about the three placeholder generator scripts is retained in the visual-asset workstream README. No code, tests, or image assets were changed by this review.
