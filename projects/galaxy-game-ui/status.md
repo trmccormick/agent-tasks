@@ -9,6 +9,7 @@
 - **Planetary:** `player/planetary` route, `PlayerController#planetary`, view, and `player/planetary.js` exist. The controller still supplies hardcoded mock Earth and terrain values. The existing renderer is reused from the main app; this is not a live data/API integration.
 - **Space:** `player/space` route, controller, view, and `player/space.js` exist. The controller uses `Lookup::StarSystemLookupService` for source star-system JSON, but universe/catalog/craft/operation data still includes fixtures. This is a mixed prototype data path, not a production API.
 - **Surface:** no Player Surface route, controller, view, or renderer was found in the inspected source tree. The initial Surface port remains necessary.
+- **Catalog distinction:** the UI has a fixture-backed Admin Celestial Body catalog/profile. This is not the cross-cutting Player Catalog/Blueprint experience defined by the main wiki. No dedicated Player Catalog/Blueprint UI task was found; the main-app identity/representation research is the source-contract prerequisite before drafting that UI work.
 - **API/data boundary:** not fully split or finalized. The development read-only JSON mount and current lookup services are transitional mechanisms, not a completed production API.
 - **Runtime evidence:** no browser/runtime verification was performed during this reconciliation.
 
