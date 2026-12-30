@@ -2352,3 +2352,12 @@ The design goal is a dedicated lunar settlement cargo hauler: moving goods betwe
 
 **Status**: OPEN — application-specific fusion architecture and fuel-cycle options need a later science-backed comparison. **Deferred from current Luna planning**; incomplete placeholder tasks have been added under `tasks/backlog/drafts/04-luna-mvp-and-sol-infrastructure/lunar-industrialization/future-he3-and-fusion/` to reserve likely later work on He-3 recovery/export/allocation, reactor families/fuel cycles, and Luna fusion manufacturing/support. These placeholders are not ready for dispatch and do not alter the current Luna mission sequence.
 
+
+
+**Addendum 2026-12-29 — He-3 exports and fusion technology unlock progression**
+
+Owner clarification: Early Luna He-3 exports to Earth are expected to support Earth-based fusion research, and that research should contribute to unlocking fusion technology through the game's research/technology progression. This is a progression purpose in addition to export revenue and the longer-term strategic fuel-supply role.
+
+The active fusion strategy and Lunar ISRU wiki pages now record this relationship. A fourth deferred placeholder has been added under `tasks/backlog/drafts/04-luna-mvp-and-sol-infrastructure/lunar-industrialization/future-he3-and-fusion/` to reserve later work on research inputs, milestones, unlock stages, and the boundary between research unlock, blueprint availability, manufacturing capability, and operational readiness.
+
+Exact quantities, quality requirements, research mechanics, technology levels, and unlock sequence remain OPEN. This is not current Luna mission planning and does not make fusion a prerequisite for early settlement construction. Do not treat He-3 export as an instant unlock or finalize the draft D-T reactor fuel cycle.
