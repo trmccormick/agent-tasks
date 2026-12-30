@@ -96,3 +96,23 @@ A document-only technical review is not the final repository-aware review. Where
 ## Approval rule
 
 **Tracy controls the order and the dispatch decision.** The assistant may inspect, compare, identify dependencies, and recommend an order. It must stop for Tracy's direction before changing a task's disposition in a way that promotes, retires, or dispatches it, and before asking an implementation agent to begin work.
+
+
+## Cross-repository ownership and current port reconciliation — 2026-12-30
+
+The earlier dispatch plan predates the progressive move of frontend implementation into `galaxy-game-ui`. Apply this ownership boundary when reviewing every remaining task:
+
+- Main `galaxyGame` owns authoritative game/domain data, simulation, backend/API services, asset identity, asset generation, and source-side asset delivery contracts.
+- `galaxy-game-ui` owns frontend routes/views, JavaScript renderers, presentation, navigation, interaction behavior, and adapters consuming main-app data/assets.
+- The API split is not complete. Existing UI lookup services and development JSON mounts are transitional integration mechanisms, not a production API contract. Preserve existing JavaScript behavior and use mock/API discovery to determine the data shape it expects before defining or implementing main-app APIs.
+
+Current source snapshot: Planetary and Space routes/controllers/views/renderers exist; Planetary still supplies hardcoded mock Earth/terrain values; Space mixes a shared JSON lookup with fixture universe/catalog/craft/operation data. No Player Surface route/controller/view/renderer was found. The UI app is Rails 8.1. Recheck source before implementation.
+
+Coordination changes made:
+
+1. Planetary data integration remains a UI draft but no longer depends on the superseded standalone JSON lookup task. It must map current source fields and preserve separate terrain/live-state sources.
+2. Surface initial port remains distinct from the later Surface manifest renderer-consumption task in the UI drafts. The main-app Surface manifest task now owns source identity, manifest/data contract, asset availability, and path/serving readiness only. UI consumption is blocked by both initial Surface port and the main-app source contract.
+3. The December 12 Space live API/spatial-data review remains cross-repository and read-only. Do not turn it into a frontend-only task or invent backend fields.
+4. The November 13 port records require individual reconciliation against current code and existing synthesis/completion evidence. Historical review GO, folder placement, and filename duplicates do not establish current completion or dispatch authorization.
+
+No task is promoted or dispatched by this addendum. The UI project's updated `README.md`, `status.md`, and `tasks/drafts/README.md` are the current task index/snapshot; this document's earlier Rails 7 and initial sequencing statements are stale where they conflict with this addendum.
