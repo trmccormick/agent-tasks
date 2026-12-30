@@ -1,5 +1,5 @@
 ---
-status: backlog
+status: completed
 resume: false
 creator: "Claude (web coordinator)"
 priority: HIGH
@@ -401,12 +401,12 @@ Replace `YYYY-MM` with the actual completion month and follow the `agent-tasks` 
 
 ## Completion Report
 
-**Completed by**:
-**Completion date**:
-**Final test result and exact exit-code assertions**:
-**Spec isolation / no-persisted-write evidence**:
-**Pre-fix failing examples (cases 1 and 2), exact command/status, and evidence location (`<agent-tasks>/projects/galaxyGame/summaries/YYYY-MM-DD-TEST-RAKE-DEMONSTRATOR-EXECUTION-FAILURE-EVIDENCE.md`, `Pre-fix baseline` section)**:
-**Evidence basis:**
+**Completed by**: Implementing agent (Haiku); spec and change note corrected by Claude (web); commits, push and merge run by Tracy.
+**Completion date**: 2026-12-29
+**Final test result and exact exit-code assertions**: Focused spec 4 examples, 0 failures; both failure paths assert exit status 1. Full suite on develop after merge: 5076 examples, 4 failures, 56 pending (none in files this task changed; see NEEDS_REVIEW). REPORTED from Tracy's terminal.
+**Spec isolation / no-persisted-write evidence**: Doubled collaborators, transaction rollback and row-count assertions in the spec.
+**Pre-fix failing examples (cases 1 and 2), exact command/status, and evidence location (`<agent-tasks>/projects/galaxyGame/summaries/YYYY-MM-DD-TEST-RAKE-DEMONSTRATOR-EXECUTION-FAILURE-EVIDENCE.md`, `Pre-fix baseline` section)**: 4 examples, 3 failures, run after the fix against the old Rake file; see the report.
+**Evidence basis:** Pasted terminal output and independent reviewer GO on a6be2f67. Merged into develop as b383b4ad.
 
 ### What was changed
 ### Issues discovered
@@ -415,4 +415,5 @@ Replace `YYYY-MM` with the actual completion month and follow the `agent-tasks` 
 
 ## Handoff Summary
 
-HANDOFF SUMMARY:
+HANDOFF SUMMARY: rake, spec, change note and change index merged into develop (b383b4ad) | failure paths now exit 1 | none for this task
+

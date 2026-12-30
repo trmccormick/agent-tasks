@@ -2321,6 +2321,8 @@ The earlier mocking-failure report above is historical and is superseded by the 
 
 **Status**: OPEN — focused spec result reported 4/0, but independent review remains REVISE. Resolve the fourth-example scope issue, verify the final change note and exact branch diff, then obtain the required verification before any merge decision. No merge or promotion is implied.
 
+**Resolved 2026-12-29 (late evening)**: The fourth example is required by the task (Step 2 case 1 and the first acceptance criterion); the reviewer withdrew the objection and returned GO on `a6be2f67`. Merged into `develop` as `b383b4ad`. Task moved to `completed/2026-12/`. **Status**: CLOSED.
+
 ### 2026-12-29 — Proposed LTR-100 lunar surface logistics robot: JSON design review
 
 Tracy has a Qwen-generated **proposed** LTR-100 Lunar Logistics Robot Mk1 design. Tracy will place the two proposed JSON files in the appropriate GalaxyGame data folders. Claude: once they are present, review them against the current robot operational-data v1.2 and unit-blueprint v1.5 templates, the LTR-200 orbital robot, and the existing surface robot assets (especially HRV-400, CAR-300, MRR-100 and SMR-500).
@@ -2363,3 +2365,17 @@ Owner clarification: Early Luna He-3 exports to Earth are expected to support Ea
 The active fusion strategy and Lunar ISRU wiki pages now record this relationship. A fourth deferred placeholder has been added under `tasks/backlog/drafts/04-luna-mvp-and-sol-infrastructure/lunar-industrialization/future-he3-and-fusion/` to reserve later work on research inputs, milestones, unlock stages, and the boundary between research unlock, blueprint availability, manufacturing capability, and operational readiness.
 
 Exact quantities, quality requirements, research mechanics, technology levels, and unlock sequence remain OPEN. This is not current Luna mission planning and does not make fusion a prerequisite for early settlement construction. Do not treat He-3 export as an instant unlock or finalize the draft D-T reactor fuel cycle.
+
+### 2026-12-29 — Full suite: 4 failures on develop (Tracys-MacBook-Pro)
+
+**What happened**: Full suite on `develop` at `b383b4ad`: 5076 examples, 4 failures, 56 pending.
+
+- `spec/integration/game_loop_integration_spec.rb:138`: `undefined method 'deep_merge' for nil` in `craft_factory.rb:13`, meaning no craft data was found for the default id `crypto_mining_satellite`.
+- `spec/models/blueprint_spec.rb:14`: "Small Fuel Tank" returned only `titanium_alloy` and `electronics`.
+- `spec/services/manufacturing/material_request_system_spec.rb:8` and `spec/services/material_request_service_spec.rb:8`: 2 material requests instead of 4.
+
+**What I already checked**: The merge changed only the demonstrator Rake file, its spec and `docs/changes/`. Not checked: whether these failed before the merge.
+
+**Possible cause (ASSUMPTION)**: local `data/` changes on this laptop (not in git), for example the `fuel_tank_s_mk1` blueprint added 2026-12-23 or renamed satellite files.
+
+**Status**: OPEN

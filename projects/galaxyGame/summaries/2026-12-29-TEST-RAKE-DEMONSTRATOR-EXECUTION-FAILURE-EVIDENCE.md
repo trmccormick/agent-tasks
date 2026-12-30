@@ -298,3 +298,25 @@ git -C ~/Documents/git/agent-tasks mv projects/galaxyGame/tasks/active/2026-12-2
 git -C ~/Documents/git/agent-tasks commit -m "task: Mark demonstrator-execution-failure-reporting as completed"
 git -C ~/Documents/git/agent-tasks push origin main
 ```
+
+---
+
+## Pre-fix baseline
+
+This section supersedes the "Pending" results and the older test command above.
+
+Run on 2026-12-29 at about 23:29 local time, **after** the fix was merged, not before the code edit as the task asked. On Tracy's laptop, on `develop` with only the Rake file temporarily replaced:
+
+```bash
+git show 3880a59c:galaxy_game/lib/tasks/missions_v2_demonstrator.rake > galaxy_game/lib/tasks/missions_v2_demonstrator.rake
+docker exec web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec spec/lib/tasks/missions_v2_demonstrator_rake_spec.rb'
+git restore galaxy_game/lib/tasks/missions_v2_demonstrator.rake
+```
+
+Result: **4 examples, 3 failures**. The exception-on-first-call, exception-after-one-task and zero-task examples each failed with `expected nil to be a kind of SystemExit` (spec lines 152, 251, 342). The success example passed. `git status` afterwards showed only the two pre-existing untracked files.
+
+Limit: separate stdout and stderr captures of the old behaviour were not recorded.
+
+## Post-fix results
+
+Focused spec: 4 examples, 0 failures. Full suite on `develop` at `b383b4ad`: 5076 examples, 4 failures, 56 pending.
