@@ -18,17 +18,13 @@ The legacy task `review/deferred-cleanup/2026-09-06-HIGH-FEATURE-ASSET-GENERATIO
 
 **Do not dispatch this item as part of the current build sequence.** It belongs after the gameplay/UI/asset capability-definition review establishes when the visual pipeline is needed. At that point, reconcile the legacy RH-400 paths and IDs against current blueprint, operational-data, visual-definition, and render-template files before writing a thin, current task. Do not create a duplicate draft now.
 
-## Deferred verification candidate — Asset Registry boundary
+## Deferred Catalog/Blueprint identity and presentation prerequisites
 
-The legacy D1 task is preserved at review/deferred-cleanup/2026-08-31-HIGH-DOCUMENTATION-ASSET-UI-D1-verify-asset-registry-mapping.md. B1 and C1 are completed, and the current wiki records the intended Catalog/Blueprint/visual-asset separation. Static source review nevertheless found a boundary discrepancy: AssetRegistry is under galaxy_game/app/services, defaults Visual Definition/Render Template paths into docs/, and performs filesystem discovery; CatalogService#catalog_data instantiates it and calls resolve. The existing AssetRegistry spec was not run here, and the actual production route/environment behavior is not established.
+The overlapping legacy D1, D2, October 16 identity-contract, and October 13 catalog-index tasks are consolidated in the visual-asset workstream draft `projects/galaxyGame/tasks/backlog/drafts/visual-asset-generation-and-presentation/2026-12-30-HIGH-RESEARCH-CATALOG-IDENTITY-AND-REPRESENTATION-CONTRACTS.md`. Do not dispatch or independently re-review their old task files; they are retained under `tasks/review/superseded/` as historical evidence.
 
-Do not dispatch D1 during the current StarSim/JSON/HLT sequence. Revisit it after the gameplay/UI/asset capability-definition work is prioritized. At that point, verify the real call path and environment boundary against B1, run the targeted spec, and decide whether a separate architecture correction is needed. Do not create a duplicate draft now.
+The consolidated research plan re-verifies the AssetRegistry development-time/runtime boundary, establishes whether a deterministic `blueprint_id` → canonical `asset_id` contract exists, checks runtime metadata and primary `catalog_render` selection, and reconciles the I-beam detail-view/C4 history and catalog-index dependencies. It is read-only research and contract planning, deferred behind owner-selected Rake execution and JSON/data-contract work. It does not authorize implementation or a mapping decision.
 
-## Deferred catalog UI follow-up — I-beam detail view
-
-The legacy D2 verification task is preserved at review/deferred-cleanup/2026-08-31-HIGH-DOCUMENTATION-ASSET-UI-D2-verify-catalog-ui.md. B2/C2/C3 have completion evidence, and C2 covers Component data as Blueprint + Visual only. However, static inspection found that CatalogController's blueprint-to-asset lookup depends on AssetRegistry#find_asset_by_blueprint_id, which is absent from the current AssetRegistry class; the only fallback in the controller is RH-400. The current controller spec has RH-400 contract coverage but no I-beam controller/view case. The C4 identifier is ambiguous: the completed component-case task has an unfilled completion report, while a separate C4 synthesis documents Visual Profile resolution.
-
-Do not dispatch the old D2 as a verification-only task. Once the gameplay/UI/asset capability-definition work is prioritized, reconcile the C4 history and define a focused task for canonical blueprint-to-asset identity resolution plus I-beam detail-view integration and tests. Preserve the B2 rule that Components have Blueprint + Visual only and no Operational Data. No new draft is created now.
+The current wiki page `docs/wiki/ui/06_catalog_blueprint_and_visual_assets.md` already records the B1/B2 boundaries and the static source findings. Preserve the rule that Components use Blueprint + Visual only, without Operational Data. The separate catalog image-serving A/B/C security sequence remains under `visual-asset-generation-and-presentation/catalog-image-containment/` and is not absorbed into the identity research task.
 
 ## Deferred surface asset work
 
@@ -40,7 +36,7 @@ The legacy C5 implementation task is preserved at review/deferred-cleanup/2026-0
 
 ## Completed catalog data wiring
 
-C2 (Catalog Data Wiring) is already completed and archived under tasks/completed/2026-10 with its 2026-10-10 synthesis report. Its durable rule remains: Components use Blueprint + Visual only; Units/Structures/Vehicles may include Operational Data. Do not recreate C2 as a draft. The remaining I-beam issue is the separate controller/view identity-resolution gap recorded in NEEDS_REVIEW.md.
+C2 (Catalog Data Wiring) is already completed and archived under tasks/completed/2026-10 with its 2026-10-10 synthesis report. Its durable rule remains: Components use Blueprint + Visual only; Units/Structures/Vehicles may include Operational Data. Do not recreate C2 as a draft. The remaining I-beam controller/view identity-resolution gap is included in the consolidated Catalog/Blueprint research plan above; do not recreate C2 or dispatch the old D2 verification task.
 
 ## Deferred catalog index image resolution
 
