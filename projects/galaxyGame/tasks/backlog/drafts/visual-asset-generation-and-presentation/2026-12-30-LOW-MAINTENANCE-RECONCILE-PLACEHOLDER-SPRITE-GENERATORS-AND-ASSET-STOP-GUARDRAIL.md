@@ -17,7 +17,7 @@ Agents receive this exact text as the startup contract. Every word matters.
 **Path convention:** `<agent-tasks>` is the literal shorthand for `~/Documents/git/agent-tasks` on all three MacBooks. Do not substitute a username-specific absolute path or replace the tilde with `/Users/...`. Verify the checkout exists before dispatch; if absent, stop and report the exact expected path. Fill `Galaxy Game`, `galaxyGame`, `drafts/visual-asset-generation-and-presentation` and `2026-12-30-LOW-MAINTENANCE-RECONCILE-PLACEHOLDER-SPRITE-GENERATORS-AND-ASSET-STOP-GUARDRAIL` when drafting the task. Use `current` as the default `drafts/visual-asset-generation-and-presentation`; use the exact existing workstream/phase folder only when its README defines the sequence. Preserve any documented project-specific layout. At dispatch, make only those bracketed task/project substitutions. Change nothing else.
 
 ```
-You are **Implementation Agent**.
+You are **Research Agent**.
 
 Project: Galaxy Game
 Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/drafts/visual-asset-generation-and-presentation/2026-12-30-LOW-MAINTENANCE-RECONCILE-PLACEHOLDER-SPRITE-GENERATORS-AND-ASSET-STOP-GUARDRAIL.md
@@ -135,7 +135,7 @@ After review agent has returned assessment:
 
 Inspect the current GalaxyGame repository and applicable agent/project guidance to determine the present status and safe disposition options for the three procedural placeholder sprite-generator scripts, and verify whether an explicit missing-binary/visual-asset stop-and-ask rule already exists.
 
-The original July 31 asset restoration and mount correction are recorded as completed in the Sprite Tiles task and the August 2 handoff. Do not reopen that incident or conflate it with the separate December 6 terrain/biome renderer path-contract draft.
+The earlier terrain/biome sprite restoration and asset-mount correction are recorded as completed in the Sprite Tiles task and the August 2 handoff. Do not reopen that incident or conflate it with the separate December 6 terrain/biome renderer path-contract draft. The three procedural generator scripts are distinct from the legacy 16-image runtime sprite set and from the B3 identity-keyed Surface manifest integration; do not treat any of those as interchangeable.
 
 ## Scope
 
