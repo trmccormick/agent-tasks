@@ -10,6 +10,8 @@ created: 2026-12-11
 
 # Symlink regression coverage for catalog image containment
 
+**Priority update — 2026-12-29:** This draft remains deferred behind the current owner-selected Rake execution and JSON/data-contract work. It is not selected for execution and must not be dispatched or implemented unless the owner separately prioritizes it. Its recorded scope and dependencies remain intact.
+
 ## Purpose
 
 Add focused regression tests proving that the core real-path containment from Task A handles symlink edge cases. This is a follow-on test task; it does not reimplement or redesign the containment logic.
