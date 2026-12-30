@@ -1,0 +1,67 @@
+# Optional Game-Data Generation
+
+**Status:** Draft workstream — capability definition and planning only  
+**Design authority:** GalaxyGame wiki, [Optional Game-Data Generation](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/technical/optional_game_data_generation.md) and [Unit & Manufacturing Blueprints](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/unit_and_manufacturing_blueprints.md#124-data-generation-and-technology-progression).
+
+## Purpose
+
+Reconcile the experimental GameDataGenerator and related generation experiments into a coherent, optional data-preparation capability. The current implementation had mixed results and should not be treated as a completed service or as an architecture that must be preserved unchanged.
+
+This workstream is broader than blueprint and operational-data generation. It should identify other structured data domains only where there is a concrete use case and sufficient authoritative context to make generation useful.
+
+## Non-negotiable boundary
+
+The game must remain runnable and testable on systems that cannot run an LLM. No core game boot, simulation, or ordinary test path may require Ollama, a local model, or another live LLM provider. Generation is optional and may be unavailable without affecting normal game operation. Generated records may be prepared in advance and then consumed as ordinary game data.
+
+Generated technology must build on existing handcrafted designs, equipment, materials, processes, and capabilities. The generator must not be treated as an unconstrained invention mechanism.
+
+## Evidence already reviewed
+
+The 2026-12-30 source review found:
+
+- Generators::GameDataGenerator directly constructs an Ollama client during initialization and combines prompt construction, response extraction, retries, and file persistence.
+- Its response extraction can return a parsed Ruby object, while the persistence method attempts to parse its input as a JSON string. The current spec stubs a JSON string and does not exercise that complete response path.
+- BlueprintDependencyGenerator has an experimental missing-dependency generation path, hardcoded paths, and a separate direct Ollama client.
+- ComponentTransformer mixes deterministic conversion with template-based generation/enrichment and hardcoded substitutions.
+- MaterialGeneratorService currently loads and merges existing material data; its inspected implementation does not use GameDataGenerator to create missing material records.
+- AIManager::LlmPlannerService has an LLM plan-generation path, but the plan application method remains placeholder logging.
+- AIManager::Manager constructs GameDataGenerator unconditionally, coupling that initialization path to Ollama availability.
+- The December 6 RSpec triage retained the GameDataGenerator failure for exception-level investigation because the available failure inventory did not include the exact exception and backtrace. It did not authorize a speculative bug-fix task.
+
+These observations need to be refreshed against current source and actual runtime reachability before implementation decisions are made. The older component-generation planning document is historical input only; its fixed material list, crafting-depth limit, and automatic missing-component creation assumptions are not owner-approved requirements.
+
+## Planned work
+
+1. **Capability definition and source reconciliation — first.** Inventory current generator implementations, call sites, tests, runtime reachability, and older plans. Classify each as maintained, experimental, placeholder, obsolete, or unverified. Identify concrete candidate data domains and define the optional-provider boundary. This is a read-only research/design task; it must not modify runtime code or game data.
+2. **Provider optionality and dependency isolation — only if the first review confirms the need.** Remove unintended coupling between ordinary game initialization and a live LLM. Keep provider use explicit and injectable, with a clear unavailable-provider outcome.
+3. **Generation contract and validation/persistence — only after the first review defines the contract.** Reconcile raw provider text, parsed structured data, template/schema checks, cross-record relationships, compatibility, and persistence. Verify the real response-to-file path with deterministic tests.
+4. **Context-aware generation — only for selected data domains.** Determine how authoritative existing records, technology relationships, and relevant capabilities are supplied to generation. Avoid one generic prompt path that lacks domain context.
+5. **Caller integration or retirement — based on evidence.** Reuse, replace, isolate, or retire old call sites according to their actual role and value. Do not preserve an experimental path solely because it exists.
+
+The first task should derive which later tasks are genuinely needed. The list above is a planning outline, not authorization to create or dispatch all implementation tasks.
+
+## Dependencies and sequencing
+
+- The GalaxyGame wiki is the durable design authority. Update it first when review establishes a new owner-approved design decision.
+- The first capability-definition review precedes any implementation tasks in this workstream.
+- Provider isolation and generator contract work may have a dependency relationship; establish it from the current source rather than assuming they can proceed in parallel.
+- Domain-specific generation and caller integration depend on the capability review and the resulting contract.
+- No work here is a prerequisite for running the game, preparing current mission data, or testing existing game behavior.
+- The owner selects each task. The presence of this folder or its outline does not authorize dispatch or parallel work.
+
+## Verification direction
+
+The capability review should identify the exact targeted checks needed for each current caller and distinguish ordinary deterministic tests from any explicitly opt-in provider integration test. No ordinary test should require a live Ollama service. No full-suite test is authorized by this planning record.
+
+## Historical work disposition
+
+Older GameDataGenerator bug records that were completed remain historical; do not reopen them merely because the overall generator is experimental. The current RSpec failure remains exception-level triage until its exact failure details are available. The April component-generation plan is not a current implementation contract. No existing task is promoted or dispatched by this workstream.
+
+## Scope exclusions
+
+- No generated game data or new blueprints/operational records.
+- No live LLM integration into core gameplay or ordinary tests.
+- No immediate rewrite or deletion of the existing generator.
+- No automatic generation of missing dependencies during normal game operation.
+- No assumed fixed list of generatable data categories, technology tiers, crafting depth, or model/provider.
+- No StarSim procedural world-generation work; that is a separate subsystem and design boundary.
