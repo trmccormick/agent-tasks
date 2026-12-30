@@ -134,7 +134,7 @@ The UI prototype and main GalaxyGame application are both Rails 8.1. Work only i
 
 ## Context
 
-Port the existing Planetary view into the separate Rails 8.1 prototype, reusing its renderer and presentation behavior. This is a static visual prototype; the main GalaxyGame backend remains paused.
+Port the existing Planetary view into the separate Rails 8.1 prototype, reusing its renderer and presentation behavior. This is a UI port. The main GalaxyGame application remains authoritative for data and backend behavior; do not assume the API split is complete or add backend/API behavior in the UI task.
 
 ## Relevant Architecture Docs — read before starting
 
