@@ -27,7 +27,7 @@ STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
 
   1. Inspect the source Git state:
        git status --short -- projects/galaxyGame/tasks/backlog/drafts/visual-asset-generation-and-presentation/2026-12-30-HIGH-RESEARCH-CATALOG-IDENTITY-AND-REPRESENTATION-CONTRACTS.md
-       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/drafts/visual-asset-generation-and-representation-contracts.md
+       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/drafts/visual-asset-generation-and-presentation/2026-12-30-HIGH-RESEARCH-CATALOG-IDENTITY-AND-REPRESENTATION-CONTRACTS.md
      If the source is not tracked, stage the source first:
        git add projects/galaxyGame/tasks/backlog/drafts/visual-asset-generation-and-presentation/2026-12-30-HIGH-RESEARCH-CATALOG-IDENTITY-AND-REPRESENTATION-CONTRACTS.md
      Preserve all pre-existing changes; do not discard or overwrite them.
