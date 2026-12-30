@@ -301,3 +301,9 @@ When authorized implementation is completed, report:
 ## Handoff Summary
 
 Summarize the implemented first slice, verification evidence, remaining limitations and exact next step. Do not imply approval, commit or push unless separately authorized and completed.
+
+## Source reconciliation note — 2026-12-30
+
+The Player Planetary route, controller action, view, and JavaScript renderer are already present. The view contains a clearly labeled `MOCK DATA` block and inline `monitor-data` payload. The JavaScript identifies that payload as mock Earth data and contains the existing renderer/layer behavior. The controller still constructs mock Earth definition and terrain values; the separate Planetary data-integration draft now covers the remaining source-backed payload work.
+
+The November 14 synthesis report records the planned first-slice implementation, and the November 16 Planetary layout refactor is separately in `tasks/completed/2026-11/`. However, this review did not establish current browser/runtime evidence for every acceptance criterion. Do not repeat the port or layout work. Compare the existing source and available historical evidence against the acceptance criteria, identify any genuine unverified gaps, and decide whether this original port task can be closed as completed or should be superseded by the focused data-integration work. No dispatch is authorized by this note.
