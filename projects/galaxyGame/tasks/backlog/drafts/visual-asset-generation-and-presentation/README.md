@@ -36,6 +36,9 @@ These candidates remain valid planning/review records, not active work or a disp
 
 ## Historical evidence and owner decision
 
+The July 31 missing-asset incident is distinct from the current terrain/biome path-contract draft. The July restoration task and August handoff record the restoration/mount correction as completed. The two remaining follow-ups—disposition of the three procedural placeholder generators and verification of the missing-binary/visual-asset stop-and-ask guardrail—are consolidated in [the 2026-12-30 reconciliation draft](2026-12-30-LOW-MAINTENANCE-RECONCILE-PLACEHOLDER-SPRITE-GENERATORS-AND-ASSET-STOP-GUARDRAIL.md). That task is inspection and recommendation only: it does not authorize running, deleting, moving, or modifying the scripts, and it does not authorize changing global or project policy. Any owner decision or policy edit remains a separate approval.
+
+
 The July 31 missing-asset incident is distinct from the current terrain/biome path-contract draft. The July restoration task and August handoff record the restoration/mount correction as completed. Two small follow-ups remain in the related NEEDS_REVIEW entry: decide what to do with `generate_terrain_sprites.py`, `generate_biome_sprites.py`, and `generate_unit_sprites.py`, and verify whether the proposed missing-binary/visual-asset stop-and-ask guardrail was added to current guardrails. Do not assume the scripts are safe to keep, delete, or reuse; inspect current code and references before deciding. Do not claim the guardrail is current policy until verified.
 
 Legacy image guides, the Icon Bible proposal, and the fixed 16-sprite proposal remain under `references/` as historical evidence, not current contracts. Their old style rules, fixed sprite mappings, manufacturing-origin treatments, and generated/saved statuses must not override the active wiki.
