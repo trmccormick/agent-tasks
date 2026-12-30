@@ -39,6 +39,7 @@ Establish one explicit, working asset-delivery contract for terrain and biome im
 1. Trace the intended source location and deployment/mount mechanism for terrain and biome PNGs. Respect `GalaxyGame::Paths::TERRAIN_ASSETS_PATH` and `BIOME_ASSETS_PATH` unless current deployment evidence establishes a different canonical location.
 2. Reconcile the biome JSON `asset_path` with an actual route. If the API controller is the intended serving mechanism, configure the biome path to use that route; otherwise document and verify the intended static route.
 3. Update terrain and biome specs to use the canonical path constants and/or request the actual asset-serving endpoint. Remove assertions for `public/assets` only if that directory is not part of the approved runtime contract.
+   - Preserve the separate December 28 optional spec finding: once the intended public asset path/mount is confirmed, add a meaningful test of that public path/mount contract. Do not restore a brittle filesystem assertion or guess a public route before the contract is established.
 4. Avoid one failure per absent file when the entire external asset collection is unavailable. Report missing asset collections clearly, while retaining per-file integrity checks when the collection is present.
 5. Keep asset provisioning distinct from code-path correction. If required files are genuinely absent from their intended external source, record the exact missing collection and owner/dependency rather than inventing or silently generating assets.
 6. Verify the renderer's expected names, counts, file extensions, and configured URLs against the same canonical manifest/configuration. Do not change the established biome or terrain catalog without evidence.
@@ -56,6 +57,7 @@ Establish one explicit, working asset-delivery contract for terrain and biome im
 - One documented source root and one working URL contract exist for both terrain and biome images.
 - The biome configuration URL resolves through a real route and is covered by a request-level test.
 - Terrain and biome specs use canonical path constants or exercise the serving endpoint; they do not assert unrelated filesystem locations.
+- After the intended public asset path/mount is confirmed, a focused spec demonstrates that contract; it does not infer the path from a stale public/assets assumption.
 - With the required asset collection mounted, all expected files are found and validated.
 - Without the collection mounted, failures clearly identify the missing dependency instead of producing a misleading cascade of per-file failures.
 - Existing JavaScript fallback behavior remains intact when optional images are unavailable.
