@@ -2129,6 +2129,8 @@ Gaps in the demonstrator, seen in its output or data:
 - The robot unit lookup spec no longer demonstrates actual data-file discovery; restore a meaningful discovery-path assertion if that behavior remains part of the contract.
 - The terrain spec no longer demonstrates the public asset-mount/path contract; add coverage only after confirming the intended public asset path.
 - The oldest-first shipyard test should prove ordering independently of insertion order, rather than relying on records being created in the expected order. The implementation uses `created_at` and `id` ordering.
+
+**Addendum 2026-12-30 — public asset-path spec follow-up reconciled:** The optional terrain-spec finding above is now captured in the existing `tasks/backlog/drafts/visual-asset-generation-and-presentation/2026-12-06-HIGH-BUG-FIX-TERRAIN-BIOME-ASSET-PATH-CONTRACT.md` task. Its scope requires confirming the intended public path/mount first, then adding a meaningful focused test; it does not revive the stale `public/assets` assumption. Do not create or review a separate task for this item. The other optional findings and merge follow-ups in this entry remain open.
 - The Rails test guard should explicitly establish `Rails.env.test?` if the guard is intended to be test-environment-only.
 
 **Already-known context from the first review prompt / prior project decisions** (carry forward as context, not new findings):
