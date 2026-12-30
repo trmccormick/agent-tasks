@@ -30,7 +30,7 @@ Use the active GalaxyGame wiki as the owner-confirmed design-intent baseline and
 - `docs/wiki/logistics/ai_manager_logic.md`
 - `docs/wiki/astronomy/sol_system_reference.md`
 
-Use older frozen documentation and review-archive tasks as historical evidence only. Reconcile their useful material against current wiki intent and current implementation; do not restore obsolete mission sequences, unsupported engineering constants, or old assumptions merely because they appear in a detailed legacy document.
+The active wiki is the self-contained source for current design intent; current code and data are evidence of implementation. Do not use frozen legacy documents as active references or link to them from current documentation. If a historical detail is still needed but is absent from the wiki, record that as a documentation gap and seek owner direction rather than relying on the frozen file. Review-archive tasks may be examined as historical task material, but reconcile every surviving point against the active wiki and current code/data; do not restore obsolete sequences or unsupported assumptions.
 
 The following existing drafts are the primary work inputs:
 
@@ -44,7 +44,7 @@ The following existing drafts are the primary work inputs:
 - `../mission-capability-map/README.md` and its mission-sequence task
 - Review-archive source: `projects/galaxyGame/tasks/review/phase06-lava-tube-base/2026-06-17-HIGH-FEATURE-LUNA-Bootstrap-Manufacturing-Loop.md`
 
-The older Bootstrap Manufacturing Loop is a source to reconcile, not an automatically approved implementation task. Also reconcile the exact review-archive task `projects/galaxyGame/tasks/review/phase08-shipyards/2026-06-17-HIGH-FEATURE-SHARED-Hybrid-Structural-Component-Catalog.md` and its cited `GALAXY-GAME-IMAGE-ASSETS.md` Cycler Component Catalog. The older catalog proposes Lunar-built bulk structure, Earth-built precision hardware and hybrid assemblies; verify its component names, origin assignments and actual code/JSON representation rather than treating its older 8/8/4 breakdown as current approved BOM. Reconcile it against current component blueprints, wiki intent and the present Luna export plan. Also review frozen `docs/design/LUNA_SETTLEMENT_LIFECYCLE.md` and `docs/mission_profiles/LUNA_BASE_ESTABLISHMENT.md` as historical sources; the latter explicitly contains superseded fuel and mission assumptions. Do not revive obsolete dependencies or assume historical component names/variants are current.
+The older Bootstrap Manufacturing Loop is a source to reconcile, not an automatically approved implementation task. Also reconcile the exact review-archive task `projects/galaxyGame/tasks/review/phase08-shipyards/2026-06-17-HIGH-FEATURE-SHARED-Hybrid-Structural-Component-Catalog.md`. Its component list and Lunar/Earth/hybrid origin split are historical proposals, not an approved bill of materials. The active wiki page `docs/wiki/ui/06_catalog_blueprint_and_visual_assets.md` already records that the legacy component list and ratios were not confirmed as current canonical rules. Verify any surviving component names and origin assignments against current blueprints, owner-confirmed wiki intent and the present Luna export plan. The current wiki pages listed above contain the reconciled Luna lifecycle, mission, ISRU and logistics direction; do not reopen frozen legacy files to recover it.
 
 ## Established direction that this plan must preserve
 
@@ -227,7 +227,7 @@ The LTR-100 surface logistics robot and LTR-200 orbital logistics/transfer robot
 Review and classify:
 - the older Luna Bootstrap Manufacturing Loop task;
 - the shared hybrid structural-component catalog and its source material;
-- frozen Luna lifecycle and base-establishment documents;
+- active wiki pages containing the reconciled Luna lifecycle, mission, ISRU and logistics direction;
 - relevant older Worldhouse, manufacturing, mining, smelter, depot and shipyard tasks.
 
 For each useful legacy element, record whether it is:
@@ -249,7 +249,7 @@ Do not revive old fixed quantities, ore grades, yields, process temperatures, ma
 6. **Craft manufacturing readiness map:** facility, equipment, local structure, imported systems, integration, testing, commissioning, maintenance and launch/egress.
 7. **Export interface map:** product classes, mass-driver/transport suitability, cargo staging, loading, launch/capture, orbital receiving and L1/LEO destinations.
 8. **Dependency/concurrency graph:** true gates, optional investments, shared-resource conflicts and work that can proceed in parallel.
-9. **Legacy reconciliation report:** retained, superseded, duplicated and unresolved material from the older task/review/frozen-document set.
+9. **Review-task reconciliation report:** retained, superseded, duplicated and unresolved material from the older review-archive tasks, checked against active wiki intent and current code/data.
 10. **Focused follow-up task proposals:** only for genuine gaps not already covered by the existing drafts.
 
 ## Acceptance criteria
@@ -269,6 +269,7 @@ Do not revive old fixed quantities, ore grades, yields, process temperatures, ma
 - [ ] L1 Depot → identical near-LEO Depot → L1 shipyards remains the strategic milestone order.
 - [ ] Capacity and optional expansions are demand-driven; no unsupported rates, quantities, costs, dimensions, equipment counts or schedules are invented.
 - [ ] Existing drafts are reconciled and cross-linked rather than duplicated or silently superseded.
+- [ ] The active wiki remains self-contained for current Luna design intent; no frozen legacy file is linked as an active reference.
 - [ ] No code, wiki, mission JSON, blueprint, operational data, recipe, schema or Rake file is changed by this planning task.
 
 ## Out of scope
