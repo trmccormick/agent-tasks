@@ -86,9 +86,11 @@ IMPORTANT: Do not modify or abbreviate the text above. The only dispatch-time su
 4. The current prototype wiki references below.
 5. This task in full.
 
-The prototype is Rails 8.1 and is separate from the Rails 7 main GalaxyGame application. Work only in galaxy-game-ui. Main-game and EVE source repositories are read-only references.
+The UI prototype and main GalaxyGame application are both Rails 8.1 (verify exact versions and current paths at dispatch). Work only in galaxy-game-ui. Main-app code/data/asset repositories are read-only references for this UI task.
 
 ## Context
+
+**Current source check — 2026-12-30:** the UI application tree has no Player Surface route, controller, view, or renderer. The initial Surface port therefore remains a real UI gap. Main-app asset generation and authoritative manifest/identity work are not part of this frontend task; a separate UI manifest-consumption draft is blocked on this initial port and the main-app source contract.
 
 Port and adapt the existing Surface page and reusable presentation code into the prototype. Use the existing tile-based rendering setup as the initial implementation where it works; this is a provisional UI-prototype foundation, not a final decision about the game's terrain, spatial-data or rendering architecture. Defer new terrain/biome/tileset asset exploration and pipeline repair.
 
@@ -183,7 +185,7 @@ Do not edit the main GalaxyGame or EVE Dashboard repositories.
 
 ### Step 0 — Task lifecycle
 
-This task is approved and is in the flat tasks/backlog/ folder. Do not begin implementation until Tracy explicitly selects and dispatches it. At dispatch, follow the Agent Dispatch Interface Step 0 exactly.
+This record retains its historical backlog approval but remains in the review folder pending current source/task reconciliation. Do not begin implementation or move it to active until Tracy explicitly selects and dispatches it. Verify the current canonical task path and lifecycle instructions first.
 
 ### Step 1 — Verify current state
 
