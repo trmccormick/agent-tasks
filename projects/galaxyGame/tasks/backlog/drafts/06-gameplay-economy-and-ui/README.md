@@ -26,13 +26,11 @@ The consolidated research plan re-verifies the AssetRegistry development-time/ru
 
 The current wiki page `docs/wiki/ui/06_catalog_blueprint_and_visual_assets.md` already records the B1/B2 boundaries and the static source findings. Preserve the rule that Components use Blueprint + Visual only, without Operational Data. The separate catalog image-serving A/B/C security sequence remains under `visual-asset-generation-and-presentation/catalog-image-containment/` and is not absorbed into the identity research task.
 
-## Deferred surface asset work
+## Deferred Surface manifest integration and verification
 
-The legacy D3 verification task is preserved at review/deferred-cleanup/2026-08-31-HIGH-DOCUMENTATION-ASSET-UI-D3-verify-surface-asset-integration.md. It is blocked by C5, which remains an uncompleted task in review/asset-ui. B3 defines the intended separation: transparent surface sprites are distinct from catalog renders, and the renderer composes terrain/background. The existence of a concept sheet or sprite test does not prove integration. Revisit C5/D3 only after gameplay/UI/asset capability definition establishes this as a priority; D3 must follow an actual C5 implementation and inspect the resulting runtime path.
+The legacy C5 implementation and dependent D3 verification records are consolidated in `projects/galaxyGame/tasks/backlog/drafts/visual-asset-generation-and-presentation/2026-12-30-MEDIUM-FEATURE-SURFACE-MANIFEST-ASSET-INTEGRATION-AND-VERIFICATION.md`. The successor preserves the ordered phases: integrate the approved B3 identity-keyed surface manifest, then verify RH-400 representation, transparency/orientation, fallback behavior, and catalog separation. The old C5/D3 task files are archived under `tasks/review/superseded/`; do not dispatch or independently re-review them.
 
-## Deferred surface renderer implementation — C5
-
-The legacy C5 implementation task is preserved at review/deferred-cleanup/2026-08-31-MEDIUM-FEATURE-ASSET-UI-C5-implement-surface-asset-integration.md. The current SurfaceView still loads a fixed 16-image `/assets/unit_sprites/sprite_NN.png` set, leaves `KNOWN_ASSETS` empty, uses `sprite_index` from the unit grid, and defaults unit rendering off because the legacy sprites are placeholder-quality. It does not consume the B3 pre-computed surface manifest. D3 verification remains blocked until C5 is implemented. Revisit only after the gameplay/UI/asset capability-definition work is prioritized; do not enable or re-crop the legacy sprite set as a workaround.
+The reviewed renderer gap remains a starting finding, not current implementation proof: prior inspection found fixed legacy sprite loading, an empty `KNOWN_ASSETS` set, `sprite_index` lookup, and no B3 manifest consumption. Re-check current source and the approved B3 contract before implementation. Do not enable or re-crop placeholder sprites, substitute catalog renders, or infer identity from filenames. This work remains deferred and is not authorized for dispatch.
 
 ## Completed catalog data wiring
 
