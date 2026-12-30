@@ -2275,6 +2275,15 @@ That assumption conflicts with the current wiki's **DIRECTION** under Orbital Se
 
 **Disposition:** Keep the July 29 research task in `tasks/review/phase07-depot-building/`. Do not move it to drafts/backlog or treat its single-marketplace assumption as approved. Reconcile the per-structure-market direction with the current code and the newer player-inventory / settlement-capacity intent first. If the owner direction cannot be established from existing material, retain the conflict here and ask for a decision before rewriting or moving the task.
 
+**Owner clarification — orbital market alternatives (2026-12-29; still OPEN)**
+
+The distinction is physical connectivity. A settlement on a celestial body's surface can operate as one marketplace because its facilities are treated as one connected settlement. Orbital structures are physically disconnected, so the market needs a way to account for where goods are actually available. Two alternatives remain under consideration:
+
+1. **One settlement market with shuttle logistics:** Keep one marketplace for the orbital settlement and use shuttles to move purchased/sold goods between the market and the structure where a player or NPC craft is docked.
+2. **Structure-specific sections within the settlement market:** Keep one settlement-level market presentation, but provide a section for each orbital structure. Players and NPCs dock at a structure to pick up items or sell goods through that structure's section. This implies inventory storage at each orbital structure for goods committed to or acquired through its market section.
+
+The second option therefore raises an unresolved storage question: how much inventory is held at each orbital structure, how that inventory is represented against the settlement market, and how it is supplied. Neither option is selected. Do not treat the current code's settlement-level marketplace association as resolving the design, and do not prescribe shuttle behavior or orbital storage rules until this is decided.
+
 
 ### 2026-12-29 — Demonstrator rake spec mocking: items collection iteration and inventory state transfer
 
