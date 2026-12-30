@@ -30,6 +30,17 @@ The 2026-12-30 source review found:
 
 These observations need to be refreshed against current source and actual runtime reachability before implementation decisions are made. The older component-generation planning document is historical input only; its fixed material list, crafting-depth limit, and automatic missing-component creation assumptions are not owner-approved requirements.
 
+## Research drafts
+
+The following focused drafts expand the initial capability-definition outline. They are research-only and are not approved for dispatch:
+
+1. [Generator history and current-state audit](01-generator-history-and-current-state-audit.md) — reconstruct intent, history, callers, tests, and current behavior.
+2. [Potential generation domains and use cases](02-potential-generation-domains-and-use-cases.md) — identify evidence-backed opportunities beyond blueprints and operational data.
+3. [Generation pipeline, contract, and validation research](03-generation-pipeline-contract-and-validation-research.md) — examine data flow, validation, relationships, persistence, and reproducibility.
+4. [Optional provider and runtime architecture research](04-optional-provider-and-runtime-architecture-research.md) — preserve operation and testing without an LLM while evaluating optional provider approaches.
+
+The current-state audit is the intended first research item. The other drafts should use its findings and coordinate their boundaries; their numbering is organizational, not authorization to run them in parallel. Each report should inform review and owner selection before any implementation tasks are created.
+
 ## Planned work
 
 1. **Capability definition and source reconciliation — first.** Inventory current generator implementations, call sites, tests, runtime reachability, and older plans. Classify each as maintained, experimental, placeholder, obsolete, or unverified. Identify concrete candidate data domains and define the optional-provider boundary. This is a read-only research/design task; it must not modify runtime code or game data.
