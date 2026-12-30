@@ -86,7 +86,7 @@ IMPORTANT: Do not modify or abbreviate the text above. The only dispatch-time su
 4. The current prototype wiki references below.
 5. This task in full.
 
-The prototype is Rails 8.1 and is separate from the Rails 7 main GalaxyGame application. Work only in galaxy-game-ui. Main-game and EVE source repositories are read-only references.
+The UI prototype and main GalaxyGame application are both Rails 8.1. Work only in galaxy-game-ui. Main-app source/data/asset repositories are read-only references for this frontend task. Main owns authoritative data, backend/API behavior and asset generation; this repository owns the view, renderer and presentation.
 
 ## Context
 
