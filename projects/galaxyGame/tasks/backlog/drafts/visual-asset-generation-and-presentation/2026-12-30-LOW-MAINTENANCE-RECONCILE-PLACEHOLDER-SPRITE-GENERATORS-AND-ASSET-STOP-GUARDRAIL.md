@@ -158,6 +158,15 @@ The earlier terrain/biome sprite restoration and asset-mount correction are reco
 - Respect the intentional `data/` gitignore boundary. Never force-add or track files from `data/`.
 - If a script's existence or use cannot be verified with available access, report that exact limitation rather than infer its state.
 
+## Prior policy evidence — 2026-12-30
+
+A preliminary direct read of the current task-repository policy found:
+
+- `rules/GUARDRAILS.md` Rule 28 explicitly protects intentional gitignore boundaries for data/assets and prohibits force-adding or bypassing them. It does not itself state the specific missing-binary/visual-asset behavior at issue here: stop and ask the owner rather than create procedural placeholders or report a missing asset as resolved.
+- The current `projects/galaxyGame/README.md` search did not surface an explicit missing-visual-asset stop-and-ask rule.
+
+Treat this as a scoped preliminary finding, not proof that no relevant wording exists elsewhere. Recheck the current policy and any applicable project-specific guidance at execution time; avoid repeating the already-confirmed Rule 28 distinction.
+
 ## Required evidence and report
 
 Provide a concise evidence report covering:
