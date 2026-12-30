@@ -30,3 +30,7 @@ The November 13 Planetary and Surface port records remain in `tasks/review/`. By
 ## Review discipline
 
 Before creating or promoting another task, inspect current drafts, review/hold records, completed work, current UI source, and relevant main-app wiki/source. Consolidate overlaps and preserve unresolved evidence. Do not re-review archived/superseded work absent new evidence. Keep this README as the index; keep detailed design intent in the appropriate application wiki.
+
+## Catalog and Blueprint coordination
+
+The current fixture-backed Admin Celestial Body catalog/profile is not the cross-cutting Player Catalog/Blueprint experience in the main GalaxyGame wiki. No dedicated Player Catalog/Blueprint UI task was found in this project queue. Keep the main-app [Catalog identity and representation research](https://github.com/trmccormick/agent-tasks/blob/main/projects/galaxyGame/tasks/backlog/drafts/visual-asset-generation-and-presentation/2026-12-30-HIGH-RESEARCH-CATALOG-IDENTITY-AND-REPRESENTATION-CONTRACTS.md) as the prerequisite for source identity, metadata, and asset-selection questions. Draft the UI consumer/presentation task only after those findings establish the contract; do not duplicate the main-app research or treat the Admin Celestial Body catalog as the Player Catalog.
