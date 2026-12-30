@@ -44,7 +44,7 @@ The following existing drafts are the primary work inputs:
 - `../mission-capability-map/README.md` and its mission-sequence task
 - Review-archive source: `projects/galaxyGame/tasks/review/phase06-lava-tube-base/2026-06-17-HIGH-FEATURE-LUNA-Bootstrap-Manufacturing-Loop.md`
 
-The older Bootstrap Manufacturing Loop is a source to reconcile, not an automatically approved implementation task. The shared hybrid structural-component catalog and related older task material should also be located and reconciled against current component blueprints, current wiki intent and the present Luna export plan. Do not revive obsolete dependencies or assume historical component names/variants are current.
+The older Bootstrap Manufacturing Loop is a source to reconcile, not an automatically approved implementation task. Also reconcile the exact review-archive task `projects/galaxyGame/tasks/review/phase08-shipyards/2026-06-17-HIGH-FEATURE-SHARED-Hybrid-Structural-Component-Catalog.md` and its cited `GALAXY-GAME-IMAGE-ASSETS.md` Cycler Component Catalog. The older catalog proposes Lunar-built bulk structure, Earth-built precision hardware and hybrid assemblies; verify its component names, origin assignments and actual code/JSON representation rather than treating its older 8/8/4 breakdown as current approved BOM. Reconcile it against current component blueprints, wiki intent and the present Luna export plan. Also review frozen `docs/design/LUNA_SETTLEMENT_LIFECYCLE.md` and `docs/mission_profiles/LUNA_BASE_ESTABLISHMENT.md` as historical sources; the latter explicitly contains superseded fuel and mission assumptions. Do not revive obsolete dependencies or assume historical component names/variants are current.
 
 ## Established direction that this plan must preserve
 
