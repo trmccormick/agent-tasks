@@ -7,7 +7,7 @@ These folders organize draft workstreams and legacy backlog material for review 
 
 - **Travel and Transit** (`travel-and-transit/`) — reconcile existing spacecraft transit, cycler logistics, surface-unit movement, spatial-position reporting, and downstream UI/API needs without creating a parallel movement engine.
 - **TransitEngine Orbital Data** (`transit-engine-orbital-data/`) — repair JSONB orbital-key normalization, period-field reconciliation, and dynamic transfer-duration calculation without weakening topology checks or inventing transit values.
-- **Visual Asset Generation and Presentation** (`visual-asset-generation-and-presentation/`) — paused visual/UI workstream for visual generation, asset delivery, and Catalog/Blueprint presentation; actual generation follows completed blueprints and relevant StarSim data.
+- **Visual Asset Generation and Presentation** (`visual-asset-generation-and-presentation/`) — deferred visual/UI workstream behind current Rake execution and JSON/data-contract work; future outputs feed Surface first, then Catalog/Blueprint and other representations, with displayed values sourced from JSON separately from generated image pixels.
 
 
 ## Development workflow
