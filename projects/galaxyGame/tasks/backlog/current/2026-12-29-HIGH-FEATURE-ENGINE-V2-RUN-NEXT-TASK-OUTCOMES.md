@@ -1,5 +1,5 @@
 ---
-status: draft
+status: backlog
 resume: false
 creator: "Claude (web agent)"
 priority: HIGH
@@ -20,26 +20,26 @@ Agents receive this exact text as the startup contract. Every word matters.
 You are **Implementation Agent**.
 
 Project: GalaxyGame
-Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-29-HIGH-FEATURE-ENGINE-V2-RUN-NEXT-TASK-OUTCOMES.md
+Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/current/2026-12-29-HIGH-FEATURE-ENGINE-V2-RUN-NEXT-TASK-OUTCOMES.md
 
 STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
   Run from the agent-tasks repository root.
 
   1. Inspect the source Git state:
-       git status --short -- projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-29-HIGH-FEATURE-ENGINE-V2-RUN-NEXT-TASK-OUTCOMES.md
-       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-29-HIGH-FEATURE-ENGINE-V2-RUN-NEXT-TASK-OUTCOMES.md
+       git status --short -- projects/galaxyGame/tasks/backlog/current/2026-12-29-HIGH-FEATURE-ENGINE-V2-RUN-NEXT-TASK-OUTCOMES.md
+       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/current/2026-12-29-HIGH-FEATURE-ENGINE-V2-RUN-NEXT-TASK-OUTCOMES.md
      If the source is not tracked, stage the source first:
-       git add projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-29-HIGH-FEATURE-ENGINE-V2-RUN-NEXT-TASK-OUTCOMES.md
+       git add projects/galaxyGame/tasks/backlog/current/2026-12-29-HIGH-FEATURE-ENGINE-V2-RUN-NEXT-TASK-OUTCOMES.md
      Preserve all pre-existing changes; do not discard or overwrite them.
 
   2. Move the task:
-       git mv projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-29-HIGH-FEATURE-ENGINE-V2-RUN-NEXT-TASK-OUTCOMES.md \
+       git mv projects/galaxyGame/tasks/backlog/current/2026-12-29-HIGH-FEATURE-ENGINE-V2-RUN-NEXT-TASK-OUTCOMES.md \
               projects/galaxyGame/tasks/active/2026-12-29-HIGH-FEATURE-ENGINE-V2-RUN-NEXT-TASK-OUTCOMES.md
 
   3. Verify the move:
        git status --short
        git ls-files --error-unmatch projects/galaxyGame/tasks/active/2026-12-29-HIGH-FEATURE-ENGINE-V2-RUN-NEXT-TASK-OUTCOMES.md
-       test ! -e projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-29-HIGH-FEATURE-ENGINE-V2-RUN-NEXT-TASK-OUTCOMES.md && test -f projects/galaxyGame/tasks/active/2026-12-29-HIGH-FEATURE-ENGINE-V2-RUN-NEXT-TASK-OUTCOMES.md
+       test ! -e projects/galaxyGame/tasks/backlog/current/2026-12-29-HIGH-FEATURE-ENGINE-V2-RUN-NEXT-TASK-OUTCOMES.md && test -f projects/galaxyGame/tasks/active/2026-12-29-HIGH-FEATURE-ENGINE-V2-RUN-NEXT-TASK-OUTCOMES.md
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
   4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
@@ -60,7 +60,7 @@ READ FIRST (after Step 0), in this order:
   1. <agent-tasks>/rules/GUARDRAILS.md
   2. <agent-tasks>/projects/galaxyGame/README.md
   3. <agent-tasks>/projects/galaxyGame/SESSION_GUIDANCE.md (if the project has one)
-  4. If drafts/03-hlt-prototype-launch is not current, read that folder's README.md and follow its dispatch/deployment sequence.
+  4. If current is not current, read that folder's README.md and follow its dispatch/deployment sequence.
   5. Read <project-repo>/docs/wiki/README.md first; it is the required project wiki and documentation index. Follow relevant links into docs/wiki/ and other docs/ material before acting. The project repository's root README.md must link to this index.
   6. The task file. It holds what is specific to this task; the files above hold standing rules and project knowledge.
 
@@ -80,87 +80,33 @@ This is the startup contract — every element is required.
 Everything else (details, gotchas, acceptance criteria, implementation steps) is in the sections below.
 The dispatch interface above is ONLY the bootstrap instructions.
 
-
----
-
-## 🟡 DRAFT STATUS NOTE (for tasks in tasks/backlog/drafts/)
-
-**This section applies ONLY if status: draft above.**
-
-This task is in draft status and awaiting independent review and the human's final review. It has NOT yet been approved for promotion or dispatch.
-
-**Current State**: In `tasks/backlog/drafts/` (committed only when the human directs)  
-**Next Step**: Independent review → human final review → final-pass handoff to the designated checker → checker verifies and promotes on PASS to `tasks/backlog/current/` by default, or to the applicable documented workstream/phase folder  
-**Do NOT dispatch implementation** until the designated checker has completed the authorized final pass and the task is in its approved backlog location with `status: backlog`. Approval does not itself dispatch or move the task to `active/`; it remains in backlog until the human dispatches it.
-
-See PLANNING_AGENT_SESSION_START.md § "Task Creation Workflow" for full procedure.
-
-## 📝 HUMAN DRAFT REVIEW CHECKLIST (before authorizing the final readiness check)
-
-**Applies only while `status: draft`. This records the human's substantive review; it does not direct the human to move the file. The final checker performs the authorized promotion after the human sends the final-pass handoff.**
-
-After review agent has returned assessment:
-
-- [ ] Acceptance Criteria are clear and measurable (no ambiguity)
-- [ ] Task scope is well-bounded (not too broad, not overlapping with active tasks)
-- [ ] Dependencies listed and verified against status.md (all prerequisites exist)
-- [ ] No contradictions in the task specification
-- [ ] Architecture aligns with current codebase patterns (review agent verified)
-- [ ] Review agent disposition is GO (not REVISE or STOP)
-
-**Once satisfied:** Send the revised task to the designated final checker with `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`. That handoff authorizes promotion on PASS. Do not perform a separate manual move or require a second approval after PASS.
-
----
-
-## 🔴 CRITICAL: Task Readiness Checklist (final repository verification before promotion; reconfirm before implementation dispatch)
-
-**The checklist is completed by the designated final checker with repository access after the human's review and final-pass handoff, before the task moves out of drafts. The checker owns this verification record: do not leave a box unchecked merely because the author did not check it. Verify each item against direct evidence; correct safe in-scope defects and re-verify. Human authorization or reviewer GO does not itself prove an item passes. The human's handoff of the revised task for the final pass authorizes promotion if all checks pass; no second approval is required.**
-
-- [ ] Agent Dispatch Interface section above is complete and accurate (no placeholders)
-- [ ] All Step 0-N instructions are clear and actionable (not vague)
-- [ ] The required evidence report is created at the specified summaries path and contains the task-specific evidence listed in the Evidence Report section
-- [ ] No unresolved placeholders remain in any included task-specific steps
-- [ ] All concrete paths claimed as existing files/directories are verified; investigation leads are labeled as unverified
-- [ ] Relevant architecture constraints are linked to the project wiki and any task-specific gotchas are concise
-- [ ] Acceptance criteria are measurable and proportionate to the task
-- [ ] Dependencies and Blocked/Blocks relationships are stated only where they are real; otherwise mark none
-
-**Verification rule:** The designated final checker, using a session with the required repository access, checks each item against the actual task and repository. Mark a box complete when supported by direct evidence, even if the author left it unchecked. If a defect is safely correctable within the task's existing scope, correct it and re-verify before checking the box. If an item genuinely remains failed or unverifiable, leave it unchecked, report the exact gap, and leave the task in `backlog/drafts/` with `status: draft`. If all items pass, promote under the authorization already conveyed by the human's final-pass handoff; do not request another approval.
-
-**Task is NOT READY for promotion or implementation dispatch until all checkboxes are completed.**
-
 ---
 
 
 # TASK: EngineV2 runs one task per request and reports the outcome
-**Status**: DRAFT
+**Status**: BACKLOG
 **Priority**: HIGH
 **Type**: feature
 **Created**: 2026-12-29
 **Last Updated**: 2026-12-29
 
-## Agent Assignment
-
-**Assigned To**: Human-selected
-**Supervision Level**: watched carefully
-
 ## Prerequisites — READ FIRST (Sequential Order)
 
 1. `<agent-tasks>/README.md` and `rules/GUARDRAILS.md`
 2. `<agent-tasks>/rules/WIKI.md`, `rules/TASK_REVIEW.md`, and the GalaxyGame wiki page `docs/wiki/services/ai_manager.md`
-3. `<agent-tasks>/projects/galaxyGame/README.md`, `SESSION_GUIDANCE.md`, and the Phase 03 README
+3. `<agent-tasks>/projects/galaxyGame/README.md`, `SESSION_GUIDANCE.md`, and the Phase 03 README named under Workstream / Phase Context
 4. This task file, in full
 
 ## Workstream / Phase Context
 
-**Phase folder**: `drafts/03-hlt-prototype-launch`
-**Phase README**: `drafts/03-hlt-prototype-launch/README.md`
+**Phase folder**: none
+**Phase README**: `projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/README.md` (background only)
 **Phase integration branch**: none
-**Position in phase sequence**: candidate task; aggregate-results/public-settle ordering remains an owner decision.
+**Position in phase sequence**: standalone; dispatch after the demonstrator Rake task is merged
 
 ## Design authority
 
-[AI Manager service](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/services/ai_manager.md), sections "Mission task failure and retry" and "Manager and task engine agreement" (owner decisions, 2026-12-28). This text was confirmed on `main` while drafting; do not assume `develop` has it. The implementation agent must verify the exact sections on its checked-out `develop` branch before changing the wiki. If this task and the wiki disagree, stop and report.
+[AI Manager service](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/services/ai_manager.md), sections "Mission task failure and retry" and "Manager and task engine agreement" (owner decisions, 2026-12-28). This text was confirmed on `main` while drafting; the final checker verified it present on `develop` at 3880a59c. The implementation agent must verify the exact sections on its checked-out `develop` branch before changing the wiki. If this task and the wiki disagree, stop and report.
 
 ## Context
 
@@ -168,7 +114,7 @@ The agreement: the AI Manager asks the engine to run the next task, and the engi
 
 ## Problem Statement
 
-DRAFTER-REPORTED from reading `develop` at `c893ef0f` on 2026-12-29; not independently re-verified in this draft and not run:
+Read from `develop` on 2026-12-29 and rechecked at `3880a59c`; not run:
 - EngineV2 has no one-task entry point. `execute_tasks` runs the whole plan and returns no outcome.
 - `execute_task` returns true/false; the failure reason is only printed.
 - A record with no effects returns true. Inline phase records from `plan_tasks` contain phase metadata (`phase_name`, `location`, `objectives`), not executable task definitions, so passing them to `execute_task` would incorrectly count them as done without work.
@@ -242,17 +188,17 @@ Confirming a command in an agent's own approval prompt counts as authorization o
 
 ## Files Involved
 
-Edit only the following files, subject to the documentation-scope decision below.
+Edit only the following files.
 
 **Code/spec implementation core:**
 - `galaxy_game/app/services/ai_manager/task_execution_engine_v2.rb` — add the public one-task outcome API.
 - `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spec.rb` — focused contract coverage.
 
-**Documentation closeout (conditional on the owner decision below):**
+**Documentation closeout:**
 - `docs/wiki/services/ai_manager.md` — update current implementation status and document the verified API contract/limits. Compare the `develop` copy with the owner-approved contract on `main`; preserve existing content and stop if the owner decision cannot be reconciled safely.
 - `docs/changes/YYYY-MM-DD-engine-v2-run-next-task-outcomes.md` — create the dated engineering-history summary using the actual completion date, not the task creation date; substitute the actual completion date in the filename.
 - `docs/changes/README.md` — append this summary to the existing engineering-history index. The Rake task is designated to create this shared index first; do not recreate or overwrite it. If it does not yet exist at documentation closeout, stop and report the sequencing dependency.
-**DRAFTER-REPORTED documentation boundary (Git-aware verification required):** The GalaxyGame `docs/wiki/README.md` copy on `main` was reported during drafting to say “No links out of the wiki” and to prohibit edits outside `docs/wiki/`. The final checker must verify this policy against the task's `develop` base before promotion. This task deliberately follows that reported project-specific policy instead of the generic template's wiki-index instruction: do not edit `docs/wiki/README.md` or add a link from it to `docs/changes/README.md` unless the final checker finds the reported policy is absent or materially different; in that case stop for owner guidance.
+**Documentation boundary:** `docs/wiki/README.md` rule 5 on `develop` says no links out of the wiki. Do not edit that file or link from it to `docs/changes/README.md`.
 
 ## Implementation Steps
 
@@ -272,7 +218,7 @@ docker exec web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec 
 
 Do not start a second RSpec process, the full suite or any mission Rake task.
 
-8. Documentation closeout, if the owner retains the wiki update in this task: update the AI Manager wiki page to distinguish the owner-approved design from the implemented behavior, and record the exact three-key Hash shape and nil semantics, supported statuses, task identity/reason fields, plan-shape limitations, retry behavior, and the fact that `:still_working` remains unsupported. The final checker records whether the owner-approved design sections were present on `develop` at promotion; the implementer re-checks them at closeout and records the base commit and sections actually found. Create the dated engineering-history summary using the actual completion date and append it to `docs/changes/README.md` only after that index exists on the task's `develop` base (after the designated Rake task has merged). Do not edit `docs/wiki/README.md` or add an outbound wiki link. Do not claim Manager integration, Rake integration, persisted progress, or multi-day progress was implemented.
+8. Documentation closeout: update the AI Manager wiki page to distinguish the owner-approved design from the implemented behavior, and record the exact three-key Hash shape and nil semantics, supported statuses, task identity/reason fields, plan-shape limitations, retry behavior, and the fact that `:still_working` remains unsupported. The owner-approved design sections were present on `develop` at `3880a59c`; re-check them at closeout and records the base commit and sections actually found. Create the dated engineering-history summary using the actual completion date and append it to `docs/changes/README.md` only after that index exists on the task's `develop` base (after the designated Rake task has merged). Do not edit `docs/wiki/README.md` or add an outbound wiki link. Do not claim Manager integration, Rake integration, persisted progress, or multi-day progress was implemented.
 
 ## Out of scope
 
@@ -299,7 +245,7 @@ Saving the position between engine instances; Manager pause, report and retry ti
 - [ ] A failed task is returned again on the next call.
 - [ ] `settle` and `execute_tasks` are unchanged, confirmed by diff inspection.
 - [ ] Focused spec passes, with the command and result recorded.
-- [ ] If the wiki update remains in scope, the AI Manager wiki accurately records the exact three-key Hash shape and nil semantics, distinguishes implemented behavior from unsupported `:still_working`, Manager integration, and persistence behavior, and the final checker records whether the owner-approved design sections were present on `develop` at promotion while the implementer re-checks them at closeout.
+- [ ] The AI Manager wiki accurately records the exact three-key Hash shape and nil semantics, distinguishes implemented behavior from unsupported `:still_working`, Manager integration, and persistence behavior, and the sections and base commit re-checked at closeout are recorded.
 - [ ] The dated engineering-history summary uses the actual completion date and is appended to `docs/changes/README.md`; `docs/wiki/README.md` is not edited.
 
 ## Stop Conditions
@@ -314,7 +260,7 @@ Saving the position between engine instances; Manager pause, report and retry ti
 
 ## Commit Instructions
 
-No commit or push without the Review Gate conditions. After reviewer GO and separate explicit human authorization to commit, run the repository's required pre-commit checks and stage only the paths actually changed for this task. If the wiki update was split out, omit `docs/wiki/services/ai_manager.md` from the staging command:
+No commit or push without the Review Gate conditions. After reviewer GO and separate explicit human authorization to commit, run the repository's required pre-commit checks and stage only the paths actually changed for this task.:
 
 ```bash
 git add galaxy_game/app/services/ai_manager/task_execution_engine_v2.rb galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spec.rb docs/wiki/services/ai_manager.md docs/changes/README.md "$CHANGE_SUMMARY"
@@ -325,7 +271,7 @@ Set `CHANGE_SUMMARY` to the exact dated summary file created under `docs/changes
 
 ## Documentation
 
-- [ ] If the wiki update remains in scope, update `docs/wiki/services/ai_manager.md` only after verifying the relevant owner-approved sections exist on `develop`; the final checker records presence at promotion, and the implementer records the sections and base commit re-checked at closeout.
+- [ ] Update `docs/wiki/services/ai_manager.md` after re-checking the owner-approved sections on `develop`; record the sections and base commit.
 - [ ] Create the dated summary under `docs/changes/` and append to the existing `docs/changes/README.md` only when that index exists on the task's `develop` base after the designated Rake task has merged.
 - [ ] Do not edit `docs/wiki/README.md` or add links out of the wiki.
 - [ ] If the index is absent or a policy/source conflict is found, stop and report rather than recreating or editing the wiki index.
@@ -339,11 +285,11 @@ Set `CHANGE_SUMMARY` to the exact dated summary file created under `docs/changes
 
 ## Progress / Resume
 
-- **Done so far:** draft revised after Perplexity and Gemini reviews; owner approved the exact outcome Hash shape and no-effects failure result; Gemini Packet A re-review returned GO; Grok's initial Git-aware review returned REVISE with four technical clarifications, which were applied; Grok's post-adjustment Git-aware re-review returned GO on 2026-12-29 against GalaxyGame `develop` at `e33adfc365e4afa49c4ab44130caa4c718c9b400`. Grok found no remaining technical edits or technical promotion blockers.
-- **Next step:** owner human final review. Decide whether the implemented-status update to `docs/wiki/services/ai_manager.md` remains in this task or is split into a separate documentation task. Keep the task in draft until the owner explicitly authorizes promotion.
-- **Last verified fact:** Grok's read-only post-adjustment review reconfirmed the corrected task against the unchanged `develop` HEAD `e33adfc365e4afa49c4ab44130caa4c718c9b400` and returned GO. Aggregate-results sequencing and public-`settle` contract sharing remain documented owner decisions for later integration, not blockers to this task.
-- **Local-only commits:** none
-- **Owning session:** unassigned
+- **Done so far:**
+- **Next step:**
+- **Last verified fact (with command):**
+- **Local-only commits:**
+- **Owning session:**
 
 ## Evidence Report (required)
 
@@ -380,23 +326,33 @@ HANDOFF SUMMARY:
 - Human authorization status for commit/push:
 
 ## Dependencies
-**Owner decisions retained for later integration (not blockers to promotion of this narrowly scoped task):** (1) whether this task precedes, replaces, or remains separate from the aggregate-results candidate; and (2) whether public-settle uses the same outcome/status, task-identity, cursor-advance, and failure/retry contract or requires a separate adapter/sequence. Reconcile those concrete interface points against both task drafts and their wiki authority before integrating the APIs; do not silently rewrite either task. The owner retains both decisions. The Phase 03 README's candidate order should be checked by the final checker, but the two architecture decisions do not block promotion or implementation of this isolated one-task API.
 
-**Owner decision — documentation scope:** Grok recommends retaining the implemented-status update to `docs/wiki/services/ai_manager.md` in this task because it documents the new public contract on the existing EngineV2 page. The owner may accept that recommendation or split the documentation work into a separate task. Resolve this scope choice during human final review; it does not block the technical corrections or another Git-aware review. If split out, remove the wiki file from Files Involved, remove the wiki-update instruction from Step 8, remove or revise the wiki acceptance criterion and Documentation checkbox, and omit `docs/wiki/services/ai_manager.md` from the `git add` command. The engineering-history summary and its `docs/changes/README.md` entry remain in this task either way.
-
-**Owner-approved contract decisions:** exact three-key Hash shape with all keys always present and nil semantics; no-effects task result `:failed` with exact reason `"task has no effects"`. These decisions are settled and must not be reopened absent a concrete technical contradiction.
-
-**Documentation sequencing:** `docs/changes/README.md` must exist on the task's `develop` base after the designated Rake task has merged. This is a documentation-closeout dependency only, not an implementation-code dependency. Do not recreate or overwrite the index.
-
-**Git-aware verification:** The final checker verifies the owner-approved AI Manager design sections and wiki policy on `develop`, and records the base commit and evidence. The implementer re-checks the relevant design sections at documentation closeout. Stop if they are absent or materially different.
+**Blocked by (dispatch):** `2026-12-29-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-HONEST-EXECUTION-FAILURE.md` must be merged into `develop` first, because it creates `docs/changes/README.md`. Do not recreate or overwrite that index.
 **Blocks**: none
-**Related tasks**: `2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md` and `2026-12-24-HIGH-FIX-ENGINE-V2-PUBLIC-SETTLE-MISSION-PLAN.md`. This task is not a prerequisite for the separate demonstrator Rake failure-reporting correction.
+**Related tasks**: `2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md` and `2026-12-24-HIGH-FIX-ENGINE-V2-PUBLIC-SETTLE-MISSION-PLAN.md`.
+
+**Owner decisions left for later integration (not blockers):** whether this task precedes, replaces or stays separate from aggregate-results, and whether public `settle` uses the same outcome contract. Do not rewrite either task here.
+
+**Owner-approved decisions (settled):** the exact three-key Hash shape with nil semantics; a task with no effects is `:failed` with reason `"task has no effects"`; the AI Manager wiki update stays in this task.
+
+## Promotion Record (2026-12-29)
+
+Reviews recorded in the draft history: Perplexity, Gemini (GO), Grok Git-aware (REVISE, corrections applied, then GO). Final readiness check passed against `develop` at `3880a59c`.
+
+- [x] Agent Dispatch Interface is complete and accurate
+- [x] All steps are clear and actionable
+- [x] Evidence report requirement and path are stated
+- [x] No unresolved placeholders in task-specific steps
+- [x] Concrete existing paths are verified
+- [x] Architecture constraints are linked to the project wiki
+- [x] Acceptance criteria are measurable and proportionate
+- [x] Dependencies are stated only where real
 
 ## Git Branch Setup
 
 - **Repository**: GalaxyGame application repository (`trmccormick/galaxyGame`), not `agent-tasks`.
 - **Base branch**: `develop`.
-- **Starting SHA**: `c893ef0f` is drafter-reported only; record the actual `origin/develop` tip used.
+- **Starting SHA**: `3880a59c` at promotion; record the actual `origin/develop` tip used.
 - **Task branch to create**: `feature/engine-v2-run-next-task`.
 - From the GalaxyGame repository root, create it from the updated `develop` branch:
 
