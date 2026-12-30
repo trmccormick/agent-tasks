@@ -2267,6 +2267,14 @@ The implementation routes a present-but-`nil` action through the same unsupporte
 
 **Follow-up**: In a later read-only implementation review, check whether the inventory and craft-ledger model can represent transfers between craft and base storage, and pad-related propellant loss. Do not prescribe UI, rates, or APIs before evidence and owner direction support them. Keep all previously recorded player-ownership, settlement-capacity, base-storage, market-capacity, and mostly-automated-craft rules intact.
 
+**Addendum 2026-12-29 — related orbital cargo / market-location task found; design conflict unresolved**
+
+The existing review task [`2026-07-29-HIGH-RESEARCH-ORBITAL-CARGO-LOGISTICS-AND-MARKET-LOCATION.md`](tasks/review/phase07-depot-building/2026-07-29-HIGH-RESEARCH-ORBITAL-CARGO-LOGISTICS-AND-MARKET-LOCATION.md) is relevant to this follow-up and should not be duplicated. It contains an older confirmed assumption that an orbital settlement has one settlement-wide marketplace and that buying is location-independent, with physical location applying only when loading goods onto a craft.
+
+That assumption conflicts with the current wiki's **DIRECTION** under Orbital Settlements: because orbital structures are physically disconnected, the market system may need to work per structure rather than per settlement. The wiki labels this as direction under refinement, not a final decision. Current code still has one marketplace association on the settlement; `Logistics::InventoryManager.transfer_item` transfers between inventory records without enforcing a craft-docked-at-structure location rule. The inventory and craft models do have separate inventories and docking associations, but this does not settle the intended market/location contract.
+
+**Disposition:** Keep the July 29 research task in `tasks/review/phase07-depot-building/`. Do not move it to drafts/backlog or treat its single-marketplace assumption as approved. Reconcile the per-structure-market direction with the current code and the newer player-inventory / settlement-capacity intent first. If the owner direction cannot be established from existing material, retain the conflict here and ask for a decision before rewriting or moving the task.
+
 
 ### 2026-12-29 — Demonstrator rake spec mocking: items collection iteration and inventory state transfer
 
