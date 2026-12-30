@@ -2318,3 +2318,16 @@ The earlier mocking-failure report above is historical and is superseded by the 
 - **Verification boundary:** the reported 4/0 focused result is not evidence of a fresh full RSpec run after the final branch state. No full-suite result is established here. The implementation itself was not independently reverified from the branch in this status refresh.
 
 **Status**: OPEN — focused spec result reported 4/0, but independent review remains REVISE. Resolve the fourth-example scope issue, verify the final change note and exact branch diff, then obtain the required verification before any merge decision. No merge or promotion is implied.
+
+### 2026-12-29 — Proposed LTR-100 lunar surface logistics robot: JSON design review
+
+Tracy has a Qwen-generated **proposed** LTR-100 Lunar Logistics Robot Mk1 design. Tracy will place the two proposed JSON files in the appropriate GalaxyGame data folders. Claude: once they are present, review them against the current robot operational-data v1.2 and unit-blueprint v1.5 templates, the LTR-200 orbital robot, and the existing surface robot assets (especially HRV-400, CAR-300, MRR-100 and SMR-500).
+
+Review the actual JSON, not just the design summary. Check blueprint/data identity and cross-file consistency; template compliance; real_basis evidence and traceability; units and dimensional consistency; battery-pack count/capacity/mass/volume; payload and cargo-platform assumptions; active power and heat; charging interface; mobility and loaded/unloaded gradeability; dust/thermal/environmental provisions; and production, maintenance and cost assumptions. Verify cited robot comparisons and external reference values against their source files/references.
+
+Treat all new LTR-100 values as **provisional agent proposals**, not owner-approved design intent. In particular, flag the proposed 450 kg mass, 200 kg payload, 150 kWh battery (stated as 3 × battery_pack_m_mk1), 15 kW active power/heat, 20 kW charging, 2.0/1.0 m/s speeds and 15° gradeability for evidence and consistency review. Do not silently tune values or modify existing robot assets, manifests, wiki pages, or code. Report recommended corrections and unresolved owner decisions first; preserve the proposed files until Tracy approves changes.
+
+The design goal is a dedicated lunar settlement cargo hauler: moving goods between landed craft, staging, facilities, storage and work areas, without duplicating HRV-400 harvesting or the manipulator/maintenance roles of other robots. The existing orbital LTR design has been renamed LTR-200; do not conflate its orbital identity with the new surface LTR-100.
+
+**Status**: OPEN — proposed JSON files are being placed by Tracy; engineering and template review is pending.
+
