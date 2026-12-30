@@ -35,7 +35,7 @@
 ## Queue integrity issues
 
 - Planetary and Surface November 13 port tasks had byte-identical copies in both `tasks/review/` and `tasks/hold_for_review/`. The duplicate `hold_for_review/` copies were removed after confirming identical blob SHAs; the `tasks/review/` copies remain canonical. No unique content was lost.
-- Space's November 13 task copies are not identical: the `hold_for_review/` copy is a later revised individual-craft workspace task, while the `review/` copy is the older first-slice task. Do not delete or merge them solely because their filenames match.
+- Space's November 13 first-slice task was moved to `tasks/archive/superseded/` after comparison with the later November 21 individual-craft workspace task and current Space source. The later revised task remains in `tasks/hold_for_review/` for review; it is not dispatchable.
 - The old project README and draft README were stale and have now been replaced with current indexes.
 - Historical local status notes about eight untracked AI Manager files are not reverified against the current local checkout. Preserve and inspect local working-tree state before any implementation; do not infer their current status from this file.
 
