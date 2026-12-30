@@ -25,7 +25,7 @@
 | Space live data readiness | `tasks/hold_for_review/2026-12-12-HIGH-SPACE-OPERATIONS-LIVE-API-AND-SPATIAL-DATA-READINESS.md` | Cross-repository read-only review; keep distinct from frontend implementation. |
 | Craft operations interactions | `tasks/drafts/2026-11-19-MEDIUM-FEATURE-ADAPT-CRAFT-OPERATIONS-INTERACTIONS.md` | Later UI interaction work; select one concrete workflow and reconcile dependencies first. |
 | Structure detail | `tasks/drafts/2026-11-27-MEDIUM-RESEARCH-REUSABLE-STRUCTURE-DETAIL-WORKSPACE.md` | UI research draft; coordinate with main-app equipment/data work. |
-| AI Manager status/feed | Two December 10 drafts under `tasks/drafts/` | Overlap must be reconciled against main-app event/state production and API exposure before promotion. |
+| AI Manager status/feed | One consolidated UI consumer draft under `tasks/drafts/`; paired main-app producer task under `projects/galaxyGame/tasks/backlog/drafts/ai-manager/` | UI consumer is blocked on real main-app event producers, verified API contract, and authorization. The main producer task remains secondary/draft-only until real domain outcomes exist. |
 
 ## Existing completed work
 
