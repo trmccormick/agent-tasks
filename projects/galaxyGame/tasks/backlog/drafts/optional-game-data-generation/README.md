@@ -32,14 +32,14 @@ These observations need to be refreshed against current source and actual runtim
 
 ## Research drafts
 
-The following focused drafts expand the initial capability-definition outline. They are research-only and are not approved for dispatch:
+The following focused drafts define the research package. They are planning/review material, not an implementation queue:
 
-1. [Generator history and current-state audit](01-generator-history-and-current-state-audit.md) — reconstruct intent, history, callers, tests, and current behavior.
-2. [Potential generation domains and use cases](02-potential-generation-domains-and-use-cases.md) — identify evidence-backed opportunities beyond blueprints and operational data.
-3. [Generation pipeline, contract, and validation research](03-generation-pipeline-contract-and-validation-research.md) — examine data flow, validation, relationships, persistence, and reproducibility.
+1. [Generator history and current-state audit](01-generator-history-and-current-state-audit.md) — reconstruct intent, history, callers, tests, runtime reachability and current behavior. The audit report is present at `summaries/2026-12-31-GAMEDATA-GENERATOR-CURRENT-STATE-AUDIT.md`.
+2. [Potential generation domains and use cases](02-potential-generation-domains-and-use-cases.md) — identify evidence-backed opportunities beyond blueprints and operational data. The research report is present at `summaries/2026-12-31-POTENTIAL-GAME-DATA-GENERATION-DOMAINS.md`.
+3. [Generation pipeline, contract, and validation research](03-generation-pipeline-contract-and-validation-research.md) — examine data flow, validation, relationships, persistence and reproducibility.
 4. [Optional provider and runtime architecture research](04-optional-provider-and-runtime-architecture-research.md) — preserve operation and testing without an LLM while evaluating optional provider approaches.
 
-The current-state audit is the intended first research item. The other drafts should use its findings and coordinate their boundaries; their numbering is organizational, not authorization to run them in parallel. Each report should inform review and owner selection before any implementation tasks are created.
+Drafts 01 and 02 have research reports, but their completion does not authorize Drafts 03 or 04 to start automatically. The workstream is not the current implementation focus: current code work is directed at the HLT Prototype craft and the first Luna precursor landing. Keep this package maintained as future planning, and resume a specific research draft only when the owner selects it or when its findings are needed to resolve a concrete decision. Numbering is organizational, not a parallel-work instruction.
 
 ## Planned work
 
