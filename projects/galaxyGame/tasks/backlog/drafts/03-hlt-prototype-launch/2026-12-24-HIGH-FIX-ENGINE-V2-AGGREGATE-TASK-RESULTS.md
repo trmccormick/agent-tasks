@@ -291,7 +291,7 @@ Run only the focused EngineV2 spec using the project-documented `web` container 
 
 - The existing `execute_task` contract cannot be inspected sufficiently to identify the executable task-definition structure it reads.
 - No established compatible aggregate return convention exists and the owner has not approved the minimal success/failure representation required to carry task identity and reason.
-- The existing `execute_task` failure-reason source is not returned to the aggregate caller; do not scrape console output or claim the underlying reason is preserved. Use only a truthful generic reason for the boolean false result unless the owner separately authorizes a narrowly scoped API change.
+- The aggregate helper cannot truthfully describe a boolean `false` result without scraping console output or inventing an underlying effect reason. The current generic failure reason is acceptable; exposing the underlying effect reason is optional future work and is not required by this task.
 - The success/failure signal or exception-handling behavior is ambiguous and cannot be resolved from existing code/tests without an owner decision.
 - The existing plan representation cannot distinguish unprepared from empty; do not invent a distinction. Reject the represented empty/unprepared state and report only if the required failure behavior cannot be implemented safely.
 - No stable executable task-definition form can be established at the authorized starting SHA.
@@ -351,11 +351,12 @@ The starting SHA is intentionally deferred to the final-readiness checker. At di
 
 ## Progress / Resume
 
-- **Done so far:** Draft specification was revised after Perplexity REVISE and independently reviewed by Gemini, which returned GO. Grok then completed the Git-aware review on 2026-12-31 and returned REVISE after inspecting GalaxyGame `develop` at `a1e08b5ffc19f270f052de455bfda414f32fd306`.
-- **Grok review evidence:** Grok verified the unknown-effect failure prerequisite on `develop` (commit `8239e5ae`), confirmed that `execute_task` currently returns a boolean and prints rather than returns the underlying effect failure reason, and found that `execute_tasks` currently does not aggregate or stop on failure. Grok also identified the Hash/Array effects execution paths, empty-effects no-op risk, metadata logging before validation, and missing explicit mixed-plan/no-call/ordered-call/exception-after-success tests.
-- **Revision status:** This revision tightens the gate to the existing effects-based execution paths, rejects empty effects, requires preflight before metadata logging and execution, and makes the failure-reason limitation explicit. The aggregate Ruby return representation remains an owner-decision gate if no compatible convention exists; do not invent one.
-- **Next step:** Obtain a targeted Git-aware re-review of this revised draft against the current GalaxyGame `develop` implementation. Keep the task in drafts; no promotion or implementation dispatch is authorized by either reviewer GO/REVISE disposition.
-- **Last verified fact:** Grok's report records GalaxyGame `develop` at `a1e08b5ffc19f270f052de455bfda414f32fd306` and verifies prerequisite commit `8239e5ae`. This planning revision did not independently rerun application source inspection or tests.
+- **Done so far:** Draft specification was revised after Perplexity REVISE, independently reviewed by Gemini (GO), revised after Grok's first Git-aware review (REVISE), and then re-reviewed by Grok (Git-aware targeted re-review) on 2026-12-31. The targeted re-review returned **GO** against task revision commit `2ccc99ddfb9712e8057a1d201da52aed27b75bf5`.
+- **Grok targeted re-review evidence:** Grok confirmed the structural gate, effects-based executable forms, mixed-plan preflight, no-call assertions, ordered success, exception-after-success coverage, and honest handling of the boolean-only `execute_task` failure reason. It found no material draft defects. It confirmed the generic reason for a `false` result is acceptable; exposing the underlying effect reason is optional future work.
+- **Owner-decision gates:** If no existing compatible aggregate return convention is found at the authorized implementation SHA, the implementer must stop before coding and obtain approval for the minimal representation. Exception conversion versus propagation must likewise follow existing caller contracts or be reported for a decision. These are intentional implementation stop gates, not blockers to draft readiness.
+- **Revision status:** Grok's targeted re-review found no required corrections. The stop condition now explicitly records that a truthful generic reason for boolean `false` is acceptable and that exposing the underlying effect reason is not required.
+- **Next step:** Human final draft review. If approved, hand off to the designated final-readiness checker using the canonical final-pass prompt. Keep this file in drafts until that gate is completed; Grok GO is not implementation authorization or promotion approval.
+- **Last verified fact:** Grok's targeted report records GalaxyGame `develop` at `a1e08b5ffc19f270f052de455bfda414f32fd306` and confirms prerequisite commit lineage `8239e5ae`. The report identifies the task revision inspected as `2ccc99ddfb9712e8057a1d201da52aed27b75bf5`. No tests were run as part of this planning revision.
 - **Local-only commits:** N/A — no local repository work performed.
 - **Owning session / window label:** Planning/review session.
 
@@ -381,4 +382,4 @@ The starting SHA is intentionally deferred to the final-readiness checker. At di
 
 ## Handoff Summary
 
-HANDOFF SUMMARY: Perplexity findings were reconciled; Gemini returned GO; Grok Git-aware review returned REVISE | Current revision addresses Grok's structural-gate, failure-reason, preflight-order, and test-coverage findings; aggregate return representation remains an explicit owner-decision gate if no existing convention applies | Next: targeted Git-aware re-review; remain in drafts
+HANDOFF SUMMARY: Perplexity REVISE addressed; Gemini GO; Grok Git-aware review REVISE addressed; Grok targeted Git-aware re-review GO | No material draft defects remain; aggregate return representation and exception propagation remain implementation-time owner-decision gates only if existing conventions do not resolve them | Next: human final draft review, then designated final-readiness check; remain in drafts
