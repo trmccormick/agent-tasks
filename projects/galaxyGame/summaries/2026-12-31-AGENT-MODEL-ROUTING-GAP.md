@@ -100,6 +100,18 @@ The earlier report hypothesized that the subagent tool framework did not pass th
 
 The earlier failure prevented the intended dynamic offload to Ryzen during those tests. Manually starting dedicated sessions and selecting the agent directly was recorded as a temporary workaround.
 
+### Successful Research Delegation Test (2026-12-31)
+
+A later Copilot transcript provides a successful end-to-end delegation example:
+
+- The user launched the downloaded prompt `2026-12-31-research-subagent-test-prompt.md`.
+- The parent agent read the task prompt and the required guidance files: `rules/GUARDRAILS.md`, `rules/ORCHESTRATION.md`, the GalaxyGame `README.md`, and `SESSION_GUIDANCE.md`.
+- The parent explicitly delegated the read-only research question **“Find json_sync.sh callers”** to the Research subagent.
+- The transcript reports: **“Research subagent completed successfully.”**
+- The parent then proceeded to prepare the report and gather GalaxyGame branch/HEAD information.
+
+This is concrete evidence that the Planning-to-Research delegation workflow completed successfully in this test. The transcript does **not** show the Research subagent's returned findings, nor does it independently expose runtime model/provider or endpoint telemetry. Therefore, it confirms successful delegation and completion, but should not be overstated as direct proof that the invocation executed on Ryzen at `10.6.186.50:11434`.
+
 ### Current Documentation Rule
 
 Treat the current state as **working**. Keep the prior failure evidence for history, but do not continue describing subagent routing as broken or recommend a routing investigation solely on the basis of these superseded observations. If a future regression is observed, record the exact agent, parent session, target model/provider, invocation method, and runtime evidence before drawing conclusions.
