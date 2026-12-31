@@ -112,6 +112,15 @@ A later Copilot transcript provides a successful end-to-end delegation example:
 
 This is concrete evidence that the Planning-to-Research delegation workflow completed successfully in this test. The transcript does **not** show the Research subagent's returned findings, nor does it independently expose runtime model/provider or endpoint telemetry. Therefore, it confirms successful delegation and completion, but should not be overstated as direct proof that the invocation executed on Ryzen at `10.6.186.50:11434`.
 
+The completed research report was subsequently provided by the user. It contains the Research subagent's actual reply:
+
+- **Execution callers found:** `scripts/sync_materials_to_pi.sh:3` invokes `json_sync.sh push` with `SUBDIR=resources/materials`; `scripts/sync_to_easystore.sh:3` invokes `push` without a subset override; and `scripts/restore_from_easystore.sh:3` invokes `pull` without a subset override.
+- **Direct mentions, not execution:** comments in those wrapper scripts and the usage comment in `scripts/json_sync.sh`.
+- **Parent-side checks:** the parent confirmed that `scripts/json_sync.sh` exists and recorded branch `docs/qwen-edit-trial` at HEAD `a1e08b5ffc19f270f052de455bfda414f32fd306`.
+- **Verification boundary:** the parent did not independently rerun grep or read the caller files to cross-check the subagent's findings, and did not separately search directories such as `tools/` or `docs/`. The three caller results are therefore the Research subagent's reported findings, not independently corroborated results.
+
+This completes the evidence chain missing from the initial transcript: the delegated Research agent returned a substantive result, and the parent received it and produced the report. It strengthens the conclusion that Planning-to-Research delegation is functioning. It still does not identify the runtime model or prove which host endpoint served the delegated request; no endpoint telemetry is included in the report.
+
 ### Current Documentation Rule
 
 Treat the current state as **working**. Keep the prior failure evidence for history, but do not continue describing subagent routing as broken or recommend a routing investigation solely on the basis of these superseded observations. If a future regression is observed, record the exact agent, parent session, target model/provider, invocation method, and runtime evidence before drawing conclusions.
