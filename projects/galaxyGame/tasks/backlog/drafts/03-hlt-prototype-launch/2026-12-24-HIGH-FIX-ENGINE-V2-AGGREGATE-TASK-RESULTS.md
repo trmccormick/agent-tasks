@@ -9,131 +9,359 @@ mvp_alignment: OTHER
 local_worker_safe: true
 ---
 
-## Agent Dispatch Interface
+## 🔴 Agent Dispatch Interface (Required — copy this EXACTLY to send to agent)
 
-This task is currently a draft and is not dispatchable. Do not move it from `backlog/drafts/`, change its lifecycle status, or begin implementation while it remains a draft.
+**This section is MANDATORY and NON-NEGOTIABLE. Do not edit, abbreviate, paraphrase, or summarize.**
+Agents receive this exact text as the startup contract. Every word matters.
 
-After independent review, human approval, and final-readiness promotion, the human may dispatch it from its approved backlog location. At that point, replace the task path below with the exact promoted path. The dispatched task must not point into `backlog/drafts/`.
+**Path convention:** `<agent-tasks>` is the literal shorthand for `~/Documents/git/agent-tasks` on all three MacBooks. Do not substitute a username-specific absolute path or replace the tilde with `/Users/...`. Verify the checkout exists before dispatch; if absent, stop and report the exact expected path. Fill `[project_name]`, `[project]`, `[BACKLOG_FOLDER]` and `[FILENAME]` when drafting the task. Use `current` as the default `[BACKLOG_FOLDER]`; use the exact existing workstream/phase folder only when its README defines the sequence. Preserve any documented project-specific layout. At dispatch, make only those bracketed task/project substitutions. Change nothing else.
 
 ```
-You are the Implementation Agent.
+You are **Implementation Agent**.
 
 Project: GalaxyGame
-Task file: <agent-tasks>/projects/galaxyGame/tasks/backlog/<APPROVED_WORKSTREAM_OR_CURRENT_FOLDER>/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md
+Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md
 
-Before implementation:
-1. Read <agent-tasks>/README.md, rules/GUARDRAILS.md, rules/WIKI.md, SESSION_CLOSEOUT.md, projects/galaxyGame/README.md, and projects/galaxyGame/SESSION_GUIDANCE.md.
-2. Read the README for the task's workstream folder and this task file in full.
-3. Confirm the human has explicitly dispatched this task and that its status is active. Do not promote or activate another task.
-4. Follow the Git Branch Setup section below exactly. Stop if the named base branch or starting SHA does not match the verified current state.
-5. Work only within the task's stated scope and authorization. Do not commit, push, or integrate without separate explicit human authorization.
-6. At closeout, provide the exact diff, required verification command and result, and confirmation that out-of-scope files were untouched. Follow SESSION_CLOSEOUT.md.
+STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
+  Run from the agent-tasks repository root.
+
+  1. Inspect the source Git state:
+       git status --short -- projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md
+       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md
+     If the source is not tracked, stage the source first:
+       git add projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md
+     Preserve all pre-existing changes; do not discard or overwrite them.
+
+  2. Move the task:
+       git mv projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md \
+              projects/galaxyGame/tasks/active/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md
+
+  3. Verify the move:
+       git status --short
+       git ls-files --error-unmatch projects/galaxyGame/tasks/active/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md
+       test ! -e projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md && test -f projects/galaxyGame/tasks/active/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md
+     Confirm the source is absent, destination exists, and Git tracks the destination.
+
+  4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
+
+  5. Record Git-state inspection, any staging command, git mv, verification outputs, and YAML status change in the task handoff or evidence record. If this task requires a synthesis report, record the Step 0 evidence there before proceeding.
+
+If the task YAML has `resume: true`, read the Progress / Resume block first, continue from "Next step", and set `resume: false` when moving the file to `active/`. Do not restart the task.
+
+LIFECYCLE: backlog → active → completed
+  - Tracked file: git mv.
+  - New/untracked file: git add the source first, then git mv the source to the destination.
+  - Never use plain mv or cp for task lifecycle moves.
+  - Never leave stale copies in the source folder.
+  - Verify with: find <agent-tasks>/projects/galaxyGame/tasks -name "2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md"
+    Exactly ONE result should exist. Record this output in the synthesis/evidence report.
+
+READ FIRST (after Step 0), in this order:
+  1. <agent-tasks>/rules/GUARDRAILS.md
+  2. <agent-tasks>/projects/galaxyGame/README.md
+  3. <agent-tasks>/projects/galaxyGame/SESSION_GUIDANCE.md (if the project has one)
+  4. If drafts/03-hlt-prototype-launch is not current, read that folder's README.md and follow its dispatch/deployment sequence.
+  5. Read <project-repo>/docs/wiki/README.md first; it is the required project wiki and documentation index. Follow relevant links into docs/wiki/ and other docs/ material before acting. The project repository's root README.md must link to this index.
+  6. The task file. It holds what is specific to this task; the files above hold standing rules and project knowledge.
+
+IF A SYNTHESIS/HANDOFF REPORT IS REQUIRED BY THIS TASK: Save it as a Markdown file in the project's summaries or handoffs folder, using the project's naming convention.
+  Summaries path: <agent-tasks>/projects/galaxyGame/summaries/
+  Filename pattern: YYYY-MM-DD-[TYPE]-[SHORT-DESCRIPTION].md
+  Record the evidence required by the task and update it at the specified checkpoints. For routine low-risk work where no report is required, provide a concise evidence-based handoff at closeout. Never create a report solely to satisfy a generic template when the task and guardrails do not require one.
+  In chat, provide only the report path and concise status; do not paste the report or raw command output.
+
+Closeout: follow SESSION_CLOSEOUT.md only.
 ```
 
-The handoff template is intentionally concise; task-specific instructions and evidence requirements belong in the task body.
+**IMPORTANT: Do not modify or abbreviate the text above.**
+Copy it exactly as-is when dispatching this task to an agent.
+This is the startup contract — every element is required.
 
-## Draft status
+Everything else (details, gotchas, acceptance criteria, implementation steps) is in the sections below.
+The dispatch interface above is ONLY the bootstrap instructions.
 
-This task is a draft awaiting independent review and human approval. It is not authorized for implementation or dispatch.
+## 🟡 DRAFT STATUS NOTE (for tasks in tasks/backlog/drafts/)
 
-## Design authority — read before implementation
+**This section applies ONLY if status: draft above.**
 
-This task implements a narrow change within the existing GalaxyGame design; it does not define or revise system intent. The GalaxyGame wiki is authoritative:
+This task remains a draft in `tasks/backlog/drafts/03-hlt-prototype-launch/`. It is awaiting independent review and human final review. It is not approved for promotion or implementation dispatch.
 
-- [Mission Profiles, Tasks, and Execution](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/ui/07_mission_profiles_tasks_and_execution.md)
-- [AI Manager service](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/services/ai_manager.md)
+**Current State:** Draft; no implementation authorization.
+**Next Step:** Independent draft review → human final review → designated final-readiness checker. Keep this file in its current draft location through review and revisions.
+**Do NOT dispatch implementation** while this task remains a draft. Promotion and implementation dispatch are separate authorizations.
 
-Follow the applicable wiki guidance and any explicit owner-approved decisions recorded there. If this task's assumptions conflict with the wiki or the approved contract, stop and report the discrepancy; do not infer a new design from this task, a Rake script, or a local data example. Design changes belong in the wiki first, followed by reconciliation of this task.
+## 📝 HUMAN DRAFT REVIEW CHECKLIST (before authorizing the final readiness check)
 
-## Task: Return an aggregate result from EngineV2 task execution
+**Applies only while `status: draft`.** This records the human's substantive review; it does not direct a move.
 
-**Single objective**
+- [ ] Acceptance criteria are clear and measurable.
+- [ ] Scope is bounded and does not overlap active work.
+- [ ] Dependencies are verified against current project status.
+- [ ] No contradictions remain.
+- [ ] Architecture alignment has been checked through the required review stages.
+- [ ] An independent reviewer has issued GO.
 
-Make `execute_tasks` return a truthful mission-task execution result that stops at the first failure, identifies the failed task and preserves its failure reason for the AI Manager. The Manager—not this aggregate helper—owns pausing the mission and scheduling a later retry of that same task.
+**Once satisfied:** Send the revised task to the designated final checker with the canonical final-pass prompt. The checker performs readiness verification and authorized promotion on PASS.
 
-## Git Branch Setup
+## 🔴 CRITICAL: Task Readiness Checklist
+
+**Completed by the designated final checker with repository access after the human's final-pass handoff.** The checker verifies each item against direct evidence, corrects safe in-scope defects, and leaves the task in drafts if a genuine blocker remains.
+
+- [ ] Canonical Agent Dispatch Interface is complete and accurate.
+- [ ] Step 0 and lifecycle instructions are clear and actionable.
+- [ ] No unresolved task-specific placeholders remain.
+- [ ] Concrete paths and implementation claims are verified; historical observations are labelled.
+- [ ] Architecture constraints link to the project wiki.
+- [ ] Acceptance criteria are measurable and proportionate.
+- [ ] Dependencies and blocked/blocks relationships are accurate.
+- [ ] Required focused verification is documented and feasible.
+
+**Do not promote or dispatch until the final checker completes this checklist with evidence.**
+
+---
+
+# TASK: Return an aggregate result from EngineV2 task execution
+
+**Status:** DRAFT
+**Priority:** HIGH
+**Type:** bug-fix
+**Created:** 2026-12-24
+**Last Updated:** 2026-12-31
+
+## Agent Assignment (Human-filled, not seen by agents)
+
+**Assigned To:** Not assigned; draft review only.
+**Why This Agent:** Human selects the implementation agent after approval and dispatch.
+**Local attempts before cloud:** N/A.
+**Supervision Level:** Watched carefully on first implementation dispatch.
+
+## Prerequisites — READ FIRST (Sequential Order)
+
+1. Read `<agent-tasks>/README.md` and `<agent-tasks>/rules/GUARDRAILS.md`.
+2. Read `<agent-tasks>/rules/WIKI.md`, `<agent-tasks>/rules/TASK_REVIEW.md`, and the applicable GalaxyGame project guidance.
+3. Read the documented workstream sequence in `projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/README.md`.
+4. Read the GalaxyGame wiki pages linked below.
+5. Read this task in full before implementation.
+
+## Context
+
+EngineV2 executes task definitions for AI Manager missions. Its aggregate helper must return a truthful overall result to callers rather than allowing a failed task to be mistaken for successful completion. This task is limited to the aggregate execution result and a thin pre-execution structural gate; it does not define mission loading or Manager lifecycle behavior.
+
+**Relevant Architecture Docs** — read before starting:
+- [Mission Profiles, Tasks, and Execution](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/ui/07_mission_profiles_tasks_and_execution.md) — mission/task authoring and execution design.
+- [AI Manager service](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/services/ai_manager.md) — AI Manager responsibilities and service boundaries.
+- `<agent-tasks>/rules/WIKI.md` — documentation authority and placement.
+
+If the task conflicts with the wiki or an owner-approved contract, stop and report the discrepancy. Do not infer a new design from a Rake script or local data example.
+
+## Critical Information for This Task
+
+### Architecture gotchas
+
+- Do not adapt inline phase metadata into executable task definitions.
+- Do not add deep requirement graphs, dependency solving, capability satisfaction, or full plan validation.
+- Do not add retry timing, mission pause/resume, or Manager lifecycle behavior to the aggregate helper.
+- Do not treat a `steps` array as an execution sequence unless the current implementation contract proves that it is one.
+- Unknown-effect handling is a prerequisite: unsupported effects must be reported as failures, not silently treated as success.
+
+### Multi-domain / multi-tenant routing
+
+N/A — this is an internal EngineV2 service task.
+
+## Optional: Status Synthesis / Evidence Report
+
+N/A for this bounded implementation task unless a genuine implementation ambiguity or stop condition requires a concise evidence record. If one is required, save it under `projects/galaxyGame/summaries/` and follow the canonical naming convention.
+
+## 🔴 REVIEW GATE — STOP BEFORE COMMITTING
+
+This task does not authorize commit or push. Implementation and focused verification must be presented for independent review. Any commit or push requires separate explicit human authorization, consistent with the project guardrails.
+
+## Problem Statement
+
+The current reported implementation of private `execute_tasks` iterates over `@task_plan` and prints task results but does not return a reliable aggregate success/failure result. A caller may therefore receive `nil` even when a task has failed. These are reported drafting observations, not claims of current verified repository state; the implementation agent must verify the actual code at the authorized starting point.
+
+**Current behavior (reported, not re-verified):** `execute_tasks` does not provide a reliable aggregate result to its caller.
+**Expected behavior:** a caller can distinguish complete success from failure, and a failure outcome preserves the failed task identity and available failure reason.
+
+## Files Involved
+
+### Primary Files — edit only these
+
+| File | Purpose | Key Method/Section |
+|---|---|---|
+| `galaxy_game/app/services/ai_manager/task_execution_engine_v2.rb` | EngineV2 task execution and aggregate result | `execute_tasks`, `execute_task` |
+| `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spec.rb` | Focused regression coverage | EngineV2 task execution examples |
+
+### Reference Files — read but do not edit
+
+| File | Why You Need It |
+|---|---|
+| GalaxyGame wiki pages linked under Context | Authoritative mission/task and AI Manager design |
+| Existing EngineV2 implementation and focused spec | Verify the actual execution and failure contracts at the authorized starting SHA |
+
+### Migration
+
+- [x] No migration needed.
+- [ ] Migration needed: N/A.
+
+## Implementation Steps
+
+> Read the task and complete dispatch Step 0 before implementation. No additional synthesis approval gate is implied.
+
+### Step 1 — Verify the existing execution contract
+
+Inspect the current `execute_tasks` and `execute_task` implementations and focused specs at the authorized starting SHA. Establish:
+- The accepted executable task-definition shapes and the structure that `execute_task` actually reads.
+- The existing `execute_task` success/failure signal and where its failure reason is exposed.
+- Whether a task identifier/name already exists and how the failed task can be identified.
+- Whether the engine represents unprepared and empty plans as distinct states.
+
+Do not infer these details from an old drafting branch or sample JSON. Do not assume a `steps` array is an execution sequence merely because a separate parameterization method reads it.
+
+If the existing return/failure convention is clear, preserve and use it. If `execute_task` can return nil or another ambiguous value without a documented meaning, do not guess whether it means success or failure: stop and report the exact ambiguity and the smallest contract decision needed. If unprepared and empty plans have the same representation, do not manufacture a sentinel or artificial distinction; reject the represented empty/unprepared state with a specific non-empty failure reason.
+
+### Step 2 — Apply a thin structural executability gate
+
+Before executing any task:
+- Reject an unprepared or empty plan with a failure outcome and a specific, non-empty reason. If the existing representation cannot distinguish these states, one clear reason covering the represented empty/unprepared state is sufficient; do not claim the states are distinct.
+- Require at least one executable task definition. A plan containing only phase metadata (for example, `phase_name`, `location`, or `objectives`) or entries the current engine cannot attempt must fail before execution.
+- Require every entry that would be executed to have the basic structure and container types that the existing `execute_task` implementation reads. Validate only the presence/basic type of the required execution structure. Do not validate effect semantics, supported action catalogs, requirement graphs, dependencies, capabilities, or other deep behavior.
+- Reject a mixed plan containing executable and malformed/non-executable entries before running any task. Do not silently skip invalid entries or execute a partial/ambiguous plan.
+
+This is a thin structural gate, not a new schema or full plan validator. Use only the structure verified in Step 1. If no stable executable definition can be identified from the current implementation, stop and report rather than inventing one.
+
+### Step 3 — Return a truthful aggregate outcome
+
+For a structurally executable plan:
+- Execute tasks in declared order.
+- Stop immediately after the first failed task; later tasks must not run during that attempt.
+- Return an outcome that unambiguously distinguishes complete success from failure.
+- On task failure, preserve the failed task identity using an existing identifier when available; otherwise preserve a stable position/index sufficient to identify the failing entry. Preserve the failure reason exposed by the existing execution contract.
+- Do not prescribe a new concrete Ruby return shape if the codebase already has an established result convention. If no compatible convention exists, stop and report the smallest owner decision required rather than inventing a public contract.
+- Exceptions must never be converted into success. Preserve the available exception/failure reason in the failure outcome and stop the attempt.
+
+The aggregate helper does not pause the mission or schedule retries. The AI Manager owns reporting, pause, and retry of the same failed task.
+
+### Step 4 — Add focused tests
+
+Use isolated examples that seed `@task_plan` directly with executable task hashes, stub `execute_task`, and invoke the private method using `engine.send(:execute_tasks)`. Do not involve mission-plan loading or phase resolution.
+
+Tests must establish:
+1. Empty/unprepared represented state returns failure with a specific non-empty reason.
+2. A plan containing only non-executable phase metadata returns failure.
+3. A mixed plan containing a valid executable entry and a malformed/non-executable entry is rejected before any execution; assert `execute_task` is never called.
+4. Every structural-gate failure asserts `execute_task` is never called.
+5. All-success execution returns success and calls tasks in declared order.
+6. First task failure stops execution; later tasks are not called; failed-task identity and available reason are preserved.
+7. An exception returns failure, preserves its available reason, and prevents later tasks from running.
+
+Do not add tests for loader behavior, Manager lifecycle, retry scheduling, or unsupported deep validation.
+
+### Step 5 — Run focused verification
+
+Run only the focused EngineV2 spec using the project-documented `web` container command below. Do not run the full suite or demonstrator/mission Rake tasks. If the documented container or command is unavailable, stop and report the exact limitation.
+
+## Acceptance Criteria
+
+- [ ] Empty/unprepared represented plan state returns failure with a specific, non-empty reason; no artificial distinction is introduced when the engine represents both identically.
+- [ ] A plan containing only non-executable entries, including phase metadata alone, returns failure before any task runs.
+- [ ] A mixed plan with any malformed/non-executable entry is rejected before execution; invalid entries are not skipped.
+- [ ] Every structural-gate failure is proven to make zero calls to `execute_task`.
+- [ ] A valid executable plan whose tasks all succeed returns an unambiguous success outcome and preserves declared execution order.
+- [ ] The first task failure stops the attempt; later tasks do not run; failed-task identity and the available failure reason are preserved.
+- [ ] Exceptions are never reported as success; the available exception/failure reason is preserved and later tasks do not run.
+- [ ] Existing `execute_task` result conventions are reused where clear; ambiguous nil/return semantics or absence of an established aggregate return convention trigger a stop/report rather than an invented contract.
+- [ ] The structural gate checks only the minimum existing executable structure and basic container types; it does not implement deep validation.
+- [ ] Focused tests cover all cases above and pass.
+
+## Stop Conditions
+
+- The existing `execute_task` contract cannot be inspected sufficiently to identify the executable task-definition structure it reads.
+- The success/failure signal or failure-reason source is ambiguous and cannot be resolved from existing code/tests without an owner decision.
+- The existing plan representation cannot distinguish unprepared from empty; do not invent a distinction. Reject the represented empty/unprepared state and report only if the required failure behavior cannot be implemented safely.
+- No stable executable task-definition form can be established at the authorized starting SHA.
+- The required isolated tests cannot exercise the aggregate helper without changing the separate phase/loader contract.
+- The inspected code or prerequisite interface differs materially from the expected contract.
+- The task cannot be completed within the two listed primary files without unrelated changes.
+- The required focused test cannot run using the documented environment.
+- Do not broaden scope to fix newly discovered issues; report them separately.
+
+## Required Verification
+
+Run from the GalaxyGame repository root, using the project's documented `web` container:
+
+```bash
+docker exec web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec spec/services/ai_manager/task_execution_engine_v2_spec.rb'
+```
+
+Do not start a second RSpec process if one is already running. Do not run the full RSpec suite or any demonstrator/mission Rake task. If the documented container or command is unavailable, stop and report the exact limitation rather than substituting an unverified command.
+
+## Commit Instructions
+
+Do not commit or push as part of this task without separate explicit human authorization. Before any authorized commit or push, confirm the required reviewer GO and the specific human authorization for that operation. Commit and push are separate authorizations. Do not commit or push the task file as part of implementation closeout unless explicitly directed.
+
+## Documentation
+
+- [x] No documentation change is defined for this narrow implementation task.
+- [ ] Update a wiki or engineering-history document only if implementation evidence establishes that the authoritative design or durable project knowledge changed; stop and report if that would exceed this task's scope.
+
+## Dependencies
+
+**Blocked by:** Unknown-effect handling must report unsupported effects as failures; verify that prerequisite is integrated at the authorized starting point.
+**Blocks:** Public `settle` integration and any caller that requires a truthful mission result.
+**Related tasks:** Plan-executability checker is a later, separate task; do not implement it here.
+
+## Git Branch Setup (required for every implementation task)
 
 - **Task branch:** `fix/engine-v2-aggregate-task-results`
 - **Starting/base branch:** `develop`
 - **Starting commit SHA:** `[MUST BE RECORDED BY THE FINAL-READINESS CHECKER FROM THE VERIFIED CURRENT develop TIP BEFORE PROMOTION]`
 - **Integration target:** `develop`
 
-This task is not ready for promotion or dispatch until the starting SHA is recorded. Do not infer it from the branch used when this draft was researched; that branch is historical drafting context, not an authorized implementation base.
+The starting SHA is intentionally deferred to the final-readiness checker. At dispatch, verify that `develop` is the intended integration base and that the required EngineV2 prerequisite is present. Create the task branch from the exact recorded SHA and verify it before editing. Never implement directly on `develop` or `main`. If the SHA is stale, the branch is missing, or the prerequisite is not integrated, stop and request a refreshed readiness check. Integration into `develop` requires independent review and explicit human approval. Promotion of `develop` to `main` is a separate release decision.
 
-At dispatch, verify that `develop` is the intended integration base and that the required EngineV2 starting code is present. Create this task branch from the exact recorded SHA. Verify the branch points to that SHA before editing. Never implement directly on `develop` or `main`. If the recorded SHA is stale, the branch is missing, or required prerequisite work is not integrated into `develop`, stop and request a refreshed readiness check. Integration into `develop` requires independent review and explicit human approval. Promotion of `develop` to `main` is a separate release decision.
+## Workstream / Phase Context
 
-## Verified starting point
+**Phase folder:** `03-hlt-prototype-launch`
+**Phase README:** `projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/README.md`
+**Phase integration branch:** `develop`
+**Position in phase sequence:** Focused aggregate-result task; follows unknown-effect failure handling and precedes the separate plan-executability checker. Dispatch one implementation task at a time.
 
-Repository: `trmccormick/galaxyGame`  
-Branch inspected for drafting: `fix/missions-v2-phase-ref-and-v2-suffix`  
-Engine: `galaxy_game/app/services/ai_manager/task_execution_engine_v2.rb`  
-Focused spec: `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spec.rb`
+## Development and Review Path
 
-The private `execute_tasks` iterates over `@task_plan`, prints each task result, but does not return an aggregate success/failure value. A caller can therefore receive nil even when tasks have failed. The current `plan_tasks` inline-phase branch stores phase metadata (`phase_name`, `location`, and `objectives`) rather than executable task definitions; this aggregation task must be tested against the existing executable task-hash contract and must not adapt or reinterpret those inline phase records. Focused examples must seed `@task_plan` directly with valid executable task hashes, stub `execute_task`, and invoke the private method with `engine.send(:execute_tasks)`. The owner-approved contract below closes the invalid-plan behavior; no owner decision remains open for empty or non-executable plans.
+**Local verification:** Focused EngineV2 spec only.
+**Development/review environment:** GalaxyGame application checkout; implementation branch created from the verified `develop` SHA.
+**Review confirmation:** Independent code review against the diff and focused test evidence.
+**PR target:** `develop`.
 
-## Scope
+## Progress / Resume
 
-**Edit only:**
-- `galaxy_game/app/services/ai_manager/task_execution_engine_v2.rb`
-- `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spec.rb`
+- **Done so far:** Draft specification prepared; Perplexity review returned REVISE on 2026-12-31. Findings F1–F7 and F9 have been reconciled in this revision.
+- **Next step:** Independent Gemini review of this revised draft.
+- **Last verified fact (with command):** Task/template/guide text inspected in agent-tasks `main`; no GalaxyGame source or tests were inspected in this revision.
+- **Local-only commits:** N/A — no local repository work performed.
+- **Owning session / window label:** Planning/review session.
 
-**Implementation steps:**
-1. Inspect the current `execute_tasks` and `execute_task` contracts, including the task-hash shape and the logical-step/effect structure that `execute_task` can attempt. Keep tests isolated from `plan_tasks` and mission-file loading: seed `@task_plan` with executable task hashes, stub `execute_task`, and invoke the private method with `engine.send(:execute_tasks)` in the spec. Do not change its visibility.
-2. Before iterating or executing any task, apply a thin structural executability gate using only the plan and task structure the existing engine already understands:
-   - Reject an unprepared plan, including the initial/unprepared `@task_plan` state, with a failure outcome and a specific, non-empty reason such as `task plan has not been prepared`.
-   - Reject an empty plan with a failure outcome and a specific, non-empty reason such as `task plan is empty`.
-   - Require at least one executable task definition. A plan containing only phase metadata (for example, `phase_name`, `location`, or `objectives`) or entries the engine cannot execute must fail with a specific, non-empty reason such as `task plan has no executable tasks`.
-   - Require every entry that would be iterated as a task to have the existing executable task-definition shape that `execute_task` can attempt, including its expected logical steps/effects structure. If any entry is metadata-only, malformed, or otherwise non-executable, reject the plan before running tasks; do not silently skip it and execute a partial or ambiguous plan.
-   - A gate failure is a failure outcome, never success, and no task execution begins.
-   This is a structural executability check only. Do not add deep requirement graphs, dependency solving, capability satisfaction, or full plan validation.
-3. For a structurally executable plan, execute tasks in declared order and stop immediately at the first failed task. Never execute later tasks in the same mission attempt after a failure.
-4. Return an outcome that distinguishes full success from failure and retains the failed task identity plus its available failure reason. Do not collapse a failure into a generic success/failure log line if the caller needs the reason to report it.
-5. Do not implement retry timing or mission resumption here. The AI Manager owns pausing the mission, reporting why, and retrying the same failed task later.
-6. Ensure exceptions are not converted into success. An exception must result in a failure outcome, with its available exception/failure reason preserved for the AI Manager; it must never be reported as successful completion.
-7. Add focused tests for the structural gate and aggregate outcome: unprepared plan failure; empty plan failure; plan containing only non-executable entries failure; all-success execution with valid executable task hashes; first failure stopping execution with later tasks not run and failed task identity/reason preserved; and exception failure. Seed executable task hashes, stub `execute_task`, and call private `execute_tasks` via `send` for these isolated examples.
-8. Run the focused EngineV2 spec.
+## Completion Report
 
-**Out of scope:**
-Mission-plan loading, phase/task reference resolution, parameter substitution, Rake exit status, changes to effect handlers, changes to task ordering beyond stopping at first failure, retry scheduling, Manager lifecycle/runtime wiring, or adapting the current inline phase-metadata plan shape into executable tasks. Deeper plan validation and requirement checking are future work and are not part of this task.
+*Filled in by the implementing agent after completion.*
 
-## Required verification
+**Completed by:** N/A — not implemented.
+**Completion date:** N/A.
+**Final test result:** N/A — no tests run.
 
-Run the focused EngineV2 spec from the GalaxyGame repository root using the project's documented `web` container:
+### What was changed
+- N/A — implementation has not started.
 
-```bash
-docker exec web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec spec/services/ai_manager/task_execution_engine_v2_spec.rb'
-```
+### Issues discovered
+- Record implementation discoveries here; none asserted by this draft revision.
 
-Do not start a second RSpec process if one is already running. Do not run the full RSpec suite or any demonstrator/mission Rake task for this task. If the documented container or command is unavailable, stop and report the exact limitation rather than substituting an unverified command.
+### Follow-up tasks needed
+- Separate plan-executability checker remains downstream.
 
-## Acceptance criteria
+### Lessons learned
+- Complete after implementation and verification.
 
-- [ ] An unprepared plan (including the initial/unprepared `@task_plan` state) returns a failure outcome with a specific, non-empty reason; it is never treated as successful completion.
-- [ ] An empty plan returns a failure outcome with a specific, non-empty reason; it is never treated as successful completion.
-- [ ] A plan containing only non-executable entries, including phase metadata alone, returns a failure outcome with a specific, non-empty reason before any task is run.
-- [ ] The structural gate rejects malformed or non-executable entries before iteration; it does not skip them and run a partial or ambiguous plan.
-- [ ] For a structurally valid plan containing valid executable task hashes, all-success execution returns success.
-- [ ] The first failed task stops the attempt; later tasks do not run, and the failed task identity plus its available failure reason are preserved in the returned outcome for the AI Manager.
-- [ ] Exceptions are never reported as success and produce a failure outcome with the available exception/failure reason preserved.
-- [ ] Declared task order is preserved; execution stops at first failure.
-- [ ] Retry of the same task is owned by the AI Manager and is not implemented as an immediate loop in this helper.
-- [ ] Focused tests cover the unprepared, empty, non-executable-only, all-success, first-failure/stop-and-preserve, and exception cases and pass.
+## Handoff Summary
 
-## Dependencies
-
-**Requires:** Unknown-effect handling must report unsupported effects as failures. This task also depends on the owner-approved failure/outcome contract. It remains separate from the AI Manager's one-task-at-a-time pause/retry lifecycle.  
-**Blocks:** Public `settle` integration and any caller that needs a truthful mission result.
-
-## Stop conditions
-
-- The existing `execute_task` contract cannot be inspected sufficiently to identify the executable task-definition shape and its expected logical steps/effects structure; stop and report the precise code-contract limitation rather than weakening or guessing the structural gate.
-- The aggregation behavior cannot be tested with valid executable task hashes using the required isolated spec approach without changing the separate phase/loader contract.
-- The inspected code or data contract differs materially from the verified starting point.
-- The task cannot be completed within the listed files without unrelated changes.
-- A prerequisite is incomplete or its interface differs from what this task expects.
-- The required focused test cannot be run using the project's documented environment.
-- Do not broaden scope to fix newly discovered issues; report them separately.
-
-## Handoff
-
-Do not commit or push. Provide the exact diff, focused test command and result, and confirmation that out-of-scope files were untouched. Stop for independent review and human approval.
+HANDOFF SUMMARY: Draft revised after Perplexity REVISE | Canonical template structure restored and technical findings reconciled | Next: independent Gemini review
