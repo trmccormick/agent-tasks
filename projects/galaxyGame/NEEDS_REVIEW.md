@@ -2357,3 +2357,15 @@ Exact quantities, quality requirements, research mechanics, technology levels, a
 **Possible cause (ASSUMPTION)**: local `data/` changes on this laptop (not in git), for example the `fuel_tank_s_mk1` blueprint added 2026-12-23 or renamed satellite files.
 
 **Status**: OPEN
+
+### 2026-12-31 — Local subagents may silently run on another model
+
+**What happened**: A Haiku-run edit trial reported success via `OllamaExecutor`, but neither Ollama server logged a chat request from that laptop.
+
+**Why it matters**: `rules/AGENT_ROUTING.md` says these agents run locally at zero cloud cost. That is not shown, so usage and test results may be wrong.
+
+**What I already checked**: The 2018 agent file names `qwen3.5:27b`, which is retired. `Ollama.agent.md` names no model. Fallback to the chat model is the likely cause, not confirmed.
+
+**Needed**: Fix the `model:` lines and paths on each laptop, then repeat a small edit test and confirm it in the server log.
+
+**Status**: OPEN
