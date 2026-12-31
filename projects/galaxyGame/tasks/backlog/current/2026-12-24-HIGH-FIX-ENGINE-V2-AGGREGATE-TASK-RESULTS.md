@@ -1,5 +1,5 @@
 ---
-status: draft
+status: backlog
 resume: false
 creator: "ChatGPT (planning)"
 priority: HIGH
@@ -83,53 +83,23 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 ---
 
-## 🟡 DRAFT STATUS NOTE (for tasks in tasks/backlog/drafts/)
-
-**This section applies ONLY if status: draft above.**
-
-This task remains a draft in `tasks/backlog/drafts/03-hlt-prototype-launch/`. It is awaiting independent review and human final review. It is not approved for promotion or implementation dispatch.
-
-**Current State:** Draft; no implementation authorization.
-**Next Step:** Independent draft review → human final review → designated final-readiness checker. Keep this file in its current draft location through review and revisions.
-**Do NOT dispatch implementation** while this task remains a draft. Promotion and implementation dispatch are separate authorizations.
-
-## 📝 HUMAN DRAFT REVIEW CHECKLIST (before authorizing the final readiness check)
-
-**Applies only while `status: draft`.** This records the human's substantive review; it does not direct a move.
-
-- [ ] Acceptance criteria are clear and measurable.
-- [ ] Scope is bounded and does not overlap active work.
-- [ ] Dependencies are verified against current project status.
-- [ ] No contradictions remain.
-- [ ] Architecture alignment has been checked through the required review stages.
-- [ ] An independent reviewer has issued GO.
-
-**Once satisfied:** Send the revised task to the designated final checker with the canonical final-pass prompt. The checker performs readiness verification and authorized promotion on PASS.
-
-## 🔴 CRITICAL: Task Readiness Checklist
-
-**Completed by the designated final checker with repository access after the human's final-pass handoff.** The checker verifies each item against direct evidence, corrects safe in-scope defects, and leaves the task in drafts if a genuine blocker remains.
-
-- [ ] Canonical Agent Dispatch Interface is complete and accurate.
-- [ ] Step 0 and lifecycle instructions are clear and actionable.
-- [ ] No unresolved task-specific placeholders remain.
-- [ ] Concrete paths and implementation claims are verified; historical observations are labelled.
-- [ ] Architecture constraints link to the project wiki.
-- [ ] Acceptance criteria are measurable and proportionate.
-- [ ] Dependencies and blocked/blocks relationships are accurate.
-- [ ] Required focused verification is documented and feasible.
-
-**Do not promote or dispatch until the final checker completes this checklist with evidence.**
-
----
-
 # TASK: Return an aggregate result from EngineV2 task execution
 
-**Status:** DRAFT
+**Status:** backlog
 **Priority:** HIGH
 **Type:** bug-fix
 **Created:** 2026-12-24
 **Last Updated:** 2026-12-31
+**Promoted:** 2026-12-31 — Final-readiness check passed; promoted from tasks/backlog/drafts/ to tasks/backlog/current/
+
+## Review Gate Record
+| Reviewer | Disposition | Revision / Commit |
+|---|---|---|
+| Perplexity (draft) | REVISE → reconciled | Original draft |
+| Gemini (draft) | GO | Post-Perplexity revision |
+| Grok Git-aware (draft) | REVISE | develop at a1e08b5ffc |
+| Grok targeted re-review | GO | 2ccc99ddfb9712e8057a1d201da52aed27b75bf5 |
+Later GO superseded prior REVISE where findings were addressed. All material findings reconciled in this revision.
 
 ## Agent Assignment (Human-filled, not seen by agents)
 
