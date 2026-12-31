@@ -185,7 +185,6 @@ Selected historical evidence:
 | Date / commit | Evidence | Interpretation |
 |---|---|---|
 | 2026-05-14, commit `ec3875599840aae5399ffd3e697ba470030dceb7` | Added a missing sample template fixture and adjusted spec paths/cleanup | Test-fixture repair, not proof of provider path correctness |
-| 2026-05-15, commit `b17e... ` | Historical task/repo record reports the spec passing | Reported historical test result; exact current behavior not established |
 | 2026-06-03 | Completed task recorded file-existence check passing without code changes | Keep completed; do not reopen from broad architecture concerns |
 | 2026-06-14 | Older Ollama/spec review archived as obsolete/superseded | Historical disposition remains |
 | 2026-07-18, commit `d10801c32c4c8e9b676bdae0bfaaadcac8feb245` | Changed JSON extraction to return parsed data | Relevant to current return-type/persistence mismatch |
