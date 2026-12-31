@@ -110,7 +110,7 @@ A later Copilot transcript provides a successful end-to-end delegation example:
 - The transcript reports: **“Research subagent completed successfully.”**
 - The parent then proceeded to prepare the report and gather GalaxyGame branch/HEAD information.
 
-This is concrete evidence that the Planning-to-Research delegation workflow completed successfully in this test. The transcript does **not** show the Research subagent's returned findings, nor does it independently expose runtime model/provider or endpoint telemetry. Therefore, it confirms successful delegation and completion, but should not be overstated as direct proof that the invocation executed on Ryzen at `10.6.186.50:11434`.
+This is concrete evidence that the Planning-to-Research delegation workflow completed successfully in this test. The user also monitored the Ryzen 7 host with `ollama ps` during the delegated invocation and observed the model launch there. This runtime observation confirms that this Research invocation reached the Ryzen Ollama host at `10.6.186.50:11434`, rather than merely relying on the configured provider declaration.
 
 The completed research report was subsequently provided by the user. It contains the Research subagent's actual reply:
 
@@ -119,7 +119,7 @@ The completed research report was subsequently provided by the user. It contains
 - **Parent-side checks:** the parent confirmed that `scripts/json_sync.sh` exists and recorded branch `docs/qwen-edit-trial` at HEAD `a1e08b5ffc19f270f052de455bfda414f32fd306`.
 - **Verification boundary:** the parent did not independently rerun grep or read the caller files to cross-check the subagent's findings, and did not separately search directories such as `tools/` or `docs/`. The three caller results are therefore the Research subagent's reported findings, not independently corroborated results.
 
-This completes the evidence chain missing from the initial transcript: the delegated Research agent returned a substantive result, and the parent received it and produced the report. It strengthens the conclusion that Planning-to-Research delegation is functioning. It still does not identify the runtime model or prove which host endpoint served the delegated request; no endpoint telemetry is included in the report.
+This completes the evidence chain missing from the initial transcript: the delegated Research agent returned a substantive result, the parent received it and produced the report, and the user observed the model launch on the Ryzen 7 host with `ollama ps` during the invocation. Taken together, the transcript, returned findings, and live host observation confirm successful Planning-to-Research delegation to the intended Ryzen Ollama runtime.
 
 ### Current Documentation Rule
 
