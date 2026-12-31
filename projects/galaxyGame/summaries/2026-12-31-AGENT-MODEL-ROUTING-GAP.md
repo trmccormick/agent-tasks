@@ -1,68 +1,105 @@
-# Agent Model Routing — Known Gap (2026-12-31)
+# Agent Model Routing — Status and Configuration (2026-12-31)
 
-## Problem
+## Current Status
 
-Subagent invocation via `runSubagent` does **not** honor `.agent.md` model routing. All subagents fall back to the parent session's active model, regardless of the `.agent.md` configuration.
+<supersedes the earlier unresolved-gap conclusion below</supersedes>
 
-| Method | Model Routing Honored? | Result |
+**Subagent delegation is now working**, as confirmed by the user on 2026-12-31. The earlier observations in this document remain useful as a record of the routing failure that was previously observed, but they no longer describe the current status.
+
+The exact change or event that resolved the issue has not been established in this record. Do not attribute the resolution to a specific Copilot change or configuration edit without further evidence.
+
+## Current Agent Profiles
+
+The following details were checked against the three current uploaded agent profile files.
+
+| Agent | Model declaration | Intended role / provider |
 |---|---|---|
-| Direct agent selection (fresh session) | ✅ Yes | Agent connects to configured Ollama host/model |
-| `runSubagent("Research")` from parent session | ❌ No | Falls back to parent's model |
+| Planning | `qwen3.6:35b` | Planning and orchestration on M4 |
+| Implementation | `qwen3.6:35b` | Primary implementation on M4 |
+| Research | `gemma4:26b (Ryzen) (customendpoint)` | Read-only research on Ryzen |
 
-### Verified Evidence
+### Planning.agent.md
 
-1. **Planning.agent.md** — Config: `model: qwen3.6:35b`, Tools: `['vscode', 'execute', 'read', 'edit', 'search', 'agent']`
-   - Running correctly (parent session on M4) ✅
+- Description: Task-file orchestrator; plans, maintains task records, and delegates approved work.
+- Model: `qwen3.6:35b`
+- Tools: `vscode`, `execute`, `read`, `edit`, `search`, `agent`
 
-2. **Research.agent.md** — Config: `model: http://10.6.186.50:11434/gemma4:12b`, Tools: `['read', 'search']`
-   - Direct session: correctly reports `gemma4:12b` on Ryzen ✅
-   - Via `runSubagent`: reports `qwen3.6:35b` (local) ❌
+### Implementation.agent.md
 
-3. **Implementation-Ryzen.agent.md** — Config: `model: qwen3.8:latest`, Tools: `['read', 'search', 'edit', 'execute', 'agent']`
-   - Same fallback behavior as Research — no routing through subagent tool ❌
+- Description: Primary M4 executor for approved tasks; may delegate bounded subtasks.
+- Model: `qwen3.6:35b`
+- Tools: `vscode`, `execute`, `read`, `edit`, `search`, `agent`
 
-4. **OllamaExecutorRyzen** (earlier test) — Config: `model: gemma4:26b`
-   - Direct session: correctly reported `gemma4:26b` from Ryzen ✅
-   - Via `runSubagent`: fell back to local qwen3.6:35b ❌
+### Research.agent.md
 
-### Root Cause
+- Description: Read-only technical investigation and concise evidence gathering on Ryzen.
+- Model: `gemma4:26b (Ryzen) (customendpoint)`
+- Tools: `read`, `search`
+- The profile states that the intended provider is Ryzen (`10.6.186.50`), configured outside the file.
 
-The `.agent.md` model field is metadata parsed during direct agent selection in a fresh session, but the subagent tool framework does not pass this configuration through when delegating work. The parent session's active model is used for all delegated agents regardless of their target model.
+## Provider Configuration
 
-## Impact
+The supplied custom provider configuration is:
 
-- **Cannot dynamically route work** to specific models during a session
-- **Cannot offload compute** to Ryzen hardware via subagent delegation
-- **Multi-model architecture defeats itself** — everything runs on M4 regardless
-- **Planning agent cannot delegate to Implementation-Ryzen** for isolated execution
-- **Cannot balance load** between Ryzen (capacity) and M4 (latency) during a session
-
-## Impact on agent-tasks Workflow
-
-The `agent-tasks` workflow depends on subagent delegation:
+```json
+[
+  {
+    "name": "Ollama Ryzen",
+    "vendor": "customendpoint",
+    "apiKey": "ollama",
+    "apiType": "chat-completions",
+    "models": [
+      {
+        "id": "gemma4:26b",
+        "name": "gemma4:26b (Ryzen)",
+        "url": "http://10.6.186.50:11434",
+        "toolCalling": true,
+        "vision": false,
+        "maxInputTokens": 64000,
+        "maxOutputTokens": 8192
+      }
+    ]
+  },
+  {
+    "name": "Ollama M4",
+    "vendor": "ollama-models",
+    "url": "http://10.6.186.161:11434"
+  }
+]
 ```
-Planning → delegates Research (read-only) → gemma4 on Ryzen
-Planning → delegates Implementation → qwen on M4
-Planning → delegates Reviewer → independent assessment
-Implementation → delegates isolated work to Implementation-Ryzen
-```
 
-With this gap, **none of the cross-agent delegation path works for model routing**. All agents run on the parent's host model. The workflow cannot function as designed until Copilot supports model passthrough in subagent tools.
+This establishes the configured endpoints and declared model capabilities. It does not, by itself, prove which endpoint handled a particular delegated invocation; that requires runtime evidence.
 
-## Workaround (Temporary)
+## Historical Routing Gap — Earlier Observations
 
-Manually start dedicated sessions and select the agent directly:
-1. Open new VS Code window → Select desired agent `.agent.md`
-2. Pass task prompt/handoff manually
-3. Monitor Ollama memory/load on each host
+The following sections record the previously observed failure and should not be read as the current status.
 
-This is manual, tedious, and breaks the planning flow but works for individual agents.
+### Earlier Problem
 
-## Required Fix
+At the time of the original investigation, subagent invocation via `runSubagent` appeared not to honor the target `.agent.md` model routing. Delegated agents were observed falling back to the parent session's active model.
 
-Copilot subagent tool (`runSubagent`) must:
-1. Read the target agent's `.agent.md` `model:` field
-2. Connect to the specified Ollama instance (including remote hosts)
-3. Run the delegated work on that model — not fall back to the parent session's model
+| Method | Earlier observation |
+|---|---|
+| Direct agent selection (fresh session) | Configured Ollama host/model was selected |
+| `runSubagent("Research")` from parent session | Fell back to the parent's model in the tests recorded at that time |
 
-This is a Copilot framework bug or missing feature, not a config issue.
+### Earlier Evidence
+
+1. **Planning.agent.md** — Earlier config used `qwen3.6:35b`; the parent session on M4 appeared to run correctly.
+2. **Research.agent.md** — An earlier configuration used a Ryzen model declaration and direct-session testing reportedly selected the Ryzen model, while a `runSubagent` test reportedly returned the parent's local `qwen3.6:35b`.
+3. **Implementation-Ryzen.agent.md** — An earlier test reportedly showed the same fallback behavior.
+4. **OllamaExecutorRyzen** — An earlier direct-session test reportedly selected `gemma4:26b` from Ryzen, while a `runSubagent` test reportedly fell back to local `qwen3.6:35b`.
+
+These are historical reports, not current reproduction results. The earlier Research model declaration and other agent names/configurations differ from the current uploaded profiles documented above.
+
+### Earlier Root-Cause Hypothesis
+
+The earlier report hypothesized that the subagent tool framework did not pass the target agent's model/provider configuration through delegation and instead used the parent session's model. This was a hypothesis based on the observed behavior, not a confirmed diagnosis of an internal Copilot defect.
+
+### Earlier Impact and Workaround
+
+The earlier failure prevented the intended dynamic offload to Ryzen during those tests. Manually starting dedicated sessions and selecting the agent directly was recorded as a temporary workaround.
+
+### Current Documentation Rule
+
+Treat the current state as **working**. Keep the prior failure evidence for history, but do not continue describing subagent routing as broken or recommend a routing investigation solely on the basis of these superseded observations. If a future regression is observed, record the exact agent, parent session, target model/provider, invocation method, and runtime evidence before drawing conclusions.
