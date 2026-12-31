@@ -69,7 +69,7 @@ Branch inspected for drafting: `fix/missions-v2-phase-ref-and-v2-suffix`
 Engine: `galaxy_game/app/services/ai_manager/task_execution_engine_v2.rb`  
 Focused spec: `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spec.rb`
 
-The private `execute_tasks` iterates over `@task_plan`, prints each task result, but does not return an aggregate success/failure value. A caller can therefore receive nil even when tasks have failed. The current `plan_tasks` inline-phase branch stores phase metadata (`phase_name`, `location`, and `objectives`) rather than executable task definitions; this aggregation task must be tested against the existing executable task-hash contract and must not adapt or reinterpret those inline phase records. Focused examples should seed `@task_plan` with valid executable task hashes and stub `execute_task`; if that isolated contract cannot be established without changing the plan/loader boundary, stop and report it.
+The private `execute_tasks` iterates over `@task_plan`, prints each task result, but does not return an aggregate success/failure value. A caller can therefore receive nil even when tasks have failed. The current `plan_tasks` inline-phase branch stores phase metadata (`phase_name`, `location`, and `objectives`) rather than executable task definitions; this aggregation task must be tested against the existing executable task-hash contract and must not adapt or reinterpret those inline phase records. Focused examples must seed `@task_plan` directly with valid executable task hashes, stub `execute_task`, and invoke the private method with `engine.send(:execute_tasks)`. The owner-approved contract below closes the invalid-plan behavior; no owner decision remains open for empty or non-executable plans.
 
 ## Scope
 
@@ -78,16 +78,23 @@ The private `execute_tasks` iterates over `@task_plan`, prints each task result,
 - `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spec.rb`
 
 **Implementation steps:**
-1. Inspect current `execute_tasks` and `execute_task` contracts, including the shape expected by the task-name logging expression. Keep the tests isolated from `plan_tasks` and mission-file loading; use executable task hashes in `@task_plan`, stub `execute_task`, and invoke the private method with `engine.send(:execute_tasks)` in the spec. Do not change its visibility.
-2. Execute tasks in declared order and stop immediately at the first failed task. Never execute later tasks in the same mission attempt after a failure.
-3. Return an outcome that distinguishes full success from failure and retains the failed task identity plus its available failure reason. Do not collapse a failure into a generic success/failure log line if the caller needs the reason to report it.
-4. Do not implement retry timing or mission resumption here. The AI Manager owns pausing the mission, reporting why, and retrying the same failed task later.
-5. Ensure exceptions are not converted into success. Preserve or expose the failure reason in the outcome according to the existing exception contract; stop if that contract needs an owner decision.
-6. Inspect existing callers, documentation, and tests to establish the empty-plan contract. If no contract is established, stop and report the smallest owner decision needed; do not implement a guessed behavior. Add focused tests for all-success, first-task failure, no later task after failure, failure-reason propagation, the established empty-plan behavior, and raised exception behavior.
-7. Run the focused EngineV2 spec.
+1. Inspect the current `execute_tasks` and `execute_task` contracts, including the task-hash shape and the logical-step/effect structure that `execute_task` can attempt. Keep tests isolated from `plan_tasks` and mission-file loading: seed `@task_plan` with executable task hashes, stub `execute_task`, and invoke the private method with `engine.send(:execute_tasks)` in the spec. Do not change its visibility.
+2. Before iterating or executing any task, apply a thin structural executability gate using only the plan and task structure the existing engine already understands:
+   - Reject an unprepared plan, including the initial/unprepared `@task_plan` state, with a failure outcome and a specific, non-empty reason such as `task plan has not been prepared`.
+   - Reject an empty plan with a failure outcome and a specific, non-empty reason such as `task plan is empty`.
+   - Require at least one executable task definition. A plan containing only phase metadata (for example, `phase_name`, `location`, or `objectives`) or entries the engine cannot execute must fail with a specific, non-empty reason such as `task plan has no executable tasks`.
+   - Require every entry that would be iterated as a task to have the existing executable task-definition shape that `execute_task` can attempt, including its expected logical steps/effects structure. If any entry is metadata-only, malformed, or otherwise non-executable, reject the plan before running tasks; do not silently skip it and execute a partial or ambiguous plan.
+   - A gate failure is a failure outcome, never success, and no task execution begins.
+   This is a structural executability check only. Do not add deep requirement graphs, dependency solving, capability satisfaction, or full plan validation.
+3. For a structurally executable plan, execute tasks in declared order and stop immediately at the first failed task. Never execute later tasks in the same mission attempt after a failure.
+4. Return an outcome that distinguishes full success from failure and retains the failed task identity plus its available failure reason. Do not collapse a failure into a generic success/failure log line if the caller needs the reason to report it.
+5. Do not implement retry timing or mission resumption here. The AI Manager owns pausing the mission, reporting why, and retrying the same failed task later.
+6. Ensure exceptions are not converted into success. An exception must result in a failure outcome, with its available exception/failure reason preserved for the AI Manager; it must never be reported as successful completion.
+7. Add focused tests for the structural gate and aggregate outcome: unprepared plan failure; empty plan failure; plan containing only non-executable entries failure; all-success execution with valid executable task hashes; first failure stopping execution with later tasks not run and failed task identity/reason preserved; and exception failure. Seed executable task hashes, stub `execute_task`, and call private `execute_tasks` via `send` for these isolated examples.
+8. Run the focused EngineV2 spec.
 
 **Out of scope:**
-Mission-plan loading, phase/task reference resolution, parameter substitution, Rake exit status, changes to effect handlers, changes to task ordering beyond stopping at first failure, retry scheduling, Manager lifecycle/runtime wiring, or adapting the current inline phase-metadata plan shape into executable tasks.
+Mission-plan loading, phase/task reference resolution, parameter substitution, Rake exit status, changes to effect handlers, changes to task ordering beyond stopping at first failure, retry scheduling, Manager lifecycle/runtime wiring, or adapting the current inline phase-metadata plan shape into executable tasks. Deeper plan validation and requirement checking are future work and are not part of this task.
 
 ## Required verification
 
@@ -101,14 +108,16 @@ Do not start a second RSpec process if one is already running. Do not run the fu
 
 ## Acceptance criteria
 
-- [ ] For a plan containing valid executable task hashes, all-success execution returns true.
-- [ ] The first failed task stops the current mission attempt; no later task executes.
-- [ ] The returned failure outcome identifies the failed task and exposes its available reason to the AI Manager.
-- [ ] Empty-plan behavior matches an existing documented contract or established caller expectation. If neither exists, stop and request an owner decision; do not choose a neutral result in this implementation task.
-- [ ] Exceptions are never reported as success.
+- [ ] An unprepared plan (including the initial/unprepared `@task_plan` state) returns a failure outcome with a specific, non-empty reason; it is never treated as successful completion.
+- [ ] An empty plan returns a failure outcome with a specific, non-empty reason; it is never treated as successful completion.
+- [ ] A plan containing only non-executable entries, including phase metadata alone, returns a failure outcome with a specific, non-empty reason before any task is run.
+- [ ] The structural gate rejects malformed or non-executable entries before iteration; it does not skip them and run a partial or ambiguous plan.
+- [ ] For a structurally valid plan containing valid executable task hashes, all-success execution returns success.
+- [ ] The first failed task stops the attempt; later tasks do not run, and the failed task identity plus its available failure reason are preserved in the returned outcome for the AI Manager.
+- [ ] Exceptions are never reported as success and produce a failure outcome with the available exception/failure reason preserved.
 - [ ] Declared task order is preserved; execution stops at first failure.
 - [ ] Retry of the same task is owned by the AI Manager and is not implemented as an immediate loop in this helper.
-- [ ] Focused tests pass.
+- [ ] Focused tests cover the unprepared, empty, non-executable-only, all-success, first-failure/stop-and-preserve, and exception cases and pass.
 
 ## Dependencies
 
@@ -117,8 +126,8 @@ Do not start a second RSpec process if one is already running. Do not run the fu
 
 ## Stop conditions
 
-- No established empty-plan contract can be found; stop for an owner decision rather than selecting true or false.
-- The aggregation behavior cannot be tested with valid executable task hashes without changing the separate phase/loader contract.
+- The existing `execute_task` contract cannot be inspected sufficiently to identify the executable task-definition shape and its expected logical steps/effects structure; stop and report the precise code-contract limitation rather than weakening or guessing the structural gate.
+- The aggregation behavior cannot be tested with valid executable task hashes using the required isolated spec approach without changing the separate phase/loader contract.
 - The inspected code or data contract differs materially from the verified starting point.
 - The task cannot be completed within the listed files without unrelated changes.
 - A prerequisite is incomplete or its interface differs from what this task expects.
