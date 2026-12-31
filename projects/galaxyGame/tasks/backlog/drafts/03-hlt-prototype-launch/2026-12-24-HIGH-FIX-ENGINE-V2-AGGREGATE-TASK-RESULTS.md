@@ -225,23 +225,32 @@ If the existing return/failure convention is clear, preserve and use it. If `exe
 
 ### Step 2 — Apply a thin structural executability gate
 
-Before executing any task:
-- Reject an unprepared or empty plan with a failure outcome and a specific, non-empty reason. If the existing representation cannot distinguish these states, one clear reason covering the represented empty/unprepared state is sufficient; do not claim the states are distinct.
-- Require at least one executable task definition. A plan containing only phase metadata (for example, `phase_name`, `location`, or `objectives`) or entries the current engine cannot attempt must fail before execution.
-- Require every entry that would be executed to have the basic structure and container types that the existing `execute_task` implementation reads. Validate only the presence/basic type of the required execution structure. Do not validate effect semantics, supported action catalogs, requirement graphs, dependencies, capabilities, or other deep behavior.
-- Reject a mixed plan containing executable and malformed/non-executable entries before running any task. Do not silently skip invalid entries or execute a partial/ambiguous plan.
+Run the complete structural gate before any task logging or execution. In particular, do not evaluate metadata-dependent logging such as `task["metadata"]["name"]` until the gate has established that every entry is executable and that the metadata access is safe.
 
-This is a thin structural gate, not a new schema or full plan validator. Use only the structure verified in Step 1. If no stable executable definition can be identified from the current implementation, stop and report rather than inventing one.
+Use the existing `execute_task` implementation as the only source for the minimum executable structure. The current Git-aware review reports two execution paths that must be verified at the authorized starting SHA:
+- a task-definition Hash with a non-empty `effects` Array; or
+- a task-definition Hash with a non-empty `tasks` Array whose nested task definitions each have the non-empty `effects` Array structure consumed by `execute_task`.
+
+Do not require or treat a `steps` Array as an execution sequence. Do not prescribe additional action-specific keys or effect semantics in this task. If the current implementation at the authorized starting SHA differs from the paths above, stop and report the exact code evidence rather than adapting or inventing a schema.
+
+Before executing anything:
+- Reject the represented unprepared/empty state with a failure outcome and a specific, non-empty reason.
+- Reject phase-metadata-only plans and any entry that does not match one of the verified executable paths.
+- Reject empty or missing effects; an empty-effects task can currently succeed as a no-op and must not count as executable work.
+- Preflight every entry. If a plan mixes executable and malformed/non-executable entries, reject the entire plan before any task is run. Never skip invalid entries and execute a partial plan.
+- Ensure every structural-gate failure occurs before metadata-dependent logging and before any call to `execute_task`.
+
+This is a thin structural gate, not a new schema or full plan validator. Validate only the Hash/Array structure and non-empty effects required for real execution. Do not validate effect semantics, supported action catalogs, requirement graphs, dependencies, capabilities, or other deep behavior.
 
 ### Step 3 — Return a truthful aggregate outcome
 
 For a structurally executable plan:
-- Execute tasks in declared order.
-- Stop immediately after the first failed task; later tasks must not run during that attempt.
-- Return an outcome that unambiguously distinguishes complete success from failure.
-- On task failure, preserve the failed task identity using an existing identifier when available; otherwise preserve a stable position/index sufficient to identify the failing entry. Preserve the failure reason exposed by the existing execution contract.
-- Do not prescribe a new concrete Ruby return shape if the codebase already has an established result convention. If no compatible convention exists, stop and report the smallest owner decision required rather than inventing a public contract.
-- Exceptions must never be converted into success. Preserve the available exception/failure reason in the failure outcome and stop the attempt.
+- Execute tasks in declared order and stop immediately after the first failed task; later tasks must not run during that attempt.
+- Return an outcome that unambiguously distinguishes complete success from failure. The outcome must identify the failed task using the existing plan Hash key (or an existing task identifier when the implementation demonstrably provides one).
+- Preserve the failure information actually available to the aggregate helper. The current Git-aware review found that `execute_task` returns only `true`/`false` and prints the underlying effect failure reason rather than returning it. Do not scrape console output or invent a new `execute_task` API in this task. When it returns `false` without a returned detail, the aggregate failure reason must truthfully state that task execution returned false and that the underlying effect reason is not exposed by the current return contract. Preserve an exception's class/message when an exception is caught and converted to an aggregate failure.
+- Do not prescribe a concrete Ruby return shape if the codebase already has an established compatible result convention. If no such convention exists, the implementation agent must stop before coding and report the smallest explicit owner decision needed to approve a return representation carrying success/failure, failed-task identity, and reason. Do not silently invent a Hash, Struct, or public interface.
+- Do not treat `nil` or another ambiguous `execute_task` return as success. Follow an established documented convention if one exists; otherwise stop and request the owner decision.
+- Exceptions must never be reported as success. If the aggregate helper handles an exception, it must return a failure outcome with the available exception reason and must not continue to later tasks. If existing caller/error-handling contracts require propagation instead, stop and report that compatibility decision before implementation.
 
 The aggregate helper does not pause the mission or schedule retries. The AI Manager owns reporting, pause, and retry of the same failed task.
 
@@ -251,12 +260,12 @@ Use isolated examples that seed `@task_plan` directly with executable task hashe
 
 Tests must establish:
 1. Empty/unprepared represented state returns failure with a specific non-empty reason.
-2. A plan containing only non-executable phase metadata returns failure.
+2. A plan containing only non-executable phase metadata returns failure before metadata-dependent logging.
 3. A mixed plan containing a valid executable entry and a malformed/non-executable entry is rejected before any execution; assert `execute_task` is never called.
 4. Every structural-gate failure asserts `execute_task` is never called.
 5. All-success execution returns success and calls tasks in declared order.
-6. First task failure stops execution; later tasks are not called; failed-task identity and available reason are preserved.
-7. An exception returns failure, preserves its available reason, and prevents later tasks from running.
+6. First task failure stops execution; later tasks are not called; failed-task identity and the failure information actually available from the current `execute_task` contract are preserved. If the underlying effect reason is not returned, assert the truthful generic reason rather than expecting console-output scraping.
+7. An exception after an earlier task has succeeded returns failure, preserves its available exception reason, and proves that no later task runs.
 
 Do not add tests for loader behavior, Manager lifecycle, retry scheduling, or unsupported deep validation.
 
@@ -271,16 +280,19 @@ Run only the focused EngineV2 spec using the project-documented `web` container 
 - [ ] A mixed plan with any malformed/non-executable entry is rejected before execution; invalid entries are not skipped.
 - [ ] Every structural-gate failure is proven to make zero calls to `execute_task`.
 - [ ] A valid executable plan whose tasks all succeed returns an unambiguous success outcome and preserves declared execution order.
-- [ ] The first task failure stops the attempt; later tasks do not run; failed-task identity and the available failure reason are preserved.
-- [ ] Exceptions are never reported as success; the available exception/failure reason is preserved and later tasks do not run.
-- [ ] Existing `execute_task` result conventions are reused where clear; ambiguous nil/return semantics or absence of an established aggregate return convention trigger a stop/report rather than an invented contract.
-- [ ] The structural gate checks only the minimum existing executable structure and basic container types; it does not implement deep validation.
+- [ ] The first task failure stops the attempt; later tasks do not run; the failed task is identified by an existing plan key/identifier and the reason truthfully reflects the information returned by `execute_task`.
+- [ ] When `execute_task` returns only `false`, the aggregate reason does not claim to preserve an underlying effect reason that the method does not return; it identifies the false result and states that the underlying reason is unavailable through the current return contract.
+- [ ] Exceptions are never reported as success; the available exception class/message is preserved when handled, and later tasks do not run.
+- [ ] An existing compatible aggregate return convention is reused. If none exists, implementation stops for explicit owner approval of the minimal return representation before changing the caller-facing contract.
+- [ ] The structural gate checks the verified Hash/Array execution paths and rejects empty/missing effects before logging or execution; it does not implement deep validation.
 - [ ] Focused tests cover all cases above and pass.
 
 ## Stop Conditions
 
 - The existing `execute_task` contract cannot be inspected sufficiently to identify the executable task-definition structure it reads.
-- The success/failure signal or failure-reason source is ambiguous and cannot be resolved from existing code/tests without an owner decision.
+- No established compatible aggregate return convention exists and the owner has not approved the minimal success/failure representation required to carry task identity and reason.
+- The existing `execute_task` failure-reason source is not returned to the aggregate caller; do not scrape console output or claim the underlying reason is preserved. Use only a truthful generic reason for the boolean false result unless the owner separately authorizes a narrowly scoped API change.
+- The success/failure signal or exception-handling behavior is ambiguous and cannot be resolved from existing code/tests without an owner decision.
 - The existing plan representation cannot distinguish unprepared from empty; do not invent a distinction. Reject the represented empty/unprepared state and report only if the required failure behavior cannot be implemented safely.
 - No stable executable task-definition form can be established at the authorized starting SHA.
 - The required isolated tests cannot exercise the aggregate helper without changing the separate phase/loader contract.
@@ -339,10 +351,11 @@ The starting SHA is intentionally deferred to the final-readiness checker. At di
 
 ## Progress / Resume
 
-- **Done so far:** Draft specification prepared and revised after Perplexity REVISE on 2026-12-31. Gemini independently reviewed the revised draft on 2026-12-31 and returned GO. Gemini marked template compliance PASS and content/scope assessment PASS; it verified F1–F9 as fixed from the supplied materials. F10 (unknown-effect prerequisite integration on `develop`) and F11 (Docker command/working-directory availability) remain for Git-aware/human verification.
-- **Review note:** Gemini's only finding was informational: the filename retains its 2026-12-24 creation date while the body records `Last Updated: 2026-12-31`. No correction was required. Gemini could not load `SESSION_GUIDANCE.md`, guardrails/review/wiki rules, the phase README, GalaxyGame wiki pages, or repository source/spec files in its review session; these remain evidence-boundary items for the designated final checker, not defects established by this draft review.
-- **Next step:** Human final draft review, then handoff to the designated final-readiness checker using the canonical final-pass prompt. Keep this file in drafts until that separate gate is completed; Gemini GO does not itself authorize promotion or dispatch.
-- **Last verified fact (with command):** Task/template/guide text was inspected in agent-tasks `main`; Gemini's review was limited to the supplied revised task and configured references it could load. No current GalaxyGame source, branch, or runtime state was inspected for this review.
+- **Done so far:** Draft specification was revised after Perplexity REVISE and independently reviewed by Gemini, which returned GO. Grok then completed the Git-aware review on 2026-12-31 and returned REVISE after inspecting GalaxyGame `develop` at `a1e08b5ffc19f270f052de455bfda414f32fd306`.
+- **Grok review evidence:** Grok verified the unknown-effect failure prerequisite on `develop` (commit `8239e5ae`), confirmed that `execute_task` currently returns a boolean and prints rather than returns the underlying effect failure reason, and found that `execute_tasks` currently does not aggregate or stop on failure. Grok also identified the Hash/Array effects execution paths, empty-effects no-op risk, metadata logging before validation, and missing explicit mixed-plan/no-call/ordered-call/exception-after-success tests.
+- **Revision status:** This revision tightens the gate to the existing effects-based execution paths, rejects empty effects, requires preflight before metadata logging and execution, and makes the failure-reason limitation explicit. The aggregate Ruby return representation remains an owner-decision gate if no compatible convention exists; do not invent one.
+- **Next step:** Obtain a targeted Git-aware re-review of this revised draft against the current GalaxyGame `develop` implementation. Keep the task in drafts; no promotion or implementation dispatch is authorized by either reviewer GO/REVISE disposition.
+- **Last verified fact:** Grok's report records GalaxyGame `develop` at `a1e08b5ffc19f270f052de455bfda414f32fd306` and verifies prerequisite commit `8239e5ae`. This planning revision did not independently rerun application source inspection or tests.
 - **Local-only commits:** N/A — no local repository work performed.
 - **Owning session / window label:** Planning/review session.
 
@@ -368,4 +381,4 @@ The starting SHA is intentionally deferred to the final-readiness checker. At di
 
 ## Handoff Summary
 
-HANDOFF SUMMARY: Perplexity REVISE findings reconciled; Gemini independent review returned GO | No mandatory draft corrections remain; F10/F11 and project/source evidence remain for final checker | Next: human final draft review, then designated final-readiness check
+HANDOFF SUMMARY: Perplexity findings were reconciled; Gemini returned GO; Grok Git-aware review returned REVISE | Current revision addresses Grok's structural-gate, failure-reason, preflight-order, and test-coverage findings; aggregate return representation remains an explicit owner-decision gate if no existing convention applies | Next: targeted Git-aware re-review; remain in drafts
