@@ -48,3 +48,21 @@ The following resolved intake entry is preserved verbatim. Its status was alread
 **Addendum 2026-11-12**: The research task `2026-08-01-MEDIUM-RESEARCH-UNIT-NAMING-CONVENTIONS-MK-VS-DESIGNATION.md` is in `projects/galaxy_game/tasks/completed/2026-08/` (VERIFIED 2026-11-12, Claude, agent-tasks tree). The blocker above ("wiki reorganization must complete first") is out of date: `docs/wiki` is now the source of truth. The wiki does not yet state the blueprint naming rule (designation + descriptive name + mk{num}); `docs/wiki/engineering/unit_and_manufacturing_blueprints.md` mentions naming only for propulsion units (VERIFIED by search at galaxyGame `fc1fda0`). The wiki is the right home for that rule; the migration and backward-compatibility questions are still Tracy's. No migration is authorized. Backend work is on hold (REPORTED, Tracy, 2026-11-11). The Status line above is unchanged; this addendum is the current status. A later read-only reconciliation is tracked in `tasks/backlog/drafts/01-starsim-stabilization/2026-12-08-LOW-ARCHITECTURE-STARSIM-SMALL-BODY-POPULATION-AND-MATERIALIZATION-AUDIT.md`; this does not resolve the discrepancy or authorize JSON/generator edits. A later read-only reconciliation is tracked in `tasks/backlog/drafts/01-starsim-stabilization/2026-12-08-LOW-ARCHITECTURE-STARSIM-SMALL-BODY-POPULATION-AND-MATERIALIZATION-AUDIT.md`; this does not resolve the discrepancy or authorize JSON/generator edits.
 
 **Addendum 2026-12-05**: Convention is established and in active use. Research task completed. Active blueprint and operational-data work is proceeding under the established naming pattern in `tasks/backlog/drafts/02-json-data-review`. Remaining residual questions (whether to migrate any pre-convention files, and whether to add a one-sentence rule to the live wiki page) are optional owner decisions and do not block current work. No further action required on this entry.
+
+---
+
+## 2026-12-31 — Live Game-Loop Reality Check intake resolved
+
+The research assignment was completed and its findings are preserved in the dated summaries. Backend follow-ups remain deferred; resolving this intake entry does not authorize implementation or reopen those follow-ups.
+
+### 2026-08-30 — IN FLIGHT: Live Game-Loop Reality Check (dispatched)
+**Task**: `2026-08-29-HIGH-ARCHITECTURE-LIVE-GAME-LOOP-REALITY-CHECK.md`
+**Dispatched to**: Qwen local (Copilot) — per task file Agent Assignment
+**Dispatched at**: 2026-08-30 (confirmed by Tracy + Claude)
+**Status**: RESOLVED (2026-12-31) — the research task is recorded in `tasks/completed/2026-08/` and its findings are preserved in the dated summaries listed below. Backend follow-ups remain deferred and are not part of this resolved intake item.
+**Scope**: Read-only research — 6 questions about whether a real live game-loop mechanism exists (Game#advance_by_days side effects, scheduled jobs, craft transit state machine, asset wiring for precursor/GCC-sat/Venus-skimmer, PSR ice mining, raw-vs-processed gas storage)
+**Blocks**: Event log / admin UI game-status view; ice-mining/PSR mine fixes; Venus skimmer mechanics work (all deliberately held pending this task's findings)
+**Expected output**: Findings doc in `projects/galaxy_game/summaries/` with file:line evidence for all 6 questions; NO code changes
+**Review gate**: Claude to review findings before any follow-on work is scoped
+
+**Addendum 2026-11-11**: No longer in flight. `2026-08-29-HIGH-ARCHITECTURE-LIVE-GAME-LOOP-REALITY-CHECK.md` is in `tasks/completed/2026-08/` with `status: completed` (VERIFIED 2026-11-11), and its findings are in `summaries/` (`2026-08-30-FINDINGS-...`, `2026-08-30-SYNTHESIS-...`, `2026-08-31-FOLLOWUP-...`, `2026-09-02-...`). The Status line above was not updated at the time. Backend work is also on hold (REPORTED, Tracy, 2026-11-11); nothing further is scoped from this entry. Tracy decides whether to archive it.
