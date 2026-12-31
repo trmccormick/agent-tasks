@@ -80,6 +80,9 @@ This is the startup contract — every element is required.
 Everything else (details, gotchas, acceptance criteria, implementation steps) is in the sections below.
 The dispatch interface above is ONLY the bootstrap instructions.
 
+
+---
+
 ## 🟡 DRAFT STATUS NOTE (for tasks in tasks/backlog/drafts/)
 
 **This section applies ONLY if status: draft above.**
