@@ -3,6 +3,12 @@
 
 > **NOTE**: Session narrative belongs in handoff docs, not here. This file is a fast snapshot only. Historical investigations below are not current task assignments; verify their relevance before acting.
 
+## Owner-selected focus — 2026-12-31
+
+The current implementation focus is the **experimental HLT Prototype craft** and **Precursor Landing 1**, with code updates that directly support those outcomes as the main intent. Keep the two distinct: the HLT Prototype demonstration is not the operational HLT Mk1 precursor mission. Reconcile prototype craft data, variants, fittings, manifest/fit and the real arrival/landing/settlement/cargo path; separately reconcile P1 mission capabilities, its HLT Mk1 delivery package, mission references and the code needed for its first landing. Use the active GalaxyGame wiki as design authority and keep task drafts thin, evidence-based and wiki-linked.
+
+This is a priority update, not a claim that either milestone is complete or that a particular branch/test state has been freshly verified. Existing branch and test notes below are historical snapshots until checked against the current local working trees. Other workstreams remain planning-only unless Tracy selects a specific bounded task. Draft-folder grouping does not authorize batch dispatch or parallel execution.
+
 ## Current state — 2026-12-29
 
 - EngineV2 unknown-effect correction: `2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md` is completed; commits `8239e5ae` and `c893ef0f` are integrated into GalaxyGame `develop`. Tracy reported the focused spec at **24 examples, 0 failures**. Explicit `{ 'action' => nil }` coverage remains deferred.
