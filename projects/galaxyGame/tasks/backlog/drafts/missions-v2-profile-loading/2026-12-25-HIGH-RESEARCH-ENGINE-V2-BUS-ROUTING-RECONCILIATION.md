@@ -9,30 +9,11 @@ mvp_alignment: OTHER
 local_worker_safe: true
 ---
 
-# TASK: Reconcile EngineV2 bus registration and runtime routing
+# RESEARCH SCOPE: Reconcile EngineV2 bus registration and runtime routing
 
-## Agent Dispatch Interface
+## Research handling
 
-**DRAFT — not approved for promotion or dispatch.** The following lifecycle steps apply only after the owner separately approves this task for dispatch. Dispatch exactly one task at a time; if `tasks/active/` is not empty, stop rather than adding a second active task.
-
-When authorized, run from the `agent-tasks` repository root:
-
-1. Verify the exact source file is tracked and has no unreviewed local changes:
-   ```bash
-   git status --short -- projects/galaxyGame/tasks/backlog/drafts/missions-v2-profile-loading/2026-12-25-HIGH-RESEARCH-ENGINE-V2-BUS-ROUTING-RECONCILIATION.md
-   git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/drafts/missions-v2-profile-loading/2026-12-25-HIGH-RESEARCH-ENGINE-V2-BUS-ROUTING-RECONCILIATION.md
-   ```
-2. Confirm `projects/galaxyGame/tasks/active/` is empty. If another task is active, stop and ask the owner; do not move this task.
-3. Move this exact file with `git mv` to `projects/galaxyGame/tasks/active/2026-12-25-HIGH-RESEARCH-ENGINE-V2-BUS-ROUTING-RECONCILIATION.md`.
-4. Change only this task's YAML `status` from `draft` to `active`; verify the source path is absent and exactly one active copy exists.
-5. Read the project guardrails, GalaxyGame `README.md`, `SESSION_GUIDANCE.md` if present, this workstream README, the linked historical bus-routing task/evidence, relevant `NEEDS_REVIEW.md` entry, and this task.
-6. Perform only the read-only investigation below. Do not modify GalaxyGame source, specs, wiki, mission data, blueprints, operational data, database, branches, or other agent-tasks files. Do not run Rake, tests, seeds, migrations, or application commands. Do not create follow-up tasks.
-7. Save the evidence report to the exact path specified below and follow `SESSION_CLOSEOUT.md`.
-
-**Task file:** `projects/galaxyGame/tasks/active/2026-12-25-HIGH-RESEARCH-ENGINE-V2-BUS-ROUTING-RECONCILIATION.md`
-
-**Authority:** Read-only source/history/spec inspection and reporting only. No implementation, test execution, database changes, task promotion beyond the separately authorized lifecycle move, follow-up task creation, or application-repository Git writes.
-
+**Reusable read-only research brief — not a formal implementation task and not approved for dispatch.** The workstream README specifies that read-only investigations are normally sent as concise direct prompts, not promoted through the implementation-task lifecycle. If the owner selects this investigation, use the objective, questions, evidence destination, and stop conditions below to prepare an appropriately scoped direct prompt. Do not move this file to `tasks/active/`, create a duplicate task, or issue a prompt as part of this review.
 ## Objective
 
 Determine whether the current `TaskExecutionEngineV2` bus-registration and routing behavior still satisfies the behavior claimed by the completed July 1–2 Hub Bus Routing task, and whether registered routing metadata is actually consumed to move resources during operations.
@@ -115,9 +96,9 @@ Stop and report the exact evidence gap rather than broadening scope.
 
 ## Dependencies
 
-**Blocked by:** None. This is a read-only reconciliation of an already recorded discrepancy.
+**Dispatch gate:** Owner selection and explicit authorization for a direct read-only research prompt. This is not an implementation dependency and does not require promotion to `tasks/active/`.
 
-**Coordinates with:** The EngineV2 phase-loading, phase-task-reference, parameter, and effect-dispatch drafts only to avoid duplicate scope. This task does not block the generic profile-loader or authoring-contract work unless a later owner decision establishes a direct dependency.
+**Coordinates with:** The EngineV2 phase-loading, phase-task-reference, parameter, and effect-dispatch drafts only to avoid duplicate scope. This research does not block the generic profile-loader or authoring-contract work unless a later owner decision establishes a direct dependency.
 
 ## Completion handoff
 
@@ -125,6 +106,10 @@ Provide the report path, concise finding classification, whether historical beha
 
 ## Progress / Resume
 
-- **Status:** Draft; not approved for promotion or dispatch.
-- **Next step:** Independent draft review and human approval.
-- **Last verified context:** `NEEDS_REVIEW.md` records a source-level discrepancy: registration stores `bus_routing_table` entries with direction hardcoded to `in`, does not appear to call `register_bus_routing_rules`, and may return success when prerequisites/ports are skipped. These are investigation leads, not confirmed runtime findings.
+- **Status:** Draft research scope brief; not approved for dispatch. The separate research report at `projects/galaxyGame/summaries/2026-12-25-RESEARCH-ENGINE-V2-BUS-ROUTING-RECONCILIATION.md` has not been produced.
+- **Independent draft review (2027-01-01):** Scope is bounded and appropriately read-only; it covers historical intent, current registration, adapter boundary, routing-rule creation/consumption, test evidence, contract compatibility, and explicit stop conditions. No duplicate task or bus redesign is warranted. Per the workstream README, retain this as a reusable prompt brief rather than a formal task awaiting promotion.
+- **Historical references verified:** LegacyPortAdapter implementation commit `b3beff3490f424449270998ea4a18c0ad9253573`; EngineV2 `register_to_bus` implementation commit `bd549c1511819211490ed623895c79d7498f205d`; follow-up task-name/Rake-phase correction `70fdc21a2564ceaf340db60262d2fc5962c9689f`. The July 1 synthesis is a pre-implementation design report. The completed task records 19 examples / 0 failures and a 13/13 Luna Rake result; its status metadata was corrected to `completed` because the file is in `tasks/completed/` and contains a completion report.
+- **Current source checkpoint:** GalaxyGame `develop` at `84fe0c82628d963430d810aa1b077e792cdc25dd`. `register_to_bus_from_effect` returns true with no settlement, checks unit-side capacity only, skips an exhausted port and still returns true, hardcodes direction to `in`, and does not call `register_bus_routing_rules`. The separate helper returns true when settlement or hub is absent and otherwise persists routing metadata. Tracked-source search found no production call to that helper and no consumer of `bus_routing_table` outside the writer/spec/wiki references.
+- **Test-evidence checkpoint:** At the historical implementation commit, the EngineV2 spec had 19 examples, including six registration cases and two routing-rule cases. The current `develop` spec file has 43 examples, retaining those six plus two routing-rule cases; the no-settlement example is named as though it returns false but expects true. Registration and routing-rule examples primarily assert a true return, not persisted table contents or resource flow. The current LegacyPortAdapter spec has 30 examples for schema detection/count projection; that is not evidence of live bus routing. No tests or runtime commands were run during this review.
+- **Remaining evidence:** No tracked production consumer of the routing table was found. Actual persisted resource flow and compatibility with the owner's in-progress local blueprint/operational-data/mission files remain unresolved and are deliberately outside this review. The active wiki already distinguishes the adapter from functioning bus topology and records the source-level concerns.
+- **Next step:** Owner decides whether to authorize a direct read-only research prompt to complete the evidence report. No formal task promotion, prompt dispatch, implementation, test execution, database operation, or mission-data inspection is authorized by this review.
