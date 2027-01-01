@@ -77,18 +77,6 @@ Do not append dated narrative addenda. Update the concise question when its stat
 
 ## Current entries
 
-### 2026-12-12 — HLT Prototype flight profile and satellite release (owner decision pending)
-
-- **Owner decision:** Which scenario establishes the HLT at Luna before landing?
-  1. Start in lunar orbit; Earth-to-Moon transport is back-story only.
-  2. Start in low Earth orbit and use the HLT's own propulsion for the full transfer.
-  3. A separate vehicle delivers the HLT to lunar orbit.
-- **Dependent decisions:** Confirm whether the satellite is simply initialized in orbit or must be released from the HLT through a real operation. Tank/propellant sizing, flight stages, and any launch/transfer vehicle design depend on this choice; do not use the older 80 t, 150 t, or 920 t estimates as approved specifications.
-- **Current implementation evidence:** The current HLT wiki says the satellite is deployed before the lunar landing portion and the HLT then lands at Luna, but the existing Rake paths are state/setup shortcuts, not a demonstrated launch, transfer, orbit-insertion, or release simulation. No integrated flight model has been verified on `develop`.
-- **Canonical intent:** [HLT Prototype Demonstration](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/hlt_prototype_demonstration.md).
-- **Related planning:** [HLT Prototype Backend Readiness](tasks/backlog/drafts/03-hlt-prototype-launch/backend-readiness/README.md) and the historical [pre-Rake deployment readiness draft](tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-12-HIGH-HLT-PROTOTYPE-PRE-RAKE-DEPLOYMENT-READINESS.md), which explicitly says its broad audit is consolidated and the file is not dispatchable as written.
-- **Next disposition:** Owner selects the flight profile before tank sizing or implementation planning. Until then, keep the scenario alternatives explicit and do not change tank files, manifests, or Rake behavior.
-
 ### 2026-12-20 — Atmosphere dust follow-ups (Claude review/planning)
 
 **Status**: OPEN — the completed task record is closed, but its fix is on `upgrade/rails-8.2` and is not present in the inspected current `develop` source. Independent branch review, raw legacy-row evidence, and the malformed-dust policy decision remain open. The Atmosphere dust task itself is closed: `tasks/completed/2026-12/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md` (closure commits agent-tasks `ec53d9ca`, `68bc5a7c`). The fix is on galaxyGame `upgrade/rails-8.2` (`69b5e086`, `a5e511e9`); focused specs 93 examples, 0 failures (REPORTED from Tracy's terminal run, not re-run by the closing session).
@@ -325,3 +313,13 @@ Inspected `galaxy_game/app/models/concerns/atmosphere_concern.rb` on GalaxyGame 
 - **Canonical workstream:** [HLT Prototype Backend Readiness](tasks/backlog/drafts/03-hlt-prototype-launch/backend-readiness/README.md) and its [satellite chassis/variant research draft](tasks/backlog/drafts/03-hlt-prototype-launch/backend-readiness/2026-12-31-MEDIUM-RESEARCH-SATELLITE-CHASSIS-VARIANT-LOOKUP-CONTRACT.md), refreshed on 2027-01-01.
 - **Still unresolved:** which satellite payload/variant the actual HLT manifest selects; current local Mk1/Mk2 blueprint and operational-data contents; complete factory/variant/launch-cost/port/mass caller paths; and legacy compatibility. No Rake task, test, or satellite simulation was run.
 - **Next disposition:** inspect the actual local manifest, blueprints, and variant files; reconcile every current consumer and the HLT bootstrap path; explicitly separate implemented behavior from scaffold and legacy paths. Do not rename IDs, add aliases, or change chassis selection before the owner/data/code contract is reconciled.
+
+
+### 2027-01-01 — HLT Prototype flight profile and satellite release (owner decision pending; refreshed)
+
+- **Owner decision still required:** Which scenario establishes the experimental HLT at Luna before landing: (1) begin in lunar orbit and treat Earth-to-Moon transport as back-story; (2) begin in low Earth orbit and use the HLT's own propulsion for the transfer; or (3) have a separate vehicle deliver the HLT to lunar orbit? No option is selected by this review.
+- **Dependent decisions:** the chosen profile determines whether the satellite is initialized in orbit or must be released from the HLT through a real operation. Tank/propellant sizing, flight stages, and any launch/transfer vehicle design depend on this choice. Historical 80 t, 150 t, and 920 t estimates remain unapproved.
+- **Owner-confirmed design boundary:** the [HLT Prototype Demonstration wiki](https://github.com/trmccormick/galaxyGame/blob/develop/docs/wiki/engineering/hlt_prototype_demonstration.md) describes an experimental demonstration vehicle, distinct from the reusable operational HLT Mk1, and says the satellite is deployed before the lunar landing portion. That sequencing does not select the HLT's starting orbit or prove a physical release/transfer implementation.
+- **Current implementation evidence:** GalaxyGame `develop` at `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b` still has `hlt_prototype_bootstrap.rake` as a scaffold: phases print BUILD messages/comments and do not construct, transfer, insert, release, or land the craft. No integrated flight model or physical flight path has been verified.
+- **Canonical planning:** [HLT Prototype Backend Readiness](tasks/backlog/drafts/03-hlt-prototype-launch/backend-readiness/README.md). The historical [pre-Rake deployment readiness draft](tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-12-HIGH-HLT-PROTOTYPE-PRE-RAKE-DEPLOYMENT-READINESS.md) says its broad audit is consolidated and is not dispatchable as written; do not revive it as a new implementation task.
+- **Next disposition:** this is an owner decision, not a research gap to resolve by inference. Keep the three scenarios explicit until the owner selects one; only then refine the dependent mission/vehicle/release work. Do not change tank files, manifests, Rake behavior, or start implementation before that decision.
