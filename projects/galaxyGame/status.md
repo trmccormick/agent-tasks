@@ -1,5 +1,5 @@
 # Galaxy Game — Project Status & Task Tracking
-**Last Updated:** 2026-12-31 — demonstrator honest-exit fix is integrated on `develop` and its task is completed; the full suite passed after integration. Missions V2 inventory pre-seeding and `KEEP=1` failure handling remain separate open review items.
+**Last Updated:** 2026-12-31 — demonstrator honest-exit fix is integrated; 2014-laptop JSON sync to the Pi share is reported complete. Satellite-ID callers, mission-manifest reference wiring, and LTR-100/200 data reconciliation remain open.
 
 > **NOTE**: Session narrative belongs in handoff docs, not here. This file is a fast snapshot only. Historical investigations below are not current task assignments; verify their relevance before acting.
 
@@ -18,6 +18,10 @@ This is a priority update, not a claim that either milestone is complete or that
 - The separate `fix/missions-v2-phase-ref-and-v2-suffix` branch at `46d5c221` already contains the honest-exit exception and zero-task handling. Its V2 inventory pre-seeding still uses legacy inline-profile/phase references, and its `KEEP=1` scenario helper can commit even when checks fail. Keep those as separate open review items; do not merge the branch until its remaining parts are tested and confirmed.
 - EngineV2 aggregate task results has been promoted to `tasks/backlog/current/`; the owner decision whether `execute_tasks` remains a separate batch API from Manager-facing `run_next_task` is still open. Do not dispatch until clarified.
 - The Missions V2 authoring-schema report has independent research GO, but the six authoring/compatibility decisions remain open in `NEEDS_REVIEW.md`; the report does not approve the schema or clear the data-first gate.
+- **2014-laptop JSON sync:** later handoff reports 21 new files, 5 replaced, and 3 share-only, with a backup under `galaxy_game_sync/_backups/20261231-223321-Tracys-MacBook-Pro`. This is a transfer result, not validation of the older duplicate-key/truncated JSON reports; those exact files still need content review.
+- **Satellite identity:** `CraftFactory` now defaults to `gcc_mining_satellite_mk2`, but `gcc_mining_sat.rake` still loads `crypto_mining_satellite_data.json`, `ai_manager_sol_test.rake` still queries `crypto_mining_satellite`, and satellite chassis lookup still hard-codes `generic_satellite` rather than reading `chassis_blueprint_id`.
+- **Mission references:** current code search found no `manifest_ref` consumer under `galaxy_game/app` or `galaxy_game/lib`. The reported Luna precursor plan's DRAFT manifest reference remains a local-data issue; locate the exact plan/profile/manifest files before changing the contract.
+- **Logistics robots:** Library contains the orbital LTR-200 blueprint/data, while the P2 draft manifest still names the old orbital `ltr_100` ID. The proposed lunar-surface LTR-100 JSON pair is still not available in the Library; do not conflate the two robots or edit the manifest before owner review.
 
 ## Pickup for 2026-12-25 — Demonstration Rake
 
