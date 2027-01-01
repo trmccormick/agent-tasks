@@ -2385,6 +2385,8 @@ Exact quantities, quality requirements, research mechanics, technology levels, a
 
 **Status**: OPEN
 
+**Addendum 2026-12-31 — routing policy reconciliation:** A read-only check of the current canonical `rules/ORCHESTRATION.md` shows that current delegation is selected by actual task fit, tools, repository access, reliability, evidence needs, and availability; it explicitly permits same-model or heterogeneous subagents and requires the actual runtime/capability to be confirmed rather than assumed. The separate `rules/AGENT_ROUTING.md` is explicitly marked **HISTORICAL / NON-AUTHORITATIVE** and says not to use its June 2026 routing tables or local/cloud cost claims as current policy. Therefore, the unresolved issue is narrower than the original wording: verify whether the reported edit trial actually invoked the intended local Ollama model/runtime, not whether all subagents are required to be local or Qwen-based. The 2026-12-31 handoff reports that the 2018 `OllamaExecutor.agent.md` names retired `qwen3.5:27b`, `Ollama.agent.md` has no `model:` line, and both contain laptop-specific paths; it also reports that the M4 lacks the executor file. Those local-file observations and the suspected fallback remain **REPORTED**, not independently verified from the current GitHub repository. The exact local configs and server logs are not available in this repo review. Keep this entry OPEN until the relevant laptop configs and request logs are inspected together; do not create a generic model-routing task or change routing policy from this evidence alone.
+
 ### 2026-12-31 — Sol JSON source selection differs by entry path
 
 **What was checked (source-verified, read-only):**
