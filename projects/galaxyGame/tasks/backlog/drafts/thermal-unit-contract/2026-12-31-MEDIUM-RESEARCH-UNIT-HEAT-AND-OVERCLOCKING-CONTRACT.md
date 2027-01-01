@@ -7,7 +7,7 @@ type: research
 system_domain: OTHER
 mvp_alignment: OTHER
 local_worker_safe: true
-last_updated: 2026-12-31
+last_updated: 2027-01-01
 ---
 
 # Research unit heat and overclocking contract
@@ -22,21 +22,20 @@ This is a contract audit, not a design of a detailed thermal simulation. Preserv
 
 ## Current source evidence
 
-GalaxyGame `develop` at `a1e08b5ffc19f270f052de455bfda414f32fd306` (read-only):
+GalaxyGame `develop` at `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b` (read-only; focused source review on 2027-01-01):
 
-- `Units::Computer#overclock` changes mining-rate values in memory/operational data and reverts them later; the inspected method does not visibly adjust power consumption or heat output alongside the mining-rate increase.
-- `Craft::Satellite::BaseSatellite#process_tick` checks power balance and battery charge, invokes mining, and deposits GCC. The inspected method has no explicit heat-balance or thermal-protection step.
-- `EnergyManagement` aggregates power usage and generation from craft and attached units; the inspected concern does not calculate or transfer thermal energy.
-- `Units::BaseUnit` and `BatteryManagement` contain no obvious heat/thermal field consumers in the inspected current files.
-- The current Settlement Thermal Management wiki explicitly says existing thermal fields/mechanics have not yet been fully audited. It lists `waste_heat`, `waste_heat_kw`, `heat_generation_kw`, `thermal_load_max`, and `radiator_capacity_kw` as legacy/audit targets and says no runtime service was found loading/calculating/transferring them in its earlier repository search.
-
-These are source-level observations, not proof that no other service, callback, serializer, or data path uses thermal fields. No runtime or tests were executed.
+- `Units::Computer#overclock` changes mining-rate values in memory and, when persisted, writes the new rate to selected `operational_data` locations with `update_column`. It starts a Ruby `Thread` that uses wall-clock `sleep(duration)` before reloading the record and reverting the rate. The inspected method does not change the computer's `energy_required_value`/power usage or any heat field. The transient thread is not restart-safe; the existing spec stubs `Thread.new` rather than exercising a real timed reversion.
+- `Craft::Satellite::BaseSatellite#process_tick` calculates power balance, may discharge/charge a battery, runs mining, and deposits GCC. The inspected method contains no explicit heat-balance, temperature, radiator, or thermal-protection step. Its `time_skipped` argument is passed to `super`; the local power/battery/mining logic does not visibly scale those values by elapsed time.
+- `EnergyManagement` aggregates electrical power usage/generation from operational data and attached units. The inspected concern does not calculate, transfer, or persist thermal energy. `Units::BaseUnit` includes this power concern but no thermal concern in the inspected class; `BatteryManagement` tracks charge/capacity/rates only.
+- The current Settlement Thermal Management wiki remains explicit that existing thermal fields/mechanics are not fully audited. It lists `waste_heat`, `waste_heat_kw`, `heat_generation_kw`, `thermal_load_max`, and `radiator_capacity_kw` as legacy/audit targets and states that no runtime thermal-management service has yet been established.
+- The actual operational-data root is environment-sensitive: `GalaxyGame::Paths::JSON_DATA` defaults to `Rails.root/app/data`; the checked-in Compose files mount repository-root `./data/json-data` there. The root `.gitignore` excludes `/data/`. Owner-local unit/blueprint files and any environment override were not available in this remote review, so no current Mk1 computer, radiator, mining-unit, satellite, or battery data claim is made.
+- These are focused source-level observations, not proof that no other service, callback, serializer, job, or local-data path uses thermal fields. No runtime or tests were executed.
 
 ## Required investigation
 
 1. Read `docs/wiki/README.md` first, then Settlement Thermal Management, Small Satellite Platforms, Unit & Manufacturing Blueprints, and relevant craft/structure/environment pages. Separate owner-confirmed design intent from historical fields, placeholders, and unapproved examples.
 2. Recheck the exact current `develop` revision. Search all code, config, schemas, templates, JSON readers, serializers, and jobs for `waste_heat`, `waste_heat_kw`, `heat_generation_kw`, `heat_dissipation_kw`, `thermal_load_max`, `radiator_capacity_kw`, temperature fields, and related aliases.
-3. Inspect actual current owner-local operational data and blueprints for the Mk1 computer, radiator panel, mining unit, satellite, batteries, and any other relevant heat-producing/consuming units. Record exact paths and tracked/ignored/untracked provenance. If local data is unavailable, stop data-specific conclusions.
+3. Inspect actual current owner-local operational data and blueprints for the Mk1 computer, radiator panel, mining unit, satellite, batteries, and any other relevant heat-producing/consuming units. Resolve the effective `GALAXY_JSON_DATA_PATH` or Compose-mounted `./data/json-data` path first; do not assume the tracked `app/data` directory is the active local dataset. Record exact paths and tracked/ignored/untracked provenance. If local data is unavailable, stop data-specific conclusions.
 4. Trace each thermal field from JSON/template to lookup/load, model attributes, runtime calculation, persistence, API/serialization, and UI/settlement aggregation. Identify fields that are merely stored, never read, read under a different name, calculated transiently, or duplicated.
 5. Trace power and heat separately. Establish whether electrical power consumption is explicitly converted to heat, whether only some fraction is considered waste heat, whether useful heat is distinguished from rejected heat, and whether temperature/operating limits affect unit behavior. Do not assume 100% conversion is already an implemented rule merely because it appears in design notes.
 6. Trace overclocking end to end for the computer and satellite mining path: mining-rate change, duration/reversion, power draw, heat generation, battery use, operating mode, and any protection/throttling/shutdown behavior. Establish whether the duration uses wall-clock or game-clock time and whether the transient Thread-based reversion is persisted/restart-safe. Do not run the method.
