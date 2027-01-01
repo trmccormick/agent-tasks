@@ -141,7 +141,7 @@ After review agent has returned assessment:
 ## Prerequisites — READ FIRST (Sequential Order)
 
 1. Read agent-tasks README.md and rules/GUARDRAILS.md.
-2. Read rules/WIKI.md and rules/TASK_REVIEW.md; read rules/ORCHESTRATION.md if coordinating agents.
+2. Read rules/WIKI.md and workflows/task-review/README.md; read rules/ORCHESTRATION.md if coordinating agents.
 3. Read projects/galaxyGame/README.md and SESSION_GUIDANCE.md.
 4. Read the project docs/wiki/README.md, then the mission-plan, Admin AI Manager, AI Manager, and communications pages linked from this task.
 5. Read the missions-v2-profile-loading package README and reconcile its current task/engine status before proposing implementation.
