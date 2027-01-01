@@ -25,7 +25,7 @@ The active [NEEDS_REVIEW queue](NEEDS_REVIEW.md) has **13 entries** after reconc
 
 Current active areas include:
 
-- Missions V2 data/schema and EngineV2 contract decisions; HLT local craft/mission data and flight-profile decisions.
+- Missions V2 data/schema and EngineV2 contract decisions. The Manager-facing `run_next_task` API exists, but has no production caller; the legacy batch `execute_tasks` path remains in use by `settle`. The aggregate-results task is held pending the owner's decision whether that batch API remains supported or is superseded. HLT local craft/mission data and flight-profile decisions.
 - Planner-managed cross-host subagent orchestration/timeout testing and Sol JSON source-selection policy.
 - Atmosphere dust legacy-data evidence and malformed-value policy.
 - Luna P1/P2 power and equipment reconciliation; player inventory, docked-craft capacity, and market logistics.
