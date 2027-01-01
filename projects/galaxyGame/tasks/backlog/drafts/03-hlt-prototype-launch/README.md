@@ -256,6 +256,8 @@ These EngineV2 correctness tasks do not authorize Rake edits, Rake execution, bo
 
 ### Workstream B — Rake run baseline and result status
 
+**Current checkpoint (2027-01-01):** The seven prerequisite evidence tasks and the baseline-synthesis task remain drafts; their expected reports are not present in tracked `summaries/`. No dispatch is authorized by this checkpoint. Current GalaxyGame `develop` at `84fe0c82628d963430d810aa1b077e792cdc25dd` contains `galaxy_game/lib/tasks/luna_mission.rake` defining `luna_mission:execute`; it records phase/task outcomes and prints aggregate counts but does not set a non-zero process status from the final aggregate result. This is a current-source candidate, not proof that this revision produced the historical 11-passed / 9-failed / exit-code-0 run. Keep it distinct from the separate `missions_v2:demonstrator` honest-exit correction and the finite `hlt_prototype_bootstrap.rake` scaffold. The owner-confirmed HLT boundary remains finite bootstrap through landing/settlement handoff, then AI Manager-owned post-landing deployment and robot operations. The specific role of `luna_mission:execute` relative to that boundary still needs to be settled after provenance review.
+
 The original broad read-only baseline/triage task is retained as a **non-dispatchable parent record**. It is superseded by seven focused evidence tasks. Keep this work grouped as one demonstrator baseline work package, but make each task independently executable and verifiable by one agent without pairing. Dispatch and review each task independently and sequentially; grouping does not imply batch dispatch.
 
 1. [Run provenance](2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-RUN-PROVENANCE.md) — recover the original command, producing checkout/branch/HEAD, working-tree changes, Rake entry point, and retained output. Do not inspect mission sequence or diagnose failures.
@@ -272,7 +274,7 @@ The mission-sequence report blocks the five focused failure investigations (port
 
 [Original broad investigation (parent record; do not dispatch)](2026-12-24-HIGH-ARCHITECTURE-DEMONSTRATOR-EXECUTION-BASELINE-AND-FAILURE-TRIAGE.md).
 
-The separate [Rake result-status correction](2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md) remains gated on the completed evidence package and the owner's decision about the finite bootstrap versus integrated mission-plan entry points. It must not repair deployment prerequisites or change task execution behavior.
+The separate [Rake result-status correction](2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md) remains gated on the completed evidence package and the owner's decision about how the historical `luna_mission:execute` runner relates to the finite HLT bootstrap / AI Manager handoff. The owner-confirmed boundary is that the HLT bootstrap ends at landing/settlement handoff and the AI Manager owns post-landing deployment and robot operations. Do not conflate `luna_mission:execute` with the separate `missions_v2:demonstrator` task or `hlt_prototype_bootstrap.rake`; do not repair deployment prerequisites or change task execution behavior in this result-status correction.
 
 ## Modernize or retire legacy integration tests — do not preserve stale scripts indefinitely
 
