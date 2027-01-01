@@ -1198,7 +1198,9 @@ Adds to the open questions above; no template or guardrail change is authorized 
 
 **Priority**: HIGH — repository policy violation and outstanding branch hygiene; prevents further work from being split across unintended refs.
 
-**Status**: OPEN. Tracy explicitly clarified that `agent-tasks` must have no branches other than `main`. This entry authorizes Qwen to inspect and prepare the reconciliation; obtain Tracy's approval before destructive deletion or uncertain integration. The unauthorized branch has not been deleted, and the other non-main branches have not yet been reviewed or removed.
+**Status**: OPEN — Tracy has explicitly directed correction of the unauthorized `planning/galaxygame-tracking-reconciliation-2026-12-31` branch, with useful work preserved on `main` and the improper branch removed afterward. The branch is under incremental reconciliation; it must not be merged wholesale. Deletion remains pending until reconciliation is complete and a supported deletion operation is available.
+
+**Addendum 2027-01-01**: Live GitHub branch inventory contains exactly `main` and `planning/galaxygame-tracking-reconciliation-2026-12-31`. The latter is 237 commits ahead and 192 behind `main` (merge base `38947934048f1cda89773c1e5422b54cd12374a2`). Task-review workflow documentation has been reconciled directly onto `main`. GalaxyGame queue/archive/status/draft changes still require item-by-item comparison because current `main` contains later updates. No merge, force-update, or branch deletion has occurred.
 
 
 
