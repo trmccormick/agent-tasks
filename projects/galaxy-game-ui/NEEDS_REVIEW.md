@@ -186,6 +186,12 @@ Short, active list of items that need a second opinion or a human decision. Prim
 
 
 ### 22. Cross-repository UI ownership and November 13 port-task reconciliation
+**Addendum 2026-12-31 — Planetary data integration source reconciliation:**
+- The existing UI `Lookup::StarSystemLookupService` is an appropriate candidate boundary for fetching the selected Sol system record; it is not a terrain service or production API. Its Sol preference is `sol.json` before `sol-complete.json`, matching the main-app lookup service.
+- The Planetary controller still supplies hardcoded body-panel values and terrain grids. The view separately hardcodes surface temperature in the header and serialized `monitor-data`, so both controller and view must be reconciled if static body data is later integrated.
+- Main-app schema documentation specifies radius in meters, surface temperature in Kelvin, and gravity in m/s²; the current UI displays gravity in Earth-`g` units and requires explicit conversion.
+- Exact fields in the currently mounted Earth JSON record and an authoritative terrain source were not verified. The Planetary data integration draft now includes a field-by-field candidate/source disposition and a stop gate. Do not implement by assuming candidate keys or substituting the system JSON for terrain.
+- No code, data, API, fixtures, assets, or tests were changed.
 - **State:** OPEN — owner: Tracy; planning/reconciliation only; no implementation or dispatch.
 - **Verified UI source snapshot (2026-12-30):** `galaxy-game-ui` uses Rails 8.1. Player Planetary route/controller/view/renderer exist, but `PlayerController#planetary` still constructs hardcoded mock Earth and terrain data. Player Space route/controller/view/renderer exist; its controller reads system JSON through `Lookup::StarSystemLookupService`, while universe/catalog/craft/operation portions still include fixtures. No Player Surface route/controller/view/renderer was found in the inspected source tree.
 - **Ownership boundary:** main GalaxyGame owns authoritative domain/data/simulation, backend/API services, asset identity and asset generation. `galaxy-game-ui` owns frontend views, renderers, presentation, navigation, interactions, and adapters. This is a progressive port, not a completed API split. Current lookup services and read-only development JSON mounts are not a production API.
