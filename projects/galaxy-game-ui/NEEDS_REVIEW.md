@@ -196,6 +196,11 @@ Short, active list of items that need a second opinion or a human decision. Prim
 - **Addendum 2026-12-30:** the byte-identical Planetary and Surface copies under `tasks/hold_for_review/` were removed after confirming their blob SHAs exactly matched the respective `tasks/review/` copies. The review copies remain canonical. The older November 13 Space first-slice record was moved to `tasks/archive/superseded/` because the later November 21 individual-craft workspace task and current wiki/source supersede its narrower Sol-only scope. The later revised Space task remains in `hold_for_review/` for review; it is not approved for dispatch.
 
 
+**Addendum 2026-12-31 — November 13 Planetary and Surface disposition:**
+- Planetary's original port task was archived under `tasks/archive/superseded/`, not marked completed. The existing route/controller/view/renderer and the completed November 16 layout refactor supersede repeating the initial port; the remaining mock-data mapping stays in the existing Planetary data-integration draft. Historical synthesis remains available, but current browser/runtime acceptance was not re-verified.
+- Surface's original review record was replaced by the scoped draft `tasks/drafts/2026-12-31-MEDIUM-FEATURE-PORT-PLAYER-SURFACE-VIEW.md`. It remains necessary because the inspected UI source has no Player Surface route/controller/view/renderer. Its frontend scope is separate from the main-app source-side manifest/asset contract and the UI manifest-consumer draft.
+- Both are planning dispositions only. Neither task was promoted, dispatched, implemented, or runtime-tested.
+
 ### 23. AI Manager status/feed UI drafts and main-app producer dependency
 - **State:** OPEN — planning coordination only; both producer and consumer tasks remain draft-only.
 - **UI consolidation:** the two overlapping December 10 UI feed drafts have been consolidated into `tasks/drafts/2026-12-10-HIGH-INTEGRATION-AI-MANAGER-LIVE-STATUS-AND-OPERATIONS-FEED.md`. It preserves the companion draft's unique public/universe/NPC/player data-scope boundaries, existing `MockAiManagerApi` provider requirements, explicit fixture/live distinction, and provider boundary. The companion feature draft is archived under `tasks/archive/superseded/`; do not re-review it independently.
