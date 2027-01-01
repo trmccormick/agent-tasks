@@ -46,3 +46,7 @@ No task in this folder is automatically selected for implementation. Approved ta
 - Do not infer a launch, transit, route, trajectory, or arrival operation from a Rake message, JSON mission description, model association, isolated method, or UI fixture.
 - Do not conflate natural celestial orbital motion with craft transit or surface-unit movement.
 - Update the canonical wiki only with durable, verified findings or owner-confirmed design intent. Keep task files thin and link to the wiki.
+
+## Inter-system wormhole pathfinding — separate from physical transit
+
+The [Wormhole route-finding research draft](2026-12-31-MEDIUM-RESEARCH-WORMHOLE-ROUTE-FINDING-AND-ALTERNATIVES.md) is a separate read-only investigation of inter-system graph traversal and alternative paths. Keep graph adjacency, bidirectional route eligibility, and alternative-path discovery distinct from physical craft transit, launch/arrival behavior, and surface-unit movement. It does not replace the existing Travel and Movement Capability Review or TransitEngine orbital-data repair.
