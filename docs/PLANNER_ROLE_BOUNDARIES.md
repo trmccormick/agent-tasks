@@ -1,4 +1,4 @@
-> **HISTORICAL REFERENCE — NOT CURRENT POLICY.** This document preserves an older planner/executor role-boundary design. Do not use it to assign fixed model roles, restrict planning-agent delegation, or determine task-lifecycle authority. Current delegation and orchestration policy is `rules/ORCHESTRATION.md`; task-review independence and reviewer authority are in `rules/TASK_REVIEW.md`; lifecycle and human approval gates are in `rules/GUARDRAILS.md`. The selected task and project `SESSION_GUIDANCE.md` govern project-specific work.
+> **HISTORICAL REFERENCE — NOT CURRENT POLICY.** This document preserves an older planner/executor role-boundary design. Do not use it to assign fixed model roles, restrict planning-agent delegation, or determine task-lifecycle authority. Current delegation and orchestration policy is `rules/ORCHESTRATION.md`; the recommended task-review workflow is in `workflows/task-review/REVIEW_WORKFLOW.md`; mandatory independence and human approval gates are in `rules/GUARDRAILS.md`. The selected task and project `SESSION_GUIDANCE.md` govern project-specific work.
 
 # Planner Role Boundaries
 
