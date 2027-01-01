@@ -2,7 +2,7 @@
 **Last Updated**: 2026-12-17
 
 **Purpose**: Generic workflow guidance for ANY project (Galaxy Game, Samvera, WVU Libraries, etc.)  
-**Shared Infrastructure**: Lives in `<agent-tasks>/` (rules, routing, task templates for all projects)
+**Shared Infrastructure**: Lives in `<agent-tasks>/` (rules, workflows, routing, task templates for all projects)
 
 **Standard local checkout paths (all three MacBooks):** `~/Documents/git/agent-tasks` is the agent-tasks repository; project repositories are checked out under `~/Documents/git/<repository-name>`. Use these paths directly in local-agent prompts and shell commands. The `~` expands to the current Mac user's home directory, so never hard-code `/Users/<username>` or copy a path from another laptop. Verify the expected checkout exists before reading or changing files. `<agent-tasks>` is shorthand for `~/Documents/git/agent-tasks`; `<project-repo>` is the applicable project checkout under `~/Documents/git/`.
 
@@ -15,7 +15,7 @@
 **Every session must follow the selected task/handoff and the applicable project guidance:**
 
 1. Identify the requested outcome, responsibilities, authority, and stop conditions from the human's handoff and selected task.
-2. For local agents started from a direct-session prompt, use the startup list in the applicable direct-session template; read a handoff only when the human or prompt names one. This direct-session exception does not change web-agent or formal task startup. For other sessions, read `rules/GUARDRAILS.md`, `rules/WIKI.md`, `rules/TASK_REVIEW.md`, and `rules/ORCHESTRATION.md` as relevant; then read the project's `SESSION_GUIDANCE.md`, latest relevant handoff, and selected task or draft as applicable.
+2. For local agents started from a direct-session prompt, use the startup list in the applicable direct-session template; read a handoff only when the human or prompt names one. This direct-session exception does not change web-agent or formal task startup. For other sessions, read `rules/GUARDRAILS.md`, `rules/WIKI.md`, `rules/ORCHESTRATION.md`, and relevant workflow guides such as `workflows/task-review/README.md`; then read the project's `SESSION_GUIDANCE.md`, latest relevant handoff, and selected task or draft as applicable.
 3. Confirm the actual tools, repository/local access, branch, and evidence available in this session. Never assume access from a model name.
 4. Follow `rules/WIKI.md`: identify and read the established project wiki/docs before planning or implementation; update the canonical source when authorized work establishes verified durable knowledge.
 5. Keep actionable work in the appropriate backlog until the human dispatches it. Move to `active/` only when execution actually starts.
@@ -46,7 +46,7 @@ The agent-tasks repository is the **continuity and coordination system**. It pre
 
 ### Task Files (Shared Backlog Repository)
 
-**Lifecycle and modernization:** New tasks are drafted in each project's `tasks/backlog/drafts/` folder with `status: draft`. Independent review and finding reconciliation follow `rules/TASK_REVIEW.md`; after the human's final review, the human may authorize the designated final checker using `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`. That handoff authorizes readiness verification and promotion on PASS. The checker completes evidence-supported readiness items, corrects safe in-scope defects, and moves the task to approved backlog. If a genuine blocker remains, the task stays in drafts. **Promotion does not dispatch implementation:** the approved task remains in backlog until the human separately dispatches it. Legacy tasks are modernized by recovering their core intent, updating canonical documentation, decomposing into bounded successor drafts where appropriate, and moving the original to `tasks/superseded/`. Superseded records are transitional and are cleaned up when no longer needed; they are not a permanent archive. See [TASK_MODERNIZATION_AND_RETIREMENT.md](TASK_MODERNIZATION_AND_RETIREMENT.md) and [the final promotion prompt](docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md).
+**Lifecycle and modernization:** New tasks are drafted in each project's `tasks/backlog/drafts/` folder with `status: draft`. Independent review and finding reconciliation follow the recommended sequence in `workflows/task-review/REVIEW_WORKFLOW.md`; after the human's final review, the human may authorize the designated final checker using `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md`. That handoff authorizes readiness verification and promotion on PASS. The checker completes evidence-supported readiness items, corrects safe in-scope defects, and moves the task to approved backlog. If a genuine blocker remains, the task stays in drafts. **Promotion does not dispatch implementation:** the approved task remains in backlog until the human separately dispatches it. Legacy tasks are modernized by recovering their core intent, updating canonical documentation, decomposing into bounded successor drafts where appropriate, and moving the original to `tasks/superseded/`. Superseded records are transitional and are cleaned up when no longer needed; they are not a permanent archive. See [TASK_MODERNIZATION_AND_RETIREMENT.md](TASK_MODERNIZATION_AND_RETIREMENT.md) and [the final promotion prompt](docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md).
 
 **Location**: `<agent-tasks>/projects/[project_name]/tasks/backlog/` (with `drafts/`, default `current/`, and optional documented workstream/phase folders), plus project-level `tasks/active/` and `tasks/completed/`.  
 **Scope**: Thin, actionable execution records linked to the project's authoritative wiki/docs and relevant evidence. Detailed design and technical rationale belong in the wiki, not duplicated in every task.  
@@ -92,12 +92,12 @@ git push
 
 ## Shared Workflow Knowledge Base
 
-The repository's `docs/wiki/` is part of the normal shared documentation. It records durable knowledge about how the multi-project workspace operates, including the review process, recurring problems, evidence/access lessons, and workflow improvements discovered through real use.
+The repository's `docs/wiki/` records durable knowledge about how the multi-project workspace operates. Review dispatch and process guidance is maintained separately under `workflows/task-review/`, not in the wiki.
 
 - **Wiki index**: `docs/wiki/README.md`
-- **Review process and lessons**: `docs/wiki/REVIEW_PROCESS.md`
+- **Task-review workflow**: `workflows/task-review/README.md`
 
-Use the wiki to preserve cross-project lessons and explain why procedures exist. Keep operational instructions, checklists, and copy/paste prompts in their existing authoritative locations (such as `REVIEW_AGENT_GUIDE.md` and the other materials in `docs/reviews/`). When a lesson changes required behavior, update the applicable operational guide or template and link it from the wiki; do not create competing instructions or duplicate full procedures. After each substantive review round, capture reusable findings in the wiki. Keep task-specific findings and dispositions in that task's review history.
+Use the wiki to preserve durable project/workspace knowledge and explain why established practices exist. Keep recurring process guidance in `workflows/`, mandatory agent constraints in `rules/`, and reviewer prompts, templates, and evidence guides in `docs/reviews/` and `REVIEW_AGENT_GUIDE.md`. Record reusable review-process lessons in `workflows/task-review/REVIEW_LESSONS_AND_CONFIGURATIONS.md`; do not turn every observed preference into a rule. Keep task-specific findings and dispositions in that task's review history.
 
 ---
 
@@ -115,7 +115,7 @@ Direct sessions support inline prompts and downloadable Markdown prompt files us
 - `ROUTING_LOGIC.md` — Quick-reference routing table and model stack *(historical, June 2026; current notes in `notes/AGENT_NOTES.md`)*
 - `rules/GUARDRAILS.md` — Core execution and security rules
 - `rules/WIKI.md` — Wiki-first workflow, durable knowledge ownership, documentation placement, and legacy-app maintenance
-- `rules/TASK_REVIEW.md` — Canonical task-review, evidence, independence, finding-reconciliation, and readiness policy
+- `workflows/task-review/README.md` — Recommended task-review stages, reviewer selection, evidence responsibilities, finding reconciliation, and final-readiness handoffs
 - `rules/ORCHESTRATION.md` — Canonical planner/subagent delegation and parallel-work policy
 - `rules/DECISIONS.md` — Locked cross-project architectural decisions
 - `rules/SUBAGENT_POLICY.md` — Supplemental read-only investigation practices; see `rules/ORCHESTRATION.md` for general delegation authority
