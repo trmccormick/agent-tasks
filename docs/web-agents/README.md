@@ -14,7 +14,7 @@ This folder organizes the role definitions and operating references for web-base
 
 | Document | Purpose |
 |---|---|
-| [Web Agent Roles and Responsibilities](WEB_AGENT_ROLES.md) | Distinguishes independent supplied-package reviewers, Git-aware follow-up reviewers, and coordinator/planning agents; defines access, evidence, authority, and assignment preflight. |
+| [Web Agent Roles and Responsibilities](WEB_AGENT_ROLES.md) | Separates session environment, actual access profile, and assigned role; defines evidence, authority, direct-write boundaries, and assignment preflight. |
 | [Web Agent Session Start](../../WEB_AGENT_SESSION_START.md) | Operational startup, role-specific reading, prompt identity checks, handover, temporary files, and closeout. |
 | [Web Agent Handoff Rule](../../rules/WEB_AGENT_HANDOFF.md) | Foundational cross-project rules for delivering files and preparing implementation-agent prompts. |
 | [Review Documentation](../reviews/README.md) | Canonical review process, access profiles, templates, and Git-aware follow-up. |
