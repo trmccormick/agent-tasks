@@ -14,32 +14,32 @@ local_worker_safe: true
 **This section is MANDATORY and NON-NEGOTIABLE. Do not edit, abbreviate, paraphrase, or summarize.**
 Agents receive this exact text as the startup contract. Every word matters.
 
-**Path convention:** `<agent-tasks>` is the literal shorthand for `~/Documents/git/agent-tasks` on all three MacBooks. Do not substitute a username-specific absolute path or replace the tilde with `/Users/...`. Verify the checkout exists before dispatch; if absent, stop and report the exact expected path. Fill `GalaxyGame`, `galaxyGame`, `drafts/03-hlt-prototype-launch` and `2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS` when drafting the task. Use `current` as the default `drafts/03-hlt-prototype-launch`; use the exact existing workstream/phase folder only when its README defines the sequence. Preserve any documented project-specific layout. At dispatch, make only those bracketed task/project substitutions. Change nothing else.
+**Path convention:** `<agent-tasks>` is the literal shorthand for `~/Documents/git/agent-tasks` on all three MacBooks. Do not substitute a username-specific absolute path or replace the tilde with `/Users/...`. Verify the checkout exists before dispatch; if absent, stop and report the exact expected path. This task has already passed final readiness and is promoted to `tasks/backlog/current/`. At dispatch, use the exact current-backlog source path below; do not look for or move a copy from `drafts/03-hlt-prototype-launch/`. The phase README remains in that drafts workstream folder and must still be read for sequencing. Change nothing else.
 
 ```
 You are **Implementation Agent**.
 
 Project: GalaxyGame
-Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md
+Task: <agent-tasks>/projects/galaxyGame/tasks/backlog/current/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md
 
 STEP 0 — VERIFY, STAGE IF NEEDED, THEN MOVE WITH GIT MV:
   Run from the agent-tasks repository root.
 
   1. Inspect the source Git state:
-       git status --short -- projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md
-       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md
+       git status --short -- projects/galaxyGame/tasks/backlog/current/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md
+       git ls-files --error-unmatch projects/galaxyGame/tasks/backlog/current/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md
      If the source is not tracked, stage the source first:
-       git add projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md
+       git add projects/galaxyGame/tasks/backlog/current/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md
      Preserve all pre-existing changes; do not discard or overwrite them.
 
   2. Move the task:
-       git mv projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md \
+       git mv projects/galaxyGame/tasks/backlog/current/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md \
               projects/galaxyGame/tasks/active/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md
 
   3. Verify the move:
        git status --short
        git ls-files --error-unmatch projects/galaxyGame/tasks/active/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md
-       test ! -e projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md && test -f projects/galaxyGame/tasks/active/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md
+       test ! -e projects/galaxyGame/tasks/backlog/current/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md && test -f projects/galaxyGame/tasks/active/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md
      Confirm the source is absent, destination exists, and Git tracks the destination.
 
   4. Open the active task file and change YAML status from backlog to active. Verify the updated status.
@@ -321,12 +321,9 @@ The starting SHA is intentionally deferred to the final-readiness checker. At di
 
 ## Progress / Resume
 
-- **Done so far:** Draft specification was revised after Perplexity REVISE, independently reviewed by Gemini (GO), revised after Grok's first Git-aware review (REVISE), and then re-reviewed by Grok (Git-aware targeted re-review) on 2026-12-31. The targeted re-review returned **GO** against task revision commit `2ccc99ddfb9712e8057a1d201da52aed27b75bf5`.
-- **Grok targeted re-review evidence:** Grok confirmed the structural gate, effects-based executable forms, mixed-plan preflight, no-call assertions, ordered success, exception-after-success coverage, and honest handling of the boolean-only `execute_task` failure reason. It found no material draft defects. It confirmed the generic reason for a `false` result is acceptable; exposing the underlying effect reason is optional future work.
-- **Owner-decision gates:** If no existing compatible aggregate return convention is found at the authorized implementation SHA, the implementer must stop before coding and obtain approval for the minimal representation. Exception conversion versus propagation must likewise follow existing caller contracts or be reported for a decision. These are intentional implementation stop gates, not blockers to draft readiness.
-- **Revision status:** Grok's targeted re-review found no required corrections. The stop condition now explicitly records that a truthful generic reason for boolean `false` is acceptable and that exposing the underlying effect reason is not required.
-- **Next step:** Human final draft review. If approved, hand off to the designated final-readiness checker using the canonical final-pass prompt. Keep this file in drafts until that gate is completed; Grok GO is not implementation authorization or promotion approval.
-- **Last verified fact:** Grok's targeted report records GalaxyGame `develop` at `a1e08b5ffc19f270f052de455bfda414f32fd306` and confirms prerequisite commit lineage `8239e5ae`. The report identifies the task revision inspected as `2ccc99ddfb9712e8057a1d201da52aed27b75bf5`. No tests were run as part of this planning revision.
+- **Done so far:** Draft specification received Perplexity REVISE (addressed), Gemini GO, Grok Git-aware REVISE (addressed), and Grok targeted Git-aware GO. The designated final-readiness check passed on 2026-12-31 and the task was promoted to `tasks/backlog/current/`.
+- **Next step:** Await explicit human dispatch authorization. If dispatched, use the corrected `backlog/current/` source path in the Agent Dispatch Interface and move it to `tasks/active/` using `git mv`.
+- **Last verified fact:** Promotion is recorded in this task's metadata; implementation has not started as part of this planning/review reconciliation.
 - **Local-only commits:** N/A — no local repository work performed.
 - **Owning session / window label:** Planning/review session.
 
@@ -352,4 +349,4 @@ The starting SHA is intentionally deferred to the final-readiness checker. At di
 
 ## Handoff Summary
 
-HANDOFF SUMMARY: Perplexity REVISE addressed; Gemini GO; Grok Git-aware review REVISE addressed; Grok targeted Git-aware re-review GO | No material draft defects remain; aggregate return representation and exception propagation remain implementation-time owner-decision gates only if existing conventions do not resolve them | Next: human final draft review, then designated final-readiness check; remain in drafts
+HANDOFF SUMMARY: Perplexity REVISE addressed; Gemini GO; Grok Git-aware review REVISE addressed; Grok targeted Git-aware re-review GO | Final-readiness check passed and task promoted to backlog/current on 2026-12-31 | Await explicit human dispatch authorization; no implementation or dispatch is authorized by this record
