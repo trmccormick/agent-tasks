@@ -77,13 +77,6 @@ Do not append dated narrative addenda to an existing entry. Update the concise q
 
 ## Current entries
 
-### Demonstrator Rake mission-plan draft — Git-aware validation pending
-
-- **Question / blocker:** Does the revised draft accurately target the current demonstrator Rake, preserve the finite-bootstrap / AI Manager handoff, and match current source, tests, wiki, and task dependencies?
-- **Canonical task:** [2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md](tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md) (status: draft).
-- **Review state:** Gemini Round 3 returned GO. The draft has not passed the separate Git-aware project-validation stage or human final review. The dated Perplexity/Gemini review rounds are preserved in [review history](archive/NEEDS_REVIEW_REVIEW_HISTORY_2026-12.md).
-- **Next disposition:** Git-aware reviewer checks the exact current GalaxyGame checkout, Rake source, relevant specs, wiki, and workstream README. Then human final review and the designated final-pass process. No promotion or dispatch is authorized by this entry.
-
 ### 2026-12-31 — EngineV2 bus registration and runtime routing review
 
 - **Question / blocker:** Does the current EngineV2 bus-registration path still satisfy the completed July 2 hub-bus contract, and is the persisted routing table actually consumed to move resources?
@@ -305,3 +298,13 @@ Do not append dated narrative addenda to an existing entry. Update the concise q
 - **Canonical workstream:** [Optional Game-Data Generation README](tasks/backlog/drafts/optional-game-data-generation/README.md). Completed reports: [GameDataGenerator current-state audit](summaries/2026-12-31-GAMEDATA-GENERATOR-CURRENT-STATE-AUDIT.md) and [potential generation domains](summaries/2026-12-31-POTENTIAL-GAME-DATA-GENERATION-DOMAINS.md). [Draft 01](tasks/backlog/drafts/optional-game-data-generation/01-generator-history-and-current-state-audit.md) now packages the completed audit for independent review.
 - **Remaining review:** independent reviewer to assess the completed audit and Draft 01, identify only material evidence gaps, and recommend whether Drafts 02–04 should proceed, change scope, consolidate, or wait for owner direction. Draft 02 also has a completed research report; Drafts 03–04 remain future proposals, not automatic next steps.
 - **Next disposition:** independent review and owner direction. Do not repeat the full audit, touch the protected/flaky generator spec, run a provider or tests, create a speculative bug-fix task, or start further generation work without selection. No implementation, promotion, or dispatch is authorized.
+
+
+### 2027-01-01 — Demonstrator Rake result-status correction (provenance and owner-decision gate; refreshed)
+
+- **Verified current Rake distinction:** GalaxyGame `develop` at `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b` contains two different paths. `galaxy_game/lib/tasks/missions_v2_demonstrator.rake` directly creates a HeavyLander, settlement, and cargo, then calls private `execute_next_task`; it counts successful returns and prints `Demonstrator Mission Complete` when the count is nonzero, without verifying a truthful aggregate final mission result. `galaxy_game/lib/tasks/hlt_prototype_bootstrap.rake` is a separate scaffold and does not establish the full finite bootstrap/handoff path. Neither can be assumed to be the Rake that produced the historical run.
+- **Provenance gate remains unmet:** the original command, producing 2014-laptop checkout/branch/HEAD, working-tree state, exact Rake entry point, and retained output have not been established. The focused Run Provenance, Mission Sequence, and Baseline Synthesis tasks remain `draft`; no completed reports were found. Do not substitute current `develop` or a different local branch for the original producing checkout.
+- **Existing evidence workstream:** [HLT Prototype Launch README](tasks/backlog/drafts/03-hlt-prototype-launch/README.md) defines the seven focused baseline evidence tasks and their dependency order. The broad baseline/triage parent is superseded and non-dispatchable. Baseline synthesis remains blocked until provenance, mission sequence, and the five focused failure reports are complete.
+- **Existing correction task:** [Demonstrator Rake result-status correction](tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md) is still draft-only and explicitly limited to one status correction; it must not repair deployment prerequisites or change task execution behavior.
+- **Owner decision still required:** whether the intended Rake is a finite setup/handoff bootstrap or an integrated mission-plan runner. Current owner direction says the HLT bootstrap is finite and exits at settlement handoff; post-landing equipment deployment and robot operation belong to the AI Manager. Do not retarget the correction to the old `missions_v2:demonstrator` path until the producing run and owner-selected entry point are established.
+- **Next disposition:** keep the correction blocked. Complete the read-only provenance and baseline sequence first, then obtain the owner decision and reconcile the exact Rake file/commit. No Rake, tests, database, task execution, source/data changes, or dispatch were performed or authorized.
