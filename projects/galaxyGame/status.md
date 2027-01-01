@@ -21,7 +21,7 @@ This is remote repository inspection, not a local checkout audit. Owner-local an
 
 ## Planning and review state
 
-The active [NEEDS_REVIEW queue](NEEDS_REVIEW.md) has **13 entries** after reconciliation on `main`. It contains only current owner decisions, independent review gates, and evidence blockers. Work fully represented by canonical research drafts has been removed from the duplicate active queue; those drafts remain proposals and are not approved for dispatch.
+The active [NEEDS_REVIEW queue](NEEDS_REVIEW.md) has **12 entries** after reconciliation on `main`. It contains only current owner decisions, independent review gates, and evidence blockers. Work fully represented by canonical research drafts has been removed from the duplicate active queue; those drafts remain proposals and are not approved for dispatch.
 
 Current active areas include:
 
