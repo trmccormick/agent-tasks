@@ -86,7 +86,7 @@ The refreshed entry should:
 - identify the next useful action or the specific owner decision/evidence needed;
 - avoid repeating research already completed or implying that the original concern is still accurate when evidence has changed.
 
-This is a replacement of the queue record, not a claim that the underlying work is resolved. The refreshed item remains active for later refinement and is processed in oldest-first order according to its refreshed queue position/date convention. Preserve the original entry's history and traceability, but keep the active queue focused on the current state and remaining work.
+This is a replacement of the queue record, not a claim that the underlying work is resolved. The refreshed item remains active for later refinement. **Remove the original entry from the active queue, preserve its full original text in the appropriate dated context/history archive, and append the refreshed entry at the end of `NEEDS_REVIEW.md`** (after the existing active entries). Do not edit the old entry in place, leave both versions active, or insert the replacement beside the original. The refreshed entry's date and links must make its provenance and prior investigation traceable. It will be considered in the queue's subsequent oldest-first review order using the project's established date convention. Keep the active queue focused on current state and remaining work.
 
 ## 5. Evidence-led disposition of connected work
 
