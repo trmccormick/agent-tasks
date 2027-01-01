@@ -1,7 +1,7 @@
 # Optional Game-Data Generation
 
 **Status:** Draft workstream — capability definition and planning only  
-**Design authority:** GalaxyGame wiki, [Optional Game-Data Generation](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/technical/optional_game_data_generation.md) and [Unit & Manufacturing Blueprints](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/unit_and_manufacturing_blueprints.md#124-data-generation-and-technology-progression).
+**Design authority:** GalaxyGame wiki, [Optional Game-Data Generation](https://github.com/trmccormick/galaxyGame/blob/develop/docs/wiki/technical/optional_game_data_generation.md) and [Unit & Manufacturing Blueprints](https://github.com/trmccormick/galaxyGame/blob/develop/docs/wiki/engineering/unit_and_manufacturing_blueprints.md#124-data-generation-and-technology-progression).
 
 ## Purpose
 
@@ -17,7 +17,7 @@ Generated technology must build on existing handcrafted designs, equipment, mate
 
 ## Evidence already reviewed
 
-The 2026-12-30 source review found:
+The 2026-12-30 source review (historical baseline) found:
 
 - Generators::GameDataGenerator directly constructs an Ollama client during initialization and combines prompt construction, response extraction, retries, and file persistence.
 - Its response extraction can return a parsed Ruby object, while the persistence method attempts to parse its input as a JSON string. The current spec stubs a JSON string and does not exercise that complete response path.
@@ -29,6 +29,16 @@ The 2026-12-30 source review found:
 - The December 6 RSpec triage retained the GameDataGenerator failure for exception-level investigation because the available failure inventory did not include the exact exception and backtrace. It did not authorize a speculative bug-fix task.
 
 These observations need to be refreshed against current source and actual runtime reachability before implementation decisions are made. The older component-generation planning document is historical input only; its fixed material list, crafting-depth limit, and automatic missing-component creation assumptions are not owner-approved requirements.
+
+## Current-source recheck — 2027-01-01
+
+GalaxyGame `develop` at `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b` was rechecked after the audit report:
+
+- `Generators::GameDataGenerator` still constructs an Ollama client in its initializer. `extract_json` can return a parsed Ruby object, while `save_content` and `generate_item` still call `JSON.parse` on the returned value. The existing spec stubs `generate_content` with JSON text and does not exercise the real extraction-to-persistence path.
+- `AIManager::Manager#initialize` still constructs GameDataGenerator unconditionally. Current tracked code search still finds no production `AIManager::Manager.new` call; the visible references are specs, docs, and a commented HLT bootstrap example. The separate class method `AIManager::Manager.fulfill_material_request` is called by MaterialRequestService but does not instantiate Manager or the generator.
+- This remains a source-level type-contract defect candidate and provider-coupling risk, not a reproduced runtime failure or proof that normal game startup requires Ollama. The December 6 generator spec remains protected/flaky; no test or provider was run.
+
+The completed audit report remains a historical snapshot at its recorded main revision. Draft 01 should assess that report and this narrow current-source delta rather than repeat the full audit.
 
 ## Research drafts
 
