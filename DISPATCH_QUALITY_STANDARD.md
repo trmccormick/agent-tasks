@@ -26,7 +26,7 @@ Every substantive dispatch (investigation, implementation, testing, review, or t
 - Specific file paths or globs (e.g., `src/**/*.ts`, `docs/*.md`)
 - Subsystems or functional areas (e.g., "authentication module", "build pipeline")
 - Do not say "the whole repository" unless that is genuinely required
-- Example: "Inspect `rules/ORCHESTRATION.md`, `rules/TASK_REVIEW.md`, `REVIEW_AGENT_GUIDE.md`, `docs/reviews/GIT_AWARE_REVIEW_GUIDE.md`, and task lifecycle documents"
+- Example: "Inspect `rules/ORCHESTRATION.md`, `workflows/task-review/REVIEW_WORKFLOW.md`, `REVIEW_AGENT_GUIDE.md`, `docs/reviews/GIT_AWARE_REVIEW_GUIDE.md`, and task lifecycle documents"
 
 ### 4. **Expected Evidence and Deliverable**
 - What should the agent find or produce? (e.g., a list of files, a report, proposed changes, test results)
