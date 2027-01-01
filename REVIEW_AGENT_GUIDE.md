@@ -1,6 +1,6 @@
 # Web Draft Review Agent Guide
 
-> **Policy authority:** `rules/TASK_REVIEW.md` defines the canonical cross-project review requirements, independence, evidence, finding reconciliation, and readiness/promotion boundaries. This guide describes the initial task-specification review performed from supplied materials. It does not replace the separate Git-aware project validation.
+> **Workflow reference:** `workflows/task-review/REVIEW_WORKFLOW.md` describes the recommended cross-project review sequence and handoffs. Mandatory authority and safety constraints remain in `rules/GUARDRAILS.md`. This guide describes the initial task-specification review performed from supplied materials; it does not replace the separate Git-aware project validation.
 
 **Last Updated**: 2026-12-20  
 **Applies To**: Initial draft reviewers working from the supplied task and current task template  
@@ -229,4 +229,4 @@ Escalate consequential risks and decisions, including architectural conflicts, m
 - `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md` — required review package, supporting history, transport options, and dispatch prompt.
 - `docs/reviews/REVIEWER_ACCESS_GUIDE.md` — selecting the appropriate access profile for the actual session.
 - `docs/reviews/GIT_AWARE_REVIEW_GUIDE.md` — separate follow-up assignment for live application-codebase and project-wiki validation.
-- `rules/TASK_REVIEW.md` — canonical review policy.
+- `workflows/task-review/REVIEW_WORKFLOW.md` — recommended cross-project review workflow.
