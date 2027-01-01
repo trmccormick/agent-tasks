@@ -1,5 +1,5 @@
 # Agent-Tasks — Project Status & Task Tracking
-**Last Updated:** 2027-01-01 — Reconciled task-review workflow documentation directly on main; improper branch remains under audit and has not been merged or deleted.
+**Last Updated:** 2027-01-01 — Reconciled workflow, GalaxyGame queue/archive/status, draft, and prompt records directly on main; improper branch remains unmerged and awaits deletion.
 
 
 ## Session Log — 2027-01-01 (Main-Only Branch Policy Correction)
@@ -8,18 +8,22 @@
 
 **Verified repository state:**
 - Remote branch inventory: `main` and `planning/galaxygame-tracking-reconciliation-2026-12-31` only.
-- The improper branch is 237 commits ahead and 240 behind current `main`; it diverged from merge base `38947934048f1cda89773c1e5422b54cd12374a2`.
-- The branch contains shared review-workflow changes plus substantial GalaxyGame queue, archive, status, and draft changes. Those project changes are not safe to merge as a unit because current `main` contains later updates.
+- The improper branch contains 237 branch-only commits and diverged from merge base `38947934048f1cda89773c1e5422b54cd12374a2`.
+- The branch contains shared review-workflow changes plus substantial GalaxyGame queue, archive, status, draft, and prompt changes. Those project changes were not safe to merge as a unit because current `main` contains later updates.
 
 **Completed on main:**
-- Added `workflows/README.md` and the `workflows/task-review/` folder with its README, recommended workflow, and supporting lessons/configurations.
-- Updated shared guidance and reviewer references to distinguish recommended process from mandatory governance.
-- Preserved mandatory independence, human approval, and reviewer-authority boundaries in `rules/GUARDRAILS.md`.
-- Removed the former `rules/TASK_REVIEW.md` and `docs/wiki/REVIEW_PROCESS.md` copies after moving their content into the workflow structure.
+- Added `workflows/README.md` and `workflows/task-review/` with the recommended review workflow and supporting lessons; updated affected guides, templates, and references; removed the old rule/wiki copies.
+- Preserved mandatory independence, human approval, and reviewer-authority boundaries in `rules/GUARDRAILS.md`; documented the main-only rule in the root README, project README, and planning-agent startup prompt.
+- Added the GalaxyGame recurring queue-cleanup workflow and startup reference.
+- Reconciled the active NEEDS_REVIEW queue to 22 entries. All 80 original main entries are preserved across the active queue and archives (37 context, 35 deferred, 7 resolved, 4 review-history entries); removed the stale active Full-suite copy and retained the resolved record.
+- Preserved 12 focused research drafts and their workstream READMEs, refined overlapping scopes, updated existing workstream indexes, and added a project-tracking reconciliation draft.
+- Archived the previous 1,374-line GalaxyGame status and replaced it with a 107-line current snapshot.
+- Preserved the existing 2027-01-02 session prompt in the agent-specific prompt folder and updated it for the current main-only/workflow rules.
 
 **Still open:**
-- Reconcile the branch's GalaxyGame NEEDS_REVIEW dispositions, archives, status snapshot, and draft/workstream files against current `main` one item at a time. Preserve later main-branch additions and revisions; do not overwrite them with older branch snapshots.
-- Remove the improper branch only after its unique useful work is preserved or explicitly rejected. The available GitHub actions in this session do not expose branch deletion; no ref reset or force-update will be used as a substitute.
+- The existing Review-task queue still needs its normal oldest-first review and disposition process; new/reconciled drafts still require their normal independent review. No draft was promoted or dispatched.
+- The branch's old status archive was superseded by the new archive of current main. Its 2027-01-01 handoff was intentionally not transferred because the owner directed that no new handoff be created before actual EOD closeout.
+- Remove the improper branch. The owner has authorized removal after reconciliation, but the available GitHub actions in this session do not expose a branch-delete operation. Do not force-reset or repoint the branch as a substitute.
 
 **Authorization:** No GalaxyGame application/source changes, tests, task promotion, or implementation dispatch were performed. All repository edits in this correction were made directly on `main`.
 
