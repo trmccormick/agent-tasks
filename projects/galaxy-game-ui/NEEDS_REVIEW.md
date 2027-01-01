@@ -221,3 +221,11 @@ Short, active list of items that need a second opinion or a human decision. Prim
 - **5. Possible uncommitted `status.md` edits** — closed: Tracy's `git status --short` on 2026-11-03 showed no such edits. Housekeeping left: delete the scratch folder with `rm -r ~/scratch/qwen-reports`.
 - **8. Commit authorship** — closed: commits now carry an `Agent: <name>` line (`c01b23d`, `ccd9ca7`, `e223b62`, `5cdc4ea`, `48a7e0b`, VERIFIED).
 - **14. Misplaced historical review file in drafts/** — closed: it was a distinct 151-line first-attempt reuse analysis, not a duplicate of the archived `NEEDS_REVIEW.md`. Moved by agent-tasks `f92aa87` (VERIFIED, read back from origin) to `projects/galaxy-game-ui-first-attempt/summaries/2026-10-23-FIRST-ATTEMPT-REVIEW-AND-REUSE-ANALYSIS.md` as a 100% rename. `tasks/drafts/` now holds only draft tasks and its README.
+
+
+**Addendum 2026-12-31 — comparison of supplied `sol.json` and `sol-complete.json`:**
+- `sol.json` is intentionally the smaller testing fixture: 16 celestial bodies grouped under four category arrays. `sol-complete.json` contains 49 bodies in a flat array.
+- Both fixtures contain one Earth record (`EARTH-01`). A direct comparison found the Earth records identical for the reviewed Planetary fields. The only extra Earth keys in `sol-complete.json` are `magnetosphere_radius_km` and `magnetosphere_strength`.
+- Both the UI and main-app lookup implementations prefer `sol.json` for Sol and fall back to `sol-complete.json`; the main-app source explicitly calls the smaller file the scaled-down testing version. This is intentional, not a defect or reason to change source preference.
+- The fixture-level static Earth field inspection is therefore clear against the preferred test fixture. Actual runtime JSON root/mount and selected bytes remain unverified. Terrain/elevation/biome/resource grids remain absent from the Earth body record and require a separate source.
+- **Next action:** verify the UI runtime path and selected fixture, then continue the static Planetary payload field mapping. Keep terrain source discovery separate. No application implementation or dispatch authorized.
