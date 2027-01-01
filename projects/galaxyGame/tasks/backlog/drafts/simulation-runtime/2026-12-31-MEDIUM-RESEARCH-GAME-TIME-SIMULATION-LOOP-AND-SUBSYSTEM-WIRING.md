@@ -7,7 +7,7 @@ type: research
 system_domain: OTHER
 mvp_alignment: OTHER
 local_worker_safe: true
-last_updated: 2026-12-31
+last_updated: 2027-01-01
 ---
 
 # Research game-time simulation loop and subsystem wiring
@@ -22,23 +22,24 @@ Keep responsibilities distinct: lightweight game-time/state checks and event det
 
 ## Current source evidence
 
-GalaxyGame `develop` at `a1e08b5ffc19f270f052de455bfda414f32fd306` (read-only):
+GalaxyGame `develop` at `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b` (read-only; focused source/config review on 2027-01-01):
 
-- `GameSimulationJob` is enqueued once by `config/initializers/game_background.rb`. It returns before scheduling its next run when the game is paused or when fewer than one whole game day has accumulated; self-rescheduling occurs only after the simulation path completes.
-- `GameSimulationJob` declares Sidekiq queue `:simulation`; `TerraSimJob` and `IdleTerraSimJob` declare `:low_priority`. The checked-in `config/sidekiq.yml` lists only `critical`, `default`, and `low`. Actual worker startup/queue consumption was not verified.
-- Two files define the top-level `Game` class: `app/models/game.rb` and `app/services/game_service.rb`. Their `advance_by_days` methods process different subsystems and update GameState differently. The exact class resolution/call path used by the job is not established by this source read.
-- The service-path `Game#advance_by_days` processes settlements, manufacturing jobs, and free crafts, then persists time. It defines `process_planets` but does not call it in the inspected advancement method. The model-path `Game#advance_by_days` calls a different set of methods and invokes `GameState#update_time!`.
-- `GameState` uses a fixed integer speed setting (1–5) mapped to 300, 120, 60, 30, or 10 real seconds per game day. This is not the arbitrary Admin-configurable rate described as a proposal in the current wiki.
-- `GameSimulationJob` optionally simulates one random idle body on a 10% chance per successful run. Separate `TerraSimJob` and `IdleTerraSimJob` classes exist, but their production scheduling/caller paths are not established by the inspected files.
-- `config/schedule.rb` contains daily housekeeping; wormhole jobs are commented out. No TerraSim or game-loop schedule entry was found there.
+- `GameSimulationJob` is initially enqueued by `galaxy_game/config/initializers/game_background.rb` after application initialization outside test/console. It returns without rescheduling when the game is paused or when elapsed time is less than one whole game day; it schedules the next run only after successful processing.
+- `GameSimulationJob` declares queue `:simulation`, but `galaxy_game/config/sidekiq.yml` lists only `critical`, `default`, and `low`. The checked-in development and production Compose worker commands both run Sidekiq with that config and add no explicit `:simulation` queue argument. Deployed process arguments remain unverified.
+- Two files define the same top-level `Game` constant: `galaxy_game/app/models/game.rb` and `galaxy_game/app/services/game_service.rb`. The service file is included in explicit autoload/eager-load paths but its filename convention implies `GameService` while it defines `Game`. `GameSimulationJob` calls `Game.new(game_state: ...)`; actual Rails boot/eager-load and constant resolution remain unverified. The detailed resolution and TerraSim caller trace belong to the existing TerraSim/01 task.
+- The model-path `Game#advance_by_days` invokes `GameState#update_time!` and processes settlements, units, and planets. The service-path definition processes settlements, manufacturing jobs, and free crafts, persists its own elapsed-time calculation, and defines but does not call `process_planets`. The separate `GameSimulation` class advances time and calls `TerraSim::Simulator#calc_current(days_elapsed)`; the current Simulator method accepts no elapsed-time argument. Do not duplicate the detailed TerraSim entrypoint analysis owned by TerraSim/01.
+- `GameState#update_time!` retains fractional elapsed days and resets `last_updated_at`. `GameController#index`, `#get_time`, and `#state` call it when running, allowing read/request paths to advance the stored clock without invoking the corresponding subsystem processing. `set_speed` changes the speed without first settling the previous-rate interval; `toggle_running!` resets the baseline on resume but not on pause; `jump_time` directly changes the stored date without coordinated subsystem processing.
+- `GameState` maps integer speed values 1–5 to 300, 120, 60, 30, or 10 real seconds per game day. These are code facts, not approved balance targets.
+- `config/schedule.rb` contains daily housekeeping and commented wormhole entries. `config/sidekiq_scheduler.yml` contains only the `MineGccJob` cron. The job directory includes `TerraSimJob` and `IdleTerraSimJob`; their normal production callers and detailed elapsed-time semantics are part of TerraSim/01.
 - `MaintenanceMonitorService` methods inspected so far log a message and return true; they do not demonstrate an end-to-end due-check → task creation → repair execution → completion/rescheduling loop.
+- Focused specs exist for `GameState`, both `Game` paths, `GameSimulation`, and `GameController`. The current `spec/jobs` listing contains no `GameSimulationJob` spec. These specs do not establish worker startup, queue consumption, class resolution, or recurring scheduling.
 
-These are source/configuration observations, not runtime reproduction. The actual Sidekiq process command, active scheduler, Rails autoload resolution, and full set of production callers remain to be traced.
+These are source/configuration observations, not runtime reproduction. No RSpec, Rake, application boot, worker, or simulation job was run. The exact production caller path, deployed Sidekiq arguments, autoload resolution, and runtime scheduling remain to be traced or explicitly left unverified.
 
 ## Required investigation
 
 1. Read `docs/wiki/README.md` first, then the current Game Time and Simulation Loop, StarSim, AI Manager, Admin Dashboard, and relevant maintenance/communications wiki pages. Extract established intent separately from DIRECTION and OPEN decisions.
-2. Recheck the exact current `develop` revision. Trace `GameState`, all top-level `Game` definitions, `GameSimulationJob`, the background initializer, and every caller of game-time advancement. Establish which class/method is actually loaded and invoked in the production Rails process; do not infer from filenames alone.
+2. Recheck the exact current `develop` revision. Trace `GameState`, `GameSimulationJob`, the background initializer, and every caller of game-time advancement. Reuse the class-resolution and TerraSim entrypoint findings from [TerraSim runtime entrypoints and elapsed-time contract](../terrasim/01-runtime-entrypoints-and-time-contract.md); do not repeat that detailed audit. If the TerraSim task has not established actual Rails class resolution, record the dependency and leave the production advancement path unverified rather than guessing.
 3. Trace the clock calculation end to end: stored game date/time, running/paused state, speed configuration, wall-clock baseline, fractional elapsed time, manual pre-player advancement, persistence, restart behavior, and read-only time queries. Determine whether intervals can be lost, double-applied, or left unprocessed.
 4. Trace worker scheduling and execution: Sidekiq server/client configuration, process commands, Docker/Procfile/deployment setup, scheduler plugin activation, queue subscriptions, retries, uniqueness/locking, and all job enqueues. Distinguish a class existing or an initializer enqueue from a verified active recurring worker.
 5. Reconcile the two `Game` advancement implementations and the subsystems each processes. Identify duplicate/obsolete paths, unused methods/parameters, missing calls, and any subsystem that is advanced through more than one route.
@@ -66,7 +67,7 @@ These are source/configuration observations, not runtime reproduction. The actua
 Save a concise evidence-based report under `projects/galaxyGame/summaries/` with:
 
 - exact branch and commit inspected;
-- runtime call graph for clock advancement and Game class resolution;
+- runtime call graph for clock advancement, referencing the TerraSim/01 class-resolution finding or explicitly recording it as unresolved;
 - clock/baseline/fractional-time/pause/rate/persistence trace;
 - Sidekiq and scheduler process/queue map;
 - subsystem map for StarSim/TerraSim, AI Manager, maintenance, and communications;
@@ -76,7 +77,7 @@ Save a concise evidence-based report under `projects/galaxyGame/summaries/` with
 
 ## Acceptance criteria
 
-- [ ] The actual production game-time advancement path and loaded `Game` implementation are established.
+- [ ] The production game-time advancement path is established, or its unresolved dependency on the TerraSim/01 class-resolution finding is stated precisely.
 - [ ] Clock baseline, fractional interval, pause/resume, rate, persistence, and restart behavior are traced.
 - [ ] Sidekiq process startup, configured queues, scheduler activation, and recurring job paths are verified or explicitly left unverified.
 - [ ] StarSim/TerraSim, AI Manager, and maintenance processing are mapped without conflating their responsibilities.
