@@ -1,5 +1,5 @@
 # Galaxy Game — Project Status & Task Tracking
-**Last Updated:** 2026-12-29 — EngineV2 unknown-effect correction is integrated on `develop`; the demonstrator execution-failure branch has a pushed, current remote tip, but its latest independent review is REVISE and closeout is not ready.
+**Last Updated:** 2026-12-31 — demonstrator honest-exit fix is integrated on `develop` and its task is completed; the full suite passed after integration. Missions V2 inventory pre-seeding and `KEEP=1` failure handling remain separate open review items.
 
 > **NOTE**: Session narrative belongs in handoff docs, not here. This file is a fast snapshot only. Historical investigations below are not current task assignments; verify their relevance before acting.
 
@@ -9,14 +9,14 @@ The current implementation focus is the **experimental HLT Prototype craft** and
 
 This is a priority update, not a claim that either milestone is complete or that a particular branch/test state has been freshly verified. Existing branch and test notes below are historical snapshots until checked against the current local working trees. Other workstreams remain planning-only unless Tracy selects a specific bounded task. Draft-folder grouping does not authorize batch dispatch or parallel execution.
 
-## Current state — 2026-12-29
+## Current state — 2026-12-31
 
 - EngineV2 unknown-effect correction: `2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md` is completed; commits `8239e5ae` and `c893ef0f` are integrated into GalaxyGame `develop`. Tracy reported the focused spec at **24 examples, 0 failures**. Explicit `{ 'action' => nil }` coverage remains deferred.
-- Demonstrator Rake execution-failure work is on GalaxyGame branch `fix/demonstrator-execution-failure-reporting`. Tracy's 2026-12-29 terminal snapshot reports the local branch is up to date with `origin/fix/demonstrator-execution-failure-reporting`, with no tracked changes and two untracked files: `galaxy_game/integration-tests/test_scenario_exit.rb` and `galaxy_game/integration-tests/test_scenario_fixes.rb`. These files are local only and are not included in the pushed branch.
-- The demonstrator focused spec was reported in the session log as **4 examples, 0 failures** after the mock corrections. This is reported test evidence, not an independent rerun in this status update. The independent review returned **REVISE**: the fourth example exercises a partial-execution-then-exception case, and its inclusion/scope needs an explicit resolution against the task's stated three-outcome contract.
-- The demonstrator change-note correction was started after review, but the log does not establish that the final corrected local note was copied into `docs/changes/`, committed, and pushed. Treat change-note final state as unverified. No fresh full RSpec suite result after the final branch changes is established.
-- Do not treat the demonstrator branch as ready to merge into `develop`. First reconcile the reviewer’s scope objection and verify the final task/spec/implementation/change-note state. Do not assume the two untracked integration-test files belong in this change without inspecting them.
-- EngineV2 aggregate task results remains a draft candidate; its empty-plan outcome still requires existing-contract evidence or an owner decision before promotion.
+- **Demonstrator Rake honest-exit fix:** implementation, four-example spec, and corrected `docs/changes/` note are present on GalaxyGame `develop`; their contents match feature branch `fix/demonstrator-execution-failure-reporting` at `a6be2f6`. Task is in `tasks/completed/2026-12/`. Tracy reported the focused spec at **4 examples, 0 failures** and the full suite on `develop` at **5,099 examples, 0 failures, 56 pending** (before docs-only commit `55676d53`). No PR/rebase or further dispatch is needed for this fix.
+- The fourth test (exception after one successful task) is explicitly required by the task's Step 2; it verifies truthful failure reporting after partial execution, not individual failure counting. Step 4 requires the focused spec; the later full-suite run was additional integration evidence. The earlier 5,076/4/56 run at `b383b4ad` predates the separate four-failure repair (`61abb207` → `fb1ce327`).
+- The two untracked files `galaxy_game/integration-tests/test_scenario_exit.rb` and `test_scenario_fixes.rb` remain separate and were not included in the fix.
+- The separate `fix/missions-v2-phase-ref-and-v2-suffix` branch at `46d5c221` already contains the honest-exit exception and zero-task handling. Its V2 inventory pre-seeding still uses legacy inline-profile/phase references, and its `KEEP=1` scenario helper can commit even when checks fail. Keep those as separate open review items; do not merge the branch until its remaining parts are tested and confirmed.
+- EngineV2 aggregate task results has been promoted to `tasks/backlog/current/`; the owner decision whether `execute_tasks` remains a separate batch API from Manager-facing `run_next_task` is still open. Do not dispatch until clarified.
 - The Missions V2 authoring-schema report has independent research GO, but the six authoring/compatibility decisions remain open in `NEEDS_REVIEW.md`; the report does not approve the schema or clear the data-first gate.
 
 ## Pickup for 2026-12-25 — Demonstration Rake
