@@ -77,12 +77,6 @@ Do not append dated narrative addenda to an existing entry. Update the concise q
 
 ## Current entries
 
-### 2026-12-31 — Dependabot alert state and security triage
-
-- **Question / blocker:** Tracy reported five Dependabot alerts on the GalaxyGame default branch (three high, two low) in the December 28 review. What is their current state, affected dependency/path, fix availability, and production exposure?
-- **Evidence status:** The count is owner-reported historical information; current live alert state was not available through the repository inspection in this pass. Do not present five as a verified current count.
-- **Next disposition:** Recheck the repository's current Dependabot alerts in an authorized GitHub security view, then triage each alert separately. This is independent of the accepted `fix/factory-before-build` GO and its code follow-ups.
-
 ### HLT Prototype bootstrap → AI Manager handoff — independent architecture review pending
 
 - **Question / blocker:** Does the focused review package establish the smallest truthful path from HLT landing and named-settlement initialization to AI Manager-owned equipment deployment, robot operation, persisted outcomes, and finite Rake exit?
@@ -302,3 +296,11 @@ Do not append dated narrative addenda to an existing entry. Update the concise q
 - **Legacy adapter boundary:** `LegacyPortAdapter` is a compatibility projection for legacy port schemas, not a bus-routing engine or routing-table consumer.
 - **Canonical draft:** [EngineV2 Bus Routing Reconciliation](tasks/backlog/drafts/missions-v2-profile-loading/2026-12-25-HIGH-RESEARCH-ENGINE-V2-BUS-ROUTING-RECONCILIATION.md), updated with the 2027-01-01 source/history recheck. The [AI Manager wiki](https://github.com/trmccormick/galaxyGame/blob/develop/docs/wiki/services/ai_manager.md) now records the same correction.
 - **Next disposition:** independently review the updated draft and identify the smallest evidence-backed follow-up split. Do not create a duplicate task, change the adapter, redesign the bus, or infer resource flow from registration metadata. No tests, Rake tasks, database operations, or source changes were run.
+
+### 2027-01-01 — Dependabot alert state and security triage (refreshed)
+
+- **Verified repository context:** GitHub repository metadata confirms that GalaxyGame's default branch is `main`.
+- **Historical report only:** the December 28 owner report was five Dependabot alerts (three high, two low). This is not a verified current count.
+- **Current access gap:** available repository inspection does not expose the live Dependabot alert records. No current alert list, affected package/path, advisory, installed version, patched version, or production exposure has been verified. Do not infer that the alerts remain open or that they have been fixed.
+- **Next action:** a repository maintainer with GitHub Security access must check **Security → Dependabot alerts** on the default branch and provide the current alert details. Then triage each alert separately, recording severity, dependency and affected path, vulnerable and patched versions, dependency reachability/runtime exposure, and whether an update is safe. Do not update dependencies, branches, or security settings as part of this review.
+- This remains independent of the accepted `fix/factory-before-build` GO and its code follow-ups. No security change or remediation was performed.
