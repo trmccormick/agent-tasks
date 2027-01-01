@@ -66,3 +66,21 @@ The research assignment was completed and its findings are preserved in the date
 **Review gate**: Claude to review findings before any follow-on work is scoped
 
 **Addendum 2026-11-11**: No longer in flight. `2026-08-29-HIGH-ARCHITECTURE-LIVE-GAME-LOOP-REALITY-CHECK.md` is in `tasks/completed/2026-08/` with `status: completed` (VERIFIED 2026-11-11), and its findings are in `summaries/` (`2026-08-30-FINDINGS-...`, `2026-08-30-SYNTHESIS-...`, `2026-08-31-FOLLOWUP-...`, `2026-09-02-...`). The Status line above was not updated at the time. Backend work is also on hold (REPORTED, Tracy, 2026-11-11); nothing further is scoped from this entry. Tracy decides whether to archive it.
+
+---
+
+### 2026-12-29 — Full suite: 4 failures on develop (Tracys-MacBook-Pro)
+
+**What happened**: Full suite on `develop` at `b383b4ad`: 5076 examples, 4 failures, 56 pending.
+
+- `spec/integration/game_loop_integration_spec.rb:138`: `undefined method 'deep_merge' for nil` in `craft_factory.rb:13`, meaning no craft data was found for the default id `crypto_mining_satellite`.
+- `spec/models/blueprint_spec.rb:14`: "Small Fuel Tank" returned only `titanium_alloy` and `electronics`.
+- `spec/services/manufacturing/material_request_system_spec.rb:8` and `spec/services/material_request_service_spec.rb:8`: 2 material requests instead of 4.
+
+**What I already checked**: The merge changed only the demonstrator Rake file, its spec and `docs/changes/`. Not checked: whether these failed before the merge.
+
+**Possible cause (ASSUMPTION)**: local `data/` changes on this laptop (not in git), for example the `fuel_tank_s_mk1` blueprint added 2026-12-23 or renamed satellite files.
+
+**Status**: OPEN
+
+**Addendum 2026-12-31 — resolved:** Commit `61abb207` corrected the stale `crypto_mining_satellite` fallback to `gcc_mining_satellite_mk2` and updated the three affected specs to use `Small Fuel Tank Mk2`, matching the current split blueprint identities. The fix was merged to `develop` as `fb1ce327`. The December 31 closeout reports the full suite at 5,099 examples, 0 failures, 56 pending before a subsequent docs-only commit. The same four failures had been present at both `b383b4ad` and after the EngineV2 change was stashed, so they were independent of those intervening changes. This resolution is based on the checked-in merge diff and the owner's reported test result; no new test run was performed in this review session.
