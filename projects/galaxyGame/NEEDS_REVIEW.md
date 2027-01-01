@@ -23,7 +23,7 @@ Each active item should be short:
 - **Canonical context:** links to the wiki, existing draft/task, or source-backed report.
 - **Next disposition:** the smallest next review or owner decision.
 
-Do not append dated narrative addenda. Update the concise question when its state changes. When the item is resolved, deferred, or fully represented by a canonical draft, move/archive it so this file remains a live queue.
+Do not append dated narrative addenda to an existing entry. Update the concise question when its state changes. When the item is resolved, deferred, or fully represented by a canonical draft, remove it from the active queue. Use a dated archive when the resolution/deferment history or unique context is worth preserving; do not archive stale wording solely for traceability.
 
 ## Maintenance
 
@@ -40,8 +40,8 @@ Do not append dated narrative addenda. Update the concise question when its stat
 - Preserve each source entry's complete text when moving it to an archive. Do not silently delete details or move fragments under another heading.
 - When a legacy entry with a Status line is resolved, update only that Status line with the evidence-backed disposition, then move the complete entry unchanged to the resolved archive. For structured entries, update the next disposition before archiving.
 - Deferred items are not resolved. Preserve their full text and reason in the deferred archive.
-- Context entries may be moved out of the active queue when their current actionable question is represented by a separate consolidated active item or canonical draft; preserve the full original entry in the context archive.
-- A consolidated active item is a new summary, not a rewrite of the old entries. Link its canonical drafts and keep the old source entries intact in the context archive.
+- Context entries may be removed from the active queue when their current actionable question is represented by a separate consolidated active item or canonical draft. Carry forward useful findings, decisions, links, and necessary provenance into the current record; preserve a verbatim copy only when it contains unique evidence or historical context worth retaining.
+- A refreshed active item is a new current summary, not an in-place edit of stale wording. Remove the old active entry and append the refreshed item at the very end of the active queue. Link canonical drafts and carry forward useful information; do not create a verbatim archive copy solely to retain the old wording.
 - Before committing, inspect the diff and verify every removed item has exactly one appropriate disposition: a refreshed active entry, a canonical task/wiki/workstream destination, or a dated archive when the item is resolved or deferred.
 - When investigation produces a refreshed item that still needs later review, remove the stale original from the active queue and append the concise refreshed entry at the very end of the active entries in this file. Never leave the old and new versions active together or place the replacement beside the original. Carry forward useful findings, decisions, links, evidence, and necessary provenance into the refreshed entry or its canonical task/wiki/workstream destination. Do not make a separate archive copy solely to preserve the old wording.
 
