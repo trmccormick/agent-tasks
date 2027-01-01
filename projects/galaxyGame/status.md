@@ -11,7 +11,7 @@
 | `trmccormick/galaxyGame` `main` | `8f3ee8028249e55b5e61d9daf45f85275d043495` | Prior audit baseline |
 | `trmccormick/agent-tasks` `main` | `fb6d2fb6144b9759ec2cecf9a4181c3a855830d9` | Workflow, draft, queue, and archive reconciliation committed directly to main |
 
-This is remote repository inspection, not a local checkout audit. Ignored/local JSON data and untracked files on Tracy's machines were not available. No RSpec, Rake, database, or LLM command was run for this status update. The agent-tasks repository is main-only; the improperly created planning branch remains unmerged and is being reconciled item-by-item. No branch operation is authorized or available here to delete it yet.
+This is remote repository inspection, not a local checkout audit. Ignored/local JSON data and untracked files on Tracy's machines were not available. No RSpec, Rake, database, or LLM command was run for this status update. The agent-tasks repository is main-only; the improperly created planning branch remains unmerged. The owner has authorized its removal after reconciliation, but the available GitHub actions in this session do not expose a branch-delete operation.
 
 ## Current work state
 
