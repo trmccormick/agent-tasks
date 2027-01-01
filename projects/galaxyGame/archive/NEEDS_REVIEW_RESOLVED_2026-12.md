@@ -84,3 +84,41 @@ The research assignment was completed and its findings are preserved in the date
 **Status**: OPEN
 
 **Addendum 2026-12-31 — resolved:** Commit `61abb207` corrected the stale `crypto_mining_satellite` fallback to `gcc_mining_satellite_mk2` and updated the three affected specs to use `Small Fuel Tank Mk2`, matching the current split blueprint identities. The fix was merged to `develop` as `fb1ce327`. The December 31 closeout reports the full suite at 5,099 examples, 0 failures, 56 pending before a subsequent docs-only commit. The same four failures had been present at both `b383b4ad` and after the EngineV2 change was stashed, so they were independent of those intervening changes. This resolution is based on the checked-in merge diff and the owner's reported test result; no new test run was performed in this review session.
+
+---
+
+### 2026-12-29 — Demonstrator rake spec mocking: items collection iteration and inventory state transfer
+
+**What happened**: The spec file for the demonstrator rake task (`spec/lib/tasks/missions_v2_demonstrator_rake_spec.rb`) was created and then significantly iterated to fix mock/double issues. After fixing foundational mocking (celestial bodies, settlements, landers, inventories), the rake execution now reaches line 192 where it attempts to iterate over `heavy_lift.inventory.items` and transfer each item between craft and settlement inventories. All three test examples fail at this point with: `#<Double "items_collection"> received unexpected message :each with (no args)`.
+
+**What I already checked**: 
+- Verified the rake file at lines 136-193 and confirmed the code path: settlement and lander are properly mocked with `.inventory` method; lander also has `.create_inventory!`, `.name`, and `.update!` methods stubbed.
+- The error occurs because `inventory.items` returns a double named "items_collection" that does not support `.each` iteration.
+- All three test examples (failure reporting, no-tasks, success path) hit the same issue at the same location.
+- Database transactions and I/O capture are working correctly.
+- The rake task re-enable in the after block is functioning.
+
+**What needs a second opinion**: The lander's items collection mock needs to:
+1. Be iterable (support `.each`)
+2. Have each item with `.name` and `.amount` properties
+3. Support `.find_or_create_by!` with name and owner parameters on the settlement's items collection
+4. Support `.update!(amount: ...)` on settlement items
+
+The fix requires creating item doubles and mocking the items collection as an array-like collection with the needed methods, rather than a plain double. This should be applied consistently to all three test examples.
+
+**Current status of work**: Three consecutive test run attempts have been made; each iteration has revealed the next layer of required mocking. Full suite shows 5072 examples, 0 failures elsewhere (this spec is 3/3 failures). The work is on the correct path but incomplete.
+
+**Status**: OPEN — final mocking layer needed for items iteration and transfer; no authorization to push incomplete code to main; work is in progress
+
+**Addendum 2026-12-29 — demonstrator branch state and independent review follow-up**
+
+The earlier mocking-failure report above is historical and is superseded by the subsequent session-log evidence: after the mock revisions, Tracy reported the focused demonstrator spec at **4 examples, 0 failures**. Do not continue treating the `items_collection.each` mock error as the current blocker.
+
+- **Current checkout (Tracy's terminal, 2026-12-29):** GalaxyGame is on `fix/demonstrator-execution-failure-reporting`; the local branch is up to date with `origin/fix/demonstrator-execution-failure-reporting`. `git status` reports no tracked changes and exactly these two untracked files: `galaxy_game/integration-tests/test_scenario_exit.rb` and `galaxy_game/integration-tests/test_scenario_fixes.rb`. They are not part of the pushed branch. Do not stage or include them without inspecting their purpose and relevance.
+- **Independent review:** the reviewer returned **REVISE**. The unresolved objection is the fourth spec example, which covers an engine that succeeds once and then raises (partial execution followed by exception). The task's stated contract was limited to three outcomes; the log does not establish an approved scope expansion or a sufficient technical rebuttal. Resolve this against the exact task wording before treating the review as cleared. Default recommendation: keep the task narrow and remove/defer the fourth example unless Tracy explicitly expands the task scope.
+- **Change note:** Claude began correcting the change note and wrote a corrected local file, but the session log does not show that final file being copied back to repository `docs/changes/`, checked against the actual branch, committed, and pushed. Final change-note state is therefore unverified; do not claim it is corrected/published.
+- **Verification boundary:** the reported 4/0 focused result is not evidence of a fresh full RSpec run after the final branch state. No full-suite result is established here. The implementation itself was not independently reverified from the branch in this status refresh.
+
+**Status**: OPEN — focused spec result reported 4/0, but independent review remains REVISE. Resolve the fourth-example scope issue, verify the final change note and exact branch diff, then obtain the required verification before any merge decision. No merge or promotion is implied.
+
+**Resolved 2026-12-29 (late evening)**: The fourth example is required by the task (Step 2 case 1 and the first acceptance criterion); the reviewer withdrew the objection and returned GO on `a6be2f67`. Merged into `develop` as `b383b4ad`. Task moved to `completed/2026-12/`. **Status**: CLOSED.
