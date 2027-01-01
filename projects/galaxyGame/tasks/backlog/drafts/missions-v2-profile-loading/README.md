@@ -94,3 +94,7 @@ If the wiki and a draft disagree, do not treat the draft as an alternate design 
 ## Completion
 
 The package is ready for owner review when schema evidence, owner contract decisions, documentation alignment, the narrow profile-to-plan loader, downstream phase/task loaders, read-only profile-data inventory, and later owner-approved profile-specific corrections remain clearly sequenced; the broad historical loader cannot be mistaken for a dispatchable task; and the separate bus-routing reconciliation remains independent. Nothing is promoted or dispatched by creating or revising this package.
+
+## Separate EngineV2 port compatibility research — 2026-12-31
+
+The [connect_units port compatibility research draft](2026-12-31-HIGH-RESEARCH-ENGINE-V2-CONNECT-UNIT-PORT-COMPATIBILITY.md) traces task-effect port labels against current blueprint port schemas, the legacy adapter, and actual local mission data. It is distinct from bus-registration/routing reconciliation and from the general profile/phase/task inventory. It remains read-only and draft-only; do not add effect handlers or change mission data by assumption.
