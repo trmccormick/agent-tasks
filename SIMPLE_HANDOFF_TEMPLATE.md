@@ -4,7 +4,7 @@
 ⚠️ **CRITICAL**: Do NOT expand this template. Keep exactly this format. All extra information belongs IN the task file, not in the handoff.
 
 ⚠️ **PREREQUISITE**: Task file MUST be in an approved backlog folder with `status: backlog` before using this template. The default is `tasks/backlog/current/`; a documented workstream/phase folder may be used when its README defines the task sequence.  
-If task is in `tasks/backlog/drafts/` with `status: draft`, it is NOT ready for dispatch. The task must first complete the applicable independent review and human approval/final-readiness process in `rules/TASK_REVIEW.md`, then be promoted to `tasks/backlog/current/` by default or the applicable documented workstream/phase folder. The human separately dispatches the approved task.
+If task is in `tasks/backlog/drafts/` with `status: draft`, it is NOT ready for dispatch. The task must first complete the recommended review workflow in `workflows/task-review/REVIEW_WORKFLOW.md` and mandatory human approval/final-readiness gates in `rules/GUARDRAILS.md`, then be promoted to `tasks/backlog/current/` by default or the applicable documented workstream/phase folder. The human separately dispatches the approved task.
 
 Only then use this handoff template.
 
@@ -25,7 +25,7 @@ READ FIRST:
 1) <agent-tasks>/README.md
 2) <agent-tasks>/rules/GUARDRAILS.md
 3) <agent-tasks>/rules/WIKI.md
-4) If you are assigned as a reviewer, read `<agent-tasks>/rules/TASK_REVIEW.md`; if you are assigned to coordinate subagents, read `<agent-tasks>/rules/ORCHESTRATION.md`.
+4) If you are assigned as a reviewer, read `<agent-tasks>/workflows/task-review/REVIEW_WORKFLOW.md`; if you are assigned to coordinate subagents, read `<agent-tasks>/rules/ORCHESTRATION.md`.
 5) Read the task file in full, then move it to active/ and update status to active.
 
 If the task, project guidance, risk, or human handoff requires a pre-implementation synthesis, create it at the specified location and wait at the specified checkpoint. Otherwise proceed within the task's authorization; do not add a universal synthesis gate.
