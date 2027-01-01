@@ -6,7 +6,7 @@ type: feature
 system_domain: PLAYER / PLANETARY VIEW
 mvp_alignment: OTHER
 local_worker_safe: true
-last_updated: 2026-12-30
+last_updated: 2026-12-31
 ---
 
 # Player Planetary view — replace mock display data with controller payload
