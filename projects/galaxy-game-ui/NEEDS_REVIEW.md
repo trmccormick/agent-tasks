@@ -232,7 +232,9 @@ Short, active list of items that need a second opinion or a human decision. Prim
 
 
 **Addendum 2026-12-31 — Sol fixture role and lookup-selection discrepancy:**
-- Main-app `docs/reference/ARCHITECTURE_ANSWERS_FOR_GROK.md` labels `sol-complete.json` as the complete/canonical Sol file and `sol.json` as partial/test ("DO NOT USE"). The current main-app and UI `StarSystemLookupService` implementations nevertheless prefer `sol.json` unconditionally for Sol and describe it as the scaled-down testing version.
-- The UI development Compose mount is read-only and described in the UI wiki as a fixture/testing bridge. The slim file is appropriate as a test fixture there; that does not make it the canonical full dataset or establish it as the production source.
+- Main-app `docs/reference/ARCHITECTURE_ANSWERS_FOR_GROK.md` labels `sol-complete.json` as the complete/canonical Sol file and `sol.json` as partial/test ("DO NOT USE"). Here, complete/canonical means the fuller current dataset relative to the test subset; it does **not** mean final, frozen, or immutable. The owner expects future JSON data/schema changes. The current main-app and UI `StarSystemLookupService` implementations nevertheless prefer `sol.json` unconditionally for Sol and describe it as the scaled-down testing version.
+- The UI development Compose mount is read-only and described in the UI wiki as a fixture/testing bridge. The slim file is appropriate as a test fixture there; `sol-complete.json` is the fuller current reference, but it too may evolve and is not a finalized schema or production contract.
 - Both files' Earth records match for the Planetary fields reviewed, so this discrepancy does not block the current Earth field mapping. It should be reconciled before changing lookup behavior or treating the current preference as a production API contract.
 - No source data, lookup code, UI code, API, fixtures, or tests were changed.
+
+- Owner clarification: future GalaxyGame work is expected to adjust and extend Sol JSON. Keep the distinction between the intentionally slim test subset and the fuller current dataset, but never describe either file or its schema as final/frozen.
