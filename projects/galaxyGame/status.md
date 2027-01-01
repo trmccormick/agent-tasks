@@ -9,11 +9,19 @@
 |---|---|---|
 | `trmccormick/galaxyGame` `develop` | `a1e08b5ffc19f270f052de455bfda414f32fd306` | Last tracked-source audit; not reverified during this reconciliation |
 | `trmccormick/galaxyGame` `main` | `8f3ee8028249e55b5e61d9daf45f85275d043495` | Prior audit baseline |
-| `trmccormick/agent-tasks` `main` | `fb6d2fb6144b9759ec2cecf9a4181c3a855830d9` | Workflow, draft, queue, and archive reconciliation committed directly to main |
+| `trmccormick/agent-tasks` `main` | `05dffd8310f607bd5bcaf415c1673eaa139255e4` | Current workflow/queue preparation guidance; main-only branch state verified |
 
-This is remote repository inspection, not a local checkout audit. Ignored/local JSON data and untracked files on Tracy's machines were not available. No RSpec, Rake, database, or LLM command was run for this status update. The agent-tasks repository is main-only; the improperly created planning branch remains unmerged. The owner has authorized its removal after reconciliation, but the available GitHub actions in this session do not expose a branch-delete operation.
+This is remote repository inspection, not a local checkout audit. Ignored/local JSON data and untracked files on Tracy's machines were not available. No RSpec, Rake, database, or LLM command was run for this status update. The agent-tasks repository is main-only. The branch list was rechecked during this update and contains only `main`; the previously improper planning branch is no longer present.
 
 ## Current work state
+
+### Ongoing review-queue preparation and cleanup
+
+The standing process is an evidence-led, continuing review and preparation workflow—not implementation or dispatch. Start from the oldest outstanding `NEEDS_REVIEW.md` area, trace related implementation evidence, completed and Review tasks, drafts, workstream READMEs, active wiki, frozen `/docs`, and historical findings, then reconcile the connected work together.
+
+When an investigation shows that further refinement is still needed, retire the original active queue entry: preserve its complete text in the appropriate dated context/history archive, remove it from the active list, and append a concise refreshed entry at the very end of `NEEDS_REVIEW.md`. The replacement records updated understanding, canonical links, and the exact remaining review/refinement/decision/evidence needed. Do not leave both versions active or place the replacement beside the original.
+
+Review and refine every affected existing Review task and draft toward a simple, bounded, implementable task that Qwen can execute without guessing. Specify objective, scope, expected behavior, relevant locations, observable acceptance criteria, and verification; backend tasks should generally have RSpec-based acceptance coverage. If requirements cannot yet be settled, record the precise blocker in the refreshed review entry rather than inventing requirements. Update the appropriate wiki, grouped draft, workstream README, and this status snapshot alongside the investigation. This is preparation only: no implementation, test execution, promotion, or dispatch is authorized by this workflow.
 
 ### Completed records
 
@@ -95,7 +103,7 @@ Current review areas include:
 - Shared review-workflow documentation and the GalaxyGame review-queue cleanup workflow are now directly on agent-tasks main. Twelve focused read-only research drafts, their workstream READMEs, and a project-tracking reconciliation draft have also been recreated on main after checking current-main paths and scope overlap.
 - The two 2026-12-31 main-only entries (local-subagent model selection and Sol JSON source selection) remain active and were not dropped during reconciliation.
 - The existing 2027-01-02 session prompt was preserved as a draft under `prompts/chatgpt-free-web/` and updated for the main-only rule and current workflow paths. The 2027-01-01 handoff was not transferred; no new handoff will be created until actual end-of-day closeout.
-- The improper branch remains present and unmerged. All reconciliation writes have been made directly to main; no force-update or branch deletion has occurred. No task has been promoted or dispatched.
+- The previously improper planning branch has been deleted; a fresh branch-list check confirms `main` is the only branch. All current workflow/queue guidance updates were committed directly to `main`. No task has been promoted or dispatched.
 
 ## Tracking rules
 
