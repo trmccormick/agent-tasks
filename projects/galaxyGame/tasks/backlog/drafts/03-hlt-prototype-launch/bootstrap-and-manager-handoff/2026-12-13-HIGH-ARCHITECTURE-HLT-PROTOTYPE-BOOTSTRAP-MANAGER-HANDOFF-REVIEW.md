@@ -74,6 +74,19 @@ This is an initial static source check, not completion of the full architecture 
 
 No Rake, RSpec, database, deployment, robot operation, or communications path was run. These findings identify current gaps; they do not change owner intent or authorize implementation.
 
+
+### UI port and API responsibility boundary — 2027-01-01
+
+The frontend views are progressively moving to the separate `galaxy-game-ui` repository. This review is about backend/runtime ownership and authoritative state, not the future location or implementation of views:
+
+- `galaxy-game-ui` owns frontend routes/views, JavaScript renderers, presentation, navigation, interactions, and data/API adapters.
+- Main `galaxyGame` owns authoritative game/domain data, simulation, backend services, API endpoints/contracts, and asset generation/delivery.
+- At UI `main` `38418376ce2085c7c1855a0e18baabf4d80854ad`, Planetary is still backed by hardcoded mock data; Space combines sourced system JSON with fixture craft and operation data. These are prototype presentation paths, not live HLT state.
+- At GalaxyGame `develop` `0f6a08522bc7c14525a9e5c4a3a72a50fc1de8bb`, the tracked API route surface includes `/api/assets/*path` for assets; no HLT operational-state, communication, report, robot, or Manager-decision API resources were found in `galaxy_game/config/routes.rb`.
+- The separate [Space Operations live API and spatial-data readiness review](https://github.com/trmccormick/agent-tasks/blob/main/projects/galaxy-game-ui/tasks/hold_for_review/2026-12-12-HIGH-SPACE-OPERATIONS-LIVE-API-AND-SPATIAL-DATA-READINESS.md) owns the cross-repository field-to-source map, minimal read-only API proposal, and fixture-to-live UI adapter plan. Do not duplicate its endpoint-design work here.
+
+For this HLT review, identify the actual domain records, runtime producers, persisted outcomes, and communications lifecycle that the main app would need to expose. Do not design frontend views, treat current main-app HTML routes as the future UI, invent an API schema, or assume the API already exists. Keep API contract coordination as a separate downstream integration responsibility.
+
 ## Investigation
 
 ### A. Verify the takeover point and responsibility boundary
