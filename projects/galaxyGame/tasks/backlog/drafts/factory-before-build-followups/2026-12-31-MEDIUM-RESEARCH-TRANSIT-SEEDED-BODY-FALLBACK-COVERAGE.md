@@ -30,6 +30,18 @@ Baseline source snapshot: GalaxyGame `develop` at `a1e08b5ffc19f270f052de455bfda
 - The seeded `EARTH-01` → `VENUS-01` example checks the returned 146-day window but does not assert whether the dynamic or fallback path was used.
 - The December 28 follow-up reports that the seeded Earth/Venus records take the fallback path. This must be verified against the exact data loaded by the current test setup; local/ignored JSON may affect the result.
 
+## Current source and test-setup recheck — 2027-01-01
+
+GalaxyGame `develop` at `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b`:
+
+- `Mission::TransitEngine` (blob `6587747d2d84d8b4b1aff3c60ca8a4a259ab73a3`) reads each body's persisted `orbital_elements` JSONB. If either endpoint has no usable orbital data, or the dynamic duration is invalid, it uses the fallback transfer-window calculation.
+- The Earth-to-Venus example in `transit_engine_spec.rb` (blob `383c4415c93c6133b338dc9c6ba31f5d238efa08`) looks up existing `EARTH-01` and `VENUS-01` rows and expects a 146-day window; it does not create those rows in that example or assert whether the dynamic or fallback branch produced the result. Other examples in the same spec create synthetic planets with explicit orbital elements and separately exercise missing-data fallback.
+- `spec/rails_helper.rb` (blob `d39947a8279e29423d9671c785ac31c0a1aef156`) does not load seeds. `db/seeds.rb` (blob `08d653806d0ba12a22901365940497eb963ddc10`) requests `sol-complete` through `SystemBuilderService`, but that does not prove how the test database used by this spec was populated. The actual source/provenance of the pre-existing Earth/Venus rows remains unknown.
+- Keep the Sol dataset distinction explicit: `sol.json` is a deliberately slim setup/testing convenience; `sol-complete.json` is the fuller dataset and is requested by the normal seed script. Neither fact establishes that this particular RSpec example loads one or the other. Do not infer a production data-selection policy from the test fixture.
+- The task therefore needs a Git-aware trace of test DB setup and row provenance before attributing the 146-day result to a particular orbital dataset. Do not modify the fallback or assert the example is exercising the dynamic path based on its expected value alone.
+
+No RSpec, Rake, database, seed, or simulation operation was run. This is a source/test-setup inspection only.
+
 ## Required investigation
 
 1. Inspect the exact test database setup, seed loader, and `sol-complete` data source used by the focused spec. Establish whether the body records and orbital elements are tracked, generated, or local-only.
