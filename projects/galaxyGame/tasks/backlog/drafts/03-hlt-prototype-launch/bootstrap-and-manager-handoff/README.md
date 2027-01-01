@@ -25,6 +25,20 @@ The HLT Prototype remains one integrated but deliberately limited demonstrator:
 
 The precise relationship between `AIManager::Manager`, `TaskExecutionEngineV2`, mission profiles/tasks, the simulation runtime, and the communications path is the central subject of review—not a settled design.
 
+## Current source recheck — 2027-01-01
+
+**Primary source baseline:** GalaxyGame `develop` at `0f6a08522bc7c14525a9e5c4a3a72a50fc1de8bb`. The review task's former preferred `upgrade/rails-8.2` branch is stale: it is 140 commits behind `develop` with zero commits ahead. Use current `develop` as the primary source baseline; use another branch only as an explicitly identified comparison.
+
+- `hlt_prototype_bootstrap.rake` is still a scaffold. Its Cape lookup/check is real, but HLT creation, manifest loading, satellite release, flight/landing transitions, named settlement creation, cargo transfer, V2 deployment, and Manager handoff remain `BUILD:` placeholders or commented examples. It does not yet establish the finite bootstrap or invoke Manager.
+- `AIManager::Manager` has an instance `advance_time` cycle and constructs `StrategySelector`, but current tracked-code search finds no production `AIManager::Manager.new` or `advance_time` caller. The class method `fulfill_material_request` has a production caller, but it does not instantiate or tick Manager.
+- `StrategySelector#execute_via_task_engine` can construct `TaskExecutionEngineV2` for resource acquisition. This is a partial internal capability, not proof of a production Manager runtime or a complete HLT equipment-deployment/robot-operation path. No production call chain from Manager to HLT surface deployment and robot task execution was established.
+- `AIManager::OperationalManager` is a separate older service, with tracked construction references in Rake/docs rather than a verified production runtime. Do not conflate it with `AIManager::Manager`.
+- `LocationOperationsCoordinatorJob` and `LocationOperationsJob` form a separate Sidekiq operations path; they do not call `AIManager::Manager#advance_time`. A production scheduling/initial-enqueue path was not established in the tracked source search.
+- The finite HLT bootstrap Rake, the older `missions_v2:demonstrator` Rake, V2 task execution, Manager decisions, and the Sidekiq location-operation path are distinct. Do not infer one path's behavior from another.
+- The current HLT wiki requires an observable post-landing Manager feedback loop: reports, decisions, assignments, robot execution, and persisted outcomes. Current source does not establish that end-to-end loop.
+
+This is a static source/caller recheck only. No Rake, tests, database, deployment, robot operation, or communications path was run. The source findings identify missing bridges; they do not change owner intent or authorize implementation.
+
 ### Shared Mission V2 task capability — player and AI Manager
 
 The owner-confirmed intent is that `missions/tasks_v2` is a reusable, world-agnostic task library for the game, available to **both players and the AI Manager**. It is not a Manager-only executor and not a set of Luna-specific scripts. A task definition describes a supported operation and its requirements/effects without embedding the identity of its caller.
