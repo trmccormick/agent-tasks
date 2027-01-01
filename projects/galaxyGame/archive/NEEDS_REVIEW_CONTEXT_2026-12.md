@@ -1,4 +1,4 @@
-# NEEDS_REVIEW — consolidated historical context (December 2026–January 2027)
+# NEEDS_REVIEW — historical context archive (through 2027-01-01)
 
 The entries below preserve complete current-main source text for items moved out of the active queue because their actionable questions are now represented by consolidated active entries or canonical workstream drafts. Archiving as context is not resolution. Use the current active item and workstream README for the next step.
 
