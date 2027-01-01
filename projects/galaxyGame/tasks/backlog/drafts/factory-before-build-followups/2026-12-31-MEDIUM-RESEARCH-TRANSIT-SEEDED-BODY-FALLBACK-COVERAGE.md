@@ -7,7 +7,7 @@ type: research
 system_domain: LOGISTICS
 mvp_alignment: OTHER
 local_worker_safe: true
-last_updated: 2026-12-31
+last_updated: 2027-01-01
 ---
 
 # Research seeded Earth/Venus transit fallback behavior and coverage
@@ -18,9 +18,11 @@ last_updated: 2026-12-31
 
 Establish whether the seeded `EARTH-01` and `VENUS-01` records used by `spec/services/mission/transit_engine_spec.rb` actually take the fallback path because orbital data is absent, and determine the smallest focused coverage needed to distinguish that path from the dynamic calculation.
 
-## Current source evidence
+The F-03 synthetic dynamic-path assertion was closed by commit `5a0d04b6d84d17826655886c60cbaad509d05a40`, whose diff changes only `transit_engine_spec.rb`. Do not reopen or modify F-03; this brief is limited to seeded Earth/Venus path selection.
 
-GalaxyGame `develop` at `a1e08b5ffc19f270f052de455bfda414f32fd306`:
+## Baseline source evidence (2026-12-31 snapshot)
+
+Baseline source snapshot: GalaxyGame `develop` at `a1e08b5ffc19f270f052de455bfda414f32fd306`: Reconfirm the source revision before any future research; these observations are not a claim about later `develop` heads.
 
 - `Mission::TransitEngine.orbital_data` returns nil when the body cannot be found or its `orbital_elements` are nil/empty.
 - `calculate_transfer_window` uses `fallback_transfer_window` when either endpoint lacks orbital data or dynamic transit duration is zero.
@@ -58,6 +60,6 @@ Save a dated report under `projects/galaxyGame/summaries/` with exact checkout/r
 
 ## Dependencies
 
-Read the December 28 transit-fallback follow-up and `docs/architecture/transit_engine_contract.md` before starting.
+Read the December 28 transit-fallback follow-up in `projects/galaxyGame/archive/NEEDS_REVIEW_CONTEXT_2026-12.md` and `docs/architecture/transit_engine_contract.md` before starting. Preserve the accepted F-03 dynamic-path closure.
 
 This draft does not authorize test changes or implementation.
