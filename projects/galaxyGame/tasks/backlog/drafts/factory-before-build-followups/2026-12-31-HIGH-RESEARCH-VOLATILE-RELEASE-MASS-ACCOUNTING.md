@@ -30,6 +30,19 @@ Baseline source snapshot: GalaxyGame `develop` at `a1e08b5ffc19f270f052de455bfda
 
 These are source observations, not a runtime reproduction or a complete physics/accounting diagnosis.
 
+## Current source recheck — 2027-01-01
+
+GalaxyGame `develop` at `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b`:
+
+- `Geosphere#calculate_volatile_release` (blob `198c16afc3dde2db36e99c93faaefedf268e7a56`) subtracts released quantities from `stored_volatiles`, saves the geosphere, and returns released amounts.
+- `VolatilePhaseTransitionService#add_to_atmosphere` (blob `8eed10136d7651094714ac13e6c10b09d14c2333`) converts released amounts to percentages and updates/creates gas rows with `percentage` only. It does not set gas `mass`, recalculate `total_atmospheric_mass`, or call `update_pressure_from_mass!`.
+- `freeze_from_atmosphere` also changes percentages and moves a calculated frozen mass back to the geosphere; it does not update the gas rows' `mass`, total atmospheric mass, or pressure. It must be included in the conservation trace.
+- `AtmosphereConcern` (blob `705897b6c36062bf309961de4d9e5dc4237e183d`) has mixed pressure conversions: `calculate_pressure` returns atmospheres, `calculate_atmospheric_mass_for_volume` multiplies by 1000 as if the input is kPa, and `pressure_in_atm` divides by 101.325 as if stored pressure is kPa. The volatile service multiplies stored pressure by 101325 as if it is atm.
+- The `atmospheres.pressure` schema field is a float with no unit metadata. The active [Atmosphere Gas Inventories and Evolution](https://github.com/trmccormick/galaxyGame/blob/develop/docs/wiki/technical/atmosphere_gas_inventories_and_evolution.md) page already records that the code paths do not establish one globally enforced pressure unit. Do not choose a canonical unit from one helper or from `known_pressure` alone.
+- The focused service spec (blob `2af5501d8b86d7060e48be89d5aaf3479d04d38c`) checks percentage normalization only; it does not assert mass conservation, gas mass, total mass, pressure, or release/freeze round-trip invariants.
+
+No test, Rake task, simulation, database, or data operation was run. This is a current-source confirmation of the existing gap, not a physics/accounting conclusion.
+
 ## Required investigation
 
 1. Read the active wiki pages for geosphere volatile reservoirs, atmosphere state, and simulation ordering. Establish owner-approved meanings and units for stored volatile mass, gas mass, total atmospheric mass, pressure, and percentages.
