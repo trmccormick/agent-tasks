@@ -74,7 +74,7 @@ Add one row per review session. Evidence labels: VERIFIED (checked against the r
 
 Planning, orchestration, implementation, research, and review are responsibilities—not permanent model identities. Assign each responsibility to an agent that has the required capability, access, context, independence, and authorization in the current session.
 
-Historical notes below this section may describe past model/runtime pairings. They are evidence of prior use only, not current defaults or capability guarantees. Confirm actual tools and access before assigning work. For bounded delegation, follow `rules/ORCHESTRATION.md`; for independent review, follow `rules/TASK_REVIEW.md`.
+Historical notes below this section may describe past model/runtime pairings. They are evidence of prior use only, not current defaults or capability guarantees. Confirm actual tools and access before assigning work. For bounded delegation, follow `rules/ORCHESTRATION.md`; for independent review, consult the recommended process in `workflows/task-review/REVIEW_WORKFLOW.md`.
 
 ---
 
