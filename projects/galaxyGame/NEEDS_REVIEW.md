@@ -43,6 +43,7 @@ Do not append dated narrative addenda. Update the concise question when its stat
 - Context entries may be moved out of the active queue when their current actionable question is represented by a separate consolidated active item or canonical draft; preserve the full original entry in the context archive.
 - A consolidated active item is a new summary, not a rewrite of the old entries. Link its canonical drafts and keep the old source entries intact in the context archive.
 - Before committing, inspect the diff and verify every removed item has exactly one canonical archive or replacement destination.
+- When investigation produces a refreshed item that still needs later review, remove the original entry from the active queue, preserve its complete text in the appropriate dated context/history archive, and append the concise refreshed entry at the very end of the active entries in this file. Never leave the old and new versions active together or place the replacement beside the original.
 
 ---
 
