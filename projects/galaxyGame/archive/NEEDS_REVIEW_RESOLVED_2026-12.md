@@ -1,6 +1,6 @@
 # NEEDS_REVIEW — resolved entries archived through 2027-01-01
 
-Moved out of `projects/galaxyGame/NEEDS_REVIEW.md`. Text is unchanged. The entry below was a candidate-selection note; its Status line still reads OPEN as written. It is resolved: the Atmosphere dust task was selected, fixed and closed on 2026-12-20 (`tasks/completed/2026-12/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md`); remaining dust follow-ups are in the NEEDS_REVIEW entry "Atmosphere dust follow-ups".
+Moved out of `projects/galaxyGame/NEEDS_REVIEW.md` after evidence-backed resolution or supersession. Original entry details are preserved; Status lines identify the recorded disposition. The Atmosphere dust candidate-selection note is resolved: the task was selected, fixed and closed on 2026-12-20 (`tasks/completed/2026-12/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md`); remaining dust follow-ups remain active in NEEDS_REVIEW. The historical Full-suite failure is resolved by the recorded fix and later owner-reported 5,099 examples / 0 failures / 56 pending result. Admin Celestial Body View was superseded after the recorded rendering correction; any new lifecycle or polling concerns require a separate current-code review.
 
 ---
 
