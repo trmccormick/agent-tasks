@@ -7,7 +7,7 @@ type: research
 system_domain: GAME_DATA_GENERATION
 mvp_alignment: Future data-preparation capability; not a gameplay prerequisite
 local_worker_safe: true
-last_updated: 2026-12-31
+last_updated: 2027-01-01
 ---
 
 # Audit GameDataGenerator history and current state
@@ -35,6 +35,7 @@ Independently review the completed current-state audit of GameDataGenerator and 
 - Related report: [Potential game-data generation domains](../../../../summaries/2026-12-31-POTENTIAL-GAME-DATA-GENERATION-DOMAINS.md)
 - Primary source revision: GalaxyGame `main` at `8f3ee8028249e55b5e61d9daf45f85275d043495`.
 - Follow-up current-source cross-check: GalaxyGame `develop` at `a1e08b5ffc19f270f052de455bfda414f32fd306`.
+- **2027-01-01 current-source cross-check:** GalaxyGame `develop` at `84fe0c82628d963430d810aa1b077e792cdc25dd`. The current generator still has the parsed-object/JSON-text boundary inconsistency; `AIManager::Manager` constructs the generator and passes it into `LlmPlannerService` for initial construction, but current tracked-source search found no production Manager constructor or tick caller. The top-level and `Generators::MaterialGeneratorService` classes remain distinct. The existing generator spec stubs a JSON string and does not exercise the real extraction-to-persistence path. No runtime/provider/test execution was performed.
 - The audit used GitHub source/history inspection only. It did not inspect local ignored runtime JSON/templates, run RSpec, invoke Ollama, or modify source, tests, data, wiki, or task lifecycle state.
 - The source-level response-type mismatch is not runtime-reproduced. The Manager production call path is not established.
 
