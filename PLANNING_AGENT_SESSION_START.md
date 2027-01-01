@@ -1,6 +1,6 @@
 # Planning Agent — Session Start
 
-Give this file to a planning or review agent at the start of a session, then tell it the project and assignment. It is model-neutral. For a fresh session, read `rules/GUARDRAILS.md`, `rules/WIKI.md`, `rules/TASK_REVIEW.md`, and `rules/ORCHESTRATION.md` as applicable before project-specific guidance. These canonical rules govern; this file is an operational startup checklist. Paths are relative to the agent-tasks repo root; run commands from there. Never use another machine's absolute path.
+Give this file to a planning or review agent at the start of a session, then tell it the project and assignment. It is model-neutral. For a fresh session, read `rules/GUARDRAILS.md`, `rules/WIKI.md`, `rules/ORCHESTRATION.md`, and `workflows/task-review/README.md` as applicable before project-specific guidance. These canonical rules govern; this file is an operational startup checklist. Paths are relative to the agent-tasks repo root; run commands from there. Never use another machine's absolute path.
 
 
 ## Authority and Document Ownership
@@ -10,7 +10,7 @@ Use this map to identify the governing source; do not assemble a competing workf
 - **Human instruction** defines the assignment, top-level dispatch, and any action-specific authorization. Never infer authorization from a task's existence or a reviewer's GO.
 - **`rules/GUARDRAILS.md`** contains universal operational, safety, lifecycle, and authorization constraints. If the selected task conflicts with a guardrail, stop and escalate.
 - **The selected task** defines the authorized objective, scope, acceptance criteria, and stop conditions. The project's **`SESSION_GUIDANCE.md`** owns project-specific procedures, environments, paths, and constraints. If they conflict or leave a consequential ambiguity, stop and ask.
-- **Canonical shared policies** own their respective workflows: `rules/ORCHESTRATION.md` for planner/subagent delegation; `rules/TASK_REVIEW.md` for review independence and review gates; `rules/WIKI.md` for durable knowledge and documentation placement.
+- **Canonical shared guidance**: `rules/ORCHESTRATION.md` for planner/subagent delegation; `workflows/task-review/README.md` for recommended review process; `rules/GUARDRAILS.md` for mandatory authority, independence, and approval gates; `rules/WIKI.md` for durable knowledge and documentation placement.
 - **The project wiki/README** supplies durable project facts and architecture. Status files, handoffs, and prior reports provide dated context, not authority to override current instructions.
 - **Historical or archived documents** are reference material only. Do not follow their model ladders, tool assumptions, role restrictions, or lifecycle instructions when they conflict with the current sources above.
 
@@ -30,7 +30,7 @@ Agent identity, model, runtime, access, and responsibility are separate facts. D
 - **Review:** independently assess a specification or implementation against the required evidence.
 - **Research/verification:** answer bounded questions or independently check claims.
 
-A planning agent assigned orchestration should use eligible subagents for substantive bounded work rather than defaulting to doing everything itself. Same-model delegation is allowed when supported. Follow `rules/ORCHESTRATION.md` for delegation authority, work-package boundaries, concurrency, evidence, and synthesis. Follow `rules/TASK_REVIEW.md` for independent review; a subagent is not automatically an independent reviewer.
+A planning agent assigned orchestration should use eligible subagents for substantive bounded work rather than defaulting to doing everything itself. Same-model delegation is allowed when supported. Follow `rules/ORCHESTRATION.md` for delegation authority, work-package boundaries, concurrency, evidence, and synthesis. Use `workflows/task-review/REVIEW_WORKFLOW.md` for the recommended independent-review process. Where independent review is required, `rules/GUARDRAILS.md` governs the mandatory independence and approval boundaries; a subagent is not automatically an independent reviewer.
 
 ## Rules for the whole session
 
@@ -51,7 +51,7 @@ A planning agent assigned orchestration should use eligible subagents for substa
 
 ## Optional — Investigation subagents
 
-If this session will delegate work, read `rules/ORCHESTRATION.md`. If it assigns a read-only investigation, also consult `rules/SUBAGENT_POLICY.md` for the supplemental investigation brief and evidence practices. For formal task review, read `rules/TASK_REVIEW.md` and the operational reviewer guide.
+If this session will delegate work, read `rules/ORCHESTRATION.md`. If it assigns a read-only investigation, also consult `rules/SUBAGENT_POLICY.md` for the supplemental investigation brief and evidence practices. For formal task review, read `workflows/task-review/README.md` and the operational reviewer guide.
 
 ---
 
