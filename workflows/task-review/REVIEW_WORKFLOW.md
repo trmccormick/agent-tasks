@@ -46,7 +46,7 @@ Repository visibility is a property of the individual application repository, no
 
 - **Local Haiku and Qwen:** eligible for Git-aware review when the repository is present in the local checkout and the assigned agent can inspect it. This includes private repositories; local availability must still be confirmed.
 - **Claude, Grok, and ChatGPT:** eligible when the specific repository is public and accessible to that session, or when the session has authorized access to a private repository. Do not claim Git-aware review from a URL or supplied files alone.
-- **Any reviewer:** must be independent of the task creator and must identify the exact repository, branch/commit, and working-tree state or other evidence boundary inspected.
+- **Reviewer evidence boundary:** identify the exact repository, branch/commit, and working-tree state or other evidence boundary inspected. Where the task requires independent review, apply the mandatory independence boundary in `rules/GUARDRAILS.md`; a separate invocation alone does not establish independence.
 
 If no independent reviewer can access the repository, use a local eligible reviewer or explicitly record that repository-aware verification remains outstanding. Do not treat attachment-only review as a substitute.
 
