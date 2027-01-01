@@ -1,4 +1,4 @@
-# NEEDS_REVIEW — resolved entries archived 2026-12-20
+# NEEDS_REVIEW — resolved entries archived through 2027-01-01
 
 Moved out of `projects/galaxyGame/NEEDS_REVIEW.md`. Text is unchanged. The entry below was a candidate-selection note; its Status line still reads OPEN as written. It is resolved: the Atmosphere dust task was selected, fixed and closed on 2026-12-20 (`tasks/completed/2026-12/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md`); remaining dust follow-ups are in the NEEDS_REVIEW entry "Atmosphere dust follow-ups".
 
@@ -122,3 +122,11 @@ The earlier mocking-failure report above is historical and is superseded by the 
 **Status**: OPEN — focused spec result reported 4/0, but independent review remains REVISE. Resolve the fourth-example scope issue, verify the final change note and exact branch diff, then obtain the required verification before any merge decision. No merge or promotion is implied.
 
 **Resolved 2026-12-29 (late evening)**: The fourth example is required by the task (Step 2 case 1 and the first acceptance criterion); the reviewer withdrew the objection and returned GO on `a6be2f67`. Merged into `develop` as `b383b4ad`. Task moved to `completed/2026-12/`. **Status**: CLOSED.
+
+---
+
+### 2026-11-15 — Admin Celestial Body View Turbo lifecycle follow-up
+**What happened**: The draft task `2026-11-15-HIGH-BUG-FIX-ADMIN-PLANETARY-MONITOR-TURBO-LIFECYCLE` was superseded after the initial black-canvas rendering issue was corrected. The misplaced early `return` in `renderTerrainMap` was removed; commit `fe85220fe97f900eecdaa30c71612799f9074570` records that exact change. A separate commit, `7b7ff9fd0a64706950a32cd8f13b0b77a047a974`, removes the one-time `turbo:load` listener and schedules rendering directly after initialization. The draft was never dispatched for implementation.
+**What I already checked**: Read both commit messages and diffs in `trmccormick/galaxyGame`. The first diff removes the early return that skipped the terrain pixel loop for bodies without a biosphere. The second diff changes initialization scheduling. The initial rendering defect is therefore addressed by code present on the repository's main history.
+**What needs a second opinion**: Do a focused current-code/runtime review before creating any new task. Specifically verify: (1) whether the polling interval is reliably stopped/restarted across Turbo visits and cache/restore events (including `turbo:before-cache` / `turbo:before-render` as appropriate); (2) whether an in-flight `sphere_data` response from the previous body can update the newly visited page after navigation; (3) whether module-level body identity or initialization state can leak across repeated visits/back-forward navigation; and (4) whether the current body identity and sidebar data remain correct across Earth/Mars/Venus/Titan/Eden navigation. Do not assume these concerns are defects until verified. Keep this separate from terrain pixel rendering, Venus normalization, and the Rails 8 UI prototype.
+**Status**: RESOLVED / SUPERSEDED (2026-11-15) — the rendering issue was corrected in the recorded commits; the original draft was superseded and must not be dispatched.
