@@ -80,7 +80,7 @@ Fill in:
 
 ### Review & Compliance
 
-**Canonical review policy:** `../rules/TASK_REVIEW.md` defines review stages, reviewer independence, evidence, finding reconciliation, and final readiness/promotion authority.
+**Task-review workflow:** `../workflows/task-review/README.md` describes the recommended review stages, reviewer selection, evidence responsibilities, and final-readiness handoffs.
 
 **Final readiness and promotion:** `../docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md` — the single reusable handoff for the designated final checker after independent reviews and the human's final review. Fill in the exact draft task path, approved destination (normally the project's `tasks/backlog/current/`), and project checkout. Sending the completed prompt is authorization to complete the final check and promote on PASS; no second approval is required. The checker completes verified readiness boxes from existing evidence; unchecked boxes alone are not blockers.
 
@@ -108,7 +108,7 @@ Before dispatch:
 
 ## Workflow
 
-**Task lifecycle (all projects):** draft in the project's documented drafts location → independent specification/repository-aware review as required by `rules/TASK_REVIEW.md` → task revision and finding reconciliation → human final review → explicit final-pass handoff → final checker readiness verification and promotion to approved backlog on PASS → separate human dispatch to implementation. Project-specific reviewer lineup/order and task paths come from the project's `SESSION_GUIDANCE.md`. Promotion never dispatches implementation.
+**Task lifecycle (all projects):** draft in the project's documented drafts location → independent specification/repository-aware review as described in `workflows/task-review/REVIEW_WORKFLOW.md` → task revision and finding reconciliation → human final review → explicit final-pass handoff → final checker readiness verification and promotion to approved backlog on PASS → separate human dispatch to implementation. Project-specific reviewer lineup/order and task paths come from the project's `SESSION_GUIDANCE.md`. Promotion never dispatches implementation.
 
 ---
 
