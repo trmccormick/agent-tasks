@@ -59,7 +59,9 @@ The preferred testing fixture `sol.json` therefore directly confirms the followi
 
 **Runtime caveat:** the supplied `sol.json` is the preferred file according to the current lookup implementation, and its Earth record now clears the fixture-level static-field inspection gate. However, the actual configured JSON root, mounted file contents, and runtime-selected source have not been verified in the running UI environment. Keep that runtime check separate from the fixture comparison.
 
-This comparison removes the need to block candidate static Earth field mapping on inspecting a different fixture: the smaller preferred fixture already contains the same reviewed Earth fields. Terrain remains a separate unresolved source. Keep unsupported UI concepts unavailable/mock rather than synthesizing values from adjacent fields.
+This comparison removes the need to block candidate static Earth field mapping on inspecting a different fixture: the smaller testing fixture already contains the same reviewed Earth fields. Terrain remains a separate unresolved source. Keep unsupported UI concepts unavailable/mock rather than synthesizing values from adjacent fields.
+
+**Source-role versus lookup-selection note:** the main-app reference document `docs/reference/ARCHITECTURE_ANSWERS_FOR_GROK.md` labels `sol-complete.json` as the complete/canonical Sol record and `sol.json` as partial/test ("DO NOT USE"). In contrast, the current main-app and UI `StarSystemLookupService` implementations unconditionally prefer `sol.json` for Sol and describe it as the scaled-down testing version. This is a code/documentation selection-policy mismatch, not evidence that the slim fixture is the authoritative complete dataset. The current UI dev Compose mount is explicitly a read-only testing bridge, so using the subset there is consistent with its test role; do not generalize that preference into a production/canonical source rule. No lookup code or source data was changed. Resolve the selection policy in its proper main-app/data integration context before any production API or lookup behavior is changed.
 
 ### Current mock-to-source mismatches — 2026-12-31
 
