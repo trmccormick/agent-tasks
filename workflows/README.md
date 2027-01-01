@@ -5,6 +5,7 @@ This directory contains reusable cross-project workflows and process guidance. T
 ## Workflows
 
 - [Task Review Workflow](task-review/README.md) — recommended review stages, reviewer selection and dispatch sequencing, evidence responsibilities, finding reconciliation, and final-readiness handoffs.
+- [Web Agent Uses and Coordination Workflow — Working Draft](2027-01-01-WEB-AGENT-USES-WORKFLOW-DRAFT.md) — exploratory guidance for coordinating Free Web, Copilot, and local-agent sessions; not yet adopted.
 
 ## Project-specific workflows
 
