@@ -42,21 +42,41 @@ At the start of each session assigned to this workflow:
 
 A fresh chat/session is not an end-of-day closeout. Create one dated handoff and one next-session prompt at actual workday closeout, not merely because context or sessions changed.
 
-## 3. Processing order
+## 3. Processing order and connected investigation
 
-Use this order unless a concrete dependency or owner instruction justifies a documented exception:
+Use oldest-first ordering to choose where to begin, unless a concrete dependency or owner instruction justifies a documented exception:
 
-1. `NEEDS_REVIEW.md` entries, oldest first.
-2. Existing tasks in the Review state/folder, oldest first, including their prior findings and revision history.
-3. Existing draft work that must be refined or indexed to complete the disposition of those entries.
-4. Wiki updates required to preserve durable knowledge discovered during that processing.
-5. README/index and status maintenance needed to make the result discoverable and current.
+1. Start with the oldest outstanding `NEEDS_REVIEW.md` entry.
+2. Trace that area of work across the project, including related queue entries, existing Review tasks (starting with the oldest unprocessed Review task where relevant), completed tasks, canonical drafts, workstream READMEs, wiki pages, frozen `/docs` material, source/implementation evidence, and prior reports or review findings.
+3. Reconstruct the current state and disposition the connected work as a coherent area—not as isolated queue rows.
+4. As the investigation proceeds, update the appropriate durable wiki knowledge, refine or create the right grouped draft proposals, reconcile affected Review tasks and queue entries, and maintain workstream READMEs. These are concurrent parts of the investigation and disposition, not later phases to postpone until every queue entry has been processed.
+5. Continue to the next oldest unresolved queue entry, using the connections and findings already established. Process existing Review tasks oldest first as a standing ordering constraint, while allowing related tasks to be investigated together when that is necessary to understand and settle the work.
+6. Update indexes and status records as needed to make the progressively reconciled result discoverable and current.
 
-Do not jump to newer or more interesting assets while older entries remain unprocessed. A task's age is a sorting aid, not permission to ignore changed dependencies or current evidence.
+Oldest-first determines the starting point and prevents older historical items from being continually bypassed. It does **not** require investigating each entry in isolation or finishing every queue row before touching its related documentation and drafts. Do not jump to newer or more interesting work merely because it is easier. Follow dependencies and cross-links far enough to understand the whole relevant area, and record a traceable disposition for every original entry and affected Review task.
 
-## 4. Evidence-led disposition of each item
+## 4. Queue entries are investigation starting points
 
-For each queue entry or Review task, identify its exact source and task identity. Read the full relevant record and inspect its references before deciding what to do. Separate verified facts, reported claims, owner intent, assumptions, proposals, and unresolved questions.
+A `NEEDS_REVIEW.md` entry points to an area of work or something that needs investigation. It is an entry point into review—not an implementation task, a statement of current project state, or proof that the original concern remains unresolved. The entry alone does not establish whether work is still proposed, already implemented, completed through another task, superseded, or waiting on a decision. Older entries may have been addressed elsewhere and simply need evidence-led verification.
+
+For each starting entry, identify its exact source and trace its references and relationships. Investigate enough of the connected area to reconstruct what happened and what is true now. Depending on the subject, this can include:
+
+- current code, data, assets, configuration, and implementation evidence (audit only within this workflow's standing boundaries);
+- completed tasks and their outcomes;
+- existing tasks in Review, including prior review findings and revision history;
+- backlog tasks and existing drafts, including grouped workstream READMEs;
+- active wiki pages and relevant frozen documentation under GalaxyGame `/docs`;
+- historical reports, test results, review artifacts, and other cited evidence.
+
+Do not assume any one source is complete or authoritative for every question. Distinguish owner-confirmed intent, current documented design, frozen historical material, proposals, implementation evidence, and reported-but-not-reverified findings. Identify disagreements, stale claims, missing evidence, and owner decisions explicitly.
+
+Related queue entries and tasks may need to be investigated together. One queue entry may lead to several deliverables; several entries may converge on one coherent workstream; an entry may already be resolved; or it may require refinement of an existing draft rather than a new one. Do not mechanically create one draft per entry. Consolidate the findings into the smallest coherent set of destinations and proposals that preserves all necessary scope and traceability.
+
+For every original queue entry and affected Review task, record a clear, evidence-based disposition and link it to its canonical destination(s). Once reviewed and processed, it should not need to be revisited unless new evidence, changed implementation, or owner direction materially changes the situation.
+
+## 5. Evidence-led disposition of connected work
+
+After reconstructing the current state, choose and record the appropriate disposition for each queue entry and affected task. Separate verified facts, reported claims, owner intent, assumptions, proposals, and unresolved questions.
 
 Choose and record the appropriate disposition:
 
@@ -72,7 +92,7 @@ Choose and record the appropriate disposition:
 
 Do not mark an item complete merely because a draft exists, a reviewer said GO, or code appears to have changed. Respect the task's actual lifecycle and required review/approval gates.
 
-## 5. Wiki and task separation
+## 6. Wiki and task separation
 
 Use the GalaxyGame wiki for durable knowledge: confirmed design intent, architecture, rationale, stable technical explanations, reusable operational guidance, and clearly labeled unresolved design questions.
 
@@ -82,7 +102,7 @@ Do not put the agent-tasks queue, task paths, review status, or dispatch plans i
 
 Do not convert an unapproved proposal or historical document into current owner intent. When current wiki intent, frozen documentation, draft proposals, and implementation disagree, record the discrepancy and preserve its evidence; do not silently reconcile them.
 
-## 6. Qwen-sized draft proposals
+## 7. Qwen-sized draft proposals
 
 Qwen is a likely implementation agent for the resulting proposals, but assignment is not automatic and agent choice remains subject to actual access, capability, and human direction.
 
@@ -101,7 +121,7 @@ Split work when a task spans independent systems, requires multiple unresolved o
 
 Research-only drafts should likewise define one answerable investigation and its evidence boundary. They must not imply implementation authorization.
 
-## 7. Workstream README maintenance and dispatch recommendations
+## 8. Workstream README maintenance and dispatch recommendations
 
 Every draft grouping that contains related work should have a `README.md` that makes the work discoverable and explains how the proposals relate.
 
@@ -120,9 +140,9 @@ Recommended dispatch priority is a planning recommendation, not authorization. B
 
 Keep README entries concise and link to the full draft. Avoid duplicating the task body or turning the README into another history log.
 
-## 8. Session execution and closeout
+## 9. Session execution and closeout
 
-Work incrementally. For each item processed, update its canonical destination and tracking disposition in the same planning pass where practical, so it does not remain ambiguously open or require the same audit again.
+Work incrementally and converge the project records as you go. For each connected area investigated, update its canonical wiki destination, the appropriate existing or new grouped draft(s), affected Review tasks, queue dispositions, and workstream README in the same planning pass where practical. Do not defer wiki and draft work to a later cleanup phase after the queue has been exhausted. Ensure every original entry remains traceable to its disposition and canonical destination(s), so the same audit is not repeated without new evidence or direction.
 
 Before ending a session:
 
@@ -133,7 +153,7 @@ Before ending a session:
 - summarize processed items, remaining oldest item, evidence limits, and owner decisions still needed;
 - preserve continuity in the normal dated handoff and next-session prompt at actual end-of-day closeout.
 
-## 9. Standing boundaries
+## 10. Standing boundaries
 
 This workflow is planning, audit, documentation, and tracking consolidation. It does not itself authorize:
 
