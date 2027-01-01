@@ -4,10 +4,12 @@
 
 The December 28 merge follow-ups are separate concerns and must not be bundled into a broad regression cleanup.
 
+**Review checkpoint (2027-01-01):** All three research drafts have been independently reviewed for bounded read-only scope. Their source observations are a `develop` snapshot at `a1e08b5ffc19f270f052de455bfda414f32fd306` from December 31, not a claim about later heads; refresh the revision only when each research prompt is separately authorized. The accepted GO and follow-up dispositions are recorded in [December 2026 NEEDS_REVIEW context](../../../../archive/NEEDS_REVIEW_CONTEXT_2026-12.md). F-03 dynamic-path closure is preserved: commit `5a0d04b6d84d17826655886c60cbaad509d05a40` changes only `transit_engine_spec.rb`. F-02 is a focused evidence check feeding the existing [Market Local Production implementation draft](../market-local-production/2026-12-11-MEDIUM-REFACTOR-MARKET-LOCAL-PRODUCTION-CAPABILITY.md), not a second implementation task. No research prompt was dispatched and no tests or application commands were run.
+
 ## Research drafts
 
 1. [F-01 — volatile-release mass/accounting contract](2026-12-31-HIGH-RESEARCH-VOLATILE-RELEASE-MASS-ACCOUNTING.md) — trace stored volatile mass, gas mass, atmospheric total mass, pressure, and unit conventions. The current service updates gas percentages but does not visibly reconcile the other ledgers.
-2. [F-02 — Sabatier landed-input pricing coverage](2026-12-31-MEDIUM-RESEARCH-SABATIER-LANDED-INPUT-COST-COVERAGE.md) — compare the historical removed assertions, current local-production pricing, canonical landed-input-cost intent, and existing specs. Current tests already cover some local-vs-import behavior; the exact missing contract must be established before adding tests.
+2. [F-02 — Sabatier landed-input pricing coverage](2026-12-31-MEDIUM-RESEARCH-SABATIER-LANDED-INPUT-COST-COVERAGE.md) — recover the historical removed assertions and compare them with current pricing policy/specs. This is a read-only evidence brief feeding the existing `market-local-production/` implementation draft, not a second implementation task. Current tests already cover some local-vs-import behavior; establish the exact missing contract before proposing tests.
 3. [Transit fallback — seeded Earth/Venus body coverage](2026-12-31-MEDIUM-RESEARCH-TRANSIT-SEEDED-BODY-FALLBACK-COVERAGE.md) — establish the exact tracked/local seed orbital data and whether seeded records take the fallback path; compare that with synthetic fallback and dynamic-path examples.
 
 ## Sequence and boundaries
