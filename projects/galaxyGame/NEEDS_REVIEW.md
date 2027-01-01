@@ -1915,7 +1915,9 @@ Qwen reported focused results: logistics contract spec 8 examples/0 failures; re
 
 **Status**: OPEN — focused closeout committed locally; branch remains isolated; remaining diagnostics and reviews are deferred. No push, merge, or promotion is authorized by this addendum.
 
+**Addendum 2026-12-31 — full-suite baseline superseded:** The December 24 **5,064 examples / 14 failures / 55 pending** snapshot is no longer the current test baseline. The later `WEB-SESSION-HANDOFF` reports **5,099 examples / 0 failures / 56 pending** on GalaxyGame `develop`, after the separate four-failure repair and after the demonstrator honest-exit fix was integrated. Treat the old failure list as historical diagnostics, not current open test failures. The reported local Qwen commit `a145c95e` still has no matching GitHub commit, so do not claim that exact commit was pushed or merged; the passing develop suite does not establish its provenance.
 
+The volatile-phase mass-conservation review remains an independent design/accounting concern even with passing specs (also cross-referenced by the 2026-12-28 F-01 entry). Sabatier pricing/spec reconciliation is covered by the existing `market-local-production` draft (F-02). TransitEngine remains separately deferred/reviewed. Do not reopen or recreate the old 14-failure backlog from this historical snapshot; use current code/test evidence for any specific remaining concern.
 ### 2026-12-24 — Demonstrator Rake mission-plan task: Perplexity first review
 
 **Source**: Perplexity first independent draft-task review of `tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md` (2026-12-24). Disposition: **REVISE**. This is a task-specification review only; Perplexity did not inspect application code, the local gitignored mission JSON, or the current `SESSION_GUIDANCE.md`. The creator-reported code claims remain unverified by this review.
