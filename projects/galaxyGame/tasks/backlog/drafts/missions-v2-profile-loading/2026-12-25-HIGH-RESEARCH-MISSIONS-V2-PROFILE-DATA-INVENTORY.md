@@ -42,6 +42,7 @@ If any prerequisite is missing, stop before evaluating or changing mission data 
 6. Preserve valid mission intent and all unfinished decisions. In particular, do not change tug capability boundaries, L1/near-LEO depot prerequisites, shipyard assumptions, planetary staging separation, Luna logistics, or blueprint-dependent quantities without explicit owner direction.
 7. Prepare a minimal file-level correction proposal. For each proposed edit, show current path/key/reference, approved expected form, evidence, and why the change is necessary. Do not execute any proposed correction.
 8. Identify which proposed corrections can be independently grouped by mission/profile and which depend on shared reusable task definitions or loader behavior. Recommend small follow-up boundaries without creating tasks.
+9. Inventory any validator scripts or checks used for the in-scope data. Record exact source path, tracked/local status, scan roots, filename filters (including `_DRAFT_bp.json`), JSON/schema checks, cross-file reference checks, and whether they inspect `missions_v2` profiles, plans, phases, manifests, and tasks. If the previously mentioned `check_json.py` or `check_mission_v2.py` cannot be found in the actual checkout, record that rather than assuming the scripts exist.
 
 ## Scope and exclusions
 
@@ -67,6 +68,7 @@ Include:
 - Valid intent and owner decisions deliberately preserved.
 - Shared task reuse/duplication observations.
 - Loader-dependent checks still pending.
+- Validator/tooling inventory, scan-root and filename-filter coverage, and tracked/local status.
 - Suggested small, independent correction task boundaries, without creating tasks.
 
 ## Acceptance criteria
