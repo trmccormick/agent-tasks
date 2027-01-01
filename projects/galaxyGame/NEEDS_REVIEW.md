@@ -2025,7 +2025,7 @@ Reported by Qwen from the work machine's data/; not independently verified:
 
 On fix/factory-before-build, RSpec fixes stay in specs and code; no further data edits. unit_lookup_service_spec.rb:80 currently passes on the work machine only because of the car_300 edit.
 
-
+**Addendum 2026-12-31 — JSON sync cross-check:** The later web-session handoff reports that the 2014 laptop's JSON sync to the Pi share completed (21 new files, 5 replaced, 3 share-only; backup under `galaxy_game_sync/_backups/20261231-223321-Tracys-MacBook-Pro`). That establishes a sync event, not that the specific duplicate-key/truncated files listed above were corrected. The actual affected file contents and a file-by-file sync manifest were not available in the Library or tracked repository during this review. The `car_300` local edit may have been included, but that is not verified. Keep this entry OPEN until those exact files are retrieved and parsed; do not infer success from the aggregate sync counts. The demonstrator Rake honest-exit task is a separate completed code change and does not resolve these data-file findings.
 ### 2026-12-26 — Findings from the demonstrator session (review before drafting tasks)
 
 **Status**: OPEN
