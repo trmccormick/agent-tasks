@@ -139,7 +139,7 @@ Readiness: **blocked by implementation prerequisites and the explicit architectu
 The following work is not covered by a focused draft in the reviewed package. This is an inventory only; no task files are authorized or created here.
 
 - Prerequisite evaluation and task done/completion checks, including the reported `units_connected` and `status_flag` checks.
-- Missing effect handlers: `release_satellite`, `install_module`, `survey_area`, `work_area`, and `set_status_flag`. Each handler needs its own data/evidence review and bounded scope; the list does not approve implementation.
+- Missing or incomplete effect behavior: `release_satellite`, `install_module`, `survey_area`, `work_area`, and `set_status_flag` are identified as missing handlers; `transfer_resource` exists but is currently log-only and returns success without moving inventory. Treat `transfer_resource` as a candidate gap for the existing Luna V2 effect-coverage investigation, not as a proven selected-task requirement or an approved implementation. Each confirmed effect needs its own data/evidence review and bounded scope; this inventory does not approve implementation.
 - One-task-at-a-time AI Manager execution with pause, failure-reason reporting, and retry of the same task. This is distinct from merely aggregating a batch result.
 
 ## Related but separate work — do not merge into the three groups
