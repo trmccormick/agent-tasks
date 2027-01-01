@@ -46,6 +46,23 @@ This is the evidence-first child of `ai-manager/03-luna-task-execution.md`, whic
 7. Classify each finding as VERIFIED, REPORTED, or UNRESOLVED. Mark unsupported or log-only effects explicitly; do not describe them as successful operations.
 8. Recommend the smallest independent follow-up task boundaries for confirmed gaps. Do not create those follow-up tasks or edit any files.
 
+## Existing source leads to revalidate (not selected-chain evidence)
+
+A source/spec pass against the GalaxyGame branch `fix/demonstrator-execution-failure-reporting` found the following leads. Re-open each in the producing checkout and record its actual commit before relying on it; none proves that the current prepared Luna chain selects that effect.
+
+- `galaxy_game/app/services/ai_manager/task_execution_engine_v2.rb`:
+  - `construct_structure_from_effect` logs that construction is not implemented and returns `true`.
+  - `check_unit_state_from_effect` logs the requested unit/state and returns `true` without looking up the unit.
+  - `transfer_resource_from_effect` and `manufacture_from_effect` log the requested operation and return `true` without performing it.
+  - `deploy_unit_from_effect` returns `true` when no settlement is loaded; its inventory-to-unit behavior and metadata contract still require outcome-level verification.
+  - `register_to_bus_from_effect` also returns `true` without a settlement.
+- `galaxy_game/spec/services/ai_manager/task_execution_engine_v2_spec.rb`:
+  - Existing examples cover import requests, bus registration, and dispatcher behavior, but do not directly verify persisted outcomes for the construction, state-check, transfer, manufacturing, or deployment handlers.
+  - The bus-registration spec explicitly expects success when the settlement is nil; treat this as a false-success test expectation to correct only if the selected chain or required shared contract makes it actionable.
+  - The deployment dispatcher example stubs the handler; it is not a deployment/inventory lifecycle test.
+
+Classify these as source-confirmed implementation/test gaps only after revalidation at the producing commit. Then determine whether each is selected by the exact prepared Luna chain. Do not create a task merely because a handler exists or is incomplete: first establish the selected effect's intended domain outcome and identify the authoritative operation it should reuse. Keep the unknown-action failure correction separate; it is already covered by the generic EngineV2 workstream.
+
 ## Scope and exclusions
 
 - Read-only source, data, wiki, and test inspection.
