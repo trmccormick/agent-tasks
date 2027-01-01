@@ -9,7 +9,7 @@
 |---|---|---|
 | `trmccormick/galaxyGame` `develop` | `84fe0c82628d963430d810aa1b077e792cdc25dd` | Focused terrain, game-time/TerraSim, StarSim position, unit-thermal, satellite chassis/variant, Atmosphere dust, wormhole route, component-unit, and Luna P1/P2 allocation reviews used code at parent `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b`; latest commits add source-backed wiki notes |
 | `trmccormick/galaxyGame` `main` | `8f3ee8028249e55b5e61d9daf45f85275d043495` | Prior audit baseline |
-| `trmccormick/agent-tasks` `main` | `c7965e47ef4c26496ea498c824039493c5a4060f` | Main revision immediately before this status-snapshot update; includes the refreshed optional game-data review entry and reconciled workstream/tracking records; main-only branch state verified |
+| `trmccormick/agent-tasks` `main` | `9d2f4b37a084475ded43d498d2a4e76037e163d0` | Main revision immediately before this status-snapshot correction; includes the refreshed optional game-data review entry and reconciled workstream/tracking records; main-only branch state verified |
 
 This is remote repository inspection, not a local checkout audit. Ignored/local JSON data and untracked files on Tracy's machines were not available. No RSpec, Rake, database, or LLM command was run for this status update. The agent-tasks repository is main-only. The branch list was rechecked during this update and contains only `main`; the previously improper planning branch is no longer present.
 
