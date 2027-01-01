@@ -77,13 +77,6 @@ Do not append dated narrative addenda to an existing entry. Update the concise q
 
 ## Current entries
 
-### 2026-12-31 — EngineV2 bus registration and runtime routing review
-
-- **Question / blocker:** Does the current EngineV2 bus-registration path still satisfy the completed July 2 hub-bus contract, and is the persisted routing table actually consumed to move resources?
-- **Current source evidence:** GalaxyGame `develop` at `a1e08b5ffc19f270f052de455bfda414f32fd306`: `register_to_bus_from_effect` returns success when no settlement exists, hardcodes registered port direction to `in`, skips a port with no available capacity and continues to return success, and does not call the existing `register_bus_routing_rules` method. The routing-rule helper also returns success if the hub is missing. This is source evidence only; resource-flow consumption has not been traced or runtime-tested.
-- **Canonical draft:** [`2026-12-25-HIGH-RESEARCH-ENGINE-V2-BUS-ROUTING-RECONCILIATION.md`](tasks/backlog/drafts/missions-v2-profile-loading/2026-12-25-HIGH-RESEARCH-ENGINE-V2-BUS-ROUTING-RECONCILIATION.md) — read-only historical/current contract reconciliation; remains draft.
-- **Next disposition:** Independently review the existing research draft and verify its historical task/commit/spec references. Do not create a duplicate task or implement a bus redesign.
-
 ### 2026-12-31 — Factory-before-build follow-ups: three research drafts
 
 - **Question / blocker:** What is the smallest evidence-backed follow-up for the accepted F-01 volatile accounting concern, F-02 Sabatier landed-input-cost coverage, and seeded Earth/Venus transit fallback coverage?
@@ -307,3 +300,13 @@ Do not append dated narrative addenda to an existing entry. Update the concise q
 - **Owner boundary:** current HLT owner direction says the bootstrap is finite and exits at landing/settlement handoff; the AI Manager owns post-landing equipment deployment and robot operations. The remaining question is how the historical `luna_mission:execute` runner is intended to relate to that boundary: a separate test harness, the finite bootstrap, or an integrated mission-plan runner. Do not choose on the owner's behalf.
 - **Canonical context:** [HLT Prototype Launch README](tasks/backlog/drafts/03-hlt-prototype-launch/README.md), [Rake result-status correction draft](tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-24-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-RUNS-MISSION-PLAN.md), [AI Manager wiki](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/services/ai_manager.md), and [HLT Prototype demonstration wiki](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/hlt_prototype_demonstration.md). Gemini Round 3 was a task-specification GO only; Git-aware validation and human final review remain outstanding. The draft still needs a current review after its scope/dependency clarification.
 - **Next disposition:** complete and review the provenance/mission-sequence/failure evidence package and baseline synthesis, then resolve the specific Rake-role question and perform Git-aware final validation. These research tasks remain drafts; no dispatch is authorized. No Rake, test, database, provider, source, or mission-data operation was run.
+
+
+### 2027-01-01 — EngineV2 hub-bus registration and runtime routing reconciliation (refreshed)
+
+- **Current source:** GalaxyGame `develop` at `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b`; `TaskExecutionEngineV2` blob `c16697370b10e3be62dfc061d0424e1673ce7bb4`. `register_to_bus_from_effect` writes a routing-table entry with direction hard-coded to `in`, checks unit-side capacity only, skips an unavailable port and still returns success, and returns success when no settlement is present. It does not call `register_bus_routing_rules`.
+- **Runtime-routing gap:** `register_bus_routing_rules` has no production caller; tracked-code search found no production reader of `bus_routing_table`. No live power/gas/data consumer was found. The current spec's `returns false when no settlement is set` example expects `true`; registration tests assert booleans rather than persisted table contents or actual flow.
+- **Historical correction:** July 2 implementation commit `bd549c1511819211490ed623895c79d7498f205d` already contained the missing routing-rule call, inbound-only direction, and success-on-skip behavior. The completed task's claim that downstream routing was wired is over-claimed in the original implementation record, not evidence of a later regression. Its claimed gas-separator JSON migration is not present in the commit's changed-file list; local mission data remains unverified.
+- **Legacy adapter boundary:** `LegacyPortAdapter` is a compatibility projection for legacy port schemas, not a bus-routing engine or routing-table consumer.
+- **Canonical draft:** [EngineV2 Bus Routing Reconciliation](tasks/backlog/drafts/missions-v2-profile-loading/2026-12-25-HIGH-RESEARCH-ENGINE-V2-BUS-ROUTING-RECONCILIATION.md), updated with the 2027-01-01 source/history recheck. The [AI Manager wiki](https://github.com/trmccormick/galaxyGame/blob/develop/docs/wiki/services/ai_manager.md) now records the same correction.
+- **Next disposition:** independently review the updated draft and identify the smallest evidence-backed follow-up split. Do not create a duplicate task, change the adapter, redesign the bus, or infer resource flow from registration metadata. No tests, Rake tasks, database operations, or source changes were run.
