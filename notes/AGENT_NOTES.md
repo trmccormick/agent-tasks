@@ -112,6 +112,18 @@ Current operating guidance (REPORTED by the human, 2026-12-04):
 This is a flexible operating principle, not a fixed model ranking or mandatory escalation sequence.
 
 
+
+## 2027-01-01 — Free Web and direct GitHub write capability
+
+The human clarified that Free Web agents and GitHub Copilot/local agents are separate environments, and that the same provider/model may appear in more than one environment. This is a reported capability snapshot; verify each session rather than treating it as a permanent provider-level property.
+
+- **ChatGPT Free Web with the connected GitHub integration** can directly create and update authorized files in accessible personal repositories owned by `trmccormick`, including `agent-tasks`. This is useful for applying documentation, task-tracking, and workflow changes surfaced by other agents. The GitHub Contents API write creates a commit. ChatGPT does not thereby gain a local working tree, shell, Docker, or test execution.
+- **Grok and Claude Free Web** are not able to update repository files in the user's current workflow. They can still provide research and review; when they identify a needed change, ChatGPT can make the explicitly requested authorized GitHub edit directly rather than spending local Qwen capacity on simple documentation work.
+- **Gemini and Perplexity Free Web** remain separate web-review/research sessions. Verify actual GitHub visibility and any connected tools in the session; do not infer write capability.
+- Keep environment-specific handoff histories separate. Use the `-free-web` suffix for Free Web sessions (for example, `chatgpt-free-web`, `grok-free-web`, `claude-free-web`); use a distinct folder for the same provider/model used through GitHub Copilot.
+- This division preserves local Ollama/Qwen capacity for code implementation, local workspace operations, tests, and execution that require those tools. It is a workflow efficiency preference, not a restriction on assigning other work when their capabilities fit.
+
+
 ## 2026-12-21 — ChatGPT direct GitHub write authority clarified
 
 The human explicitly confirms that ChatGPT's connected GitHub integration is intended to write directly to Tracy's personal GitHub repositories; this is a core reason the `agent-tasks` repository is maintained on that account. This supersedes any interpretation that ChatGPT must hand every repository edit to a local implementation agent or ask Tracy to apply it manually.
