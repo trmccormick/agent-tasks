@@ -37,13 +37,18 @@ This is a UI data-integration task. It does not create a production API or dupli
 - The UI service's Sol lookup prefers `sol.json` over `sol-complete.json`. The main-app service has the same preference. Do not silently change that selection as part of this task.
 - `GalaxyGame::Paths` resolves its JSON root from `GALAXY_JSON_DATA_PATH` when configured, otherwise to the UI app's `app/data`. The development Compose mount is the expected way to expose main-app JSON, but actual runtime path resolution and available files have not been verified in this review.
 - Main-app astronomy schema documentation defines body `radius` in meters, `surface_temperature` in Kelvin, and `gravity` in m/s². The current Planetary header displays radius in meters and gravity in Earth-gravity units (`g`), so gravity requires an explicit unit conversion before display. Do not treat a source m/s² value as an Earth-gravity multiplier.
-- The currently inspected tracked main-app repository snapshot did not expose the Sol JSON file through the attempted repository path. Exact Earth record values, nested field presence, and the mounted JSON contents therefore remain unverified here. The schema documentation and other code references show candidate fields, not proof that the currently selected Earth record contains every one.
+- The owner-supplied Sol fixtures were subsequently inspected directly; their Earth fields are documented in the fixture comparison below. This does not verify which bytes are mounted in the UI runtime.
 
-### Supplied Sol fixture inspection — 2026-12-31
+### Supplied Sol fixture comparison — 2026-12-31
 
-The owner supplied and the review directly inspected a `sol-complete.json` file. It parses as a Sol system record with 49 entries in `celestial_bodies` and exactly one Earth match by name / identifier (`EARTH-01`). This is direct evidence about the supplied fixture, not proof that this exact file is the file currently mounted in the UI runtime.
+The owner supplied and the review directly inspected both `sol.json` and `sol-complete.json`. These are intentionally different fixture sizes, not competing definitions of the intended dataset:
 
-The inspected Earth record contains these exact source fields:
+- `sol.json` is the smaller testing fixture. Its `celestial_bodies` value is an object grouped into four arrays (`terrestrial_planets`, `major_moons`, `gas_giants`, and `dwarf_planets`), with 16 bodies total.
+- `sol-complete.json` is the fuller fixture. Its `celestial_bodies` value is a flat array with 49 bodies.
+- Both contain exactly one Earth record identified by `EARTH-01`. The Earth records are identical for the Planetary fields reviewed here. The only additional Earth keys in `sol-complete.json` are `magnetosphere_radius_km` and `magnetosphere_strength`.
+- The UI and main-app lookup services explicitly prefer curated `sol.json` and use `sol-complete.json` as fallback for Sol. The main-app service comments explicitly describe `sol.json` as the scaled-down testing version. This preference is intentional; do not change it or treat the smaller body inventory as a missing-data defect.
+
+The preferred testing fixture `sol.json` therefore directly confirms the following Earth source fields as well:
 
 - Body: `name`, `identifier`, `type`, `radius: 6371000.0`, `surface_temperature: 288`, and `gravity: 9.82`. The main-app schema's documented units remain the governing unit reference: radius in meters, temperature in Kelvin, and gravity in m/s².
 - Atmosphere: `atmosphere_attributes.pressure: 1.0`, `total_atmospheric_mass: 5.15e18`, and `composition` as an object keyed by gas with nested `percentage` values. The record also has top-level `known_pressure: 1.0`. It does not provide a separate `atmosphere_attributes.temperature` field.
@@ -52,9 +57,9 @@ The inspected Earth record contains these exact source fields:
 - Hydrosphere: `total_hydrosphere_mass: 1.386e21`, `composition` as an array of `{compound, percentage}` records, and `state_distribution` with liquid/solid/gas values of 71.0/2.0/0.5. The record does not supply the mock UI's `total_liquid_mass` or a direct `liquid_coverage` field. The state-distribution values sum to 73.5; preserve the source values and do not normalize or reinterpret them without a domain decision.
 - No terrain elevation, biome, resource, rainfall, or temperature grid appears in this Earth record.
 
-**Important selection caveat:** the current UI `Lookup::StarSystemLookupService#fetch` explicitly prefers curated `sol.json` and uses `sol-complete.json` only as fallback. Therefore this uploaded fixture does not, by itself, clear the task's execution gate for the record the current service actually selects. Inspect the mounted `sol.json` and verify runtime path/selection before treating these fields as the selected source contract. Do not change the preference or assume the uploaded file is mounted.
+**Runtime caveat:** the supplied `sol.json` is the preferred file according to the current lookup implementation, and its Earth record now clears the fixture-level static-field inspection gate. However, the actual configured JSON root, mounted file contents, and runtime-selected source have not been verified in the running UI environment. Keep that runtime check separate from the fixture comparison.
 
-This narrows the field-mapping questions but does not authorize implementation. Static body fields can be mapped from this supplied record if and only if the selected runtime record is confirmed to be this file (or the same fields are independently verified in the preferred file). Terrain remains a separate unresolved source. Keep unsupported UI concepts unavailable/mock rather than synthesizing values from adjacent fields.
+This comparison removes the need to block candidate static Earth field mapping on inspecting a different fixture: the smaller preferred fixture already contains the same reviewed Earth fields. Terrain remains a separate unresolved source. Keep unsupported UI concepts unavailable/mock rather than synthesizing values from adjacent fields.
 
 ### Field/source disposition at this point
 
@@ -73,9 +78,9 @@ This narrows the field-mapping questions but does not authorize implementation. 
 
 ### Revised execution gate
 
-Do not begin implementation from the candidate field names above. First inspect the actual mounted Sol record selected by the current service, locate the Earth record using its declared identifier/relationship, and record the exact keys, types, units, and provenance. Separately trace the authoritative terrain artifact/service and determine whether a usable grid is already available to the UI. If either source is absent or ambiguous, keep the affected fields visibly unavailable/mock and report the dependency; do not create a replacement dataset or invent an API.
+The two supplied fixtures establish the static Earth field shape for review, and the preferred `sol.json` contains the same reviewed fields as `sol-complete.json`. Before implementation, verify the configured JSON root and runtime-selected file in the UI environment, then confirm that the loaded Earth record is located by its declared identifier/relationship and retains the inspected keys, types, and units. Separately trace the authoritative terrain artifact/service and determine whether a usable grid is already available to the UI. If runtime source or terrain data is absent or ambiguous, keep affected fields visibly unavailable/mock and report the dependency; do not create a replacement dataset or invent an API.
 
-The first implementation slice, if source inspection clears the gate, should be limited to static body fields actually present in the selected record and the corresponding controller-to-view/renderer payload. Do not fold terrain, biosphere/hydrosphere modeling, or live simulation into that slice without verified sources and semantics.
+The first implementation slice, if runtime source inspection clears the gate, should be limited to static body fields actually present in the selected record and the corresponding controller-to-view/renderer payload. Do not fold terrain, biosphere/hydrosphere modeling, or live simulation into that slice without verified sources and semantics.
 
 ## Scope
 
