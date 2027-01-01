@@ -72,3 +72,17 @@ No task consolidation is recommended at this stage. The tasks address distinct d
 6. Only then define the HLT Rake around the selected, real lifecycle path, with failure propagation and observable state assertions.
 
 **No implementation, task promotion, or dispatch is authorized by this review.**
+
+
+## Current implementation recheck — 2026-12-31
+
+This is a read-only update against GalaxyGame `develop`; no tests were run and no code, operational JSON, or mission data was changed.
+
+- `AIManager::Manager` reaches `TaskExecutionEngineV2` indirectly through `StrategySelector#execute_via_task_engine` for resource acquisition/imports. This is not the Manager's mission-plan or active-unit deployment loop. `TaskExecutionEngineV2#run_next_task` has no call site; `settle` still uses `execute_tasks`, which lacks a truthful aggregate result and stop-on-first-failure behavior. The aggregate-results task is current and undispatched.
+- Unsupported effects return `false`. However, `deploy_unit_from_effect` returns `true` when no settlement is loaded, matches inventory by metadata `unit_type` while demonstrator cargo uses `hardware_type`, uses blueprint physical properties rather than full `UnitLookupService` operational data, and can fall back to a minimal `BaseUnit` when blueprint lookup fails.
+- `missions_v2:demonstrator` now reports exceptions to stderr, exits nonzero, and rejects zero-task runs. It remains incompatible with the current engine: it passes a mission ID as the target-body constructor argument and calls nonexistent `execute_next_task` instead of `run_next_task`. It is a separate demonstrator harness; `hlt_prototype_bootstrap.rake` remains a scaffold with BUILD placeholders.
+- `AIManager::Manager` does not run a robot task queue. `Units::Robot#execute_current_task` has no call site; `Game#process_units` calls `unit.operate`. `Units::BaseUnit` disables STI, and the main deployment paths create `BaseUnit` records rather than `Units::Robot` instances.
+- The competing unit paths remain as previously described: `UnitModuleAssemblyService` consumes inventory but creates only minimal port operational data; `FittingService.fit!` does not decrement inventory; `Manufacturing::UnitDeployment` removes inventory before lookup and has no current caller/focused spec; `EscalationService.create_automated_harvester` directly creates a Robot and bypasses inventory.
+- Frozen `/docs` archaeology does not establish a confirmed owner exception for the direct harvester path. `RESUPPLY_AND_ESCALATION_ARCHITECTURE.md` establishes Earth as supplier of last resort and describes the initial mission as a seed pattern; `TASK_OVERVIEW.md` records the water-escalation task as pending precursor-mission architecture review; `CURRENT_STATUS.md` reports automated deployment as implemented. The current code comment “Earth-delivered for MVP” is implementation rationale, not owner approval to bypass the now-confirmed inventory-item lifecycle.
+
+**Current conclusion:** the canonical inventory-item → active-unit → host/location → ongoing Manager/robot behavior path is still not established end to end. The earlier summary remains useful as a dated baseline; the active wiki page now includes this recheck.
