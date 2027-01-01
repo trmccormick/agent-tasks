@@ -27,6 +27,39 @@ This is a UI data-integration task. It does not create a production API or dupli
 - The old standalone `2026-11-19-HIGH-PORT-JSON-LOOKUP-SERVICES.md` task is already marked superseded/merged into the landing-page/system-overview task. It is not an independent prerequisite for this work.
 - The existing mock terrain grid and planetary definition values may have different authoritative sources. Do not assume the Sol system JSON supplies terrain, live simulation state, or every displayed planetary value.
 
+## Reconciliation addendum — 2026-12-31
+
+### Verified current-source findings
+
+- `PlayerController#planetary` still hardcodes all body summary values, atmosphere/biosphere/geosphere/hydrosphere panels, and the entire elevation/biome/resource grid. This remains prototype data.
+- `app/views/player/planetary.html.erb` independently hardcodes the header temperature as `288.0` and repeats temperature/atmosphere values in the `monitor-data` JSON. Replacing controller assignments alone would leave stale mock values. The view also serializes a `planet_data` object and top-level fields consumed by the existing renderer.
+- `Lookup::StarSystemLookupService` already reads curated and generated system JSON through `GalaxyGame::Paths::STAR_SYSTEMS_PATH` and `GENERATED_STAR_SYSTEMS_PATH`. Its `fetch` method returns the authored system record and preserves nested source keys while adding source metadata. It is a suitable existing lookup boundary to investigate; it is not a Planetary body/terrain service or a production API.
+- The UI service's Sol lookup prefers `sol.json` over `sol-complete.json`. The main-app service has the same preference. Do not silently change that selection as part of this task.
+- `GalaxyGame::Paths` resolves its JSON root from `GALAXY_JSON_DATA_PATH` when configured, otherwise to the UI app's `app/data`. The development Compose mount is the expected way to expose main-app JSON, but actual runtime path resolution and available files have not been verified in this review.
+- Main-app astronomy schema documentation defines body `radius` in meters, `surface_temperature` in Kelvin, and `gravity` in m/s². The current Planetary header displays radius in meters and gravity in Earth-gravity units (`g`), so gravity requires an explicit unit conversion before display. Do not treat a source m/s² value as an Earth-gravity multiplier.
+- The currently inspected tracked main-app repository snapshot did not expose the Sol JSON file through the attempted repository path. Exact Earth record values, nested field presence, and the mounted JSON contents therefore remain unverified here. The schema documentation and other code references show candidate fields, not proof that the currently selected Earth record contains every one.
+
+### Field/source disposition at this point
+
+| Display or renderer input | Current UI source | Candidate authoritative source | Disposition |
+|---|---|---|---|
+| Body name and type | Controller literals | Selected Sol record's `celestial_bodies` Earth entry | Candidate only; inspect actual mounted record and exact collection shape first |
+| Radius | Controller literal | Earth record `radius` | Schema documents meters; verify selected record and preserve meters |
+| Gravity | Controller literal in Earth-`g` units | Earth record `gravity` | Schema documents m/s²; convert for the current `g` display or change the display unit explicitly |
+| Surface temperature | Controller and separate view/JSON literals | Earth record `surface_temperature` | Schema documents Kelvin; remove all duplicate view literals only after verifying source |
+| Atmospheric pressure/composition/mass | Controller literals | Earth record `atmosphere` nested data | Exact fields and units not verified; do not assume `pressure`, `total_mass`, or composition percentages are all present |
+| Biosphere biodiversity/habitability/life-forms | Controller literals | Potential `biosphere_attributes` or related source data | No field-by-field mapping verified; mark unavailable rather than fabricate |
+| Geosphere activity/tectonics/core mass | Controller literals | Potential `geosphere_attributes` | Some similarly named fields appear in the main schema/code, but exact Earth values and mass semantics are not verified |
+| Hydrosphere coverage/liquid/mass | Controller literals | Potential `hydrosphere_attributes` | Exact fields, units, and semantics not verified |
+| Elevation, biome, resource grids | Controller's inline mock grid | Terrain/geosphere operational data or an authoritative terrain artifact | Not established by StarSystemLookupService or the inspected system-schema references; keep separate and unavailable until a real source is found |
+| Dynamic planetary/simulation state | Current mock renderer inputs | Authoritative simulation state/service | Not established; out of scope for static system/body JSON lookup |
+
+### Revised execution gate
+
+Do not begin implementation from the candidate field names above. First inspect the actual mounted Sol record selected by the current service, locate the Earth record using its declared identifier/relationship, and record the exact keys, types, units, and provenance. Separately trace the authoritative terrain artifact/service and determine whether a usable grid is already available to the UI. If either source is absent or ambiguous, keep the affected fields visibly unavailable/mock and report the dependency; do not create a replacement dataset or invent an API.
+
+The first implementation slice, if source inspection clears the gate, should be limited to static body fields actually present in the selected record and the corresponding controller-to-view/renderer payload. Do not fold terrain, biosphere/hydrosphere modeling, or live simulation into that slice without verified sources and semantics.
+
 ## Scope
 
 1. Re-inspect the current Planetary controller, view, renderer, existing lookup service, configured JSON roots, source Sol/Earth data, and relevant main-app data definitions.
