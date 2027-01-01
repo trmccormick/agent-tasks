@@ -76,3 +76,11 @@ Older GameDataGenerator bug records that were completed remain historical; do no
 - No automatic generation of missing dependencies during normal game operation.
 - No assumed fixed list of generatable data categories, technology tiers, crafting depth, or model/provider.
 - No StarSim procedural world-generation work; that is a separate subsystem and design boundary.
+
+## Completed research reports and review sequence — 2027-01-01
+
+- [GameDataGenerator current-state audit](../../../../summaries/2026-12-31-GAMEDATA-GENERATOR-CURRENT-STATE-AUDIT.md) and [potential game-data generation domains](../../../../summaries/2026-12-31-POTENTIAL-GAME-DATA-GENERATION-DOMAINS.md) are available as completed research reports.
+- The current-state audit distinguishes the top-level MaterialGeneratorService from Generators::MaterialGeneratorService, identifies provider construction and response/persistence type concerns in source, and leaves production Manager reachability unresolved. These are source-level findings, not runtime-reproduced failures.
+- Draft 01 now packages the current-state audit for independent review. Read both reports, but do not repeat the full audit unless a reviewer identifies a specific material evidence gap.
+- Drafts 03 and 04 remain future research proposals. Reconsider them after Draft 01's independent review and owner direction; the numbering does not authorize automatic sequencing or parallel dispatch.
+- This workstream is not the current implementation focus. The current owner-selected focus remains the HLT Prototype and Precursor Landing 1. All generator work remains planning/research only.
