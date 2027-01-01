@@ -2098,7 +2098,9 @@ This is a source/wiki reconciliation only. No Rake was run; no code, JSON, manif
 
 **Boundary:** Do not finalize rough mission JSON, assign the later industrial I-beam unit to Demo/P1/P2, close the power audit, infer hull-solar night output, or merge the large-format printer with the general fabricator. Do not block the demonstrator Rake work on these planning items.
 
+**Addendum 2026-12-31 — frozen documentation cross-check:** The frozen `/docs` references are useful historical evidence, not current authority: `docs/architecture/units/initial_3d_printer.md` and `docs/architecture/units/3d_printed_fabricators.md` describe the early general fabricator family and its panels/I-beam outputs; `docs/reference/DESIGN_INTENT_ART_BIBLE_BLUEPRINT_VISUALIZATION.md` records the separate `regolith_shell_printer_mk1`–`mk3` sequential blueprint family and its technology/facility gates. These records support keeping the early general fabricator distinct from the boom-mounted shell/construction printer. They do not select a new name or ID for the latter.
 
+The current active wiki (`docs/wiki/infrastructure/regolith_construction_and_printed_enclosures.md`, `docs/wiki/astronomy/sol_system_reference.md`, and the Sol buildup reference) already records the three separate roles, the first tank-shell job after partial tank fill/inflation, the P1 second/P2 third fission allocation, and the craft/surface power bridge. A targeted agent-tasks search found no existing rename task. Therefore the rename remains genuinely pending; retain `regolith_shell_printer_mk*` until the owner selects a name/ID and a reviewed rename task exists. The general printer and additional solar-farm P1/P2 allocation remains with the power audit. No JSON, manifest, blueprint, or operational-data files were changed.
 ### 2026-12-27 — P1 minimum, printer roles, tank-shell sequence, and P2 tube tank farm
 
 **Status:** Owner direction captured; mission JSON/manifests remain drafts.
