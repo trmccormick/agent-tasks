@@ -42,8 +42,8 @@ Do not append dated narrative addenda. Update the concise question when its stat
 - Deferred items are not resolved. Preserve their full text and reason in the deferred archive.
 - Context entries may be moved out of the active queue when their current actionable question is represented by a separate consolidated active item or canonical draft; preserve the full original entry in the context archive.
 - A consolidated active item is a new summary, not a rewrite of the old entries. Link its canonical drafts and keep the old source entries intact in the context archive.
-- Before committing, inspect the diff and verify every removed item has exactly one canonical archive or replacement destination.
-- When investigation produces a refreshed item that still needs later review, remove the original entry from the active queue, preserve its complete text in the appropriate dated context/history archive, and append the concise refreshed entry at the very end of the active entries in this file. Never leave the old and new versions active together or place the replacement beside the original.
+- Before committing, inspect the diff and verify every removed item has exactly one appropriate disposition: a refreshed active entry, a canonical task/wiki/workstream destination, or a dated archive when the item is resolved or deferred.
+- When investigation produces a refreshed item that still needs later review, remove the stale original from the active queue and append the concise refreshed entry at the very end of the active entries in this file. Never leave the old and new versions active together or place the replacement beside the original. Carry forward useful findings, decisions, links, evidence, and necessary provenance into the refreshed entry or its canonical task/wiki/workstream destination. Do not make a separate archive copy solely to preserve the old wording.
 
 ---
 
