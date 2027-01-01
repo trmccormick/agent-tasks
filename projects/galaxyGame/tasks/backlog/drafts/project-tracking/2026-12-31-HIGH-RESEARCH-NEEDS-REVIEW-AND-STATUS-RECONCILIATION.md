@@ -7,7 +7,7 @@ type: research
 system_domain: PROJECT_GOVERNANCE
 mvp_alignment: OTHER
 local_worker_safe: true
-last_updated: 2026-12-31
+last_updated: 2027-01-01
 ---
 
 # Reconcile GalaxyGame review and status tracking
@@ -82,7 +82,7 @@ Replace the current `status.md` body with a concise snapshot containing:
 - latest known test results with branch, commit, and explicit freshness/verification labels;
 - unresolved owner decisions and the date of the next status refresh.
 
-Move the existing narrative file intact to `status_archive/2026-12-31-status-md-before-snapshot.md`. Future session details belong in dated handoffs or summaries; update the snapshot rather than appending another session log.
+The existing 1,374-line status history is preserved intact at `status_archive/2027-01-01-status-md-before-snapshot.md`. Future session details belong in dated handoffs or summaries; update the snapshot rather than appending another session log.
 
 ### E. NEEDS_REVIEW active queue
 
@@ -98,7 +98,7 @@ The branch's category mapping was used as a guide while preserving complete curr
 
 Shared task-review workflow documentation and the GalaxyGame review-queue cleanup workflow have now been recreated directly on main. Twelve focused research drafts and their workstream READMEs have also been re-created directly on main after checking for exact-path duplicates. Their presence remains draft-only; no task has been promoted or dispatched.
 
-The improper branch was 237 commits ahead and 240 behind current main at the 2027-01-01 reconciliation checkpoint. It must not be merged wholesale. Continue item-by-item reconciliation of queue archives, status, remaining workstream indexes, and other branch-only records. The branch remains present pending preservation/rejection of its unique useful content and a supported deletion operation.
+The improper branch was 237 commits ahead and 240 behind current main at the 2027-01-01 queue/status reconciliation checkpoint. It must not be merged wholesale. The shared workflow documents, GalaxyGame cleanup workflow, 12 focused research drafts, workstream indexes, queue, archives, status snapshot, and existing session-prompt draft have now been reconciled directly onto main. The old branch status archive was superseded by the new archive of current main. The branch-only 2027-01-01 handoff was intentionally not transferred because the owner directed that no new handoff be created before actual EOD closeout. Remaining work is the normal oldest-first review of existing Review tasks and draft reviews, a final reference/content audit, and removal of the improper branch. The available GitHub actions do not expose branch deletion.
 
 No GalaxyGame application code, specs, JSON, blueprints, operational data, assets, or wiki pages were changed. No tests, Rake tasks, migrations, databases, or live providers were run. No task was promoted, dispatched, or merged.
 
@@ -109,7 +109,7 @@ No GalaxyGame application code, specs, JSON, blueprints, operational data, asset
 3. Keep owner decisions explicit and separate from technical research, especially HLT flight profile, Luna P1/P2 printer/power placement, RS-100 liner data, and any remaining market/inventory implementation policy.
 4. Obtain or inspect the actual owner-local HLT, satellite, RS-100, TerraSim/StarSim seed, and mission-plan data where the tracked GitHub tree is insufficient. Do not infer that ignored/untracked files are absent.
 5. Recheck Dependabot alerts only through an authorized GitHub security view. The reported count is historical until reverified.
-6. Do not present the historical 4-failure suite report as current. A fresh current-branch test run remains unverified and must follow the owner's execution authorization.
+6. Do not present the historical 4-failure suite report as current. The latest owner-reported result is 5,099 examples, 0 failures, 56 pending on develop before docs-only commit 55676d53; it was not rerun in this planning pass. Any new test run must follow the owner's execution authorization.
 7. Maintain `NEEDS_REVIEW.md` as a short active queue and `status.md` as a replaceable current snapshot. Move new history into dated records/archives instead of appending it to either file.
 
 ## Boundaries
