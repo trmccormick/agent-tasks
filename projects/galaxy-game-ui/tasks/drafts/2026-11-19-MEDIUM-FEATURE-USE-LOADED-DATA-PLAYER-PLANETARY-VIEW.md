@@ -39,6 +39,23 @@ This is a UI data-integration task. It does not create a production API or dupli
 - Main-app astronomy schema documentation defines body `radius` in meters, `surface_temperature` in Kelvin, and `gravity` in m/s². The current Planetary header displays radius in meters and gravity in Earth-gravity units (`g`), so gravity requires an explicit unit conversion before display. Do not treat a source m/s² value as an Earth-gravity multiplier.
 - The currently inspected tracked main-app repository snapshot did not expose the Sol JSON file through the attempted repository path. Exact Earth record values, nested field presence, and the mounted JSON contents therefore remain unverified here. The schema documentation and other code references show candidate fields, not proof that the currently selected Earth record contains every one.
 
+### Supplied Sol fixture inspection — 2026-12-31
+
+The owner supplied and the review directly inspected a `sol-complete.json` file. It parses as a Sol system record with 49 entries in `celestial_bodies` and exactly one Earth match by name / identifier (`EARTH-01`). This is direct evidence about the supplied fixture, not proof that this exact file is the file currently mounted in the UI runtime.
+
+The inspected Earth record contains these exact source fields:
+
+- Body: `name`, `identifier`, `type`, `radius: 6371000.0`, `surface_temperature: 288`, and `gravity: 9.82`. The main-app schema's documented units remain the governing unit reference: radius in meters, temperature in Kelvin, and gravity in m/s².
+- Atmosphere: `atmosphere_attributes.pressure: 1.0`, `total_atmospheric_mass: 5.15e18`, and `composition` as an object keyed by gas with nested `percentage` values. The record also has top-level `known_pressure: 1.0`. It does not provide a separate `atmosphere_attributes.temperature` field.
+- Biosphere: `biodiversity_index: 1.0`, `estimated_species_count: 8700000`, and arrays for `primary_producers`, `consumers`, and `decomposers`. It does not provide the mock UI's `habitability` percentage or a single `life_forms` string.
+- Geosphere: `geological_activity: 70`, `tectonic_activity: true`, and `total_core_mass: 1.4e24`. The field is `total_core_mass`, not the mock UI's `core_mass`.
+- Hydrosphere: `total_hydrosphere_mass: 1.386e21`, `composition` as an array of `{compound, percentage}` records, and `state_distribution` with liquid/solid/gas values of 71.0/2.0/0.5. The record does not supply the mock UI's `total_liquid_mass` or a direct `liquid_coverage` field. The state-distribution values sum to 73.5; preserve the source values and do not normalize or reinterpret them without a domain decision.
+- No terrain elevation, biome, resource, rainfall, or temperature grid appears in this Earth record.
+
+**Important selection caveat:** the current UI `Lookup::StarSystemLookupService#fetch` explicitly prefers curated `sol.json` and uses `sol-complete.json` only as fallback. Therefore this uploaded fixture does not, by itself, clear the task's execution gate for the record the current service actually selects. Inspect the mounted `sol.json` and verify runtime path/selection before treating these fields as the selected source contract. Do not change the preference or assume the uploaded file is mounted.
+
+This narrows the field-mapping questions but does not authorize implementation. Static body fields can be mapped from this supplied record if and only if the selected runtime record is confirmed to be this file (or the same fields are independently verified in the preferred file). Terrain remains a separate unresolved source. Keep unsupported UI concepts unavailable/mock rather than synthesizing values from adjacent fields.
+
 ### Field/source disposition at this point
 
 | Display or renderer input | Current UI source | Candidate authoritative source | Disposition |
