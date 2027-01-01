@@ -111,7 +111,7 @@ Later GO superseded prior REVISE where findings were addressed. All material fin
 ## Prerequisites — READ FIRST (Sequential Order)
 
 1. Read `<agent-tasks>/README.md` and `<agent-tasks>/rules/GUARDRAILS.md`.
-2. Read `<agent-tasks>/rules/WIKI.md`, `<agent-tasks>/rules/TASK_REVIEW.md`, and the applicable GalaxyGame project guidance.
+2. Read `<agent-tasks>/rules/WIKI.md`, `<agent-tasks>/workflows/task-review/README.md`, and the applicable GalaxyGame project guidance.
 3. Read the documented workstream sequence in `projects/galaxyGame/tasks/backlog/drafts/03-hlt-prototype-launch/README.md`.
 4. Read the GalaxyGame wiki pages linked below.
 5. Read this task in full before implementation.
