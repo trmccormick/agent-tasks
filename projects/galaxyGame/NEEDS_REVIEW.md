@@ -77,26 +77,6 @@ Do not append dated narrative addenda. Update the concise question when its stat
 
 ## Current entries
 
-### 2026-12-20 — Atmosphere dust follow-ups (Claude review/planning)
-
-**Status**: OPEN — the completed task record is closed, but its fix is on `upgrade/rails-8.2` and is not present in the inspected current `develop` source. Independent branch review, raw legacy-row evidence, and the malformed-dust policy decision remain open. The Atmosphere dust task itself is closed: `tasks/completed/2026-12/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md` (closure commits agent-tasks `ec53d9ca`, `68bc5a7c`). The fix is on galaxyGame `upgrade/rails-8.2` (`69b5e086`, `a5e511e9`); focused specs 93 examples, 0 failures (REPORTED from Tracy's terminal run, not re-run by the closing session).
-
-1. **Independent read of `a5e511e9`.** Its code was proposed by the chat reviewer, so it has no independent GO. A GitHub-capable agent other than Claude (ChatGPT or Grok) should check the reader returning the stored Hash, the nested Psych/JSON rescue, and the four new specs. Next action: Tracy assigns the reader.
-2. **Raw legacy row.** Obtain one raw legacy `dust` string from a real row, or confirm none exist, then add a spec using that exact string. The tagged-YAML `permitted_classes` list (`Symbol`, `ActiveSupport::HashWithIndifferentAccess`) is currently a guess.
-3. **Malformed-dust policy (owner design decision).** Malformed or non-Hash dust becomes `{}`, and `increase_dust` then starts from `0.0`. Options: keep `{}`, log a warning in `normalize_dust_value`, or raise. This is the disputed "no plausible numeric zero" criterion.
-4. **Persistence assertion.** Add a spec asserting `read_attribute(:dust)` on a freshly loaded record is a Hash, not a String. The current reload specs read through the normalizing reader and would also pass for a stored string.
-5. **Evidence not produced** (development-row classification and the 48/81 figure, production N/A, Psych stack trace, caller and key inventory, baseline comparison): not performed, no defect known. Do only if items 1 to 4 show a need.
-6. **Separate, not dust:** the historical December 20 alert count is archived; the newer December 28 report is tracked separately in the current Dependabot entry and remains unverified.
-
-
----
-
-
-
-**Current `develop` cross-check (2026-12-31)**
-
-Inspected `galaxy_game/app/models/concerns/atmosphere_concern.rb` on GalaxyGame `develop` at `a1e08b5ffc19f270f052de455bfda414f32fd306`. The file has no `normalize_dust_value` reader/helper; `increase_dust` calls `self.dust.dup` and treats the result as a Hash, while `decrease_dust` simply returns unless `dust` is already a Hash. The proposed fix recorded on `upgrade/rails-8.2` has not been established on current `develop`. Keep the branch review and any eventual integration separate; no code was changed.
-
 ### Player route finding and alternative paths
 
 - **Question / blocker:** Does the existing inter-system wormhole pathfinder conform to the current bidirectional-network intent and support alternative viable routes?
@@ -323,3 +303,15 @@ Inspected `galaxy_game/app/models/concerns/atmosphere_concern.rb` on GalaxyGame 
 - **Current implementation evidence:** GalaxyGame `develop` at `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b` still has `hlt_prototype_bootstrap.rake` as a scaffold: phases print BUILD messages/comments and do not construct, transfer, insert, release, or land the craft. No integrated flight model or physical flight path has been verified.
 - **Canonical planning:** [HLT Prototype Backend Readiness](tasks/backlog/drafts/03-hlt-prototype-launch/backend-readiness/README.md). The historical [pre-Rake deployment readiness draft](tasks/backlog/drafts/03-hlt-prototype-launch/2026-12-12-HIGH-HLT-PROTOTYPE-PRE-RAKE-DEPLOYMENT-READINESS.md) says its broad audit is consolidated and is not dispatchable as written; do not revive it as a new implementation task.
 - **Next disposition:** this is an owner decision, not a research gap to resolve by inference. Keep the three scenarios explicit until the owner selects one; only then refine the dependent mission/vehicle/release work. Do not change tank files, manifests, Rake behavior, or start implementation before that decision.
+
+
+### 2027-01-01 — Atmosphere dust JSON compatibility and legacy-row policy (refreshed)
+
+- **Correction to prior status:** the dust compatibility fix is present in current GalaxyGame `develop`; the earlier cross-check looked only at `AtmosphereConcern` and missed the model-level accessor in `CelestialBodies::Spheres::Atmosphere`. Commit `a5e511e900c39f03af2c8c4c3e7ca3c9b444097d` is an ancestor of current `develop`, and the current `Atmosphere` model file contains the getter/setter and normalization callback. `upgrade/rails-8.2` is 135 commits behind current `develop` with no unique commits relative to it; the fix is no longer an unmerged branch-only change.
+- **Verified current behavior:** `Atmosphere#dust` normalizes non-Hash stored values in memory and returns a Hash; `dust=` and `before_validation` normalize into a Hash with string keys. String parsing tries `Psych.safe_load` with permitted classes and aliases disabled, then JSON on Psych exceptions. Blank, malformed, scalar, and non-Hash values become `{}`.
+- **Caller behavior:** `AtmosphereConcern#increase_dust` and `#decrease_dust` still use Hash operations; the concrete Atmosphere model now provides the compatibility boundary. The concern itself has no normalizer.
+- **Independent spec review:** current specs cover Hash create/reload, synthetic YAML strings, malformed strings, arrays, a simulated stored legacy YAML row, in-place changes, and the Geosphere service caller. The legacy-row spec explicitly proves `read_attribute(:dust)` is a String before the public getter normalizes it in memory. The current tests do not assert that a normalized/saved record has a raw `read_attribute(:dust)` Hash after a fresh reload. No tests were executed in this review.
+- **Remaining raw-data gap:** no actual legacy production row was available to validate the permitted-class list or confirm the real stored serialization shape. The YAML strings in specs are synthetic.
+- **Owner policy still open:** current code silently maps malformed/non-Hash values to `{}`. That behavior is implemented but is not yet a separately confirmed owner decision. Confirm whether to keep silent `{}`, log a warning, or raise; do not silently elevate the current code choice into design policy.
+- **Canonical evidence:** [Celestial Body and Sphere Data Model](https://github.com/trmccormick/galaxyGame/blob/develop/docs/wiki/technical/celestial_body_and_sphere_data_model.md) now records the source recheck. Historical completion record: [Restore Atmosphere dust store](tasks/completed/2026-12/2026-12-13-HIGH-BUG-FIX-RESTORE-ATMOSPHERE-DUST-STORE.md).
+- **Next disposition:** keep the completed code fix closed and integrated; obtain one raw legacy row or confirm none exist; add a raw persistence assertion if required to prove the stored value after normalization/save; and obtain the owner's malformed-dust policy decision. The older 48/81 report and other broad evidence remain deferred unless these checks show they are necessary. Keep the newer December 28 Dependabot report separate.
