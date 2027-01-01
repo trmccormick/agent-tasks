@@ -30,7 +30,7 @@ If this is a **fresh change session**, read:
 
 1. `~/Documents/git/agent-tasks/rules/GUARDRAILS.md`
 2. `~/Documents/git/agent-tasks/rules/WIKI.md`
-3. `~/Documents/git/agent-tasks/rules/TASK_REVIEW.md` when the assignment involves formal review; `~/Documents/git/agent-tasks/rules/ORCHESTRATION.md` when it involves subagent delegation
+3. `~/Documents/git/agent-tasks/workflows/task-review/README.md` when the assignment involves formal review; `~/Documents/git/agent-tasks/rules/ORCHESTRATION.md` when it involves subagent delegation
 4. `~/Documents/git/agent-tasks/projects/<project>/README.md`
 5. `~/Documents/git/agent-tasks/projects/<project>/SESSION_GUIDANCE.md`
 
