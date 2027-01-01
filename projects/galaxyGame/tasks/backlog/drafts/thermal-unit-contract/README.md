@@ -6,9 +6,9 @@ This workstream audits whether unit-level heat generation, heat requirements, di
 
 ## Current authority
 
-- [Settlement Thermal Management](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/infrastructure/settlement_thermal_management.md) — owner-confirmed settlement heat-flow direction and explicit legacy-field audit requirement.
-- [Small Satellite Platforms](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/small_satellite_platforms.md) — reusable small Mk1 platform and equipment-fit boundaries.
-- [Unit & Manufacturing Blueprints](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/unit_and_manufacturing_blueprints.md) — unit operational data and equipment contract.
+- [Settlement Thermal Management](https://github.com/trmccormick/galaxyGame/blob/develop/docs/wiki/infrastructure/settlement_thermal_management.md) — owner-confirmed settlement heat-flow direction and explicit legacy-field audit requirement.
+- [Small Satellite Platforms](https://github.com/trmccormick/galaxyGame/blob/develop/docs/wiki/engineering/small_satellite_platforms.md) — reusable small Mk1 platform and equipment-fit boundaries.
+- [Unit & Manufacturing Blueprints](https://github.com/trmccormick/galaxyGame/blob/develop/docs/wiki/engineering/unit_and_manufacturing_blueprints.md) — unit operational data and equipment contract.
 
 ## Draft
 
