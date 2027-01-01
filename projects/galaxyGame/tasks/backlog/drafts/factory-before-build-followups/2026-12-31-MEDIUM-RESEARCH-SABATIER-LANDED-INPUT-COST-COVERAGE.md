@@ -7,7 +7,7 @@ type: research
 system_domain: ECONOMY
 mvp_alignment: OTHER
 local_worker_safe: true
-last_updated: 2026-12-31
+last_updated: 2027-01-01
 ---
 
 # Research Sabatier local-production pricing and landed-input-cost coverage
@@ -18,9 +18,11 @@ last_updated: 2026-12-31
 
 Determine whether the current NPC pricing path and its specs preserve the owner-established rule that local-production eligibility and price evaluation account for the complete supply/production chain, including the landed cost of imported feedstocks. Reconcile the historical Sabatier assertion removals with the current implementation and tests before proposing any new test task.
 
-## Current source evidence
+This brief is a read-only evidence check for the existing [Market Local Production Capability and Landed-Cost Reconciliation draft](../market-local-production/2026-12-11-MEDIUM-REFACTOR-MARKET-LOCAL-PRODUCTION-CAPABILITY.md). It does not create a second Sabatier implementation task; findings should be folded into that canonical draft.
 
-GalaxyGame `develop` at `a1e08b5ffc19f270f052de455bfda414f32fd306`:
+## Baseline source evidence (2026-12-31 snapshot)
+
+Baseline source snapshot: GalaxyGame `develop` at `a1e08b5ffc19f270f052de455bfda414f32fd306`: Reconfirm the source revision before any future research; these observations are not a claim about later `develop` heads.
 
 - `Market::NpcPriceCalculator#calculate_import_cost` selects local production when `can_produce_locally?` succeeds; otherwise it uses Earth import cost.
 - `calculate_local_production_cost` currently returns material `pricing.lunar_production.cost_per_kg` when present, otherwise `EconomicConfig.local_production_cost` for the settlement maturity. The inspected method does not itself roll up imported feedstock landed costs or a production BOM.
@@ -58,6 +60,6 @@ Save a dated report under `projects/galaxyGame/summaries/` with exact source rev
 
 ## Dependencies
 
-Read the December 28 F-02 follow-up, `docs/wiki/markets/markets_eap_and_peg.md`, and the existing local-production pricing specs before starting.
+Read the December 28 F-02 follow-up in `projects/galaxyGame/archive/NEEDS_REVIEW_CONTEXT_2026-12.md`, the existing [Market Local Production draft](../market-local-production/2026-12-11-MEDIUM-REFACTOR-MARKET-LOCAL-PRODUCTION-CAPABILITY.md), `docs/wiki/markets/markets_eap_and_peg.md`, and the current local-production pricing specs before starting.
 
 This draft does not authorize test changes or implementation.
