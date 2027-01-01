@@ -30,6 +30,20 @@ Verified repository evidence:
 
 The 113 failures must not be treated as 113 independent renderer-code defects. The actual tile and biome image files may be supplied outside Git; do not assume they should be committed or generate replacements as part of this task.
 
+## Current source recheck — 2026-12-31
+
+A read-only recheck of the current GalaxyGame default-branch files sharpens the path distinction. These are checked-in configuration/source facts, not proof that the external asset volume is mounted or populated in a running environment.
+
+- `docker-compose.dev.yml` declares the host mount `./data/images:/home/galaxy_game/app/data/images`. It does **not** declare a `public/assets` mount.
+- `config/initializers/game_data_paths.rb` defaults `JSON_DATA` to `Rails.root/app/data`, then defines `ASSETS_PATH = JSON_DATA/images`, with terrain and biome roots beneath it. This aligns the configured application root with the Compose target.
+- `config/routes.rb` exposes `GET /api/assets/*path` through `Api::AssetsController#get_asset`; the controller reads from `GalaxyGame::Paths::ASSETS_PATH`.
+- `public/tilesets/galaxy_game/biomes.json` still declares `asset_path: /assets/biomes/`, which does not match the inspected API route.
+- The current terrain spec checks `Rails.root/data/images/terrain` and `Rails.root/public/assets/terrain`. The biome spec checks `Rails.root/public/assets/biomes`. Those assertions do not match the configured application asset root and serving route.
+
+**Working interpretation for this task:** “public asset path” means the browser/client-consumable URL and its backing mounted asset source; it does not mean that `Rails.root/public/assets` is necessarily the canonical filesystem location. The checked-in development configuration suggests a candidate chain of host `data/images` → container `app/data/images` → `GalaxyGame::Paths::ASSETS_PATH` → `/api/assets/*path`. Confirm this against the supported running environment and any other intended deployment configuration before treating it as the approved runtime contract.
+
+The December 28 optional finding is therefore retained as a test-coverage requirement, not a direction to restore the old `public/assets` assertion. Once the runtime contract is confirmed, add meaningful coverage that proves the intended mounted source is available through the intended client-facing route. Keep mount/configuration verification distinct from per-file image inventory checks, and do not make the test depend on an arbitrary or unavailable production asset collection.
+
 ## Objective
 
 Establish one explicit, working asset-delivery contract for terrain and biome images, then make the specs validate that contract rather than unrelated hardcoded directories.
