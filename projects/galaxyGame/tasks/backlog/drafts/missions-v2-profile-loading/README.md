@@ -39,6 +39,20 @@ The original broad authoring-contract task is retained as a non-dispatchable par
 - A focused task may identify a dependency or evidence gap, but must not silently expand into another task's scope or create implementation work without owner review.
 
 
+## Reconciliation addendum — 2027-01-01
+
+The one-task EngineV2 outcome API, `run_next_task`, was implemented and merged into GalaxyGame `develop` (commit `b8673be4`). The current `develop` source contains that method, while `settle` still calls the unchanged `execute_tasks` batch loop. The active AI Manager wiki records that no game code currently calls `run_next_task`, that its cursor is in-memory, and that `execute_tasks` ignores that cursor; do not mix both APIs on one engine instance.
+
+The aggregate-results task remains in `tasks/backlog/current/`, but is **held from dispatch pending an owner decision**: should `execute_tasks` remain as a separate batch API with truthful aggregate/stop-on-first-failure semantics, or should it be superseded in favor of the Manager-facing one-task API? The numbered work sequence above is a dependency/review map, not authorization to dispatch the aggregate task. Do not infer the answer from the fact that the aggregate task was promoted.
+
+The plan-executability-checker remains a separate draft after the aggregate-results decision. Its invalid-plan boundary is partly owner-approved, but the authoritative supported task forms, action-specific required fields, and enforcing caller still require evidence/owner review. Keep its fuller validation separate from the aggregate task's thin structural gate.
+
+The Luna Rake inventory-preseeding and `KEEP=1` transaction findings remain outside this EngineV2 loader workstream. They are separate Rake/scenario-harness concerns and must not be folded into these generic EngineV2 tasks.
+
+No application code, specs, mission data, branches, or task lifecycle state were changed by this reconciliation.
+
+---
+
 ## Research handling and task sizing
 
 The schema report is now present at `projects/galaxyGame/summaries/2026-12-25-RESEARCH-MISSIONS-V2-AUTHORING-SCHEMA.md` (blob `510bd0cee24b9c798b37f36a790a74938991df99`) and has Grok's GO for research scope/evidence/completeness. That GO does not approve an authoring policy or authorize implementation. Its evidence boundary is the reported local checkout at `develop` SHA `b74315a8b1dddeb8cb98e37108d2752a9042d2b4`; local mission JSON was gitignored, and referenced phase files were not found in that inventory. Recheck the selected cleaned files in the actual working checkout before data-dependent implementation.
