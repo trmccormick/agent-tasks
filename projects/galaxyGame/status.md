@@ -7,7 +7,7 @@
 
 | Repository / ref | Revision | Evidence boundary |
 |---|---|---|
-| `trmccormick/agent-tasks` `main` | Baseline `4f3412e84933b72fbd180e140ef2e5e7bee2b1d9`; current HEAD `95bfe06856524371e2c0db63846af5b566bed402` | Main-only branch state verified; 21 commits ahead of the audit baseline, 0 behind. Planning updates are committed directly to `main`. |
+| `trmccormick/agent-tasks` `main` | Audit baseline `4f3412e84933b72fbd180e140ef2e5e7bee2b1d9` | Main-only branch state verified. Planning updates from this audit are committed directly to `main`. |
 | `trmccormick/galaxyGame` `develop` | `0f6a08522bc7c14525a9e5c4a3a72a50fc1de8bb` | Current remote source snapshot used for the HLT bootstrap/handoff recheck. Other focused findings retain their explicitly recorded source revisions. |
 | `trmccormick/galaxy-game-ui` `main` | `38418376ce2085c7c1855a0e18baabf4d80854ad` | Remote UI project snapshot used for architecture-boundary context. |
 
