@@ -1667,6 +1667,7 @@ The August 21 user design note is now represented in docs/wiki/engineering/mars_
 **Status**: OPEN  
 **Does not block**: RS-100 first-draft work or HLT Prototype demonstrator (which uses RH-100 only)
 
+**Addendum 2026-12-31 — Library cross-check:** The Library search surfaced the HLT Prototype manifest, which still uses RH-100 only (9,000 kg, 60 kW peak, 30 kW average, 150 kWh battery; the 12 kW charging figure remains an assumption). No RH-200/RH-300/RH-400 operational-data files surfaced. The aggregate 2014 JSON sync report does not identify these files or prove their corrections. This remains a deferred family-consistency cleanup and does not block the current Prototype manifest, which uses RH-100 only. No RH JSON or task was changed.
 ### 2026-12-21 — Lunar construction equipment families and role boundaries
 
 **What happened**: Owner clarified the intended equipment-family model for lunar construction. The RH series is modeled on bulldozers and earthmoving machinery; RH-100 moves regolith and levels areas. RS-100 is a separate sintering craft based on microwave-regolith-sintering prototype research, with the microwave sintering unit as an attachment mounted on the craft. Earth construction-site equipment provides analogies for additional capabilities that may require distinct craft or equipment families.
