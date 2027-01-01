@@ -1,5 +1,27 @@
 # Agent-Tasks — Project Status & Task Tracking
-**Last Updated:** 2026-12-17 — Qwen-first execution guidance and flexible review-process documentation updated; see `handoffs/chatgpt-free-web/2026-12-17-PLANNING-CLOSEOUT.md`. Existing workflow/retention status beyond these changes remains historical; recheck before relying on it.
+**Last Updated:** 2027-01-01 — Reconciled task-review workflow documentation directly on main; improper branch remains under audit and has not been merged or deleted.
+
+
+## Session Log — 2027-01-01 (Main-Only Branch Policy Correction)
+
+**Objective:** Correct an unauthorized working branch created in this documentation/coordination repository. Preserve useful work by reconciling it directly onto `main`; do not merge the divergent branch wholesale.
+
+**Verified repository state:**
+- Remote branch inventory: `main` and `planning/galaxygame-tracking-reconciliation-2026-12-31` only.
+- The improper branch is 237 commits ahead and 192 behind current `main`; it diverged from merge base `38947934048f1cda89773c1e5422b54cd12374a2`.
+- The branch contains shared review-workflow changes plus substantial GalaxyGame queue, archive, status, and draft changes. Those project changes are not safe to merge as a unit because current `main` contains later updates.
+
+**Completed on main:**
+- Added `workflows/README.md` and the `workflows/task-review/` folder with its README, recommended workflow, and supporting lessons/configurations.
+- Updated shared guidance and reviewer references to distinguish recommended process from mandatory governance.
+- Preserved mandatory independence, human approval, and reviewer-authority boundaries in `rules/GUARDRAILS.md`.
+- Removed the former `rules/TASK_REVIEW.md` and `docs/wiki/REVIEW_PROCESS.md` copies after moving their content into the workflow structure.
+
+**Still open:**
+- Reconcile the branch's GalaxyGame NEEDS_REVIEW dispositions, archives, status snapshot, and draft/workstream files against current `main` one item at a time. Preserve later main-branch additions and revisions; do not overwrite them with older branch snapshots.
+- Remove the improper branch only after its unique useful work is preserved or explicitly rejected. The available GitHub actions in this session do not expose branch deletion; no ref reset or force-update will be used as a substitute.
+
+**Authorization:** No GalaxyGame application/source changes, tests, task promotion, or implementation dispatch were performed. All repository edits in this correction were made directly on `main`.
 
 
 ---
