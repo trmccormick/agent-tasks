@@ -34,3 +34,9 @@ None.
 
 ## Files left uncommitted
 `galaxy_game/integration-tests/test_scenario_exit.rb` and `test_scenario_fixes.rb` in galaxyGame: untracked before this work, left as-is.
+
+## Update, later on 2026-12-31
+- The 4 suite failures are fixed: commit `61abb207`, merged into `develop` as `fb1ce327` and pushed. Causes: the specs asked for "Small Fuel Tank" (now split into Mk1 and Mk2), and `craft_factory.rb` used the old ID `crypto_mining_satellite`. Review: GO. Full suite with the fix (before merging a docs-only commit): 5099 examples, 0 failures, 56 pending.
+- JSON sync from the 2014 laptop is done: 21 new files and 5 replaced, backups in `galaxy_game_sync/_backups/20261231-223321-Tracys-MacBook-Pro`.
+- The two items above replace the matching entries under Next actions. The RCS question is also answered in `2026-12-31-JSON-SYNC-AND-SUBAGENT-CLOSEOUT.md`.
+- Still open: `gcc_mining_sat.rake` points at the old `crypto_mining_satellite_data.json`, and `ai_manager_sol_test.rake` still queries the old ID. No code was found that reads `manifest_ref`; the Luna precursor mission plan still points at a DRAFT manifest in the old folder.
