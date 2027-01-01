@@ -16,7 +16,7 @@ last_updated: 2026-12-31
 
 ## Objective
 
-Determine how the current GalaxyGame application advances authoritative game time and coordinates time-dependent simulation work, and compare that behavior with the current owner-confirmed game-time direction. Establish which paths are active, partial, disconnected, duplicated, or unverified across the clock, GameSimulationJob, Sidekiq, StarSim/TerraSim, AI Manager checks, and maintenance.
+Determine how the current GalaxyGame application schedules and coordinates time-dependent subsystem work around the authoritative game clock, and compare that behavior with the current owner-confirmed direction. Establish which subsystem paths are active, partial, disconnected, duplicated, or unverified across Sidekiq, StarSim, AI Manager checks, and maintenance. Use the existing TerraSim runtime task for the detailed TerraSim service-entrypoint and elapsed-time contract; do not repeat that trace here.
 
 Keep responsibilities distinct: lightweight game-time/state checks and event detection belong to the coordinated simulation path; the AI Manager evaluates what should happen; substantive independent work may then be dispatched asynchronously. Do not turn every check into a Sidekiq job or make unrelated missions mutually exclusive execution slots.
 
@@ -42,7 +42,7 @@ These are source/configuration observations, not runtime reproduction. The actua
 3. Trace the clock calculation end to end: stored game date/time, running/paused state, speed configuration, wall-clock baseline, fractional elapsed time, manual pre-player advancement, persistence, restart behavior, and read-only time queries. Determine whether intervals can be lost, double-applied, or left unprocessed.
 4. Trace worker scheduling and execution: Sidekiq server/client configuration, process commands, Docker/Procfile/deployment setup, scheduler plugin activation, queue subscriptions, retries, uniqueness/locking, and all job enqueues. Distinguish a class existing or an initializer enqueue from a verified active recurring worker.
 5. Reconcile the two `Game` advancement implementations and the subsystems each processes. Identify duplicate/obsolete paths, unused methods/parameters, missing calls, and any subsystem that is advanced through more than one route.
-6. Trace TerraSim/StarSim processing: active-body updates, idle-body processing, celestial positions, game-time intervals, persistence, and whether delayed/batched processing still yields state corresponding to the authoritative game time. Distinguish game-loop relevant planetary updates from slower environmental simulation.
+6. Trace StarSim scheduling and its relationship to the authoritative game clock. For TerraSim, use the existing [TerraSim runtime entrypoints and elapsed-time contract](../terrasim/01-runtime-entrypoints-and-time-contract.md) as the detailed service-path owner; identify only the scheduler/cadence handoff and any cross-subsystem conflict here. Distinguish game-loop relevant planetary updates from slower environmental simulation.
 7. Trace AI Manager time-dependent checks and substantive work dispatch. Identify which checks should be lightweight/event-driven versus asynchronous operations. Verify whether independent work can proceed concurrently while respecting resource/prerequisite constraints. Do not duplicate the HLT Manager handoff audit; report only the shared runtime/clock dependencies it needs.
 8. Trace maintenance due checks through condition assessment, task creation, parts/resource availability, repair assignment/execution, persisted completion, and next-due scheduling. Separate stubbed/log-only helpers from actual callers and working paths.
 9. Inspect focused specs and integration coverage for clock progression, fractional time, pause/resume, rate changes, worker scheduling, TerraSim persistence, Manager tick ownership, maintenance, and duplicate advancement. State exactly what is covered; do not run tests.
@@ -59,6 +59,7 @@ These are source/configuration observations, not runtime reproduction. The actua
 - Do not create a second game clock or separate Admin simulation engine.
 - Do not conflate the simulation clock with wall-clock time or infer offline progression.
 - Do not duplicate the separate HLT bootstrap → AI Manager handoff research; identify only its shared runtime prerequisites.
+- Do not duplicate the detailed TerraSim service-entrypoint and elapsed-time trace in the existing Terrasim/01 task.
 
 ## Required report
 
