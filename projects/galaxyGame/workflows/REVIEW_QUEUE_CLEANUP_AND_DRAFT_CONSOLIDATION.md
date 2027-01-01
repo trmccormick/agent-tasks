@@ -106,6 +106,12 @@ Do not convert an unapproved proposal or historical document into current owner 
 
 Qwen is the intended likely implementation agent for these drafts, but assignment is not automatic and agent choice remains subject to actual access, capability, and human direction. The target is a simple, bounded task that Qwen can pick up and implement without having to guess what the owner wants or invent missing requirements.
 
+This standard governs the **entire review and preparation lifecycle**, not only the final act of writing a new draft. Apply it when inspecting existing tasks in Review, revising backlog tasks, consolidating duplicate or overlapping proposals, splitting oversized work, and deciding whether a draft is ready to be retained as an implementation proposal. Reviewers should actively refine task descriptions and acceptance criteria against the available evidence and confirmed owner intent. Do not merely label a task vague, incomplete, or not ready and leave the problem unexplained: identify the exact ambiguity or missing requirement, resolve it when the evidence supports resolution, or record the precise owner decision/evidence blocker that prevents further refinement.
+
+The work in this workflow is **preparation and cleanup only**. Its purpose is to leave the tracking system with accurate dispositions, durable design context, and a small, coherent set of implementation-ready proposals. It does not include carrying out the proposed implementation, running the proposed tests, or handing the tasks to Qwen. A task may be described as implementation-ready when its scope and verification are sufficiently explicit; that status is not approval, promotion, or dispatch authorization. Any later implementation and dispatch remain subject to the separate review and human-authorization process.
+
+For every existing or newly consolidated implementation task, assess and refine the task itself against the requirements below. Preserve useful existing content, correct stale or contradictory instructions, remove irrelevant history from the execution body while retaining traceability, and link supporting context to canonical references. If a task cannot yet meet the standard, keep it in the appropriate planning/review state with a specific blocker rather than presenting it as ready.
+
 Each implementation draft must be self-contained enough to execute. It should tell the implementer:
 
 - **What to change and why:** one clear objective, the problem being addressed, and the intended observable behavior or result.
