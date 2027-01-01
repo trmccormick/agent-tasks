@@ -129,7 +129,7 @@ If the prompt's title, background, objective, questions, repository, attachment,
 
 - `WEB_AGENT_SESSION_START.md` — operational startup and session conduct.
 - `rules/WEB_AGENT_HANDOFF.md` — file delivery and implementation-agent handoff.
-- `rules/TASK_REVIEW.md` — review stages, independence, evidence, and lifecycle authority.
+- `workflows/task-review/REVIEW_WORKFLOW.md` — recommended review stages and evidence process; mandatory independence and lifecycle authority remain in `rules/GUARDRAILS.md`.
 - `docs/reviews/README.md` — review procedures and canonical review materials.
 - `prompts/README.md` — prompt/template index and template-first procedure.
 - Project `SESSION_GUIDANCE.md` — project-specific constraints and reviewer sequence when the assignment requires project coordination or Git-aware validation.
