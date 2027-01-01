@@ -1830,7 +1830,7 @@ The exact plan/manifest/phase files may live in a different tracked directory or
 
 **Status**: OPEN — deferred architecture review; no wiki, application architecture, or schema changes authorized by this entry.
 
-
+**Addendum 2026-12-31 — current AccessPoint reference recheck:** Current GalaxyGame `develop` still has `conversion_status` references in `AIManager::ProductionManager#create_access_point_construction_requests` and `Manufacturing::Construction::AccessPointInstallationService`; the latter also writes `notes`. The current `access_points` schema has neither column. These remain invalid legacy code paths, while the active Worldhouse wiki still says not to extend the legacy AccessPoint or restore its `conversion_status` lifecycle. Keep the architecture deferred and route the stale references through the existing AccessPoint lifecycle/migration review; do not add columns or redesign hangars as part of this review.
 ### 2026-12-24 — GalaxyGame RSpec remainder: review and ownership boundary
 
 **Purpose**: Track the remaining test failures as a planning/review concern while the implementation work remains with Claude/Grok. ChatGPT's role in this thread is to review the reported failures, identify likely shared causes or architectural risks, and help plan a safe order of work. Do not take over the implementation or make speculative code changes.
