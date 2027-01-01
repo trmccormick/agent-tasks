@@ -121,6 +121,30 @@ The completed research report was subsequently provided by the user. It contains
 
 This completes the evidence chain missing from the initial transcript: the delegated Research agent returned a substantive result, the parent received it and produced the report, and the user observed the model launch on the Ryzen 7 host with `ollama ps` during the invocation. Taken together, the transcript, returned findings, and live host observation confirm successful Planning-to-Research delegation to the intended Ryzen Ollama runtime.
 
+### Follow-up: delegation topology and orchestration reliability (2027-01-01)
+
+The owner clarified that the successful same-host pattern is an agent spawning another instance against the **same already-loaded model on the same hardware**. This provides a separate child context and helps prevent the parent session from accumulating too much context, but it is not the intended distributed workflow.
+
+The owner also clarified the hardware topology and intended resource use:
+
+- The 2018 MacBook has 64 GB RAM and is preferred for development/Docker where practical.
+- The 2014 MacBook has 16 GB RAM and can also handle development/Docker workloads where practical.
+- Both MacBooks are agent/planner clients and point to Ollama hosts on the Ryzen and M4.
+- The M4 is a MacBook with 48 GB unified memory. It can do development work and is used for development in the office, as well as hosting Ollama.
+- The Ryzen is an additional Ollama host.
+- These are preferences, not fixed assignments. The goal is to use available compute and memory dynamically, while preserving M4 memory for Ollama when other machines can reasonably carry Docker/development work.
+
+**Current owner-reported testing distinction:** same-hardware/same-loaded-model subagent spawning works better. Cross-host work can still be started manually, but planner-managed remote spawning has had reliability problems, including difficulty spawning the remote agent and avoiding timeouts during testing. This is an orchestration/reliability gap, not evidence that cross-host connectivity or Ollama routing never works.
+
+The December 31 transcript and Ryzen `ollama ps` observation remain valid evidence of one successful planner-to-Ryzen delegation. They do not establish repeatable orchestration, predictable completion, or timeout resilience. No exact failing run transcript, timing, timeout configuration, or corresponding M4-host test has yet been attached to this record.
+
 ### Current Documentation Rule
 
-Treat the current state as **working**. Keep the prior failure evidence for history, but do not continue describing subagent routing as broken or recommend a routing investigation solely on the basis of these superseded observations. If a future regression is observed, record the exact agent, parent session, target model/provider, invocation method, and runtime evidence before drawing conclusions.
+Treat delegation as **partially successful and still under experimentation**:
+- Same-host, same-already-loaded-model child instances provide useful context isolation.
+- At least one planner-managed cross-host invocation to Ryzen succeeded.
+- Repeatable planner-managed cross-host spawning and timeout handling remain unproven and have been reported unreliable in testing.
+- Manual cross-host delegation remains a viable workaround.
+- Do not describe all subagent routing as broken, but do not mark the intended distributed workflow complete either.
+
+For each further test, record parent/child agent, client machine, target Ollama host/model, whether the model was already loaded, spawn/startup/completion times, timeout settings, actual runtime evidence, and returned result. Do not impose fixed machine roles or a Qwen-only model rule.
