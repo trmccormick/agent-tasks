@@ -1,6 +1,6 @@
 # GalaxyGame UI — Draft Task Queue
 
-**Updated:** 2026-12-30
+**Updated:** 2026-12-31
 
 This directory contains draft-only UI work. A draft is not approved for dispatch or implementation. The UI owns frontend views, JavaScript renderers, presentation, navigation, interactions, and UI adapters. The main GalaxyGame application owns authoritative game data, domain/simulation behavior, backend/API services, and asset generation. The API boundary is still evolving; current lookup services and read-only development mounts are not a completed production API.
 
