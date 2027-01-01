@@ -310,3 +310,11 @@ Use formal reviewed task files for code-changing work. Split implementation into
 ## Demonstrator validation task set
 
 The focused test and Rake planning tasks are now organized in [demonstrator-validation](bootstrap-and-manager-handoff/demonstrator-validation/README.md). This package covers distinct validation modes: read-only profile/manifest preflight; asset/scenario preparation; finite HLT transit and settlement handoff; one AI Manager-owned first operation; bounded real game-loop exercise; accelerated integration-test modernization; and comparison of approved scenario variants. These remain drafts, not active implementation assignments. The Rake workflows prepare/advance/inspect scenarios; integration tests independently and quickly verify application contracts and persisted effects.
+
+## Separate RH rover family work — not part of the HLT Prototype core
+
+The [RH Rover Family Blueprint Development draft](2026-12-08-MEDIUM-ARCHITECTURE-RH-ROVER-FAMILY-BLUEPRINT-DEVELOPMENT.md) is a separate future design/data workstream. It must not be treated as an HLT Prototype payload or runtime requirement. The focused RH runtime trace found no production path that instantiates the RH rover family and explicitly kept that work separate from the HLT Prototype robot core (CAR-300 ×2 and SMR-500 ×1). RH-200/300/400 consistency work remains deferred until the owner selects a concrete RH operation and the actual current local data is available.
+
+## Additional read-only research candidate — 2026-12-31
+
+[Audit V2 mission inventory pre-seeding against execution resolution](2026-12-31-HIGH-RESEARCH-V2-INVENTORY-PRESEED-RESOLVER-ALIGNMENT.md) — current develop source shows different resolution paths for pre-seeding and execution. Verify the exact local profile/plan/phase/task chain before proposing implementation. Draft only; not approved for dispatch.
