@@ -1020,6 +1020,13 @@ Task review: keep the battery-unit task, UnitModuleAssemblyService inventory/sto
 
 **Status**: OPEN — awaiting Claude's independent read-only review.
 
+**Addendum 2026-12-31 — independent lifecycle review:** The current source recheck and findings report are now recorded in `summaries/2026-12-11-REVIEW-INVENTORY-ACTIVE-UNIT-LIFECYCLE-AND-HLT-READINESS.md` and `docs/wiki/engineering/inventory_items_and_active_unit_lifecycle.md`. The canonical inventory-item → active-unit → host/location → ongoing Manager/robot behavior path is still not established end to end.
+
+Important correction to the earlier Manager integration wording: `AIManager::Manager` reaches `TaskExecutionEngineV2` indirectly through `StrategySelector#execute_via_task_engine` for resource acquisition/imports. That does not call `run_next_task` or provide mission-plan/robot deployment behavior. `run_next_task` has no caller; `settle` still uses the legacy `execute_tasks` loop. The aggregate-results task remains current and undispatched.
+
+The current demonstrator Rake now fails honestly (stderr + nonzero exit; zero-task runs rejected), but remains incompatible with the engine constructor and calls nonexistent `execute_next_task`. The actual HLT bootstrap Rake is still a scaffold. Unsupported V2 effects return false; however, `deploy_unit_from_effect` can report success when no settlement exists, expects inventory metadata `unit_type` while the demonstrator seeds `hardware_type`, and can create a minimal BaseUnit after blueprint lookup failure. The main deployment paths create `Units::BaseUnit` while STI is disabled; `Units::Robot#execute_current_task` has no caller and the simulation loop does not run a robot task queue.
+
+Frozen `/docs` review did not establish a confirmed owner exception for `EscalationService.create_automated_harvester` to bypass inventory: the old resupply architecture defines Earth as supplier of last resort and the mission JSON as a seed pattern, while the task overview still records the water-escalation task as pending precursor-architecture review. The code comment “Earth-delivered for MVP” is not an owner decision. Keep the exception open. **Status remains OPEN; read-only review only.** No application code, operational JSON, mission data, or task dispatch was performed.
 ### 2026-12-12 — Claude response: inventory-to-active-unit lifecycle and HLT demonstrator readiness
 
 **Status**: ANSWERED (read-only review complete; no code, Rake, specs, JSON or templates changed; no tests run). Owner decisions pending (see below).
