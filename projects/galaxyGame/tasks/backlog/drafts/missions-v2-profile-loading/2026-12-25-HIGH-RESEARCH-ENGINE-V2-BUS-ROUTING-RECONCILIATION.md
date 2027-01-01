@@ -39,6 +39,19 @@ Determine whether the current `TaskExecutionEngineV2` bus-registration and routi
 
 This task addresses only the unresolved bus-topology discrepancy recorded in `projects/galaxyGame/NEEDS_REVIEW.md`. It does not audit the whole EngineV2, redesign the topology model, or implement a correction.
 
+## Current source and historical implementation recheck — 2027-01-01
+
+**Source:** GalaxyGame `develop` at `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b`.
+
+- Current `TaskExecutionEngineV2` blob: `c16697370b10e3be62dfc061d0424e1673ce7bb4`. `register_to_bus_from_effect` writes a `bus_routing_table` entry with direction hard-coded to `in`; it checks unit-side available capacity only, skips a port when unavailable and still returns success, and returns success when no settlement is present. It does not call `register_bus_routing_rules`.
+- `register_bus_routing_rules` returns success when settlement or hub is missing and has no current production caller. Tracked-code search found no production reader of `bus_routing_table`; it appears as a write plus specs/docs only. No live power/gas/data consumer was found.
+- Current engine spec blob: `7290c5a4fda1b63e2bc14dd34b5cbcb192d1b8a1`. The example named `returns false when no settlement is set` expects `true`. The registration/routing examples primarily assert boolean returns; they do not verify persisted table contents, outbound direction, hub-side capacity, or actual resource flow.
+- Historical implementation commit `bd549c1511819211490ed623895c79d7498f205d` already contains the missing call to `register_bus_routing_rules`, inbound-only direction, and success-on-skip behavior. The completed July 1–2 task's claim that downstream routing was wired is over-claimed in the original implementation record, not evidence of a later regression.
+- The same completion report claims the gas-separator task JSON was migrated, but that JSON is not in the implementation commit's changed-file list, and the claimed historical path is not present in the current tracked tree. Owner-local mission data remains unverified; do not conclude that the migration never existed.
+- `LegacyPortAdapter` blob `f7069af43554da208d30fafc5e16e513856ad614` remains a compatibility projection for legacy port schemas, not a bus-routing engine or consumer.
+
+No RSpec, Rake, database, or physical-flow test was run. This is static source/history reconciliation only. Treat the historical test counts as claims about the earlier run, not proof of current end-to-end behavior.
+
 ## Required investigation
 
 1. **Historical implementation:** Read the completed July 1 Hub Bus Routing task, its handoff/synthesis and linked implementation commit(s), plus the June 24 LegacyPortAdapter task and relevant blocker/synthesis. Identify the intended registration contract, files changed, claimed tests/Rake results, and any deferred work. Distinguish task claims from independently inspectable code/test evidence.
