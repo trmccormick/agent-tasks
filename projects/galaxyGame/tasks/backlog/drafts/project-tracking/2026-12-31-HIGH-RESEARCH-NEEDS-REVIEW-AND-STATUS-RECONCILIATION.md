@@ -22,11 +22,12 @@ This is not a formatting-only cleanup. Every candidate item must receive an evid
 
 ## Current evidence baseline
 
-- `agent-tasks` main at the 2027-01-01 reconciliation checkpoint: `7c934c3438bcf33c6d9d0088279bb821ce059d09`.
+- `agent-tasks` main at the 2027-01-01 reconciliation checkpoint: `64db37c4111de18e22bf2b47feeb6f6179b2a154`.
 - GalaxyGame `develop`: `a1e08b5ffc19f270f052de455bfda414f32fd306`.
 - GalaxyGame `main`: `8f3ee8028249e55b5e61d9daf45f85275d043495`.
-- Current `NEEDS_REVIEW.md` on main contains 79 dated entries.
-- Current `status.md` on main is 1,374 lines and retains extensive historical session detail; it is not yet a concise snapshot.
+- The reconciled `NEEDS_REVIEW.md` on main contains 22 active entries; all 80 original main entries are preserved across the active queue and archives.
+- Current archives contain 37 context entries, 35 deferred entries, 7 resolved entries, and 4 Demonstrator Rake review-history entries. The original Geosphere and Atmosphere dust entries are also retained as context alongside their concise active summaries.
+- Current `status.md` is a 107-line snapshot; the previous 1,374-line file is preserved at `status_archive/2027-01-01-status-md-before-snapshot.md`.
 - No local checkout, ignored runtime data, test execution, Rake execution, or live provider call was used for this pass.
 
 ## Required review method
@@ -89,15 +90,15 @@ Keep only current, actionable questions and review blockers. Resolved entries ar
 
 ## Reconciliation checkpoint — 2027-01-01
 
-The original reconciliation was prepared on the improper planning branch and has not been merged. The branch's queue file has 16 active dated entries, while its status text claims 21; its archive files contain 36 context entries, 35 deferred entries, 6 resolved entries, and 4 Demonstrator Rake review-history entries. Treat those files as proposed dispositions, not a verified count or authoritative replacement.
+The original reconciliation was prepared on the improper planning branch and has not been merged. The branch's queue file has 21 active entries (16 dated and 5 undated); its archive files contain 36 context entries, 35 deferred entries, 6 resolved entries, and 4 Demonstrator Rake review-history entries. One active branch entry is the historical Full-suite failure already resolved on main. Treat branch files as proposed dispositions, not as an authoritative replacement.
 
-Current main contains 79 dated NEEDS_REVIEW entries. Two entries added on 2026-12-31 (local subagent model selection and Sol JSON source selection) are absent from the branch and must remain visible pending their own disposition. The four Demonstrator Rake review-round entries are preserved on main and should be moved together into the review-history archive only after their complete current-main text is retained.
+Current main's pre-reconciliation queue contained 80 actual entries. Two entries added on 2026-12-31 (local subagent model selection and Sol JSON source selection) were absent from the branch and remain active. The four Demonstrator Rake review-round entries were moved together into the review-history archive using their complete current-main text.
 
-The branch's category mapping broadly covers current-main entries, but several main entries have later addenda than the branch copies. The safe reconciliation is to use the branch's proposed disposition categories while preserving the complete current-main entry text. The duplicate Full-suite entry in the main resolved archive and active queue must be resolved against current evidence before finalizing the active/resolved placement. The Admin Celestial Body View entry has a proposed resolved disposition on the branch and should be archived using the current-main entry text.
+The branch's category mapping was used as a guide while preserving complete current-main entry text. The historical Full-suite failure remains in the resolved archive; the stale duplicate on the branch active list was not carried forward. The Admin Celestial Body View entry was moved to the resolved archive with its evidence-backed superseded status.
 
 Shared task-review workflow documentation and the GalaxyGame review-queue cleanup workflow have now been recreated directly on main. Eleven focused research drafts and their workstream READMEs have also been re-created directly on main after checking for exact-path duplicates. Their presence remains draft-only; no task has been promoted or dispatched.
 
-The improper branch is 237 commits ahead and 192 behind current main. It must not be merged wholesale. Continue item-by-item reconciliation of queue archives, status, remaining workstream indexes, and other branch-only records. The branch remains present pending preservation/rejection of its unique useful content and a supported deletion operation.
+The improper branch was 237 commits ahead and 240 behind current main at the 2027-01-01 reconciliation checkpoint. It must not be merged wholesale. Continue item-by-item reconciliation of queue archives, status, remaining workstream indexes, and other branch-only records. The branch remains present pending preservation/rejection of its unique useful content and a supported deletion operation.
 
 No GalaxyGame application code, specs, JSON, blueprints, operational data, assets, or wiki pages were changed. No tests, Rake tasks, migrations, databases, or live providers were run. No task was promoted, dispatched, or merged.
 
