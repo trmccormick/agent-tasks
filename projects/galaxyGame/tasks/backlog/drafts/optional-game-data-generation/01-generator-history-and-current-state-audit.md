@@ -7,65 +7,71 @@ type: research
 system_domain: GAME_DATA_GENERATION
 mvp_alignment: Future data-preparation capability; not a gameplay prerequisite
 local_worker_safe: true
-last_updated: 2026-12-30
+last_updated: 2026-12-31
 ---
 
 # Audit GameDataGenerator history and current state
 
-**Status:** Draft — read-only research; not approved for promotion or dispatch.
+**Status:** Draft — the read-only research report is complete and available; this task remains in drafts awaiting independent review. Not approved for promotion or dispatch.
 
 ## Objective
 
-Reconstruct what GameDataGenerator and its related generation paths were intended to do, how they evolved, and what they actually do today. Establish a reliable baseline before proposing changes or additional capabilities.
+Independently review the completed current-state audit of GameDataGenerator and related generation paths, using the completed potential-domain report as related evidence. Assess whether the report accurately reconstructs intent, history, callers, tests, provider coupling, response parsing, persistence, and current limitations. Establish whether the evidence is sufficient to guide the next research decisions without treating the experimental implementation as an approved architecture.
 
-The December 30 review is an initial snapshot, not a substitute for this focused audit. Recheck current source and repository history rather than treating earlier observations or task summaries as definitive.
+## Required review of the completed report
 
-## Required investigation
+1. Read the report at `projects/galaxyGame/summaries/2026-12-31-GAMEDATA-GENERATOR-CURRENT-STATE-AUDIT.md` in full, together with the completed [potential game-data generation domains report](../../../../summaries/2026-12-31-POTENTIAL-GAME-DATA-GENERATION-DOMAINS.md), the active optional-generation wiki page, and relevant blueprint/technology-progression guidance. Treat the second report as context and assess whether its proposed domains follow from the audited current capabilities.
+2. Assess whether the report separates owner intent, historical proposals, current source facts, reported history, and unresolved runtime questions.
+3. Check that the caller inventory and classifications are sufficiently supported. In particular, distinguish the top-level `MaterialGeneratorService` from `Generators::MaterialGeneratorService`, and distinguish Manager construction from verified production runtime reachability.
+4. Assess the response lifecycle finding: `extract_json` may return a parsed Ruby object while persistence expects JSON text. Confirm that the report labels this as a source-level defect candidate rather than a runtime-reproduced failure.
+5. Assess the provider optionality concern. Do not conclude that normal gameplay requires Ollama without a verified production call path.
+6. Check historical task dispositions. Completed/archived bug records must remain historical; do not reopen or move them merely because the generator remains experimental.
+7. Identify only concrete evidence gaps or narrowly scoped follow-up research. Do not repeat the full audit, select a replacement architecture, or turn every observed issue into a task.
+8. Recommend whether Drafts 02–04 should proceed as written, be revised, be consolidated, or wait for owner direction. The reviewer may recommend; the owner decides.
 
-1. Read the active GalaxyGame wiki page on optional game-data generation and the relevant blueprint/technology-progression guidance. Treat the wiki as owner-approved intent; distinguish it from historical plans and implementation assumptions.
-2. Inspect current GameDataGenerator source, its templates/configuration, tests, and all direct and indirect call sites. Trace runtime reachability rather than relying on names or comments.
-3. Review relevant commit history and historical task records to reconstruct major changes, attempted fixes, known limitations, and prior dispositions. Preserve completed/archived task status; do not reopen or move historical bug records.
-4. Classify each related path as currently used, experimentally used, placeholder/incomplete, obsolete, duplicated, or unverified. Include BlueprintDependencyGenerator, ComponentTransformer, MaterialGeneratorService, AIManager LLM planning, and any additional callers found.
-5. Check construction and provider initialization paths for coupling to ordinary game startup, simulation, and tests. Distinguish a class being referenced from the path actually being executed.
-6. Trace the full generation lifecycle where possible: input/template/context → prompt/provider request → raw response → structured parsing → validation → persistence → downstream consumer.
-7. Verify the existing spec coverage and the December 6 RSpec triage item against exact current failure output if available. Do not infer a defect from a stale failure summary or create a bug fix based only on the earlier type-mismatch concern.
-8. Record what can be reused, what is unverified, and what needs separate research. Do not select a replacement architecture in this audit.
+## Completed research evidence
+
+- Report: [GameDataGenerator current-state audit](../../../../summaries/2026-12-31-GAMEDATA-GENERATOR-CURRENT-STATE-AUDIT.md)
+- Related report: [Potential game-data generation domains](../../../../summaries/2026-12-31-POTENTIAL-GAME-DATA-GENERATION-DOMAINS.md)
+- Primary source revision: GalaxyGame `main` at `8f3ee8028249e55b5e61d9daf45f85275d043495`.
+- Follow-up current-source cross-check: GalaxyGame `develop` at `a1e08b5ffc19f270f052de455bfda414f32fd306`.
+- The audit used GitHub source/history inspection only. It did not inspect local ignored runtime JSON/templates, run RSpec, invoke Ollama, or modify source, tests, data, wiki, or task lifecycle state.
+- The source-level response-type mismatch is not runtime-reproduced. The Manager production call path is not established.
 
 ## Scope and exclusions
 
-- Read-only repository, history, wiki, template, and test inspection.
+- Read-only review of the completed report and its cited source evidence.
+- Do not rerun the full audit unless the review identifies a specific, material evidence gap.
 - Do not change source, tests, templates, game data, wiki pages, or task statuses.
-- Do not run a live LLM or require Ollama for the audit.
+- Do not run a live LLM, RSpec, Rake, or any database operation.
 - Do not generate game data or new blueprints.
-- Do not turn every observed defect into a task; recommend only independently actionable follow-up research or implementation boundaries.
+- Do not create speculative bug-fix tasks or select a replacement architecture.
 - Do not treat older planning documents as current requirements.
 
-## Required report
+## Required review outcome
 
-Save findings under `projects/galaxyGame/summaries/` with a dated filename identifying the GameDataGenerator current-state audit.
+Provide a normal independent draft-review disposition (GO / REVISE / STOP) for this task and the completed report. The review must identify:
+- any factual correction with exact source path/revision;
+- any material evidence gap or unsupported conclusion;
+- whether the caller/runtime classifications are appropriately cautious;
+- whether the response-type mismatch and provider-coupling findings are correctly labeled;
+- recommended changes to Drafts 02–04 and the dependency sequence.
 
-Include:
-- Checkout/branch/commit and worktree status.
-- Current architecture and call graph, with exact source paths.
-- Historical milestones and relevant task dispositions.
-- Lifecycle findings, including input/output types at each boundary.
-- Test coverage and exact unresolved failure evidence.
-- Runtime/provider coupling and actual reachability.
-- VERIFIED, REPORTED, and UNRESOLVED classifications.
-- Small recommended follow-up research areas, with dependencies.
+Do not create a second audit report merely to restate the completed report. If a concise review note is required by the review process, keep it separate from the completed audit.
 
 ## Acceptance criteria
 
-- [ ] Current source and relevant history have been inspected directly.
-- [ ] All discovered callers are classified and traced as far as evidence permits.
-- [ ] Experimental, placeholder, and active behavior are clearly distinguished.
-- [ ] Historical tasks are accurately represented without reopening or relocating them.
-- [ ] No live provider, data generation, or implementation change is required.
-- [ ] Recommendations are evidence-based and do not presume a design.
+- [ ] The completed December 31 audit report is reviewed in full.
+- [ ] The report's source evidence, classifications, historical task dispositions, and limitations are assessed.
+- [ ] The two MaterialGeneratorService classes remain distinct.
+- [ ] Manager construction is not conflated with verified production runtime reachability.
+- [ ] The response-type mismatch remains labeled as a source-level candidate unless independently reproduced.
+- [ ] Recommendations for Drafts 02–04 are evidence-based and do not presume an owner decision.
+- [ ] No live provider, data generation, test execution, or implementation change occurs.
 
 ## Dependencies and coordination
 
-This is the first research task in the optional game-data-generation workstream. Its findings should inform the domain/use-case, pipeline/contract, and provider-architecture research. Do not start implementation from this report alone.
+This is the first review task in the optional game-data-generation workstream. Its review should determine which of the domain/use-case, pipeline/contract, and provider-architecture drafts remain useful and how they should be sequenced. Do not start implementation from the report or review disposition alone.
 
 ## Completion handoff
 
