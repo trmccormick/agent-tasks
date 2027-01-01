@@ -1,5 +1,5 @@
 ---
-status: active
+status: completed
 priority: HIGH
 type: architecture
 system_domain: INFRASTRUCTURE
@@ -26,7 +26,7 @@ changes, then wait for human approval.
 
 # TASK: Hub Bus Routing — Implement register_to_bus Engine Action
 
-**Status**: BACKLOG
+**Status**: COMPLETED
 **Priority**: HIGH
 **Type**: architecture
 **Created**: 2026-07-01
