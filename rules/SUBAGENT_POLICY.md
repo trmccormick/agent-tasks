@@ -104,7 +104,7 @@ A subagent’s result never counts as independent review under the governing rev
 
 ## 7. Relationship to the rest of the system
 
-- Formal tasks, review, promotion, and human dispatch follow `rules/GUARDRAILS.md`, `rules/TASK_REVIEW.md`, and the selected task file.
+- Formal task lifecycle, authority, promotion, and human dispatch follow `rules/GUARDRAILS.md` and the selected task file. The recommended review process is described in `workflows/task-review/REVIEW_WORKFLOW.md`.
 - General delegation authority and bounded implementation/research/review work packages are defined by `rules/ORCHESTRATION.md`.
 
 ---
