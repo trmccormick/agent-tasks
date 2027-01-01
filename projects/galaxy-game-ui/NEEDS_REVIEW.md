@@ -2,7 +2,7 @@
 
 Short, active list of items that need a second opinion or a human decision. Primary interface for review and planning agents: read this first, then `status.md`.
 
-**Last updated:** 2026-11-11 (entry 16 added; editing rules added. Earlier: entries 1, 2, 5, 8 closed; entries 11-13 added; entry 6 and 7 refreshed. Drafted by a Claude web session as text, saved by Tracy)
+**Last updated:** 2026-12-31 (entry 22 addendum added) (entry 16 added; editing rules added. Earlier: entries 1, 2, 5, 8 closed; entries 11-13 added; entry 6 and 7 refreshed. Drafted by a Claude web session as text, saved by Tracy)
 **Evidence labels:** VERIFIED = a command or a read of GitHub `main` shows it. REPORTED = stated by a person or agent, not re-checked.
 
 ## How this file works
