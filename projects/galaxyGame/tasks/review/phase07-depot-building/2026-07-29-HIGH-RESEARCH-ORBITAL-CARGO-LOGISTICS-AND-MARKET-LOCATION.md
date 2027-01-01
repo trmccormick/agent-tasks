@@ -181,3 +181,16 @@ The existing addendum's high-level findings remain valid. This focused recheck a
 These are code-path findings, not a proposed design. The active [Player Inventory and Settlement Storage](https://github.com/trmccormick/galaxyGame/blob/develop/docs/wiki/logistics/player_inventory_and_settlement_storage.md) page remains the owner-intent authority: player ownership is separate from settlement capacity; docked craft capacity contributes to capacity checks without merging inventory; one shared settlement market does not remove physical logistics. Do not rewrite that intent to match current code.
 
 **Review disposition:** keep this task in its existing Review folder. It is not dispatch authorization. The next useful review step is to map each owner-intent rule to its exact current reader/writer and decide whether the minimum follow-up is a bounded inventory-capacity task, a market-reservation task, or an explicitly deferred design gap. Do not create a broad duplicate task or implement a new unified inventory system from this review.
+
+## Current-source recheck — 2027-01-01 (develop 0f6a0852)
+
+A targeted recheck of the same six relevant files against the current GalaxyGame `develop` tip (`0f6a08522bc7c14525a9e5c4a3a72a50fc1de8bb`) confirms that the January 1 findings above remain applicable:
+
+- `BaseSettlement` still has `docked_crafts`, while storage-capacity helpers still derive from attached storage units rather than adding docked craft capacity.
+- `OrbitalSettlement#total_storage_capacity` still sums structures, but `Inventory#inventoryable_capacity` does not call that method.
+- Surface-storage inventory still returns infinite available capacity and bypasses the ordinary capacity-exceeded check.
+- `InventoryManager.transfer_item` still mutates item quantities directly without the normal `Inventory#add_item` capacity path or owner-filtered source lookup.
+- `Inventory#current_storage_of` / `total_stored` remain amount-based rather than owner/location-aware.
+- `Marketplace#find_matching_orders` still uses the synthetic NPC buy-order path with fixed capacity; `Market::Order` still has no storage-reservation field.
+
+The owner-intent wiki remains unchanged in meaning: one settlement-wide market, player ownership separate from settlement capacity, docked craft capacity counted without merging contents, and physical logistics kept distinct. No runtime, database, market simulation, or specs were run. This recheck updates the source checkpoint only; it does not authorize implementation or change the review disposition.
