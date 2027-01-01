@@ -1,7 +1,7 @@
 # Test Evidence Report: missions_v2:demonstrator Execution Failure Reporting Fix
 
 **Date Completed**: 2026-12-29  
-**Task File**: `/Documents/git/agent-tasks/projects/galaxyGame/tasks/active/2026-12-29-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-HONEST-EXECUTION-FAILURE.md`  
+**Task File**: `/Documents/git/agent-tasks/projects/galaxyGame/tasks/completed/2026-12/2026-12-29-HIGH-BUG-FIX-DEMONSTRATOR-RAKE-HONEST-EXECUTION-FAILURE.md`  
 **Branch**: `fix/demonstrator-execution-failure-reporting`  
 **Deliverables**: 
 - Modified: [lib/tasks/missions_v2_demonstrator.rake](../../../galaxyGame/galaxy_game/lib/tasks/missions_v2_demonstrator.rake)
@@ -320,3 +320,12 @@ Limit: separate stdout and stderr captures of the old behaviour were not recorde
 ## Post-fix results
 
 Focused spec: 4 examples, 0 failures. Full suite on `develop` at `b383b4ad`: 5076 examples, 4 failures, 56 pending.
+
+
+## Subsequent integration update — 2026-12-31
+
+- The honest-exit Rake implementation, four-example focused spec, and corrected `docs/changes` note are now present on GalaxyGame `develop`. The Rake/spec/change-note contents match the feature branch at `a6be2f674b70e67a2006c0711004a5272183dc4e`; the change index also contains the entry.
+- The task has been moved to `tasks/completed/2026-12/` and its completion status is reconciled.
+- The earlier full-suite result at `b383b4ad` (5,076 examples, 4 failures, 56 pending) predates the separate four-failure repair (`61abb207`, merged as `fb1ce327`). The later full-suite run on `develop` was **5,099 examples, 0 failures, 56 pending**, reported in `2026-12-31-WEB-SESSION-HANDOFF.md`; it ran before the docs-only `55676d53` commit.
+- The fourth focused example is within scope: the task's Step 2 explicitly requires an exception after one successful iteration. The task's Step 4 requires the focused spec; the full-suite run was additional integration verification.
+- This supersedes the earlier statement that the feature branch still needed a PR/merge into `develop`. The implementation is already present on `develop`; no further dispatch or branch mutation is required. The two pre-existing untracked integration-test scripts remain separate and were not included.
