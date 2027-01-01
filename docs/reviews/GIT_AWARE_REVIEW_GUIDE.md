@@ -1,6 +1,6 @@
 # Git-Aware Project Review Guide
 
-> **Policy authority:** `rules/TASK_REVIEW.md` defines the canonical cross-project review requirements, independence, evidence, finding reconciliation, and readiness/promotion boundaries. This guide defines the distinct follow-up validation performed against the actual application repository and project wiki.
+> **Workflow reference:** `workflows/task-review/REVIEW_WORKFLOW.md` describes the recommended review stages and handoffs. This guide defines the distinct follow-up validation performed against the actual application repository and project wiki.
 
 **Last Updated**: 2026-12-20  
 **Applies To**: Independent agents assigned to perform Git-aware validation of a draft task after the initial draft-review cycle reaches GO  
@@ -93,7 +93,7 @@ After findings are addressed, the human reviews the revised task and consolidate
 
 ## Related Procedures
 
-- `rules/TASK_REVIEW.md` — canonical review policy and stage ordering.
+- `workflows/task-review/REVIEW_WORKFLOW.md` — recommended review workflow and stage ordering.
 - `../../REVIEW_AGENT_GUIDE.md` — initial web draft-review procedure.
 - `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md` — review package and dispatch instructions.
 - `docs/reviews/FINAL_PROMOTION_PROMPT_TEMPLATE.md` — final readiness/promotion handoff.
