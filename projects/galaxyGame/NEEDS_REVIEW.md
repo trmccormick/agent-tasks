@@ -77,13 +77,6 @@ Do not append dated narrative addenda to an existing entry. Update the concise q
 
 ## Current entries
 
-### HLT Prototype bootstrap → AI Manager handoff — independent architecture review pending
-
-- **Question / blocker:** Does the focused review package establish the smallest truthful path from HLT landing and named-settlement initialization to AI Manager-owned equipment deployment, robot operation, persisted outcomes, and finite Rake exit?
-- **Canonical package:** [bootstrap and Manager handoff README](tasks/backlog/drafts/03-hlt-prototype-launch/bootstrap-and-manager-handoff/README.md) and [architecture review draft](tasks/backlog/drafts/03-hlt-prototype-launch/bootstrap-and-manager-handoff/2026-12-13-HIGH-ARCHITECTURE-HLT-PROTOTYPE-BOOTSTRAP-MANAGER-HANDOFF-REVIEW.md). Both remain drafts.
-- **Current evidence:** The prior Claude inventory-to-active-unit review and response are preserved in [context history](archive/NEEDS_REVIEW_CONTEXT_2026-12.md). The completed Manager runtime-entrypoint review found no production Manager constructor/tick caller; the current source has a Manager class but does not establish the recurring runtime handoff. The owner sequence requires Manager ownership after landing/settlement initialization; the exact bridge to TaskExecutionEngineV2 remains unresolved.
-- **Next disposition:** Independent review of the focused package against current source, current HLT/AI Manager wiki, and exact task/data dependencies. Keep the broader AI Manager strategy work parked. No implementation, promotion, or dispatch is authorized.
-
 ### 2026-12-31 — Missions V2 tracked-data, parameter, and port-contract review
 
 - **Question / blocker:** Do the current tracked and owner-local Missions V2 files, task references, parameter bindings, port schemas, and validation tools agree with the owner-approved authoring contract?
@@ -304,3 +297,12 @@ Do not append dated narrative addenda to an existing entry. Update the concise q
 - **Current access gap:** available repository inspection does not expose the live Dependabot alert records. No current alert list, affected package/path, advisory, installed version, patched version, or production exposure has been verified. Do not infer that the alerts remain open or that they have been fixed.
 - **Next action:** a repository maintainer with GitHub Security access must check **Security → Dependabot alerts** on the default branch and provide the current alert details. Then triage each alert separately, recording severity, dependency and affected path, vulnerable and patched versions, dependency reachability/runtime exposure, and whether an update is safe. Do not update dependencies, branches, or security settings as part of this review.
 - This remains independent of the accepted `fix/factory-before-build` GO and its code follow-ups. No security change or remediation was performed.
+
+
+### 2027-01-01 — HLT Prototype bootstrap → AI Manager handoff (current-source review pending; refreshed)
+
+- **Owner-required sequence:** finite HLT bootstrap establishes Cape-origin craft, satellite release, Luna landing, named settlement, and cargo handoff; then the AI Manager takes responsibility for equipment deployment, robot assignment/operation, reports, decisions, and persisted outcomes. The bootstrap Rake exits at handoff and is not the operating brain.
+- **Current source baseline:** GalaxyGame `develop` at `0f6a08522bc7c14525a9e5c4a3a72a50fc1de8bb`. The `hlt_prototype_bootstrap.rake` remains a scaffold: HLT/manifest creation, satellite release, flight/landing, settlement creation, cargo transfer, V2 deployment, and Manager handoff are still `BUILD:` placeholders or commented examples.
+- **Manager/runtime gap:** `AIManager::Manager` and `Manager#advance_time` exist, but no production instance constructor or tick caller was found. `StrategySelector` can call `TaskExecutionEngineV2` for resource acquisition, not a complete HLT surface-deployment/robot-operation path. The separate `OperationalManager` and Sidekiq location-operation jobs are not proof of the required Manager runtime. The class method `fulfill_material_request` is not an instance/tick entry point.
+- **Canonical package:** [Bootstrap and Manager Handoff README](tasks/backlog/drafts/03-hlt-prototype-launch/bootstrap-and-manager-handoff/README.md) and [architecture review draft](tasks/backlog/drafts/03-hlt-prototype-launch/bootstrap-and-manager-handoff/2026-12-13-HIGH-ARCHITECTURE-HLT-PROTOTYPE-BOOTSTRAP-MANAGER-HANDOFF-REVIEW.md), both refreshed with the current source baseline. The review draft now uses `develop` as primary; `upgrade/rails-8.2` is 140 commits behind with zero ahead and is stale.
+- **Next disposition:** independently review the focused package against current HLT/AI Manager intent, map the actual post-landing call chain and persisted handoff, and recommend only the smallest missing bridge. Keep general AI Manager strategy/teaching work parked. No Rake, test, database, mission-data, deployment, or implementation work is authorized.
