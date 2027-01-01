@@ -210,7 +210,7 @@ Potential document responsibilities:
 
 This is a proposed division of documentation responsibilities, not an approved migration plan. Existing files should be edited only after comparing their current contents and deciding which information is authoritative, which is duplicated, and which is still needed for operational clarity.
 
-## 9.1 Relationship to Samvera and possible WVU use
+## 9. Relationship to Samvera and possible WVU use
 
 Use Samvera's established development practices as the primary external reference when this workflow touches code contribution, review, branching, CI, integration, or release. Hyku-specific guidance can supplement that reference where relevant. Do not invent a competing lifecycle in this personal workflow repository.
 
