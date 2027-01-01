@@ -77,14 +77,6 @@ Do not append dated narrative addenda to an existing entry. Update the concise q
 
 ## Current entries
 
-### 2026-12-31 — Factory-before-build follow-ups: three research drafts
-
-- **Question / blocker:** What is the smallest evidence-backed follow-up for the accepted F-01 volatile accounting concern, F-02 Sabatier landed-input-cost coverage, and seeded Earth/Venus transit fallback coverage?
-- **Canonical plan:** [factory-before-build follow-ups README](tasks/backlog/drafts/factory-before-build-followups/README.md).
-- **Drafts:** [F-01 volatile-release mass/accounting](tasks/backlog/drafts/factory-before-build-followups/2026-12-31-HIGH-RESEARCH-VOLATILE-RELEASE-MASS-ACCOUNTING.md); [F-02 Sabatier landed-input-cost coverage](tasks/backlog/drafts/factory-before-build-followups/2026-12-31-MEDIUM-RESEARCH-SABATIER-LANDED-INPUT-COST-COVERAGE.md); [Transit seeded-body fallback coverage](tasks/backlog/drafts/factory-before-build-followups/2026-12-31-MEDIUM-RESEARCH-TRANSIT-SEEDED-BODY-FALLBACK-COVERAGE.md). All are read-only research drafts, not implementation or test tasks.
-- **Current code evidence:** F-01 service updates gas percentages but does not visibly reconcile gas mass, total atmospheric mass, or pressure; current spec checks percentages only. F-02 current NPC pricing tests already cover some local-vs-import behavior, but the pricing method does not visibly roll up imported feedstock landed costs; historical removed assertions need recovery. TransitEngine uses fallback when orbital data is absent; synthetic fallback is tested, but the seeded Earth/Venus example does not assert which path is used.
-- **Next disposition:** Independent review of the three drafts; research only after normal approval. Preserve the accepted GO for the original merge and do not reopen F-03 dynamic-path coverage.
-
 ### 2026-12-31 — Dependabot alert state and security triage
 
 - **Question / blocker:** Tracy reported five Dependabot alerts on the GalaxyGame default branch (three high, two low) in the December 28 review. What is their current state, affected dependency/path, fix availability, and production exposure?
