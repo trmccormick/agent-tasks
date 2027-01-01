@@ -77,23 +77,6 @@ Do not append dated narrative addenda to an existing entry. Update the concise q
 
 ## Current entries
 
-### 2026-12-31 — Sol JSON source selection differs by entry path
-
-**What was checked (source-verified, read-only):**
-- The owner clarified that `sol.json` is the intentionally slim testing subset and `sol-complete.json` is the fuller current dataset. Both may change; neither is a final/frozen contract.
-- Main-app `Lookup::StarSystemLookupService#fetch('Sol')` and `#fetch('SOL-01')` explicitly prefer `sol.json`, with `sol-complete.json` as fallback.
-- `galaxy_game/db/seeds.rb` invokes `SystemBuilderService.new(name: 'sol-complete')`, which resolves the fuller file by filename.
-- `SystemGeneratorService#generate_from_predefined_data` passes the system identifier to `SystemBuilderService`; for `SOL-01`, the lookup special case selects the slim `sol.json`.
-- `SystemBuilderService#normalize_celestial_bodies_structure` supports both the grouped-hash and flat-array formats. The existing lookup spec tests Sol name/identifier resolution but does not assert which source file is selected or the body inventory.
-- The current UI prototype mirrors the same lookup preference. Its read-only development JSON mount is not a production source-selection policy.
-
-**Why this matters:** the direct seed path and identifier-based predefined-system path can build different Sol body inventories from the same data directory. This is a source-level difference; runtime consequences or gameplay impact have not been established. The earlier Earth field comparison only established equality for the Planetary fields reviewed, not equivalence of the full Sol datasets.
-
-**Needed owner decision:** confirm whether the different entry-path behavior is intentional, or establish one explicit source-selection rule. If `sol.json` is only a test subset, determine how that test role is selected without silently making it the default for identifier-based system construction. Preserve the owner's expectation that Sol JSON and its schema will continue to evolve.
-
-**Boundaries:** planning/reconciliation only. Do not change lookup code, seed behavior, JSON data, fixtures, tests, or production/API behavior before the source-selection policy is confirmed. No new task was created because StarSim work selection remains owner-directed; this finding is recorded in the active StarSim wiki at `docs/wiki/astronomy/starsim_world_generation_and_population.md`.
-
-
 ### 2027-01-01 — HLT Prototype flight profile and satellite release (owner decision pending; refreshed)
 
 - **Owner decision still required:** Which scenario establishes the experimental HLT at Luna before landing: (1) begin in lunar orbit and treat Earth-to-Moon transport as back-story; (2) begin in low Earth orbit and use the HLT's own propulsion for the transfer; or (3) have a separate vehicle deliver the HLT to lunar orbit? No option is selected by this review.
@@ -201,3 +184,11 @@ Do not append dated narrative addenda to an existing entry. Update the concise q
 - **Current evidence boundary:** GalaxyGame `develop` at `0f6a08522bc7c14525a9e5c4a3a72a50fc1de8bb` tracks the HLT design wiki and bootstrap Rake scaffold, but no HLT Prototype manifest, craft blueprint, matching operational-data/variant files, or named battery-pack/robot data files were found in the tracked tree. The 2026-12-04 fit draft's manifest v2.3 and the 2026-12-13 battery-file listing are historical reports, not proof of the current owner-local files. Those local files have not been inspected in this audit.
 - **Existing drafts — keep scopes separate:** [HLT manifest and physical-fit review](tasks/backlog/drafts/02-json-data-review/2026-12-04-MEDIUM-ARCHITECTURE-HLT-PROTOTYPE-DATA-REVIEW.md) owns manifest identity/quantity, mass, packed dimensions, payload envelope, and mounts. [Installed battery-unit support](tasks/backlog/drafts/02-json-data-review/2026-12-11-MEDIUM-ROBOT-AND-CRAFT-BATTERY-UNIT-SUPPORT.md) owns inventory-to-active-battery lifecycle, robot/craft host behavior, charge/discharge, and charging evidence. The HLT workstream README assigns these concerns to distinct phases and explicitly defers battery/runtime redesign from the manifest fit pass.
 - **Next disposition:** Retain both drafts. Before either is dispatched, confirm the current local manifest and the exact owner-local blueprint/operational-data files and update the stale historical status notes. Preserve the owner-approved separate installable battery-unit design; do not reopen it. Do not infer fit from an old Library artifact or battery support from blueprint presence alone. No JSON, code, Rake, or wiki changes are authorized.
+
+### 2027-01-01 — Sol JSON source selection differs by entry path
+
+- **Question / blocker:** Is it intentional that the direct seed path builds from `sol-complete`, while identifier-based system generation for `SOL-01` prefers `sol.json`? If so, how is the slim testing subset selected without becoming the implicit default for general system construction?
+- **Current source evidence:** GalaxyGame `develop` at `0f6a08522bc7c14525a9e5c4a3a72a50fc1de8bb`. `db/seeds.rb` explicitly calls `StarSim::SystemBuilderService.new(name: 'sol-complete')`. `SystemGeneratorService#generate_from_predefined_data` passes the existing system identifier to the builder. `StarSystemLookupService#fetch` special-cases `Sol` and `SOL-01` to prefer `sol.json`, falling back to `sol-complete.json`; a direct `sol-complete` name uses normal filename matching. The lookup spec checks name/identifier resolution but does not assert selected source file or body inventory.
+- **Data boundary:** Neither `sol.json` nor `sol-complete.json` is present in the tracked `develop` tree inspected here. Owner-confirmed intent remains that `sol.json` is a slim testing subset and `sol-complete.json` is fuller data; actual local file contents and their evolving schemas were not inspected in this audit.
+- **Canonical context:** [StarSim world generation and population](https://github.com/trmccormick/galaxyGame/blob/develop/docs/wiki/astronomy/starsim_world_generation_and_population.md) documents JSON as the world-data handoff and the separate predefined/procedural paths, but does not settle this source-selection policy.
+- **Next disposition:** Retain as a narrow owner decision. Do not change lookup, seed behavior, JSON, fixtures, or tests until the source-selection rule is explicit. No implementation task is justified yet.
