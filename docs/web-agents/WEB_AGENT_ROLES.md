@@ -6,6 +6,33 @@
 
 "Web agent" describes the session environment, not one uniform job. Assignments must identify the role, evidence boundary, required access, permitted actions, and expected output. Do not make every web agent follow the coordinator's startup checklist or assume every reviewer can access the same materials.
 
+## Environment and access profiles
+
+Environment, repository access, and assigned role are separate dimensions. Do not use a provider/model name as a proxy for capability.
+
+### Environments
+
+- **Free Web sessions:** ChatGPT, Gemini, Grok, and Perplexity web sessions. These are separate from GitHub Copilot sessions and local Ollama execution. Their actual GitHub visibility and connected tools vary by session.
+- **GitHub Copilot:** Distinguish Copilot's web experience from the VS Code/plugin environment. A VS Code session may have a local checkout and tools; verify the active workspace and permissions.
+- **Local Ollama agents:** Local model sessions, commonly used through the configured Copilot/Ollama setup. Their repository, shell, test, and subagent capabilities depend on the machine and integration actually connected.
+
+The same provider or model may be available in more than one environment. Keep handoff histories separate when the environment differs (for example, grok-free-web versus a Grok session through GitHub Copilot).
+
+### Access profiles
+
+| Profile | Meaning | What the agent may claim |
+|---|---|---|
+| Supplied-context only | Can use only the task, files, and context supplied to the session. | Findings are based on supplied evidence; no live repository verification. |
+| GitHub read | Can inspect the named repository and relevant public/project documentation through GitHub or web access. | May cite the exact repository revision and paths actually inspected. |
+| Local workspace | Can inspect a specific local checkout and use the tools exposed in that workspace. | Must report resolved path, branch, HEAD, and working-tree state; distinguish local changes from origin. |
+| GitHub write | Has an authorized connected integration that can create/update files in the target repository. | May perform only the explicitly authorized file changes and must verify the resulting commit and file. |
+
+Access must be checked for the exact session and target repository. Read access does not imply write access; local workspace access does not imply remote write permission; write access does not imply shell, Docker, test, branch, or deployment capability.
+
+**ChatGPT with its connected GitHub integration is a documented write-capable exception in this workflow.** Even on the Free tier, this session can directly create or update authorized files in accessible personal repositories owned by trmccormick, including agent-tasks. A clear request naming the repository, file, and change authorizes that file-level GitHub Contents API write and its inherent commit under GUARDRAILS Rule 26. This is not a local working-tree edit and does not provide shell, Docker, or test execution. It does not grant write authority over organization-owned repositories such as WVU/Samvera.
+
+Other Free Web agents, including Grok and Claude web sessions, must be treated as read-only for repository work unless a specific session exposes and is authorized to use a write integration. Do not infer write access from GitHub read access, a prior Copilot entitlement, or the model/provider name. When a read-only web agent identifies a documentation or tracking change, ChatGPT may apply the explicitly requested change directly to the personal repository. This can avoid spending a local implementation agent such as Qwen on simple repository-documentation edits, preserving local execution capacity for code work, tests, and tasks requiring the local workspace.
+
 ## Roles
 
 ### 1. Independent supplied-package draft reviewer
@@ -66,6 +93,7 @@ If the required repository or wiki access is unavailable, report the limitation 
 
 **Required evidence and access:**
 - `rules/WEB_AGENT_HANDOFF.md`.
+- A confirmed access profile appropriate to the operation. ChatGPT may directly perform explicitly requested file-level updates in authorized trmccormick personal repositories; other sessions must use their confirmed read/write capabilities.
 - The exact canonical prompt, task, or workflow template for the requested operation.
 - Applicable project `SESSION_GUIDANCE.md` and relevant project/task history when coordinating project work.
 - Access appropriate to the specific operation; do not assume that a coordinator can inspect local working-tree state.
@@ -93,6 +121,7 @@ Before starting, establish:
 4. **Evidence boundary:** Which task, current template, skill references, and prior reports are actually supplied? For Git-aware follow-up, use the separate Git-aware access instructions.
 5. **Authority:** Is the assignment read-only, drafting/revision, coordination, or an explicitly authorized lifecycle action?
 6. **Output:** What report, prompt, revised artifact, or handoff is required?
+7. **Environment and access profile:** Is this Free Web, Copilot web, Copilot VS Code, or local Ollama? Is access supplied-context-only, GitHub read, local workspace, or authorized GitHub write? Record what was actually verified.
 
 If the prompt's title, background, objective, questions, repository, attachment, or prior reports refer to different tasks, stop and correct the assignment before proceeding. The complete filename is necessary but not sufficient to establish scope.
 
