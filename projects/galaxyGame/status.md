@@ -7,9 +7,9 @@
 
 | Repository / ref | Revision | Evidence boundary |
 |---|---|---|
-| `trmccormick/galaxyGame` `develop` | `6f286e9f8cb0ce5a5894f8d744db1e9117b00b35` | Focused terrain, game-time/TerraSim, StarSim position, unit-thermal, and satellite chassis/variant reviews used code at parent `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b`; latest commits add source-backed wiki notes |
+| `trmccormick/galaxyGame` `develop` | `58ae5b659244aa2c738031513677a89faf5d34c0` | Focused terrain, game-time/TerraSim, StarSim position, unit-thermal, satellite chassis/variant, and Atmosphere dust reviews used code at parent `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b`; latest commits add source-backed wiki notes |
 | `trmccormick/galaxyGame` `main` | `8f3ee8028249e55b5e61d9daf45f85275d043495` | Prior audit baseline |
-| `trmccormick/agent-tasks` `main` | `b855751a68625c8f01d05efcd4df9ba76fedb693` | Review workflow and refreshed Geosphere/Game-time/StarSim/thermal/HLT-satellite entries with research-draft reconciliation; main-only branch state verified |
+| `trmccormick/agent-tasks` `main` | `f342df3bb080965feb6610341c02a2ca73e4f871` | Review workflow and refreshed Geosphere/Game-time/StarSim/thermal/HLT-satellite/Atmosphere-dust entries; main-only branch state verified |
 
 This is remote repository inspection, not a local checkout audit. Ignored/local JSON data and untracked files on Tracy's machines were not available. No RSpec, Rake, database, or LLM command was run for this status update. The agent-tasks repository is main-only. The branch list was rechecked during this update and contains only `main`; the previously improper planning branch is no longer present.
 
@@ -65,7 +65,7 @@ Review and refine every affected existing Review task and draft toward a simple,
 10. **Sabatier pricing:** existing specs cover some local-vs-import behavior, but current pricing methods do not visibly roll up imported feedstock landed costs. The F-02 research draft compares actual behavior, historical assertions, and canonical policy.
 11. **Transit fallback:** the seeded Earth/Venus example does not assert whether the dynamic or fallback path was used; synthetic fallback coverage exists. The new research draft verifies seed provenance and path selection.
 12. **Historical four-failure suite:** the 5,076-example, 4-failure, 56-pending report at `b383b4ad` was later addressed by commit `61abb207` and merge `fb1ce327`. Tracy subsequently reported 5,099 examples, 0 failures, 56 pending on `develop` before docs-only commit `55676d53`. That is the latest recorded result, not a test run from this reconciliation session.
-13. **Atmosphere dust:** current `develop` lacks the `normalize_dust_value` fix recorded on `upgrade/rails-8.2`; independent review of that branch, raw legacy-row evidence, and the malformed-dust policy decision remain open.
+13. **Atmosphere dust:** the model-level `dust` reader/setter normalization fix is present in current `develop` (commit `a5e511e9` is an ancestor). Independent static review confirms Hash/YAML/JSON normalization and synthetic legacy-row coverage; the raw persistence assertion, real legacy-row evidence, and owner decision on silent `{}` versus warning/raise remain open.
 14. **HLT bootstrap:** `galaxy_game/lib/tasks/hlt_prototype_bootstrap.rake` on current `develop` explicitly identifies itself as a scaffold with BUILD placeholders. Do not treat its output as evidence of completed bootstrap or mission execution.
 15. **Wormhole route finding:** current `WormholeNavigator` uses model fields that do not exist on `Wormhole`, traverses only outgoing edges, and returns only one shortest path, while the current Player View wiki requires bidirectional wormholes and alternative paths. A read-only research draft now owns caller, eligibility, and spec reconciliation.
 16. **Manufacturing component units:** current COGS, assembly availability, and `Blueprint#materials` readers consume BOM `amount` without preserving or checking a declared unit; the cost breakdown labels every amount as kg. A read-only research draft now owns the shared contract trace.
