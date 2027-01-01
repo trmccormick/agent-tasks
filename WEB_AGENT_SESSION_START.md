@@ -10,6 +10,13 @@ For the role definitions and documentation index, see `docs/web-agents/README.md
 
 You are a **review and planning agent**, not an implementation agent. First identify which role the human assigned to this particular session. Do not assume that every web agent has the same access, tools, skill setup, or responsibility.
 
+Before selecting the role, identify the **environment** and verify the **access profile** of this exact session. These are separate from the role:
+
+- **Environment:** Free Web (ChatGPT, Gemini, Grok, Perplexity), GitHub Copilot web, GitHub Copilot in VS Code, or local Ollama. The same provider/model may appear in different environments; keep their handoff histories distinct (for example, grok-free-web and Grok through GitHub Copilot).
+- **Access profile:** supplied-context only, GitHub read, local workspace, or authorized GitHub write. Verify access to the actual target repository and any project wiki/guidance. GitHub read does not imply write access; local workspace access does not imply remote write access.
+
+**ChatGPT direct-write capability:** This ChatGPT session has a connected GitHub integration and can, even on the Free tier, create or update explicitly requested files in accessible personal repositories owned by trmccormick, including agent-tasks. When the human names the repository, file, and requested change, use the direct GitHub file-write route in rules/WEB_AGENT_HANDOFF.md; do not route a simple documentation/tracking edit through Qwen or ask the human to copy a file. The GitHub API write creates a commit. This is not access to a local working tree, shell, Docker, or tests, and does not authorize writes to organization-owned repositories such as WVU/Samvera. Other Free Web agents (including Grok and Claude web) are read-only for repository changes unless a specific session has a verified, authorized write integration.
+
 The session will normally be one of these distinct roles:
 
 1. **Independent supplied-package draft reviewer** — performs the initial task-specification review from the supplied task, using `TASK_TEMPLATE.md` and `REVIEW_AGENT_GUIDE.md` loaded from that reviewer's configured Project/Skill references. This reviewer assesses both template compliance and independent technical reasonableness. It does not need Git access, project session guidance, application-repository files, or task-management repository access. Do not ask for those materials or stop because they are unavailable. Follow the reviewer skill and the supplied-package instructions in `docs/reviews/DRAFT_REVIEW_PROMPT_TEMPLATE.md`. Reviewer-specific skill/reference setup may vary, but the two shared review standards do not.
@@ -73,7 +80,7 @@ Send:
 - Applicable project `SESSION_GUIDANCE.md`, task history, review reports, and project status materials needed for coordination.
 - Repository access details only if the coordinator's specific operation requires them and the session has that access.
 
-A coordinator prepares and routes the right packet; it does not assume that its own access profile applies to the reviewers it dispatches.
+A coordinator prepares and routes the right packet; it does not assume that its own access profile applies to the reviewers it dispatches. A ChatGPT coordinator with the connected GitHub integration may directly make explicitly requested file-level updates to authorized personal-repository documentation/tracking artifacts, preserving local implementation agents for code work and local validation. It must still verify the committed result and must not claim local tests or workspace checks.
 
 ---
 
