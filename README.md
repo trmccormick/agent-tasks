@@ -35,8 +35,8 @@ The agent-tasks repository is the **continuity and coordination system**. It pre
 
 ### Shared Infrastructure Across Projects
 **Location**: `<agent-tasks>/`  
-**Scope**: Rules, task templates, routing, and core execution protocols for ALL projects.  
-**Ownership**: Agent tooling (updated when core workflow rules change).
+**Scope**: Rules, reusable workflows, task templates, routing, and core coordination resources for ALL projects. Rules define mandatory agent behavior and authority; workflows describe recommended ways to organize recurring processes.  
+**Workflow index**: [`workflows/README.md`](workflows/README.md) — shared process guidance, with project-specific workflows indexed under each project.
 
 ### Project-Specific Data (Managed Inside Individual Repositories)
 **Location**: Look inside the respective project's documentation folder.  
