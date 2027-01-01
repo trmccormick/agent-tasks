@@ -2057,6 +2057,11 @@ This is a source/wiki reconciliation only. No Rake was run; no code, JSON, manif
 
 **Status**: OPEN — implementation corrections and targeted verification needed before relying on this branch's V2 mission execution/scenario helper for follow-on mission rake work.
 
+**Addendum 2026-12-31 — current branch recheck and task crosswalk:** The named branch has advanced from the recorded `60ee9366` to `46d5c221` (2026-12-30). Re-reading the current branch and `develop` confirms the pre-seeding defect remains: `ensure_deploy_inventory_from_v2_tasks` still iterates only `profile_obj["phases"]` and resolves task references through legacy `MISSIONS_PATH`; the later execution path separately resolves `mission_plan_ref`, mission-plan phase files, and `tasks_v2/` references. V2 execution and V2 inventory pre-seeding therefore still use different reference-resolution paths.
+
+The branch's `galaxy_game/integration-tests/support/scenario.rb` still commits its transaction whenever `KEEP=1`, then checks accumulated results and exits nonzero on failure. A failed KEEP=1 scenario can still leave committed data. That file was not found at the same path on current `develop`, so this helper finding is branch-specific until its merge/lifecycle is established.
+
+The existing `missions-v2-profile-loading` workstream contains focused profile/phase/task loader drafts, but its README explicitly keeps Luna Rake delegation separate. Those drafts do not fix Rake inventory pre-seeding or the scenario helper's KEEP semantics. Keep both findings OPEN and separate; no duplicate task was created, no code/tests were changed, and no branch was dispatched.
 ### 2026-12-27 — Human-rated mission: first-generation PSR ice-mining equipment intent
 
 **What happened**: Planning discussion established a deliberately narrow initial PSR ice-mining capability for the human-rated mission. Existing prototype survey robots already provide survey/prospecting capability, so the initial mining package should not duplicate that work or attempt to establish a mature lunar mining industry.
