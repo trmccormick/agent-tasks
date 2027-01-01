@@ -229,3 +229,10 @@ Short, active list of items that need a second opinion or a human decision. Prim
 - Both the UI and main-app lookup implementations prefer `sol.json` for Sol and fall back to `sol-complete.json`; the main-app source explicitly calls the smaller file the scaled-down testing version. This is intentional, not a defect or reason to change source preference.
 - The fixture-level static Earth field inspection is therefore clear against the preferred test fixture. Actual runtime JSON root/mount and selected bytes remain unverified. Terrain/elevation/biome/resource grids remain absent from the Earth body record and require a separate source.
 - **Next action:** verify the UI runtime path and selected fixture, then continue the static Planetary payload field mapping. Keep terrain source discovery separate. No application implementation or dispatch authorized.
+
+
+**Addendum 2026-12-31 — Sol fixture role and lookup-selection discrepancy:**
+- Main-app `docs/reference/ARCHITECTURE_ANSWERS_FOR_GROK.md` labels `sol-complete.json` as the complete/canonical Sol file and `sol.json` as partial/test ("DO NOT USE"). The current main-app and UI `StarSystemLookupService` implementations nevertheless prefer `sol.json` unconditionally for Sol and describe it as the scaled-down testing version.
+- The UI development Compose mount is read-only and described in the UI wiki as a fixture/testing bridge. The slim file is appropriate as a test fixture there; that does not make it the canonical full dataset or establish it as the production source.
+- Both files' Earth records match for the Planetary fields reviewed, so this discrepancy does not block the current Earth field mapping. It should be reconciled before changing lookup behavior or treating the current preference as a production API contract.
+- No source data, lookup code, UI code, API, fixtures, or tests were changed.
