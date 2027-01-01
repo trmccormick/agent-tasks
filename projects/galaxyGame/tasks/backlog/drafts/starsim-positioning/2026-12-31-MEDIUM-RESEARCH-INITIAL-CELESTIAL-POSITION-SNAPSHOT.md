@@ -7,7 +7,7 @@ type: research
 system_domain: OTHER
 mvp_alignment: OTHER
 local_worker_safe: true
-last_updated: 2026-12-31
+last_updated: 2027-01-01
 ---
 
 # Research initial celestial position snapshot and provenance
@@ -22,23 +22,26 @@ Keep the immutable StarSim seed/output separate from active calculated `Location
 
 ## Current source evidence
 
-GalaxyGame `develop` at `a1e08b5ffc19f270f052de455bfda414f32fd306` (read-only):
+GalaxyGame `develop` at `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b` (read-only; focused source/schema review on 2027-01-01):
 
-- `CelestialBodies::CelestialBody` has an `after_create :ensure_spatial_location` callback. The current method creates `(0.0, 0.0, 0.0)` whenever no spatial location exists; it does not mark the values as placeholders.
-- `Location::SpatialLocation` stores X/Y/Z and polymorphic `spatial_context` / `locationable` associations. The inspected model has no explicit position-validity, source, epoch, coordinate-frame, or units fields.
-- `CelestialBodies::Star` has no corresponding spatial-location association/callback in the inspected model.
-- `OrbitalMechanics` can derive distance and related quantities from existing spatial locations/orbital relationships, but the inspected concern does not establish an initial Cartesian position from orbital elements.
-- `StarSim::SystemBuilderService` creates stars, celestial bodies, and orbital relationships, and invokes automatic terrain generation. The complete position assignment path and any additional initializer/caller have not yet been established.
-- The active StarSim wiki explicitly distinguishes original generation seed from evolving spatial state and states that zero-coordinate placeholders are not proof of valid positions. It specifies known → derived → generated → unavailable handling and recorded provenance.
+- `CelestialBodies::CelestialBody` has a `spatial_location` association and an `after_create :ensure_spatial_location` callback that creates a zero-valued `(0,0,0)` record when absent. It does not attach validity or provenance.
+- `CelestialBodies::Star` is a separate ActiveRecord model, not a `CelestialBody` subclass; its model and `stars` table have no spatial-location association or Cartesian coordinate columns. `SolarSystem` likewise has no spatial coordinate columns in the inspected schema.
+- In the inspected `StarSim::SystemBuilderService` path, `create_star_record` persists star attributes but does not create a spatial location. `create_celestial_body_record` creates body records and parent-body associations; it does not assign Cartesian positions or create an `OrbitalRelationship`. Its attribute exclusion list drops the `orbits` key. `create_star_distances` stores supplied star-distance records or derives a distance from the legacy `semi_major_axis` column; this is not an initial position or a complete orbit.
+- `OrbitalMechanics` is included by `CelestialBody`, adds spatial/orbital relationship associations, and calculates some distances from existing locations or relationships. It does not initialize a first Cartesian position. The `orbital_relationships` table has fields including `mean_anomaly_at_epoch` and `epoch_time`, but the inspected SystemBuilder path does not populate that table.
+- The model has multiple orbital-value representations requiring seed/consumer reconciliation: `celestial_bodies.semi_major_axis` is used by `create_star_distances` as an AU value converted to meters, while the UI's `orbital_elements.semi_major_axis` adapter treats the JSONB value as meters and converts it to AU. Do not collapse these fields or select a unit convention without inspecting actual data and all consumers.
+- The `spatial_locations` schema stores name, X/Y/Z, polymorphic `spatial_context` and `locationable` links, and timestamps. It has no explicit validity, coordinate-frame, units, source, epoch, or precision fields. The `stars` and `solar_systems` tables do not add an alternate Cartesian position store.
+- The current `galaxy-game-ui` Player Space controller loads UI universe/galaxy fixtures and enriches systems from its star-system lookup. Its Space renderer treats zero coordinates as unavailable unless explicitly marked valid; when coordinates are unavailable but orbital distances are supplied, it can render stable pseudo-random, display-only starting phases and explicitly labels them as schematic. That fallback uses a stable system/body hash rather than establishing a physical ephemeris. The Planetary view controller still supplies mock Earth data. These are presentation/prototype paths, not authoritative backend position initialization.
+- The tracked `galaxy_game/data/json-data` directory in this `develop` snapshot contains `missions_v2` only. The repository root `.gitignore` excludes `/data/` and `/data/json-data/star_systems/*.json`; the curated and generated system seed files referenced by lookup code are therefore not available in this remote tracked-source review. Exact local seed contents/provenance remain unverified.
+- Focused specs cover `SpatialLocation` associations/coordinate validation/distance, the `CelestialBody` spatial association, `Star` model attributes, and broad `SystemGeneratorService` creation. The inspected spec tree has no direct `SystemBuilderService` spec and does not establish correct initial position assignment, star position creation, validity metadata, orbital epoch/phase persistence, or unit consistency.
 
-These are source-level observations. No runtime initialization, ephemeris retrieval, or database operation was performed.
+These are source-level observations. No local seed files, runtime initialization, ephemeris retrieval, database operation, or test was executed. The current StarSim wiki records the owner-confirmed initial-position policy and the focused implementation findings.
 
 ## Required investigation
 
 1. Read `docs/wiki/README.md` first, then the current StarSim Architecture and Protection Classes, System Blueprints and Procedural Generation, Game Time and Simulation Loop, and relevant spatial/API wiki pages. Separate ESTABLISHED intent from DIRECTION and OPEN decisions.
 2. Recheck the exact current `develop` revision. Trace every system creation route (predefined seed, real-system lookup, hybrid seed completion, and fully procedural generation) through import/build to persisted stars, bodies, orbital relationships, and spatial locations.
 3. Identify every writer and reader of `SpatialLocation` for stars, planets, moons, systems, and other objects. Trace `ensure_spatial_location`, callbacks, factories, seed/import paths, API serializers, and any Admin/manual placement path. Determine whether any current path assigns valid calculated positions rather than zero placeholders.
-4. Inspect the actual current Sol and generated-system JSON/seed data available in the local checkout. Record exact paths and tracked/ignored/untracked provenance. Inventory orbital fields, units, parent relationships, phase/epoch fields, and any supplied Cartesian coordinates. If the relevant local seed data is unavailable, stop data-specific conclusions.
+4. Inspect the actual current Sol and generated-system JSON/seed data available in the local checkout. The tracked `develop` tree currently omits the ignored `data/json-data/star_systems/*.json` files, so do not infer their contents from the wiki or old reports. Record exact local paths and tracked/ignored/untracked provenance. Inventory both legacy top-level `semi_major_axis` and JSONB `orbital_elements` representations, their units, parent relationships, phase/epoch fields, and supplied Cartesian coordinates. If the relevant local seed data is unavailable, stop data-specific conclusions and state the limitation.
 5. Establish the supported orbital hierarchy and coordinate conventions. Distinguish star/system reference frames, barycenters, planet-relative moon orbits, and wider Galaxy View map positions. Do not assume all systems are heliocentric or that wormhole connectivity is a physical coordinate.
 6. Reconcile the known → derived → generated → unavailable policy. For Sol, identify where authoritative date-appropriate ephemerides are available; for known orbital elements, establish what is sufficient to calculate a game-start position; where phase is unknown, verify the owner-intended reproducible mean-anomaly fallback; where inputs are insufficient, preserve unavailable state rather than fabricating coordinates.
 7. Trace the game-creation timestamp/epoch source and whether it is persisted with the universe/system. Determine how source epochs, retrieval/validity dates, coordinate frames, units, precision, transformations, and generated seeds are preserved separately from active positions.
@@ -64,7 +67,7 @@ Save a concise evidence-based report under `projects/galaxyGame/summaries/` with
 - exact branch and commit inspected;
 - system-build/seed/import call graph;
 - position writer/reader matrix by object type;
-- orbital hierarchy, source-data field/unit, and coordinate-frame matrix;
+- orbital hierarchy, source-data field/unit (including separate legacy and JSONB semi-major-axis fields), and coordinate-frame matrix;
 - initial position validity and provenance assessment;
 - current UI display fallback/API contract;
 - existing spec coverage and gaps;
