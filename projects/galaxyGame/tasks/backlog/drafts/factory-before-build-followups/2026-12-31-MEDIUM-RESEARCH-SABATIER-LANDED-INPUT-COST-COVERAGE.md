@@ -30,6 +30,19 @@ Baseline source snapshot: GalaxyGame `develop` at `a1e08b5ffc19f270f052de455bfda
 - `npc_price_calculator_spec.rb` already contains local-vs-import examples, including a local price of 2.0/kg and cheaper-than-import behavior. Therefore, do not claim there is no local-production coverage.
 - `sabatier_reactor_spec.rb` currently has only a nil-settlement local-production check; `sabatier_refinements_spec.rb` contains a weak boolean-membership assertion. The exact three historical assertions and their intended semantics must be recovered before concluding what is missing.
 
+## Current source recheck — 2027-01-01
+
+GalaxyGame `develop` at `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b`:
+
+- `Market::NpcPriceCalculator` (blob `058129fd4bd944abd57ff15323e1d755f65fcc71`) still returns `pricing.lunar_production.cost_per_kg` when present, otherwise `EconomicConfig.local_production_cost`. `can_produce_locally?` checks the material's `available` flag, precursor capability, and settlement unit output resources; it does not itself establish feedstock sufficiency or calculate imported feedstock landed cost.
+- The current `npc_price_calculator_spec` (blob `f00b91e42b2167527a6651bb3d90fad5bebd0bcc`) already has local-vs-import and local-cost examples. Do not claim there is no local-production coverage.
+- No dedicated `AIManager::SabatierReactor` implementation class was found in the inspected tracked application source. The file named `sabatier_reactor_spec.rb` (blob `f5c6df908a28a229e1f59a6a116bb383c3919f30`) tests methane material generation and the nil-settlement branch of `can_produce_locally?`; it does not test a reactor's feedstock or production-cost behavior.
+- `AIManager::SystemArchitect#deploy_sabatier_units` (blob `b97b16adea0128e2f6e12cbbee94fb46c11d80e7`) is a placeholder. `AIManager::IsruOptimizer` (blob `404f7ed97814898f95a8f9a2dd9f02ed0accdb9c`) defines a Gas Conversion Unit path described as integrated Sabatier+electrolysis with `CO2 + 2H2O → CH4 + 2O2`; this differs from the classical `CO2 + 4H2 → CH4 + 2H2O` reaction described in other historical design material. Do not conflate these process definitions.
+- `sabatier_refinements_spec` (blob `19cf63ee7b35ac040b28c701d0a62d9ca09fc211`) tests a maintenance-tax discount and includes a weak boolean-membership assertion; it does not establish a landed feedstock cost contract.
+- The active [Markets EAP and PEG](https://github.com/trmccormick/galaxyGame/blob/develop/docs/wiki/markets/markets_eap_and_peg.md) page explicitly distinguishes a local extraction estimate from a complete local-production cost model and says feedstock sufficiency, imported-input landed costs, operating costs, maintenance, and production losses are not yet proven.
+
+No test, market simulation, database, data, or production operation was run. This is a source/spec boundary check, not a conclusion about the owner's final Sabatier or GCU design.
+
 ## Required investigation
 
 1. Read the canonical economy/EAP wiki pages and the December 11 owner direction: local-production eligibility must account for the complete supply and production chain, including landed cost of imported feedstocks.
