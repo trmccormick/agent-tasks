@@ -77,25 +77,6 @@ Do not append dated narrative addenda to an existing entry. Update the concise q
 
 ## Current entries
 
-### 2026-12-27 — Luna P1/P2 equipment, printer roles, and power allocation
-
-**Owner-confirmed direction:** P1 minimum includes PVE + TEU (gas conversion as needed), the surface tank farm, partially filled/inflated tanks, protective shells printed around the tanks, and enough power for that chain. P1 receives the second fission unit; P2 receives the third. P2 tank-farm mounts are printed on P2; Mk1 multi-purpose cryogenic tanks, including N₂ tanks, travel as cargo and move into the farm after mounts are printed. Full tube sealing is later work, not a P2 success criterion.
-
-**Equipment and power roles:**
-- Early general printer: `3d_printed_fabricator_mk1` for I-beams, panels, and mixed structural pieces.
-- Later industrial I-beam line: `planetary_i_beam_printing_unit`; not part of Demo, P1, or P2.
-- Separate large-format boom printer: current working ID `regolith_shell_printer_mk*`; first job is protective tank-farm shells, with a broader intended role. Final name/ID remains pending.
-- RTG is craft backup power, not the settlement grid. Hull solar is for craft that do not enter an atmosphere; use a deployable solar wing where hull solar is unsuitable. HLT hop/return uses battery power. The initial landed craft bridge is fitted hull solar where applicable plus four compact solar panels on the craft frame.
-
-**Open owner decisions:**
-1. Final working name/ID for the large-format boom construction printer.
-2. Whether the settlement solar farm and early general fabricator remain on P1 or move together to P2; resolve through the power audit.
-3. Reconcile P1/P2 manifests and profiles with the established sequence only after the current drafts and power audit are ready.
-
-**Canonical intent:** [Lunar ISRU and remote gas operations](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/technical/lunar_isru_and_remote_gas_operations.md) and [Sol core buildup](https://github.com/trmccormick/galaxyGame/blob/main/docs/gameplay/sol_core_buildup.md).
-
-**Boundary:** These are Luna precursor decisions, not HLT Prototype mission requirements. Do not finalize draft manifests, invent the printer name/ID, alter fission allocation, infer solar output, or close the power audit by assumption.
-
 ### 2026-12-28 — Player inventory ownership, docked-craft capacity, and settlement-wide market logistics
 
 - **Owner-confirmed intent:** Player-owned inventory remains distinct from settlement storage; docking does not merge ownership. Docked craft capacity should contribute to settlement capacity checks. Players may leave goods in base storage. Market orders consume settlement storage capacity. Settlement-wide markets remain shared; orbital structures require physical last-mile logistics, with LTR-100 the candidate transfer capability. Idle craft fuel may be ledger-moved to departing craft; pad-stored fuel incurs eventual boil-off/accounting loss.
@@ -321,3 +302,15 @@ Do not append dated narrative addenda to an existing entry. Update the concise q
 - **Scope boundary:** this is a shared BOM quantity/unit contract review using the liner as a trace case, not an RS-100 chassis implementation or optional microwave-sintering attachment task. Keep the separate EAP Earth-price/BOM/transport draft as pricing authority; do not duplicate its broader policy.
 - **Canonical workstream:** [Manufacturing Component Unit Contract README](tasks/backlog/drafts/component-unit-contract/README.md) and [read-only research draft](tasks/backlog/drafts/component-unit-contract/2026-12-31-MEDIUM-RESEARCH-MANUFACTURING-COMPONENT-UNIT-CONTRACT.md), refreshed on 2027-01-01.
 - **Next disposition:** inspect the actual local liner/component records if available, trace the same quantity through pricing, inventory, assembly, and item mass, then recommend only the smallest justified contract follow-up. If local data is unavailable, keep all liner-specific conclusions withheld. No code, spec, schema, template, wiki, or JSON changes are authorized.
+
+
+### 2027-01-01 — Luna P1/P2 equipment, printer roles, and power allocation (refreshed)
+
+- **Owner-confirmed baseline:** P1 includes PVE + TEU (gas conversion as needed), the surface tank farm, partially filled/inflated tanks, protective shells printed around tanks, enough power for that chain, and the second fission unit. P2 includes lava-tube settlement setup and the third fission unit. P2 tank-farm mounts are printed on P2; Mk1 multi-purpose cryogenic tanks, including N₂ tanks, travel as cargo and move into the farm after mounts are printed. Full tube sealing is later work, not a P2 success criterion.
+- **Printer roles:** early general printer = `3d_printed_fabricator_mk1` for I-beams, panels, and mixed structural pieces; separate early boom-mounted large-format printer = `regolith_shell_printer_mk*` for protective tank-farm shells (name/ID pending); later `planetary_i_beam_printing_unit` is continuous industrial I-beam mass production and not part of Demo/P1/P2.
+- **Power distinction:** RTG is craft backup, not the settlement grid. Hull solar is for craft that do not enter an atmosphere; use a deployable wing where hull solar is unsuitable. HLT hop/return uses battery power. The initial landed-craft bridge is fitted hull solar where applicable plus four compact solar panels on the craft frame.
+- **Still-open owner decisions:** final working name/ID for the large-format boom printer; whether the settlement solar farm and early general fabricator remain on P1 or move together to P2; and final P1/P2 manifest/profile reconciliation after the existing power audit. The main general printer and additional solar farm are not P1 minimum requirements; their joint placement depends on whether P1 can complete its work and P2 can operate the printer before the additional farm is commissioned.
+- **Existing power-audit work:** [Luna Mission and Capability Map README](tasks/backlog/drafts/04-luna-mvp-and-sol-infrastructure/mission-capability-map/README.md) already contains a mounted-data reconciliation record and required follow-up. It reports a missing P1 manifest reference, no located active P2 manifest, conflicting power-data fields, and unverified load totals. These are reported findings, not validated current power balances. Do not create a duplicate audit or treat its reported 210 kW subtotal as verified.
+- **Local-data boundary:** the actual mission/profile/manifest and equipment operational data are supplied through the ignored host `./data/json-data` mounted at `app/data`; this remote review did not inspect those local files or establish their exact branch/commit and tracked/untracked state. `solar_primary` does not negate the owner-confirmed P1 fission unit, and an archived P2 manifest is not proof of the active payload.
+- **Canonical intent:** [Lunar ISRU and Remote Gas Operations](https://github.com/trmccormick/galaxyGame/blob/develop/docs/wiki/technical/lunar_isru_and_remote_gas_operations.md) plus the current mission-capability-map README. Frozen `docs/gameplay/sol_core_buildup.md` is historical reference, not a replacement for current active wiki intent.
+- **Next disposition:** finish the existing power audit against the actual mounted files, trace every load/source to the exact current operational-data or blueprint record, separate kW operating draw from kWh/cycle and deployment draw, and build time-aligned P1/P2 balances. Then present only the remaining owner choices. Do not invent printer IDs, alter mission profiles/manifests, infer solar output, or change fission allocation by assumption.
