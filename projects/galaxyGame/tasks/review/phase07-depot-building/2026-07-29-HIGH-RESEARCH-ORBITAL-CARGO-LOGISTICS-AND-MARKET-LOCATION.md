@@ -66,7 +66,10 @@ CRITICAL: Save findings as MD file to summaries folder BEFORE closing out.
 
 ---
 
-## Research Questions (this is the actual deliverable)
+## Historical research questions — superseded framing
+
+The five questions below preserve the original July 29 research framing. Their unresolved choice between structure-specific market sections and a shared market, and their proposed shuttle alternatives, were superseded by the owner-confirmed direction recorded in the active wiki on 2026-12-29. Do not use those alternatives as current requirements. See the reconciliation addendum at the end for the remaining bounded review scope.
+
 
 1. **Does the craft-docked-at-structure restriction need to exist as a hard rule at all, once/if shuttles exist?** I.e., does a shuttle system fully replace the dock-location check (cargo can always be summoned to wherever the craft is, given enough time), or does it sit alongside the dock check as a faster alternative to physically relocating the craft yourself?
 
@@ -110,3 +113,53 @@ CRITICAL: Save findings as MD file to summaries folder BEFORE closing out.
 
 ## Completion Report
 *Filled in by the implementing agent after completion*
+
+---
+
+## Reconciliation addendum — 2027-01-01
+
+**Current status:** RETAINED FOR BOUNDED READ-ONLY RECONCILIATION. The original market-location alternatives are superseded. This remains planning/research only; it is not approved for implementation or dispatch.
+
+### Current owner-confirmed model
+
+Use the active wiki page `docs/wiki/logistics/player_inventory_and_settlement_storage.md` as the current design-intent reference:
+
+- Each settlement has one shared market, including orbital settlements with physically disconnected structures.
+- Market ownership/accounting is settlement-wide; goods are not represented as separate per-structure market inventories.
+- Physical movement remains a separate logistics concern. Surface logistics robots handle local movement; LTR-100 is the candidate spacecraft-to-orbital-structure last-mile capability; the planned Luna cargo-transport craft is the expected inter-structure orbital transport capability.
+- Item-location metadata may help identify where goods are staged, but no canonical metadata key or operational location contract is established.
+- Docking does not silently change player ownership. Docked-craft capacity contributes to settlement capacity as a forgiving planning abstraction; it does not mean craft contents are physically merged into player inventory or settlement storage.
+- Idle-craft fuel ledger transfers and time-based pad propellant loss are additional owner-stated gameplay intentions, not established fluid-simulation behavior.
+
+The frozen documentation under `/docs` remains useful historical context. In particular, `docs/architecture/intent/DUAL_ECONOMY_INTENT.md` and `docs/architecture/services/ai_manager/AI_MANAGER_CONSTRUCTION_ECONOMICS.md` record the older Luna export and NPC-economy framing. They do not override the later market, ownership, and logistics decisions in the active wiki.
+
+### Read-only source observations to carry forward
+
+The following were rechecked against the current GalaxyGame default-branch source:
+
+- `Settlement::BaseSettlement` owns the settlement marketplace; `Settlement::OrbitalSettlement` inherits that settlement model. `Market::Marketplace#place_order` creates and matches orders; the inspected paths do not establish a general reservation/capacity check for all order types.
+- `Inventory` is polymorphically attached to its inventoryable. `Craft::BaseCraft` has a polymorphic `docked_at` association and a separate inventory.
+- `Inventory#inventoryable_capacity` sums storage units attached through `base_units`. It does not include docked-craft capacity or call `OrbitalSettlement#total_storage_capacity`. The latter separately sums capacity across orbital structures. The owner-intended capacity aggregation is therefore not established by the inspected inventory-capacity path.
+- `Logistics::InventoryManager.transfer_item` creates/updates the destination item with `owner = to_inventory.inventoryable`. If used to move player-owned goods into settlement storage, this would change the recorded owner. Confirm the intended owner-preservation contract and relevant callers before proposing a fix.
+- The existing task-execution code contains a craft-loading path that requests transfer from `craft.docked_at.inventory` to the craft inventory. The transfer service itself does not enforce a general orbital dock-location rule. This is not proof that all market purchases or cargo transfers follow a complete physical-location workflow.
+- The inspected code does not establish the owner-intended docked-craft capacity pooling, general market-order capacity reservation, idle-craft fuel ledger transfer, or time-based pad propellant loss.
+
+These are bounded source observations, not a complete runtime audit. Do not infer behavior beyond the inspected paths or claim that every path has been exhaustively traced.
+
+### Revised remaining review questions
+
+1. **Ownership-preserving storage transfers:** Which current callers move player-owned goods between craft and settlement inventories? Does the intended player-ownership rule require preserving the source item's owner across those transfers, and what existing metadata/container model should remain authoritative?
+2. **Capacity aggregation:** Where should settlement capacity checks combine settlement/structure storage and docked-craft storage? Reconcile `Inventory#inventoryable_capacity`, `HasUnitStorage`, and `OrbitalSettlement#total_storage_capacity` with the owner-confirmed forgiving-capacity rule. Do not assume that counting capacity means merging contents.
+3. **Market-order capacity:** Which order paths reserve or check settlement capacity, and which do not? Establish the intended distinction between market accounting, available capacity, physical staging, and later transport without creating per-structure markets.
+4. **Physical location and logistics interfaces:** Determine what location information is genuinely needed for staging/collection and how it should relate to the existing inventory/container associations. Reconcile surface local logistics, the candidate LTR-100 last-mile role, and the planned Luna cargo transport's inter-structure role. Do not invent a separate orbital shuttle system or a canonical metadata key.
+5. **Evidence and boundaries:** Separate verified source behavior, tests, data-only proposals, and owner intent. Reuse the separate LTR-100 JSON review rather than duplicating its engineering/template review; the exact proposed surface LTR-100 files are still required for that review.
+
+### Deliverables and stop conditions
+
+- A concise evidence-backed map of current ownership, transfer, capacity, order, and physical-logistics paths.
+- A gap list tied to exact current source files and tests.
+- A small follow-up implementation-task proposal only after the owner reviews the evidence and confirms the intended behavior.
+- Keep idle-craft fuel ledger transfer and pad loss as separate review concerns unless evidence shows they belong in this same bounded change.
+- No code, migrations, models, data, manifests, UI, or task dispatch. Do not reintroduce per-structure marketplaces or make shuttle architecture a prerequisite.
+
+**Readiness:** The old marketplace-location research framing is no longer current. The remaining audit is narrower and evidence-led; it is still not dispatchable until its scope and proposed follow-up are reviewed.
