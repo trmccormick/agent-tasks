@@ -87,6 +87,19 @@ The frontend views are progressively moving to the separate `galaxy-game-ui` rep
 
 For this HLT review, identify the actual domain records, runtime producers, persisted outcomes, and communications lifecycle that the main app would need to expose. Do not design frontend views, treat current main-app HTML routes as the future UI, invent an API schema, or assume the API already exists. Keep API contract coordination as a separate downstream integration responsibility.
 
+
+## Additional focused source findings — 2027-01-01
+
+A second static trace against GalaxyGame `develop` at `0f6a08522bc7c14525a9e5c4a3a72a50fc1de8bb` identifies several concrete blockers that should be resolved before any implementation slice is drafted:
+
+1. **Bootstrap ownership conflict:** the scaffold's Phase 4 is explicitly labelled `TaskExecutionEngineV2 surface deploy`, followed by Phase 5 `AI Manager handoff`. If implemented as written, it would perform the deployment before Manager takeover, contrary to the owner-required post-landing Manager responsibility. The Rake currently only prints BUILD placeholders, so this is a scaffold design conflict, not an executed behavior. Reconcile the phase boundary before implementation.
+2. **Engine settlement binding:** `TaskExecutionEngineV2#initialize` resolves its own settlement from the target body. `load_settlement` returns an existing settlement or creates a generic temporary settlement with placeholder coordinates; the engine exposes a reader but no public settlement-binding interface was found. The Rake's commented instruction to ensure/rebind the engine to the named demonstrator settlement is not yet supported by an established public contract.
+3. **Deployment effect is not yet a trustworthy HLT deployment path:** `deploy_unit_from_effect` returns `true` when no settlement is loaded; it looks up inventory by metadata `unit_type`; and it creates `Units::BaseUnit` records using blueprint `physical_properties`, with a minimal fallback when blueprint lookup fails. The separate `missions_v2:demonstrator` seed path writes `hardware_type`, not `unit_type`, so that existing cargo path and the effect's lookup key disagree. This mismatch must not be projected onto uninspected HLT-local cargo data; the exact HLT manifest/seed remains its own evidence requirement.
+4. **Robot execution is disconnected:** the EngineV2 effect dispatcher has no robot task-assignment/execution action. `Units::Robot#assign_task` and `#execute_current_task` exist, but repository search found `execute_current_task` only in its model spec and definition, not a production caller. The model method supports only basic move/scan behavior; it is not proof of an operational robot loop.
+5. **Manager continuity is unresolved:** `AIManager::Manager#advance_time` coordinates services and chooses actions, but no production Manager construction/tick caller was found. `SharedContext` keeps queues, resource requests, active engine instances, and economic state in memory; serialization helpers exist, but the inspected Manager/Coordinator path does not persist and restore the context. The Sidekiq location-operation jobs are a separate path and do not tick Manager; no initial scheduling call for `LocationOperationsCoordinatorJob` was found.
+
+These are static source findings, not runtime reproductions. The existing [inventory and active-unit lifecycle wiki](https://github.com/trmccormick/galaxyGame/blob/develop/docs/wiki/engineering/inventory_items_and_active_unit_lifecycle.md) already records several EngineV2/deployment/robot findings; reuse and reconcile it rather than create duplicate broad research. No tests, Rake tasks, database operations, API changes, UI changes, or implementation were run.
+
 ## Investigation
 
 ### A. Verify the takeover point and responsibility boundary
