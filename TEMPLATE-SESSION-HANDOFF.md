@@ -3,12 +3,12 @@
 ## Purpose of this handoff
 
 - This document summarizes **what was accomplished this session** and **what state the work is in**.
-- Created by: web agent (Perplexity) on request, not by the local planning agent.
-- Intended readers: any agent or human continuing work next session (Claude, Qwen, local LLMs, humans).
-- Assumptions:
-  - `status.md` is maintained primarily by local agents (Copilot / Ollama / Qwen) and may be incomplete.
-  - Git commit history from the session can be used to reconstruct or cross-check work.
-  - Readers may also consult `NEEDS_REVIEW.md` for items requiring decisions or second opinions.
+- Created by: <agent/provider and session environment> (for example, ChatGPT Free Web, Grok Free Web, GitHub Copilot VS Code, or local Ollama).
+- Intended readers: any agent or human continuing work next session.
+- Record the session environment and actual access (supplied context, GitHub read, local workspace, or GitHub write). Do not assume the next agent has the same access.
+- Distinguish work performed directly in GitHub from work performed in a local working tree. Record exact repository, branch/revision, paths, and commit SHA when applicable.
+- Do not claim tests or local checks ran unless this session actually ran them.
+- Readers may consult `status.md`, `NEEDS_REVIEW.md`, Git history, and relevant task files as appropriate to their access.
 
 ## Session summary
 
