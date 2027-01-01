@@ -6,7 +6,7 @@ system_domain: ECONOMICS
 mvp_alignment: OTHER
 local_worker_safe: true
 created: 2026-07-29
-last_updated: 2026-07-29
+last_updated: 2027-01-01
 ---
 
 ## ⚡ Minimal Handoff (Copy this to send to agent)
@@ -194,3 +194,36 @@ A targeted recheck of the same six relevant files against the current GalaxyGame
 - `Marketplace#find_matching_orders` still uses the synthetic NPC buy-order path with fixed capacity; `Market::Order` still has no storage-reservation field.
 
 The owner-intent wiki remains unchanged in meaning: one settlement-wide market, player ownership separate from settlement capacity, docked craft capacity counted without merging contents, and physical logistics kept distinct. No runtime, database, market simulation, or specs were run. This recheck updates the source checkpoint only; it does not authorize implementation or change the review disposition.
+
+
+## Current-source path reconciliation — 2027-01-01 (develop 0f6a0852)
+
+**Scope:** focused static read of Inventory, InventoryManager, TaskExecutionEngine, Marketplace, TradeExecutionService, GuaranteedMarketSale, DemandService, Order, and directly relevant specs. No tests, runtime, database, or market simulation were run.
+
+### Ownership and physical-transfer path
+
+- AIManager::TaskExecutionEngine.load_materials_onto_craft calls Logistics::InventoryManager.transfer_item from craft.docked_at.inventory to craft.inventory. This is the concrete craft-loading path found. The enclosing orbital_resupply_cycle is explicitly marked pending extraction in its spec; the source search did not establish a production caller for that cycle. Treat the transfer method as a real source-level call path, not proof that an active logistics scheduler invokes it.
+- InventoryManager.transfer_item selects the source row by item name only within the source inventory, decrements it, and creates or increments a destination row. On creation it assigns owner = to_inventory.inventoryable; on an existing destination row it increments quantity without reconciling owner or metadata. It bypasses Inventory#remove_item / #add_item, so it also bypasses their owner/metadata selection and capacity checks. This is stronger evidence for the ownership-preservation concern: the method implements a container-to-container move, but its destination-owner assignment can convert player-owned cargo into settlement/craft-owned cargo.
+- InventoryManager specs exercise project interception and quantity movement, but do not assert preservation of source ownership, metadata, destination capacity, or behavior when multiple same-name owner rows exist.
+- Inventory#remove_item(name, amount, owner, metadata) accepts an owner argument but does not use it in the item query; it filters by name and metadata only. current_storage_of and total_stored likewise aggregate by name / all rows, not owner or physical location. The owner argument is therefore not currently an effective ownership filter on this removal path.
+
+### Market execution versus physical delivery
+
+- Marketplace#place_order creates an order and matches it. find_matching_orders only matches sell orders against a synthetic NPC buy order with hard-coded capacity 1000; buy-side matching returns no matches.
+- TradeExecutionService.execute! collects tax, routes payment, calls seller_organization.remove_inventory, and creates trade, price-history, and supply-chain records. For the NPC buyer route, Marketplace::GuaranteedMarketSale only transfers funds; it does not add the purchased item to the buyer settlement inventory. The trade service records a SupplyChain row with status Awaiting Launch, but the inspected code does not perform physical delivery.
+- DemandService.fulfill_buy_order pays the supplier, reduces/destroys the buy order, and updates project progress; the inspected method does not move inventory. The separate craft-loading method is therefore not evidence that market fulfillment and physical delivery are already joined.
+- Market::Order has no storage-reservation field in the inspected model. No inspected placement or execution path reserves destination settlement capacity before accepting a trade.
+
+### Capacity implementation detail
+
+- Inventory#add_item first calls can_store?, then passes amount + total_stored to capacity_exceeded?; that helper itself adds total_stored again before comparing against inventoryable_capacity. This appears to double-count existing stored quantity in that branch. Existing Inventory specs stub capacity_exceeded? and can_store? for add_item examples, so those examples do not validate the real calculation.
+- Surface settlement inventories report infinite available capacity and skip capacity_exceeded?, but can_store? for ordinary materials still derives available general storage from attached general storage units. Thus the surface path is not simply an unrestricted successful store: its precheck and later surface-pile fallback are separate gates. Do not describe the path as a fully working infinite-capacity policy without testing the real flow.
+- Orbital settlement capacity remains split across structure aggregation and inventoryable-specific attached-unit aggregation; the inventory method does not delegate to OrbitalSettlement#total_storage_capacity. Docked craft capacity remains absent from the inspected settlement storage helpers.
+
+### Updated disposition
+
+The market and physical-delivery boundary is clearer: current market trade execution removes seller inventory and records a supply-chain obligation, while the inspected NPC payment and buy-order fulfillment paths do not themselves deliver inventory. Do not call buying a completed ownership-only transfer without specifying the ledger/claim representation that records the buyer's entitlement while goods remain staged elsewhere.
+
+The minimum next review is to map the intended buyer entitlement and staged-goods representation onto the existing Item, Inventory, and SupplyChain records, then decide whether the first bounded implementation should address (a) inventory owner/capacity correctness, (b) market reservation/entitlement, or (c) physical delivery integration. These are separable concerns; do not combine them into a broad inventory rewrite. The existing source/spec evidence is sufficient to reject a new per-structure marketplace or a shuttle prerequisite, but not sufficient to select one implementation task without owner review.
+
+**No implementation, data, UI, task dispatch, test, Rake, or database operation was performed.**
