@@ -19,6 +19,8 @@ The useful distinction is between:
 
 These are separate dimensions. The human can assign different responsibilities to the same agent in different sessions when its access and capabilities support the work.
 
+This workflow is being developed and tested in the user's personal `agent-tasks` repository. Its purpose is to improve practical coordination while staying informed by established Samvera development practices, because the user contributes to Samvera/Hyku work professionally. It is an experimental proving ground, not an institutional workflow or a replacement for Samvera guidance. If parts prove useful for WVU work, they must be deliberately adapted to the relevant WVU repository, ownership, permissions, and established practices. WVU repositories must not depend on this personal repository, its links, credentials, remotes, or automation.
+
 ## 2. The working environments
 
 The following describes the user's current setup as discussed on 2026-12-31 and 2027-01-01. It is a practical snapshot, not a permanent product capability matrix. Check the actual session before relying on any capability.
@@ -151,7 +153,9 @@ Parallel agents are most helpful when each has a distinct, bounded contribution.
 - Could two agents edit the same file or make conflicting changes?
 - Would coordination and reconciliation cost more than the parallel work saves?
 
-Prefer parallel research, independent critique, or separate file ownership over multiple agents making simultaneous edits to the same artifact. When one agent returns, its result can be integrated and that agent can be given another bounded contribution; it is not necessary to wait for every agent if the work is dependency-aware.
+Prefer continuous, dependency-aware orchestration over a rigid dispatch-then-wait sequence. Planning and implementation agents should identify useful independent work, delegate bounded research, review, or isolated implementation, and continue their own work while those agents run. When a subagent returns, integrate its result, check dependencies, and reuse that agent for the next useful bounded contribution rather than waiting for every other agent to finish. Implementation agents may also delegate bounded work while retaining ownership of their assigned implementation.
+
+Keep each delegation small and explicit: one objective, a defined scope and output, relevant context, file ownership or read-only boundaries, dependencies, and a stopping point. Avoid parallel edits to the same files unless coordination and merge responsibility are explicit. Do not create parallel work merely to keep agents busy; if coordination and reconciliation cost more than the benefit, keep the work serial.
 
 The user remains the decision-maker for assignments, priorities, permissions, and changes to shared workflow.
 
@@ -202,11 +206,17 @@ Potential document responsibilities:
 | `rules/WEB_AGENT_HANDOFF.md` | Actual handoff mechanics and constraints. Workflow preferences and agent-allocation rationale should not become universal rules. |
 | `TEMPLATE-SESSION-HANDOFF.md` | Reusable fields for recording a session's work and state. |
 | `notes/AGENT_NOTES.md` | Dated, evidence-qualified observations about current model/session capabilities and preferences. Avoid turning snapshots into permanent workflow requirements. |
-| `workflow-updates/` | Exploratory workflow proposals, experiments, rationale, and proposed consolidation changes while workflows are still being developed. |
+| `workflows/` | The canonical home for shared workflow material, including clearly labelled working drafts and proposals. New workflow work should be created and maintained here on `main`, not in a separate `workflow-updates/` staging area. |
 
 This is a proposed division of documentation responsibilities, not an approved migration plan. Existing files should be edited only after comparing their current contents and deciding which information is authoritative, which is duplicated, and which is still needed for operational clarity.
 
-## 9. Questions to resolve as the workflow develops
+## 9.1 Relationship to Samvera and possible WVU use
+
+Use Samvera's established development practices as the primary external reference when this workflow touches code contribution, review, branching, CI, integration, or release. Hyku-specific guidance can supplement that reference where relevant. Do not invent a competing lifecycle in this personal workflow repository.
+
+The workflow remains experimental until it has been exercised and refined through real work. Any future WVU adaptation is a separate piece of work: identify the institutional need, compare the proposed practice with current Samvera/WVU guidance, remove personal-repository assumptions, and document the adapted process in the appropriate WVU-owned repository. Do not copy this mixed personal workflow wholesale into an institutional project.
+
+## 10. Questions to resolve as the workflow develops
 
 - Which Free Web sessions are most useful for different types of independent research and critique, based on observed results rather than assumed model rankings?
 - Which sessions currently have GitHub visibility, and which have write capability? How should those observations be refreshed?
@@ -216,7 +226,7 @@ This is a proposed division of documentation responsibilities, not an approved m
 - How should the general Web Agent workflow link to the separate review workflow without duplicating its review stages, packets, or reviewer instructions?
 - Which parts of the existing guides should eventually be shortened, moved, or replaced with links?
 
-## 10. Current scope boundary
+## 11. Current scope boundary
 
 This draft does not:
 - Define or modify formal task-review stages, review packets, reviewer order, or review acceptance criteria.
@@ -226,4 +236,4 @@ This draft does not:
 - Authorize changes to organization-owned repositories.
 - Replace the current session-start, handoff, or agent-role documents.
 
-The next useful step is to review this workflow proposal independently of the review-workflow work, then decide what should be incorporated into the stable human-facing workflow and what existing documentation can be simplified.
+The next useful step is to review this workflow proposal independently of the task-review workflow, then decide what should be incorporated into the stable human-facing workflow and what existing documentation can be simplified. Keep the proposal in `workflows/` on `main` while it is being evaluated; preserve older `workflow-updates/` material only where it has historical or explanatory value, rather than continuing that directory as an active workflow destination.
