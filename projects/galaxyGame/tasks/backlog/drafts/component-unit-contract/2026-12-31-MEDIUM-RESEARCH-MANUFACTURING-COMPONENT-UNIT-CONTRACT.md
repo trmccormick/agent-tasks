@@ -7,7 +7,7 @@ type: research
 system_domain: OTHER
 mvp_alignment: OTHER
 local_worker_safe: true
-last_updated: 2026-12-31
+last_updated: 2027-01-01
 ---
 
 # Research manufacturing component unit contract
@@ -22,23 +22,27 @@ The RS-100 microwave-sintering liner is a useful concrete trace case, but do not
 
 ## Current source evidence
 
-GalaxyGame `develop` at `a1e08b5ffc19f270f052de455bfda414f32fd306` (read-only):
+GalaxyGame `develop` at `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b` (read-only; focused source/schema/spec review on 2027-01-01):
 
-- `galaxy_game/app/services/manufacturing/cost_calculator.rb` reads each `required_materials` entry's `amount`, multiplies it by the lookup price, and its breakdown labels every quantity and price as kg / kg. The shown path does not read a per-entry `unit`.
-- `galaxy_game/app/services/manufacturing/assembly_service.rb#check_material_availability` reads `amount` and sums inventory rows matched by `name` and `owner`; the shown query does not use a declared unit or distinguish a raw material from a discrete component.
-- `galaxy_game/app/models/blueprint.rb#materials` projects only each `required_materials` entry's `amount`, dropping any accompanying unit information.
-- The current canonical wiki establishes BOM/mass consistency and a pricing hierarchy, but these source paths raise a cross-service quantity/unit compatibility question.
+- `Manufacturing::CostCalculator#calculate_cogs` reads `required_materials[*].amount`, multiplies by the supplied material price, and labels every breakdown quantity and price as kg / kg. It does not read a per-entry `unit`. Its fallback accepts a `components` array using `quantity_kg` or generic `quantity`, but still stores only an amount and treats the result as kg.
+- The current CostCalculator spec includes `unit: "kilogram"` in its fixture but does not test unit conversion or a discrete component. This confirms a kg-shaped example, not enforcement of a unit contract.
+- `AssemblyService#check_material_availability` reads `required_materials[*].amount` and compares it directly with `Item.amount` sums filtered by item name and owner. It does not read a unit, filter by `material_type`, or convert between mass and count. It does not use the CostCalculator's `components` array fallback.
+- `AssemblyService#calculate_fmv_cost` calls `Market::NpcPriceCalculator.calculate_ask`, whose documented return unit is GCC/kg, then multiplies it by the raw missing amount. This assumes the amount is kilograms even when a BOM entry could represent a discrete component.
+- `Blueprint#materials` projects only each `required_materials` entry's `amount`, dropping any accompanying unit. `BlueprintLookupService` loads and returns JSON data without establishing a common amount/unit normalization contract.
+- `Item.amount` is a decimal with no dedicated unit column; `metadata` is JSONB and can hold arbitrary data but no standard unit is enforced by the inspected model. `Inventory` sums amounts by item name. `Item#total_weight` multiplies an item's property weight amount by `Item.amount`, without reconciling a declared quantity unit. The Item material-property lookup is a separate data path and does not make AssemblyService unit-aware.
+- The current wiki separates material reference price, manufacturing cost, transport cost, and market/EAP price. It also says BOM quantities and declared finished-item mass must be reconciled before a BOM rollup is used for pricing. The separate EAP/BOM/transport draft owns that broader pricing hierarchy; this task owns only quantity/unit compatibility.
+- The actual JSON data root defaults to `Rails.root/app/data`; checked-in Compose files mount repository-root `./data/json-data` there. That host data directory is Git-ignored and the current owner-local RS-100/liner records were not available in this remote review. No data-specific liner conclusion is made.
 
-These are source-level observations. No runtime or test behavior was reproduced, and the actual owner-local RS-100/liner JSON was not available in the tracked repository inspection.
+These are source/schema/spec observations. No runtime, test, local-data, or manufacturing behavior was executed.
 
 ## Required investigation
 
 1. Read `docs/wiki/README.md` first, then the current Unit & Manufacturing Blueprints, Material Data and Reference Pricing, and Markets/EAP wiki pages. Identify any current owner-confirmed unit conventions and separate them from historical examples.
 2. Recheck the exact current `develop` revision. Trace all readers and writers of blueprint `required_materials`, especially `amount`, `unit`, `material_key`, `components`, and any pricing fields. Include blueprint lookup, material price lookup, COGS, assembly/material availability, inventory items, manufacturing jobs, and relevant serializers.
-3. Inspect the actual current local RS-100 microwave-sintering blueprint and operational data, the `alumina_silica_liner` component blueprint, its material record(s), and the relevant templates if available. Record exact paths and whether each is tracked, ignored, or untracked. If the required local files/templates are unavailable, stop before making data-specific conclusions.
+3. Inspect the actual current local RS-100 and liner-related blueprint/operational data, the `alumina_silica_liner` component blueprint, its material record(s), and relevant templates if available. Resolve the effective `GALAXY_JSON_DATA_PATH` or Compose-mounted `./data/json-data` path first. Record exact paths and tracked/ignored/untracked provenance. If the required local files/templates are unavailable, stop before making data-specific conclusions. Keep this liner BOM-unit review separate from the RS-100 modular chassis and any optional microwave-sintering attachment workstream.
 4. Trace the liner example end to end: declared quantity and unit → price basis → COGS calculation → inventory lookup/availability → assembly consumption/job record. Verify whether the component is priced per item, by mass, or through a defensible component BOM, and whether the same interpretation is preserved at every stage.
 5. Inventory other current examples of discrete components, raw materials, and finished items in BOMs. Do not assume every `required_materials` entry is a raw material or that every `amount` is a mass.
-6. Determine whether existing inventory/item models and lookup services can represent the needed distinction without schema changes. Identify any conversion or normalization behavior already present; do not invent new APIs or a general unit-conversion framework.
+6. Determine whether existing inventory/item models and lookup services can represent the needed distinction without schema changes. Include `Item#total_weight`, item metadata, material properties, material-type filtering, and the separate CostCalculator versus AssemblyService pricing paths. Identify any conversion or normalization behavior already present; do not invent new APIs or a general unit-conversion framework.
 7. Inspect existing specs and fixtures for COGS, assembly material availability, blueprint material projection, and inventory consumption. State precisely what is covered and what is not; do not run tests.
 8. Reconcile the result with the current EAP/BOM task. Do not duplicate its Earth-price hierarchy, BOM rollup, or transport-cost scope. Identify only the missing component-unit contract and any necessary dependency.
 9. Separate code-owner questions from owner/data decisions. In particular, do not decide whether the liner's Surface Harvesting Technology gate, waste percentage, efficiency, production time, alumina:silica ratio, or real-world basis should change.
