@@ -18,7 +18,7 @@ last_updated: 2026-12-31
 
 Establish the current authoritative contract for terrain and related surface layers stored by GalaxyGame, including the actual shape, units, resolution, provenance, and ownership of elevation, biome, resource, water/hydrosphere, geological-feature, and other relevant data.
 
-The owner-confirmed direction is a shared layered world-data foundation consumed by Planetary, Surface, and Settlement views. This investigation must determine what is persisted, what is derived, what is generated, and what each consumer actually reads. It is a reconciliation of existing systems, not a proposal for a new terrain architecture.
+The owner-confirmed direction is a shared layered world-data foundation consumed by Planetary, Surface, and Settlement views. This investigation must determine what is persisted, what is derived, what is generated, and what each consumer actually reads. It is a reconciliation of existing systems, not a proposal for a new terrain architecture. The existing Terrasim/02 task owns the narrow biome/terrain-classification-to-renderer dataflow; reuse its findings and do not repeat that trace except where needed to establish the shared stored-layer contract.
 
 ## Current source evidence
 
@@ -46,7 +46,7 @@ These are source-level observations. No generator, importer, Rake task, database
 8. Inventory related layers (resource grids/counts, strategic markers, geological features, temperature/climate, infrastructure/civilization, and units). Classify each as sphere-owned physical state, geosphere-associated data, derived analysis, or view-only overlay. Avoid promoting every visual layer into a persistent terrain schema.
 9. Inspect the current `galaxy-game-ui` API mock/data contract and the Planetary, Surface, and Settlement consumers read-only. Record which authoritative fields each view needs, what transformations are performed, and whether any view-specific paths duplicate or contradict one another. Do not modify UI code or the mock API.
 10. Reconcile the current wiki and source findings. Identify the smallest documentation correction or focused follow-up needed. Do not redesign the geosphere, TerraSim, StarSim, hydrosphere, or three-view architecture.
-11. Inventory existing specs and integration coverage for generation, import, terrain-map shape, hydrosphere/water derivation, and three-view consumption. State precisely what is covered; do not run tests.
+11. Reuse the existing [biome and terrain classification dataflow](../terrasim/02-biome-terrain-classification-dataflow.md) findings for renderer classification. Inventory existing specs and integration coverage for generation, import, terrain-map shape, hydrosphere/water derivation, and three-view consumption. State precisely what is covered; do not run tests.
 12. Recommend a minimal next step only if evidence establishes a concrete gap. Do not implement or create additional task files.
 
 ## Scope and exclusions
