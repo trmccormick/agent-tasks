@@ -8,7 +8,7 @@
 
 **Verified repository state:**
 - Remote branch inventory: `main` and `planning/galaxygame-tracking-reconciliation-2026-12-31` only.
-- The improper branch is 237 commits ahead and 192 behind current `main`; it diverged from merge base `38947934048f1cda89773c1e5422b54cd12374a2`.
+- The improper branch is 237 commits ahead and 240 behind current `main`; it diverged from merge base `38947934048f1cda89773c1e5422b54cd12374a2`.
 - The branch contains shared review-workflow changes plus substantial GalaxyGame queue, archive, status, and draft changes. Those project changes are not safe to merge as a unit because current `main` contains later updates.
 
 **Completed on main:**
