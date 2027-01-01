@@ -17,14 +17,14 @@ Verify that the file at the stated Task path has this exact basename, including 
 
 Read the task and follow the canonical review/readiness and promotion instructions in:
 - rules/GUARDRAILS.md
-- rules/TASK_REVIEW.md
+- workflows/task-review/REVIEW_WORKFLOW.md
 - the project's SESSION_GUIDANCE.md, if present
 
 Task: [EXACT DRAFT TASK PATH — basename must equal EXACT TASK FILENAME above]
 Destination: [EXACT APPROVED BACKLOG DESTINATION — normally the project's tasks/backlog/current/; use another destination only when its workstream/phase README or project guidance documents it]
 Project checkout: [PROJECT REPOSITORY PATH, resolved for this machine/session]
 
-The required independent reviews and human final review have already been completed under `rules/TASK_REVIEW.md`. **Sending this prompt is the human's explicit authorization** to complete the final readiness check and promote this task if the checks pass. Do not request another approval after a successful final pass.
+The required independent reviews and human final review have already been completed under the applicable review process described in `workflows/task-review/REVIEW_WORKFLOW.md`. **Sending this prompt is the human's explicit authorization** to complete the final readiness check and promote this task if the checks pass. Do not request another approval after a successful final pass.
 
 Do only the following:
 
