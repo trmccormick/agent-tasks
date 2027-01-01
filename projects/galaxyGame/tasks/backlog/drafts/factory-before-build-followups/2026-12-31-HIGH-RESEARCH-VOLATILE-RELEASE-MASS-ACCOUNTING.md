@@ -7,7 +7,7 @@ type: research
 system_domain: TERRAFORMING
 mvp_alignment: OTHER
 local_worker_safe: true
-last_updated: 2026-12-31
+last_updated: 2027-01-01
 ---
 
 # Research volatile-release mass and atmospheric accounting
@@ -18,9 +18,9 @@ last_updated: 2026-12-31
 
 Establish the authoritative mass-conservation contract for volatile release from the geosphere into a planetary atmosphere. Determine how released mass must reconcile across geosphere storage, individual gas records, total atmospheric mass, atmospheric pressure, and composition percentages before any correction is proposed.
 
-## Current source evidence
+## Baseline source evidence (2026-12-31 snapshot)
 
-GalaxyGame `develop` at `a1e08b5ffc19f270f052de455bfda414f32fd306`:
+Baseline source snapshot: GalaxyGame `develop` at `a1e08b5ffc19f270f052de455bfda414f32fd306`: Reconfirm the source revision before any future research; these observations are not a claim about later `develop` heads.
 
 - `CelestialBodies::Spheres::Geosphere#calculate_volatile_release` calculates release amounts, subtracts them from `stored_volatiles`, and saves the geosphere.
 - `TerraSim::VolatilePhaseTransitionService#add_to_atmosphere` converts released amounts to percentages using a calculated atmospheric mass, merges and normalizes percentages, and updates/creates gas rows. The inspected method does not visibly update each gas row's `mass`, `Atmosphere#total_atmospheric_mass`, or `Atmosphere#pressure`.
@@ -61,6 +61,6 @@ Save a dated report under `projects/galaxyGame/summaries/` containing exact bran
 
 ## Dependencies
 
-Read the December 28 F-01 follow-up in `NEEDS_REVIEW.md`, `docs/wiki/technical/geosphere_materials_and_volatile_reservoirs.md`, and the current atmosphere wiki contract before starting.
+Read the December 28 F-01 follow-up in `projects/galaxyGame/archive/NEEDS_REVIEW_CONTEXT_2026-12.md`, `docs/wiki/technical/geosphere_materials_and_volatile_reservoirs.md`, and the current atmosphere wiki contract before starting.
 
 This draft does not authorize implementation or dispatch.
