@@ -22,12 +22,12 @@ This is not a formatting-only cleanup. Every candidate item must receive an evid
 
 ## Current evidence baseline
 
-- `agent-tasks` main at the 2027-01-01 reconciliation checkpoint: `64db37c4111de18e22bf2b47feeb6f6179b2a154`.
-- GalaxyGame `develop`: `a1e08b5ffc19f270f052de455bfda414f32fd306`.
-- GalaxyGame `main`: `8f3ee8028249e55b5e61d9daf45f85275d043495`.
-- The reconciled `NEEDS_REVIEW.md` on main contains 22 active entries; all 80 original main entries are preserved across the active queue and archives.
-- Current archives contain 37 context entries, 35 deferred entries, 7 resolved entries, and 4 Demonstrator Rake review-history entries. The original Geosphere and Atmosphere dust entries are also retained as context alongside their concise active summaries.
-- Current `status.md` is a 107-line snapshot; the previous 1,374-line file is preserved at `status_archive/2027-01-01-status-md-before-snapshot.md`.
+- `agent-tasks` main at this refresh checkpoint: `c7965e47ef4c26496ea498c824039493c5a4060f` (the revision immediately before the subsequent status-snapshot commit).
+- GalaxyGame `develop`: `84fe0c82628d963430d810aa1b077e792cdc25dd`.
+- GalaxyGame `main`: `7e77dbaf54fc9eadf0f65fa96d81d91d882cde60`.
+- The reconciled `NEEDS_REVIEW.md` on main contains 22 active entries. The 80 original main entries have traceable dispositions; refreshed entries carry forward useful findings, decisions, links, evidence, and provenance without requiring verbatim copies of stale wording.
+- Current archives contain 37 context entries, 35 deferred entries, 7 resolved entries, and 4 Demonstrator Rake review-history entries. Existing context archives retain historical material where it adds value; new refreshed queue entries do not create a separate copy solely to preserve old wording.
+- `status.md` is maintained as a current snapshot; the previous 1,374-line file is preserved at `status_archive/2027-01-01-status-md-before-snapshot.md`.
 - No local checkout, ignored runtime data, test execution, Rake execution, or live provider call was used for this pass.
 
 ## Required review method
