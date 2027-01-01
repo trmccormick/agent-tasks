@@ -22,7 +22,7 @@ This brief is a read-only evidence check for the existing [Market Local Producti
 
 ## Baseline source evidence (2026-12-31 snapshot)
 
-Baseline source snapshot: GalaxyGame `develop` at `a1e08b5ffc19f270f052de455bfda414f32fd306`: Reconfirm the source revision before any future research; these observations are not a claim about later `develop` heads.
+Baseline source snapshot: GalaxyGame `develop` at `a1e08b5ffc19f270f052de455bfda414f32fd306` (2026-12-31 snapshot). Reconfirm the source revision before any future research; these observations are not a claim about later `develop` heads.
 
 - `Market::NpcPriceCalculator#calculate_import_cost` selects local production when `can_produce_locally?` succeeds; otherwise it uses Earth import cost.
 - `calculate_local_production_cost` currently returns material `pricing.lunar_production.cost_per_kg` when present, otherwise `EconomicConfig.local_production_cost` for the settlement maturity. The inspected method does not itself roll up imported feedstock landed costs or a production BOM.
