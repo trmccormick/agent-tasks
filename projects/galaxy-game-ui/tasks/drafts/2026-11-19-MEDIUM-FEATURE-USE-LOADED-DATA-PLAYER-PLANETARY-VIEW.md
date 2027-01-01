@@ -46,7 +46,7 @@ The owner supplied and the review directly inspected both `sol.json` and `sol-co
 - `sol.json` is the smaller testing fixture. Its `celestial_bodies` value is an object grouped into four arrays (`terrestrial_planets`, `major_moons`, `gas_giants`, and `dwarf_planets`), with 16 bodies total.
 - `sol-complete.json` is the fuller fixture. Its `celestial_bodies` value is a flat array with 49 bodies.
 - Both contain exactly one Earth record identified by `EARTH-01`. The Earth records are identical for the Planetary fields reviewed here. The only additional Earth keys in `sol-complete.json` are `magnetosphere_radius_km` and `magnetosphere_strength`.
-- The UI and main-app lookup services explicitly prefer curated `sol.json` and use `sol-complete.json` as fallback for Sol. The main-app service comments explicitly describe `sol.json` as the scaled-down testing version. This preference is intentional; do not change it or treat the smaller body inventory as a missing-data defect.
+- The UI and main-app lookup services currently prefer curated `sol.json` and use `sol-complete.json` as fallback for Sol. The main-app service comments describe `sol.json` as the scaled-down testing version. Record this as current implementation behavior, not an approved source-selection policy: the fuller current file is the more complete reference, while the slim file is a test subset. Do not silently change lookup behavior in this UI task, and do not treat the smaller body inventory as a missing-data defect.
 
 The preferred testing fixture `sol.json` therefore directly confirms the following Earth source fields as well:
 
