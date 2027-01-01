@@ -63,6 +63,19 @@ A source/spec pass against the GalaxyGame branch `fix/demonstrator-execution-fai
 
 Classify these as source-confirmed implementation/test gaps only after revalidation at the producing commit. Then determine whether each is selected by the exact prepared Luna chain. Do not create a task merely because a handler exists or is incomplete: first establish the selected effect's intended domain outcome and identify the authoritative operation it should reuse. Keep the unknown-action failure correction separate; it is already covered by the generic EngineV2 workstream.
 
+## Rake-path verification lead to revalidate (not proof of task-chain selection)
+
+The current tracked `galaxy_game/lib/tasks/luna_mission.rake` on `fix/demonstrator-execution-failure-reporting` is a separate mission-specific harness that directly calls `TaskExecutionEngineV2#execute_task` for each resolved phase task. It also contains a post-execution verifier. Revalidate this path at the producing checkout and trace the actual selected local profile/plan/phase/task files before drawing conclusions.
+
+Important verifier behavior in that Rake:
+- It checks persisted settlement/unit state for `deploy_unit`, `connect_units`, `set_unit_state`, `set_settlement_state`, and `check_unit_state`.
+- Other actions are recorded as `<action> (unverified)`.
+- Its overall `passed` calculation fails only when a detail begins with `FAIL:`; an empty result or a result containing only unverified actions therefore passes.
+- Consequently, a Rake task marked PASS is not sufficient evidence that every effect in that task completed. Report the per-effect verification coverage, not only the task/phase summary.
+- The Rake's task-ref resolver and inventory-preseed helper use different path-resolution branches; inspect both against the actual local task files. Do not assume that a task successfully loaded by the execution loop was also found by the preseed helper.
+
+Keep this Rake verifier distinct from the EngineV2 handler's own return value and from independent RSpec coverage. A task can return success, be marked unverified by the Rake, and still be counted as passed. Record each layer separately.
+
 ## Scope and exclusions
 
 - Read-only source, data, wiki, and test inspection.
