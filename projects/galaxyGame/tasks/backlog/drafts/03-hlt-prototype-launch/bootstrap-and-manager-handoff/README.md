@@ -39,6 +39,18 @@ The precise relationship between `AIManager::Manager`, `TaskExecutionEngineV2`, 
 
 This is a static source/caller recheck only. No Rake, tests, database, deployment, robot operation, or communications path was run. The source findings identify missing bridges; they do not change owner intent or authorize implementation.
 
+
+## UI port and backend/API ownership boundary — 2027-01-01
+
+The frontend views are being progressively ported to the separate `galaxy-game-ui` repository. Do not treat the current main-app server-rendered views as the target home for these interfaces or as a reason to expand the main app's presentation layer. The intended ownership is:
+
+- **`galaxy-game-ui`:** frontend routes/views, JavaScript renderers, presentation, navigation, interactions, and adapters consuming data/assets.
+- **Main `galaxyGame`:** authoritative game/domain data and behavior, simulation, backend services, API contracts/endpoints, asset identity/generation, and source-side asset delivery.
+
+This boundary is already explicit in `galaxy-game-ui/README.md` and `docs/wiki/README.md`. The split is progressive, not complete. At the inspected UI `main` snapshot (`38418376ce2085c7c1855a0e18baabf4d80854ad`), Planetary still uses hardcoded display-only mock data and Space combines source system JSON with fixture craft/operation data. The separate [Space Operations live API and spatial-data readiness review](https://github.com/trmccormick/agent-tasks/blob/main/projects/galaxy-game-ui/tasks/hold_for_review/2026-12-12-HIGH-SPACE-OPERATIONS-LIVE-API-AND-SPATIAL-DATA-READINESS.md) owns the cross-repository field mapping, minimal read-only API proposal, and fixture-to-live adapter sequence; do not duplicate that work here.
+
+At the inspected GalaxyGame `develop` snapshot (`0f6a08522bc7c14525a9e5c4a3a72a50fc1de8bb`), `galaxy_game/config/routes.rb` exposes `/api/assets/*path` for asset delivery, but no corresponding API resources for HLT craft/orbit/surface state, communications, reports, robot operations, or AI Manager decisions were found in the tracked routes. Existing main-app HTML/admin routes are not a substitute for those data contracts. The HLT handoff review should identify the authoritative backend state and runtime/event producers that an API could expose; it must not design UI views, assume an endpoint exists, or prescribe a UI-owned simulation. API schema and endpoint design remain coordinated with the separate UI readiness review.
+
 ### Shared Mission V2 task capability — player and AI Manager
 
 The owner-confirmed intent is that `missions/tasks_v2` is a reusable, world-agnostic task library for the game, available to **both players and the AI Manager**. It is not a Manager-only executor and not a set of Luna-specific scripts. A task definition describes a supported operation and its requirements/effects without embedding the identity of its caller.
