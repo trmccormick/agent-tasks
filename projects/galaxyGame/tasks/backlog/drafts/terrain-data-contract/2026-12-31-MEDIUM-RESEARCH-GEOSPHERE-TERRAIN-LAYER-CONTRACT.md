@@ -7,7 +7,7 @@ type: research
 system_domain: OTHER
 mvp_alignment: OTHER
 local_worker_safe: true
-last_updated: 2026-12-31
+last_updated: 2027-01-01
 ---
 
 # Research the Geosphere terrain layer contract
