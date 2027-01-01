@@ -17,7 +17,7 @@
 
 | Work item | Current record | Reconciliation |
 |---|---|---|
-| Planetary initial port | November 13 task in `tasks/review/` (duplicate in `hold_for_review/`) | Route/view/renderer exist and a November 14 synthesis report exists. Do not repeat the port. Existing controller mock data and missing current runtime/acceptance evidence remain. Keep the task for focused disposition; do not mark complete from source presence alone. |
+| Planetary initial port | `tasks/archive/superseded/2026-11-13-MEDIUM-FEATURE-PORT-PLAYER-PLANETARY-VIEW.md` | Archived as superseded, not completed: route/view/renderer and the separate layout refactor exist; remaining mock-data/source mapping is covered by the existing Planetary data-integration draft. No fresh browser/runtime verification was performed. |
 | Planetary layout | `tasks/completed/2026-11/2026-11-16-MEDIUM-REFACTOR-PLAYER-PLANETARY-LAYOUT.md` | Retained as completed historical work. |
 | Planetary data integration | `tasks/drafts/2026-11-19-MEDIUM-FEATURE-USE-LOADED-DATA-PLAYER-PLANETARY-VIEW.md` | Still relevant in principle; revise its stale dependency on the superseded JSON lookup task before dispatch. |
 | Surface initial port | November 13 task in `tasks/review/` (duplicate in `hold_for_review/`) | No Player Surface implementation found. Keep as the initial UI port; manifest consumer is a separate later task. |
@@ -42,11 +42,10 @@
 
 ## Next review sequence
 
-1. Reconcile the Planetary, Surface, and Space November 13 records against their synthesis reports, current source, and exact duplicates. Decide whether to revise, move, supersede, or close each record; do not dispatch.
-2. Revise Planetary data integration to remove the obsolete JSON lookup task as a standalone blocker and match the current controller/provider boundary.
-3. Keep Surface initial port separate from the new manifest-consumer task; coordinate the latter with the main-app manifest source contract.
-4. Reconcile the Space first-slice task against the later individual-craft workspace task and current source. Keep the December 12 live-data review as a separate cross-repository prerequisite.
-5. Reconcile the two AI Manager feed drafts against each other and the main-app event/API work.
+1. Reconcile the Planetary data-integration draft against current source fields and its controller/provider boundary; the original port task is already archived as superseded.
+2. Keep the new Surface initial-port draft separate from manifest consumption; coordinate the latter with the main-app manifest source contract.
+3. Reconcile the Space first-slice task against the later individual-craft workspace task and current source. Keep the December 12 live-data review as a separate cross-repository prerequisite.
+4. Reconcile the two AI Manager feed drafts against each other and the main-app event/API work.
 
 ## Authorization boundary
 
