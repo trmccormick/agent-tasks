@@ -1757,6 +1757,7 @@ The August 21 user design note is now represented in docs/wiki/engineering/mars_
 
 **Status**: OPEN. Items 1-4 await the code owner; items 5-8 await the owner.
 
+**Addendum 2026-12-31 — unit-aware material handling recheck:** Current GalaxyGame `develop` still has the three recorded limitations: `CostCalculator#calculate_cogs` multiplies every `required_materials.amount` by a price keyed only by material name and prints every quantity as kg; `AssemblyService#check_material_availability` matches inventory by item name and compares raw amounts without checking units; `Blueprint#materials` returns only each material's `amount`, dropping `unit`. The existing EAP draft addresses Earth-price/BOM/transport alignment but does not define component-unit conversion or inventory matching, so it is not a duplicate resolution for items 1–3. The specific liner JSON was not available in the Library during this check. Keep code items 1–3 and owner data decisions 5–8 OPEN; no code or material data was changed.
 ### 2026-12-23 — Claude open items, consolidated (replaces my addenda of 2026-12-13 (a), (b), (c), 2026-12-18, 2026-12-19, 2026-12-21 and 2026-12-22) (Claude review/planning)
 
 Open items only. History, decisions and placed-file lists are in `summaries/` and git. Labels: VERIFIED / REPORTED / CALCULATED / ASSUMPTION / PROPOSED. Code items were read on `galaxy_game` `upgrade/rails-8.2` or `main`, never run; the owner states the engine will be updated to match the JSON. Remove each item when it is closed.
