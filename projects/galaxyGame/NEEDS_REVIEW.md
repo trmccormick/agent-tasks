@@ -1747,6 +1747,10 @@ The August 21 user design note is now represented in docs/wiki/engineering/mars_
 
 **Status**: OPEN — capability assessment needed before adding further craft families or detailed specifications. No designs or implementation are authorized by this entry.
 
+**Addendum 2027-01-01 — current equipment-role cross-check:** The active `docs/wiki/engineering/lunar_construction_equipment.md` now has the candidate role matrix for dump/articulated hauler, excavator, wheel loader, fine grader, compactor/roller, crane/material handler, screening/sizing, and survey/inspection. It explicitly treats these as functions to evaluate, not one-vehicle-per-role commitments. The active `docs/wiki/engineering/robots.md` separately identifies ECR-300 as a specialized lava-tube interior construction robot for floor leveling, support construction, and utility installation. That is an important existing capability to inspect before proposing duplicate excavation, grading, or compaction assets; however, no ECR-300 blueprint/operational-data pair surfaced in the current Library search, so its actual capability details remain unverified here.
+
+The mission-capability-map README preserves the fixed initial floor dependency (depleted-regolith supply → RH-100 spreading/leveling → RS-100 sintering → completed floor → inflatable habitat setup). It does not establish the remaining vehicle designs, attachment catalog, or exact ECR-300 contribution. No dedicated task for the additional machine-role assessment surfaced in the inspected workstream folders. Keep the capability assessment open and evidence-led; do not create blueprints or duplicate the ECR-300 from catalogue descriptions alone.
+
 ### 2026-12-21 — Real-world construction analogies versus practical gameplay scope
 
 **What happened**: Tracy clarified that Earth construction-site equipment and real-world lunar engineering should inform GalaxyGame's equipment design, but the game does not need to reproduce every real-world machine or model every construction operation in detail. The purpose is to identify credible capabilities and useful equipment-role distinctions, then simplify them to suit practical gameplay.
