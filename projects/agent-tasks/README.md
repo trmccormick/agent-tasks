@@ -1,5 +1,5 @@
 # Agent-Tasks — Workflow Infrastructure Guide
-**Last Updated**: July 3, 2026
+**Last Updated**: January 1, 2027
 **Populated By**: GitHub Copilot (Patched)
 **Source**: Internal project knowledge
 
@@ -7,6 +7,13 @@
 > `@file` this into your Continue session before starting any agent-tasks workflow task.
 > The agent-tasks repo is the shared workflow system for all projects (Galaxy Game, Samvera, WVU Libraries).
 
+## Mandatory Repository Branch Rule — Main Only
+
+This repository is maintained directly on `main`. **Only `main` is permitted.** Agents must not create, check out, use, push, merge, or force-update working, planning, review, or feature branches in `agent-tasks`.
+
+Before every repository write, verify that the current branch is `main`. If the checkout is on any other branch, stop and report the mismatch; do not write to it, merge it, reset it, or move its ref. Preserve any unique useful work by reviewing it and applying only the appropriate changes directly to `main`. An extra branch is a repository-policy violation, not an authorized workspace.
+
+Application repositories have their own branch rules; this main-only constraint applies specifically to `trmccormick/agent-tasks`.
 ---
 
 ## What Agent-Tasks Is
