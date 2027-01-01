@@ -1290,6 +1290,8 @@ The current spec has nine dust-focused examples. It covers Hash creation/reload,
 
 The network map is a connectivity graph, not an astronomical map. Physical distance, plotted map position, constellation, and galaxy membership do not define wormhole adjacency. Do not prescribe a more elaborate routing algorithm or fixed ranking policy before the real use cases and current code are reviewed.
 
+**Addendum 2026-12-31 — current route implementation check:** Current `develop` still has the original BFS service, but its live query is incompatible with the current model: `WormholeNavigator#neighbors` queries `origin_system_id`, `destination_system_id`, and `status: :stable`; `Wormhole` instead exposes `solar_system_a_id`, `solar_system_b_id`, `wormhole_type`, and `stability`. The navigator returns only one shortest path. The model still defines a `one_way` type and `can_traverse?` enforces one-way/traversed behavior, contrary to the owner's direction that wormholes are bidirectional. The active `docs/wiki/ui/02_player_view_architecture.md` already records multiple route alternatives and keeps the wormhole network distinct from astronomical geography. No matching navigator spec surfaced in the targeted current-repository search. Keep the model/query mismatch, bidirectional rule, traversal eligibility, and alternative-path behavior open for a focused review; do not change schema, code, or UI in this pass.
+
 ## 2. Generated systems and real astronomical identities
 
 **Question:** How should a generated GalaxyGame system be associated with a real astronomical system or star when a useful match exists?
