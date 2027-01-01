@@ -55,7 +55,7 @@
 #
 # PROJECT WIKI AND TASK SIZING:
 #   Read rules/WIKI.md and the relevant established project wiki pages before planning
-#   or implementation. Read rules/TASK_REVIEW.md for review requirements and rules/ORCHESTRATION.md when coordinating subagents. Update the canonical wiki with verified, durable knowledge from
+#   or implementation. Consult workflows/task-review/README.md for the recommended review process and rules/ORCHESTRATION.md when coordinating subagents. Update the canonical wiki with verified, durable knowledge from
 #   authorized work; link to it rather than duplicating background in tasks. Keep tasks
 #   thin: one bounded objective, explicit scope/files and exclusions, real dependencies,
 #   verified entry points, measurable acceptance criteria, targeted verification, and handoff.
@@ -267,7 +267,7 @@ After review agent has returned assessment:
 ## Prerequisites — READ FIRST (Sequential Order)
 
 1. **Workflow and universal rules**: `/path/to/agent-tasks/README.md` and `/path/to/agent-tasks/rules/GUARDRAILS.md`
-2. **Knowledge and task-specific rules**: `/path/to/agent-tasks/rules/WIKI.md`, the relevant project wiki pages, and `/path/to/agent-tasks/rules/TASK_REVIEW.md` or `rules/ORCHESTRATION.md` when applicable
+2. **Knowledge and task-specific rules**: `/path/to/agent-tasks/rules/WIKI.md`, the relevant project wiki pages, and `/path/to/agent-tasks/workflows/task-review/REVIEW_WORKFLOW.md` or `rules/ORCHESTRATION.md` when applicable
 3. **Project Guide**: `/path/to/agent-tasks/projects/[project]/README.md` and `SESSION_GUIDANCE.md` when present
 4. **This Task File**: Read in full before moving it to active or taking action
 
