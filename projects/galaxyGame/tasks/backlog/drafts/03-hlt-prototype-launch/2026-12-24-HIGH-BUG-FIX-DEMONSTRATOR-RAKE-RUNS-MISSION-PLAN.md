@@ -15,7 +15,7 @@ This is the focused implementation draft for one objective: make the demonstrato
 
 The separate December 24 EngineV2 drafts cover unknown-effect failure, task parameter substitution, ordered phase loading, phase task references, aggregate EngineV2 results, and public settle integration. They are not part of this task.
 
-**Blocked:** Do not dispatch until the demonstrator baseline synthesis is complete and reviewed, and the owner has decided the intended relationship between the finite bootstrap Rake and post-landing AI Manager operation. The exact Rake source and producing revision must be identified by that evidence; do not guess from a similarly named task.
+**Blocked:** Do not dispatch until the demonstrator baseline synthesis is complete and reviewed. Owner-confirmed direction already establishes that the HLT bootstrap is finite and exits at landing/settlement handoff, while the AI Manager owns post-landing equipment deployment and robot operations. The remaining owner question is how the historical `luna_mission:execute` runner is intended to relate to that boundary: a separate test harness, the finite bootstrap, or an integrated mission-plan runner. The exact Rake source and producing revision must be established by the baseline evidence; do not substitute a similarly named Rake.
 
 
 ---
@@ -86,7 +86,7 @@ After review agent has returned assessment:
 **Priority**: HIGH  
 **Type**: bug-fix  
 **Created**: 2026-12-24  
-**Last Updated**: 2026-12-24
+**Last Updated**: 2027-01-01
 
 ## Agent Assignment
 
@@ -97,7 +97,7 @@ After review agent has returned assessment:
 ## Prerequisites — READ FIRST (Sequential Order)
 
 1. Complete `2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-BASELINE-SYNTHESIS-AND-HANDOFF.md` and review its evidence report.
-2. Obtain the owner's decision on the Rake's intended role relative to the finite bootstrap and AI Manager handoff.
+2. Read the owner-confirmed finite-bootstrap / AI Manager handoff boundary in the Phase 03 README and HLT Prototype wiki. After the baseline evidence identifies the exact runner, obtain owner clarification only on whether that specific `luna_mission:execute` path is a separate test harness or is intended to serve as the bootstrap/integrated mission runner.
 3. Read GalaxyGame `SESSION_GUIDANCE.md`, `DOCKER_COMMAND_GUIDE.md`, relevant wiki pages, and the exact Rake source identified by the baseline report.
 4. Verify the actual application branch, base SHA, and working-tree state at dispatch.
 
@@ -106,6 +106,8 @@ After review agent has returned assessment:
 The current status report records 20 task outcomes (11 passed, 9 failed) across a reported nine-phase run, but the Rake process exited with code 0. The process result therefore cannot reliably distinguish a complete successful demonstration from a partial or failed run.
 
 The exact Rake source and working-tree revision must come from the baseline reconciliation report, not from a similarly named committed Rake task.
+
+**Current tracked-source candidate (not original-run proof):** GalaxyGame `develop` at `84fe0c82628d963430d810aa1b077e792cdc25dd` contains `galaxy_game/lib/tasks/luna_mission.rake`, defining `luna_mission:execute`. It records phase/task outcomes and prints aggregate counts, but does not set a non-zero process status from the final aggregate result; it has separate early exits for missing prerequisites. The original run's producing revision and working-tree state remain unverified. `missions_v2:demonstrator` and `hlt_prototype_bootstrap.rake` are separate Rake paths and must not be substituted for this target without baseline evidence.
 
 ## Critical Information for This Task
 
@@ -132,7 +134,7 @@ The reported run reached task execution and produced mixed task outcomes, but th
 |---|---|---|
 | Exact Rake source identified by the baseline report | edit | Correct aggregate result and process exit status |
 | Existing focused Rake/task spec location, if present | edit | Add targeted regression coverage for mixed pass/fail/skip outcomes |
-| `docs/changes/2026-12-24-demonstrator-rake-failure-status.md` | create | Record behavior correction and targeted verification |
+| `docs/changes/YYYY-MM-DD-demonstrator-rake-failure-status.md` | create | Record behavior correction and targeted verification using the actual completion date |
 | `docs/changes/README.md` | create/update | Index the engineering-history summary |
 
 No engine, model, schema, migration, mission JSON, manifest, profile, phase, task-definition, blueprint, or operational-data file is in scope.
@@ -200,13 +202,13 @@ No commit or push is authorized by this task. After targeted verification, provi
 
 ## Documentation
 
-- Create `docs/changes/2026-12-24-demonstrator-rake-failure-status.md`.
+- Create `docs/changes/YYYY-MM-DD-demonstrator-rake-failure-status.md`, replacing the date with the actual completion date; do not backdate the engineering-history record to the task creation date.
 - Create/update `docs/changes/README.md` to index the dated summary.
 - Do not edit `docs/wiki/README.md` while the documented no-outbound-links rule conflicts with the task-template indexing instruction. Record the conflict for owner decision.
 
 ## Dependencies
 
-**Blocked by**: `2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-BASELINE-SYNTHESIS-AND-HANDOFF.md` and the owner's Rake-scope decision.  
+**Blocked by**: completion and review of `2026-12-24-HIGH-RESEARCH-DEMONSTRATOR-BASELINE-SYNTHESIS-AND-HANDOFF.md`; the owner-confirmed HLT handoff boundary is recorded in the Phase 03 README, with a further owner decision required only if the exact runner's role remains ambiguous after provenance review.  
 **Blocks**: none — runtime prerequisite corrections are separate follow-up tasks created only after the baseline report and human review.  
 **Related**: `projects/galaxyGame/status.md`; HLT Prototype phase README; `docs/wiki/services/ai_manager.md`.
 
@@ -219,17 +221,17 @@ No commit or push is authorized by this task. After targeted verification, provi
 
 ## Workstream / Phase Context
 
-**Phase folder**: `drafts/03-hlt-prototype-launch`. This is a later implementation task in the demonstrator follow-up sequence. It remains blocked by the completed evidence synthesis and the owner's scope decision; it is not the next task to dispatch.
+**Phase folder**: `drafts/03-hlt-prototype-launch`. This is a later implementation task in the demonstrator follow-up sequence. It remains blocked until the evidence synthesis is completed and reviewed. The owner-confirmed handoff boundary is documented in the Phase 03 README; any remaining Rake-role ambiguity must be resolved before promotion or dispatch.
 
 ## Development and Review Path
 
-Baseline report + owner decision → focused implementation → targeted regression spec → independent review → explicit human authorization for commit/push. No mission Rake run is included.
+Baseline report and exact-run reconciliation → resolve any remaining Rake-role ambiguity with the owner → independent re-review of this updated draft → Git-aware final readiness check → focused implementation and targeted regression spec. No mission Rake run is included.
 
 ## Progress / Resume
 
 - **Done so far**: Task narrowed to aggregate result handling and process exit status.
-- **Next step**: Wait for the five focused read-only baseline tasks and the owner's scope decision; do not dispatch this implementation task yet.
-- **Last verified fact**: `status.md` reports 11 passed / 9 failed with process exit code 0; exact producing source remains to be reconciled.
+- **Next step**: Wait for the run-provenance, mission-sequence, five focused failure reports, and baseline synthesis to be completed and reviewed. Those evidence tasks remain drafts; do not promote or dispatch them without owner authorization. Then resolve the specific Rake-role question and re-review this updated task before Git-aware final validation.
+- **Last verified fact**: the 11-passed / 9-failed / exit-code-0 result remains a historical reported outcome, not independently verified. As of 2027-01-01 the seven prerequisite evidence reports and baseline synthesis report are absent from tracked `summaries/`; the original producing checkout/branch/HEAD/worktree and mission-data state remain unknown. Current `develop` source is only a candidate reference, not proof of the run's source.
 - **Local-only commits**: N/A at draft stage.
 - **Owning session**: Human-selected implementation agent.
 
