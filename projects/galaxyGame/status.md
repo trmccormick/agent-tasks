@@ -9,7 +9,7 @@
 |---|---|---|
 | `trmccormick/galaxyGame` `develop` | `0f6a08522bc7c14525a9e5c4a3a72a50fc1de8bb` | Focused terrain, game-time/TerraSim, StarSim position, unit-thermal, satellite chassis/variant, Atmosphere dust, wormhole route, component-unit, Luna P1/P2, and EngineV2 bus reviews used code at parent `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b`; latest commits add source-backed wiki notes |
 | `trmccormick/galaxyGame` `main` | `8f3ee8028249e55b5e61d9daf45f85275d043495` | Prior audit baseline |
-| `trmccormick/agent-tasks` `main` | `d2b96bb601f31b427240e34ce3f97e1da17ecede` | Main revision immediately before this factory-before-build queue-disposition update; includes the three reviewed research briefs and their closed NEEDS_REVIEW item; main-only branch state verified |
+| `trmccormick/agent-tasks` `main` | `483db0b64c91a74063a5532b90d736e6b54cce31` | Main revision immediately before this Dependabot triage status update; includes refreshed Dependabot visibility blocker and current research-review dispositions; main-only branch state verified |
 
 This is remote repository inspection, not a local checkout audit. Ignored/local JSON data and untracked files on Tracy's machines were not available. No RSpec, Rake, database, or LLM command was run for this status update. The agent-tasks repository is main-only. The branch list was rechecked during this update and contains only `main`; the previously improper planning branch is no longer present.
 
@@ -93,7 +93,7 @@ Current review areas include:
 - HLT Prototype flight-profile owner decision, satellite chassis/variant compatibility, local mission-data readiness, and AI Manager handoff;
 - StarSim initial positions, Geosphere terrain layers, game-time/subsystem runtime, wormhole route finding, unit heat/overclocking, and manufacturing component units;
 - player inventory ownership, docked-craft capacity, settlement-wide markets, physical logistics, and Luna P1/P2 equipment/power allocation; the existing mounted-data power audit remains incomplete and the main-printer/solar-farm placement is still open;
-- Atmosphere dust branch reconciliation, historical test-failure verification, live Dependabot state, AccessPoint authorization, and independent review of the current research drafts.
+- Atmosphere dust branch reconciliation, historical test-failure verification, Dependabot alert state (default branch `main` verified; the five-alert report is historical only; current alert details require an authorized GitHub Security view), AccessPoint authorization, and independent review of the current research drafts.
 
 ## Tracking cleanup checkpoint — 2027-01-01
 
