@@ -151,6 +151,7 @@ The folder README is the authority for sequence. Do not infer sequence from fold
 **CRITICAL ENFORCEMENT — Draft Approval and Backlog Placement:**
 - ❌ Agents CANNOT infer promotion authorization from a reviewer GO or move a draft before the human's final-pass handoff.
 - ❌ A reviewer cannot promote a task as part of the review assignment.
+- When independent review is required, the reviewer must be independent of the task creator and implementation participant; a separate subagent invocation alone does not establish independence. A reviewer GO is a recommendation, not approval.
 - ✅ The human authorizes promotion by sending the revised task to the designated final checker with the final-pass instruction.
 - ✅ Once that handoff is made, the final checker must perform the verified move if all checks pass; no second approval is needed.
 - ✅ Default approval move:
