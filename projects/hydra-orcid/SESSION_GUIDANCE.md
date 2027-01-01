@@ -22,7 +22,7 @@
 
 ## Task and review workflow
 
-- Use the canonical `TASK_TEMPLATE.md` and current review procedures in `rules/TASK_REVIEW.md` and `docs/reviews/`.
+- Use the canonical `TASK_TEMPLATE.md` and recommended review workflow in `workflows/task-review/README.md` and supporting materials in `docs/reviews/`.
 - New task work uses the documented task lifecycle and task-specific branch rules. Do not change branches, commit, push, deploy, or perform destructive operations without explicit authorization.
 - WVU/Samvera initial task reviews use the configured Copilot → Perplexity → Gemini sequence, iterating until mandatory findings are resolved. Follow the current reviewer-access guide and distinguish specification review from live repository verification.
 - The task creator is normally excluded from independent review.
