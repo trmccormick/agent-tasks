@@ -65,15 +65,15 @@ This comparison removes the need to block candidate static Earth field mapping o
 
 | Display or renderer input | Current UI source | Candidate authoritative source | Disposition |
 |---|---|---|---|
-| Body name and type | Controller literals | Selected Sol record's `celestial_bodies` Earth entry | Candidate only; inspect actual mounted record and exact collection shape first |
-| Radius | Controller literal | Earth record `radius` | Schema documents meters; verify selected record and preserve meters |
-| Gravity | Controller literal in Earth-`g` units | Earth record `gravity` | Schema documents m/s²; convert for the current `g` display or change the display unit explicitly |
-| Surface temperature | Controller and separate view/JSON literals | Earth record `surface_temperature` | Schema documents Kelvin; remove all duplicate view literals only after verifying source |
-| Atmospheric pressure/composition/mass | Controller literals | Earth record `atmosphere` nested data | Exact fields and units not verified; do not assume `pressure`, `total_mass`, or composition percentages are all present |
-| Biosphere biodiversity/habitability/life-forms | Controller literals | Potential `biosphere_attributes` or related source data | No field-by-field mapping verified; mark unavailable rather than fabricate |
-| Geosphere activity/tectonics/core mass | Controller literals | Potential `geosphere_attributes` | Some similarly named fields appear in the main schema/code, but exact Earth values and mass semantics are not verified |
-| Hydrosphere coverage/liquid/mass | Controller literals | Potential `hydrosphere_attributes` | Exact fields, units, and semantics not verified |
-| Elevation, biome, resource grids | Controller's inline mock grid | Terrain/geosphere operational data or an authoritative terrain artifact | Not established by StarSystemLookupService or the inspected system-schema references; keep separate and unavailable until a real source is found |
+| Body name and type | Controller literals | Earth entry identified by `EARTH-01` in selected Sol record | Fixture-verified in both supplied files; support the slim file's grouped category arrays and verify runtime-selected bytes |
+| Radius | Controller literal | Earth record `radius: 6371000.0` | Fixture-verified in both files; schema documents meters; preserve meters and confirm runtime source |
+| Gravity | Controller literal in Earth-`g` units | Earth record `gravity: 9.82` | Fixture-verified in both files; schema documents m/s²; convert for the current `g` display or change the display unit explicitly |
+| Surface temperature | Controller and separate view/JSON literals | Earth record `surface_temperature: 288` | Fixture-verified in both files; schema documents Kelvin; remove duplicate view literals only after runtime source confirmation |
+| Atmospheric pressure/composition/mass | Controller literals | `atmosphere_attributes.pressure`, `.total_atmospheric_mass`, `.composition`; top-level `known_pressure` | Fixture-verified in both files; preserve object-keyed composition and nested percentage values; confirm units before display |
+| Biosphere biodiversity/habitability/life-forms | Controller literals | `biosphere_attributes.biodiversity_index`, `.estimated_species_count`, `.primary_producers`, `.consumers`, `.decomposers` | Fixture-verified in both files for biodiversity/species fields; no `habitability` or single `life_forms` field; don't fabricate |
+| Geosphere activity/tectonics/core mass | Controller literals | `geosphere_attributes.geological_activity`, `.tectonic_activity`, `.total_core_mass` | Fixture-verified in both files; source key is `total_core_mass`, not `core_mass`; confirm mass display units/semantics |
+| Hydrosphere coverage/liquid/mass | Controller literals | `hydrosphere_attributes.total_hydrosphere_mass`, `.composition`, `.state_distribution` | Fixture-verified in both files; no `total_liquid_mass` or direct `liquid_coverage`; preserve source distribution values (sum 73.5) |
+| Elevation, biome, resource grids | Controller's inline mock grid | Terrain/geosphere operational data or an authoritative terrain artifact | Not present in either inspected Earth record; keep separate and unavailable until a real source is found |
 | Dynamic planetary/simulation state | Current mock renderer inputs | Authoritative simulation state/service | Not established; out of scope for static system/body JSON lookup |
 
 ### Revised execution gate
