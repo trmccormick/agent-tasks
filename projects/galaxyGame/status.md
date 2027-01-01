@@ -94,7 +94,7 @@ Current review areas include:
 - The duplicate historical Full-suite entry is retained in the resolved archive with the later fix and owner-reported 5,099/0/56 result. It is not an active failure.
 - Shared review-workflow documentation and the GalaxyGame review-queue cleanup workflow are now directly on agent-tasks main. Eleven focused read-only research drafts, their workstream READMEs, and a project-tracking reconciliation draft have also been recreated on main after checking current-main paths and scope overlap.
 - The two 2026-12-31 main-only entries (local-subagent model selection and Sol JSON source selection) remain active and were not dropped during reconciliation.
-- The dated 2027-01-02 session prompt and 2027-01-01 handoff that existed only on the improper branch were not transferred, consistent with the owner's direction not to create additional prompts or handoffs before actual end-of-day closeout.
+- The existing 2027-01-02 session prompt was preserved as a draft under `prompts/chatgpt-free-web/` and updated for the main-only rule and current workflow paths. The 2027-01-01 handoff was not transferred; no new handoff will be created until actual end-of-day closeout.
 - The improper branch remains present and unmerged. All reconciliation writes have been made directly to main; no force-update or branch deletion has occurred. No task has been promoted or dispatched.
 
 ## Tracking rules
