@@ -74,6 +74,20 @@ Related queue entries and tasks may need to be investigated together. One queue 
 
 For every original queue entry and affected Review task, record a clear, evidence-based disposition and link it to its canonical destination(s). Once reviewed and processed, it should not need to be revisited unless new evidence, changed implementation, or owner direction materially changes the situation.
 
+## 4A. Refreshing an entry that needs further review
+
+When investigation shows that an area still needs preparation or refinement, do not leave the original stale queue entry in place unchanged. Replace or update it with a current, concise review entry that reflects the research completed so far and precisely identifies the remaining work. The original entry is retired from the active queue; its useful history and provenance must remain traceable through the dated archive or the updated entry's links and history.
+
+The refreshed entry should:
+
+- summarize the current understanding established by the investigation, distinguishing verified facts from reported findings, proposals, and unresolved questions;
+- link to the canonical task or draft, relevant wiki pages, workstream README, and supporting evidence;
+- state exactly what still needs review, clarification, validation, or refinement, and why it cannot yet be completed;
+- identify the next useful action or the specific owner decision/evidence needed;
+- avoid repeating research already completed or implying that the original concern is still accurate when evidence has changed.
+
+This is a replacement of the queue record, not a claim that the underlying work is resolved. The refreshed item remains active for later refinement and is processed in oldest-first order according to its refreshed queue position/date convention. Preserve the original entry's history and traceability, but keep the active queue focused on the current state and remaining work.
+
 ## 5. Evidence-led disposition of connected work
 
 After reconstructing the current state, choose and record the appropriate disposition for each queue entry and affected task. Separate verified facts, reported claims, owner intent, assumptions, proposals, and unresolved questions.
