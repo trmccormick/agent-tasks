@@ -1918,7 +1918,7 @@ The latest full-suite run completed in 20 minutes 15 seconds (files took 59.3 se
 - VERIFIED: commit `459d88b2` (14:55, after this report) changes `craft_lookup_service.rb`. The three craft lookup failures need a new run (not run by Claude).
 - VERIFIED: the unit lookup spec parses the first file under `ROBOTS_DEPLOYMENT_UNITS_PATH`, so the duplicate `interfaces` key is in robot data (gitignored). ASSUMPTION: `check_json.py` misses it because Python's `json` accepts duplicate keys.
 
-**Status**: OPEN — current reported baseline is 14 failures; review/planning and bounded fixes only. Redesign remains out of scope.
+**Status**: OPEN — the 14-failure baseline is historical and superseded by the later reported `develop` full-suite result of 5,099 examples, 0 failures, 56 pending. Remaining review concerns are volatile-phase mass accounting, the existing Sabatier pricing draft, and separately deferred TransitEngine work; do not treat the old failure list as current.
 
 **Addendum 2026-12-24 — Qwen focused closeout and current branch state**
 
