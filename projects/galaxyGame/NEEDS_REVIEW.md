@@ -2233,6 +2233,13 @@ A targeted search of the agent-tasks repository and directory review of the Luna
 - **Other carry-forwards:** The targeted current-source search did not surface `solvency_ratio` or a `defined?(RSpec)` guard. The insurer-settings, `SystemBuilderService` key-type, life-support-constant reader, shipyard-ordering, and Dependabot items remain reported/optional and have not been independently resolved by this pass.
 
 The merge remains accepted. F-01, F-02 (through its existing draft), seeded-body fallback, maintenance drain, and the remaining optional/security items are not merge blockers and remain separate follow-ups. No code, tests, branch, task status, or dispatch was changed.
+
+**Addendum 2027-01-01 — maintenance and follow-up inventory recheck:** GalaxyGame `develop` still contains the `calculate_maintenance_drain` implementation at service blob `d2e664845e03cba04b400c05c1a7c8d5f1e0c576`. Its Hash iteration block destructures each string key as `(resource, amount)`, leaving `amount` nil, then adds that nil value to the accumulator. The method is called during the simulation tick; when a settlement has at least one `solar_panel`, this path can raise rather than produce the intended maintenance drain. The current `luna_operations_simulation_service_spec.rb` does not contain a direct `calculate_maintenance_drain` example. This remains a verified, small, independent fix candidate, but no matching implementation draft was found in the targeted task search. Preserve it in review; do not create or dispatch a task from this pass.
+
+The F-02 Sabatier/local-production pricing follow-up remains covered by the existing `market-local-production/2026-12-11-MEDIUM-REFACTOR-MARKET-LOCAL-PRODUCTION-CAPABILITY.md` draft. It is still draft-only and already owns the relevant public pricing, landed-feedstock-cost, and Sabatier spec-boundary work; do not duplicate it. The seeded-body transit fallback remains distinct from the completed synthetic dynamic-path assertion, and no separate current draft surfaced in the targeted search. The terrain-path follow-up remains in the existing terrain/biome task.
+
+No source code, tests, task status, mission data, or branches were changed.
+
 ### 2026-12-28 — EngineV2 work options and current `missions_v2` blockers
 
 **Purpose**: Shareable review shortlist for independent agents. This records current blockers and prepared review options; it does not approve implementation dispatch or branch integration.
