@@ -20,7 +20,7 @@ Establish the authoritative mass-conservation contract for volatile release from
 
 ## Baseline source evidence (2026-12-31 snapshot)
 
-Baseline source snapshot: GalaxyGame `develop` at `a1e08b5ffc19f270f052de455bfda414f32fd306`: Reconfirm the source revision before any future research; these observations are not a claim about later `develop` heads.
+Baseline source snapshot: GalaxyGame `develop` at `a1e08b5ffc19f270f052de455bfda414f32fd306` (2026-12-31 snapshot). Reconfirm the source revision before any future research; these observations are not a claim about later `develop` heads.
 
 - `CelestialBodies::Spheres::Geosphere#calculate_volatile_release` calculates release amounts, subtracts them from `stored_volatiles`, and saves the geosphere.
 - `TerraSim::VolatilePhaseTransitionService#add_to_atmosphere` converts released amounts to percentages using a calculated atmospheric mass, merges and normalizes percentages, and updates/creates gas rows. The inspected method does not visibly update each gas row's `mass`, `Atmosphere#total_atmospheric_mass`, or `Atmosphere#pressure`.
