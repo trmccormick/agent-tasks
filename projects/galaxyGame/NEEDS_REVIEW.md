@@ -2384,3 +2384,19 @@ Exact quantities, quality requirements, research mechanics, technology levels, a
 **Needed**: Fix the `model:` lines and paths on each laptop, then repeat a small edit test and confirm it in the server log.
 
 **Status**: OPEN
+
+### 2026-12-31 — Sol JSON source selection differs by entry path
+
+**What was checked (source-verified, read-only):**
+- The owner clarified that `sol.json` is the intentionally slim testing subset and `sol-complete.json` is the fuller current dataset. Both may change; neither is a final/frozen contract.
+- Main-app `Lookup::StarSystemLookupService#fetch('Sol')` and `#fetch('SOL-01')` explicitly prefer `sol.json`, with `sol-complete.json` as fallback.
+- `galaxy_game/db/seeds.rb` invokes `SystemBuilderService.new(name: 'sol-complete')`, which resolves the fuller file by filename.
+- `SystemGeneratorService#generate_from_predefined_data` passes the system identifier to `SystemBuilderService`; for `SOL-01`, the lookup special case selects the slim `sol.json`.
+- `SystemBuilderService#normalize_celestial_bodies_structure` supports both the grouped-hash and flat-array formats. The existing lookup spec tests Sol name/identifier resolution but does not assert which source file is selected or the body inventory.
+- The current UI prototype mirrors the same lookup preference. Its read-only development JSON mount is not a production source-selection policy.
+
+**Why this matters:** the direct seed path and identifier-based predefined-system path can build different Sol body inventories from the same data directory. This is a source-level difference; runtime consequences or gameplay impact have not been established. The earlier Earth field comparison only established equality for the Planetary fields reviewed, not equivalence of the full Sol datasets.
+
+**Needed owner decision:** confirm whether the different entry-path behavior is intentional, or establish one explicit source-selection rule. If `sol.json` is only a test subset, determine how that test role is selected without silently making it the default for identifier-based system construction. Preserve the owner's expectation that Sol JSON and its schema will continue to evolve.
+
+**Boundaries:** planning/reconciliation only. Do not change lookup code, seed behavior, JSON data, fixtures, tests, or production/API behavior before the source-selection policy is confirmed. No new task was created because StarSim work selection remains owner-directed; this finding is recorded in the active StarSim wiki at `docs/wiki/astronomy/starsim_world_generation_and_population.md`.
