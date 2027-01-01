@@ -2062,6 +2062,11 @@ Reported by Qwen from the work machine's data/; not independently verified:
 On fix/factory-before-build, RSpec fixes stay in specs and code; no further data edits. unit_lookup_service_spec.rb:80 currently passes on the work machine only because of the car_300 edit.
 
 **Addendum 2026-12-31 — JSON sync cross-check:** The later web-session handoff reports that the 2014 laptop's JSON sync to the Pi share completed (21 new files, 5 replaced, 3 share-only; backup under `galaxy_game_sync/_backups/20261231-223321-Tracys-MacBook-Pro`). That establishes a sync event, not that the specific duplicate-key/truncated files listed above were corrected. The actual affected file contents and a file-by-file sync manifest were not available in the Library or tracked repository during this review. The `car_300` local edit may have been included, but that is not verified. Keep this entry OPEN until those exact files are retrieved and parsed; do not infer success from the aggregate sync counts. The demonstrator Rake honest-exit task is a separate completed code change and does not resolve these data-file findings.
+
+**Addendum 2027-01-01 — newly available MK1 file check:** The Library now contains `regolith_shell_printer_mk1_data.json` and `regolith_shell_printer_mk1_bp.json`. I materialized those exact Library copies and parsed them programmatically with duplicate-key detection. Both parse successfully and neither contains duplicate JSON keys; the operational-data copy has one populated `interfaces` array. This establishes that the **current Library copies** of the Mk1 pair are not truncated/malformed. It does not establish that these are byte-identical to the 2014 laptop files mentioned in the original report or that the 2026-12-31 sync delivered them.
+
+No Mk2/Mk3 shell-printer files or the reported CAR-300, ACR-100, ECR-300, or ship-habitat files surfaced in the targeted Library search. The file-by-file sync manifest is still unavailable. Keep the original report's duplicate-key findings and the Mk2/Mk3 findings OPEN until those exact source files and sync provenance are inspected; do not infer they were corrected from the valid Mk1 copy. No JSON was edited or uploaded.
+
 ### 2026-12-26 — Findings from the demonstrator session (review before drafting tasks)
 
 **Status**: OPEN
