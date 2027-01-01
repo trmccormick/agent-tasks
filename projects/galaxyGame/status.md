@@ -7,9 +7,9 @@
 
 | Repository / ref | Revision | Evidence boundary |
 |---|---|---|
-| `trmccormick/galaxyGame` `develop` | `84fe0c82628d963430d810aa1b077e792cdc25dd` | Focused terrain, game-time/TerraSim, StarSim position, unit-thermal, satellite chassis/variant, Atmosphere dust, wormhole route, and component-unit reviews used code at parent `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b`; latest commits add source-backed wiki notes |
+| `trmccormick/galaxyGame` `develop` | `84fe0c82628d963430d810aa1b077e792cdc25dd` | Focused terrain, game-time/TerraSim, StarSim position, unit-thermal, satellite chassis/variant, Atmosphere dust, wormhole route, component-unit, and Luna P1/P2 allocation reviews used code at parent `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b`; latest commits add source-backed wiki notes |
 | `trmccormick/galaxyGame` `main` | `8f3ee8028249e55b5e61d9daf45f85275d043495` | Prior audit baseline |
-| `trmccormick/agent-tasks` `main` | `779ed89f36d47d7c73255e81d437a9d367378282` | Review workflow and refreshed Geosphere/Game-time/StarSim/thermal/HLT-satellite/Atmosphere-dust/wormhole-route/component-unit entries; main-only branch state verified |
+| `trmccormick/agent-tasks` `main` | `5da6c59a7b9a127e1dc690973f6ef6ace62b9045` | Review workflow and refreshed Geosphere/Game-time/StarSim/thermal/HLT-satellite/Atmosphere-dust/wormhole-route/component-unit/Luna P1-P2 entries; main-only branch state verified |
 
 This is remote repository inspection, not a local checkout audit. Ignored/local JSON data and untracked files on Tracy's machines were not available. No RSpec, Rake, database, or LLM command was run for this status update. The agent-tasks repository is main-only. The branch list was rechecked during this update and contains only `main`; the previously improper planning branch is no longer present.
 
@@ -91,7 +91,7 @@ Current review areas include:
 - Missions V2 authoring, profile/plan/task references, validator scope, EngineV2 effect/port contracts, and Demonstrator Rake Git-aware validation;
 - HLT Prototype flight-profile owner decision, satellite chassis/variant compatibility, local mission-data readiness, and AI Manager handoff;
 - StarSim initial positions, Geosphere terrain layers, game-time/subsystem runtime, wormhole route finding, unit heat/overclocking, and manufacturing component units;
-- player inventory ownership, docked-craft capacity, settlement-wide markets, physical logistics, and Luna P1/P2 equipment/power owner decisions;
+- player inventory ownership, docked-craft capacity, settlement-wide markets, physical logistics, and Luna P1/P2 equipment/power allocation; the existing mounted-data power audit remains incomplete and the main-printer/solar-farm placement is still open;
 - Atmosphere dust branch reconciliation, historical test-failure verification, live Dependabot state, AccessPoint authorization, and independent review of the current research drafts.
 
 ## Tracking cleanup checkpoint — 2027-01-01
