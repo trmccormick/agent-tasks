@@ -2359,19 +2359,6 @@ The active fusion strategy and Lunar ISRU wiki pages now record this relationshi
 
 Exact quantities, quality requirements, research mechanics, technology levels, and unlock sequence remain OPEN. This is not current Luna mission planning and does not make fusion a prerequisite for early settlement construction. Do not treat He-3 export as an instant unlock or finalize the draft D-T reactor fuel cycle.
 
-### 2026-12-29 — Full suite: 4 failures on develop (Tracys-MacBook-Pro)
-
-**What happened**: Full suite on `develop` at `b383b4ad`: 5076 examples, 4 failures, 56 pending.
-
-- `spec/integration/game_loop_integration_spec.rb:138`: `undefined method 'deep_merge' for nil` in `craft_factory.rb:13`, meaning no craft data was found for the default id `crypto_mining_satellite`.
-- `spec/models/blueprint_spec.rb:14`: "Small Fuel Tank" returned only `titanium_alloy` and `electronics`.
-- `spec/services/manufacturing/material_request_system_spec.rb:8` and `spec/services/material_request_service_spec.rb:8`: 2 material requests instead of 4.
-
-**What I already checked**: The merge changed only the demonstrator Rake file, its spec and `docs/changes/`. Not checked: whether these failed before the merge.
-
-**Possible cause (ASSUMPTION)**: local `data/` changes on this laptop (not in git), for example the `fuel_tank_s_mk1` blueprint added 2026-12-23 or renamed satellite files.
-
-**Status**: OPEN
 
 ### 2026-12-31 — Local subagents may silently run on another model
 
