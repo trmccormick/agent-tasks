@@ -174,3 +174,17 @@ Treat the initial Luna build as an established baseline, not an open-ended redes
 - **Main general 3D printer and additional settlement solar farm:** neither is a P1 minimum requirement. Their joint P1/P2 placement remains open pending the active power audit. The general printer produces I-beams for the solar-panel support/array structure and regolith-derived panels primarily used in lava-tube construction. Do not duplicate that audit or pre-empt its result.
 
 Luna continues expanding after the initial build through additional habitation, industry, mining, power, manufacturing, transport, and resource production. That expansion can overlap with PSR operations, Venus resource harvesting, lunar exports, and orbital infrastructure as their actual dependencies permit. The strategic milestone order L1 Depot → identical near-LEO Depot → L1 shipyards remains intact; it is not a global serial queue for all development or settlement activity. See the Luna workstream READMEs for the detailed capability map and resource/logistics relationships.
+
+## Additional focused research workstreams — 2026-12-31
+
+The following workstreams hold bounded read-only research proposals. They are planning material, not a dispatch sequence or implementation authorization.
+
+- **Project Tracking Reconciliation** (project-tracking/) — reconcile NEEDS_REVIEW, Review tasks, status, archives, and workstream indexes while preserving current-main evidence and history.
+- **Factory-before-build Follow-ups** (factory-before-build-followups/) — investigate volatile-release mass accounting, Sabatier landed-input pricing coverage, and seeded Earth/Venus transit fallback as separate read-only questions.
+- **Manufacturing Component Unit Contract** (component-unit-contract/) — trace quantity/unit semantics across BOMs, costing, inventory, and assembly; the RS-100 liner is a case study, not a one-off design rule.
+- **Game Time and Simulation Runtime** (simulation-runtime/) — reconcile authoritative game-time advancement, worker scheduling, subsystem cadence, and maintenance checks; keep AI Manager decision architecture separate.
+- **Geosphere Terrain Layer Contract** (terrain-data-contract/) — reconcile terrain-map field shapes, elevation/biome/resource provenance, hydrosphere-derived water, and Planetary/Surface/Settlement consumers.
+- **StarSim Initial Celestial Position Snapshot** (starsim-positioning/) — reconcile initial spatial state, orbital hierarchy, ephemeris inputs, coordinate frames, validity, and provenance.
+- **Unit Heat and Overclocking Contract** (thermal-unit-contract/) — audit thermal fields, runtime consumers, overclock effects, and unit/structure/settlement aggregation boundaries.
+
+The existing Travel and Transit workstream also now includes a separate inter-system wormhole route-finding research draft. The Missions V2 and HLT Backend Readiness workstreams index their new focused port-compatibility and satellite-chassis research drafts.
