@@ -164,3 +164,16 @@ sed -n '215,250p' galaxy_game/lib/tasks/missions_v2_demonstrator.rake
 
 **End of handoff.** Start a fresh session with one of the prompts above (or a new goal). This coordination thread can be closed.
 ```
+
+
+## Subsequent integration update — 2026-12-31
+
+This handoff's demonstrator branch status and suggested prompts A/C are superseded by later repository state:
+
+- GalaxyGame `develop` now contains the honest-exit Rake implementation, the four-example focused spec, and the corrected `docs/changes` note. The Rake/spec/change-note contents match feature branch tip `a6be2f674b70e67a2006c0711004a5272183dc4e`; the feature branch no longer needs a PR/rebase to integrate this fix.
+- The full suite on `develop` was subsequently reported at **5,099 examples, 0 failures, 56 pending**, after the separate four-failure repair (`61abb207` → `fb1ce327`) and before the docs-only `55676d53` commit. See `claude-free-web/2026-12-31-WEB-SESSION-HANDOFF.md` and `claude-free-web/2026-12-31-ENGINE-V2-RUN-NEXT-TASK-CLOSEOUT.md`.
+- The task is now in `tasks/completed/2026-12/` and its completion status has been reconciled. No further dispatch or task move is required.
+- The separate `fix/missions-v2-phase-ref-and-v2-suffix` branch at `46d5c221` was checked and already contains the honest-exit exception and zero-task handling. No separate port of that loop is needed. Its inventory pre-seeding and `KEEP=1` findings remain separate open issues.
+- The two untracked `test_scenario_exit.rb` and `test_scenario_fixes.rb` files remain outside the committed change; no inclusion or cleanup is authorized here.
+
+The historical branch-state tables and “What is NOT done” list above should not be used as current routing instructions. No branch deletion was performed.
