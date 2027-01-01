@@ -1137,6 +1137,9 @@ Removed three `//` comments (they made the file invalid JSON); moved `capacity.s
 
 **Status**: OPEN. Draft files only; commit and push are Tracy's. Next data step once the decisions above are made: physical properties, ports and the remaining v1.5 fields.
 
+**Addendum 2026-12-31 — P2 tank-farm role clarification:** The owner direction recorded on 2026-12-27 now establishes that P2 carries Mk1 multi-purpose cryogenic tanks (including N₂) as cargo and transfers them into the tube tank farm after P2 prints the tank-farm mounts. This resolves the earlier open question about whether this tank family belongs in the P2 tube farm. It does **not** resolve the tank's engineering values or internal storage policy.
+
+The Library's current P2 precursor manifest still lists `inflatable_pressure_tank` and `inflatable_cryogenic_tank`, not the intended multi-purpose cryogenic storage tank identity; the P1 manifest also uses separate `inflatable_gas_storage` and `inflatable_cryogenic_tank` entries. Both manifests are drafts and have not been changed. The actual multi-purpose cryogenic tank blueprint/operational-data pair did not surface in the Library during this review, so the v1.6 schema layout, storage type, mixed-gas policy, pressure rating, physical properties, ports, currency, and `unit_type` questions remain unverified/open. Reconcile the manifest IDs and tank records only after the actual current files are available; no mission JSON, blueprint, or operational data was edited.
 ### 2026-12-13 — HLT Prototype missions_v2 bootstrap → AI Manager handoff
 
 **Status**: OPEN — research complete; implementation not started  
