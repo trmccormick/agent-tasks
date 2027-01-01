@@ -7,7 +7,7 @@
 
 | Repository / ref | Revision | Evidence boundary |
 |---|---|---|
-| `trmccormick/galaxyGame` `develop` | `a1e08b5ffc19f270f052de455bfda414f32fd306` | Current tracked source inspected read-only |
+| `trmccormick/galaxyGame` `develop` | `a1e08b5ffc19f270f052de455bfda414f32fd306` | Last tracked-source audit; not reverified during this reconciliation |
 | `trmccormick/galaxyGame` `main` | `8f3ee8028249e55b5e61d9daf45f85275d043495` | Prior audit baseline |
 | `trmccormick/agent-tasks` `main` | `fb6d2fb6144b9759ec2cecf9a4181c3a855830d9` | Workflow, draft, queue, and archive reconciliation committed directly to main |
 
