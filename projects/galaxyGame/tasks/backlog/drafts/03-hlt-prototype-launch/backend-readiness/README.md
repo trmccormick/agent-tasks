@@ -184,3 +184,9 @@ Before creating individual dispatchable task files:
 9. Update the parent HLT Prototype README with the resulting task links and actual dependency order.
 
 No task in this package is approved for promotion, dispatch, commit, or application-code modification.
+
+### D. Satellite chassis and variant lookup contract
+
+The current small GCC-mining/communications Mk1 platform is distinct from the oversized original generic satellite, which remains the Mk2 direction. The current source still has a fixed BaseSatellite#default_blueprint_id = 'generic_satellite'; the factory validates its supplied blueprint_id but loads operational variant data separately. The blueprint-dependent concerns use the fixed default for mass, ports, and construction costs. Do not assume the manifest's chassis reference controls the created craft.
+
+The focused read-only research draft [Satellite chassis and variant lookup contract](2026-12-31-MEDIUM-RESEARCH-SATELLITE-CHASSIS-VARIANT-LOOKUP-CONTRACT.md) traces the full identifier path, current owner-local HLT data, legacy compatibility, and specs. It is separate from the mining scheduler and integrated mission work. Do not rename IDs, add aliases, or change chassis selection until the owner/data and code contracts are reconciled.
