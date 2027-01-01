@@ -11,6 +11,8 @@ this file should stay small. Historical detail stays in dated handoffs and the a
 - Every entry keeps its own `### DATE — title` heading and its own Status line.
 - When an entry is RESOLVED, move the whole entry unchanged to `archive/NEEDS_REVIEW_RESOLVED_YYYY-MM.md` in the same commit, and remove it here. Do not delete entries.
 - Before committing, run `git diff` on this file. The diff may show only: lines added at the end, an Addendum, a changed Status line, or whole entries removed because they were archived. If any other line changed, stop and report it instead of committing.
+- For design review, consult active `docs/wiki` and frozen `/docs` as separate evidence: the wiki records current, evolving intent; `/docs` preserves historical documentation, rationale, and details that may not have migrated. Compare them rather than treating either as a closed specification.
+- Operational JSON data is intentionally gitignored/local. Never commit it or expect it in GitHub searches; inspect it only from the user's local workspace, authorized share, or files explicitly uploaded to the Library. Absence from GitHub is expected, not evidence that the data is missing.
 
 ---
 
