@@ -133,3 +133,6 @@ When a new prompt pattern emerges:
 - **Path-aware**: Use exact local paths for local agents; use repository URLs and GitHub-relative paths for web-only agents
 - **Clear disposition options**: Go/Revise/Stop (or equivalent); no ambiguous middle ground
 
+## Agent-Specific Session Prompts
+
+Date-specific prompts prepared for a particular agent/session belong in an agent-named subdirectory, matching the organization used by project handoffs. Use `prompts/{agent-folder}/{date}-{project-and-objective}.md`; for example, ChatGPT Free web session prompts go in `prompts/chatgpt-free-web/`. Keep reusable, agent-neutral templates and examples at the top level or in the existing `templates/` and `saved_examples/` directories. Do not treat a saved session prompt as dispatch authorization unless it explicitly grants a bounded action under the applicable project workflow.
