@@ -6,7 +6,7 @@ type: architecture
 system_domain: AI_MANAGER
 mvp_alignment: HLT_PROTOTYPE
 local_worker_safe: true
-last_updated: 2026-12-13
+last_updated: 2027-01-01
 ---
 
 # HLT Prototype bootstrap → AI Manager operational takeover review
@@ -42,7 +42,7 @@ Read and reconcile:
 7. The inventory-to-unit deployment and robot-dispatch review.
 8. AI Manager draft README, the completed `01-manager-runtime-entrypoint-review.md` if available, `03-luna-task-execution.md`, and relevant OperationalManager audit material. Respect the README's priority boundary: this task concerns the minimum HLT-required Manager role, not a general unpark of AI Manager strategy/teaching work.
 
-Use the current `upgrade/rails-8.2` branch as the preferred runtime review target only after verifying its current state. It is a work-in-progress upgrade line (the Gemfile may still identify Rails 8.1.x); `main` is a secondary comparison where useful. Record exact commit SHAs and do not merge claims across branches without identifying the source.
+Use current GalaxyGame `develop` as the primary runtime review baseline. At the 2027-01-01 check, `develop` was `0f6a08522bc7c14525a9e5c4a3a72a50fc1de8bb`; `upgrade/rails-8.2` was 140 commits behind with zero commits ahead, so it is stale and must not be preferred. Use `main` or another branch only as an explicitly identified comparison, with exact SHAs and no blended claims.
 
 ## Owner-required end state
 
@@ -59,6 +59,20 @@ The review must assess this mission sequence without silently changing it:
 9. The bootstrap Rake exits. Normal application runtime continues the Manager's work; the Rake is not the permanent operating brain.
 
 The review must distinguish the owner-required responsibilities from the still-open technical mechanism. In particular, do not presume that Manager already invokes V2, that V2 already creates the correct runtime class for every inventory item, or that a production runtime already owns Manager ticks.
+
+## Focused current-source recheck — 2027-01-01
+
+This is an initial static source check, not completion of the full architecture review. Primary baseline: GalaxyGame `develop` at `0f6a08522bc7c14525a9e5c4a3a72a50fc1de8bb`.
+
+- `galaxy_game/lib/tasks/hlt_prototype_bootstrap.rake` is a scaffold. Cape lookup/checks are present, but HLT creation, manifest loading, satellite release, flight/landing transitions, named settlement creation, cargo transfer, V2 deployment, and Manager handoff remain `BUILD:` placeholders or commented examples. It does not invoke Manager.
+- `AIManager::Manager` has an instance `advance_time` cycle and constructs `StrategySelector`, but current tracked-code search finds no production `AIManager::Manager.new` or `advance_time` caller. The production class-method call to `AIManager::Manager.fulfill_material_request` does not instantiate or tick Manager.
+- `StrategySelector#execute_via_task_engine` constructs `TaskExecutionEngineV2` for resource acquisition. This is a partial internal bridge, not proof of a production Manager runtime or a complete HLT equipment-deployment/robot-operation path. No production call chain from Manager to HLT surface deployment and robot task execution was established.
+- `AIManager::OperationalManager` is a separate older service; current tracked constructor references are in Rake/docs rather than a verified production runtime. Do not conflate it with `AIManager::Manager`.
+- `LocationOperationsCoordinatorJob` and `LocationOperationsJob` are a separate Sidekiq operations path and do not call `AIManager::Manager#advance_time`. A production scheduling/initial-enqueue path for that coordinator was not established.
+- The current HLT wiki requires an observable post-landing Manager feedback loop: status reports, decisions, assignments, robot execution, and persisted outcomes. Current source does not establish that end-to-end loop.
+- The old `missions_v2:demonstrator` Rake, finite HLT bootstrap scaffold, V2 task engine, Manager decisions, and Sidekiq location-operation path are distinct and must be traced separately.
+
+No Rake, RSpec, database, deployment, robot operation, or communications path was run. These findings identify current gaps; they do not change owner intent or authorize implementation.
 
 ## Investigation
 
