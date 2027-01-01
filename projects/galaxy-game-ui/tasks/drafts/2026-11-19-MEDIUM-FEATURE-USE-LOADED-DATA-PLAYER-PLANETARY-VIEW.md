@@ -61,6 +61,19 @@ The preferred testing fixture `sol.json` therefore directly confirms the followi
 
 This comparison removes the need to block candidate static Earth field mapping on inspecting a different fixture: the smaller preferred fixture already contains the same reviewed Earth fields. Terrain remains a separate unresolved source. Keep unsupported UI concepts unavailable/mock rather than synthesizing values from adjacent fields.
 
+### Current mock-to-source mismatches — 2026-12-31
+
+A fresh read of the current UI controller, view, and renderer confirms that the existing mock values are not simply renamed copies of the preferred fixture:
+
+- The controller sets `@gravity = 1.0`, while the Earth source value is `gravity: 9.82` m/s². The header appends `g`, so a conversion or an explicit unit/display change is required.
+- The controller's atmospheric mock uses `total_mass: 5.15e19`; the source has `atmosphere_attributes.total_atmospheric_mass: 5.15e18`. Its mock composition omits CO2 and H2O and uses Ar 0.93 rather than the source's Ar 0.9. The source has no separate atmosphere temperature field.
+- The controller's biosphere mock uses `biodiversity: 65`, `habitability: 92`, and `life_forms: "Extensive"`. The source instead supplies a biodiversity index, species estimate, and producer/consumer/decomposer arrays. These are not equivalent measures; do not relabel or derive a habitability percentage.
+- The controller's geosphere mock uses geological activity 50 and core mass 1.33e23. The source has geological activity 70 and `total_core_mass: 1.4e24`; its boolean key is `tectonic_activity`, not `tectonic_active`.
+- The controller's hydrosphere mock uses `liquid_coverage: 71`, `primary_liquid`, and `total_liquid_mass`. The source instead has total hydrosphere mass, a composition array, and state distribution. The `liquid: 71.0` state-distribution entry must not automatically be treated as surface coverage.
+- The view independently hardcodes the header temperature as 288.0 K and repeats temperature values in the serialized `monitor-data` payload. The renderer also contains fallback literals for temperature, atmospheric mass, core mass, and water coverage. Replacing controller assignments alone would leave stale mock data in the view/renderer path.
+
+These differences identify mapping and presentation decisions, not a mandate to preserve the mock UI's current metrics. The implementation should display only source-backed measures with accurate labels/units, and explicitly mark unsupported concepts unavailable or mock. Do not create formulas to force source fields into the old mock metrics.
+
 ### Field/source disposition at this point
 
 | Display or renderer input | Current UI source | Candidate authoritative source | Disposition |
