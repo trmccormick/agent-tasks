@@ -1,6 +1,6 @@
 # Needs Review
 
-**Purpose:** A short active queue of owner decisions and specific reviews that are waiting now. This is not a project diary, issue history, or a list of every known future improvement. **Active items at this checkpoint: 13.**
+**Purpose:** A short active queue of owner decisions and specific reviews that are waiting now. This is not a project diary, issue history, or a list of every known future improvement. **Active items at this checkpoint: 12.**
 
 ## What belongs here
 
@@ -76,20 +76,6 @@ Do not append dated narrative addenda to an existing entry. Update the concise q
 ---
 
 ## Current entries
-
-### 2026-12-31 — Local subagents may silently run on another model
-
-**What happened**: A Haiku-run edit trial reported success via `OllamaExecutor`, but neither Ollama server logged a chat request from that laptop.
-
-**Why it matters**: `rules/AGENT_ROUTING.md` says these agents run locally at zero cloud cost. That is not shown, so usage and test results may be wrong.
-
-**What I already checked**: The 2018 agent file names `qwen3.5:27b`, which is retired. `Ollama.agent.md` names no model. Fallback to the chat model is the likely cause, not confirmed.
-
-**Needed**: Fix the `model:` lines and paths on each laptop, then repeat a small edit test and confirm it in the server log.
-
-**Status**: OPEN
-
-**Addendum 2026-12-31 — routing policy reconciliation:** A read-only check of the current canonical `rules/ORCHESTRATION.md` shows that current delegation is selected by actual task fit, tools, repository access, reliability, evidence needs, and availability; it explicitly permits same-model or heterogeneous subagents and requires the actual runtime/capability to be confirmed rather than assumed. The separate `rules/AGENT_ROUTING.md` is explicitly marked **HISTORICAL / NON-AUTHORITATIVE** and says not to use its June 2026 routing tables or local/cloud cost claims as current policy. Therefore, the unresolved issue is narrower than the original wording: verify whether the reported edit trial actually invoked the intended local Ollama model/runtime, not whether all subagents are required to be local or Qwen-based. The 2026-12-31 handoff reports that the 2018 `OllamaExecutor.agent.md` names retired `qwen3.5:27b`, `Ollama.agent.md` has no `model:` line, and both contain laptop-specific paths; it also reports that the M4 lacks the executor file. Those local-file observations and the suspected fallback remain **REPORTED**, not independently verified from the current GitHub repository. The exact local configs and server logs are not available in this repo review. Keep this entry OPEN until the relevant laptop configs and request logs are inspected together; do not create a generic model-routing task or change routing policy from this evidence alone.
 
 ### 2026-12-31 — Sol JSON source selection differs by entry path
 
