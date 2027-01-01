@@ -12,6 +12,7 @@ Evidence label: everything below is **REPORTED** (carried over from the original
 
 1. Do the universal startup in your session-start doc.
 2. Read this file, then `projects/galaxyGame/README.md`, `projects/galaxyGame/status.md`, and the latest handoff in `projects/galaxyGame/handoffs/`. Exception: a local agent started from a direct-session prompt reads a handoff only when the human or the prompt names one.
+3. When the session is assigned to the recurring review-queue cleanup and draft-consolidation work, read `projects/galaxyGame/workflows/REVIEW_QUEUE_CLEANUP_AND_DRAFT_CONSOLIDATION.md` before triage. It defines the continuing work sequence and disposition process; it is a workflow reference, not a new governance rule or dispatch authorization.
 3. **Test log check.**
    - Find the latest completed full-suite test log. The usual host location is `<galaxyGame>/data/logs/` (`log/` inside the container; see section 2).
    - If the logs are not there, read the Docker Compose configuration and volume mappings to find them. Do not ask first.
