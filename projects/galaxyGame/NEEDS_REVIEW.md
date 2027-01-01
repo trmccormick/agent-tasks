@@ -35,9 +35,10 @@ Do not append dated narrative addenda. Update the concise question when its stat
 
 ## Editing rules
 
+- Keep active entries concise and actionable. Use the structured fields above; include exact source branch/commit when reporting implementation evidence.
+- Do not append dated narrative addenda to active entries. Update the concise question, evidence, owner-intent, draft-link, or next-disposition field only when its state changes.
 - Preserve each source entry's complete text when moving it to an archive. Do not silently delete details or move fragments under another heading.
-- Update an existing active item only when its own status or current question changes; use a dated addendum when later evidence needs to be retained.
-- When an item is resolved, update only its Status line with the evidence-backed disposition, then move the complete entry unchanged to the resolved archive.
+- When a legacy entry with a Status line is resolved, update only that Status line with the evidence-backed disposition, then move the complete entry unchanged to the resolved archive. For structured entries, update the next disposition before archiving.
 - Deferred items are not resolved. Preserve their full text and reason in the deferred archive.
 - Context entries may be moved out of the active queue when their current actionable question is represented by a separate consolidated active item or canonical draft; preserve the full original entry in the context archive.
 - A consolidated active item is a new summary, not a rewrite of the old entries. Link its canonical drafts and keep the old source entries intact in the context archive.
@@ -63,11 +64,13 @@ Do not append dated narrative addenda. Update the concise question when its stat
 
 ## Entry template
 
-### [DATE] — [task name or file]
-**What happened**: 
-**What I already checked**: 
-**What needs a second opinion**: 
-**Status**: OPEN / RESOLVED (date + how)
+### [DATE] — [short question or blocker]
+
+- **Question / blocker:** the exact decision or review still needed.
+- **Current source evidence:** repository, branch/commit, and verified behavior; state access limits.
+- **Canonical owner intent:** active wiki link or the precise owner decision still open.
+- **Canonical draft:** one canonical task/workstream link, or `none` with a reason.
+- **Next disposition:** the smallest next independent review, evidence check, or owner decision.
 
 ---
 
