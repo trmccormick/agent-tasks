@@ -1,6 +1,7 @@
 ---
 status: draft
 priority: medium
+last_updated: 2027-01-01
 type: research
 system_domain: TERRA_SIM
 ---
@@ -19,24 +20,23 @@ Establish which simulation path is authoritative in normal operation and how ela
 
 ## Starting source observations
 
-The current source snapshot shows several overlapping paths:
+**Focused source recheck:** GalaxyGame `develop` at `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b`, 2027-01-01. Static source/configuration only; no boot, worker, database, Rake, or RSpec execution.
 
-- `TerraSim::Simulator#calc_current` currently has no elapsed-time parameter.
-- `GameSimulation#simulate_body` passes `days_elapsed` to `calc_current`.
-- `GameSimulationJob` is started from `config/initializers/game_background.rb`, advances a `Game`, and schedules another run after successful processing.
-- `TerraSimJob` directly iterates active bodies; `IdleTerraSimJob` selects one body needing simulation. No callers for these two jobs were found in the initial tracked-source search.
-- `PlanetUpdateService` independently invokes sphere services with elapsed-time arguments and an additional Atmosphere–Hydrosphere interface path.
-- Both `app/models/game.rb` and `app/services/game_service.rb` define a top-level `Game` class. The job's actual loaded implementation and intended ownership need verification.
-- `Game#advance_by_days` in the service definition has a `process_planets` helper, but the inspected method does not call it; its `update_planets` argument is not read.
-- Admin/controller calls, Rake tasks, specs, and direct service calls are not proof of normal production scheduling.
+- `TerraSim::Simulator#calc_current` accepts no elapsed-time argument. `GameSimulation#simulate_body` passes `days_elapsed`; the optional idle-body path in `GameSimulationJob` passes `1`. Both calls are incompatible with the current signature if reached. `TerraSimJob` and `IdleTerraSimJob` call it without an argument.
+- `GameSimulationJob` declares queue `:simulation`; `TerraSimJob` and `IdleTerraSimJob` declare `:low_priority`. The checked-in `galaxy_game/config/sidekiq.yml` subscribes to `critical`, `default`, and `low`, so none of those declared queues appears in the configured list. The checked-in development/production Compose worker commands use that config without explicit queue overrides; deployed arguments remain unverified.
+- `GameSimulationJob` is initially enqueued by `galaxy_game/config/initializers/game_background.rb`. It calls `Game.new(game_state: ...)`, and reschedules itself only after successful processing; it exits without rescheduling while paused or when less than one whole game day has accumulated.
+- Both `galaxy_game/app/models/game.rb` and `galaxy_game/app/services/game_service.rb` define top-level `Game`. The service file is in explicit autoload/eager-load paths, although its filename convention implies `GameService`. The actual loaded class and successful production boot/eager-load behavior are unresolved.
+- The model-path `Game#advance_by_days` invokes `GameState#update_time!` and processes settlements, units, and planets through root `PlanetUpdateService`. The service-path definition processes settlements, manufacturing jobs, and free crafts, persists its own elapsed-time calculation, and defines but does not call `process_planets`.
+- The separate `GameSimulation` class advances time and calls `TerraSim::Simulator#calc_current(days_elapsed)`; the separate root `PlanetUpdateService` invokes sphere services with elapsed-time arguments and an Atmosphere–Hydrosphere interface. These are distinct paths and neither is established as the canonical production caller.
+- `TerraSimJob` and `IdleTerraSimJob` exist, but normal production enqueues/callers were not established in this static review. Admin/controller, Rake/demo, spec, and direct service calls must be classified separately from production scheduling.
 
-These are investigation leads, not final conclusions about deployed behavior.
+These are source/configuration observations, not conclusions about deployed runtime behavior. This task owns the exact `Game` class-resolution and TerraSim caller/elapsed-time trace. The broader simulation-runtime draft should reuse these findings and focus on clock/scheduler/subsystem wiring.
 
 ## Review
 
-1. Trace the initializer, Sidekiq configuration/scheduler, job enqueueing, retries, and deployment configuration. Establish the normal production entry point and whether multiple paths actually run.
-2. Resolve the two `Game` class definitions and determine which implementation the background job loads in the real application boot path.
-3. Trace the active game-time advancement path through the game service into celestial-body processing. Confirm whether TerraSim is invoked, and with what interval.
+1. Trace the initializer, Sidekiq configuration/scheduler, job enqueueing, retries, and checked-in deployment/Compose configuration. Establish what the tracked configuration starts and keep deployed process/runtime evidence separate.
+2. Resolve the two `Game` class definitions through Rails/Zeitwerk configuration and the actual application boot/eager-load path. Determine which implementation the background job loads, or stop and report the unresolved boot/class collision; do not infer from filenames alone.
+3. Trace each actual caller path into TerraSim and compare its argument contract with `TerraSim::Simulator#calc_current`. Establish whether the `GameSimulation`, `GameSimulationJob`, `TerraSimJob`, `IdleTerraSimJob`, and root `PlanetUpdateService` paths are production, operator, test/demo, or uncalled.
 4. Compare `TerraSim::Simulator`, `PlanetUpdateService`, and any other production caller. Record differences in sphere order, interface services, temperature updates, elapsed-time handling, and body selection.
 5. Classify each path as production, Admin/operator control, test/spec, Rake/demo, or unused/uncalled in tracked source. Do not mistake direct test execution or skipped-day experiments for a production capability.
 6. Identify the minimal set of owner decisions needed to choose one authoritative path. Do not choose an architecture or prescribe a scheduler in this research task.
