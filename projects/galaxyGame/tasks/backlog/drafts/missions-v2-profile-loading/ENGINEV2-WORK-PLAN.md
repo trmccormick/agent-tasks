@@ -61,11 +61,10 @@ The unknown-effect fallback correction is complete and integrated on `develop`. 
    Scope remained narrow: unsupported actions now return `false` and identify the unsupported action; no missing handlers (`add_to_inventory`, `set_status_flag`, or `gate_open`) were added.  
    Follow-up: explicit `{ 'action' => nil }` regression coverage is deferred and tracked in `NEEDS_REVIEW.md`. This does not reopen the completed implementation slice.
 
-2. **Aggregate task execution results — next focused candidate**  
-   Existing draft: `03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md`  
-   Finding: current `execute_tasks` returns the value of `@task_plan.each` (the iterated collection), not a defined aggregate execution outcome. It does not currently communicate truthful all-success/failure status or preserve a failed task and its reason for the Manager.  
-   Scope already drafted: execute valid task hashes in declared order; stop immediately at the first failure; return an outcome that identifies the failed task and exposes its available failure reason. Do not implement retry timing or the Manager's pause/report/retry lifecycle here.  
-   Owner gate: inspect callers and documentation for the empty-plan contract. If none exists, obtain the owner's decision before promotion; do not choose `true`, `false`, or another result by guess. The return shape must be reconciled with the existing wiki and callers before implementation.  
+2. **Aggregate task execution results — held; not the next dispatch candidate**  
+   Existing promoted task: `03-hlt-prototype-launch/2026-12-24-HIGH-FIX-ENGINE-V2-AGGREGATE-TASK-RESULTS.md` (tracked at `tasks/backlog/current/`).  
+   The Manager-facing one-task API, `run_next_task`, has since been implemented and merged to GalaxyGame `develop` (task completed 2026-12-29). Its owner-approved outcome shape and one-task-per-request behavior are documented in the completed task and AI Manager wiki. Current source still has no production caller for `run_next_task`; `settle` continues to use the batch `execute_tasks` path. The cursor is in-memory and the batch method does not consume it.  
+   The aggregate task is therefore a separate compatibility decision, not an automatic prerequisite to the Manager-facing one-task contract. Hold it until the owner decides whether `execute_tasks` remains a supported batch API (and needs truthful aggregate/stop-on-first-failure semantics) or should be retired/superseded in favor of `run_next_task`. Do not dispatch the aggregate task or the plan-executability checker based on sequence position alone. Do not mix both APIs on one engine instance.
    Dependency: the unknown-effect correction is now integrated on `develop`, so unsupported effects can feed failure into this slice.  
    Readiness: **next candidate for focused draft review**, not approved, promoted, active, or dispatched.
 
