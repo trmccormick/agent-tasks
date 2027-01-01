@@ -141,7 +141,7 @@ The following were rechecked against the current GalaxyGame default-branch sourc
 - `Inventory` is polymorphically attached to its inventoryable. `Craft::BaseCraft` has a polymorphic `docked_at` association and a separate inventory.
 - `Inventory#inventoryable_capacity` sums storage units attached through `base_units`. It does not include docked-craft capacity or call `OrbitalSettlement#total_storage_capacity`. The latter separately sums capacity across orbital structures. The owner-intended capacity aggregation is therefore not established by the inspected inventory-capacity path.
 - `Logistics::InventoryManager.transfer_item` creates/updates the destination item with `owner = to_inventory.inventoryable`. If used to move player-owned goods into settlement storage, this would change the recorded owner. Confirm the intended owner-preservation contract and relevant callers before proposing a fix.
-- The existing task-execution code contains a craft-loading path that requests transfer from `craft.docked_at.inventory` to the craft inventory. The transfer service itself does not enforce a general orbital dock-location rule. This is not proof that all market purchases or cargo transfers follow a complete physical-location workflow.
+- The previously cited craft-loading path belongs to the retiring `AIManager::TaskExecutionEngine` (V1), not the intended `AIManager::TaskExecutionEngineV2`. It must not be used as evidence of current V2 cargo behavior. V2 requires a separate trace; see the correction below.
 - The inspected code does not establish the owner-intended docked-craft capacity pooling, general market-order capacity reservation, idle-craft fuel ledger transfer, or time-based pad propellant loss.
 
 These are bounded source observations, not a complete runtime audit. Do not infer behavior beyond the inspected paths or claim that every path has been exhaustively traced.
@@ -198,7 +198,7 @@ The owner-intent wiki remains unchanged in meaning: one settlement-wide market, 
 
 ## Current-source path reconciliation — 2027-01-01 (develop 0f6a0852)
 
-**Scope:** focused static read of Inventory, InventoryManager, TaskExecutionEngine, Marketplace, TradeExecutionService, GuaranteedMarketSale, DemandService, Order, and directly relevant specs. No tests, runtime, database, or market simulation were run.
+**Scope:** focused static read of Inventory, InventoryManager, TaskExecutionEngineV2, Marketplace, TradeExecutionService, GuaranteedMarketSale, DemandService, Order, and directly relevant specs. A prior reference to V1 was corrected after owner clarification. No tests, runtime, database, or market simulation were run.
 
 ### Ownership and physical-transfer path
 
@@ -211,7 +211,7 @@ The owner-intent wiki remains unchanged in meaning: one settlement-wide market, 
 
 - Marketplace#place_order creates an order and matches it. find_matching_orders only matches sell orders against a synthetic NPC buy order with hard-coded capacity 1000; buy-side matching returns no matches.
 - TradeExecutionService.execute! collects tax, routes payment, calls seller_organization.remove_inventory, and creates trade, price-history, and supply-chain records. For the NPC buyer route, Marketplace::GuaranteedMarketSale only transfers funds; it does not add the purchased item to the buyer settlement inventory. The trade service records a SupplyChain row with status Awaiting Launch, but the inspected code does not perform physical delivery.
-- DemandService.fulfill_buy_order pays the supplier, reduces/destroys the buy order, and updates project progress; the inspected method does not move inventory. The separate craft-loading method is therefore not evidence that market fulfillment and physical delivery are already joined.
+- DemandService.fulfill_buy_order pays the supplier, reduces/destroys the buy order, and updates project progress; the inspected method does not move inventory. The retired V1 craft-loading method is not evidence that V2 market fulfillment and physical delivery are joined.
 - Market::Order has no storage-reservation field in the inspected model. No inspected placement or execution path reserves destination settlement capacity before accepting a trade.
 
 ### Capacity implementation detail
