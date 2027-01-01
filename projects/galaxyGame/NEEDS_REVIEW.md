@@ -1630,6 +1630,7 @@ The August 21 user design note is now represented in docs/wiki/engineering/mars_
 
 **Status**: OPEN — retain for later project/architecture review. No implementation or task dispatch is authorized by this entry.
 
+**Addendum 2026-12-31 — workstream gate recheck:** The existing `travel-and-transit/README.md` confirms that the capability-reconciliation task (`2026-12-19-HIGH-ARCHITECTURE-TRAVEL-AND-MOVEMENT-CAPABILITY-REVIEW.md`) remains `status: draft`, and this spatial-reference API task also remains `status: draft`. The latter is explicitly blocked by completion and owner review of the capability review and current Rails 8 branch readiness. No task promotion, implementation, schema/API change, or UI work is authorized by this entry. Keep the source/grouping decision open until the prerequisite review is complete and owner-reviewed.
 ### 2026-12-21 — RH family operational data consistency (OPEN)
 
 **Scope**: `rh100` … `rh400` craft operational data files
