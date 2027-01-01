@@ -13,6 +13,6 @@ This workstream establishes the current shape, provenance, ownership, and consum
 
 ## Draft
 
-- [Geosphere terrain layer contract research](2026-12-31-MEDIUM-RESEARCH-GEOSPHERE-TERRAIN-LAYER-CONTRACT.md) — read-only audit of terrain-map shapes, elevation/biome/resource layers, GeoTIFF and map import sources, hydrosphere integration, persisted examples, and consumers in Planetary, Surface, and Settlement views.
+- [Geosphere terrain layer contract research](2026-12-31-MEDIUM-RESEARCH-GEOSPHERE-TERRAIN-LAYER-CONTRACT.md) — read-only audit of terrain-map shapes, elevation/biome/resource layers, GeoTIFF and map import sources, hydrosphere integration, persisted examples, and consumers in Planetary, Surface, and Settlement views. Reuse the existing [biome and terrain classification dataflow task](../terrasim/02-biome-terrain-classification-dataflow.md) for the narrower biome-to-renderer trace.
 
 No new terrain schema, generation policy, source hierarchy, or view-specific data model is selected by this draft.
