@@ -102,24 +102,33 @@ Do not put the agent-tasks queue, task paths, review status, or dispatch plans i
 
 Do not convert an unapproved proposal or historical document into current owner intent. When current wiki intent, frozen documentation, draft proposals, and implementation disagree, record the discrepancy and preserve its evidence; do not silently reconcile them.
 
-## 7. Qwen-sized draft proposals
+## 7. Simple, implementable Qwen draft proposals
 
-Qwen is a likely implementation agent for the resulting proposals, but assignment is not automatic and agent choice remains subject to actual access, capability, and human direction.
+Qwen is the intended likely implementation agent for these drafts, but assignment is not automatic and agent choice remains subject to actual access, capability, and human direction. The target is a simple, bounded task that Qwen can pick up and implement without having to guess what the owner wants or invent missing requirements.
 
-Each implementation-oriented draft should be small enough for Qwen to understand and execute as one bounded assignment. Prefer one coherent outcome with:
+Each implementation draft must be self-contained enough to execute. It should tell the implementer:
 
-- a specific objective and observable result;
-- explicit in-scope and out-of-scope work;
-- a short list of relevant files/subsystems;
-- dependencies and prerequisite decisions;
-- concrete acceptance criteria and targeted verification;
-- data, compatibility, security, and safety constraints where relevant;
-- explicit stop conditions for unresolved architecture or owner decisions;
-- links to wiki design context and supporting evidence.
+- **What to change and why:** one clear objective, the problem being addressed, and the intended observable behavior or result.
+- **Where to work:** the known relevant files, classes, modules, endpoints, data structures, or subsystems. If exact locations need discovery, state the narrow search area and what evidence should identify the correct location.
+- **What is in and out of scope:** explicit boundaries, including adjacent behavior that must not be changed.
+- **What the expected behavior is:** concrete rules, inputs, outputs, state changes, edge cases, and error/validation behavior relevant to the task. Link to canonical wiki context rather than restating large design explanations.
+- **What counts as done:** specific, observable acceptance criteria that can be checked, not vague instructions such as “make it work,” “improve handling,” or “ensure compatibility.”
+- **How to verify it:** named targeted tests or checks, expected results, and any relevant setup/data requirements.
+- **What must not be assumed:** dependencies, compatibility constraints, safety/data invariants, prerequisite decisions, and explicit stop conditions for any unresolved owner or architecture question.
 
-Split work when a task spans independent systems, requires multiple unresolved owner decisions, combines research and implementation that should be separately reviewed, or cannot be validated as one coherent change. Do not split merely to create artificial task counts.
+Avoid leaving design choices disguised as implementation details. If a necessary behavior or decision is not established by owner intent, current design, or reliable evidence, resolve it before making the draft implementation-ready or isolate it as an explicit owner decision/blocker. Do not ask Qwen to infer product intent from scattered historical notes.
 
-Research-only drafts should likewise define one answerable investigation and its evidence boundary. They must not imply implementation authorization.
+### Testable outcomes and RSpec
+
+For backend code, RSpec should generally be the primary acceptance mechanism. State the relevant spec area or expected spec coverage where known, and describe the behavior the examples must prove. Acceptance criteria should be expressible as passing tests—for example, expected return values, persisted state, API responses, validation errors, side effects, or rejected invalid inputs. Include regression coverage for the behavior being corrected and important boundary cases. Prefer targeted RSpec execution for the affected area; identify broader checks only when justified by the change.
+
+Do not prescribe RSpec mechanically where it is not the appropriate test layer. For frontend/UI work, data/content-only changes, or other non-backend work, name the appropriate observable verification instead. Never claim tests have passed in a draft; specify what the implementer must run and report.
+
+### Task size and splitting
+
+Prefer one coherent outcome that can be implemented and verified as one assignment. Split work when it spans independent systems, requires multiple unresolved owner decisions, combines research and implementation that should be separately reviewed, or cannot be validated as one coherent change. Do not split merely to create artificial task counts. Conversely, do not bundle unrelated changes into a large draft for convenience.
+
+Research-only drafts should define one answerable investigation, its evidence boundary, and the decision or deliverable the research is meant to support. They must not imply implementation authorization.
 
 ## 8. Workstream README maintenance and dispatch recommendations
 
