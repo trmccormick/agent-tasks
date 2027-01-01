@@ -82,18 +82,18 @@ The dispatch interface above is ONLY the bootstrap instructions.
 
 
 
-## 🟢 BACKLOG STATUS NOTE
+## Completion Status Note — 2026-12-31
 
-**Status:** `backlog` — promoted to `tasks/backlog/current/` after independent review and human approval.
+**Status:** `completed`; the honest-exit implementation, focused spec, and change note are integrated into GalaxyGame `develop`.
 
-Gemini Packet A review: **GO**.
-Grok Git-aware final verification: **GO** (static repository verification against GalaxyGame `develop` at `c893ef0f`; no Rake or RSpec execution).
-Human documentation decision: engineering history belongs in `docs/changes/`, distinct from durable wiki information in `docs/wiki/`. The `docs/changes/README.md` index is sufficient; no entry in `docs/wiki/README.md` is required.
+- The `missions_v2_demonstrator.rake` and `missions_v2_demonstrator_rake_spec.rb` contents on `develop` match the feature branch at `a6be2f674b70e67a2006c0711004a5272183dc4e`. The `docs/changes/2026-12-29-demonstrator-execution-failure-reporting.md` content is also present on `develop`, with the four-case count and corrected command/links.
+- Focused spec: **4 examples, 0 failures** (owner-reported). Full suite on `develop`: **5,099 examples, 0 failures, 56 pending** (owner-reported in the December 31 web-session handoff; run before the docs-only `55676d53` commit).
+- The earlier **5,076 examples, 4 failures, 56 pending** result at `b383b4ad` is historical and predates the separate four-failure repair (`61abb207`, merged as `fb1ce327`); the later full-suite result supersedes it.
+- The fourth spec example—an exception after one successful task—is explicitly required by Step 2. It verifies honest failure reporting after partial execution; it does not count individual task failures. Step 4 requires the focused spec; the later full-suite run is additional integration evidence.
+- The change-note correction is present on `develop`. No PR, rebase, cherry-pick, or further dispatch is required for this fix. The feature branch may remain as historical evidence; branch deletion was not authorized.
+- The two pre-existing untracked integration-test scripts were not included in this change and remain separate.
 
-**Dispatch state:** Ready for human-selected implementation dispatch. Promotion does not itself dispatch implementation. No implementation, commit, or push is authorized by this status change.
-
-See `PLANNING_AGENT_SESSION_START.md` § "Task Creation Workflow" for the task lifecycle.
- 
+The earlier backlog/promotion and pre-dispatch notes below are historical workflow records and are superseded by this completion status.
 ## 🔴 CRITICAL: Task Readiness Checklist (final repository verification before promotion; reconfirm before implementation dispatch)
 
 **Completed by the designated Git-aware final checker before promotion. Grok returned GO after static repository verification; the human reviewed the result and authorized promotion.**
