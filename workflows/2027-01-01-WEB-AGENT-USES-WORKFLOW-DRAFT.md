@@ -72,6 +72,8 @@ Local sessions are especially useful when work needs:
 
 Qwen is not restricted to implementation; it may plan, research, review, coordinate, or delegate when the task and its actual environment make that appropriate. The current preference is to preserve local capacity for work that benefits from local execution rather than spend it unnecessarily on simple text edits.
 
+The current local-agent operating model distinguishes same-host delegation from cross-host work. A Qwen-led planning session may use named agent profiles for subagents when those profiles route to the same host as the planner. The same principle applies whichever machine is hosting the lead session: keep automatically spawned subagents on that host. Profile filenames should make host identity unambiguous; Ryzen-targeted profiles use a -ryzen suffix, following the convention already used for review profiles.
+
 ## 3. Choosing a useful contribution
 
 A practical starting point is to ask what the work needs, then select a session with the matching access and strengths. The following are examples, not exclusive role assignments.
@@ -158,6 +160,42 @@ Prefer continuous, dependency-aware orchestration over a rigid dispatch-then-wai
 Keep each delegation small and explicit: one objective, a defined scope and output, relevant context, file ownership or read-only boundaries, dependencies, and a stopping point. Avoid parallel edits to the same files unless coordination and merge responsibility are explicit. Do not create parallel work merely to keep agents busy; if coordination and reconciliation cost more than the benefit, keep the work serial.
 
 The user remains the decision-maker for assignments, priorities, permissions, and changes to shared workflow.
+
+### Current local orchestration model and experimental cross-host validation
+
+Keep three operating modes distinct:
+
+1. **Same-host named-profile delegation — current standard.** The lead Qwen planner may use named .agent.md profiles and spawn subagents when the profiles target the same host. This supports parallel contributions and context buildup within the active machine. Do not treat every named profile as experimental; determine its target from its configuration and filename.
+2. **Manual cross-host dispatch — available operating method.** The planner may prepare a self-contained prompt for a person to send to a profile on the other machine. For example, an M4 planning session can prepare a bounded research prompt for a Ryzen Research agent while continuing independent work. The human performs the dispatch and brings the result back for integration.
+3. **Automatic cross-host spawning/routing — experimental only.** Current automatic cross-host subagent routing is not reliable enough to let the planner select and spawn remote-host profiles as normal behavior. Do not assume that selecting a remote model or profile proves the request reached the intended host. Keep this capability out of the standard planner workflow until repeated validation demonstrates reliable discovery, model selection, endpoint routing, tool use, and result return.
+
+#### Ryzen provider/model selection experiment
+
+A proposed GitHub Copilot provider configuration separates the Ryzen custom endpoint from the M4 Ollama provider. The Ryzen entries explicitly point to http://10.6.186.50:11434; the M4 provider remains separately configured at http://10.6.186.161:11434. The current proposed Ryzen dropdown shortlist is:
+
+| Model ID | Display name | Intended comparison |
+|---|---|---|
+| gemma4:26b | gemma4:26b (Ryzen) | Existing baseline; retain as the comparison profile. |
+| qwen3.6:35b | qwen3.6:35b (Ryzen) | Test Qwen on the Ryzen independently of the M4 instance. |
+| gpt-oss:20b | gpt-oss:20b (Ryzen) | First new model-family experiment; confirm it is installed on the Ryzen. |
+| gemma4:12b | gemma4:12b (Ryzen) | Lightweight option for narrow research/lookups; confirm installation. |
+
+This is a proposed test configuration, not a verified capability statement. Provider entries make models selectable but do not install them or guarantee that Copilot will route correctly. Keep the M4 provider separate and preserve known-good profiles while testing. Do not replace existing profiles or use aliases as a routing workaround. Confirm actual model IDs against ollama list on the target host before testing.
+
+#### Suggested validation sequence
+
+Test the capabilities independently before combining them:
+
+1. **Dropdown/provider discovery:** confirm the intended Ryzen models appear as selectable entries and the M4 options remain distinct.
+2. **Basic connection and endpoint routing:** select one Ryzen model and verify that the request actually executes on the Ryzen, rather than inferring routing from the dropdown label or a successful response.
+3. **Tool calling:** test a small, safe tool-using request and verify the expected tools work through the custom endpoint.
+4. **Repeated connection reliability:** repeat requests and note connection failures, timeouts, wrong-host execution, or inconsistent model identity.
+5. **Model comparison:** compare gemma4:26b, gpt-oss:20b, and gemma4:12b on appropriately bounded tasks; include Ryzen qwen3.6:35b where useful. Record task quality, completion, latency, resource use, and tool behavior rather than assuming advertised context/output limits are guaranteed.
+6. **Named profile execution:** after direct model routing works, test each corresponding -ryzen agent profile and verify the selected model and host.
+7. **Planner-assisted manual dispatch:** ask the planner to identify independent research, prepare a complete prompt for the Ryzen profile, and continue its own work. Manually dispatch the prompt, then assess whether the planner can incorporate the returned result without losing ownership or duplicating work.
+8. **Automatic cross-host delegation:** only as a separate experiment after the preceding pieces work; do not promote it to standard based on a single successful run.
+
+For each test, record the selected provider/model and profile, intended and observed host, actual task/tool outcome, timing or failure, and evidence used to verify routing. Distinguish a configured endpoint, a selected dropdown item, and a request proven to have executed on that endpoint. Keep experimental observations dated and evidence-qualified; a one-off success is not proof of reliability.
 
 ## 6. Handoff identity: keep environments distinct
 
