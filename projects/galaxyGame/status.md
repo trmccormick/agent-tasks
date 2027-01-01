@@ -21,12 +21,12 @@ This is remote repository inspection, not a local checkout audit. Owner-local an
 
 ## Planning and review state
 
-The active [NEEDS_REVIEW queue](NEEDS_REVIEW.md) has **12 entries** after reconciliation on `main`. It contains only current owner decisions, independent review gates, and evidence blockers. Work fully represented by canonical research drafts has been removed from the duplicate active queue; those drafts remain proposals and are not approved for dispatch.
+The active [NEEDS_REVIEW queue](NEEDS_REVIEW.md) has **13 entries** after reconciliation on `main`. It contains only current owner decisions, independent review gates, and evidence blockers. Work fully represented by canonical research drafts has been removed from the duplicate active queue; those drafts remain proposals and are not approved for dispatch.
 
 Current active areas include:
 
 - Missions V2 data/schema and EngineV2 contract decisions; HLT local craft/mission data and flight-profile decisions.
-- Local subagent runtime verification and Sol JSON source-selection policy.
+- Planner-managed cross-host subagent orchestration/timeout testing and Sol JSON source-selection policy.
 - Atmosphere dust legacy-data evidence and malformed-value policy.
 - Luna P1/P2 power and equipment reconciliation; player inventory, docked-craft capacity, and market logistics.
 - Optional GameDataGenerator review, Demonstrator Rake provenance/role, EngineV2 bus-routing review, Dependabot alert triage, and HLT-to-Manager handoff.
