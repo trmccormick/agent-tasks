@@ -88,6 +88,17 @@ The frontend views are progressively moving to the separate `galaxy-game-ui` rep
 For this HLT review, identify the actual domain records, runtime producers, persisted outcomes, and communications lifecycle that the main app would need to expose. Do not design frontend views, treat current main-app HTML routes as the future UI, invent an API schema, or assume the API already exists. Keep API contract coordination as a separate downstream integration responsibility.
 
 
+### Main-app UI is transitional, not the target architecture — 2027-01-01
+
+Do not frame this migration as merely moving a few selected views while assuming the existing main-app UI otherwise remains the product's future interface. **A substantial portion of the UI currently present in the main `galaxyGame` application is expected not to be there in the future.** The separate `galaxy-game-ui` project is becoming the home for the user-facing views and presentation being ported out. Accordingly:
+
+- Treat current main-app views, navigation, controllers, templates, and UI-specific presentation glue as transitional evidence unless an explicit future ownership decision says otherwise.
+- Do not preserve, expand, or create main-app UI work just because a current screen or route exists there. First ask whether the responsibility belongs in `galaxy-game-ui`.
+- Keep main-app work focused on authoritative game/domain behavior, simulation/runtime, backend services, data, APIs, and asset generation/delivery that the separate UI consumes.
+- Do not overcorrect by assuming every UI surface or operator/developer interface disappears from the main app. The future disposition of any retained admin, developer, or operational interfaces must be established explicitly; do not infer it from today's code.
+- When auditing current main-app UI, distinguish what exists today from what the future architecture requires. Its presence is not evidence that it should be maintained as the long-term interface.
+
+
 ## Additional focused source findings — 2027-01-01
 
 A second static trace against GalaxyGame `develop` at `0f6a08522bc7c14525a9e5c4a3a72a50fc1de8bb` identifies several concrete blockers that should be resolved before any implementation slice is drafted:
