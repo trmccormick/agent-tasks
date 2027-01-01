@@ -12,6 +12,6 @@ This workstream reconciles the authoritative game clock, coordinated simulation 
 
 ## Draft
 
-- [Game-time simulation-loop and subsystem-wiring research](2026-12-31-MEDIUM-RESEARCH-GAME-TIME-SIMULATION-LOOP-AND-SUBSYSTEM-WIRING.md) — read-only audit of clock ownership, runtime class resolution, scheduled advancement, Sidekiq queues, TerraSim, maintenance checks, and current caller paths.
+- [Game-time simulation-loop and subsystem-wiring research](2026-12-31-MEDIUM-RESEARCH-GAME-TIME-SIMULATION-LOOP-AND-SUBSYSTEM-WIRING.md) — read-only audit of scheduler behavior, clock consumers, subsystem cadence, Sidekiq queues, AI Manager checks, maintenance, and current caller paths. The detailed TerraSim service-entrypoint and elapsed-time contract remains in the existing [TerraSim runtime task](../terrasim/01-runtime-entrypoints-and-time-contract.md).
 
 No numeric simulation rate, tick interval, runtime architecture, or implementation is selected by this draft. It authorizes no code, spec, schema, scheduler, or UI changes.
