@@ -77,27 +77,6 @@ Do not append dated narrative addenda to an existing entry. Update the concise q
 
 ## Current entries
 
-### 2026-12-31 — Optional game-data generation: provider coupling and response-type contract
-
-**What happened**: The December 31 GameDataGenerator audit report is available, and a second source read against current GalaxyGame `develop` confirms that the generator remains directly coupled to Ollama and has an inconsistent parsed-response/persistence boundary.
-
-**What I already checked**:
-- Current `develop` is `a1e08b5ffc19f270f052de455bfda414f32fd306`.
-- `galaxy_game/app/services/generators/game_data_generator.rb` constructs an Ollama client in `initialize`.
-- `extract_json` can return a parsed Ruby Hash, while `save_content` calls `JSON.parse(content)`; `generate_item` parses the same value again after saving. This is a source-level type-contract defect candidate, not a runtime-reproduced failure.
-- `AIManager::Manager#initialize` unconditionally constructs `Generators::GameDataGenerator`. The production runtime reachability of Manager remains unverified; a constructor reference does not prove that ordinary game startup requires Ollama.
-- The December 31 report is at [GAMEDATA-GENERATOR-CURRENT-STATE-AUDIT.md](summaries/2026-12-31-GAMEDATA-GENERATOR-CURRENT-STATE-AUDIT.md). Existing research drafts are in `tasks/backlog/drafts/optional-game-data-generation/`.
-
-**What needs a second opinion / owner direction**:
-1. Reconcile Draft 01 with the completed audit report so the draft asks for review of the evidence rather than repeating the completed research.
-2. Establish whether the Manager's generator dependency is reachable in ordinary production initialization and whether provider construction should be lazy/injected/optional.
-3. Review the response contract and persistence boundary before creating any narrowly scoped implementation task. Do not infer that the whole generator should be retained or rewritten.
-4. Keep deterministic generation/transformation, LLM-assisted preparation, and normal runtime consumption of prepared data as separate capabilities.
-
-**Boundaries**: No provider invocation, test execution, generated data, code changes, or speculative bug-fix task. Do not touch the known flaky GameDataGenerator spec. All four workstream drafts remain drafts pending the formal review process.
-
-**Status**: OPEN — completed audit available and Draft 01 is reconciled; independent draft review and owner disposition remain outstanding.
-
 ### Demonstrator Rake mission-plan draft — Git-aware validation pending
 
 - **Question / blocker:** Does the revised draft accurately target the current demonstrator Rake, preserve the finite-bootstrap / AI Manager handoff, and match current source, tests, wiki, and task dependencies?
@@ -317,3 +296,12 @@ Do not append dated narrative addenda to an existing entry. Update the concise q
 - **Existing Review task:** [Orbital Cargo Logistics and Market Location](tasks/review/phase07-depot-building/2026-07-29-HIGH-RESEARCH-ORBITAL-CARGO-LOGISTICS-AND-MARKET-LOCATION.md) remains in its existing Review folder. An independent current-source cross-check was appended there on 2027-01-01; do not move it or treat its old location-independent buying assumption as the complete current contract.
 - **Remaining open questions:** exact orbital inventory capacity path; owner/location-safe inventory aggregation and transfers; market-order capacity reservation; LTR-100 or other last-mile transfer execution; location metadata key and semantics; and game-time treatment of pad boil-off and ledger fuel moves.
 - **Next disposition:** continue refining the existing Review task against the owner-intent wiki and current source, then split only if the review establishes independently bounded follow-ups. Do not create a duplicate broad task, new API, UI, transfer behavior, or implementation change from this review.
+
+### 2027-01-01 — Optional game-data generation: independent audit review and owner disposition (refreshed)
+
+- **Current source evidence:** GalaxyGame `develop` at `84fe0c82628d963430d810aa1b077e792cdc25dd`. `Generators::GameDataGenerator` constructs an Ollama client during initialization. `extract_json` can return a parsed Ruby object, while `save_content` and `generate_item` treat the value as JSON text; this remains a source-level contract inconsistency, not a runtime-reproduced failure. The existing spec stubs `generate_content` with JSON text and does not exercise the real extraction-to-persistence path.
+- **Manager boundary:** `AIManager::Manager` constructs the generator and passes it to `LlmPlannerService` for its initial-construction path. Current tracked-source search found no production `AIManager::Manager.new` caller or verified production tick caller, so do not claim ordinary game startup requires Ollama. Runtime reachability remains unverified.
+- **Distinct material services:** top-level `MaterialGeneratorService` loads/merges existing material data; `Generators::MaterialGeneratorService` contains separate generation/migration behavior. Do not conflate them.
+- **Canonical workstream:** [Optional Game-Data Generation README](tasks/backlog/drafts/optional-game-data-generation/README.md). Completed reports: [GameDataGenerator current-state audit](summaries/2026-12-31-GAMEDATA-GENERATOR-CURRENT-STATE-AUDIT.md) and [potential generation domains](summaries/2026-12-31-POTENTIAL-GAME-DATA-GENERATION-DOMAINS.md). [Draft 01](tasks/backlog/drafts/optional-game-data-generation/01-generator-history-and-current-state-audit.md) now packages the completed audit for independent review.
+- **Remaining review:** independent reviewer to assess the completed audit and Draft 01, identify only material evidence gaps, and recommend whether Drafts 02–04 should proceed, change scope, consolidate, or wait for owner direction. Draft 02 also has a completed research report; Drafts 03–04 remain future proposals, not automatic next steps.
+- **Next disposition:** independent review and owner direction. Do not repeat the full audit, touch the protected/flaky generator spec, run a provider or tests, create a speculative bug-fix task, or start further generation work without selection. No implementation, promotion, or dispatch is authorized.
