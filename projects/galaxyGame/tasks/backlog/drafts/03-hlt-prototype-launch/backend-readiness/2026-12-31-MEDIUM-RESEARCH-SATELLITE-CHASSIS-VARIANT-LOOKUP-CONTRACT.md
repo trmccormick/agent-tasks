@@ -7,7 +7,7 @@ type: research
 system_domain: OTHER
 mvp_alignment: OTHER
 local_worker_safe: true
-last_updated: 2026-12-31
+last_updated: 2027-01-01
 ---
 
 # Research satellite chassis and variant lookup contract
@@ -26,21 +26,25 @@ Keep these concepts distinct:
 
 ## Current source evidence
 
-GalaxyGame `develop` at `a1e08b5ffc19f270f052de455bfda414f32fd306` (read-only):
+GalaxyGame `develop` at `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b` (read-only; focused source/caller review on 2027-01-01):
 
-- `Manufacturing::CraftFactory.build_from_blueprint` looks up and validates the supplied `blueprint_id`, but the returned blueprint is not used in the inspected factory path. Craft operational data is loaded from `variant_data['craft']['id']`, else `variant_data['id']`, else the hard-coded `crypto_mining_satellite` fallback; variant data is deep-merged into that craft data.
+- `Manufacturing::CraftFactory.build_from_blueprint` looks up and validates the supplied `blueprint_id`, but does not use the returned blueprint afterward or assign the argument as a persisted chassis identifier. It chooses craft data from `variant_data['craft']['id']`, else `variant_data['id']`, else the current fallback `gcc_mining_satellite_mk2`; it deep-merges the supplied variant data into the looked-up craft data.
 - `Craft::Satellite::BaseSatellite#default_blueprint_id` still returns `generic_satellite`.
-- `HasMassCalculation`, `HasBlueprintPorts`, and `HasConstructionCosts` use `default_blueprint_id` for chassis mass, ports, and base construction cost. The selected `chassis_blueprint_id` is not shown as an input in these inspected methods.
-- `BaseSatellite#resolved_craft_data` can return stored operational data or load craft data through `CraftLookupService`; `build_units_and_modules` derives recommended installed equipment from that operational data.
-- The current [Small Satellite Platforms wiki](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/small_satellite_platforms.md) establishes the small GCC-mining/communications Mk1 and the oversized original generic platform as Mk2, but leaves exact Mk1 blueprint/variant IDs and final component values subject to focused data review.
+- The three consumers do not behave identically: `HasMassCalculation#get_base_craft_mass` first reads `operational_data['physical_properties']['empty_mass_kg']`, then falls back to the default blueprint; `HasBlueprintPorts#get_ports_data` first reads `operational_data['ports']`, then falls back to the default blueprint; `HasConstructionCosts#get_blueprint_purchase_cost` looks up the default blueprint directly for base purchase cost. No selected `chassis_blueprint_id` input is visible in these methods.
+- A separate port path exists: `Craft::BaseCraft#blueprint_ports` reads `operational_data['blueprint_ports']` and otherwise grants a `default_port`; `has_available_docking_port?` uses that result rather than `HasBlueprintPorts#get_ports_data`. This must be included in the consumer matrix.
+- `Craft::VariantManager` exists and is called by `BaseCraft#load_variant_configuration`, `#change_variant`, and `#available_variants`. The inspected `CraftFactory` does not call it; it merges the `variant_data` argument directly. Variant resolution and factory construction are therefore separate paths until their callers are reconciled.
+- `LaunchPaymentService` uses `craft.calculate_mass` when available; its manual fallback checks `operational_data['blueprint_id']` before `default_blueprint_id`. Trace which branch is reached for BaseSatellite and whether any stored blueprint identifier is actually supplied.
+- The current `hlt_prototype_bootstrap.rake` is still a scaffold: its satellite ID defaults to the placeholder `gcc_comms_satellite`, and its phases print BUILD messages/comments rather than constructing the HLT or satellite. It does not call `CraftFactory`. The older `gcc_mining_sat.rake` calls the factory with a legacy manifest, then overwrites the new craft's `operational_data` with `crypto_mining_satellite_data.json`; do not treat that legacy path as the current HLT Prototype build.
+- `BaseSatellite#resolved_craft_data` can return stored operational data or load by `craft_type`; `build_units_and_modules` derives recommended equipment from that operational data. The relationship between the operational variant and chassis-derived properties is not established by these paths.
+- The current [Small Satellite Platforms wiki](https://github.com/trmccormick/galaxyGame/blob/develop/docs/wiki/engineering/small_satellite_platforms.md) establishes the small GCC-mining/communications Mk1 and the oversized original generic platform as Mk2. It does not establish final Mk1 IDs or component values.
 
-These are source-level observations. The current owner-local HLT manifest/JSON and all VariantManager callers have not yet been reconciled.
+These are source-level observations. The owner-local HLT manifest, current Mk1/Mk2 operational data, chassis blueprints, variant files, and the actual environment-selected JSON data root have not been inspected. No tests, Rake tasks, or satellite simulations were run.
 
 ## Required investigation
 
 1. Read `docs/wiki/README.md` first, then Small Satellite Platforms, Unit & Manufacturing Blueprints, the HLT Prototype Launch, and relevant mission/manifest wiki pages. Preserve the owner-confirmed Mk1-small / Mk2-large distinction; do not revive the old proposal to resize the large generic platform into Mk1.
-2. Recheck the exact current `develop` revision. Trace `CraftFactory`, `BaseSatellite`, all three blueprint-dependent concerns, `CraftLookupService`, `BlueprintLookupService`, `Craft::VariantManager`, and all readers/writers of `chassis_blueprint_id`, `default_blueprint_id`, `blueprint_id`, and variant IDs.
-3. Trace every construction path and caller: HLT mission/Rake, controllers, services, scripts, tests, and other craft factories. Establish whether the manifest blueprint is merely validated, whether the craft variant is independently selected, and what data is actually persisted on the created craft.
+2. Recheck the exact current `develop` revision. Trace `CraftFactory`, `BaseSatellite`, `BaseCraft#blueprint_ports`, all three blueprint-dependent concerns, `CraftLookupService`, `BlueprintLookupService`, `Craft::VariantManager`, `LaunchPaymentService`, and all readers/writers of `chassis_blueprint_id`, `default_blueprint_id`, `blueprint_id`, and variant IDs. Keep the operational-data override, default-blueprint fallback, and explicit blueprint lookup paths distinct.
+3. Trace every construction path and caller: current HLT bootstrap Rake, legacy GCC mining Rake, mission/profile loaders, controllers, services, scripts, tests, and other craft factories. Establish which paths actually create a craft versus print placeholders, whether the manifest blueprint is merely validated, whether the craft variant is independently selected, and what data is actually persisted. Do not treat the legacy GCC Rake as the current HLT path.
 4. Inspect the actual current owner-local HLT prototype satellite manifest, craft operational data, chassis blueprints, templates, and variant files if available. Record exact paths and tracked/ignored/untracked provenance. If unavailable, stop before making data-specific conclusions.
 5. Build a field/consumer matrix showing which identifier supplies: host mass/dimensions, ports, cost, recommended units/modules/rigs, operational behavior, and mission selection. Confirm whether an operational variant can be paired with a different chassis and how compatibility is validated.
 6. Reconcile legacy compatibility. Determine how existing files without `chassis_blueprint_id` behave, whether `generic_satellite` must remain an alias, and how v1.7/v1.8/v1.9 data is loaded. Do not rename or alias IDs by assumption.
