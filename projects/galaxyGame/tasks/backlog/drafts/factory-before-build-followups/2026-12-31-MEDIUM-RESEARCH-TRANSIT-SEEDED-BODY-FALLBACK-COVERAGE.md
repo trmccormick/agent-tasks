@@ -22,7 +22,7 @@ The F-03 synthetic dynamic-path assertion was closed by commit `5a0d04b6d84d1782
 
 ## Baseline source evidence (2026-12-31 snapshot)
 
-Baseline source snapshot: GalaxyGame `develop` at `a1e08b5ffc19f270f052de455bfda414f32fd306`: Reconfirm the source revision before any future research; these observations are not a claim about later `develop` heads.
+Baseline source snapshot: GalaxyGame `develop` at `a1e08b5ffc19f270f052de455bfda414f32fd306` (2026-12-31 snapshot). Reconfirm the source revision before any future research; these observations are not a claim about later `develop` heads.
 
 - `Mission::TransitEngine.orbital_data` returns nil when the body cannot be found or its `orbital_elements` are nil/empty.
 - `calculate_transfer_window` uses `fallback_transfer_window` when either endpoint lacks orbital data or dynamic transit duration is zero.
