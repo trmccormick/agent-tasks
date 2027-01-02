@@ -158,6 +158,12 @@ The legacy material may contain reusable code-path clues or capabilities, but it
 
 The first future task should be a bounded read-only capability audit, not a broad refactor. It should identify existing natural/artificial wormhole models, EM and stability logic, AWS construction and targeting paths, tug/asteroid capabilities, AI Manager network decisions, mission validation, and astronomy data integration. The audit should recommend a dependency-aware task breakdown without assuming that every storyline beat needs a new subsystem.
 
+## Craft human-rating and habitation capabilities — deferred draft
+
+The [craft human-rating and habitation workstream](craft-human-rating/README.md) captures the accepted direction that craft and orbital-structure behavior should depend on declared capabilities rather than specific habitat technology names. It also separates human rating, atmosphere requirements, life-support functions, physical volume, and occupant capacity; generic `capacity` must not automatically mean crew/passenger capacity.
+
+The habitat-alone versus separate-life-support requirement remains an owner decision. The workstream is explicitly deferred while GCC satellite validation is the current focus. Its read-only research task must revalidate current code and owner-local operational data before recommending small implementation tasks. Do not dispatch or implement it yet.
+
 ## Revisit criteria
 
 Promote an item from this inventory into an active draft only when:
