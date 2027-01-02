@@ -35,4 +35,4 @@ The research must revalidate current source and inspect owner-local operational 
 
 ## Scope boundary
 
-This workstream does not change the GCC satellite, rename or retire the existing habitat data file, redesign life-support simulation, or authorize application/data changes. It is intentionally deferred and separate from HLT/GCC validation.
+This workstream does not change the GCC satellite, rename or retire the existing habitat data file, redesign life-support simulation, or authorize application/data changes. It remains deferred as a separate cross-craft architecture workstream; it does not block the HLT-specific crew-fit planning.
