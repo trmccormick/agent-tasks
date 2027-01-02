@@ -11,14 +11,14 @@ Starting queue revision inspected: `d31d50f9392eebdfc1959145ef505534f548dcda` (t
 
 - Atmosphere dust compatibility: closed RESOLVED at the owner's direction; full entry preserved in `archive/NEEDS_REVIEW_RESOLVED_2027-01.md`.
 - Deferred intact to `archive/NEEDS_REVIEW_DEFERRED_2027-01.md`: Dependabot alert state/security triage; player inventory/docked-craft/market logistics; optional game-data generation audit; demonstrator Rake provenance/role; cross-host subagent orchestration; EngineV2 bus-routing research.
-- Consolidated the three HLT entries (manifest/fit/battery evidence, flight profile, bootstrap/Manager boundary) into one owner packet. The bootstrap boundary is already decided; the flight choice and local-data confirmation remain open.
+- Consolidated the three HLT entries (manifest/fit/battery evidence, flight profile, bootstrap/Manager boundary) into one owner packet. During follow-up discussion, the owner clarified the established flight sequence: launch from Cape Canaveral, travel to and enter lunar orbit, release the satellite there, then descend and land the HLT at the designated lunar location. The A/B/C flight-profile choice is obsolete and must not be asked again. Local manifest/craft-fit/installed-battery evidence remains to be checked.
 - Retained four concise active queue entries: Luna P1/P2 power/equipment audit; Sol source selection; Missions V2 authoring/execution contract; HLT owner decisions/local-data confirmation.
 
 Expected active count: **4**.
 
 ## Owner decisions deliberately held for tomorrow
 
-1. **HLT flight profile:** A = start in lunar orbit (Earth-to-Moon transport as back-story); B = start in low Earth orbit and transfer using HLT propulsion; C = separate vehicle delivers HLT to lunar orbit. No selection made.
+1. **HLT flight profile — resolved by owner clarification:** HLT launches from Cape Canaveral, travels to and enters lunar orbit, releases the satellite in lunar orbit, then descends and lands at the designated lunar location. Do not reopen the obsolete A/B/C alternatives. The simulation may use supported/simplified transit mechanics, but the mission sequence and HLT's landing role are established.
 2. **Missions V2 API:** keep both batch `execute_tasks` and one-task `run_next_task`, or make one-task primary and batch harness-only/retire batch. No selection made.
 3. **Missions V2 authoring:** approve the authoring-contract skeleton, or do not approve it yet. No selection made.
 4. **Sol source selection:** choose A / B / leave open from the existing evidence. No selection made.
@@ -29,7 +29,7 @@ The HLT bootstrap/Manager boundary is not an open question: bootstrap ends at la
 
 ## Canonical active work for tomorrow
 
-- HLT: `tasks/backlog/drafts/03-hlt-prototype-launch/README.md`, `backend-readiness/README.md`, and `bootstrap-and-manager-handoff/README.md`; manifest/fit and installed-battery drafts remain separate under `tasks/backlog/drafts/02-json-data-review/`.
+- HLT: `tasks/backlog/drafts/03-hlt-prototype-launch/README.md`, `backend-readiness/README.md`, and `bootstrap-and-manager-handoff/README.md`; manifest/fit and installed-battery drafts remain separate under `tasks/backlog/drafts/02-json-data-review/`. The mission sequence is established; the remaining HLT readiness work is evidence reconciliation, not flight-profile selection.
 - Luna: `tasks/backlog/drafts/04-luna-mvp-and-sol-infrastructure/mission-capability-map/README.md`.
 - Missions V2: `tasks/backlog/drafts/missions-v2-profile-loading/README.md` and `ENGINEV2-WORK-PLAN.md`.
 - Sol: [StarSim world generation and population wiki](https://github.com/trmccormick/galaxyGame/blob/develop/docs/wiki/astronomy/starsim_world_generation_and_population.md).
