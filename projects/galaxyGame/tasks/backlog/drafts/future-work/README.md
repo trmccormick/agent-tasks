@@ -160,6 +160,8 @@ The first future task should be a bounded read-only capability audit, not a broa
 
 ## Craft human-rating and habitation capabilities — deferred draft
 
+The HLT-specific onboard crew-fit prerequisite is handled separately in [HLT Mk1 onboard habitat and crew readiness](../04-luna-mvp-and-sol-infrastructure/human-rated-hlt/README.md) and must precede finalization of the human-rated HLT Mk1 mission. The broad capability research below remains a later cross-craft architecture concern; it must not delay that HLT-specific planning.
+
 The [craft human-rating and habitation workstream](craft-human-rating/README.md) captures the accepted direction that craft and orbital-structure behavior should depend on declared capabilities rather than specific habitat technology names. It also separates human rating, atmosphere requirements, life-support functions, physical volume, and occupant capacity; generic `capacity` must not automatically mean crew/passenger capacity.
 
 The habitat-alone versus separate-life-support requirement remains an owner decision. The workstream is explicitly deferred while GCC satellite validation is the current focus. Its read-only research task must revalidate current code and owner-local operational data before recommending small implementation tasks. Do not dispatch or implement it yet.
