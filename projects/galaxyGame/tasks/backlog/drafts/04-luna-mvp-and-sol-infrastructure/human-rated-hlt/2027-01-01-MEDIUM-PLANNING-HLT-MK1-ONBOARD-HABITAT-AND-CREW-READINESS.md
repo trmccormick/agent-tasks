@@ -29,8 +29,9 @@ The HLT Mk1 human-rated mission must not be finalized around an assumed crew fit
 ## Required investigation
 
 1. Re-read the current HLT engineering wiki pages and mission-planning decisions. Identify the exact HLT Mk1 hull and variant intended for crew transport, and distinguish it from the HLT Prototype, cargo/landing variants, and later Mk2/Mk3 craft.
-2. **Establish that the habitat data can actually load before evaluating the fit.** Claude's 2026-12-28 closeout reported that `habitats/starship_habitat_data.json` was one of five operational-data files rejected because of duplicate JSON keys (the habitat file had a duplicate `id`). This is a historical reported finding, not a fresh verification of the current owner-local file. Inspect the actual local file, validate its JSON structure and loader result, and record its current status and provenance. If the defect remains, document a separate, narrowly scoped data-repair draft as a prerequisite to relying on that habitat record; do not edit the JSON in this planning task.
-3. Inspect the current HLT Mk1 hull blueprint, crew-variant data, recommended fit, unit/module blueprints, and operational-data records. Use the actual owner-local JSON where it is gitignored or otherwise absent from GitHub; record exact paths and provenance. Confirm whether the intended habitat unit and its operational data are discoverable by the same loader path used at runtime.
+2. **Treat the old habitat operational-data file as a rename-and-update candidate, not a permanent filename.** Claude's 2026-12-28 closeout reported that `habitats/starship_habitat_data.json` was rejected by the JSON loader because it contained a duplicate `id` key. This is a historical reported finding, not a fresh verification of the current owner-local file. Inspect the actual local file, its matching habitat blueprint, the current unit/data templates, naming conventions, and comparable habitat records. Establish the intended canonical Mk1 unit identifier and paired filenames using the project's current JSON conventions; do not assume the old `starship` name remains appropriate.
+3. **Prepare Qwen-sized JSON proposal work.** Have Qwen produce a correctly named and updated habitat Mk1 operational-data JSON proposal, plus a matching blueprint proposal only if the existing blueprint also needs renaming or updating. Use the applicable current templates (identify the correct habitat/unit operational-data template rather than assuming a robot template), preserve established engineering conventions, and resolve the duplicate key as part of producing valid JSON. Qwen must output proposals only; it must not overwrite or edit the owner's existing files, manifests, or other production data. The owner places the proposed files in the appropriate local folders. Claude then independently reviews the placed files against templates, source evidence, engineering assumptions, identifier/filename pairing, and fleet consistency before approval.
+4. Inspect the current HLT Mk1 hull blueprint, crew-variant data, recommended fit, unit/module blueprints, and operational-data records. Use the actual owner-local JSON where it is gitignored or otherwise absent from GitHub; record exact paths and provenance. Confirm that the proposed canonical habitat unit and operational data are discoverable by the same loader path used at runtime.
 4. Reconcile the existing crew-support equipment set. Earlier HLT variant review material identified an `interplanetary crew` variant marked human-rated with `advanced_life_support`, while older crew-support lists include habitat, life support, scrubber, CO₂ handling, filtration, fire suppression, airlock, emergency power, waste management, CO₂/O₂ production, and water recycling. Treat those lists as leads to verify, not as an automatically approved fit.
 5. Separate the following concepts and identify the actual source field or capability declaration for each:
    - human-rated / permitted for crew occupancy;
@@ -52,7 +53,9 @@ The HLT Mk1 human-rated mission must not be finalized around an assumed crew fit
 Save a concise report under `projects/galaxyGame/summaries/` containing:
 
 - exact GalaxyGame branch and commit inspected;
-- exact HLT Mk1 hull, crew variant, and source data paths;
+- exact HLT Mk1 hull, crew variant, habitat blueprint/data paths, and proposed canonical habitat identifier and filenames;
+- applicable blueprint and operational-data template names/versions, with reasons for selecting them;
+- Qwen proposal paths and Claude review disposition, or explicit blockers if proposals are not yet ready;
 - verified current crew-support fit and its provenance;
 - capability/meaning matrix for human rating, habitat volume, atmosphere, life support, safety, and occupant capacity;
 - missing, conflicting, optional, and unverified fit items;
@@ -63,7 +66,7 @@ Save a concise report under `projects/galaxyGame/summaries/` containing:
 ## Scope and exclusions
 
 - Read-only planning and evidence collection.
-- No code, spec, blueprint, operational JSON, mission JSON, manifest, wiki, or Rake changes.
+- No direct edits to existing code, specs, blueprints, operational JSON, mission JSON, manifests, wiki, or Rake tasks. Qwen may create proposal files outside the owner's working data folders; the owner places them and Claude reviews them before approval.
 - No RSpec, Rake, database, migration, seed, or runtime operations.
 - Do not change Luna surface inflatable habitats or lava-tube settlement plans.
 - Do not treat the HLT Prototype's fit as the HLT Mk1 crew fit.
@@ -73,7 +76,10 @@ Save a concise report under `projects/galaxyGame/summaries/` containing:
 ## Acceptance criteria
 
 - [ ] The HLT Mk1 crew-carrying hull and variant are identified from current evidence.
-- [ ] The habitat operational-data record's current JSON validity and loader visibility are verified; the historical duplicate-`id` finding is either confirmed and routed to a separate repair draft or explicitly shown to be resolved.
+- [ ] The old `starship_habitat_data.json` is reconciled to a canonical Mk1 filename/identifier, and Qwen has prepared a valid updated operational-data proposal using the correct current template.
+- [ ] A matching blueprint proposal is included if evidence shows the existing blueprint also needs renaming or updating.
+- [ ] The owner has placed the proposals and Claude has independently reviewed them against templates, engineering assumptions, identifier pairing, and fleet consistency before approval.
+- [ ] The updated habitat operational-data record is verified as loadable through the runtime loader path.
 - [ ] Existing onboard habitat and crew-support equipment are traced to actual data records.
 - [ ] Human rating, atmosphere, habitat volume, life support, safety, and occupant capacity are not conflated.
 - [ ] Any name-dependent runtime behavior or ambiguous capacity semantics are identified with source evidence.
