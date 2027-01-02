@@ -18,6 +18,10 @@ This planning workstream reconciles the existing Luna precursor and first-human-
 - Inventory existing Rake tasks and tests; reuse/extend suitable coverage rather than inventing duplicate entry points.
 - Keep the first crew's arrival and start of PSR ice mining as the milestone boundary. Robotic lava-tube work continues alongside later operations.
 
+## HLT Mk1 onboard crew habitat — prerequisite planning task
+
+The [HLT Mk1 onboard habitat and crew-readiness workstream](../human-rated-hlt/README.md) must be completed before the human-rated HLT Mk1 mission is finalized. It concerns the HLT's shipboard crew accommodation and supporting systems; it is separate from Luna's inflatable surface habitats and lava-tube settlement. Do not treat the HLT Prototype fit as the Mk1 crew fit.
+
 ## Phase / branch rule
 
 When an implementation feature is sufficiently understood, define one phase for that feature and one feature branch for that phase. Related bounded tasks remain on that branch. This map may identify several concurrent feature phases; it must not force all mission work into one branch or one sequential chain.
