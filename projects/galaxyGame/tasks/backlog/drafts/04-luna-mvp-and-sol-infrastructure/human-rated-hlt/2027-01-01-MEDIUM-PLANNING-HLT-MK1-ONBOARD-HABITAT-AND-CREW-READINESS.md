@@ -83,6 +83,6 @@ Save a concise report under `projects/galaxyGame/summaries/` containing:
 
 This task belongs to the Phase 04 Luna / HLT Mk1 planning lane. It must be completed before the HLT Mk1 human-rated mission's crew configuration and mission requirements are finalized. It is not a prerequisite for the HLT Prototype demonstration, nor does it replace the separate Luna surface-habitat and lava-tube preparation work.
 
-The generic [craft human-rating and habitation capabilities workstream](../future-work/craft-human-rating/README.md) remains a broader deferred architecture concern. This HLT-specific task should identify the immediate crew-fit requirements without waiting for a project-wide capability redesign.
+The generic [craft human-rating and habitation capabilities workstream](../../future-work/craft-human-rating/README.md) remains a broader deferred architecture concern. This HLT-specific task should identify the immediate crew-fit requirements without waiting for a project-wide capability redesign.
 
 This draft is planning material only. It does not authorize dispatch, implementation, or changes to GalaxyGame.
