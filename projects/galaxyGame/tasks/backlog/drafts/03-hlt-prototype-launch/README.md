@@ -18,11 +18,13 @@ After the satellite is deployed and the craft has landed, the AI Manager must ow
 
 Collect the planning and implementation tasks needed to prepare and validate the HLT Prototype launch. Phase 03 is not ready to run until its required equipment blueprints and operational data are complete and the manifest references the finalized IDs. The current equipment naming/blueprint pass must settle before the manifest and mission references are reconciled.
 
-The current mission concept is:
-1. Deploy the small Mk1 GCC-mining/communications satellite as a separate orbital craft.
-2. Establish the HLT Prototype's tracked arrival and Luna landing, then initialize/bind the named settlement and make landed cargo available in settlement inventory.
-3. After landing and settlement initialization, the AI Manager takes operational responsibility for deploying the approved Phase 02 equipment and directing the initial robot operations. The SMR-500 surveys the landing area and identifies the preferred pad location; CAR-300s prepare the site; the SMR-500 then continues lava-tube exploration/mapping.
-4. The bootstrap Rake is a finite setup/validation instrument and exits. It does not pre-deploy all surface equipment before Manager takeover or become the permanent operating loop.
+The owner-established mission sequence is:
+1. Launch the HLT Prototype from Cape Canaveral with its approved demonstration payload, including the satellite to be released in lunar orbit.
+2. Travel from Earth to Luna and enter lunar orbit using the supported/simplified simulation path, while retaining honest craft, location, and mission-state evidence. Do not replace this sequence with an assumed lunar-orbit start or a separate delivery vehicle.
+3. Release the GCC-mining/communications satellite as a separate orbital craft while the HLT is in lunar orbit.
+4. After satellite release, the HLT descends and lands at the designated lunar location using its landing capability. Initialize/bind the named settlement and make the landed cargo available through settlement inventory.
+5. After landing and settlement initialization, the AI Manager takes operational responsibility for deciding/directing deployment of approved equipment and directing the initial robot operations. The SMR-500 surveys the landing area and identifies the preferred pad location; CAR-300s prepare the site; the SMR-500 then continues lava-tube exploration/mapping. These are Manager-owned operations, not pre-deployment steps in bootstrap.
+6. The bootstrap Rake is a finite setup/validation instrument and exits after the landing, named-settlement, and cargo-handoff boundary. It does not perform Manager-owned deployment or become the permanent operating loop.
 
 The current manifest and the distinction between the Solar Expansion Rig and its separate four-panel payload requirement are defined in the [HLT Prototype Demonstration wiki page](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/hlt_prototype_demonstration.md).
 
