@@ -25,15 +25,17 @@ This is a demonstrator mission, not the full Luna precursor program. The goal is
 
 ## Confirmed mission intent
 
-Use this mission outline as the owner-confirmed target. Do not silently broaden it:
+Use this owner-established mission outline as the target. Do not silently broaden it or reopen the flight profile as an A/B/C choice:
 
-1. **Deploy the new small Mk1 GCC-mining/communications satellite.** Its primary demonstration fit combines GCC mining and communications. When deployed appropriately, its communications equipment may also provide relay service. The same small platform should remain reusable for communications-only, survey, and additional GCC-mining missions.
-2. **Land the experimental HLT Prototype craft on Luna.** This is the prototype vehicle, not the operational HLT Mk1.
-3. **Deploy the selected limited robotic package and support equipment** from the approved Phase 02 manifest. Preserve the intended sequence: SMR-500 surveys the landing area and identifies the preferred landing-pad location; CAR-300s prepare the site; the SMR-500 then continues into the lava tube to explore and map it.
-4. **Prepare the landing-pad groundwork.** Demonstrate initial site preparation or the relevant precursor work; do not assume the full landing pad must be constructed for this demonstrator.
-5. **Verify that the deployed assets can operate and be tracked** through the actual game systems, including communications/support needs and mission-stage results.
+1. **Launch the HLT Prototype from Cape Canaveral** with its approved demonstration payload, including the small Mk1 GCC-mining/communications satellite intended for orbital release. The HLT itself is the lunar landing craft; it is not delivered to lunar orbit by a separate vehicle.
+2. **Travel from Earth to Luna and enter lunar orbit.** Represent the outbound journey and orbital insertion through the currently supported/simplified simulation path, while preserving honest craft, location, and mission-state evidence. This is the established mission sequence even if the current simulation does not model every physical flight detail.
+3. **Release the satellite in lunar orbit** as a separate orbital craft. Its primary demonstration fit combines GCC mining and communications. When deployed appropriately, its communications equipment may also provide relay service. The same small platform should remain reusable for communications-only, survey, and additional GCC-mining missions.
+4. **Descend and land the HLT Prototype at the designated lunar location.** This is the experimental prototype vehicle, not the operational HLT Mk1. Initialize/bind the named settlement and make the landed cargo available through the correct settlement inventory path.
+5. **After the landing and cargo handoff, the AI Manager owns surface operations.** It directs deployment of the selected limited robotic package and support equipment from the approved Phase 02 manifest, then assigns and operates the robots through real application systems. Preserve the intended work sequence: SMR-500 surveys the landing area and identifies the preferred landing-pad location; CAR-300s prepare the site; the SMR-500 then continues into the lava tube to explore and map it. This work is not pre-deployed by bootstrap.
+6. **Landing-pad groundwork is optional.** Demonstrate initial site preparation or the relevant precursor work only if supported and selected; do not assume the full landing pad must be constructed for this demonstrator.
+7. **Verify that the satellite and Manager-operated surface assets can be tracked** through the actual game systems, including communications/support needs and persisted mission-stage results.
 
-The satellite deployment precedes the lunar landing/deployment portion of the demonstration. Use the existing mission and simulation conventions to determine how the scenario represents this sequence; do not invent a new mission framework.
+The bootstrap Rake is finite: it establishes the Cape-origin transit, lunar-orbit satellite release, HLT landing, named settlement, and cargo handoff, then exits. The AI Manager owns subsequent equipment deployment and robot operations. Do not invent a new mission framework or treat unsupported physical flight detail as already simulated.
 
 ## Scope and investigation
 
