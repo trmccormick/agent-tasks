@@ -35,17 +35,17 @@ The immediate question is not how to write another Rake task. It is why the curr
 
 Use the owner-confirmed [HLT Prototype Demonstration wiki](https://github.com/trmccormick/galaxyGame/blob/main/docs/wiki/engineering/hlt_prototype_demonstration.md) as design authority. Also read the current Mission V2 intent page and the relevant entries in projects/galaxyGame/NEEDS_REVIEW.md.
 
-## Target demonstrator sequence
+## Target demonstrator sequence — owner clarification supersedes the original open profile
 
-The prototype acceptance scenario has these connected stages:
+The owner-established acceptance scenario has these connected stages:
 
-1. **Earth-side start and outbound deployment:** the HLT Prototype is associated with its intended Cape Canaveral scenario. Establish what the simulation currently represents for launch, carrier/transfer, transit, and arrival. The flight profile remains an owner decision; do not choose one or resize tanks.
-2. **Lunar-orbit satellite:** deploy the small GCC-mining/communications satellite into its intended lunar orbit, verify its operating state, and establish how its position and communications state are represented.
-3. **HLT arrival and Luna landing:** move the HLT through the selected scenario's required stages and persist its actual landed location.
-4. **Settlement and surface equipment:** establish/select the settlement at the landing site and deploy the approved manifest equipment through real inventory, lookup, unit/craft creation, and deployment paths.
-5. **Functional starting base:** verify that deployed robots and support equipment are active, correctly associated, and able to perform their initial sample operations. The AI Manager operational loop is a subsequent acceptance stage, not a substitute for proving these deployment prerequisites.
+1. **Cape Canaveral start and Earth-to-Luna transit:** create/track the HLT Prototype at Cape Canaveral, represent its outbound journey, and establish lunar-orbit insertion through the supported/simplified simulation path. The HLT is the vehicle making the journey and later landing; no separate delivery vehicle is part of the established mission.
+2. **Satellite release in lunar orbit:** the HLT carries the GCC-mining/communications satellite and releases it as a separate orbital craft after reaching lunar orbit. Verify its operating state and how its position and communications state are represented.
+3. **HLT descent and Luna landing:** after satellite release, the HLT descends and lands at the designated lunar location. Persist its actual landed location and craft state.
+4. **Settlement and cargo handoff:** establish/bind the named settlement at the landing site and make the approved cargo available through the correct settlement inventory path.
+5. **AI Manager-owned surface operations:** after the handoff, the AI Manager directs deployment of approved manifest equipment, assigns robot work, and operates the assets through real application paths. Do not make surface deployment a bootstrap prerequisite.
 
-The HLT and satellite are separate assets. Do not assume that the satellite is released from the HLT or that it begins in orbit merely because an existing Rake currently creates it at an orbital location.
+The HLT and satellite are separate assets after release. The satellite is not a separately launched or pre-seeded orbital asset in the owner-established mission. Simulation mechanics may simplify the physical transit, but do not replace the mission's stage order or treat the flight profile as an unresolved owner choice.
 
 ## Investigation
 
@@ -63,7 +63,7 @@ The HLT and satellite are separate assets. Do not assume that the satellite is r
 - Determine whether launch, orbital insertion, transit, landing, and satellite release are modeled operations, state-only changes, external scenario assumptions, or absent.
 - Verify what "orbital" and celestial-body associations actually persist; do not infer a physical orbit from a location label.
 - Identify how a satellite is created, placed into lunar orbit, tracked, powered, and made operational. Separate GCC mining operation from communications operation.
-- Record the unresolved owner decisions from the flight-profile addendum, including whether the HLT begins in lunar orbit or requires a transfer vehicle, and whether satellite release is a state transition or a real release operation.
+- Record the implementation gaps between the owner-established Cape-to-Luna transit and lunar-orbit release sequence and the current code paths. The mission design is settled; whether transit, orbital insertion, and satellite release are represented as real operations or simplified state transitions remains an implementation/evidence question.
 - Do not recommend tank sizing or flight performance values without a confirmed flight profile and sourced calculations.
 
 ### C. Landing, settlement, inventory, and active units
@@ -91,7 +91,7 @@ Recommend the smallest dependency-ordered work packages that make the Rake runna
 - Read-only inspection. No code, Rake, tests, JSON, blueprints, templates, wiki, README, or task-file edits.
 - Do not run the HLT Rake or claim runtime behavior was verified.
 - Do not dispatch or promote implementation work.
-- Do not settle the HLT flight profile, satellite release design, tank sizing, or engine architecture.
+- Do not reopen the owner-established HLT flight sequence or substitute another delivery arrangement. Do not choose tank sizing, engine architecture, or unsupported physical flight parameters without sourced calculations.
 - Do not redesign Mission V2 or add fields to precursor_mission_profile_v1.json.
 - Do not treat the future two-depot example as a prototype requirement.
 - Do not expand the task into a complete orbital mechanics or communications-network implementation.
