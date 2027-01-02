@@ -95,6 +95,6 @@ Save a concise report under `projects/galaxyGame/summaries/` with:
 
 ## Dependencies
 
-Use the current GalaxyGame engineering wiki and actual current source/data. Treat the source observations above as leads to revalidate, not as a dispatch baseline. This work is deliberately deferred while GCC satellite validation remains the active focus.
+Use the current GalaxyGame engineering wiki and actual current source/data. Treat the source observations above as leads to revalidate, not as a dispatch baseline. This broader cross-craft work remains deferred until separately prioritized; it is not a dependency for the HLT-specific crew-fit task.
 
 This draft is planning material only. It does not authorize promotion, dispatch, implementation, or changes to the GalaxyGame repository.
