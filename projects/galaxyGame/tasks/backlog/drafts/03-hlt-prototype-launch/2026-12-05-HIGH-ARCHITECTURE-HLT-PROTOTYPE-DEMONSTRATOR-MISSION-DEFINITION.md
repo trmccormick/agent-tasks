@@ -6,7 +6,7 @@ type: architecture
 system_domain: OTHER
 mvp_alignment: OTHER
 local_worker_safe: true
-last_updated: 2026-12-09
+last_updated: 2027-01-01
 ---
 
 # HLT Prototype demonstrator mission definition
