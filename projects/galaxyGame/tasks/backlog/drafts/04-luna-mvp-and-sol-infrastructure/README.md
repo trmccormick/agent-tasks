@@ -23,6 +23,8 @@ The central objective is to establish Luna as a human-habitable and progressivel
 
 - [AccessPoint and lava-tube construction architecture](access-and-lava-tube-construction/README.md) — held read-only investigation of model ownership, natural openings, engineered entrances, sealing, airlocks, construction lifecycle, and AI Manager integration. The legacy `Structures::AccessPoint` enum compatibility investigation is complete and recorded in `tasks/completed/2026-12/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md`; compatibility remediation was explicitly deferred and is not a prerequisite for this later architecture review. Keep this broader architecture draft held for its own Git-aware review.
 
+- [HLT Mk1 onboard habitat and crew readiness](human-rated-hlt/README.md) — prerequisite planning for the HLT Mk1 human-rated mission; reconcile the shipboard habitat and crew-support fit before finalizing that mission. This is distinct from Luna's surface inflatable habitat and lava-tube work.
+
 - [Mission and capability map](mission-capability-map/README.md) — review the mission plan step by step, extract usable older task content, and map dependencies/concurrency to implementation, JSON, delivery/setup, and verification.
 - [Luna fuel production](luna-fuel-production/README.md) — determine when fuel-production parts arrive, what can be manufactured from local materials, and how production scales from first-crew PSR mining to hydrolox and later methane.
 - [Lunar transport and cislunar infrastructure](lunar-transport-and-cislunar-infrastructure/README.md) — map the hydrolox/mass-driver transport system and the L1 → identical LEO → L1 shipyard buildout.
