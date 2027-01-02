@@ -23,13 +23,12 @@ This is remote repository inspection, not a local checkout audit. Owner-local an
 
 The active [NEEDS_REVIEW queue](NEEDS_REVIEW.md) has **4 entries** after reconciliation on `main`. It contains only current owner decisions, independent review gates, and evidence blockers. Work fully represented by canonical research drafts has been removed from the duplicate active queue; those drafts remain proposals and are not approved for dispatch.
 
-Current active areas include:
+Current active areas are the four entries in [NEEDS_REVIEW.md](NEEDS_REVIEW.md):
 
-- Missions V2 data/schema and EngineV2 contract decisions. The Manager-facing `run_next_task` API exists, but has no production caller; the legacy batch `execute_tasks` path remains in use by `settle`. The aggregate-results task is held pending the owner's decision whether that batch API remains supported or is superseded. HLT local craft/mission data still needs reconciliation against the owner-established Cape-to-Luna, lunar-orbit satellite-release, and HLT-landing sequence; flight-profile selection is no longer open.
-- Planner-managed cross-host subagent orchestration/timeout testing and Sol JSON source-selection policy.
-- Atmosphere dust legacy-data evidence and malformed-value policy.
-- Luna P1/P2 power and equipment reconciliation; player inventory, docked-craft capacity, and market logistics.
-- Optional GameDataGenerator review, Demonstrator Rake provenance/role, EngineV2 bus-routing review, Dependabot alert triage, and HLT-to-Manager handoff.
+- **HLT Prototype:** reconcile local manifest, craft blueprint, payload fit, and installed-battery evidence against the owner-established Cape-to-Luna → lunar-orbit satellite release → HLT landing → settlement/cargo handoff sequence. Flight-profile selection is no longer open.
+- **Luna P1/P2:** complete the existing mounted-data power/equipment audit and return only unresolved owner choices.
+- **Sol:** resolve the source-selection policy between the `sol-complete` direct-seed path and `sol.json` identifier-lookup path.
+- **Missions V2:** resolve authoring-contract approval and the batch `execute_tasks` versus one-task `run_next_task` API ownership.
 
 Supporting research workstreams remain in drafts for terrain data, simulation runtime, StarSim initial positions, thermal behavior, manufacturing component units, and wormhole route finding. Their removal from the active queue does not mean their technical questions are resolved.
 
@@ -37,7 +36,7 @@ Supporting research workstreams remain in drafts for terrain data, simulation ru
 
 - **EngineV2 unknown-effect fallback:** recorded complete in `tasks/completed/2026-12/2026-12-24-HIGH-BUG-FIX-ENGINE-V2-UNKNOWN-EFFECT-FAILURE.md`; the focused 24-example, 0-failure result is owner-reported and was not rerun in this audit.
 - **AccessPoint legacy enum investigation:** complete and recorded in `tasks/completed/2026-12/2026-12-13-HIGH-ARCHITECTURE-ACCESS-POINT-CONVERSION-STATUS.md`. Compatibility remediation was explicitly deferred; the old authorization-pending queue entry is no longer active.
-- **Atmosphere dust compatibility fix:** integrated in current `develop`. Raw legacy-row persistence evidence and the owner's malformed-value policy remain open in NEEDS_REVIEW.
+- **Atmosphere dust compatibility fix:** integrated in current `develop`; the owner closed the remaining compatibility/legacy-row review as resolved for the active queue.
 - **Demonstrator Rake honest-failure correction:** recorded complete for the separate `missions_v2:demonstrator` harness. This does not prove the HLT bootstrap or `luna_mission:execute` has a complete operational path.
 
 ## Verification status
