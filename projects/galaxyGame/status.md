@@ -1,6 +1,6 @@
 # GalaxyGame — Current Status
 
-**Last updated:** 2027-01-01  
+**Last updated:** 2027-01-01 (HLT mission-sequence clarification)  
 **Purpose:** Concise snapshot of current development and planning state. Historical investigation detail belongs in task records, dated summaries, and handoffs.
 
 ## Repository state inspected
@@ -21,11 +21,11 @@ This is remote repository inspection, not a local checkout audit. Owner-local an
 
 ## Planning and review state
 
-The active [NEEDS_REVIEW queue](NEEDS_REVIEW.md) has **13 entries** after reconciliation on `main`. It contains only current owner decisions, independent review gates, and evidence blockers. Work fully represented by canonical research drafts has been removed from the duplicate active queue; those drafts remain proposals and are not approved for dispatch.
+The active [NEEDS_REVIEW queue](NEEDS_REVIEW.md) has **4 entries** after reconciliation on `main`. It contains only current owner decisions, independent review gates, and evidence blockers. Work fully represented by canonical research drafts has been removed from the duplicate active queue; those drafts remain proposals and are not approved for dispatch.
 
 Current active areas include:
 
-- Missions V2 data/schema and EngineV2 contract decisions. The Manager-facing `run_next_task` API exists, but has no production caller; the legacy batch `execute_tasks` path remains in use by `settle`. The aggregate-results task is held pending the owner's decision whether that batch API remains supported or is superseded. HLT local craft/mission data and flight-profile decisions.
+- Missions V2 data/schema and EngineV2 contract decisions. The Manager-facing `run_next_task` API exists, but has no production caller; the legacy batch `execute_tasks` path remains in use by `settle`. The aggregate-results task is held pending the owner's decision whether that batch API remains supported or is superseded. HLT local craft/mission data still needs reconciliation against the owner-established Cape-to-Luna, lunar-orbit satellite-release, and HLT-landing sequence; flight-profile selection is no longer open.
 - Planner-managed cross-host subagent orchestration/timeout testing and Sol JSON source-selection policy.
 - Atmosphere dust legacy-data evidence and malformed-value policy.
 - Luna P1/P2 power and equipment reconciliation; player inventory, docked-craft capacity, and market logistics.
