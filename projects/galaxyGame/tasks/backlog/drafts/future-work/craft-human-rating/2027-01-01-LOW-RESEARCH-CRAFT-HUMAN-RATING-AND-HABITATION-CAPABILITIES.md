@@ -12,7 +12,11 @@ last_updated: 2027-01-01
 
 # Research capability-based craft human-rating and habitation
 
-**Status:** Deferred read-only research draft. Not approved for promotion, dispatch, or implementation. This work is separate from the current GCC satellite validation.
+**Status:** Deferred read-only cross-craft research draft. Not approved for promotion, dispatch, or implementation. The HLT Mk1-specific onboard habitat and crew-fit prerequisite is tracked separately in the Phase 04 Luna workstream and must precede finalization of the human-rated HLT Mk1 mission.
+
+## Relationship to HLT Mk1 mission planning
+
+This task addresses reusable cross-craft human-rating and habitation semantics. It does not define the immediate HLT Mk1 onboard crew fit. Complete the HLT-specific [onboard habitat and crew-readiness planning task](../../04-luna-mvp-and-sol-infrastructure/human-rated-hlt/2027-01-01-MEDIUM-PLANNING-HLT-MK1-ONBOARD-HABITAT-AND-CREW-READINESS.md) before finalizing the human-rated HLT Mk1 mission; do not wait for this broader architecture research.
 
 ## Objective
 
