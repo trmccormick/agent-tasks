@@ -29,7 +29,8 @@ The HLT Mk1 human-rated mission must not be finalized around an assumed crew fit
 ## Required investigation
 
 1. Re-read the current HLT engineering wiki pages and mission-planning decisions. Identify the exact HLT Mk1 hull and variant intended for crew transport, and distinguish it from the HLT Prototype, cargo/landing variants, and later Mk2/Mk3 craft.
-2. Inspect the current HLT Mk1 hull blueprint, crew-variant data, recommended fit, unit/module blueprints, and operational-data records. Use the actual owner-local JSON where it is gitignored or otherwise absent from GitHub; record exact paths and provenance.
+2. **Establish that the habitat data can actually load before evaluating the fit.** Claude's 2026-12-28 closeout reported that `habitats/starship_habitat_data.json` was one of five operational-data files rejected because of duplicate JSON keys (the habitat file had a duplicate `id`). This is a historical reported finding, not a fresh verification of the current owner-local file. Inspect the actual local file, validate its JSON structure and loader result, and record its current status and provenance. If the defect remains, document a separate, narrowly scoped data-repair draft as a prerequisite to relying on that habitat record; do not edit the JSON in this planning task.
+3. Inspect the current HLT Mk1 hull blueprint, crew-variant data, recommended fit, unit/module blueprints, and operational-data records. Use the actual owner-local JSON where it is gitignored or otherwise absent from GitHub; record exact paths and provenance. Confirm whether the intended habitat unit and its operational data are discoverable by the same loader path used at runtime.
 3. Reconcile the existing crew-support equipment set. Earlier HLT variant review material identified an `interplanetary crew` variant marked human-rated with `advanced_life_support`, while older crew-support lists include habitat, life support, scrubber, CO₂ handling, filtration, fire suppression, airlock, emergency power, waste management, CO₂/O₂ production, and water recycling. Treat those lists as leads to verify, not as an automatically approved fit.
 4. Separate the following concepts and identify the actual source field or capability declaration for each:
    - human-rated / permitted for crew occupancy;
@@ -72,6 +73,7 @@ Save a concise report under `projects/galaxyGame/summaries/` containing:
 ## Acceptance criteria
 
 - [ ] The HLT Mk1 crew-carrying hull and variant are identified from current evidence.
+- [ ] The habitat operational-data record's current JSON validity and loader visibility are verified; the historical duplicate-`id` finding is either confirmed and routed to a separate repair draft or explicitly shown to be resolved.
 - [ ] Existing onboard habitat and crew-support equipment are traced to actual data records.
 - [ ] Human rating, atmosphere, habitat volume, life support, safety, and occupant capacity are not conflated.
 - [ ] Any name-dependent runtime behavior or ambiguous capacity semantics are identified with source evidence.
