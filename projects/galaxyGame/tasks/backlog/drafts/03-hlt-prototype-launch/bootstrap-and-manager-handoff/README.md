@@ -13,12 +13,12 @@ This package is deliberately a review layer over existing work. It is not a repl
 
 The HLT Prototype remains one integrated but deliberately limited demonstrator:
 
-1. Start with the HLT Prototype as a tracked craft at Cape Canaveral.
-2. Load the approved prototype manifest and represent the outbound flight using the currently supported/simplified simulation path, with honest state and location evidence.
-3. Deploy the GCC-mining/communications satellite as a separate orbital craft.
-4. Land the HLT Prototype on Luna and initialize/bind the intended settlement.
-5. Release/deploy only the selected subset of assets assigned to the craft's demonstration role; make remaining available cargo/assets discoverable through the correct settlement inventory path. The craft does not complete the full Luna settlement build-out.
-6. Landing-pad and short access-road preparation are optional stretch objectives if time and supported capabilities permit. The SMR-500 lava-tube survey/mapping is a site-validation objective, not a full lava-tube construction program.
+1. Start with the HLT Prototype as a tracked craft at Cape Canaveral, carrying its approved demonstration payload and the satellite intended for orbital release.
+2. Represent the Earth-to-Luna journey and lunar-orbit insertion through the currently supported/simplified simulation path, with honest craft, location, and mission-state evidence. The owner-established mission does not start with the HLT already in lunar orbit and does not use a separate vehicle to deliver it there.
+3. Release the GCC-mining/communications satellite as a separate orbital craft while the HLT is in lunar orbit.
+4. After satellite release, descend and land the HLT at the designated lunar location using its landing capability; initialize/bind the intended named settlement and make landed cargo available through the correct settlement inventory path.
+5. The bootstrap boundary ends after landing, named settlement initialization, and cargo handoff. It does not deploy the surface payload or build the full Luna settlement.
+6. Landing-pad and short access-road preparation are optional stretch objectives for later Manager-led operations if time and supported capabilities permit. The SMR-500 lava-tube survey/mapping is a site-validation objective, not a full lava-tube construction program.
 7. **The AI Manager takes operational responsibility after landing and settlement initialization. It must decide/direct subsequent asset deployment, assign work to robots and equipment, and operate them through the real application systems.** If site preparation or survey is attempted, assignment, execution, and persisted result must be observable; Rake declarations or console messages do not prove Manager operation.
 8. The Manager-led operation must produce observable persisted outcomes: deployed equipment, robot assignments, executed work, and follow-up state/reporting.
 9. The bootstrap Rake is a finite setup/validation instrument. It must not perform the AI Manager's work assignments or asset operations, become the permanent operating brain, or build the complete settlement; it must exit after establishing and verifying the handoff.
