@@ -1,6 +1,6 @@
 # Craft Human-Rating and Habitation Capabilities
 
-**Status:** Deferred research workstream — not a current priority and not approved for dispatch.
+**Status:** Deferred cross-craft research workstream — not approved for dispatch. The HLT Mk1-specific onboard crew-fit prerequisite is tracked separately in [HLT Mk1 onboard habitat and crew readiness](../../04-luna-mvp-and-sol-infrastructure/human-rated-hlt/README.md).
 
 ## Goal
 
@@ -21,9 +21,13 @@ Make craft and orbital-structure human-rating, habitation, and occupant-capacity
 - Can craft and orbital structures share one capability evaluator rather than maintain parallel name checks?
 - Which existing volume and pressurization fallbacks remain necessary for supported legacy records?
 
+## Relationship to HLT Mk1 mission planning
+
+This is broader cross-craft architecture research. It is not the immediate HLT Mk1 crew-fit task and must not block that mission-specific planning. The HLT Mk1 onboard habitat and crew-readiness task is tracked in the Phase 04 Luna workstream and is sequenced before the human-rated HLT Mk1 mission.
+
 ## Recommended dispatch
 
-After the current GCC satellite work is complete, start with the read-only task:
+When this broader architecture work is selected, start with the read-only task:
 
 - [Research capability-based craft human-rating and habitation](2027-01-01-LOW-RESEARCH-CRAFT-HUMAN-RATING-AND-HABITATION-CAPABILITIES.md)
 
